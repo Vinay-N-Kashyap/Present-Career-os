@@ -2,1305 +2,640 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 16,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "The Pure Rendering Invariant vs Impure Side Effects: Why Side Effects Destroy Render Predictability",
-      "codeHash": "622ff4999f63b9e1cf08fbc755a866460af340ef9aa342ccb102834a52c2f15d",
+      "partIndex": 0,
+      "partTitle": "Pure Renders vs Side Effects: Why useEffect Runs After Paint",
+      "codeHash": "f9d7915f89e54e20ffca2e63e73257a4b452f441c7f12153728fe6853f31f692",
       "spec": {
-        "template": "flow",
-        "title": "Pure Rendering Invariant & Side Effect Boundary",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "pure",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "side",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "effects",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "render",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Impure Render Body vs Post-Paint useEffect Synchronization",
+        "leftLabel": "Side Effect Inside Render",
+        "rightLabel": "Quarantined Post-Paint useEffect",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Pure functions guarantee predictable mathematical execution.",
-            "values": {
-              "n1": {
-                "text": "pure"
-              },
-              "n2": {
-                "text": "side"
-              },
-              "n3": {
-                "text": "effects"
-              },
-              "n4": {
-                "text": "render"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Concurrent architecture relies on pure rendering invariant.",
-            "values": {
-              "n1": {
-                "text": "pure"
-              },
-              "n2": {
-                "text": "side"
-              },
-              "n3": {
-                "text": "effects"
-              },
-              "n4": {
-                "text": "render"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "JavaScript engines optimize pure component functions.",
-            "values": {
-              "n1": {
-                "text": "pure"
-              },
-              "n2": {
-                "text": "side"
-              },
-              "n3": {
-                "text": "effects"
-              },
-              "n4": {
-                "text": "render"
-              }
+            "caption": "Keep component render body pure without unexpected external mutations.",
+            "left": {
+              "code": "document.title = ...; // inside render",
+              "result": { "text": "render" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "return <h1>PinIT ({jobCount})</h1>;",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say4",
-            "caption": "Imperative side effects break component render purity.",
-            "values": {
-              "n1": {
-                "text": "pure"
-              },
-              "n2": {
-                "text": "side"
-              },
-              "n3": {
-                "text": "effects"
-              },
-              "n4": {
-                "text": "render"
-              }
+            "caption": "Avoid spawning overlapping timers on every keystroke during render.",
+            "left": {
+              "code": "setInterval(tick, 1000); // on every render!",
+              "result": { "text": "overlapping" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
+            "right": {
+              "code": "useEffect(() => { ... }, [jobCount]);",
+              "result": { "out": 2 },
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Run useEffect callback strictly after browser paints updated UI.",
+            "left": {
+              "code": "Blocks JSX calculation directly",
+              "result": { "text": "Side Effects" },
+              "tone": "idle",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "Render JSX -> Paint UI -> Run useEffect",
+              "result": { "var": "docTitle", "line": 5 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Trace render JSX, browser paint, and document title sync sequence.",
+            "left": {
+              "code": "Step 1 & Step 2 complete first",
+              "result": { "out": 2 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "Step 3 executes effect safely",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Pure Rendering Invariant & Side Effect Boundary",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "pure",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "side",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "effects",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "render",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Impure Render Body vs Post-Paint useEffect Synchronization",
+        "leftLabel": "Side Effect Inside Render",
+        "rightLabel": "Quarantined Post-Paint useEffect",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Pure functions guarantee predictable mathematical execution.",
-            "values": {
-              "n1": {
-                "text": "pure"
-              },
-              "n2": {
-                "text": "side"
-              },
-              "n3": {
-                "text": "effects"
-              },
-              "n4": {
-                "text": "render"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Concurrent architecture relies on pure rendering invariant.",
-            "values": {
-              "n1": {
-                "text": "pure"
-              },
-              "n2": {
-                "text": "side"
-              },
-              "n3": {
-                "text": "effects"
-              },
-              "n4": {
-                "text": "render"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "JavaScript engines optimize pure component functions.",
-            "values": {
-              "n1": {
-                "text": "pure"
-              },
-              "n2": {
-                "text": "side"
-              },
-              "n3": {
-                "text": "effects"
-              },
-              "n4": {
-                "text": "render"
-              }
+            "caption": "Keep component render body pure without unexpected external mutations.",
+            "left": {
+              "code": "document.title = ...; // inside render",
+              "result": "Breaks render purity with external mutations",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "return <h1>PinIT ({jobCount})</h1>;",
+              "result": "1. Render JSX: 3 jobs (100% pure)",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say4",
-            "caption": "Imperative side effects break component render purity.",
-            "values": {
-              "n1": {
-                "text": "pure"
-              },
-              "n2": {
-                "text": "side"
-              },
-              "n3": {
-                "text": "effects"
-              },
-              "n4": {
-                "text": "render"
-              }
+            "caption": "Avoid spawning overlapping timers on every keystroke during render.",
+            "left": {
+              "code": "setInterval(tick, 1000); // on every render!",
+              "result": "Spawns 10 racing timers after 10 clicks!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
+            "right": {
+              "code": "useEffect(() => { ... }, [jobCount]);",
+              "result": "2. Browser paints updated UI smoothly first",
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Run useEffect callback strictly after browser paints updated UI.",
+            "left": {
+              "code": "Blocks JSX calculation directly",
+              "result": "Delays user seeing updated Job Tracker cards",
+              "tone": "idle",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "Render JSX -> Paint UI -> Run useEffect",
+              "result": "docTitle = 'PinIT (3 jobs)' synced after paint",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Trace render JSX, browser paint, and document title sync sequence.",
+            "left": {
+              "code": "Step 1 & Step 2 complete first",
+              "result": "Browser paints pixels before effect runs",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "Step 3 executes effect safely",
+              "result": "3. useEffect runs: document.title = \"PinIT (3 jobs)\"",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "Passive Execution Timing & The Browser Paint Pipeline: useEffect vs Synchronous Execution",
-      "codeHash": "4ed22e95e05ba6c29b911b3df38cdd27dae2837b0d240bccdd37fcac631caf2a",
+      "partIndex": 1,
+      "partTitle": "The Dependency Array: No Array vs [] vs [search] (shouldReload)",
+      "codeHash": "2053076e255b111cb5b8f6e8815fe247fe4c68284df1a16b42960fbfdc937027",
       "spec": {
         "template": "boxes",
-        "title": "Browser Paint Pipeline & Passive Effect Scheduling",
+        "title": "Controlling Effect Timing: Omitted vs [] vs [search]",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "paint",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "passive",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "layout",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "commit",
-            "tappable": false
-          }
+          { "id": "search", "label": "search", "tappable": true },
+          { "id": "shouldReload", "label": "shouldReload", "tappable": true },
+          { "id": "checkEffectRun", "label": "checkEffectRun", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Senior engineers analyze execution timing within the browser.",
-            "values": {
-              "b1": {
-                "text": "paint"
-              },
-              "b2": {
-                "text": "passive"
-              },
-              "b3": {
-                "text": "layout"
-              },
-              "b4": {
-                "text": "commit"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Render phase computes work in progress fiber tree.",
-            "values": {
-              "b1": {
-                "text": "paint"
-              },
-              "b2": {
-                "text": "passive"
-              },
-              "b3": {
-                "text": "layout"
-              },
-              "b4": {
-                "text": "commit"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Browser engine computes layout and painting pipeline.",
+            "caption": "Pass empty dependency brackets to run effect strictly once on mount.",
             "values": {
-              "b1": {
-                "text": "paint"
-              },
-              "b2": {
-                "text": "passive"
-              },
-              "b3": {
-                "text": "layout"
-              },
-              "b4": {
-                "text": "commit"
-              }
+              "search": { "text": "mount" },
+              "shouldReload": { "text": "[]" },
+              "checkEffectRun": { "out": 2 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "search": "idle", "shouldReload": "data", "checkEffectRun": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Passive effects execute after paint via MessageChannel.",
+            "at": "say5",
+            "caption": "Compare previous and next search strings using strict inequality check.",
             "values": {
-              "b1": {
-                "text": "paint"
-              },
-              "b2": {
-                "text": "passive"
-              },
-              "b3": {
-                "text": "layout"
-              },
-              "b4": {
-                "text": "commit"
-              }
+              "search": { "text": "devops" },
+              "shouldReload": { "var": "shouldReload", "line": 1 },
+              "checkEffectRun": { "var": "checkEffectRun", "line": 5 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "search": "data", "shouldReload": "ok", "checkEffectRun": "data" }
+          },
+          {
+            "at": "say9",
+            "caption": "Skip unchanged search renders while omitted arrays re-run every time.",
+            "values": {
+              "search": { "out": 1 },
+              "shouldReload": { "out": 3 },
+              "checkEffectRun": { "out": 2 }
             },
-            "arrows": []
+            "tones": { "search": "error", "shouldReload": "ok", "checkEffectRun": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Reload whenever search changes including equal length word swaps.",
+            "values": {
+              "search": { "text": "vue" },
+              "shouldReload": { "out": 5 },
+              "checkEffectRun": { "out": 4 }
+            },
+            "tones": { "search": "data", "shouldReload": "ok", "checkEffectRun": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Browser Paint Pipeline & Passive Effect Scheduling",
+        "title": "Controlling Effect Timing: Omitted vs [] vs [search]",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "paint",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "passive",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "layout",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "commit",
-            "tappable": false
-          }
+          { "id": "search", "label": "search", "tappable": true },
+          { "id": "shouldReload", "label": "shouldReload", "tappable": true },
+          { "id": "checkEffectRun", "label": "checkEffectRun", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Senior engineers analyze execution timing within the browser.",
-            "values": {
-              "b1": {
-                "text": "paint"
-              },
-              "b2": {
-                "text": "passive"
-              },
-              "b3": {
-                "text": "layout"
-              },
-              "b4": {
-                "text": "commit"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Render phase computes work in progress fiber tree.",
-            "values": {
-              "b1": {
-                "text": "paint"
-              },
-              "b2": {
-                "text": "passive"
-              },
-              "b3": {
-                "text": "layout"
-              },
-              "b4": {
-                "text": "commit"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Browser engine computes layout and painting pipeline.",
+            "caption": "Pass empty dependency brackets to run effect strictly once on mount.",
             "values": {
-              "b1": {
-                "text": "paint"
-              },
-              "b2": {
-                "text": "passive"
-              },
-              "b3": {
-                "text": "layout"
-              },
-              "b4": {
-                "text": "commit"
-              }
+              "search": "Render 2 ignores search changes when [] is used",
+              "shouldReload": "[] -> 0 watched dependencies",
+              "checkEffectRun": "Empty [] (render 2): false (ran once on mount)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "search": "idle", "shouldReload": "data", "checkEffectRun": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Passive effects execute after paint via MessageChannel.",
+            "at": "say5",
+            "caption": "Compare previous and next search strings using strict inequality check.",
             "values": {
-              "b1": {
-                "text": "paint"
-              },
-              "b2": {
-                "text": "passive"
-              },
-              "b3": {
-                "text": "layout"
-              },
-              "b4": {
-                "text": "commit"
-              }
+              "search": "prev='dev' vs next='devops'",
+              "shouldReload": "return prevSearch !== search;",
+              "checkEffectRun": "Re-runs strictly when dependency changed"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "search": "data", "shouldReload": "ok", "checkEffectRun": "data" }
+          },
+          {
+            "at": "say9",
+            "caption": "Skip unchanged search renders while omitted arrays re-run every time.",
+            "values": {
+              "search": "No array (render 2): true (always re-runs)",
+              "shouldReload": "[search] unchanged ('dev'->'dev'): false",
+              "checkEffectRun": "Empty [] (render 2): false"
             },
-            "arrows": []
+            "tones": { "search": "error", "shouldReload": "ok", "checkEffectRun": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Reload whenever search changes including equal length word swaps.",
+            "values": {
+              "search": "'vue' -> 'dev' (same length 3, different text)",
+              "shouldReload": "shouldReload vue->dev: true",
+              "checkEffectRun": "[search] changed: true"
+            },
+            "tones": { "search": "data", "shouldReload": "ok", "checkEffectRun": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "The Effect Cleanup Protocol: Teardown Lifecycles, Memory Leaks & Stale Subscriptions",
-      "codeHash": "86086b5d72a1d59b04f6b3b929bf45515170254740df874f929e1d7d3d68403e",
+      "partIndex": 2,
+      "partTitle": "Returning a Cleanup Function & Formatting a Live Timer (formatTimer)",
+      "codeHash": "fd7afea99e0292e5c7466527f6182e9f5283c81dac50f18005d803580fc98ac8",
       "spec": {
-        "template": "flow",
-        "title": "Symmetrical Teardown & Subscription Cleanup Pipeline",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "cleanup",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "teardown",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "subscriptions",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "unmount",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Timer Effect Lifecycle: Mount Setup -> MM:SS Tick -> Cleanup Teardown",
+        "states": [
+          { "id": "mounted", "label": "Mounted (1 Timer)" },
+          { "id": "ticking", "label": "Formatting MM:SS" },
+          { "id": "cleaning", "label": "clearInterval()" },
+          { "id": "stopped", "label": "0 Active Timers" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Active subscriptions establish external browser relationships.",
-            "values": {
-              "n1": {
-                "text": "cleanup"
-              },
-              "n2": {
-                "text": "teardown"
-              },
-              "n3": {
-                "text": "subscriptions"
-              },
-              "n4": {
-                "text": "unmount"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Cleanup protocol returns destructor to release resources.",
-            "values": {
-              "n1": {
-                "text": "cleanup"
-              },
-              "n2": {
-                "text": "teardown"
-              },
-              "n3": {
-                "text": "subscriptions"
-              },
-              "n4": {
-                "text": "unmount"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Component subscribes to channels across lifecycle updates.",
-            "values": {
-              "n1": {
-                "text": "cleanup"
-              },
-              "n2": {
-                "text": "teardown"
-              },
-              "n3": {
-                "text": "subscriptions"
-              },
-              "n4": {
-                "text": "unmount"
-              }
+            "caption": "Return teardown cleanup closure from useEffect to stop leaks.",
+            "currentState": "mounted",
+            "transition": {
+              "from": "mounted",
+              "to": "cleaning",
+              "label": { "var": "startTimerEffect", "line": 8 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Symmetrical teardown prevents overlapping subscriptions.",
-            "values": {
-              "n1": {
-                "text": "cleanup"
-              },
-              "n2": {
-                "text": "teardown"
-              },
-              "n3": {
-                "text": "subscriptions"
-              },
-              "n4": {
-                "text": "unmount"
-              }
+            "caption": "Invoke cleanup before dependency re-runs and upon component unmount.",
+            "currentState": "cleaning",
+            "transition": {
+              "from": "mounted",
+              "to": "cleaning",
+              "label": { "var": "cleanup", "line": 13 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tone": "ok"
+          },
+          {
+            "at": "say8",
+            "caption": "Convert numbers with String and padStart into two digit clock text.",
+            "currentState": "ticking",
+            "transition": {
+              "from": "mounted",
+              "to": "ticking",
+              "label": { "out": 1 }
             },
-            "arrows": []
+            "tone": "ok"
+          },
+          {
+            "at": "say11",
+            "caption": "Confirm formatted clock values and zero leaked active timers after cleanup.",
+            "currentState": "stopped",
+            "transition": {
+              "from": "cleaning",
+              "to": "stopped",
+              "label": { "out": 3 }
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Symmetrical Teardown & Subscription Cleanup Pipeline",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "cleanup",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "teardown",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "subscriptions",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "unmount",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Timer Effect Lifecycle: Mount Setup -> MM:SS Tick -> Cleanup Teardown",
+        "states": [
+          { "id": "mounted", "label": "Mounted (1 Timer)" },
+          { "id": "ticking", "label": "Formatting MM:SS" },
+          { "id": "cleaning", "label": "clearInterval()" },
+          { "id": "stopped", "label": "0 Active Timers" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Active subscriptions establish external browser relationships.",
-            "values": {
-              "n1": {
-                "text": "cleanup"
-              },
-              "n2": {
-                "text": "teardown"
-              },
-              "n3": {
-                "text": "subscriptions"
-              },
-              "n4": {
-                "text": "unmount"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Cleanup protocol returns destructor to release resources.",
-            "values": {
-              "n1": {
-                "text": "cleanup"
-              },
-              "n2": {
-                "text": "teardown"
-              },
-              "n3": {
-                "text": "subscriptions"
-              },
-              "n4": {
-                "text": "unmount"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Component subscribes to channels across lifecycle updates.",
-            "values": {
-              "n1": {
-                "text": "cleanup"
-              },
-              "n2": {
-                "text": "teardown"
-              },
-              "n3": {
-                "text": "subscriptions"
-              },
-              "n4": {
-                "text": "unmount"
-              }
+            "caption": "Return teardown cleanup closure from useEffect to stop leaks.",
+            "currentState": "mounted",
+            "transition": {
+              "from": "mounted",
+              "to": "cleaning",
+              "label": "return () => clearInterval(id) pairs setup & teardown"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Symmetrical teardown prevents overlapping subscriptions.",
-            "values": {
-              "n1": {
-                "text": "cleanup"
-              },
-              "n2": {
-                "text": "teardown"
-              },
-              "n3": {
-                "text": "subscriptions"
-              },
-              "n4": {
-                "text": "unmount"
-              }
+            "caption": "Invoke cleanup before dependency re-runs and upon component unmount.",
+            "currentState": "cleaning",
+            "transition": {
+              "from": "mounted",
+              "to": "cleaning",
+              "label": "Cleanup runs before re-sync & on unmount"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tone": "ok"
+          },
+          {
+            "at": "say8",
+            "caption": "Convert numbers with String and padStart into two digit clock text.",
+            "currentState": "ticking",
+            "transition": {
+              "from": "mounted",
+              "to": "ticking",
+              "label": "00:00, 00:05, 01:15, 10:05 via padStart(2, '0')"
             },
-            "arrows": []
+            "tone": "ok"
+          },
+          {
+            "at": "say11",
+            "caption": "Confirm formatted clock values and zero leaked active timers after cleanup.",
+            "currentState": "stopped",
+            "transition": {
+              "from": "cleaning",
+              "to": "stopped",
+              "label": "Active timers after cleanup: 0 (leak-free!)"
+            },
+            "tone": "ok"
           }
         ]
       }
     },
     {
-      "partTitle": "React 18 Strict Mode Double-Mounting: Resilient Idempotent Effect Architecture",
-      "codeHash": "1ba988d55d3ae73af2ba0e58cbecd38bd8ac6974f9a39e3bd6b022b4b98fc244",
+      "partIndex": 3,
+      "partTitle": "Avoiding Infinite Loops, Derived Values & StrictMode Double-Check",
+      "codeHash": "54cbc27d7dfbecc5b051525295c9fa49b92f5c06de23acaf2af3960f6dda8a58",
       "spec": {
-        "template": "boxes",
-        "title": "Strict Mode Double-Mount & Idempotency Verification",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "StrictMode",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "double-mount",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "idempotent",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "remount",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Unguarded Effect Loop vs Bounded Deps & Render Derivation",
+        "leftLabel": "Missing Deps / Unnecessary Effect",
+        "rightLabel": "Bounded Deps & Render Calculation",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Developers observe effects executing twice on initial mount.",
-            "values": {
-              "b1": {
-                "text": "StrictMode"
-              },
-              "b2": {
-                "text": "double-mount"
-              },
-              "b3": {
-                "text": "idempotent"
-              },
-              "b4": {
-                "text": "remount"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "StrictMode simulates immediate unmount and remount cycle.",
-            "values": {
-              "b1": {
-                "text": "StrictMode"
-              },
-              "b2": {
-                "text": "double-mount"
-              },
-              "b3": {
-                "text": "idempotent"
-              },
-              "b4": {
-                "text": "remount"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Concurrent features require reusable state across remounts.",
-            "values": {
-              "b1": {
-                "text": "StrictMode"
-              },
-              "b2": {
-                "text": "double-mount"
-              },
-              "b3": {
-                "text": "idempotent"
-              },
-              "b4": {
-                "text": "remount"
-              }
+            "caption": "Avoid runaway render loops when effects update state unconditionally.",
+            "left": {
+              "code": "useEffect(() => setCount(count + 1));",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "useEffect(() => { ... }, []);",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Idempotent components safely unmount and remount repeatedly.",
-            "values": {
-              "b1": {
-                "text": "StrictMode"
-              },
-              "b2": {
-                "text": "double-mount"
-              },
-              "b3": {
-                "text": "idempotent"
-              },
-              "b4": {
-                "text": "remount"
-              }
+            "at": "say7",
+            "caption": "Compute derived offer counts directly during render without useEffect.",
+            "left": {
+              "code": "useEffect(() => setOfferCount(...), [jobs])",
+              "result": { "text": "renders" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "right": {
+              "code": "const offerCount = jobs.filter(...).length;",
+              "result": { "var": "offerCount", "line": 16 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Let development StrictMode catch missing interval cleanups early.",
+            "left": {
+              "code": "Missing cleanup -> 2x timer speed in dev",
+              "result": { "text": "StrictMode" },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "mount -> cleanup -> mount leaves 1 timer",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Verify capped runaway loop against clean mount and derived count.",
+            "left": {
+              "code": "simulateEffectLoop(false, 5)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Derived offerCount during render",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Strict Mode Double-Mount & Idempotency Verification",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "StrictMode",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "double-mount",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "idempotent",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "remount",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Unguarded Effect Loop vs Bounded Deps & Render Derivation",
+        "leftLabel": "Missing Deps / Unnecessary Effect",
+        "rightLabel": "Bounded Deps & Render Calculation",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Developers observe effects executing twice on initial mount.",
-            "values": {
-              "b1": {
-                "text": "StrictMode"
-              },
-              "b2": {
-                "text": "double-mount"
-              },
-              "b3": {
-                "text": "idempotent"
-              },
-              "b4": {
-                "text": "remount"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "StrictMode simulates immediate unmount and remount cycle.",
-            "values": {
-              "b1": {
-                "text": "StrictMode"
-              },
-              "b2": {
-                "text": "double-mount"
-              },
-              "b3": {
-                "text": "idempotent"
-              },
-              "b4": {
-                "text": "remount"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Concurrent features require reusable state across remounts.",
-            "values": {
-              "b1": {
-                "text": "StrictMode"
-              },
-              "b2": {
-                "text": "double-mount"
-              },
-              "b3": {
-                "text": "idempotent"
-              },
-              "b4": {
-                "text": "remount"
-              }
+            "caption": "Avoid runaway render loops when effects update state unconditionally.",
+            "left": {
+              "code": "useEffect(() => setCount(count + 1));",
+              "result": "No deps (hit safety cap): 5 -> infinite loop!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "useEffect(() => { ... }, []);",
+              "result": "With [] deps (clean): 1 render pass",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Idempotent components safely unmount and remount repeatedly.",
-            "values": {
-              "b1": {
-                "text": "StrictMode"
-              },
-              "b2": {
-                "text": "double-mount"
-              },
-              "b3": {
-                "text": "idempotent"
-              },
-              "b4": {
-                "text": "remount"
-              }
+            "at": "say7",
+            "caption": "Compute derived offer counts directly during render without useEffect.",
+            "left": {
+              "code": "useEffect(() => setOfferCount(...), [jobs])",
+              "result": "Wastes 2 renders and flashes stale 0 first",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "right": {
+              "code": "const offerCount = jobs.filter(...).length;",
+              "result": "offerCount = 2 computed immediately in 1 render",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Let development StrictMode catch missing interval cleanups early.",
+            "left": {
+              "code": "Missing cleanup -> 2x timer speed in dev",
+              "result": "StrictMode exposes missing clearInterval early",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "mount -> cleanup -> mount leaves 1 timer",
+              "result": "Proper cleanup passes dev double-check cleanly",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Verify capped runaway loop against clean mount and derived count.",
+            "left": {
+              "code": "simulateEffectLoop(false, 5)",
+              "result": "No deps hit cap at 5 runaway renders",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Derived offerCount during render",
+              "result": "Derived during render (0 effects): 2",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "Asynchronous Effects & The Promise Anti-Pattern: Race Conditions & Abort Protocols",
-      "codeHash": "ec844734568e3c542ed974405cf78d6d0db83a6d9bcd932d878101b92a466a49",
+      "partIndex": 4,
+      "partTitle": "Putting It Together: PinIT Live Title Sync, Shortcuts & Prep Timer",
+      "codeHash": "5f272c1d202c9b79898d731e71da9d37cea9fd40ce5091a2a360a805080eb767",
       "spec": {
         "template": "flow",
-        "title": "Asynchronous Effect Handling & Promise Invariant Architecture",
+        "title": "Focused Effects: Separate Timer ([]) & Tab Title Sync ([jobCount, seconds])",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "async",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Promise",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "closure",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "destructor",
-            "tappable": false
-          }
+          { "id": "formatTimer", "label": "formatTimer", "tappable": true },
+          { "id": "syncTrackerWindow", "label": "syncTrackerWindow", "tappable": true },
+          { "id": "tickSnap", "label": "tickSnap", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Asynchronous data fetching represents common side effect.",
-            "values": {
-              "n1": {
-                "text": "async"
-              },
-              "n2": {
-                "text": "Promise"
-              },
-              "n3": {
-                "text": "closure"
-              },
-              "n4": {
-                "text": "destructor"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Async functions return a promise instead of a cleanup destructor.",
+            "caption": "Split unrelated side effects into small focused useEffect hooks.",
             "values": {
-              "n1": {
-                "text": "async"
-              },
-              "n2": {
-                "text": "Promise"
-              },
-              "n3": {
-                "text": "closure"
-              },
-              "n4": {
-                "text": "destructor"
-              }
+              "formatTimer": { "var": "formatTimer", "line": 1 },
+              "syncTrackerWindow": { "text": "focused" },
+              "tickSnap": { "text": "" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Canonical pattern invokes internal asynchronous function.",
-            "values": {
-              "n1": {
-                "text": "async"
-              },
-              "n2": {
-                "text": "Promise"
-              },
-              "n3": {
-                "text": "closure"
-              },
-              "n4": {
-                "text": "destructor"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "formatTimer": "data", "syncTrackerWindow": "data", "tickSnap": "idle" },
+            "arrows": [["formatTimer", "syncTrackerWindow"]]
           },
           {
             "at": "say4",
-            "caption": "Multiple asynchronous fetch calls create network races.",
+            "caption": "Run mount interval once and clean up clearly on unmount.",
             "values": {
-              "n1": {
-                "text": "async"
-              },
-              "n2": {
-                "text": "Promise"
-              },
-              "n3": {
-                "text": "closure"
-              },
-              "n4": {
-                "text": "destructor"
-              }
+              "formatTimer": { "text": "setInterval" },
+              "syncTrackerWindow": { "var": "mountSnap", "line": 12 },
+              "tickSnap": { "out": 1 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
+            "tones": { "formatTimer": "ok", "syncTrackerWindow": "data", "tickSnap": "ok" },
+            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Combine live tracked job count with formatted prep timer string.",
+            "values": {
+              "formatTimer": { "out": 3 },
+              "syncTrackerWindow": { "var": "syncTrackerWindow", "line": 7 },
+              "tickSnap": { "var": "tickSnap", "line": 13 }
             },
-            "arrows": []
+            "tones": { "formatTimer": "ok", "syncTrackerWindow": "ok", "tickSnap": "ok" },
+            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Sync updated browser tab title smoothly after adding roles and ticks.",
+            "values": {
+              "formatTimer": { "out": 3 },
+              "syncTrackerWindow": { "out": 1 },
+              "tickSnap": { "out": 2 }
+            },
+            "tones": { "formatTimer": "ok", "syncTrackerWindow": "ok", "tickSnap": "ok" },
+            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Asynchronous Effect Handling & Promise Invariant Architecture",
+        "title": "Focused Effects: Separate Timer ([]) & Tab Title Sync ([jobCount, seconds])",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "async",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Promise",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "closure",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "destructor",
-            "tappable": false
-          }
+          { "id": "formatTimer", "label": "formatTimer", "tappable": true },
+          { "id": "syncTrackerWindow", "label": "syncTrackerWindow", "tappable": true },
+          { "id": "tickSnap", "label": "tickSnap", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Asynchronous data fetching represents common side effect.",
-            "values": {
-              "n1": {
-                "text": "async"
-              },
-              "n2": {
-                "text": "Promise"
-              },
-              "n3": {
-                "text": "closure"
-              },
-              "n4": {
-                "text": "destructor"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Async functions return a promise instead of a cleanup destructor.",
+            "caption": "Split unrelated side effects into small focused useEffect hooks.",
             "values": {
-              "n1": {
-                "text": "async"
-              },
-              "n2": {
-                "text": "Promise"
-              },
-              "n3": {
-                "text": "closure"
-              },
-              "n4": {
-                "text": "destructor"
-              }
+              "formatTimer": "Pure MM:SS clock formatter",
+              "syncTrackerWindow": "Effect 1: [jobCount, seconds] | Effect 2: []",
+              "tickSnap": "(awaiting ticks)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Canonical pattern invokes internal asynchronous function.",
-            "values": {
-              "n1": {
-                "text": "async"
-              },
-              "n2": {
-                "text": "Promise"
-              },
-              "n3": {
-                "text": "closure"
-              },
-              "n4": {
-                "text": "destructor"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "formatTimer": "data", "syncTrackerWindow": "data", "tickSnap": "idle" },
+            "arrows": [["formatTimer", "syncTrackerWindow"]]
           },
           {
             "at": "say4",
-            "caption": "Multiple asynchronous fetch calls create network races.",
+            "caption": "Run mount interval once and clean up clearly on unmount.",
             "values": {
-              "n1": {
-                "text": "async"
-              },
-              "n2": {
-                "text": "Promise"
-              },
-              "n3": {
-                "text": "closure"
-              },
-              "n4": {
-                "text": "destructor"
-              }
+              "formatTimer": "setInterval([]) ticks prev => prev + 1",
+              "syncTrackerWindow": "Starts at 2 jobs, 0 seconds on mount",
+              "tickSnap": "Mount title: PinIT (2 jobs) — 00:00"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
+            "tones": { "formatTimer": "ok", "syncTrackerWindow": "data", "tickSnap": "ok" },
+            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Combine live tracked job count with formatted prep timer string.",
+            "values": {
+              "formatTimer": "Timer display: 01:05 (65 seconds)",
+              "syncTrackerWindow": "Combines jobCount + formatTimer(seconds)",
+              "tickSnap": "Updated snapshot ready for document.title"
             },
-            "arrows": []
+            "tones": { "formatTimer": "ok", "syncTrackerWindow": "ok", "tickSnap": "ok" },
+            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Sync updated browser tab title smoothly after adding roles and ticks.",
+            "values": {
+              "formatTimer": "01:05",
+              "syncTrackerWindow": "Mount: PinIT (2 jobs) — 00:00",
+              "tickSnap": "After add + 65s: PinIT (3 jobs) — 01:05"
+            },
+            "tones": { "formatTimer": "ok", "syncTrackerWindow": "ok", "tickSnap": "ok" },
+            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
           }
         ]
       }

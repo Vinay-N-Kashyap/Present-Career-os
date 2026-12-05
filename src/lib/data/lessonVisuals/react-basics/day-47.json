@@ -1,625 +1,605 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 47,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "Beyond Boolean Flag Spaghetti: Why Complex Multi-Step UIs Demand Deterministic State Transition Tables",
-      "codeHash": "41bc00181094ec1e1a560fc52c2113b246513efc1707592145d5f8fcd0e45788",
+      "partTitle": "Guarded Finite State Automata & Building canTransition()",
+      "codeHash": "be95d49ff1b53422cd733922b00eeb2077469aebf00b99e0c4c7aa6f94bc4be5",
       "spec": {
         "template": "compare",
-        "title": "Boolean Flags vs State Machine",
-        "left": {
-          "title": "Boolean Flags",
-          "subtitle": "Exponential States",
-          "items": [
-            {
-              "label": "Impossible States",
-              "text": "boolean",
-              "tone": "error"
-            },
-            {
-              "label": "Fragile Logic",
-              "text": "fragile",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "State Machine",
-          "subtitle": "Discrete States",
-          "items": [
-            {
-              "label": "Deterministic States",
-              "text": "deterministic",
-              "tone": "ok"
-            },
-            {
-              "label": "Explicit Transitions",
-              "text": "transition",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Boolean Flags vs Guarded Automaton",
+        "leftLabel": "Boolean Flags",
+        "rightLabel": "Guarded FSM",
         "steps": [
           {
+            "at": "say2",
+            "caption": "Independent boolean flags allow impossible submitting and error states together.",
+            "left": {
+              "code": "isSubmitting=true && isError=true",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": ["Impossible UI state"]
+            },
+            "right": {
+              "code": "state = 'IDLE' | 'SUBMITTING'",
+              "result": { "text": "canTransition" },
+              "tone": "ok",
+              "checks": ["One discrete state"]
+            }
+          },
+          {
             "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Boolean flags multiply exponentially, causing impossible state bugs."
+            "caption": "Guarded transition allows submit only when validation passes cleanly.",
+            "left": {
+              "code": "setIsSubmitting(true) unguarded",
+              "result": { "text": "isSubmitting" },
+              "tone": "error",
+              "checks": ["Skips validation guard"]
+            },
+            "right": {
+              "code": "canTransition('IDLE','SUBMIT',true)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["All preconditions pass"]
+            }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Finite state machines restrict execution to valid discrete states."
+            "at": "say9",
+            "caption": "Failed guard blocks submission immediately while keeping state idle.",
+            "left": {
+              "code": "fires request despite invalid form",
+              "result": { "text": "isError" },
+              "tone": "error",
+              "checks": ["Corrupts form status"]
+            },
+            "right": {
+              "code": "canTransition('IDLE','SUBMIT',false)",
+              "result": { "out": 3 },
+              "tone": "data",
+              "checks": ["Blocked before submit"]
+            }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Deterministic state tables eliminate scattered and fragile logic."
+            "at": "say12",
+            "caption": "Strict boolean equality rejects numeric or string truthy guard traps.",
+            "left": {
+              "code": "&& guardPassed (returns 1!)",
+              "result": { "text": "guardPassed" },
+              "tone": "error",
+              "checks": ["Accepts truthy 1 or 'true'"]
+            },
+            "right": {
+              "code": "guardPassed === true",
+              "result": { "out": 6 },
+              "tone": "ok",
+              "checks": ["Strict boolean false"]
+            }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Boolean Flags vs State Machine",
-        "left": {
-          "title": "Boolean Flags",
-          "subtitle": "Exponential States",
-          "items": [
-            {
-              "label": "Impossible States",
-              "text": "boolean",
-              "tone": "error"
-            },
-            {
-              "label": "Fragile Logic",
-              "text": "fragile",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "State Machine",
-          "subtitle": "Discrete States",
-          "items": [
-            {
-              "label": "Deterministic States",
-              "text": "deterministic",
-              "tone": "ok"
-            },
-            {
-              "label": "Explicit Transitions",
-              "text": "transition",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Boolean Flags vs Guarded Automaton",
+        "leftLabel": "Boolean Flags",
+        "rightLabel": "Guarded FSM",
         "steps": [
           {
+            "at": "say2",
+            "caption": "Independent boolean flags allow impossible submitting and error states together.",
+            "left": {
+              "code": "isSubmitting=true && isError=true",
+              "result": "Boolean flags (submitting+error) -> impossible=true",
+              "tone": "error",
+              "checks": ["Impossible UI state"]
+            },
+            "right": {
+              "code": "state = 'IDLE' | 'SUBMITTING'",
+              "result": "Single discrete state enforced",
+              "tone": "ok",
+              "checks": ["One discrete state"]
+            }
+          },
+          {
             "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Boolean flags multiply exponentially, causing impossible state bugs."
+            "caption": "Guarded transition allows submit only when validation passes cleanly.",
+            "left": {
+              "code": "setIsSubmitting(true) unguarded",
+              "result": "Allows duplicate submits",
+              "tone": "error",
+              "checks": ["Skips validation guard"]
+            },
+            "right": {
+              "code": "canTransition('IDLE','SUBMIT',true)",
+              "result": "canTransition(IDLE,SUBMIT,true) -> true",
+              "tone": "ok",
+              "checks": ["All preconditions pass"]
+            }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Finite state machines restrict execution to valid discrete states."
+            "at": "say9",
+            "caption": "Failed guard blocks submission immediately while keeping state idle.",
+            "left": {
+              "code": "fires request despite invalid form",
+              "result": "Spinner + error collide",
+              "tone": "error",
+              "checks": ["Corrupts form status"]
+            },
+            "right": {
+              "code": "canTransition('IDLE','SUBMIT',false)",
+              "result": "canTransition(IDLE,SUBMIT,false) -> false",
+              "tone": "data",
+              "checks": ["Blocked before submit"]
+            }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Deterministic state tables eliminate scattered and fragile logic."
+            "at": "say12",
+            "caption": "Strict boolean equality rejects numeric or string truthy guard traps.",
+            "left": {
+              "code": "&& guardPassed (returns 1!)",
+              "result": "Non-boolean truthy leak",
+              "tone": "error",
+              "checks": ["Accepts truthy 1 or 'true'"]
+            },
+            "right": {
+              "code": "guardPassed === true",
+              "result": "canTransition(IDLE,SUBMIT,1) -> false",
+              "tone": "ok",
+              "checks": ["Strict boolean false"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Mathematical Formalism of Finite State Automata: States, Events, Transitions, Guards & Extended Context",
-      "codeHash": "5e8b244b677025b03855ef77f6e6ec4fde5f6827bcbc37745c599a631ceefde1",
+      "partTitle": "Immutable Extended Context & Pure Entry/Exit Actions in UI Statecharts",
+      "codeHash": "67958eb282405066aded9b4f025c507fc060d358d198ff4a2d482b4fc2d0895b",
       "spec": {
-        "template": "boxes",
-        "title": "Statechart Formalism Primitives",
-        "boxes": [
-          {
-            "id": "b1",
-            "title": "Discrete State",
-            "desc": "states",
-            "tone": "idle"
-          },
-          {
-            "id": "b2",
-            "title": "Transition Guard",
-            "desc": "guards",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Extended Context",
-            "desc": "context",
-            "tone": "ok"
-          },
-          {
-            "id": "b4",
-            "title": "Action Effect",
-            "desc": "actions",
-            "tone": "ok"
-          }
+        "template": "flow",
+        "title": "Pure Immutable Statechart Transition",
+        "nodes": [
+          { "id": "snap", "label": "snap", "tappable": true },
+          { "id": "guard", "label": "cleanUser", "tappable": true },
+          { "id": "actions", "label": "actions", "tappable": true },
+          { "id": "next", "label": "AUTHENTICATED", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "Transition guards evaluate conditions before state changes occur."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "b4"
-            ],
-            "caption": "Actions execute side-effects deterministically during transitions."
+            "caption": "Previous snapshot enters pure transition without mutating context in place.",
+            "values": {
+              "snap": { "text": "IDLE" },
+              "guard": { "text": "LOGIN" },
+              "actions": { "text": "actions" },
+              "next": { "text": "AUTHENTICATING" }
+            },
+            "tones": { "snap": "data", "guard": "idle", "actions": "idle", "next": "idle" },
+            "arrows": [["snap", "guard"]]
           },
           {
-            "at": "say8",
-            "highlight": [
-              "b1",
-              "b3"
-            ],
-            "caption": "Separating discrete modes from quantitative context prevents explosion."
+            "at": "say5",
+            "caption": "Pure guard rejects short username while preserving idle snapshot untouched.",
+            "values": {
+              "snap": { "text": "IDLE" },
+              "guard": { "out": 1 },
+              "actions": { "text": "rejectShortUsername" },
+              "next": { "text": "IDLE" }
+            },
+            "tones": { "snap": "ok", "guard": "error", "actions": "error", "next": "idle" },
+            "arrows": [["guard", "actions"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Ordered lifecycle actions return exit, transition, and entry descriptors purely.",
+            "values": {
+              "snap": { "text": "IDLE" },
+              "guard": { "text": "maya" },
+              "actions": { "out": 2 },
+              "next": { "text": "AUTHENTICATING" }
+            },
+            "tones": { "snap": "ok", "guard": "ok", "actions": "data", "next": "data" },
+            "arrows": [["snap", "guard"], ["guard", "actions"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Valid login reaches authenticated while initial snapshot stays intact.",
+            "values": {
+              "snap": { "text": "s0" },
+              "guard": { "text": "maya" },
+              "actions": { "text": "loadWorkspace" },
+              "next": { "out": 3 }
+            },
+            "tones": { "snap": "ok", "guard": "ok", "actions": "ok", "next": "ok" },
+            "arrows": [["snap", "guard"], ["guard", "actions"], ["actions", "next"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Statechart Formalism Primitives",
-        "boxes": [
-          {
-            "id": "b1",
-            "title": "Discrete State",
-            "desc": "states",
-            "tone": "idle"
-          },
-          {
-            "id": "b2",
-            "title": "Transition Guard",
-            "desc": "guards",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Extended Context",
-            "desc": "context",
-            "tone": "ok"
-          },
-          {
-            "id": "b4",
-            "title": "Action Effect",
-            "desc": "actions",
-            "tone": "ok"
-          }
+        "template": "flow",
+        "title": "Pure Immutable Statechart Transition",
+        "nodes": [
+          { "id": "snap", "label": "snap", "tappable": true },
+          { "id": "guard", "label": "cleanUser", "tappable": true },
+          { "id": "actions", "label": "actions", "tappable": true },
+          { "id": "next", "label": "AUTHENTICATED", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "Transition guards evaluate conditions before state changes occur."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "b4"
-            ],
-            "caption": "Actions execute side-effects deterministically during transitions."
+            "caption": "Previous snapshot enters pure transition without mutating context in place.",
+            "values": {
+              "snap": "s0: IDLE (attempts=0)",
+              "guard": "Incoming LOGIN event",
+              "actions": "Pending evaluation",
+              "next": "Awaiting guard"
+            },
+            "tones": { "snap": "data", "guard": "idle", "actions": "idle", "next": "idle" },
+            "arrows": [["snap", "guard"]]
           },
           {
-            "at": "say8",
-            "highlight": [
-              "b1",
-              "b3"
-            ],
-            "caption": "Separating discrete modes from quantitative context prevents explosion."
+            "at": "say5",
+            "caption": "Pure guard rejects short username while preserving idle snapshot untouched.",
+            "values": {
+              "snap": "s0 remains IDLE",
+              "guard": "Short user -> state=IDLE, actions=rejectShortUsername",
+              "actions": "['rejectShortUsername']",
+              "next": "Stays IDLE"
+            },
+            "tones": { "snap": "ok", "guard": "error", "actions": "error", "next": "idle" },
+            "arrows": [["guard", "actions"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Ordered lifecycle actions return exit, transition, and entry descriptors purely.",
+            "values": {
+              "snap": "s0 untouched",
+              "guard": "'maya' (>= 3 chars)",
+              "actions": "Valid login -> state=AUTHENTICATING, attempts=1, actions=clearDraftWarning->dispatchAuthApi->showSpinner",
+              "next": "AUTHENTICATING"
+            },
+            "tones": { "snap": "ok", "guard": "ok", "actions": "data", "next": "data" },
+            "arrows": [["snap", "guard"], ["guard", "actions"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Valid login reaches authenticated while initial snapshot stays intact.",
+            "values": {
+              "snap": "s0 untouched (IDLE, 0)",
+              "guard": "username='maya'",
+              "actions": "hideSpinner -> loadWorkspace",
+              "next": "Auth ok -> state=AUTHENTICATED, user=maya, s0Untouched=true"
+            },
+            "tones": { "snap": "ok", "guard": "ok", "actions": "ok", "next": "ok" },
+            "arrows": [["snap", "guard"], ["guard", "actions"], ["actions", "next"]]
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Hierarchical & Parallel Statecharts: Compound States, History States & Decoupled State Coordination",
-      "codeHash": "31455beb98e4aea40ae962412083d12c8f00619ca425a320bedccc3254ebe6bd",
+      "partTitle": "Hierarchical Compound States, Event Bubbling, Parallel Regions & History",
+      "codeHash": "24b6f3773838ec6871eadc3fd595ede0717ba6ef10a00585b01a8cc9a6fbb77e",
       "spec": {
         "template": "states",
-        "title": "Hierarchical & Parallel States",
+        "title": "Hierarchical Studio Statechart",
         "states": [
-          {
-            "id": "s1",
-            "title": "Compound State",
-            "desc": "compound",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Parallel Region",
-            "desc": "parallel",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "History State",
-            "desc": "history",
-            "tone": "ok"
-          },
-          {
-            "id": "s4",
-            "title": "Active Machine",
-            "desc": "machine",
-            "tone": "ok"
-          }
+          { "id": "recording", "label": "session.recording" },
+          { "id": "paused", "label": "session.paused" },
+          { "id": "reconnecting", "label": "reconnecting (H)" },
+          { "id": "ended", "label": "ended" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "s1"
-            ],
-            "caption": "Compound states group related child sub-states in nested trees."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "s2"
-            ],
-            "caption": "Parallel orthogonal regions manage independent features simultaneously."
+            "caption": "Child state handles pause directly while parent session owns shared events.",
+            "currentState": "paused",
+            "transition": { "from": "recording", "to": "paused", "label": { "text": "PAUSE" } },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "History states restore previous sub-state configurations seamlessly."
+            "caption": "Network drop stores active paused child state inside shallow history.",
+            "currentState": "reconnecting",
+            "transition": { "from": "paused", "to": "reconnecting", "label": { "out": 1 } },
+            "tone": "error"
+          },
+          {
+            "at": "say5",
+            "caption": "Parallel audio track stays muted while network restoration recovers history.",
+            "currentState": "paused",
+            "transition": { "from": "reconnecting", "to": "paused", "label": { "out": 2 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say7",
+            "caption": "Unhandled end call bubbles cleanly upward to parent session state.",
+            "currentState": "ended",
+            "transition": { "from": "paused", "to": "ended", "label": { "out": 3 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Hierarchical & Parallel States",
+        "title": "Hierarchical Studio Statechart",
         "states": [
-          {
-            "id": "s1",
-            "title": "Compound State",
-            "desc": "compound",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Parallel Region",
-            "desc": "parallel",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "History State",
-            "desc": "history",
-            "tone": "ok"
-          },
-          {
-            "id": "s4",
-            "title": "Active Machine",
-            "desc": "machine",
-            "tone": "ok"
-          }
+          { "id": "recording", "label": "session.recording" },
+          { "id": "paused", "label": "session.paused" },
+          { "id": "reconnecting", "label": "reconnecting (H)" },
+          { "id": "ended", "label": "ended" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "s1"
-            ],
-            "caption": "Compound states group related child sub-states in nested trees."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "s2"
-            ],
-            "caption": "Parallel orthogonal regions manage independent features simultaneously."
+            "caption": "Child state handles pause directly while parent session owns shared events.",
+            "currentState": "paused",
+            "transition": { "from": "recording", "to": "paused", "label": "PAUSE -> session.paused (audio=muted)" },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "History states restore previous sub-state configurations seamlessly."
+            "caption": "Network drop stores active paused child state inside shallow history.",
+            "currentState": "reconnecting",
+            "transition": { "from": "paused", "to": "reconnecting", "label": "During drop -> parent=reconnecting, savedHistory=paused, audio=muted" },
+            "tone": "error"
+          },
+          {
+            "at": "say5",
+            "caption": "Parallel audio track stays muted while network restoration recovers history.",
+            "currentState": "paused",
+            "transition": { "from": "reconnecting", "to": "paused", "label": "After History H -> state=session.paused, audio=muted" },
+            "tone": "ok"
+          },
+          {
+            "at": "say7",
+            "caption": "Unhandled end call bubbles cleanly upward to parent session state.",
+            "currentState": "ended",
+            "transition": { "from": "paused", "to": "ended", "label": "Bubbled END_CALL -> parent=ended, bubbledFrom=session.paused" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Building a Production Statechart Interpreter & React Hook (useMachine) in Pure JavaScript",
-      "codeHash": "2611d8ba1465fb6595b85486706ab96b5b6f2db915fa2b0bc58f216746241432",
+      "partTitle": "Actor Model Mailboxes, useSyncExternalStore & Building enqueueActorMessage()",
+      "codeHash": "906ae31e3d03818f68ce35fc71e8b5d9b434e8258442974d77aa817bec0f6bf8",
       "spec": {
         "template": "boxes",
-        "title": "useMachine Hook Architecture",
+        "title": "Immutable Actor FIFO Mailbox",
         "boxes": [
-          {
-            "id": "m1",
-            "title": "Machine State",
-            "desc": "state",
-            "tone": "idle"
-          },
-          {
-            "id": "m2",
-            "title": "Event Dispatcher",
-            "desc": "send",
-            "tone": "data"
-          },
-          {
-            "id": "m3",
-            "title": "Pattern Matcher",
-            "desc": "matches",
-            "tone": "ok"
-          },
-          {
-            "id": "m4",
-            "title": "Actor Model",
-            "desc": "spawnChild",
-            "tone": "ok"
-          }
+          { "id": "box", "label": "mailbox", "tappable": true },
+          { "id": "msg", "label": "msg", "tappable": true },
+          { "id": "ts", "label": "timestamp", "tappable": true },
+          { "id": "res", "label": "enqueueActorMessage", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "m1",
-              "m2"
-            ],
-            "caption": "The useMachine hook initializes state tuples and event dispatchers."
+            "at": "say6",
+            "caption": "Spreading mailbox returns a brand-new array leaving caller array untouched.",
+            "values": {
+              "box": { "text": "origBox" },
+              "msg": { "text": "origMsg" },
+              "ts": { "text": "1700000000000" },
+              "res": { "out": 2 }
+            },
+            "tones": { "box": "ok", "msg": "data", "ts": "data", "res": "ok" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "m3"
-            ],
-            "caption": "state.matches provides an idiomatic API for conditional rendering."
+            "at": "say7",
+            "caption": "Copying incoming message keeps original caller object completely unmutated.",
+            "values": {
+              "box": { "text": "origBox" },
+              "msg": { "text": "origMsg" },
+              "ts": { "text": "1700000000000" },
+              "res": { "out": 2 }
+            },
+            "tones": { "box": "ok", "msg": "ok", "ts": "data", "res": "ok" }
           },
           {
-            "at": "say5",
-            "highlight": [
-              "m4"
-            ],
-            "caption": "The actor model coordinates distributed sub-machines independently."
+            "at": "say8",
+            "caption": "Canonical timestamp after spread cleanly overrides stale message stamps.",
+            "values": {
+              "box": { "text": "q1" },
+              "msg": { "text": "RETRY" },
+              "ts": { "text": "1700000000000" },
+              "res": { "out": 3 }
+            },
+            "tones": { "box": "data", "msg": "data", "ts": "ok", "res": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Object spread preserves falsy payload fields without dropping zero values.",
+            "values": {
+              "box": { "text": "q1" },
+              "msg": { "text": "origMsg" },
+              "ts": { "text": "1700000000000" },
+              "res": { "out": 1 }
+            },
+            "tones": { "box": "ok", "msg": "ok", "ts": "ok", "res": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "useMachine Hook Architecture",
+        "title": "Immutable Actor FIFO Mailbox",
         "boxes": [
-          {
-            "id": "m1",
-            "title": "Machine State",
-            "desc": "state",
-            "tone": "idle"
-          },
-          {
-            "id": "m2",
-            "title": "Event Dispatcher",
-            "desc": "send",
-            "tone": "data"
-          },
-          {
-            "id": "m3",
-            "title": "Pattern Matcher",
-            "desc": "matches",
-            "tone": "ok"
-          },
-          {
-            "id": "m4",
-            "title": "Actor Model",
-            "desc": "spawnChild",
-            "tone": "ok"
-          }
+          { "id": "box", "label": "mailbox", "tappable": true },
+          { "id": "msg", "label": "msg", "tappable": true },
+          { "id": "ts", "label": "timestamp", "tappable": true },
+          { "id": "res", "label": "enqueueActorMessage", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "m1",
-              "m2"
-            ],
-            "caption": "The useMachine hook initializes state tuples and event dispatchers."
+            "at": "say6",
+            "caption": "Spreading mailbox returns a brand-new array leaving caller array untouched.",
+            "values": {
+              "box": "origBox stays length 1",
+              "msg": "{ type: 'TICK', retries: 0, ok: false, tag: '' }",
+              "ts": "1700000000000",
+              "res": "immutable -> boxUntouched=true, msgUntouched=true"
+            },
+            "tones": { "box": "ok", "msg": "data", "ts": "data", "res": "ok" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "m3"
-            ],
-            "caption": "state.matches provides an idiomatic API for conditional rendering."
+            "at": "say7",
+            "caption": "Copying incoming message keeps original caller object completely unmutated.",
+            "values": {
+              "box": "q1 !== origBox",
+              "msg": "!('timestamp' in origMsg)",
+              "ts": "1700000000000",
+              "res": "immutable -> boxUntouched=true, msgUntouched=true"
+            },
+            "tones": { "box": "ok", "msg": "ok", "ts": "data", "res": "ok" }
           },
           {
-            "at": "say5",
-            "highlight": [
-              "m4"
-            ],
-            "caption": "The actor model coordinates distributed sub-machines independently."
+            "at": "say8",
+            "caption": "Canonical timestamp after spread cleanly overrides stale message stamps.",
+            "values": {
+              "box": "q2 length 3",
+              "msg": "{ type: 'RETRY', timestamp: 999 }",
+              "ts": "Overridden to 1700000000000",
+              "res": "override stale ts -> 1700000000000 | emptyBootLen=1"
+            },
+            "tones": { "box": "data", "msg": "data", "ts": "ok", "res": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Object spread preserves falsy payload fields without dropping zero values.",
+            "values": {
+              "box": "q1 length 2",
+              "msg": "retries=0, ok=false, tag=''",
+              "ts": "1700000000000",
+              "res": "q1 len=2, ts=1700000000000, falsyOk=true"
+            },
+            "tones": { "box": "ok", "msg": "ok", "ts": "ok", "res": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Complete E-Commerce Multi-Step Checkout State Machine: Form Validation, Gateway Tokenization & Fallback Recovery",
-      "codeHash": "90bdd4b6a61aea13afb86d5b79bf40499a40f99ff54a2ca1183ae52b5c85ddf5",
+      "partTitle": "PinIT's End-to-End Guarded Checkout Statechart & Actor Supervision",
+      "codeHash": "b9fcc5ec4f38f2c1d6e510ad5c388c90e1f836ac661daed1b103c5b7b0ed4e4c",
       "spec": {
         "template": "flow",
-        "title": "E-Commerce Checkout Pipeline",
+        "title": "Supervised Checkout Actor Pipeline",
         "nodes": [
-          {
-            "id": "f1",
-            "label": "Address Valid",
-            "desc": "ADDRESS_VALIDATION",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "f2",
-            "label": "Payment Process",
-            "desc": "PROCESSING_PAYMENT",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "f3",
-            "label": "Gateway Token",
-            "desc": "GATEWAY_TIMEOUT",
-            "tone": "error",
-            "tappable": false
-          },
-          {
-            "id": "f4",
-            "label": "Order Complete",
-            "desc": "SUCCESS",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "f1",
-            "to": "f2",
-            "label": "VALIDATE_ADDRESS"
-          },
-          {
-            "from": "f2",
-            "to": "f3",
-            "label": "GATEWAY_TIMEOUT"
-          },
-          {
-            "from": "f2",
-            "to": "f4",
-            "label": "PAYMENT_CONFIRMED"
-          }
+          { "id": "inbox", "label": "mailbox", "tappable": true },
+          { "id": "gate", "label": "canTransition", "tappable": true },
+          { "id": "charge", "label": "CHARGING", "tappable": true },
+          { "id": "done", "label": "CONFIRMED", "tappable": true }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "f1"
-            ],
-            "caption": "The checkout machine models complete lifecycles across discrete states."
+            "caption": "Guard blocks invalid short card submissions before any charge begins.",
+            "values": {
+              "inbox": { "out": 2 },
+              "gate": { "text": "IDLE" },
+              "charge": { "text": "blocked" },
+              "done": { "text": "IDLE" }
+            },
+            "tones": { "inbox": "data", "gate": "error", "charge": "idle", "done": "idle" },
+            "arrows": [["inbox", "gate"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "f2",
-              "f3"
-            ],
-            "caption": "Payment gateway timeouts transition into retryable error states."
+            "caption": "Duplicate clicks during charging are rejected immediately by transition guard.",
+            "values": {
+              "inbox": { "text": "SUBMIT" },
+              "gate": { "text": "CHARGING" },
+              "charge": { "text": "CHARGING" },
+              "done": { "text": "blocked" }
+            },
+            "tones": { "inbox": "data", "gate": "error", "charge": "data", "done": "idle" },
+            "arrows": [["gate", "charge"]]
           },
           {
-            "at": "say7",
-            "highlight": [
-              "f2",
-              "f4"
-            ],
-            "caption": "Processing states reject duplicate submit events to prevent double charges."
+            "at": "say5",
+            "caption": "Actor supervisor retries transient timeouts safely within its retry limit.",
+            "values": {
+              "inbox": { "text": "RETRY" },
+              "gate": { "text": "RETRYABLE_ERROR" },
+              "charge": { "text": "retries" },
+              "done": { "text": "ESCALATED" }
+            },
+            "tones": { "inbox": "data", "gate": "data", "charge": "ok", "done": "idle" },
+            "arrows": [["inbox", "gate"], ["gate", "charge"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Checkout actor settles cleanly into confirmed after blocking invalid submits.",
+            "values": {
+              "inbox": { "out": 2 },
+              "gate": { "text": "blocked" },
+              "charge": { "text": "GATEWAY_OK" },
+              "done": { "out": 1 }
+            },
+            "tones": { "inbox": "ok", "gate": "ok", "charge": "ok", "done": "ok" },
+            "arrows": [["inbox", "gate"], ["gate", "charge"], ["charge", "done"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "E-Commerce Checkout Pipeline",
+        "title": "Supervised Checkout Actor Pipeline",
         "nodes": [
-          {
-            "id": "f1",
-            "label": "Address Valid",
-            "desc": "ADDRESS_VALIDATION",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "f2",
-            "label": "Payment Process",
-            "desc": "PROCESSING_PAYMENT",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "f3",
-            "label": "Gateway Token",
-            "desc": "GATEWAY_TIMEOUT",
-            "tone": "error",
-            "tappable": false
-          },
-          {
-            "id": "f4",
-            "label": "Order Complete",
-            "desc": "SUCCESS",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "f1",
-            "to": "f2",
-            "label": "VALIDATE_ADDRESS"
-          },
-          {
-            "from": "f2",
-            "to": "f3",
-            "label": "GATEWAY_TIMEOUT"
-          },
-          {
-            "from": "f2",
-            "to": "f4",
-            "label": "PAYMENT_CONFIRMED"
-          }
+          { "id": "inbox", "label": "mailbox", "tappable": true },
+          { "id": "gate", "label": "canTransition", "tappable": true },
+          { "id": "charge", "label": "CHARGING", "tappable": true },
+          { "id": "done", "label": "CONFIRMED", "tappable": true }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "f1"
-            ],
-            "caption": "The checkout machine models complete lifecycles across discrete states."
+            "caption": "Guard blocks invalid short card submissions before any charge begins.",
+            "values": {
+              "inbox": "Mailbox -> processed=6, firstTs=1700000000000",
+              "gate": "12-digit card -> blocked (guard=false)",
+              "charge": "Not entered",
+              "done": "Waiting in IDLE"
+            },
+            "tones": { "inbox": "data", "gate": "error", "charge": "idle", "done": "idle" },
+            "arrows": [["inbox", "gate"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "f2",
-              "f3"
-            ],
-            "caption": "Payment gateway timeouts transition into retryable error states."
+            "caption": "Duplicate clicks during charging are rejected immediately by transition guard.",
+            "values": {
+              "inbox": "Duplicate SUBMIT queued",
+              "gate": "CHARGING !== IDLE -> blocked",
+              "charge": "Payment in flight",
+              "done": "Zero double charge"
+            },
+            "tones": { "inbox": "data", "gate": "error", "charge": "data", "done": "idle" },
+            "arrows": [["gate", "charge"]]
           },
           {
-            "at": "say7",
-            "highlight": [
-              "f2",
-              "f4"
-            ],
-            "caption": "Processing states reject duplicate submit events to prevent double charges."
+            "at": "say5",
+            "caption": "Actor supervisor retries transient timeouts safely within its retry limit.",
+            "values": {
+              "inbox": "TIMEOUT -> RETRY",
+              "gate": "retries=1 (< 2 cap)",
+              "charge": "Re-entered CHARGING",
+              "done": "Escalates only at cap"
+            },
+            "tones": { "inbox": "data", "gate": "data", "charge": "ok", "done": "idle" },
+            "arrows": [["inbox", "gate"], ["gate", "charge"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Checkout actor settles cleanly into confirmed after blocking invalid submits.",
+            "values": {
+              "inbox": "Mailbox -> processed=6, firstTs=1700000000000",
+              "gate": "2 invalid/dup submits blocked",
+              "charge": "GATEWAY_OK received",
+              "done": "Final -> state=CONFIRMED, retries=1, blocked=2"
+            },
+            "tones": { "inbox": "ok", "gate": "ok", "charge": "ok", "done": "ok" },
+            "arrows": [["inbox", "gate"], ["gate", "charge"], ["charge", "done"]]
           }
         ]
       }

@@ -1,639 +1,597 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 50,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "Architectural Blueprint: Real-Time High-Frequency Trading Desk Topology & Micro-Frontend Boundary Contracts",
-      "codeHash": "c43816c63c1cde5a175411604294b2a7472d690fab7312d08a0cbb57157b1f37",
+      "partTitle": "Milestone 9 Trading Desk Topology & Building isTradingDeskTopologyValid()",
+      "codeHash": "50b80883053e69d8ed25f12d7c6b48095a7708926e17b4e2842435d7b726360f",
       "spec": {
         "template": "boxes",
-        "title": "Trading Desk Micro-Frontend Topology",
+        "title": "Trading Desk Topology Validator",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Host Container",
-            "text": "Host Shell",
-            "tone": "ok"
-          },
-          {
-            "id": "b2",
-            "title": "Market Data Remote",
-            "text": "WebSocket",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Order Execution Remote",
-            "text": "Statecharts",
-            "tone": "idle"
-          }
+          { "id": "remotes", "label": "remotesCount", "tappable": true },
+          { "id": "symbols", "label": "instrumentsCount", "tappable": true },
+          { "id": "single", "label": "hasSharedSingleton", "tappable": true },
+          { "id": "valid", "label": "isTradingDeskTopologyValid", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "b1"
-            ],
-            "caption": "Trading desks monitor diverse financial instruments across viewports."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "b2"
-            ],
-            "caption": "Live feeds stream high-frequency tick updates without state tearing."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "b1",
-              "b3"
-            ],
-            "caption": "Federated micro-frontends deploy autonomously within the host shell."
+            "caption": "Federated trading desk requires isolated remotes across core modules.",
+            "values": {
+              "remotes": { "text": "remotesCount >= 3" },
+              "symbols": { "text": "instrumentsCount >= 5" },
+              "single": { "text": "hasSharedSingleton === true" },
+              "valid": { "out": 1 }
+            },
+            "tones": { "remotes": "data", "symbols": "data", "single": "data", "valid": "ok" }
+          },
+          {
+            "at": "say5",
+            "caption": "Tracked instruments scale cleanly above minimum concurrent symbol floor.",
+            "values": {
+              "remotes": { "text": "Scaled Desk" },
+              "symbols": { "text": "AAPL" },
+              "single": { "text": "true" },
+              "valid": { "out": 2 }
+            },
+            "tones": { "remotes": "ok", "symbols": "ok", "single": "ok", "valid": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Missing shared React singleton immediately fails trading desk validation.",
+            "values": {
+              "remotes": { "text": "No Singleton" },
+              "symbols": { "text": "instrumentsCount" },
+              "single": { "text": "false" },
+              "valid": { "out": 5 }
+            },
+            "tones": { "remotes": "idle", "symbols": "idle", "single": "error", "valid": "error" }
+          },
+          {
+            "at": "say16",
+            "caption": "Strict boolean check rejects non-boolean truthy inputs without leakage.",
+            "values": {
+              "remotes": { "text": "NonBool 1 Trap" },
+              "symbols": { "text": "instrumentsCount" },
+              "single": { "text": "hasSharedSingleton === true" },
+              "valid": { "out": 6 }
+            },
+            "tones": { "remotes": "idle", "symbols": "idle", "single": "error", "valid": "error" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Trading Desk Micro-Frontend Topology",
+        "title": "Trading Desk Topology Validator",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Host Container",
-            "text": "Host Shell",
-            "tone": "ok"
-          },
-          {
-            "id": "b2",
-            "title": "Market Data Remote",
-            "text": "WebSocket",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Order Execution Remote",
-            "text": "Statecharts",
-            "tone": "idle"
-          }
+          { "id": "remotes", "label": "remotesCount", "tappable": true },
+          { "id": "symbols", "label": "instrumentsCount", "tappable": true },
+          { "id": "single", "label": "hasSharedSingleton", "tappable": true },
+          { "id": "valid", "label": "isTradingDeskTopologyValid", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "b1"
-            ],
-            "caption": "Trading desks monitor diverse financial instruments across viewports."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "b2"
-            ],
-            "caption": "Live feeds stream high-frequency tick updates without state tearing."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "b1",
-              "b3"
-            ],
-            "caption": "Federated micro-frontends deploy autonomously within the host shell."
+            "caption": "Federated trading desk requires isolated remotes across core modules.",
+            "values": {
+              "remotes": "3 remotes (>= 3)",
+              "symbols": "5 instruments (>= 5)",
+              "single": "true (strict === true)",
+              "valid": "Minimum Valid (3,5,true) -> true"
+            },
+            "tones": { "remotes": "data", "symbols": "data", "single": "data", "valid": "ok" }
+          },
+          {
+            "at": "say5",
+            "caption": "Tracked instruments scale cleanly above minimum concurrent symbol floor.",
+            "values": {
+              "remotes": "4 remotes",
+              "symbols": "10 instruments",
+              "single": "true",
+              "valid": "Scaled Desk (4,10,true) -> true"
+            },
+            "tones": { "remotes": "ok", "symbols": "ok", "single": "ok", "valid": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Missing shared React singleton immediately fails trading desk validation.",
+            "values": {
+              "remotes": "3 remotes",
+              "symbols": "5 instruments",
+              "single": "false (FAIL)",
+              "valid": "No Singleton (3,5,false) -> false"
+            },
+            "tones": { "remotes": "idle", "symbols": "idle", "single": "error", "valid": "error" }
+          },
+          {
+            "at": "say16",
+            "caption": "Strict boolean check rejects non-boolean truthy inputs without leakage.",
+            "values": {
+              "remotes": "3 remotes",
+              "symbols": "5 instruments",
+              "single": "1 !== true (FAIL)",
+              "valid": "NonBool 1 Trap (3,5,1) -> false"
+            },
+            "tones": { "remotes": "idle", "symbols": "idle", "single": "error", "valid": "error" }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Low-Latency Market Feed Store with useSyncExternalStore: 1,000 Ticks/Sec Ingestion with 0ms State Tearing",
-      "codeHash": "d0bd00d9880e3ec0e0ef0b4d47497663b4cd5abce3fb21498a2f35bfb27f46ab",
+      "partTitle": "Tear-Free Market Feed Engine with useSyncExternalStore (Day 46 Synthesis)",
+      "codeHash": "f1a9f6a41d6ebc0d431c8748ce78069db92025a01deb3b502743e27e1324dc9d",
       "spec": {
-        "template": "flow",
-        "title": "Low-Latency Market Store Pipeline",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "WebSocket Feed",
-            "text": "WebSocket",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "External Store",
-            "text": "useSyncExternalStore",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Memoized View",
-            "text": "Selectors",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "Tick Event"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "Snapshot Read"
-          }
-        ],
+        "template": "compare",
+        "title": "Naive Market Reader vs useSyncExternalStore",
+        "leftLabel": "Naive Feed Read",
+        "rightLabel": "useSyncExternalStore",
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "n1",
-              "n2"
-            ],
-            "caption": "The market store ingests high-frequency ticks with sync store hooks."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "n2"
-            ],
-            "caption": "The store updates internal hash maps as new market ticks arrive."
+            "at": "say3",
+            "caption": "Immutable root replacement keeps untouched symbol references completely stable.",
+            "left": {
+              "code": "quotes.AAPL = next (mutated!)",
+              "result": { "text": "AAPL" },
+              "tone": "error",
+              "checks": ["Hides root change"]
+            },
+            "right": {
+              "code": "quotes = { ...quotes, AAPL }",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["Immutable root map"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "n3"
-            ],
-            "caption": "Pre-commit validation detects snapshot mismatch to prevent a torn book."
+            "caption": "Memoized slice selector skips wasted renders on untouched symbols.",
+            "left": {
+              "code": "Re-renders MSFT on AAPL tick",
+              "result": { "text": "MSFT" },
+              "tone": "error",
+              "checks": ["Wastes frame budget"]
+            },
+            "right": {
+              "code": "memoizeSliceSelector(msft, next)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["0 wasted MSFT renders"]
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Pre-commit snapshot guard catches mid-yield ticks for zero torn frames.",
+            "left": {
+              "code": "Naive concurrent tick read",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": ["50 torn frames"]
+            },
+            "right": {
+              "code": "isSnapshotTorn + SyncLane",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["0 torn frames"]
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Concurrent market benchmark confirms zero torn frames across live ticks.",
+            "left": {
+              "code": "Unguarded external quotes",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": ["50% torn frames"]
+            },
+            "right": {
+              "code": "useMarketPriceSlice hook",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["100% tear-free integrity"]
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Low-Latency Market Store Pipeline",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "WebSocket Feed",
-            "text": "WebSocket",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "External Store",
-            "text": "useSyncExternalStore",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Memoized View",
-            "text": "Selectors",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "Tick Event"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "Snapshot Read"
-          }
-        ],
+        "template": "compare",
+        "title": "Naive Market Reader vs useSyncExternalStore",
+        "leftLabel": "Naive Feed Read",
+        "rightLabel": "useSyncExternalStore",
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "n1",
-              "n2"
-            ],
-            "caption": "The market store ingests high-frequency ticks with sync store hooks."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "n2"
-            ],
-            "caption": "The store updates internal hash maps as new market ticks arrive."
+            "at": "say3",
+            "caption": "Immutable root replacement keeps untouched symbol references completely stable.",
+            "left": {
+              "code": "quotes.AAPL = next (mutated!)",
+              "result": "Breaks Object.is detection",
+              "tone": "error",
+              "checks": ["Hides root change"]
+            },
+            "right": {
+              "code": "quotes = { ...quotes, AAPL }",
+              "result": "Final AAPL=175.00 | MSFT wasted renders=0",
+              "tone": "ok",
+              "checks": ["Immutable root map"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "n3"
-            ],
-            "caption": "Pre-commit validation detects snapshot mismatch to prevent a torn book."
+            "caption": "Memoized slice selector skips wasted renders on untouched symbols.",
+            "left": {
+              "code": "Re-renders MSFT on AAPL tick",
+              "result": "50 unnecessary renders",
+              "tone": "error",
+              "checks": ["Wastes frame budget"]
+            },
+            "right": {
+              "code": "memoizeSliceSelector(msft, next)",
+              "result": "Final AAPL=175.00 | MSFT wasted renders=0",
+              "tone": "ok",
+              "checks": ["0 wasted MSFT renders"]
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Pre-commit snapshot guard catches mid-yield ticks for zero torn frames.",
+            "left": {
+              "code": "Naive concurrent tick read",
+              "result": "naiveTears=50 contradictory frames",
+              "tone": "error",
+              "checks": ["50 torn frames"]
+            },
+            "right": {
+              "code": "isSnapshotTorn + SyncLane",
+              "result": "100-Tick Feed -> naiveTears=50 | syncTears=0 | recoveries=50",
+              "tone": "ok",
+              "checks": ["0 torn frames"]
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Concurrent market benchmark confirms zero torn frames across live ticks.",
+            "left": {
+              "code": "Unguarded external quotes",
+              "result": "naiveTears=50 out of 100",
+              "tone": "error",
+              "checks": ["50% torn frames"]
+            },
+            "right": {
+              "code": "useMarketPriceSlice hook",
+              "result": "Final AAPL=175.00 | MSFT wasted renders=0 (syncTears=0)",
+              "tone": "ok",
+              "checks": ["100% tear-free integrity"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Order Execution Statechart Engine: Strict Transition Guards, Slippage Limits & Atomic Order Lifecycle",
-      "codeHash": "87ac3f0380f789f46188276f91d10bbb96534070bde15cdd4cc9bc092883f678",
+      "partTitle": "Guarded Order Entry Statechart & Actor Mailbox (Day 47 Synthesis)",
+      "codeHash": "5638f4ecf538ca90597d74c7c6e69a00afd0eeadf016f075bbb39bd9983ecbb6",
       "spec": {
         "template": "states",
-        "title": "Order Execution State Machine",
+        "title": "Order Execution Statechart Actor",
         "states": [
-          {
-            "id": "idle",
-            "label": "Ready State",
-            "text": "IDLE",
-            "tone": "idle"
-          },
-          {
-            "id": "pending",
-            "label": "Submitting",
-            "text": "PENDING",
-            "tone": "data"
-          },
-          {
-            "id": "filled",
-            "label": "Order Filled",
-            "text": "FILLED",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "idle",
-            "to": "pending",
-            "label": "SUBMIT"
-          },
-          {
-            "from": "pending",
-            "to": "filled",
-            "label": "CONFIRM"
-          }
+          { "id": "idle", "label": "IDLE" },
+          { "id": "submitting", "label": "SUBMITTING_EXCHANGE" },
+          { "id": "partial", "label": "PARTIALLY_FILLED" },
+          { "id": "filled", "label": "FILLED" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "idle"
-            ],
-            "caption": "The order execution engine initiates in a clean ready state."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "pending"
-            ],
-            "caption": "Finite state machines prevent invalid transitions during submission."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "pending"
-            ],
-            "caption": "Repeated submit clicks are rejected while an order remains pending."
+            "caption": "Immutable FIFO actor mailbox stamps every incoming trading event cleanly.",
+            "currentState": "idle",
+            "transition": { "from": "idle", "to": "idle", "label": { "text": "enqueueActorMessage" } },
+            "tone": "data"
+          },
+          {
+            "at": "say4",
+            "caption": "Pre-trade price collar guard blocks fat-finger orders before submission.",
+            "currentState": "idle",
+            "transition": { "from": "idle", "to": "idle", "label": { "out": 2 } },
+            "tone": "error"
+          },
+          {
+            "at": "say5",
+            "caption": "Pausing in submitting state blocks duplicate trader clicks cleanly.",
+            "currentState": "submitting",
+            "transition": { "from": "idle", "to": "submitting", "label": { "out": 2 } },
+            "tone": "data"
+          },
+          {
+            "at": "say6",
+            "caption": "Exchange replies advance through partial fill cleanly into final settled state.",
+            "currentState": "filled",
+            "transition": { "from": "partial", "to": "filled", "label": { "out": 1 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Order Execution State Machine",
+        "title": "Order Execution Statechart Actor",
         "states": [
-          {
-            "id": "idle",
-            "label": "Ready State",
-            "text": "IDLE",
-            "tone": "idle"
-          },
-          {
-            "id": "pending",
-            "label": "Submitting",
-            "text": "PENDING",
-            "tone": "data"
-          },
-          {
-            "id": "filled",
-            "label": "Order Filled",
-            "text": "FILLED",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "idle",
-            "to": "pending",
-            "label": "SUBMIT"
-          },
-          {
-            "from": "pending",
-            "to": "filled",
-            "label": "CONFIRM"
-          }
+          { "id": "idle", "label": "IDLE" },
+          { "id": "submitting", "label": "SUBMITTING_EXCHANGE" },
+          { "id": "partial", "label": "PARTIALLY_FILLED" },
+          { "id": "filled", "label": "FILLED" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "idle"
-            ],
-            "caption": "The order execution engine initiates in a clean ready state."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "pending"
-            ],
-            "caption": "Finite state machines prevent invalid transitions during submission."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "pending"
-            ],
-            "caption": "Repeated submit clicks are rejected while an order remains pending."
+            "caption": "Immutable FIFO actor mailbox stamps every incoming trading event cleanly.",
+            "currentState": "idle",
+            "transition": { "from": "idle", "to": "idle", "label": "5 events stamped via enqueueActorMessage" },
+            "tone": "data"
+          },
+          {
+            "at": "say4",
+            "caption": "Pre-trade price collar guard blocks fat-finger orders before submission.",
+            "currentState": "idle",
+            "transition": { "from": "idle", "to": "idle", "label": "Guards -> fatFingerBlocked=1, duplicateBlocked=1" },
+            "tone": "error"
+          },
+          {
+            "at": "say5",
+            "caption": "Pausing in submitting state blocks duplicate trader clicks cleanly.",
+            "currentState": "submitting",
+            "transition": { "from": "idle", "to": "submitting", "label": "SUBMIT (USD 151) -> paused; dup click blocked" },
+            "tone": "data"
+          },
+          {
+            "at": "say6",
+            "caption": "Exchange replies advance through partial fill cleanly into final settled state.",
+            "currentState": "filled",
+            "transition": { "from": "partial", "to": "filled", "label": "Order Actor -> state=FILLED, filledQty=100, sawPartial=true" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Federated Micro-Frontend Module Loader: Loading Dynamic Market Depth & Portfolio Remotes with Shared Runtimes",
-      "codeHash": "17262ffebe55e8934646c6d1692fe7070eb0aaccfa9e524b21282f31424439e7",
+      "partTitle": "3-Remote Federation Shell, Event Bus & Headless HostConfig Renderer (Days 48–49)",
+      "codeHash": "353f562618fe023dfed4168a2d60037f25d9d02fd2e33ae053fb25b7cdc24fd7",
       "spec": {
-        "template": "compare",
-        "title": "Federated Micro-Frontend Isolation",
-        "left": {
-          "title": "Healthy Remotes",
-          "subtitle": "Shared Runtime",
-          "items": [
-            {
-              "label": "Market Remote",
-              "text": "Market Data",
-              "tone": "ok"
-            },
-            {
-              "label": "Order Ticket",
-              "text": "Order Ticket",
-              "tone": "ok"
-            }
-          ]
-        },
-        "right": {
-          "title": "Degraded Remote",
-          "subtitle": "Error Boundary",
-          "items": [
-            {
-              "label": "Analytics Remote",
-              "text": "Analytics",
-              "tone": "error"
-            },
-            {
-              "label": "Fallback UI",
-              "text": "Error Boundary",
-              "tone": "data"
-            }
-          ]
-        },
+        "template": "flow",
+        "title": "Federated Shell & Headless Telemetry",
+        "nodes": [
+          { "id": "single", "label": "sharedReact", "tappable": true },
+          { "id": "guard", "label": "shouldAbortRemoteLoad", "tappable": true },
+          { "id": "bus", "label": "ORDER_EXECUTED", "tappable": true },
+          { "id": "host", "label": "headlessCommits", "tappable": true }
+        ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The host orchestrates federated micro-frontend remote containers."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The host shell mounts market data and order ticket components cleanly."
+            "at": "say3",
+            "caption": "Host locks every trading remote onto one shared React singleton version.",
+            "values": {
+              "single": { "text": "18.3.1" },
+              "guard": { "text": "MarketDepthRemote" },
+              "bus": { "text": "ORDER_EXECUTED" },
+              "host": { "text": "computePropDiff" }
+            },
+            "tones": { "single": "ok", "guard": "idle", "bus": "idle", "host": "idle" },
+            "arrows": [["single", "guard"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Error boundaries catch failing remotes without crashing the host app."
+            "caption": "Timeout guard mounts healthy remotes while isolating slow news cleanly.",
+            "values": {
+              "single": { "text": "18.3.1" },
+              "guard": { "out": 1 },
+              "bus": { "text": "ORDER_EXECUTED" },
+              "host": { "text": "nodes" }
+            },
+            "tones": { "single": "ok", "guard": "ok", "bus": "idle", "host": "idle" },
+            "arrows": [["guard", "bus"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Active event bus broadcasts executed orders so risk analytics updates cleanly.",
+            "values": {
+              "single": { "text": "18.3.1" },
+              "guard": { "text": "RiskAnalyticsRemote" },
+              "bus": { "text": "riskVarUsd" },
+              "host": { "out": 2 }
+            },
+            "tones": { "single": "ok", "guard": "ok", "bus": "data", "host": "ok" },
+            "arrows": [["bus", "host"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Headless reconciler diffs virtual rows committing only the updated risk strip.",
+            "values": {
+              "single": { "text": "18.3.1" },
+              "guard": { "out": 1 },
+              "bus": { "text": "ORDER_EXECUTED" },
+              "host": { "out": 2 }
+            },
+            "tones": { "single": "ok", "guard": "ok", "bus": "ok", "host": "ok" },
+            "arrows": [["single", "guard"], ["guard", "bus"], ["bus", "host"]]
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Federated Micro-Frontend Isolation",
-        "left": {
-          "title": "Healthy Remotes",
-          "subtitle": "Shared Runtime",
-          "items": [
-            {
-              "label": "Market Remote",
-              "text": "Market Data",
-              "tone": "ok"
-            },
-            {
-              "label": "Order Ticket",
-              "text": "Order Ticket",
-              "tone": "ok"
-            }
-          ]
-        },
-        "right": {
-          "title": "Degraded Remote",
-          "subtitle": "Error Boundary",
-          "items": [
-            {
-              "label": "Analytics Remote",
-              "text": "Analytics",
-              "tone": "error"
-            },
-            {
-              "label": "Fallback UI",
-              "text": "Error Boundary",
-              "tone": "data"
-            }
-          ]
-        },
+        "template": "flow",
+        "title": "Federated Shell & Headless Telemetry",
+        "nodes": [
+          { "id": "single", "label": "sharedReact", "tappable": true },
+          { "id": "guard", "label": "shouldAbortRemoteLoad", "tappable": true },
+          { "id": "bus", "label": "ORDER_EXECUTED", "tappable": true },
+          { "id": "host", "label": "headlessCommits", "tappable": true }
+        ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The host orchestrates federated micro-frontend remote containers."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The host shell mounts market data and order ticket components cleanly."
+            "at": "say3",
+            "caption": "Host locks every trading remote onto one shared React singleton version.",
+            "values": {
+              "single": "Negotiated '18.3.1'",
+              "guard": "Checking 4 remotes",
+              "bus": "Idle",
+              "host": "3 virtual rows mounted"
+            },
+            "tones": { "single": "ok", "guard": "idle", "bus": "idle", "host": "idle" },
+            "arrows": [["single", "guard"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Error boundaries catch failing remotes without crashing the host app."
+            "caption": "Timeout guard mounts healthy remotes while isolating slow news cleanly.",
+            "values": {
+              "single": "18.3.1 locked",
+              "guard": "Singleton=18.3.1 | Mounted=3 | Isolated=NewsFeedRemote",
+              "bus": "Risk subscribed",
+              "host": "Ready for diff"
+            },
+            "tones": { "single": "ok", "guard": "ok", "bus": "idle", "host": "idle" },
+            "arrows": [["guard", "bus"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Active event bus broadcasts executed orders so risk analytics updates cleanly.",
+            "values": {
+              "single": "18.3.1",
+              "guard": "3 core remotes mounted",
+              "bus": "VaR -> USD 302.00",
+              "host": "EventBus VaR=USD 302.00 | Headless HostConfig commits=1/3 -> VaR: USD 302.00"
+            },
+            "tones": { "single": "ok", "guard": "ok", "bus": "data", "host": "ok" },
+            "arrows": [["bus", "host"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Headless reconciler diffs virtual rows committing only the updated risk strip.",
+            "values": {
+              "single": "18.3.1 singleton",
+              "guard": "Singleton=18.3.1 | Mounted=3 | Isolated=NewsFeedRemote",
+              "bus": "ORDER_EXECUTED delivered",
+              "host": "EventBus VaR=USD 302.00 | Headless HostConfig commits=1/3 -> VaR: USD 302.00"
+            },
+            "tones": { "single": "ok", "guard": "ok", "bus": "ok", "host": "ok" },
+            "arrows": [["single", "guard"], ["guard", "bus"], ["bus", "host"]]
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Production Verification Suite & Performance Audit: Certifying 0ms Tearing, Sub-5ms Render Latency & Zero Memory Leaks",
-      "codeHash": "d5a4d6a23090c63f25fd31d1802d2e398ceb23c6a616fc7b8928a3f169474563",
+      "partTitle": "Milestone 9 Production Certification & Building auditMilestone9Compliance()",
+      "codeHash": "c5471655e353b26219be7759f467a051403d9fd3e8c7cd9f1fed91f148bdd836",
       "spec": {
-        "template": "flow",
-        "title": "Milestone 9 Production Audit Pipeline",
-        "nodes": [
-          {
-            "id": "tearing",
-            "label": "Tear-Free Check",
-            "text": "State Tearing Invariant",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "latency",
-            "label": "Latency Check",
-            "text": "Render Latency Threshold",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "singleton",
-            "label": "Singleton Check",
-            "text": "React Singleton Integrity",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "grade",
-            "label": "Audit Result",
-            "text": "GRADE A+ PRODUCTION READY",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "tearing",
-            "to": "latency",
-            "label": "Frame Budget"
-          },
-          {
-            "from": "latency",
-            "to": "singleton",
-            "label": "Runtime Check"
-          },
-          {
-            "from": "singleton",
-            "to": "grade",
-            "label": "Certification"
-          }
+        "template": "boxes",
+        "title": "Milestone 9 Three-Key SLO Gate",
+        "boxes": [
+          { "id": "torn", "label": "tornFrames", "tappable": true },
+          { "id": "lat", "label": "renderLatencyMs", "tappable": true },
+          { "id": "dup", "label": "duplicateOrdersBlocked", "tappable": true },
+          { "id": "grade", "label": "grade", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "tearing"
-            ],
-            "caption": "The production audit harness validates enterprise system compliance."
-          },
-          {
             "at": "say2",
-            "highlight": [
-              "tearing",
-              "latency"
-            ],
-            "caption": "The verification suite asserts non-negotiable enterprise criteria."
+            "caption": "Zero torn frames unlocks the first strict production compliance key.",
+            "values": {
+              "torn": { "text": "tornFrames === 0" },
+              "lat": { "text": "renderLatencyMs <= 5" },
+              "dup": { "text": "duplicateOrdersBlocked === true" },
+              "grade": { "out": 2 }
+            },
+            "tones": { "torn": "ok", "lat": "ok", "dup": "ok", "grade": "ok" }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "singleton",
-              "grade"
-            ],
-            "caption": "Shared runtime singletons eliminate duplicate vendor bundle overhead."
+            "at": "say3",
+            "caption": "Exact inclusive render latency boundary passes while exceeding limit fails.",
+            "values": {
+              "torn": { "text": "tornFrames === 0" },
+              "lat": { "text": "Exact 5ms" },
+              "dup": { "text": "duplicateOrdersBlocked === true" },
+              "grade": { "out": 3 }
+            },
+            "tones": { "torn": "ok", "lat": "data", "dup": "ok", "grade": "ok" }
+          },
+          {
+            "at": "say4",
+            "caption": "Unblocked duplicate orders immediately downgrade desk status to non-compliant.",
+            "values": {
+              "torn": { "text": "tornFrames === 0" },
+              "lat": { "text": "renderLatencyMs <= 5" },
+              "dup": { "text": "Dup Unblocked" },
+              "grade": { "out": 7 }
+            },
+            "tones": { "torn": "ok", "lat": "ok", "dup": "error", "grade": "error" }
+          },
+          {
+            "at": "say17",
+            "caption": "Launch console unlocks production readiness only when all three keys pass.",
+            "values": {
+              "torn": { "text": "Torn Frame" },
+              "lat": { "text": "renderLatencyMs <= 5" },
+              "dup": { "text": "duplicateOrdersBlocked === true" },
+              "grade": { "out": 6 }
+            },
+            "tones": { "torn": "error", "lat": "ok", "dup": "ok", "grade": "error" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Milestone 9 Production Audit Pipeline",
-        "nodes": [
-          {
-            "id": "tearing",
-            "label": "Tear-Free Check",
-            "text": "State Tearing Invariant",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "latency",
-            "label": "Latency Check",
-            "text": "Render Latency Threshold",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "singleton",
-            "label": "Singleton Check",
-            "text": "React Singleton Integrity",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "grade",
-            "label": "Audit Result",
-            "text": "GRADE A+ PRODUCTION READY",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "tearing",
-            "to": "latency",
-            "label": "Frame Budget"
-          },
-          {
-            "from": "latency",
-            "to": "singleton",
-            "label": "Runtime Check"
-          },
-          {
-            "from": "singleton",
-            "to": "grade",
-            "label": "Certification"
-          }
+        "template": "boxes",
+        "title": "Milestone 9 Three-Key SLO Gate",
+        "boxes": [
+          { "id": "torn", "label": "tornFrames", "tappable": true },
+          { "id": "lat", "label": "renderLatencyMs", "tappable": true },
+          { "id": "dup", "label": "duplicateOrdersBlocked", "tappable": true },
+          { "id": "grade", "label": "grade", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "tearing"
-            ],
-            "caption": "The production audit harness validates enterprise system compliance."
-          },
-          {
             "at": "say2",
-            "highlight": [
-              "tearing",
-              "latency"
-            ],
-            "caption": "The verification suite asserts non-negotiable enterprise criteria."
+            "caption": "Zero torn frames unlocks the first strict production compliance key.",
+            "values": {
+              "torn": "tornFrames = 0 (PASS)",
+              "lat": "renderLatencyMs = 3.2 (PASS)",
+              "dup": "duplicateOrdersBlocked = true (PASS)",
+              "grade": "PinIT Desk (0,3.2,true) -> GRADE A+ PRODUCTION READY (compliant=true)"
+            },
+            "tones": { "torn": "ok", "lat": "ok", "dup": "ok", "grade": "ok" }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "singleton",
-              "grade"
-            ],
-            "caption": "Shared runtime singletons eliminate duplicate vendor bundle overhead."
+            "at": "say3",
+            "caption": "Exact inclusive render latency boundary passes while exceeding limit fails.",
+            "values": {
+              "torn": "tornFrames = 0 (PASS)",
+              "lat": "renderLatencyMs = 5 (PASS)",
+              "dup": "duplicateOrdersBlocked = true (PASS)",
+              "grade": "Exact 5ms (0,5,true) -> GRADE A+ PRODUCTION READY (compliant=true)"
+            },
+            "tones": { "torn": "ok", "lat": "data", "dup": "ok", "grade": "ok" }
+          },
+          {
+            "at": "say4",
+            "caption": "Unblocked duplicate orders immediately downgrade desk status to non-compliant.",
+            "values": {
+              "torn": "tornFrames = 0 (PASS)",
+              "lat": "renderLatencyMs = 3.2 (PASS)",
+              "dup": "duplicateOrdersBlocked = false (FAIL)",
+              "grade": "Dup Unblocked (0,3.2,false) -> NON-COMPLIANT (compliant=false)"
+            },
+            "tones": { "torn": "ok", "lat": "ok", "dup": "error", "grade": "error" }
+          },
+          {
+            "at": "say17",
+            "caption": "Launch console unlocks production readiness only when all three keys pass.",
+            "values": {
+              "torn": "tornFrames = 1 (FAIL)",
+              "lat": "renderLatencyMs = 3.2 (PASS)",
+              "dup": "duplicateOrdersBlocked = true (PASS)",
+              "grade": "Torn Frame (1,3.2,true) -> NON-COMPLIANT (compliant=false)"
+            },
+            "tones": { "torn": "error", "lat": "ok", "dup": "ok", "grade": "error" }
           }
         ]
       }

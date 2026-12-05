@@ -2,1389 +2,606 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 11,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Boolean Short-Circuit Evaluation (&&) & The Falsy Zero Hazard in JSX",
-      "codeHash": "2f17d961ebf9bcee6dcb2e8ac14e8e6df8b85ea6cc6a478cc697591774225b5b",
+      "partIndex": 0,
+      "partTitle": "Choosing Between Two UI Branches with Ternary (? :)",
+      "codeHash": "952b0cf8df1ac9493ce75f1b2acc29408898d732c5c5ba434e4111d7c5370f29",
       "spec": {
-        "template": "boxes",
-        "title": "Falsy Zero Value Evaluation and Guarded Branching",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Falsy Zero",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "count",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Badge",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "boolean",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "Ternary Operator Choosing Empty vs Active JSX Branch",
+        "nodes": [
+          { "id": "jobs", "label": "jobs", "tappable": true },
+          { "id": "text", "label": "text", "tappable": true },
+          { "id": "renderStatusMessage", "label": "renderStatusMessage", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Conditional rendering adapts dynamic user interfaces to state changes.",
+            "at": "say3",
+            "caption": "Compare curly brace expressions cleanly against statement blocks.",
             "values": {
-              "b1": {
-                "text": "Falsy Zero"
-              },
-              "b2": {
-                "text": "count"
-              },
-              "b3": {
-                "text": "Badge"
-              },
-              "b4": {
-                "text": "boolean"
-              }
+              "jobs": { "text": "jobs.length === 0" },
+              "text": { "text": "ternary" },
+              "renderStatusMessage": { "var": "renderStatusMessage", "line": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "jobs": "data", "text": "data", "renderStatusMessage": "idle" },
+            "arrows": [["jobs", "text"]]
           },
           {
-            "at": "say2",
-            "caption": "Short circuit evaluation executes under the ECMAScript specification.",
+            "at": "say5",
+            "caption": "Select paragraph message inside StatusMessage ternary branch cleanly.",
             "values": {
-              "b1": {
-                "text": "Falsy Zero"
-              },
-              "b2": {
-                "text": "count"
-              },
-              "b3": {
-                "text": "Badge"
-              },
-              "b4": {
-                "text": "boolean"
-              }
+              "jobs": { "text": "[]" },
+              "text": { "var": "text", "line": 2 },
+              "renderStatusMessage": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "data"
-            }
+            "tones": { "jobs": "data", "text": "ok", "renderStatusMessage": "ok" },
+            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
           },
+          {
+            "at": "say9",
+            "caption": "Verify empty onboarding prompt and populated plural array prints cleanly.",
+            "values": {
+              "jobs": { "text": "[{}, {}]" },
+              "text": { "out": 2 },
+              "renderStatusMessage": { "out": 3 }
+            },
+            "tones": { "jobs": "ok", "text": "ok", "renderStatusMessage": "ok" },
+            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+          },
+          {
+            "at": "say13",
+            "caption": "Check array length cleanly across empty and active job records.",
+            "values": {
+              "jobs": { "text": "unknown[]" },
+              "text": { "out": 4 },
+              "renderStatusMessage": { "out": 4 }
+            },
+            "tones": { "jobs": "data", "text": "ok", "renderStatusMessage": "ok" },
+            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+          }
+        ]
+      },
+      "filled": {
+        "template": "flow",
+        "title": "Ternary Operator Choosing Empty vs Active JSX Branch",
+        "nodes": [
+          { "id": "jobs", "label": "jobs", "tappable": true },
+          { "id": "text", "label": "text", "tappable": true },
+          { "id": "renderStatusMessage", "label": "renderStatusMessage", "tappable": true }
+        ],
+        "steps": [
           {
             "at": "say3",
-            "caption": "Notification badges evaluate unread count before mounting.",
+            "caption": "Compare curly brace expressions cleanly against statement blocks.",
             "values": {
-              "b1": {
-                "text": "Falsy Zero"
-              },
-              "b2": {
-                "text": "count"
-              },
-              "b3": {
-                "text": "Badge"
-              },
-              "b4": {
-                "text": "boolean"
-              }
+              "jobs": "jobs.length === 0 ? A : B",
+              "text": "Ternary expression returns 1 value for JSX {}",
+              "renderStatusMessage": "function renderStatusMessage({ jobs })"
             },
-            "tones": {
-              "b1": "error",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
+            "tones": { "jobs": "data", "text": "data", "renderStatusMessage": "idle" },
+            "arrows": [["jobs", "text"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Select paragraph message inside StatusMessage ternary branch cleanly.",
+            "values": {
+              "jobs": "jobs = [] (length 0)",
+              "text": "'No jobs yet. Add your first one!'",
+              "renderStatusMessage": "<p>No jobs yet. Add your first one!</p>"
+            },
+            "tones": { "jobs": "data", "text": "ok", "renderStatusMessage": "ok" },
+            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Verify empty onboarding prompt and populated plural array prints cleanly.",
+            "values": {
+              "jobs": "[{}, {}] and [{}, {}, {}]",
+              "text": "'You have 2 jobs'",
+              "renderStatusMessage": "<p>You have 3 jobs</p>"
+            },
+            "tones": { "jobs": "ok", "text": "ok", "renderStatusMessage": "ok" },
+            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+          },
+          {
+            "at": "say13",
+            "caption": "Check array length cleanly across empty and active job records.",
+            "values": {
+              "jobs": "{ jobs: unknown[] } accepts any job items",
+              "text": "'You have 4 jobs'",
+              "renderStatusMessage": "<p>You have 4 jobs</p>"
+            },
+            "tones": { "jobs": "data", "text": "ok", "renderStatusMessage": "ok" },
+            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 1,
+      "partTitle": "Returning null to Hide Elements & Building OfferBadge",
+      "codeHash": "774eaf5de49578a2b1a8b4c30fc0ce6a9f892e6a014a60b0ecc846dd22b1e9f4",
+      "spec": {
+        "template": "compare",
+        "title": "Implicit Empty Values vs Explicit null Hide Contract",
+        "leftLabel": "Accidental Returns (Quotes / undefined)",
+        "rightLabel": "Clean React Hide (Explicit null)",
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Return JavaScript keyword null to skip creating empty tag.",
+            "left": {
+              "code": "return <span></span>;",
+              "result": { "text": "empty" },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "return null;",
+              "result": { "var": "appliedResult", "line": 7 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Deterministic language mechanics govern JavaScript bytecode execution.",
-            "values": {
-              "b1": {
-                "text": "Falsy Zero"
-              },
-              "b2": {
-                "text": "count"
-              },
-              "b3": {
-                "text": "Badge"
-              },
-              "b4": {
-                "text": "boolean"
-              }
+            "at": "say5",
+            "caption": "Avoid literal string word inside quotes instead of hiding badge.",
+            "left": {
+              "code": "return 'null';",
+              "result": { "text": "literal word" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "if (status !== 'offer') return null;",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Compare direct null equality checks against visible span badge HTML.",
+            "left": {
+              "code": "OfferBadge({ status: 'applied' })",
+              "result": { "out": 3 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "OfferBadge({ status: 'offer' })",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Enforce strict lowercase status string matching on every badge.",
+            "left": {
+              "code": "status: 'Offer '",
+              "result": { "out": 4 },
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "status === 'offer'",
+              "result": { "var": "offerResult", "line": 6 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Falsy Zero Value Evaluation and Guarded Branching",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Falsy Zero",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "count",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Badge",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "boolean",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Implicit Empty Values vs Explicit null Hide Contract",
+        "leftLabel": "Accidental Returns (Quotes / undefined)",
+        "rightLabel": "Clean React Hide (Explicit null)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Conditional rendering adapts dynamic user interfaces to state changes.",
-            "values": {
-              "b1": {
-                "text": "Falsy Zero"
-              },
-              "b2": {
-                "text": "count"
-              },
-              "b3": {
-                "text": "Badge"
-              },
-              "b4": {
-                "text": "boolean"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Short circuit evaluation executes under the ECMAScript specification.",
-            "values": {
-              "b1": {
-                "text": "Falsy Zero"
-              },
-              "b2": {
-                "text": "count"
-              },
-              "b3": {
-                "text": "Badge"
-              },
-              "b4": {
-                "text": "boolean"
-              }
+            "caption": "Return JavaScript keyword null to skip creating empty tag.",
+            "left": {
+              "code": "return <span></span>;",
+              "result": "Creates unwanted extra empty DOM element",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "data"
+            "right": {
+              "code": "return null;",
+              "result": "Zero DOM nodes inserted into card slot",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say3",
-            "caption": "Notification badges evaluate unread count before mounting.",
-            "values": {
-              "b1": {
-                "text": "Falsy Zero"
-              },
-              "b2": {
-                "text": "count"
-              },
-              "b3": {
-                "text": "Badge"
-              },
-              "b4": {
-                "text": "boolean"
-              }
+            "at": "say5",
+            "caption": "Avoid literal string word inside quotes instead of hiding badge.",
+            "left": {
+              "code": "return 'null';",
+              "result": "Prints literal text 'null' beside every card!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "error",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
+            "right": {
+              "code": "if (status !== 'offer') return null;",
+              "result": "Applied === null? true (hides cleanly)",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Deterministic language mechanics govern JavaScript bytecode execution.",
-            "values": {
-              "b1": {
-                "text": "Falsy Zero"
-              },
-              "b2": {
-                "text": "count"
-              },
-              "b3": {
-                "text": "Badge"
-              },
-              "b4": {
-                "text": "boolean"
-              }
+            "at": "say8",
+            "caption": "Compare direct null equality checks against visible span badge HTML.",
+            "left": {
+              "code": "OfferBadge({ status: 'applied' })",
+              "result": "Direct === null passes cleanly (Interview === null? true)",
+              "tone": "data",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "OfferBadge({ status: 'offer' })",
+              "result": "<span class=\"badge-offer\">Offer!</span>",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Enforce strict lowercase status string matching on every badge.",
+            "left": {
+              "code": "status: 'Offer '",
+              "result": "Strict === 'offer' returns null (case mismatch)",
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "status === 'offer'",
+              "result": "Uniform lowercase 'offer' renders Offer! badge",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Ternary Operators vs Multi-Branch Layout Switch Engines & Null Returns",
-      "codeHash": "6a2c7746bfb0287b1ae39d372b2d7eedc31b7dea68b2e2bc714da3bc82ed50c8",
+      "partIndex": 2,
+      "partTitle": "Logical AND (&&) and Avoiding the Falsy Zero (0) Bug",
+      "codeHash": "72a120692dea8fb99d2e4a5572808d19129d15c2bd357ade685e0b6015fa0daa",
       "spec": {
-        "template": "flow",
-        "title": "View Router State Table Dispatch Execution",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "ternary",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "dispatch table",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Record",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "exhaustive",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Boolean Guard vs Raw Numeric Short-Circuit (&&)",
+        "boxes": [
+          { "id": "count", "label": "count", "tappable": true },
+          { "id": "buggyBanner", "label": "buggyBanner", "tappable": true },
+          { "id": "safeBanner", "label": "safeBanner", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Unary conditional displays toggle components between presence and absence.",
-            "values": {
-              "n1": {
-                "text": "ternary"
-              },
-              "n2": {
-                "text": "dispatch table"
-              },
-              "n3": {
-                "text": "Record"
-              },
-              "n4": {
-                "text": "exhaustive"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Application complexity scales when components navigate multiple states.",
-            "values": {
-              "n1": {
-                "text": "ternary"
-              },
-              "n2": {
-                "text": "dispatch table"
-              },
-              "n3": {
-                "text": "Record"
-              },
-              "n4": {
-                "text": "exhaustive"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Declarative record tables dispatch matching branches cleanly.",
-            "values": {
-              "n1": {
-                "text": "ternary"
-              },
-              "n2": {
-                "text": "dispatch table"
-              },
-              "n3": {
-                "text": "Record"
-              },
-              "n4": {
-                "text": "exhaustive"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
             "at": "say4",
-            "caption": "Multi branch dispatch patterns deliver network bandwidth savings.",
+            "caption": "Spot empty interviews array handing falsy number straight to React.",
             "values": {
-              "n1": {
-                "text": "ternary"
-              },
-              "n2": {
-                "text": "dispatch table"
-              },
-              "n3": {
-                "text": "Record"
-              },
-              "n4": {
-                "text": "exhaustive"
-              }
+              "count": { "text": "0" },
+              "buggyBanner": { "var": "buggyBanner", "line": 8 },
+              "safeBanner": { "text": "invisible" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "count": "data", "buggyBanner": "error", "safeBanner": "idle" }
+          },
+          {
+            "at": "say7",
+            "caption": "Coerce left operand into strict true or false boolean condition.",
+            "values": {
+              "count": { "text": "count > 0" },
+              "buggyBanner": { "text": "Boolean" },
+              "safeBanner": { "var": "safeBanner", "line": 12 }
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "count": "data", "buggyBanner": "idle", "safeBanner": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Confirm buggy count output emits while safe guard stays invisible.",
+            "values": {
+              "count": { "text": "count = 3" },
+              "buggyBanner": { "out": 1 },
+              "safeBanner": { "out": 2 }
+            },
+            "tones": { "count": "ok", "buggyBanner": "error", "safeBanner": "ok" }
+          },
+          {
+            "at": "say12",
+            "caption": "Guard string presence cleanly before painting empty note blocks.",
+            "values": {
+              "count": { "text": "noteText" },
+              "buggyBanner": { "out": 1 },
+              "safeBanner": { "out": 3 }
+            },
+            "tones": { "count": "data", "buggyBanner": "error", "safeBanner": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "View Router State Table Dispatch Execution",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "ternary",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "dispatch table",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Record",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "exhaustive",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Boolean Guard vs Raw Numeric Short-Circuit (&&)",
+        "boxes": [
+          { "id": "count", "label": "count", "tappable": true },
+          { "id": "buggyBanner", "label": "buggyBanner", "tappable": true },
+          { "id": "safeBanner", "label": "safeBanner", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Unary conditional displays toggle components between presence and absence.",
-            "values": {
-              "n1": {
-                "text": "ternary"
-              },
-              "n2": {
-                "text": "dispatch table"
-              },
-              "n3": {
-                "text": "Record"
-              },
-              "n4": {
-                "text": "exhaustive"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Application complexity scales when components navigate multiple states.",
-            "values": {
-              "n1": {
-                "text": "ternary"
-              },
-              "n2": {
-                "text": "dispatch table"
-              },
-              "n3": {
-                "text": "Record"
-              },
-              "n4": {
-                "text": "exhaustive"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Declarative record tables dispatch matching branches cleanly.",
-            "values": {
-              "n1": {
-                "text": "ternary"
-              },
-              "n2": {
-                "text": "dispatch table"
-              },
-              "n3": {
-                "text": "Record"
-              },
-              "n4": {
-                "text": "exhaustive"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
             "at": "say4",
-            "caption": "Multi branch dispatch patterns deliver network bandwidth savings.",
+            "caption": "Spot empty interviews array handing falsy number straight to React.",
             "values": {
-              "n1": {
-                "text": "ternary"
-              },
-              "n2": {
-                "text": "dispatch table"
-              },
-              "n3": {
-                "text": "Record"
-              },
-              "n4": {
-                "text": "exhaustive"
-              }
+              "count": "count = 0 (empty interviews)",
+              "buggyBanner": "0 && '<p>...' returns 0 -> prints stray '0'",
+              "safeBanner": "(waiting for > 0 guard)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "count": "data", "buggyBanner": "error", "safeBanner": "idle" }
+          },
+          {
+            "at": "say7",
+            "caption": "Coerce left operand into strict true or false boolean condition.",
+            "values": {
+              "count": "0 > 0 === false",
+              "buggyBanner": "Raw count && passes 0 directly to JSX",
+              "safeBanner": "false && '<p>...' -> React renders nothing"
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "count": "data", "buggyBanner": "idle", "safeBanner": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Confirm buggy count output emits while safe guard stays invisible.",
+            "values": {
+              "count": "Tested at count = 0 and count = 3",
+              "buggyBanner": "Buggy (0): \"0\"",
+              "safeBanner": "Safe  (0): \"\""
+            },
+            "tones": { "count": "ok", "buggyBanner": "error", "safeBanner": "ok" }
+          },
+          {
+            "at": "say12",
+            "caption": "Guard string presence cleanly before painting empty note blocks.",
+            "values": {
+              "count": "noteText.trim().length > 0",
+              "buggyBanner": "noteText.length && ... flashes '0' on empty",
+              "safeBanner": "Safe  (3): <p>3 interviews</p>"
+            },
+            "tones": { "count": "data", "buggyBanner": "error", "safeBanner": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Early Return Guard Clauses & Component Boundary Pruning",
-      "codeHash": "3dffc07be9a68e1ae309204799aa861bdfff4b9063feb7c154ead005993f9f4d",
+      "partIndex": 3,
+      "partTitle": "Keeping Code Flat with Early Return Guard Clauses",
+      "codeHash": "61c015f693f3d436835da4fbc887c841f804ef2ed3a994b14279e5bdf8a4bc05",
       "spec": {
-        "template": "boxes",
-        "title": "Early Return Guard Clause Lifecycle Tree",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "early return",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "guard clauses",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "hooks",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Fiber",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Top-Down Early Return Guard Funnel",
+        "states": [
+          { "id": "enter", "label": "Component Entry" },
+          { "id": "hint", "label": "Missing Prompt" },
+          { "id": "hidden", "label": "Archived Null" },
+          { "id": "card", "label": "Active Detail Card" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Validating prerequisites occurs before rendering primary domain content.",
-            "values": {
-              "b1": {
-                "text": "early return"
-              },
-              "b2": {
-                "text": "guard clauses"
-              },
-              "b3": {
-                "text": "hooks"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Early return guard clauses inspect prerequisites at top level.",
-            "values": {
-              "b1": {
-                "text": "early return"
-              },
-              "b2": {
-                "text": "guard clauses"
-              },
-              "b3": {
-                "text": "hooks"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Guard clauses flatten indentation and prevent catastrophic nesting.",
-            "values": {
-              "b1": {
-                "text": "early return"
-              },
-              "b2": {
-                "text": "guard clauses"
-              },
-              "b3": {
-                "text": "hooks"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
+            "caption": "Place guard lines for special edge cases before main component.",
+            "currentState": "enter",
+            "transition": {
+              "from": "enter",
+              "to": "hint",
+              "label": { "var": "renderJobDetails", "line": 1 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tone": "data"
           },
           {
-            "at": "say4",
-            "caption": "Hook execution order invariants maintain internal fiber linked lists.",
-            "values": {
-              "b1": {
-                "text": "early return"
-              },
-              "b2": {
-                "text": "guard clauses"
-              },
-              "b3": {
-                "text": "hooks"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
+            "at": "say5",
+            "caption": "Check missing job before archived to avoid null crash.",
+            "currentState": "hidden",
+            "transition": {
+              "from": "enter",
+              "to": "hidden",
+              "label": { "var": "archivedOut", "line": 12 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tone": "ok"
+          },
+          {
+            "at": "say8",
+            "caption": "Inspect console outputs for null hint and active role card.",
+            "currentState": "card",
+            "transition": {
+              "from": "enter",
+              "to": "card",
+              "label": { "out": 3 }
+            },
+            "tone": "ok"
+          },
+          {
+            "at": "say10",
+            "caption": "Keep shared missing prompt guard clean inside child component.",
+            "currentState": "hint",
+            "transition": {
+              "from": "enter",
+              "to": "hint",
+              "label": { "out": 1 }
+            },
+            "tone": "data"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Early Return Guard Clause Lifecycle Tree",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "early return",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "guard clauses",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "hooks",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Fiber",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Top-Down Early Return Guard Funnel",
+        "states": [
+          { "id": "enter", "label": "Component Entry" },
+          { "id": "hint", "label": "Missing Prompt" },
+          { "id": "hidden", "label": "Archived Null" },
+          { "id": "card", "label": "Active Detail Card" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Validating prerequisites occurs before rendering primary domain content.",
-            "values": {
-              "b1": {
-                "text": "early return"
-              },
-              "b2": {
-                "text": "guard clauses"
-              },
-              "b3": {
-                "text": "hooks"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Early return guard clauses inspect prerequisites at top level.",
-            "values": {
-              "b1": {
-                "text": "early return"
-              },
-              "b2": {
-                "text": "guard clauses"
-              },
-              "b3": {
-                "text": "hooks"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Guard clauses flatten indentation and prevent catastrophic nesting.",
-            "values": {
-              "b1": {
-                "text": "early return"
-              },
-              "b2": {
-                "text": "guard clauses"
-              },
-              "b3": {
-                "text": "hooks"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
+            "caption": "Place guard lines for special edge cases before main component.",
+            "currentState": "enter",
+            "transition": {
+              "from": "enter",
+              "to": "hint",
+              "label": "if (!job) & if (job.archived) sit cleanly at top"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tone": "data"
           },
           {
-            "at": "say4",
-            "caption": "Hook execution order invariants maintain internal fiber linked lists.",
-            "values": {
-              "b1": {
-                "text": "early return"
-              },
-              "b2": {
-                "text": "guard clauses"
-              },
-              "b3": {
-                "text": "hooks"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
+            "at": "say5",
+            "caption": "Check missing job before archived to avoid null crash.",
+            "currentState": "hidden",
+            "transition": {
+              "from": "enter",
+              "to": "hidden",
+              "label": "Archived role returns explicit null safely"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tone": "ok"
+          },
+          {
+            "at": "say8",
+            "caption": "Inspect console outputs for null hint and active role card.",
+            "currentState": "card",
+            "transition": {
+              "from": "enter",
+              "to": "card",
+              "label": "<section><h3>Frontend</h3><p>Vercel</p></section>"
+            },
+            "tone": "ok"
+          },
+          {
+            "at": "say10",
+            "caption": "Keep shared missing prompt guard clean inside child component.",
+            "currentState": "hint",
+            "transition": {
+              "from": "enter",
+              "to": "hint",
+              "label": "Missing: <p>Select a job</p> across all callers"
+            },
+            "tone": "data"
           }
         ]
       }
     },
     {
-      "partTitle": "Element Identity Preservation vs Destructive Remounting Across Conditional Branches",
-      "codeHash": "c249851f83b013764d6517c7073937f63f5d5a9852aebdf9e3b730bec9619636",
+      "partIndex": 4,
+      "partTitle": "Handling 3+ Stages Cleanly with a Lookup Object",
+      "codeHash": "d832703a1fa1bc994120787ee82ae6b3905d1309d242ad621f5fb8ea2d8f824b",
       "spec": {
         "template": "flow",
-        "title": "Fiber Reconciliation Identity Without and With Keys",
+        "title": "Dictionary Lookup Table (STAGE_STYLES) with Fallback",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "identity",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "local state",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "keys",
-            "tappable": false
-          }
+          { "id": "status", "label": "status", "tappable": true },
+          { "id": "STAGE_STYLES", "label": "STAGE_STYLES", "tappable": true },
+          { "id": "stage", "label": "stage", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Reconcilers manage component state across dynamic interface views.",
-            "values": {
-              "n1": {
-                "text": "identity"
-              },
-              "n2": {
-                "text": "Fiber"
-              },
-              "n3": {
-                "text": "local state"
-              },
-              "n4": {
-                "text": "keys"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Swapping different component types unmounts and discards subtrees.",
+            "caption": "Replace painful nested ternaries across multiple job stages cleanly.",
             "values": {
-              "n1": {
-                "text": "identity"
-              },
-              "n2": {
-                "text": "Fiber"
-              },
-              "n3": {
-                "text": "local state"
-              },
-              "n4": {
-                "text": "keys"
-              }
+              "status": { "text": "applied" },
+              "STAGE_STYLES": { "var": "STAGE_STYLES", "line": 1 },
+              "stage": { "text": "" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "status": "data", "STAGE_STYLES": "data", "stage": "idle" },
+            "arrows": [["status", "STAGE_STYLES"]]
           },
           {
-            "at": "say3",
-            "caption": "Identical component types preserve internal state across branches.",
+            "at": "say5",
+            "caption": "Pair dictionary lookup with fallback for unexpected status keys.",
             "values": {
-              "n1": {
-                "text": "identity"
-              },
-              "n2": {
-                "text": "Fiber"
-              },
-              "n3": {
-                "text": "local state"
-              },
-              "n4": {
-                "text": "keys"
-              }
+              "status": { "text": "draft" },
+              "STAGE_STYLES": { "var": "stage", "line": 9 },
+              "stage": { "out": 4 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "status": "data", "STAGE_STYLES": "ok", "stage": "ok" },
+            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
           },
           {
-            "at": "say4",
-            "caption": "Uncontrolled form inputs risk leaking state across entity switches.",
+            "at": "say6",
+            "caption": "Output distinct badge markup across applied, interview, offer, and draft.",
             "values": {
-              "n1": {
-                "text": "identity"
-              },
-              "n2": {
-                "text": "Fiber"
-              },
-              "n3": {
-                "text": "local state"
-              },
-              "n4": {
-                "text": "keys"
-              }
+              "status": { "text": "offer" },
+              "STAGE_STYLES": { "out": 2 },
+              "stage": { "out": 3 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "status": "ok", "STAGE_STYLES": "ok", "stage": "ok" },
+            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Protect lookup with default fallback so undefined never crashes.",
+            "values": {
+              "status": { "text": "unknown" },
+              "STAGE_STYLES": { "var": "stage", "line": 9 },
+              "stage": { "out": 4 }
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "status": "idle", "STAGE_STYLES": "ok", "stage": "ok" },
+            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Fiber Reconciliation Identity Without and With Keys",
+        "title": "Dictionary Lookup Table (STAGE_STYLES) with Fallback",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "identity",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "local state",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "keys",
-            "tappable": false
-          }
+          { "id": "status", "label": "status", "tappable": true },
+          { "id": "STAGE_STYLES", "label": "STAGE_STYLES", "tappable": true },
+          { "id": "stage", "label": "stage", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Reconcilers manage component state across dynamic interface views.",
-            "values": {
-              "n1": {
-                "text": "identity"
-              },
-              "n2": {
-                "text": "Fiber"
-              },
-              "n3": {
-                "text": "local state"
-              },
-              "n4": {
-                "text": "keys"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Swapping different component types unmounts and discards subtrees.",
+            "caption": "Replace painful nested ternaries across multiple job stages cleanly.",
             "values": {
-              "n1": {
-                "text": "identity"
-              },
-              "n2": {
-                "text": "Fiber"
-              },
-              "n3": {
-                "text": "local state"
-              },
-              "n4": {
-                "text": "keys"
-              }
+              "status": "status = 'applied' | 'interview' | 'offer' | 'rejected'",
+              "STAGE_STYLES": "1 dictionary holds label + className per stage",
+              "stage": "(resolved in 1 line)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "status": "data", "STAGE_STYLES": "data", "stage": "idle" },
+            "arrows": [["status", "STAGE_STYLES"]]
           },
           {
-            "at": "say3",
-            "caption": "Identical component types preserve internal state across branches.",
+            "at": "say5",
+            "caption": "Pair dictionary lookup with fallback for unexpected status keys.",
             "values": {
-              "n1": {
-                "text": "identity"
-              },
-              "n2": {
-                "text": "Fiber"
-              },
-              "n3": {
-                "text": "local state"
-              },
-              "n4": {
-                "text": "keys"
-              }
+              "status": "status = 'draft' (unlisted)",
+              "STAGE_STYLES": "STAGE_STYLES['draft'] is undefined -> ?? fallback",
+              "stage": "<span class=\"badge-slate\">Saved</span>"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "status": "data", "STAGE_STYLES": "ok", "stage": "ok" },
+            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
           },
           {
-            "at": "say4",
-            "caption": "Uncontrolled form inputs risk leaking state across entity switches.",
+            "at": "say6",
+            "caption": "Output distinct badge markup across applied, interview, offer, and draft.",
             "values": {
-              "n1": {
-                "text": "identity"
-              },
-              "n2": {
-                "text": "Fiber"
-              },
-              "n3": {
-                "text": "local state"
-              },
-              "n4": {
-                "text": "keys"
-              }
+              "status": "Single <span> renders every matched tone",
+              "STAGE_STYLES": "<span class=\"badge-amber\">Interview</span>",
+              "stage": "<span class=\"badge-green\">Offer!</span>"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Error Fallbacks, Empty Collection Placeholders & Loading Skeleton Topologies",
-      "codeHash": "b1c9e9583c5dfeb0cd92d365bee61eda0a847d155e14c96cbedc984bb61e1b9f",
-      "spec": {
-        "template": "boxes",
-        "title": "Four State Asynchronous UI Topology Pipeline",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Skeleton",
-            "tappable": false
+            "tones": { "status": "ok", "STAGE_STYLES": "ok", "stage": "ok" },
+            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
           },
           {
-            "id": "b2",
-            "label": "fallback",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "error boundary",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "layout",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Asynchronous network operations trigger conditional UI branching.",
+            "at": "say9",
+            "caption": "Protect lookup with default fallback so undefined never crashes.",
             "values": {
-              "b1": {
-                "text": "Skeleton"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "error boundary"
-              },
-              "b4": {
-                "text": "layout"
-              }
+              "status": "Unexpected status passed at runtime",
+              "STAGE_STYLES": "?? default ensures stage is never undefined",
+              "stage": "<span class=\"badge-slate\">Saved</span>"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Loading states replace centered spinning wheels with structured views.",
-            "values": {
-              "b1": {
-                "text": "Skeleton"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "error boundary"
-              },
-              "b4": {
-                "text": "layout"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Empty collection states display helpful guidance when records are absent.",
-            "values": {
-              "b1": {
-                "text": "Skeleton"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "error boundary"
-              },
-              "b4": {
-                "text": "layout"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Error states provide recovery actions when microservices fail.",
-            "values": {
-              "b1": {
-                "text": "Skeleton"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "error boundary"
-              },
-              "b4": {
-                "text": "layout"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "error",
-              "b4": "ok"
-            }
-          }
-        ]
-      },
-      "filled": {
-        "template": "boxes",
-        "title": "Four State Asynchronous UI Topology Pipeline",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Skeleton",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "fallback",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "error boundary",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "layout",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Asynchronous network operations trigger conditional UI branching.",
-            "values": {
-              "b1": {
-                "text": "Skeleton"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "error boundary"
-              },
-              "b4": {
-                "text": "layout"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Loading states replace centered spinning wheels with structured views.",
-            "values": {
-              "b1": {
-                "text": "Skeleton"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "error boundary"
-              },
-              "b4": {
-                "text": "layout"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Empty collection states display helpful guidance when records are absent.",
-            "values": {
-              "b1": {
-                "text": "Skeleton"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "error boundary"
-              },
-              "b4": {
-                "text": "layout"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Error states provide recovery actions when microservices fail.",
-            "values": {
-              "b1": {
-                "text": "Skeleton"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "error boundary"
-              },
-              "b4": {
-                "text": "layout"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "error",
-              "b4": "ok"
-            }
+            "tones": { "status": "idle", "STAGE_STYLES": "ok", "stage": "ok" },
+            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
           }
         ]
       }

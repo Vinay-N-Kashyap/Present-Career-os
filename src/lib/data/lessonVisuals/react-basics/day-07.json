@@ -2,1326 +2,635 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 7,
-  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
-  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "Module Resolution Paradigms: ECMAScript Modules (ESM) Static Analysis vs CommonJS (CJS) Runtime Execution",
-      "codeHash": "55dc76eec4fbd9e3f40f4b989f9e5cedb4d679e40e9d43cd4c54a3a38156d174",
-      "spec": {
-        "template": "compare",
-        "title": "CommonJS Runtime Execution vs ES Module Static Analysis",
-        "rows": [
-          {
-            "id": "r1",
-            "label": "CommonJS",
-            "tappable": false
-          },
-          {
-            "id": "r2",
-            "label": "ECMAScript Modules",
-            "tappable": false
-          },
-          {
-            "id": "r3",
-            "label": "Top-Level Await",
-            "tappable": false
-          },
-          {
-            "id": "r4",
-            "label": "Resolution",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "CommonJS executes synchronously at runtime using dynamic require calls.",
-            "values": {
-              "r1": {
-                "text": "CommonJS"
-              },
-              "r2": {
-                "text": "ECMAScript Modules"
-              },
-              "r3": {
-                "text": "Top-Level Await"
-              },
-              "r4": {
-                "text": "Resolution"
-              }
-            },
-            "tones": {
-              "r1": "error",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "ECMAScript modules parse and instantiate exports before code evaluates.",
-            "values": {
-              "r1": {
-                "text": "CommonJS"
-              },
-              "r2": {
-                "text": "ECMAScript Modules"
-              },
-              "r3": {
-                "text": "Top-Level Await"
-              },
-              "r4": {
-                "text": "Resolution"
-              }
-            },
-            "tones": {
-              "r1": "error",
-              "r2": "data",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say5",
-            "caption": "Static export declarations must reside strictly at top level scopes.",
-            "values": {
-              "r1": {
-                "text": "CommonJS"
-              },
-              "r2": {
-                "text": "ECMAScript Modules"
-              },
-              "r3": {
-                "text": "Top-Level Await"
-              },
-              "r4": {
-                "text": "Resolution"
-              }
-            },
-            "tones": {
-              "r1": "idle",
-              "r2": "data",
-              "r3": "idle",
-              "r4": "data"
-            }
-          },
-          {
-            "at": "say6",
-            "caption": "Modern modules support top level await without immediate async wrappers.",
-            "values": {
-              "r1": {
-                "text": "CommonJS"
-              },
-              "r2": {
-                "text": "ECMAScript Modules"
-              },
-              "r3": {
-                "text": "Top-Level Await"
-              },
-              "r4": {
-                "text": "Resolution"
-              }
-            },
-            "tones": {
-              "r1": "idle",
-              "r2": "ok",
-              "r3": "ok",
-              "r4": "ok"
-            }
-          }
-        ]
-      },
-      "filled": {
-        "template": "compare",
-        "title": "CommonJS Runtime Execution vs ES Module Static Analysis",
-        "rows": [
-          {
-            "id": "r1",
-            "label": "CommonJS",
-            "tappable": false
-          },
-          {
-            "id": "r2",
-            "label": "ECMAScript Modules",
-            "tappable": false
-          },
-          {
-            "id": "r3",
-            "label": "Top-Level Await",
-            "tappable": false
-          },
-          {
-            "id": "r4",
-            "label": "Resolution",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "CommonJS executes synchronously at runtime using dynamic require calls.",
-            "values": {
-              "r1": {
-                "text": "CommonJS"
-              },
-              "r2": {
-                "text": "ECMAScript Modules"
-              },
-              "r3": {
-                "text": "Top-Level Await"
-              },
-              "r4": {
-                "text": "Resolution"
-              }
-            },
-            "tones": {
-              "r1": "error",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "ECMAScript modules parse and instantiate exports before code evaluates.",
-            "values": {
-              "r1": {
-                "text": "CommonJS"
-              },
-              "r2": {
-                "text": "ECMAScript Modules"
-              },
-              "r3": {
-                "text": "Top-Level Await"
-              },
-              "r4": {
-                "text": "Resolution"
-              }
-            },
-            "tones": {
-              "r1": "error",
-              "r2": "data",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say5",
-            "caption": "Static export declarations must reside strictly at top level scopes.",
-            "values": {
-              "r1": {
-                "text": "CommonJS"
-              },
-              "r2": {
-                "text": "ECMAScript Modules"
-              },
-              "r3": {
-                "text": "Top-Level Await"
-              },
-              "r4": {
-                "text": "Resolution"
-              }
-            },
-            "tones": {
-              "r1": "idle",
-              "r2": "data",
-              "r3": "idle",
-              "r4": "data"
-            }
-          },
-          {
-            "at": "say6",
-            "caption": "Modern modules support top level await without immediate async wrappers.",
-            "values": {
-              "r1": {
-                "text": "CommonJS"
-              },
-              "r2": {
-                "text": "ECMAScript Modules"
-              },
-              "r3": {
-                "text": "Top-Level Await"
-              },
-              "r4": {
-                "text": "Resolution"
-              }
-            },
-            "tones": {
-              "r1": "idle",
-              "r2": "ok",
-              "r3": "ok",
-              "r4": "ok"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Live Bindings vs Value Caching: Evaluating Circular Dependencies & Module Linking Topologies",
-      "codeHash": "3b5dcc18264dfd618533f98ded215eaae1e62f8e6cd0fbcd869a066eb9fa910a",
+      "partIndex": 0,
+      "partTitle": "Splitting Growing Programs into Clean Files with export and import",
+      "codeHash": "d21af30d2f12bd4b3c6313f79e3027e9c3f02b44b6cc0dcc89a49f1982f80607",
       "spec": {
         "template": "flow",
-        "title": "Live Bindings Linking and Circular Dependency Resolution",
+        "title": "Splitting Code with Named Exports and Imports",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Instantiation",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Live bindings",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "ModuleNamespace",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Circular Dependencies",
-            "tappable": false
-          }
+          { "id": "jobHelpersModule", "label": "jobHelpersModule", "tappable": true },
+          { "id": "makeJob", "label": "makeJob", "tappable": true },
+          { "id": "jobCard", "label": "jobCard", "tappable": true },
+          { "id": "sampleJob", "label": "sampleJob", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Exported variables link consumers to module memory in distinct ways.",
+            "at": "say2",
+            "caption": "Share helpers cleanly across files with explicit module exports.",
             "values": {
-              "n1": {
-                "text": "Instantiation"
-              },
-              "n2": {
-                "text": "Live bindings"
-              },
-              "n3": {
-                "text": "ModuleNamespace"
-              },
-              "n4": {
-                "text": "Circular Dependencies"
-              }
+              "jobHelpersModule": { "text": "export" },
+              "makeJob": { "text": "" },
+              "jobCard": { "text": "" },
+              "sampleJob": { "text": "" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "jobHelpersModule": "data", "makeJob": "idle", "jobCard": "idle", "sampleJob": "idle" },
+            "arrows": [["jobHelpersModule", "makeJob"]]
           },
           {
             "at": "say3",
-            "caption": "Live bindings dynamically reflect updates across importing modules.",
+            "caption": "Import exact named helpers inside clean curly braces.",
             "values": {
-              "n1": {
-                "text": "Instantiation"
-              },
-              "n2": {
-                "text": "Live bindings"
-              },
-              "n3": {
-                "text": "ModuleNamespace"
-              },
-              "n4": {
-                "text": "Circular Dependencies"
-              }
+              "jobHelpersModule": { "text": "jobHelpers.js" },
+              "makeJob": { "var": "makeJob", "line": 13 },
+              "jobCard": { "var": "jobCard", "line": 13 },
+              "sampleJob": { "text": "Named Export" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "jobHelpersModule": "data", "makeJob": "ok", "jobCard": "ok", "sampleJob": "idle" },
+            "arrows": [["jobHelpersModule", "makeJob"], ["makeJob", "jobCard"]]
           },
           {
-            "at": "say4",
-            "caption": "The engine represents bindings in a dedicated module namespace object.",
+            "at": "say6",
+            "caption": "Prefix local file paths cleanly so modules resolve next door.",
             "values": {
-              "n1": {
-                "text": "Instantiation"
-              },
-              "n2": {
-                "text": "Live bindings"
-              },
-              "n3": {
-                "text": "ModuleNamespace"
-              },
-              "n4": {
-                "text": "Circular Dependencies"
-              }
+              "jobHelpersModule": { "text": "./jobHelpers.js" },
+              "makeJob": { "text": "./" },
+              "jobCard": { "var": "sampleJob", "line": 14 },
+              "sampleJob": { "out": 1 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "jobHelpersModule": "ok", "makeJob": "data", "jobCard": "data", "sampleJob": "data" },
+            "arrows": [["makeJob", "jobCard"], ["jobCard", "sampleJob"]]
           },
           {
-            "at": "say5",
-            "caption": "Live bindings enable modules to resolve circular dependencies safely.",
+            "at": "say10",
+            "caption": "Verify destructured sampleJob keeps Infosys intact cleanly.",
             "values": {
-              "n1": {
-                "text": "Instantiation"
-              },
-              "n2": {
-                "text": "Live bindings"
-              },
-              "n3": {
-                "text": "ModuleNamespace"
-              },
-              "n4": {
-                "text": "Circular Dependencies"
-              }
+              "jobHelpersModule": { "var": "jobHelpersModule", "line": 2 },
+              "makeJob": { "var": "sampleJob", "line": 14 },
+              "jobCard": { "out": 1 },
+              "sampleJob": { "out": 2 }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "jobHelpersModule": "ok", "makeJob": "ok", "jobCard": "ok", "sampleJob": "ok" },
+            "arrows": [["jobHelpersModule", "makeJob"], ["makeJob", "jobCard"], ["jobCard", "sampleJob"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Live Bindings Linking and Circular Dependency Resolution",
+        "title": "Splitting Code with Named Exports and Imports",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Instantiation",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Live bindings",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "ModuleNamespace",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Circular Dependencies",
-            "tappable": false
-          }
+          { "id": "jobHelpersModule", "label": "jobHelpersModule", "tappable": true },
+          { "id": "makeJob", "label": "makeJob", "tappable": true },
+          { "id": "jobCard", "label": "jobCard", "tappable": true },
+          { "id": "sampleJob", "label": "sampleJob", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Exported variables link consumers to module memory in distinct ways.",
+            "at": "say2",
+            "caption": "Share helpers cleanly across files with explicit module exports.",
             "values": {
-              "n1": {
-                "text": "Instantiation"
-              },
-              "n2": {
-                "text": "Live bindings"
-              },
-              "n3": {
-                "text": "ModuleNamespace"
-              },
-              "n4": {
-                "text": "Circular Dependencies"
-              }
+              "jobHelpersModule": "export selected helpers outward",
+              "makeJob": "Waiting",
+              "jobCard": "Waiting",
+              "sampleJob": "(none)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "jobHelpersModule": "data", "makeJob": "idle", "jobCard": "idle", "sampleJob": "idle" },
+            "arrows": [["jobHelpersModule", "makeJob"]]
           },
           {
             "at": "say3",
-            "caption": "Live bindings dynamically reflect updates across importing modules.",
+            "caption": "Import exact named helpers inside clean curly braces.",
             "values": {
-              "n1": {
-                "text": "Instantiation"
-              },
-              "n2": {
-                "text": "Live bindings"
-              },
-              "n3": {
-                "text": "ModuleNamespace"
-              },
-              "n4": {
-                "text": "Circular Dependencies"
-              }
+              "jobHelpersModule": "jobHelpers.js module file",
+              "makeJob": "import { makeJob }",
+              "jobCard": "import { jobCard }",
+              "sampleJob": "Private unexported helpers stay hidden"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "jobHelpersModule": "data", "makeJob": "ok", "jobCard": "ok", "sampleJob": "idle" },
+            "arrows": [["jobHelpersModule", "makeJob"], ["makeJob", "jobCard"]]
           },
           {
-            "at": "say4",
-            "caption": "The engine represents bindings in a dedicated module namespace object.",
+            "at": "say6",
+            "caption": "Prefix local file paths cleanly so modules resolve next door.",
             "values": {
-              "n1": {
-                "text": "Instantiation"
-              },
-              "n2": {
-                "text": "Live bindings"
-              },
-              "n3": {
-                "text": "ModuleNamespace"
-              },
-              "n4": {
-                "text": "Circular Dependencies"
-              }
+              "jobHelpersModule": "Path starts with ./jobHelpers.js",
+              "makeJob": "./ means same project folder",
+              "jobCard": "{ title: 'Frontend Dev', company: 'Infosys' }",
+              "sampleJob": "Module Card: Frontend Dev at Infosys [interview]"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "jobHelpersModule": "ok", "makeJob": "data", "jobCard": "data", "sampleJob": "data" },
+            "arrows": [["makeJob", "jobCard"], ["jobCard", "sampleJob"]]
           },
           {
-            "at": "say5",
-            "caption": "Live bindings enable modules to resolve circular dependencies safely.",
+            "at": "say10",
+            "caption": "Verify destructured sampleJob keeps Infosys intact cleanly.",
             "values": {
-              "n1": {
-                "text": "Instantiation"
-              },
-              "n2": {
-                "text": "Live bindings"
-              },
-              "n3": {
-                "text": "ModuleNamespace"
-              },
-              "n4": {
-                "text": "Circular Dependencies"
-              }
+              "jobHelpersModule": "Clean cohesive module",
+              "makeJob": "{ title: 'Frontend Dev', status: 'interview' }",
+              "jobCard": "Module Card: Frontend Dev at Infosys [interview]",
+              "sampleJob": "Company preserved: Infosys"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "jobHelpersModule": "ok", "makeJob": "ok", "jobCard": "ok", "sampleJob": "ok" },
+            "arrows": [["jobHelpersModule", "makeJob"], ["makeJob", "jobCard"], ["jobCard", "sampleJob"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Bundler Pipelines & Abstract Syntax Trees: Graph Traversal, Topological Sorting & Chunk Splitting",
-      "codeHash": "c9913afcd59f9e4fe9aad05dd524a03659d2dc3ded211f2707e867987dd70d12",
+      "partIndex": 1,
+      "partTitle": "Writing Reusable Non-Mutating Module Actions: addJob(jobs, job)",
+      "codeHash": "d0e8dcb1b81d529327e950da9ed7304a7a00ed1b36c0ee99d477454e89767a11",
       "spec": {
-        "template": "boxes",
-        "title": "Bundler Dependency Graph and Topological Sorting Pipeline",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Directed Acyclic Graph",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Topological Sorting",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Scope Hoisting",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Chunk Splitting",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Mutating .push(job) vs Non-Mutating [...jobs, job]",
+        "leftLabel": "Mutating .push() (Bug Trap)",
+        "rightLabel": "Immutable [...jobs, job]",
         "steps": [
           {
-            "at": "say2",
-            "caption": "Bundlers execute resolution and parsing to extract imported specifiers.",
-            "values": {
-              "b1": {
-                "text": "Directed Acyclic Graph"
-              },
-              "b2": {
-                "text": "Topological Sorting"
-              },
-              "b3": {
-                "text": "Scope Hoisting"
-              },
-              "b4": {
-                "text": "Chunk Splitting"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Graph construction organizes modules in a directed acyclic graph.",
-            "values": {
-              "b1": {
-                "text": "Directed Acyclic Graph"
-              },
-              "b2": {
-                "text": "Topological Sorting"
-              },
-              "b3": {
-                "text": "Scope Hoisting"
-              },
-              "b4": {
-                "text": "Chunk Splitting"
-              }
+            "caption": "Copy existing cards via spread before placing new job last.",
+            "left": {
+              "code": "jobs.push(job); return jobs;",
+              "result": { "text": "r1 === list1" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
+            "right": {
+              "code": "return [...jobs, job];",
+              "result": { "text": "[...jobs, job]" },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say4",
-            "caption": "Scope hoisting merges independent modules into unified function scopes.",
-            "values": {
-              "b1": {
-                "text": "Directed Acyclic Graph"
-              },
-              "b2": {
-                "text": "Topological Sorting"
-              },
-              "b3": {
-                "text": "Scope Hoisting"
-              },
-              "b4": {
-                "text": "Chunk Splitting"
-              }
+            "caption": "Notice original array box identity decides whether UI updates.",
+            "left": {
+              "code": "jobs.push(job)",
+              "result": { "text": ".push()" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
+            "right": {
+              "code": "afterOne !== initialList",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say5",
-            "caption": "Chunk splitting isolates shared code into optimized cache partitions.",
-            "values": {
-              "b1": {
-                "text": "Directed Acyclic Graph"
-              },
-              "b2": {
-                "text": "Topological Sorting"
-              },
-              "b3": {
-                "text": "Scope Hoisting"
-              },
-              "b4": {
-                "text": "Chunk Splitting"
-              }
+            "caption": "Confirm original length stays safe and empty array works cleanly.",
+            "left": {
+              "code": "addJob([], { id: 10, title: 'PM' })",
+              "result": { "out": 5 },
+              "tone": "data",
+              "checks": []
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "addJob(initialList, { id: 2, title: 'QA' })",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Trace initialList staying unchanged while afterOne grows cleanly.",
+            "left": {
+              "code": "initialList.length vs afterOne.length",
+              "result": { "out": 2 },
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "afterOne[0].id -> afterOne[1].id",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Bundler Dependency Graph and Topological Sorting Pipeline",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Directed Acyclic Graph",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Topological Sorting",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Scope Hoisting",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Chunk Splitting",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Mutating .push(job) vs Non-Mutating [...jobs, job]",
+        "leftLabel": "Mutating .push() (Bug Trap)",
+        "rightLabel": "Immutable [...jobs, job]",
         "steps": [
           {
-            "at": "say2",
-            "caption": "Bundlers execute resolution and parsing to extract imported specifiers.",
-            "values": {
-              "b1": {
-                "text": "Directed Acyclic Graph"
-              },
-              "b2": {
-                "text": "Topological Sorting"
-              },
-              "b3": {
-                "text": "Scope Hoisting"
-              },
-              "b4": {
-                "text": "Chunk Splitting"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Graph construction organizes modules in a directed acyclic graph.",
-            "values": {
-              "b1": {
-                "text": "Directed Acyclic Graph"
-              },
-              "b2": {
-                "text": "Topological Sorting"
-              },
-              "b3": {
-                "text": "Scope Hoisting"
-              },
-              "b4": {
-                "text": "Chunk Splitting"
-              }
+            "caption": "Copy existing cards via spread before placing new job last.",
+            "left": {
+              "code": "jobs.push(job); return jobs;",
+              "result": "Same array reference (r1 === list1 true!)",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
+            "right": {
+              "code": "return [...jobs, job];",
+              "result": "Brand-new array box created cleanly",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say4",
-            "caption": "Scope hoisting merges independent modules into unified function scopes.",
-            "values": {
-              "b1": {
-                "text": "Directed Acyclic Graph"
-              },
-              "b2": {
-                "text": "Topological Sorting"
-              },
-              "b3": {
-                "text": "Scope Hoisting"
-              },
-              "b4": {
-                "text": "Chunk Splitting"
-              }
+            "caption": "Notice original array box identity decides whether UI updates.",
+            "left": {
+              "code": "jobs.push(job)",
+              "result": "Mutates caller list via .push() in place!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
+            "right": {
+              "code": "afterOne !== initialList",
+              "result": "Fresh array box created? true",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say5",
-            "caption": "Chunk splitting isolates shared code into optimized cache partitions.",
-            "values": {
-              "b1": {
-                "text": "Directed Acyclic Graph"
-              },
-              "b2": {
-                "text": "Topological Sorting"
-              },
-              "b3": {
-                "text": "Scope Hoisting"
-              },
-              "b4": {
-                "text": "Chunk Splitting"
-              }
+            "caption": "Confirm original length stays safe and empty array works cleanly.",
+            "left": {
+              "code": "addJob([], { id: 10, title: 'PM' })",
+              "result": "Empty start result: 1 | id: 10",
+              "tone": "data",
+              "checks": []
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "addJob(initialList, { id: 2, title: 'QA' })",
+              "result": "Original length untouched: 1",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Trace initialList staying unchanged while afterOne grows cleanly.",
+            "left": {
+              "code": "initialList.length vs afterOne.length",
+              "result": "Updated length: 2 (original kept safe)",
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "afterOne[0].id -> afterOne[1].id",
+              "result": "First kept & second added: 1 -> 2",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Tree-Shaking Mechanics: Dead-Code Elimination, Pure Annotation Comments & Side-Effect Boundaries",
-      "codeHash": "eb3d1f063c9987570ebdf760be00a1d169fe695593d7a5299ce94482f5d5f2aa",
+      "partIndex": 2,
+      "partTitle": "Counting & Grouping Records Dynamically: countByStatus(jobs)",
+      "codeHash": "b12c923db2276704a79a02ae591647dec2f4b16386f205430c606f29e0f47ab5",
       "spec": {
         "template": "boxes",
-        "title": "Tree-Shaking and Dead-Code Elimination Analysis",
+        "title": "Dynamic Status Tally & NaN Guard",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "tree-shaking",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Dead-Code Elimination",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Side Effects",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "package.json",
-            "tappable": false
-          }
+          { "id": "board", "label": "board", "tappable": true },
+          { "id": "counts", "label": "counts", "tappable": true },
+          { "id": "job", "label": "job", "tappable": true },
+          { "id": "summary", "label": "summary", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Tree shaking analyzes abstract syntax trees to detect referenced exports.",
+            "at": "say3",
+            "caption": "Start empty tally object and loop through every job.",
             "values": {
-              "b1": {
-                "text": "tree-shaking"
-              },
-              "b2": {
-                "text": "Dead-Code Elimination"
-              },
-              "b3": {
-                "text": "Side Effects"
-              },
-              "b4": {
-                "text": "package.json"
-              }
+              "board": { "var": "board", "line": 10 },
+              "counts": { "text": "{}" },
+              "job": { "text": "" },
+              "summary": { "text": "" }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "counts": "data", "job": "idle", "summary": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "CommonJS dynamic exports prevent dead code elimination at compile time.",
+            "at": "say4",
+            "caption": "Avoid adding one directly to undefined where NaN happens.",
             "values": {
-              "b1": {
-                "text": "tree-shaking"
-              },
-              "b2": {
-                "text": "Dead-Code Elimination"
-              },
-              "b3": {
-                "text": "Side Effects"
-              },
-              "b4": {
-                "text": "package.json"
-              }
+              "board": { "var": "board", "line": 10 },
+              "counts": { "text": "undefined + 1" },
+              "job": { "text": "'applied'" },
+              "summary": { "text": "NaN" }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "counts": "error", "job": "data", "summary": "error" }
           },
           {
             "at": "say5",
-            "caption": "Top level side effects force bundlers to retain unreferenced exports.",
+            "caption": "Trace counts safely starting unseen statuses at zero.",
             "values": {
-              "b1": {
-                "text": "tree-shaking"
-              },
-              "b2": {
-                "text": "Dead-Code Elimination"
-              },
-              "b3": {
-                "text": "Side Effects"
-              },
-              "b4": {
-                "text": "package.json"
-              }
+              "board": { "var": "board", "line": 10 },
+              "counts": { "text": "(counts[job.status] || 0) + 1" },
+              "job": { "text": "job.status" },
+              "summary": { "out": 1 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "error",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "counts": "ok", "job": "data", "summary": "ok" }
           },
           {
             "at": "say7",
-            "caption": "Declaring side effect free modules in package manifests unlocks pruning.",
+            "caption": "Return clean empty object when empty array arrives.",
             "values": {
-              "b1": {
-                "text": "tree-shaking"
-              },
-              "b2": {
-                "text": "Dead-Code Elimination"
-              },
-              "b3": {
-                "text": "Side Effects"
-              },
-              "b4": {
-                "text": "package.json"
-              }
+              "board": { "text": "[]" },
+              "counts": { "var": "summary", "line": 16 },
+              "job": { "out": 3 },
+              "summary": { "out": 4 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "board": "ok", "counts": "ok", "job": "ok", "summary": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Tree-Shaking and Dead-Code Elimination Analysis",
+        "title": "Dynamic Status Tally & NaN Guard",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "tree-shaking",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Dead-Code Elimination",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Side Effects",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "package.json",
-            "tappable": false
-          }
+          { "id": "board", "label": "board", "tappable": true },
+          { "id": "counts", "label": "counts", "tappable": true },
+          { "id": "job", "label": "job", "tappable": true },
+          { "id": "summary", "label": "summary", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Tree shaking analyzes abstract syntax trees to detect referenced exports.",
+            "at": "say3",
+            "caption": "Start empty tally object and loop through every job.",
             "values": {
-              "b1": {
-                "text": "tree-shaking"
-              },
-              "b2": {
-                "text": "Dead-Code Elimination"
-              },
-              "b3": {
-                "text": "Side Effects"
-              },
-              "b4": {
-                "text": "package.json"
-              }
+              "board": "[applied, offer, applied]",
+              "counts": "{} (starts completely empty)",
+              "job": "(waiting for loop)",
+              "summary": "(building...)"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "counts": "data", "job": "idle", "summary": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "CommonJS dynamic exports prevent dead code elimination at compile time.",
+            "at": "say4",
+            "caption": "Avoid adding one directly to undefined where NaN happens.",
             "values": {
-              "b1": {
-                "text": "tree-shaking"
-              },
-              "b2": {
-                "text": "Dead-Code Elimination"
-              },
-              "b3": {
-                "text": "Side Effects"
-              },
-              "b4": {
-                "text": "package.json"
-              }
+              "board": "First item status: 'applied'",
+              "counts": "undefined + 1 breaks tally!",
+              "job": "'applied'",
+              "summary": "Produces NaN without || 0 guard"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "counts": "error", "job": "data", "summary": "error" }
           },
           {
             "at": "say5",
-            "caption": "Top level side effects force bundlers to retain unreferenced exports.",
+            "caption": "Trace counts safely starting unseen statuses at zero.",
             "values": {
-              "b1": {
-                "text": "tree-shaking"
-              },
-              "b2": {
-                "text": "Dead-Code Elimination"
-              },
-              "b3": {
-                "text": "Side Effects"
-              },
-              "b4": {
-                "text": "package.json"
-              }
+              "board": "Counts dynamic status keys",
+              "counts": "(counts[job.status] || 0) + 1",
+              "job": "applied -> offer -> applied",
+              "summary": "Applied count: 2 (Offer count: 1)"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "error",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "counts": "ok", "job": "data", "summary": "ok" }
           },
           {
             "at": "say7",
-            "caption": "Declaring side effect free modules in package manifests unlocks pruning.",
+            "caption": "Return clean empty object when empty array arrives.",
             "values": {
-              "b1": {
-                "text": "tree-shaking"
-              },
-              "b2": {
-                "text": "Dead-Code Elimination"
-              },
-              "b3": {
-                "text": "Side Effects"
-              },
-              "b4": {
-                "text": "package.json"
-              }
+              "board": "countByStatus([]) -> {}",
+              "counts": "{ applied: 2, offer: 1 }",
+              "job": "Exact key count: 2",
+              "summary": "Empty input key count: 0"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "board": "ok", "counts": "ok", "job": "ok", "summary": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Modern Package Manifest Architecture: The Exports Map, Conditional Exports & The Dual-Package Hazard",
-      "codeHash": "34d1bed23958b24facdeb680cfef7bcc098d0968327d135a7b5586b1b5032996",
+      "partIndex": 3,
+      "partTitle": "Saving & Sharing Data Safely Across Modules and Storage with JSON",
+      "codeHash": "3cd1bdb28ec20e8d1c444267c82ae5d0a59977e75f130feafb4de038d64e0bee",
+      "spec": {
+        "template": "flow",
+        "title": "JSON Serialize & Safe Parse Recovery Flow",
+        "nodes": [
+          { "id": "savedJobs", "label": "savedJobs", "tappable": true },
+          { "id": "serializedText", "label": "serializedText", "tappable": true },
+          { "id": "loadJobsSafely", "label": "loadJobsSafely", "tappable": true },
+          { "id": "restored", "label": "restored", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Pack array objects into double quoted JSON text safely.",
+            "values": {
+              "savedJobs": { "var": "savedJobs", "line": 2 },
+              "serializedText": { "out": 1 },
+              "loadJobsSafely": { "text": "" },
+              "restored": { "text": "" }
+            },
+            "tones": { "savedJobs": "data", "serializedText": "ok", "loadJobsSafely": "idle", "restored": "idle" },
+            "arrows": [["savedJobs", "serializedText"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Drop functions and undefined keys during stringify pass.",
+            "values": {
+              "savedJobs": { "text": "undefined" },
+              "serializedText": { "var": "serializedText", "line": 6 },
+              "loadJobsSafely": { "text": "JSON.parse" },
+              "restored": { "out": 3 }
+            },
+            "tones": { "savedJobs": "idle", "serializedText": "data", "loadJobsSafely": "data", "restored": "ok" },
+            "arrows": [["serializedText", "loadJobsSafely"], ["loadJobsSafely", "restored"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Guard broken text inside try catch returning empty array.",
+            "values": {
+              "savedJobs": { "text": "{ broken text" },
+              "serializedText": { "text": "SyntaxError" },
+              "loadJobsSafely": { "var": "brokenFallback", "line": 18 },
+              "restored": { "out": 4 }
+            },
+            "tones": { "savedJobs": "error", "serializedText": "error", "loadJobsSafely": "ok", "restored": "ok" },
+            "arrows": [["loadJobsSafely", "restored"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Check Array type after parsing valid JSON objects safely.",
+            "values": {
+              "savedJobs": { "var": "savedJobs", "line": 2 },
+              "serializedText": { "out": 1 },
+              "loadJobsSafely": { "text": "Array.isArray" },
+              "restored": { "out": 2 }
+            },
+            "tones": { "savedJobs": "ok", "serializedText": "ok", "loadJobsSafely": "ok", "restored": "ok" },
+            "arrows": [["savedJobs", "serializedText"], ["serializedText", "loadJobsSafely"], ["loadJobsSafely", "restored"]]
+          }
+        ]
+      },
+      "filled": {
+        "template": "flow",
+        "title": "JSON Serialize & Safe Parse Recovery Flow",
+        "nodes": [
+          { "id": "savedJobs", "label": "savedJobs", "tappable": true },
+          { "id": "serializedText", "label": "serializedText", "tappable": true },
+          { "id": "loadJobsSafely", "label": "loadJobsSafely", "tappable": true },
+          { "id": "restored", "label": "restored", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Pack array objects into double quoted JSON text safely.",
+            "values": {
+              "savedJobs": "[{ id: 1, title: 'Dev', status: 'applied' }]",
+              "serializedText": "Serialized string check: true",
+              "loadJobsSafely": "Ready",
+              "restored": "[]"
+            },
+            "tones": { "savedJobs": "data", "serializedText": "ok", "loadJobsSafely": "idle", "restored": "idle" },
+            "arrows": [["savedJobs", "serializedText"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Drop functions and undefined keys during stringify pass.",
+            "values": {
+              "savedJobs": "Functions & undefined skipped in JSON",
+              "serializedText": "\"[{\\\"id\\\":1,\\\"title\\\":\\\"Dev\\\"...}]\"",
+              "loadJobsSafely": "Parsing valid double-quoted string",
+              "restored": "Function skipped by JSON: true"
+            },
+            "tones": { "savedJobs": "idle", "serializedText": "data", "loadJobsSafely": "data", "restored": "ok" },
+            "arrows": [["serializedText", "loadJobsSafely"], ["loadJobsSafely", "restored"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Guard broken text inside try catch returning empty array.",
+            "values": {
+              "savedJobs": "Corrupted text: '{ broken text'",
+              "serializedText": "JSON.parse throws caught SyntaxError",
+              "loadJobsSafely": "catch block returns [] safely",
+              "restored": "Corrupted JSON fallback length: 0"
+            },
+            "tones": { "savedJobs": "error", "serializedText": "error", "loadJobsSafely": "ok", "restored": "ok" },
+            "arrows": [["loadJobsSafely", "restored"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Check Array type after parsing valid JSON objects safely.",
+            "values": {
+              "savedJobs": "Original savedJobs intact",
+              "serializedText": "Round-trip stringified safely",
+              "loadJobsSafely": "Array.isArray(parsed) guard passes",
+              "restored": "Restored title: Dev"
+            },
+            "tones": { "savedJobs": "ok", "serializedText": "ok", "loadJobsSafely": "ok", "restored": "ok" },
+            "arrows": [["savedJobs", "serializedText"], ["serializedText", "loadJobsSafely"], ["loadJobsSafely", "restored"]]
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Week 1 Job Tracker Module Blueprint: Ready for React Components Tomorrow",
+      "codeHash": "9bd835d46d51136c276a1dfbad469ea59ed90e0fb09c5dc69f1db6a5b01fe546",
       "spec": {
         "template": "states",
-        "title": "Package Manifest Exports Map and Module Routing",
+        "title": "Week 1 Modular Data Pipeline State Flow",
         "states": [
-          {
-            "id": "s1",
-            "label": "exports",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "Conditional Exports",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Dual-Package Hazard",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "Wrapper Pattern",
-            "tappable": false
-          }
+          { "id": "savedRaw", "label": "savedRaw" },
+          { "id": "loadedBoard", "label": "loadedBoard" },
+          { "id": "updatedBoard", "label": "updatedBoard" },
+          { "id": "counts", "label": "counts" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "The exports map encapsulates internal files against unauthorized access.",
-            "values": {
-              "s1": {
-                "text": "exports"
-              },
-              "s2": {
-                "text": "Conditional Exports"
-              },
-              "s3": {
-                "text": "Dual-Package Hazard"
-              },
-              "s4": {
-                "text": "Wrapper Pattern"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Conditional exports route consumers to the appropriate module build.",
-            "values": {
-              "s1": {
-                "text": "exports"
-              },
-              "s2": {
-                "text": "Conditional Exports"
-              },
-              "s3": {
-                "text": "Dual-Package Hazard"
-              },
-              "s4": {
-                "text": "Wrapper Pattern"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
+            "caption": "Parse saved JSON text back into live job cards.",
+            "currentState": "loadedBoard",
+            "tone": "data",
+            "transition": {
+              "from": "savedRaw",
+              "to": "loadedBoard",
+              "label": { "out": 1 }
             }
           },
           {
-            "at": "say5",
-            "caption": "The dual package hazard causes duplicate runtime instance singletons.",
-            "values": {
-              "s1": {
-                "text": "exports"
-              },
-              "s2": {
-                "text": "Conditional Exports"
-              },
-              "s3": {
-                "text": "Dual-Package Hazard"
-              },
-              "s4": {
-                "text": "Wrapper Pattern"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "data",
-              "s3": "error",
-              "s4": "idle"
+            "at": "say6",
+            "caption": "Append Designer card cleanly leaving loadedBoard length untouched.",
+            "currentState": "updatedBoard",
+            "tone": "ok",
+            "transition": {
+              "from": "loadedBoard",
+              "to": "updatedBoard",
+              "label": { "out": 1 }
             }
           },
           {
             "at": "say7",
-            "caption": "The wrapper pattern resolves dual package conflicts through commonjs.",
-            "values": {
-              "s1": {
-                "text": "exports"
-              },
-              "s2": {
-                "text": "Conditional Exports"
-              },
-              "s3": {
-                "text": "Dual-Package Hazard"
-              },
-              "s4": {
-                "text": "Wrapper Pattern"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
+            "caption": "Count status keys dynamically inside counts object automatically.",
+            "currentState": "counts",
+            "tone": "ok",
+            "transition": {
+              "from": "updatedBoard",
+              "to": "counts",
+              "label": { "out": 2 }
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Carry clean module data functions directly into React components.",
+            "currentState": "counts",
+            "tone": "ok",
+            "transition": {
+              "from": "counts",
+              "to": "updatedBoard",
+              "label": { "out": 3 }
             }
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Package Manifest Exports Map and Module Routing",
+        "title": "Week 1 Modular Data Pipeline State Flow",
         "states": [
-          {
-            "id": "s1",
-            "label": "exports",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "Conditional Exports",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Dual-Package Hazard",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "Wrapper Pattern",
-            "tappable": false
-          }
+          { "id": "savedRaw", "label": "savedRaw" },
+          { "id": "loadedBoard", "label": "loadedBoard" },
+          { "id": "updatedBoard", "label": "updatedBoard" },
+          { "id": "counts", "label": "counts" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "The exports map encapsulates internal files against unauthorized access.",
-            "values": {
-              "s1": {
-                "text": "exports"
-              },
-              "s2": {
-                "text": "Conditional Exports"
-              },
-              "s3": {
-                "text": "Dual-Package Hazard"
-              },
-              "s4": {
-                "text": "Wrapper Pattern"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Conditional exports route consumers to the appropriate module build.",
-            "values": {
-              "s1": {
-                "text": "exports"
-              },
-              "s2": {
-                "text": "Conditional Exports"
-              },
-              "s3": {
-                "text": "Dual-Package Hazard"
-              },
-              "s4": {
-                "text": "Wrapper Pattern"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
+            "caption": "Parse saved JSON text back into live job cards.",
+            "currentState": "loadedBoard",
+            "tone": "data",
+            "transition": {
+              "from": "savedRaw",
+              "to": "loadedBoard",
+              "label": "Loaded length: 2 | Updated length: 3"
             }
           },
           {
-            "at": "say5",
-            "caption": "The dual package hazard causes duplicate runtime instance singletons.",
-            "values": {
-              "s1": {
-                "text": "exports"
-              },
-              "s2": {
-                "text": "Conditional Exports"
-              },
-              "s3": {
-                "text": "Dual-Package Hazard"
-              },
-              "s4": {
-                "text": "Wrapper Pattern"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "data",
-              "s3": "error",
-              "s4": "idle"
+            "at": "say6",
+            "caption": "Append Designer card cleanly leaving loadedBoard length untouched.",
+            "currentState": "updatedBoard",
+            "tone": "ok",
+            "transition": {
+              "from": "loadedBoard",
+              "to": "updatedBoard",
+              "label": "addJob keeps loadedBoard length 2 intact"
             }
           },
           {
             "at": "say7",
-            "caption": "The wrapper pattern resolves dual package conflicts through commonjs.",
-            "values": {
-              "s1": {
-                "text": "exports"
-              },
-              "s2": {
-                "text": "Conditional Exports"
-              },
-              "s3": {
-                "text": "Dual-Package Hazard"
-              },
-              "s4": {
-                "text": "Wrapper Pattern"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
+            "caption": "Count status keys dynamically inside counts object automatically.",
+            "currentState": "counts",
+            "tone": "ok",
+            "transition": {
+              "from": "updatedBoard",
+              "to": "counts",
+              "label": "Interview count: 2 | Applied count: 1"
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Carry clean module data functions directly into React components.",
+            "currentState": "counts",
+            "tone": "ok",
+            "transition": {
+              "from": "counts",
+              "to": "updatedBoard",
+              "label": "Keys counted: 2"
             }
           }
         ]

@@ -2,1320 +2,565 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 35,
-  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
-  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "Architectural Blueprint: Integrating FSM, Fiber Priority, and Virtual Windowing",
-      "codeHash": "a00c7fdb399f0b0ef2d5c60bff0875478c9360c48f95e071da49976d9fe30b5e",
+      "partIndex": 0,
+      "partTitle": "PinIT HyperGrid Architecture: Urgent Search Input vs Deferred 10,000-Row Queue",
+      "codeHash": "273d18fb38d61dc89f7a4a5ea50f2c28fe46b34ceb0545ac53215d530c64cb63",
       "spec": {
         "template": "boxes",
-        "title": "Concurrent Grid Architecture: Urgent vs Transition Separation",
+        "title": "PinIT HyperGrid Lanes: Urgent Keystroke vs Deferred Filter Queue",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Urgent Lane"
-          },
-          {
-            "id": "b2",
-            "label": "Transition Lane"
-          },
-          {
-            "id": "b3",
-            "label": "isPending"
-          },
-          {
-            "id": "b4",
-            "label": "masterData"
-          }
+          { "id": "urgentQuery", "label": "urgentQuery", "tappable": true },
+          { "id": "deferredQuery", "label": "deferredQuery", "tappable": true },
+          { "id": "isPending", "label": "isPending", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Keystrokes must echo with zero perceived input lag and no stutter.",
-            "values": {
-              "b1": {
-                "text": "Urgent Lane"
-              },
-              "b2": {
-                "text": "Transition Lane"
-              },
-              "b3": {
-                "text": "isPending"
-              },
-              "b4": {
-                "text": "masterData"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "data"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Senior software architects synthesize three architectural pillars.",
-            "values": {
-              "b1": {
-                "text": "Urgent Lane"
-              },
-              "b2": {
-                "text": "Transition Lane"
-              },
-              "b3": {
-                "text": "isPending"
-              },
-              "b4": {
-                "text": "masterData"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "data"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Foundational segment establishes concurrent execution pipelines.",
-            "values": {
-              "b1": {
-                "text": "Urgent Lane"
-              },
-              "b2": {
-                "text": "Transition Lane"
-              },
-              "b3": {
-                "text": "isPending"
-              },
-              "b4": {
-                "text": "masterData"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "data"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Simulation instantiates concurrent grid store with two tracks.",
+            "caption": "Capture urgent keystrokes immediately so the controlled input stays responsive.",
             "values": {
-              "b1": {
-                "text": "Urgent Lane"
-              },
-              "b2": {
-                "text": "Transition Lane"
-              },
-              "b3": {
-                "text": "isPending"
-              },
-              "b4": {
-                "text": "masterData"
-              }
+              "urgentQuery": { "text": "Fin" },
+              "deferredQuery": { "text": "" },
+              "isPending": { "out": 1 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "urgentQuery": "ok", "deferredQuery": "idle", "isPending": "data" }
+          },
+          {
+            "at": "say5",
+            "caption": "Queue heavy filtering in a deferred lane instead of blocking keystrokes.",
+            "values": {
+              "urgentQuery": { "text": "Fintech" },
+              "deferredQuery": { "text": "" },
+              "isPending": { "out": 2 }
+            },
+            "tones": { "urgentQuery": "ok", "deferredQuery": "idle", "isPending": "data" }
+          },
+          {
+            "at": "say8",
+            "caption": "Flush only the latest queued query while skipping superseded drafts cleanly.",
+            "values": {
+              "urgentQuery": { "out": 2 },
+              "deferredQuery": { "out": 3 },
+              "isPending": { "text": "false" }
+            },
+            "tones": { "urgentQuery": "ok", "deferredQuery": "ok", "isPending": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Narrow ten thousand PinIT rows cleanly down to exact Fintech matches.",
+            "values": {
+              "urgentQuery": { "out": 1 },
+              "deferredQuery": { "out": 2 },
+              "isPending": { "out": 3 }
+            },
+            "tones": { "urgentQuery": "ok", "deferredQuery": "data", "isPending": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Concurrent Grid Architecture: Urgent vs Transition Separation",
+        "title": "PinIT HyperGrid Lanes: Urgent Keystroke vs Deferred Filter Queue",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Urgent Lane"
-          },
-          {
-            "id": "b2",
-            "label": "Transition Lane"
-          },
-          {
-            "id": "b3",
-            "label": "isPending"
-          },
-          {
-            "id": "b4",
-            "label": "masterData"
-          }
+          { "id": "urgentQuery", "label": "urgentQuery", "tappable": true },
+          { "id": "deferredQuery", "label": "deferredQuery", "tappable": true },
+          { "id": "isPending", "label": "isPending", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Keystrokes must echo with zero perceived input lag and no stutter.",
-            "values": {
-              "b1": {
-                "text": "Urgent Lane"
-              },
-              "b2": {
-                "text": "Transition Lane"
-              },
-              "b3": {
-                "text": "isPending"
-              },
-              "b4": {
-                "text": "masterData"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "data"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Senior software architects synthesize three architectural pillars.",
-            "values": {
-              "b1": {
-                "text": "Urgent Lane"
-              },
-              "b2": {
-                "text": "Transition Lane"
-              },
-              "b3": {
-                "text": "isPending"
-              },
-              "b4": {
-                "text": "masterData"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "data"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Foundational segment establishes concurrent execution pipelines.",
-            "values": {
-              "b1": {
-                "text": "Urgent Lane"
-              },
-              "b2": {
-                "text": "Transition Lane"
-              },
-              "b3": {
-                "text": "isPending"
-              },
-              "b4": {
-                "text": "masterData"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "data"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Simulation instantiates concurrent grid store with two tracks.",
+            "caption": "Capture urgent keystrokes immediately so the controlled input stays responsive.",
             "values": {
-              "b1": {
-                "text": "Urgent Lane"
-              },
-              "b2": {
-                "text": "Transition Lane"
-              },
-              "b3": {
-                "text": "isPending"
-              },
-              "b4": {
-                "text": "masterData"
-              }
+              "urgentQuery": "'Fin' echoed immediately (~1ms)",
+              "deferredQuery": "'' (waiting to flush off-screen)",
+              "isPending": "URGENT echo=\"Fin\" | isPending=true | deferred=\"\""
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "urgentQuery": "ok", "deferredQuery": "idle", "isPending": "data" }
+          },
+          {
+            "at": "say5",
+            "caption": "Queue heavy filtering in a deferred lane instead of blocking keystrokes.",
+            "values": {
+              "urgentQuery": "'Fintech' replaces queued target immediately",
+              "deferredQuery": "'' (still non-blocking while typing)",
+              "isPending": "URGENT echo=\"Fintech\" | isPending=true | deferred=\"\""
+            },
+            "tones": { "urgentQuery": "ok", "deferredQuery": "idle", "isPending": "data" }
+          },
+          {
+            "at": "say8",
+            "caption": "Flush only the latest queued query while skipping superseded drafts cleanly.",
+            "values": {
+              "urgentQuery": "URGENT echo=\"Fintech\" | isPending=true | deferred=\"\"",
+              "deferredQuery": "COMMITTED \"Fintech\" -> 2500 rows | isPending=false",
+              "isPending": "false (calmly synced!)"
+            },
+            "tones": { "urgentQuery": "ok", "deferredQuery": "ok", "isPending": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Narrow ten thousand PinIT rows cleanly down to exact Fintech matches.",
+            "values": {
+              "urgentQuery": "URGENT echo=\"Fin\" | isPending=true | deferred=\"\"",
+              "deferredQuery": "URGENT echo=\"Fintech\" | isPending=true | deferred=\"\"",
+              "isPending": "COMMITTED \"Fintech\" -> 2500 rows | isPending=false"
+            },
+            "tones": { "urgentQuery": "ok", "deferredQuery": "data", "isPending": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Designing the Grid State Machine: Discriminated Unions for Filtering, Sorting, and Slicing",
-      "codeHash": "8734a7984e157f9867f653710a7d7ed9038e2911dedb83d905de7703d72c29fc",
+      "partIndex": 1,
+      "partTitle": "Status-First HyperGrid FSM & Monotonic Tokens: idle, filtering, sorting & error",
+      "codeHash": "6f88668fd7d2b3279418212dda5bca309732c2b490eff64d739fd8fe0e9b35b7",
       "spec": {
         "template": "states",
-        "title": "Grid State Machine Lifecycle: Discriminated Unions",
+        "title": "Status-First HyperGrid FSM: idle, filtering, sorting & error",
         "states": [
-          {
-            "id": "s1",
-            "label": "IDLE"
-          },
-          {
-            "id": "s2",
-            "label": "FILTERING"
-          },
-          {
-            "id": "s3",
-            "label": "SORTING"
-          },
-          {
-            "id": "s4",
-            "label": "ERROR"
-          }
+          { "id": "idle", "label": "idle" },
+          { "id": "filtering", "label": "filtering" },
+          { "id": "sorting", "label": "sorting" },
+          { "id": "error", "label": "error" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Multiple asynchronous operations execute concurrently in data grids.",
-            "values": {
-              "s1": {
-                "text": "IDLE"
-              },
-              "s2": {
-                "text": "FILTERING"
-              },
-              "s3": {
-                "text": "SORTING"
-              },
-              "s4": {
-                "text": "ERROR"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Finite state machine establishes consistency and eliminates tearing.",
-            "values": {
-              "s1": {
-                "text": "IDLE"
-              },
-              "s2": {
-                "text": "FILTERING"
-              },
-              "s3": {
-                "text": "SORTING"
-              },
-              "s4": {
-                "text": "ERROR"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Monotonic transaction tokens resolve overlapping background jobs.",
-            "values": {
-              "s1": {
-                "text": "IDLE"
-              },
-              "s2": {
-                "text": "FILTERING"
-              },
-              "s3": {
-                "text": "SORTING"
-              },
-              "s4": {
-                "text": "ERROR"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "ok",
-              "s3": "idle",
-              "s4": "idle"
-            }
+            "caption": "Keep filtering active and reject stale completions while rows stay safe.",
+            "currentState": "filtering",
+            "transition": { "from": "filtering", "to": "filtering", "label": { "out": 1 } },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Architectural discipline transforms edge cases into outcomes.",
-            "values": {
-              "s1": {
-                "text": "IDLE"
-              },
-              "s2": {
-                "text": "FILTERING"
-              },
-              "s3": {
-                "text": "SORTING"
-              },
-              "s4": {
-                "text": "ERROR"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "data",
-              "s4": "idle"
-            }
+            "caption": "Return cleanly to idle once a matching token commits filtered rows.",
+            "currentState": "idle",
+            "transition": { "from": "filtering", "to": "idle", "label": { "out": 2 } },
+            "tone": "ok"
           },
           {
             "at": "say5",
-            "caption": "Examine the complete state machine implementation with pure reducer.",
-            "values": {
-              "s1": {
-                "text": "IDLE"
-              },
-              "s2": {
-                "text": "FILTERING"
-              },
-              "s3": {
-                "text": "SORTING"
-              },
-              "s4": {
-                "text": "ERROR"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "idle"
-            }
+            "caption": "Move from sorting to error cleanly when a worker timeout occurs.",
+            "currentState": "error",
+            "transition": { "from": "sorting", "to": "error", "label": { "out": 3 } },
+            "tone": "error"
+          },
+          {
+            "at": "say6",
+            "caption": "Clear the error banner and transition back to idle cleanly on retry.",
+            "currentState": "idle",
+            "transition": { "from": "error", "to": "idle", "label": { "out": 4 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Grid State Machine Lifecycle: Discriminated Unions",
+        "title": "Status-First HyperGrid FSM: idle, filtering, sorting & error",
         "states": [
-          {
-            "id": "s1",
-            "label": "IDLE"
-          },
-          {
-            "id": "s2",
-            "label": "FILTERING"
-          },
-          {
-            "id": "s3",
-            "label": "SORTING"
-          },
-          {
-            "id": "s4",
-            "label": "ERROR"
-          }
+          { "id": "idle", "label": "idle" },
+          { "id": "filtering", "label": "filtering" },
+          { "id": "sorting", "label": "sorting" },
+          { "id": "error", "label": "error" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Multiple asynchronous operations execute concurrently in data grids.",
-            "values": {
-              "s1": {
-                "text": "IDLE"
-              },
-              "s2": {
-                "text": "FILTERING"
-              },
-              "s3": {
-                "text": "SORTING"
-              },
-              "s4": {
-                "text": "ERROR"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Finite state machine establishes consistency and eliminates tearing.",
-            "values": {
-              "s1": {
-                "text": "IDLE"
-              },
-              "s2": {
-                "text": "FILTERING"
-              },
-              "s3": {
-                "text": "SORTING"
-              },
-              "s4": {
-                "text": "ERROR"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Monotonic transaction tokens resolve overlapping background jobs.",
-            "values": {
-              "s1": {
-                "text": "IDLE"
-              },
-              "s2": {
-                "text": "FILTERING"
-              },
-              "s3": {
-                "text": "SORTING"
-              },
-              "s4": {
-                "text": "ERROR"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "ok",
-              "s3": "idle",
-              "s4": "idle"
-            }
+            "caption": "Keep filtering active and reject stale completions while rows stay safe.",
+            "currentState": "filtering",
+            "transition": { "from": "filtering", "to": "filtering", "label": "stale token ignored? true (status=filtering)" },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Architectural discipline transforms edge cases into outcomes.",
-            "values": {
-              "s1": {
-                "text": "IDLE"
-              },
-              "s2": {
-                "text": "FILTERING"
-              },
-              "s3": {
-                "text": "SORTING"
-              },
-              "s4": {
-                "text": "ERROR"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "data",
-              "s4": "idle"
-            }
+            "caption": "Return cleanly to idle once a matching token commits filtered rows.",
+            "currentState": "idle",
+            "transition": { "from": "filtering", "to": "idle", "label": "valid filter commit -> status=idle, rows=2" },
+            "tone": "ok"
           },
           {
             "at": "say5",
-            "caption": "Examine the complete state machine implementation with pure reducer.",
-            "values": {
-              "s1": {
-                "text": "IDLE"
-              },
-              "s2": {
-                "text": "FILTERING"
-              },
-              "s3": {
-                "text": "SORTING"
-              },
-              "s4": {
-                "text": "ERROR"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "idle"
-            }
+            "caption": "Move from sorting to error cleanly when a worker timeout occurs.",
+            "currentState": "error",
+            "transition": { "from": "sorting", "to": "error", "label": "error caught -> status=error, error=Worker timeout" },
+            "tone": "error"
+          },
+          {
+            "at": "say6",
+            "caption": "Clear the error banner and transition back to idle cleanly on retry.",
+            "currentState": "idle",
+            "transition": { "from": "error", "to": "idle", "label": "after retry -> status=idle, error=null" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
-      "partTitle": "Non-Blocking Concurrent Filtering with useTransition and Priority Queuing",
-      "codeHash": "b7de7d32a1f50e2770586ecd1d751c1d61a58e24280a647c8907d5c58831baa7",
+      "partIndex": 2,
+      "partTitle": "Interruptible Chunked Filtering & Real Mid-Flight Preemption",
+      "codeHash": "faf3be6eba3bca82a5580acf088084ed4509b2fa589f3eb732d6dc3435c0434b",
       "spec": {
         "template": "flow",
-        "title": "Cooperative Time-Slicing: Priority Queue and Chunking",
+        "title": "Chunked Filter Preemption: Engine -> Job 1 Preempted -> Job 2 Committed",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "items"
-          },
-          {
-            "id": "n2",
-            "label": "CHUNK_SIZE"
-          },
-          {
-            "id": "n3",
-            "label": "CooperativeFilterEngine"
-          },
-          {
-            "id": "n4",
-            "label": "processSlice"
-          }
+          { "id": "engine", "label": "engine", "tappable": true },
+          { "id": "job1", "label": "job1", "tappable": true },
+          { "id": "job2", "label": "job2", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Synchronous array loops block execution thread and drop frames.",
-            "values": {
-              "n1": {
-                "text": "items"
-              },
-              "n2": {
-                "text": "CHUNK_SIZE"
-              },
-              "n3": {
-                "text": "CooperativeFilterEngine"
-              },
-              "n4": {
-                "text": "processSlice"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "Fiber reconciler breaks rendering into cooperative work units.",
-            "values": {
-              "n1": {
-                "text": "items"
-              },
-              "n2": {
-                "text": "CHUNK_SIZE"
-              },
-              "n3": {
-                "text": "CooperativeFilterEngine"
-              },
-              "n4": {
-                "text": "processSlice"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Engine checks for urgent interruption signals between small slices.",
-            "values": {
-              "n1": {
-                "text": "items"
-              },
-              "n2": {
-                "text": "CHUNK_SIZE"
-              },
-              "n3": {
-                "text": "CooperativeFilterEngine"
-              },
-              "n4": {
-                "text": "processSlice"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          },
-          {
             "at": "say4",
-            "caption": "Cooperative yielding mechanism reduces memory pressure spikes.",
+            "caption": "Process the first chunk cleanly and yield back to the browser.",
             "values": {
-              "n1": {
-                "text": "items"
-              },
-              "n2": {
-                "text": "CHUNK_SIZE"
-              },
-              "n3": {
-                "text": "CooperativeFilterEngine"
-              },
-              "n4": {
-                "text": "processSlice"
-              }
+              "engine": { "var": "engine", "line": 28 },
+              "job1": { "out": 1 },
+              "job2": { "text": "Fintech" }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "engine": "data", "job1": "ok", "job2": "idle" },
+            "arrows": [["engine", "job1"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Bump activeJobId when a newer keystroke starts a fresh search job.",
+            "values": {
+              "engine": { "text": "activeJobId" },
+              "job1": { "var": "job1", "line": 29 },
+              "job2": { "var": "job2", "line": 31 }
             },
-            "arrows": [
-              [
-                "n4",
-                "n1"
-              ]
-            ]
+            "tones": { "engine": "ok", "job1": "idle", "job2": "data" },
+            "arrows": [["engine", "job1"], ["job1", "job2"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Preempt obsolete job one at the chunk boundary to save wasted scans.",
+            "values": {
+              "engine": { "text": "preempted" },
+              "job1": { "out": 2 },
+              "job2": { "text": "running" }
+            },
+            "tones": { "engine": "data", "job1": "error", "job2": "data" },
+            "arrows": [["engine", "job1"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Complete all chunks for fresh job two and commit exact Fintech matches.",
+            "values": {
+              "engine": { "out": 1 },
+              "job1": { "out": 2 },
+              "job2": { "out": 3 }
+            },
+            "tones": { "engine": "ok", "job1": "error", "job2": "ok" },
+            "arrows": [["engine", "job1"], ["job1", "job2"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Cooperative Time-Slicing: Priority Queue and Chunking",
+        "title": "Chunked Filter Preemption: Engine -> Job 1 Preempted -> Job 2 Committed",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "items"
-          },
-          {
-            "id": "n2",
-            "label": "CHUNK_SIZE"
-          },
-          {
-            "id": "n3",
-            "label": "CooperativeFilterEngine"
-          },
-          {
-            "id": "n4",
-            "label": "processSlice"
-          }
+          { "id": "engine", "label": "engine", "tappable": true },
+          { "id": "job1", "label": "job1", "tappable": true },
+          { "id": "job2", "label": "job2", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Synchronous array loops block execution thread and drop frames.",
-            "values": {
-              "n1": {
-                "text": "items"
-              },
-              "n2": {
-                "text": "CHUNK_SIZE"
-              },
-              "n3": {
-                "text": "CooperativeFilterEngine"
-              },
-              "n4": {
-                "text": "processSlice"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "Fiber reconciler breaks rendering into cooperative work units.",
-            "values": {
-              "n1": {
-                "text": "items"
-              },
-              "n2": {
-                "text": "CHUNK_SIZE"
-              },
-              "n3": {
-                "text": "CooperativeFilterEngine"
-              },
-              "n4": {
-                "text": "processSlice"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Engine checks for urgent interruption signals between small slices.",
-            "values": {
-              "n1": {
-                "text": "items"
-              },
-              "n2": {
-                "text": "CHUNK_SIZE"
-              },
-              "n3": {
-                "text": "CooperativeFilterEngine"
-              },
-              "n4": {
-                "text": "processSlice"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          },
-          {
             "at": "say4",
-            "caption": "Cooperative yielding mechanism reduces memory pressure spikes.",
+            "caption": "Process the first chunk cleanly and yield back to the browser.",
             "values": {
-              "n1": {
-                "text": "items"
-              },
-              "n2": {
-                "text": "CHUNK_SIZE"
-              },
-              "n3": {
-                "text": "CooperativeFilterEngine"
-              },
-              "n4": {
-                "text": "processSlice"
-              }
+              "engine": "Chunk size = 2,500 rows per slice",
+              "job1": "JOB #1 chunk done (cursor=2500)",
+              "job2": "Not started yet"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "engine": "data", "job1": "ok", "job2": "idle" },
+            "arrows": [["engine", "job1"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Bump activeJobId when a newer keystroke starts a fresh search job.",
+            "values": {
+              "engine": "activeJobId bumped from 1 -> 2!",
+              "job1": "Job #1 ('F') now behind activeJobId",
+              "job2": "Job #2 ('Fintech') starts at cursor = 0"
             },
-            "arrows": [
-              [
-                "n4",
-                "n1"
-              ]
-            ]
+            "tones": { "engine": "ok", "job1": "idle", "job2": "data" },
+            "arrows": [["engine", "job1"], ["job1", "job2"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Preempt obsolete job one at the chunk boundary to save wasted scans.",
+            "values": {
+              "engine": "job.id (1) !== activeJobId (2) -> PREEMPT!",
+              "job1": "JOB #1 PREEMPTED at row 2500 (saved 7500 rows)",
+              "job2": "Running cleanly across 4 chunks"
+            },
+            "tones": { "engine": "data", "job1": "error", "job2": "data" },
+            "arrows": [["engine", "job1"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Complete all chunks for fresh job two and commit exact Fintech matches.",
+            "values": {
+              "engine": "JOB #1 chunk done (cursor=2500)",
+              "job1": "JOB #1 PREEMPTED at row 2500 (saved 7500 rows)",
+              "job2": "JOB #2 DONE -> 2500 matches for \"Fintech\""
+            },
+            "tones": { "engine": "ok", "job1": "error", "job2": "ok" },
+            "arrows": [["engine", "job1"], ["job1", "job2"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Virtual Viewport Rendering and Stale Visual Indicators with useDeferredValue",
-      "codeHash": "7d3605226db09d4d0b537bd3b9cce963f285ebf8ffb10ca6b28f909060d82d2a",
+      "partIndex": 3,
+      "partTitle": "Virtual Windowing & Stale Dimming with getVirtualSlice()",
+      "codeHash": "cea243fa8351f6309293b0bc03ff13c24f729127ee0be991afc2b850e474ab86",
       "spec": {
         "template": "boxes",
-        "title": "Virtual Viewport Slice Calculation and Stale Visual Presentation",
+        "title": "Virtual Viewport Windowing with getVirtualSlice()",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "calculateVirtualWindow"
-          },
-          {
-            "id": "b2",
-            "label": "scrollTop"
-          },
-          {
-            "id": "b3",
-            "label": "offsetY"
-          },
-          {
-            "id": "b4",
-            "label": "computeGridVisualState"
-          }
+          { "id": "scrollTop", "label": "scrollTop", "tappable": true },
+          { "id": "overscan", "label": "overscan", "tappable": true },
+          { "id": "getVirtualSlice", "label": "getVirtualSlice", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Full screen spinners destroy user reading context and visual focus.",
+            "at": "say6",
+            "caption": "Clamp startIndex at zero so overscan near the top stays non-negative.",
             "values": {
-              "b1": {
-                "text": "calculateVirtualWindow"
-              },
-              "b2": {
-                "text": "scrollTop"
-              },
-              "b3": {
-                "text": "offsetY"
-              },
-              "b4": {
-                "text": "computeGridVisualState"
-              }
+              "scrollTop": { "text": "0" },
+              "overscan": { "text": "2" },
+              "getVirtualSlice": { "out": 2 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "scrollTop": "data", "overscan": "ok", "getVirtualSlice": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Deferred value signals staleness with subtle opacity adjustments.",
+            "at": "say10",
+            "caption": "Mount only the visible window plus overscan rows at standard scroll.",
             "values": {
-              "b1": {
-                "text": "calculateVirtualWindow"
-              },
-              "b2": {
-                "text": "scrollTop"
-              },
-              "b3": {
-                "text": "offsetY"
-              },
-              "b4": {
-                "text": "computeGridVisualState"
-              }
+              "scrollTop": { "text": "400" },
+              "overscan": { "text": "2" },
+              "getVirtualSlice": { "out": 1 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
-            }
+            "tones": { "scrollTop": "ok", "overscan": "ok", "getVirtualSlice": "ok" }
           },
           {
-            "at": "say3",
-            "caption": "Viewport virtualization renders only visible rows inside container.",
+            "at": "say12",
+            "caption": "Floor partial scroll positions cleanly instead of rounding up row indices.",
             "values": {
-              "b1": {
-                "text": "calculateVirtualWindow"
-              },
-              "b2": {
-                "text": "scrollTop"
-              },
-              "b3": {
-                "text": "offsetY"
-              },
-              "b4": {
-                "text": "computeGridVisualState"
-              }
+              "scrollTop": { "text": "415" },
+              "overscan": { "var": "s3", "line": 9 },
+              "getVirtualSlice": { "out": 3 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "scrollTop": "data", "overscan": "ok", "getVirtualSlice": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Synergy decouples dataset size from active DOM rendering overhead.",
+            "at": "say13",
+            "caption": "Respect custom rowHeight and zero overscan without hardcoded constants.",
             "values": {
-              "b1": {
-                "text": "calculateVirtualWindow"
-              },
-              "b2": {
-                "text": "scrollTop"
-              },
-              "b3": {
-                "text": "offsetY"
-              },
-              "b4": {
-                "text": "computeGridVisualState"
-              }
+              "scrollTop": { "out": 4 },
+              "overscan": { "out": 5 },
+              "getVirtualSlice": { "out": 1 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "scrollTop": "ok", "overscan": "ok", "getVirtualSlice": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Virtual Viewport Slice Calculation and Stale Visual Presentation",
+        "title": "Virtual Viewport Windowing with getVirtualSlice()",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "calculateVirtualWindow"
-          },
-          {
-            "id": "b2",
-            "label": "scrollTop"
-          },
-          {
-            "id": "b3",
-            "label": "offsetY"
-          },
-          {
-            "id": "b4",
-            "label": "computeGridVisualState"
-          }
+          { "id": "scrollTop", "label": "scrollTop", "tappable": true },
+          { "id": "overscan", "label": "overscan", "tappable": true },
+          { "id": "getVirtualSlice", "label": "getVirtualSlice", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Full screen spinners destroy user reading context and visual focus.",
+            "at": "say6",
+            "caption": "Clamp startIndex at zero so overscan near the top stays non-negative.",
             "values": {
-              "b1": {
-                "text": "calculateVirtualWindow"
-              },
-              "b2": {
-                "text": "scrollTop"
-              },
-              "b3": {
-                "text": "offsetY"
-              },
-              "b4": {
-                "text": "computeGridVisualState"
-              }
+              "scrollTop": "0px (top of scrollable list)",
+              "overscan": "2 buffer rows (clamped at 0!)",
+              "getVirtualSlice": "top (0,40,100,2) -> 0..4"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "scrollTop": "data", "overscan": "ok", "getVirtualSlice": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Deferred value signals staleness with subtle opacity adjustments.",
+            "at": "say10",
+            "caption": "Mount only the visible window plus overscan rows at standard scroll.",
             "values": {
-              "b1": {
-                "text": "calculateVirtualWindow"
-              },
-              "b2": {
-                "text": "scrollTop"
-              },
-              "b3": {
-                "text": "offsetY"
-              },
-              "b4": {
-                "text": "computeGridVisualState"
-              }
+              "scrollTop": "400px (rowHeight=40, viewport=200)",
+              "overscan": "2 rows above & 2 rows below",
+              "getVirtualSlice": "standard (400,40,200,2) -> 8..17"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
-            }
+            "tones": { "scrollTop": "ok", "overscan": "ok", "getVirtualSlice": "ok" }
           },
           {
-            "at": "say3",
-            "caption": "Viewport virtualization renders only visible rows inside container.",
+            "at": "say12",
+            "caption": "Floor partial scroll positions cleanly instead of rounding up row indices.",
             "values": {
-              "b1": {
-                "text": "calculateVirtualWindow"
-              },
-              "b2": {
-                "text": "scrollTop"
-              },
-              "b3": {
-                "text": "offsetY"
-              },
-              "b4": {
-                "text": "computeGridVisualState"
-              }
+              "scrollTop": "415px -> Math.floor(415/40) = 10",
+              "overscan": "{ startIndex: 8, endIndex: 17 }",
+              "getVirtualSlice": "partial (415,40,200,2) -> 8..17"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "scrollTop": "data", "overscan": "ok", "getVirtualSlice": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Synergy decouples dataset size from active DOM rendering overhead.",
+            "at": "say13",
+            "caption": "Respect custom rowHeight and zero overscan without hardcoded constants.",
             "values": {
-              "b1": {
-                "text": "calculateVirtualWindow"
-              },
-              "b2": {
-                "text": "scrollTop"
-              },
-              "b3": {
-                "text": "offsetY"
-              },
-              "b4": {
-                "text": "computeGridVisualState"
-              }
+              "scrollTop": "zero overscan (250,50,300,0) -> 5..11",
+              "overscan": "near-top clamp (40,40,200,3) -> 0..9",
+              "getVirtualSlice": "standard (400,40,200,2) -> 8..17"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "scrollTop": "ok", "overscan": "ok", "getVirtualSlice": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Production Stress Testing: Benchmarking Frame Rates and 10,000-Row Throughput",
-      "codeHash": "2eeff36aab29a3157368a5586a3d1e380bb122ad6a78319bd88c749a104dd59a",
+      "partIndex": 4,
+      "partTitle": "Deterministic 60 FPS Frame-Budget Audit with auditLatency()",
+      "codeHash": "72ec74ce5cce326ba66b87a5eaf95e977ed7431249d4b450b9b5b2a0246cd222",
       "spec": {
-        "template": "states",
-        "title": "Production Benchmark Harness: Latency Telemetry Engine",
-        "states": [
-          {
-            "id": "s1",
-            "label": "BenchmarkGridEngine"
-          },
-          {
-            "id": "s2",
-            "label": "simulateKeystroke"
-          },
-          {
-            "id": "s3",
-            "label": "executeConcurrentJob"
-          },
-          {
-            "id": "s4",
-            "label": "metrics"
-          }
-        ],
+        "template": "compare",
+        "title": "Naive Blocking Sync Filter (Jank) vs Concurrent 60 FPS Slices (Pass)",
+        "leftLabel": "Jank (>= 16.6ms)",
+        "rightLabel": "60 FPS Pass (< 16.6ms)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Web standards formalize interaction latency benchmarks for apps.",
-            "values": {
-              "s1": {
-                "text": "BenchmarkGridEngine"
-              },
-              "s2": {
-                "text": "simulateKeystroke"
-              },
-              "s3": {
-                "text": "executeConcurrentJob"
-              },
-              "s4": {
-                "text": "metrics"
-              }
+            "at": "say7",
+            "caption": "Urgent keystrokes and short slices pass well below the frame deadline.",
+            "left": {
+              "code": "naive 10k sync filter (42.5ms)",
+              "result": { "out": 5 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
+            "right": {
+              "code": "auditLatency(1.4) & auditLatency(4.8)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say2",
-            "caption": "Typing simulation verifies urgent handlers execute without delays.",
-            "values": {
-              "s1": {
-                "text": "BenchmarkGridEngine"
-              },
-              "s2": {
-                "text": "simulateKeystroke"
-              },
-              "s3": {
-                "text": "executeConcurrentJob"
-              },
-              "s4": {
-                "text": "metrics"
-              }
+            "at": "say8",
+            "caption": "Durations strictly below the deadline still qualify as passing frames.",
+            "left": {
+              "code": "auditLatency(42.5) -> blows budget",
+              "result": { "out": 5 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "idle",
-              "s4": "idle"
+            "right": {
+              "code": "auditLatency(16.5) -> strictly < 16.6",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say3",
-            "caption": "Benchmark harness records timestamps and logs immediate telemetry.",
-            "values": {
-              "s1": {
-                "text": "BenchmarkGridEngine"
-              },
-              "s2": {
-                "text": "simulateKeystroke"
-              },
-              "s3": {
-                "text": "executeConcurrentJob"
-              },
-              "s4": {
-                "text": "metrics"
-              }
+            "at": "say9",
+            "caption": "Exact boundary hits return jank because the check is strictly less than.",
+            "left": {
+              "code": "auditLatency(16.6) -> exact boundary!",
+              "result": { "out": 4 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "data"
+            "right": {
+              "code": "auditLatency(4.8) -> fiber chunk slice",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Urgent event processing leaves main thread receptive to user input.",
-            "values": {
-              "s1": {
-                "text": "BenchmarkGridEngine"
-              },
-              "s2": {
-                "text": "simulateKeystroke"
-              },
-              "s3": {
-                "text": "executeConcurrentJob"
-              },
-              "s4": {
-                "text": "metrics"
-              }
+            "at": "say12",
+            "caption": "Audit deterministic sample durations cleanly without flaky system clocks.",
+            "left": {
+              "code": "exact 16.6ms & 42.5ms -> jank",
+              "result": { "out": 4 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
+            "right": {
+              "code": "1.4ms, 4.8ms, 16.5ms -> pass",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Production Benchmark Harness: Latency Telemetry Engine",
-        "states": [
-          {
-            "id": "s1",
-            "label": "BenchmarkGridEngine"
-          },
-          {
-            "id": "s2",
-            "label": "simulateKeystroke"
-          },
-          {
-            "id": "s3",
-            "label": "executeConcurrentJob"
-          },
-          {
-            "id": "s4",
-            "label": "metrics"
-          }
-        ],
+        "template": "compare",
+        "title": "Naive Blocking Sync Filter (Jank) vs Concurrent 60 FPS Slices (Pass)",
+        "leftLabel": "Jank (>= 16.6ms)",
+        "rightLabel": "60 FPS Pass (< 16.6ms)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Web standards formalize interaction latency benchmarks for apps.",
-            "values": {
-              "s1": {
-                "text": "BenchmarkGridEngine"
-              },
-              "s2": {
-                "text": "simulateKeystroke"
-              },
-              "s3": {
-                "text": "executeConcurrentJob"
-              },
-              "s4": {
-                "text": "metrics"
-              }
+            "at": "say7",
+            "caption": "Urgent keystrokes and short slices pass well below the frame deadline.",
+            "left": {
+              "code": "naive 10k sync filter (42.5ms)",
+              "result": "naive 10k sync filter (42.5ms) -> jank",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
+            "right": {
+              "code": "auditLatency(1.4) & auditLatency(4.8)",
+              "result": "urgent keystroke (1.4ms) -> pass",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say2",
-            "caption": "Typing simulation verifies urgent handlers execute without delays.",
-            "values": {
-              "s1": {
-                "text": "BenchmarkGridEngine"
-              },
-              "s2": {
-                "text": "simulateKeystroke"
-              },
-              "s3": {
-                "text": "executeConcurrentJob"
-              },
-              "s4": {
-                "text": "metrics"
-              }
+            "at": "say8",
+            "caption": "Durations strictly below the deadline still qualify as passing frames.",
+            "left": {
+              "code": "auditLatency(42.5) -> blows budget",
+              "result": "naive 10k sync filter (42.5ms) -> jank",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "idle",
-              "s4": "idle"
+            "right": {
+              "code": "auditLatency(16.5) -> strictly < 16.6",
+              "result": "just under limit (16.5ms) -> pass",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say3",
-            "caption": "Benchmark harness records timestamps and logs immediate telemetry.",
-            "values": {
-              "s1": {
-                "text": "BenchmarkGridEngine"
-              },
-              "s2": {
-                "text": "simulateKeystroke"
-              },
-              "s3": {
-                "text": "executeConcurrentJob"
-              },
-              "s4": {
-                "text": "metrics"
-              }
+            "at": "say9",
+            "caption": "Exact boundary hits return jank because the check is strictly less than.",
+            "left": {
+              "code": "auditLatency(16.6) -> exact boundary!",
+              "result": "exact 16.6 boundary (16.6ms) -> jank",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "data"
+            "right": {
+              "code": "auditLatency(4.8) -> fiber chunk slice",
+              "result": "fiber chunk slice (4.8ms) -> pass",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Urgent event processing leaves main thread receptive to user input.",
-            "values": {
-              "s1": {
-                "text": "BenchmarkGridEngine"
-              },
-              "s2": {
-                "text": "simulateKeystroke"
-              },
-              "s3": {
-                "text": "executeConcurrentJob"
-              },
-              "s4": {
-                "text": "metrics"
-              }
+            "at": "say12",
+            "caption": "Audit deterministic sample durations cleanly without flaky system clocks.",
+            "left": {
+              "code": "exact 16.6ms & 42.5ms -> jank",
+              "result": "exact 16.6 boundary (16.6ms) -> jank",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
+            "right": {
+              "code": "1.4ms, 4.8ms, 16.5ms -> pass",
+              "result": "fiber chunk slice (4.8ms) -> pass",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]

@@ -1,651 +1,605 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 49,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "The Separation of Reconciler and Renderer: How React Core Traverses Component Trees Across Any Target Platform",
-      "codeHash": "79ce3d4c9b29e5420d916dcd9a8840464fd12cf746ae1314e54f013a41bfc3f6",
+      "partTitle": "Decoupling React Core, react-reconciler & Platform HostConfigs",
+      "codeHash": "402798e0362018ee1bb31f1ed6d8eb8171b01ef70818566705ee0641db2957ac",
       "spec": {
         "template": "compare",
-        "title": "Reconciler vs Platform Renderer",
-        "left": {
-          "title": "The Reconciler",
-          "subtitle": "Universal Core",
-          "items": [
-            {
-              "label": "Fiber Tree",
-              "text": "Reconciler",
-              "tone": "ok"
-            },
-            {
-              "label": "Diffing Engine",
-              "text": "react-reconciler",
-              "tone": "ok"
-            }
-          ]
-        },
-        "right": {
-          "title": "The Renderer",
-          "subtitle": "Platform Adapter",
-          "items": [
-            {
-              "label": "Platform Adapter",
-              "text": "Renderer",
-              "tone": "data"
-            },
-            {
-              "label": "Target Contract",
-              "text": "HostConfig",
-              "tone": "data"
-            }
-          ]
-        },
+        "title": "One Reconciler Driving Two HostConfigs",
+        "leftLabel": "JSON HostConfig",
+        "rightLabel": "Terminal HostConfig",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "React separates abstract reconciliation logic from platform rendering."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The reconciler manages the fiber tree and concurrent priority lanes."
+            "caption": "React core defines elements and hooks identically across every target.",
+            "left": {
+              "code": "tree = { type: 'panel', ... }",
+              "result": { "text": "jsonHostConfig" },
+              "tone": "data",
+              "checks": ["Same element tree"]
+            },
+            "right": {
+              "code": "tree = { type: 'panel', ... }",
+              "result": { "text": "terminalHostConfig" },
+              "tone": "data",
+              "checks": ["Same element tree"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Platform renderers implement the host config contract to mount nodes."
+            "caption": "Fiber reconciler calculates minimal tree updates agnostic of host targets.",
+            "left": {
+              "code": "reconcileTree(tree, jsonHost)",
+              "result": { "text": "JSON_NODE" },
+              "tone": "ok",
+              "checks": ["Delegates via HostConfig"]
+            },
+            "right": {
+              "code": "reconcileTree(tree, cliHost)",
+              "result": { "text": "CLI_BOX" },
+              "tone": "ok",
+              "checks": ["Delegates via HostConfig"]
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Swapping platform HostConfigs renders one component tree to different targets.",
+            "left": {
+              "code": "createInstance -> JSON_NODE",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Headless JSON graph"]
+            },
+            "right": {
+              "code": "createInstance -> CLI_BOX",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["Formatted CLI lines"]
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Both HostConfigs execute honestly to output structured JSON and CLI lines.",
+            "left": {
+              "code": "jsonHostConfig output",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Fast DOM-free testing"]
+            },
+            "right": {
+              "code": "terminalHostConfig output",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["Live terminal rendering"]
+            }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Reconciler vs Platform Renderer",
-        "left": {
-          "title": "The Reconciler",
-          "subtitle": "Universal Core",
-          "items": [
-            {
-              "label": "Fiber Tree",
-              "text": "Reconciler",
-              "tone": "ok"
-            },
-            {
-              "label": "Diffing Engine",
-              "text": "react-reconciler",
-              "tone": "ok"
-            }
-          ]
-        },
-        "right": {
-          "title": "The Renderer",
-          "subtitle": "Platform Adapter",
-          "items": [
-            {
-              "label": "Platform Adapter",
-              "text": "Renderer",
-              "tone": "data"
-            },
-            {
-              "label": "Target Contract",
-              "text": "HostConfig",
-              "tone": "data"
-            }
-          ]
-        },
+        "title": "One Reconciler Driving Two HostConfigs",
+        "leftLabel": "JSON HostConfig",
+        "rightLabel": "Terminal HostConfig",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "React separates abstract reconciliation logic from platform rendering."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The reconciler manages the fiber tree and concurrent priority lanes."
+            "caption": "React core defines elements and hooks identically across every target.",
+            "left": {
+              "code": "tree = { type: 'panel', ... }",
+              "result": "Targets jsonHostConfig",
+              "tone": "data",
+              "checks": ["Same element tree"]
+            },
+            "right": {
+              "code": "tree = { type: 'panel', ... }",
+              "result": "Targets terminalHostConfig",
+              "tone": "data",
+              "checks": ["Same element tree"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Platform renderers implement the host config contract to mount nodes."
+            "caption": "Fiber reconciler calculates minimal tree updates agnostic of host targets.",
+            "left": {
+              "code": "reconcileTree(tree, jsonHost)",
+              "result": "Builds JSON_NODE graph",
+              "tone": "ok",
+              "checks": ["Delegates via HostConfig"]
+            },
+            "right": {
+              "code": "reconcileTree(tree, cliHost)",
+              "result": "Builds CLI_BOX lines",
+              "tone": "ok",
+              "checks": ["Delegates via HostConfig"]
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Swapping platform HostConfigs renders one component tree to different targets.",
+            "left": {
+              "code": "createInstance -> JSON_NODE",
+              "result": "JSON target -> root=panel, children=2",
+              "tone": "ok",
+              "checks": ["Headless JSON graph"]
+            },
+            "right": {
+              "code": "createInstance -> CLI_BOX",
+              "result": "CLI target -> PANEL(cyan): [STATUS] PinIT Build: ONLINE ; [METRIC] Latency: 14ms",
+              "tone": "ok",
+              "checks": ["Formatted CLI lines"]
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Both HostConfigs execute honestly to output structured JSON and CLI lines.",
+            "left": {
+              "code": "jsonHostConfig output",
+              "result": "JSON target -> root=panel, children=2",
+              "tone": "ok",
+              "checks": ["Fast DOM-free testing"]
+            },
+            "right": {
+              "code": "terminalHostConfig output",
+              "result": "CLI target -> PANEL(cyan): [STATUS] PinIT Build: ONLINE ; [METRIC] Latency: 14ms",
+              "tone": "ok",
+              "checks": ["Live terminal rendering"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Dissecting the HostConfig Interface: Mutation vs Persistence Modes, Tree Mutation Primitives & Lifecycle Hooks",
-      "codeHash": "5e127cb71f1b6afd2d5b69eb4efeb5879ed3b34a4305a8b85d7a8ea7c8dbc8bb",
+      "partTitle": "Mutation-Mode HostConfig, React 18 vs 19 Diffing & Building computePropDiff()",
+      "codeHash": "c14b4d492b2881ef10d2cdc6449c23d33885d350ef4f4d92c9e92a592ab4d4a2",
       "spec": {
         "template": "flow",
-        "title": "HostConfig Lifecycle Pipeline",
+        "title": "Mutation-Mode Prop Diff Pipeline",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Create Node",
-            "text": "createInstance",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Attach Child",
-            "text": "appendInitialChild",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Compute Diff",
-            "text": "prepareUpdate",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Apply Mutation",
-            "text": "commitUpdate",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "Initial Tree"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "Props Changed"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "Commit"
-          }
+          { "id": "render", "label": "createInstance", "tappable": true },
+          { "id": "diff", "label": "computePropDiff", "tappable": true },
+          { "id": "commit", "label": "commitUpdate", "tappable": true },
+          { "id": "done", "label": "null", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "n1"
-            ],
-            "caption": "React allocates host instances during the initial render phase."
+            "caption": "Render phase creates detached instances off-screen with sequential identifiers.",
+            "values": {
+              "render": { "text": "node-1" },
+              "diff": { "text": "oldProps" },
+              "commit": { "text": "commitUpdate" },
+              "done": { "text": "null" }
+            },
+            "tones": { "render": "data", "diff": "idle", "commit": "idle", "done": "idle" },
+            "arrows": [["render", "diff"]]
           },
           {
             "at": "say3",
-            "highlight": [
-              "n1",
-              "n2"
-            ],
-            "caption": "Initial children attach to parent nodes before mounting on screen."
+            "caption": "Commit phase applies synchronous tree updates once reconciliation finishes.",
+            "values": {
+              "render": { "text": "node-1" },
+              "diff": { "out": 1 },
+              "commit": { "text": "commitUpdate" },
+              "done": { "text": "null" }
+            },
+            "tones": { "render": "ok", "diff": "data", "commit": "data", "done": "idle" },
+            "arrows": [["diff", "commit"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "n3"
-            ],
-            "caption": "Prop diffing computes minimal update payloads during reconciliation."
+            "caption": "Unchanged text props return null so reconciler skips redundant commit work.",
+            "values": {
+              "render": { "text": "node-1" },
+              "diff": { "text": "null" },
+              "commit": { "text": "prepareUpdate" },
+              "done": { "out": 1 }
+            },
+            "tones": { "render": "ok", "diff": "ok", "commit": "idle", "done": "ok" },
+            "arrows": [["commit", "done"]]
           },
           {
-            "at": "say5",
-            "highlight": [
-              "n4"
-            ],
-            "caption": "The commit phase applies the update payload to the physical platform."
+            "at": "say11",
+            "caption": "Strict inequality preserves falsy empty strings and distinguishes zero cleanly.",
+            "values": {
+              "render": { "text": "node-1" },
+              "diff": { "out": 2 },
+              "commit": { "text": "commitUpdate" },
+              "done": { "text": "null" }
+            },
+            "tones": { "render": "ok", "diff": "ok", "commit": "ok", "done": "ok" },
+            "arrows": [["render", "diff"], ["diff", "commit"], ["commit", "done"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "HostConfig Lifecycle Pipeline",
+        "title": "Mutation-Mode Prop Diff Pipeline",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Create Node",
-            "text": "createInstance",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Attach Child",
-            "text": "appendInitialChild",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Compute Diff",
-            "text": "prepareUpdate",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Apply Mutation",
-            "text": "commitUpdate",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "Initial Tree"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "Props Changed"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "Commit"
-          }
+          { "id": "render", "label": "createInstance", "tappable": true },
+          { "id": "diff", "label": "computePropDiff", "tappable": true },
+          { "id": "commit", "label": "commitUpdate", "tappable": true },
+          { "id": "done", "label": "null", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "n1"
-            ],
-            "caption": "React allocates host instances during the initial render phase."
+            "caption": "Render phase creates detached instances off-screen with sequential identifiers.",
+            "values": {
+              "render": "Detached id=node-1",
+              "diff": "Awaiting update",
+              "commit": "Idle",
+              "done": "Idle"
+            },
+            "tones": { "render": "data", "diff": "idle", "commit": "idle", "done": "idle" },
+            "arrows": [["render", "diff"]]
           },
           {
             "at": "say3",
-            "highlight": [
-              "n1",
-              "n2"
-            ],
-            "caption": "Initial children attach to parent nodes before mounting on screen."
+            "caption": "Commit phase applies synchronous tree updates once reconciliation finishes.",
+            "values": {
+              "render": "node-1 ready",
+              "diff": "Detached id=node-1 | A->B: {\"text\":\"B\"} | A->A: null",
+              "commit": "Applies { text: 'B' }",
+              "done": "Bailout when null"
+            },
+            "tones": { "render": "ok", "diff": "data", "commit": "data", "done": "idle" },
+            "arrows": [["diff", "commit"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "n3"
-            ],
-            "caption": "Prop diffing computes minimal update payloads during reconciliation."
+            "caption": "Unchanged text props return null so reconciler skips redundant commit work.",
+            "values": {
+              "render": "node-1",
+              "diff": "A -> A returns null",
+              "commit": "Skipped cleanly",
+              "done": "Detached id=node-1 | A->B: {\"text\":\"B\"} | A->A: null"
+            },
+            "tones": { "render": "ok", "diff": "ok", "commit": "idle", "done": "ok" },
+            "arrows": [["commit", "done"]]
           },
           {
-            "at": "say5",
-            "highlight": [
-              "n4"
-            ],
-            "caption": "The commit phase applies the update payload to the physical platform."
+            "at": "say11",
+            "caption": "Strict inequality preserves falsy empty strings and distinguishes zero cleanly.",
+            "values": {
+              "render": "node-1",
+              "diff": "Falsy A->\"\": {\"text\":\"\"} | Strict 0->\"\": {\"text\":\"\"} | ExtraPropIgnored: null",
+              "commit": "Applies falsy '' safely",
+              "done": "Extra color -> null"
+            },
+            "tones": { "render": "ok", "diff": "ok", "commit": "ok", "done": "ok" },
+            "arrows": [["render", "diff"], ["diff", "commit"], ["commit", "done"]]
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "The Virtual Node Graph: Representing Host Instances, Attribute Diffs, Child Traversal & Layout Tree Updates",
-      "codeHash": "2b1af034884f92b9c3ccedfb13c92fa844fa57cad8e912fabb9db6a0b79df57b",
+      "partTitle": "Headless Virtual Node Graphs, Layout Metrics & Building createVirtualNode()",
+      "codeHash": "3234eb4a3baa006339e1c83248b2bf21a27ba93f824b7df8b55c8ff71fe8267c",
       "spec": {
         "template": "boxes",
-        "title": "Virtual Node Graph Hierarchy",
+        "title": "Headless Virtual Node Allocator",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Root Container",
-            "text": "Virtual Node Graph",
-            "tone": "ok"
-          },
-          {
-            "id": "b2",
-            "title": "Panel Box",
-            "text": "box",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Text Leaf",
-            "text": "text",
-            "tone": "idle"
-          }
+          { "id": "type", "label": "type", "tappable": true },
+          { "id": "props", "label": "props", "tappable": true },
+          { "id": "children", "label": "children", "tappable": true },
+          { "id": "layout", "label": "layout", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "b1"
-            ],
-            "caption": "Non-browser environments require a custom in-memory node graph."
+            "at": "say6",
+            "caption": "Shallow cloning props isolates virtual nodes from caller object mutations.",
+            "values": {
+              "type": { "text": "box" },
+              "props": { "out": 1 },
+              "children": { "text": "children: []" },
+              "layout": { "text": "computeBoxLayout" }
+            },
+            "tones": { "type": "data", "props": "ok", "children": "data", "layout": "idle" }
           },
           {
-            "at": "say2",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "The virtual tree hierarchy mirrors the structure of react components."
+            "at": "say7",
+            "caption": "Every allocation creates a fresh independent empty children array.",
+            "values": {
+              "type": { "text": "panel" },
+              "props": { "text": "null" },
+              "children": { "out": 2 },
+              "layout": { "text": "computeBoxLayout" }
+            },
+            "tones": { "type": "data", "props": "ok", "children": "ok", "layout": "idle" }
           },
           {
-            "at": "say3",
-            "highlight": [
-              "b2",
-              "b3"
-            ],
-            "caption": "Box containers manage layouts while text nodes store string content."
+            "at": "say8",
+            "caption": "Object spread preserves falsy prop values without dropping zero counts.",
+            "values": {
+              "type": { "text": "box" },
+              "props": { "out": 1 },
+              "children": { "text": "childA" },
+              "layout": { "text": "computeBoxLayout" }
+            },
+            "tones": { "type": "ok", "props": "ok", "children": "ok", "layout": "data" }
+          },
+          {
+            "at": "say12",
+            "caption": "Headless layout pass computes deterministic bounding dimensions in memory.",
+            "values": {
+              "type": { "text": "box" },
+              "props": { "text": "cyan" },
+              "children": { "text": "childB" },
+              "layout": { "out": 3 }
+            },
+            "tones": { "type": "ok", "props": "ok", "children": "ok", "layout": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Virtual Node Graph Hierarchy",
+        "title": "Headless Virtual Node Allocator",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Root Container",
-            "text": "Virtual Node Graph",
-            "tone": "ok"
-          },
-          {
-            "id": "b2",
-            "title": "Panel Box",
-            "text": "box",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Text Leaf",
-            "text": "text",
-            "tone": "idle"
-          }
+          { "id": "type", "label": "type", "tappable": true },
+          { "id": "props", "label": "props", "tappable": true },
+          { "id": "children", "label": "children", "tappable": true },
+          { "id": "layout", "label": "layout", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "b1"
-            ],
-            "caption": "Non-browser environments require a custom in-memory node graph."
+            "at": "say6",
+            "caption": "Shallow cloning props isolates virtual nodes from caller object mutations.",
+            "values": {
+              "type": "'box'",
+              "props": "ShallowClone intact -> color=cyan, falsyOk=true",
+              "children": "Fresh empty []",
+              "layout": "Pending layout"
+            },
+            "tones": { "type": "data", "props": "ok", "children": "data", "layout": "idle" }
           },
           {
-            "at": "say2",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "The virtual tree hierarchy mirrors the structure of react components."
+            "at": "say7",
+            "caption": "Every allocation creates a fresh independent empty children array.",
+            "values": {
+              "type": "'panel'",
+              "props": "null -> {} safely",
+              "children": "Independent children -> true | nullPropsKeys=0",
+              "layout": "Ready"
+            },
+            "tones": { "type": "data", "props": "ok", "children": "ok", "layout": "idle" }
           },
           {
-            "at": "say3",
-            "highlight": [
-              "b2",
-              "b3"
-            ],
-            "caption": "Box containers manage layouts while text nodes store string content."
+            "at": "say8",
+            "caption": "Object spread preserves falsy prop values without dropping zero counts.",
+            "values": {
+              "type": "'box'",
+              "props": "ShallowClone intact -> color=cyan, falsyOk=true",
+              "children": "2 text children attached",
+              "layout": "Walking child heights"
+            },
+            "tones": { "type": "ok", "props": "ok", "children": "ok", "layout": "data" }
+          },
+          {
+            "at": "say12",
+            "caption": "Headless layout pass computes deterministic bounding dimensions in memory.",
+            "values": {
+              "type": "'box'",
+              "props": "color='cyan' intact",
+              "children": "childA + childB",
+              "layout": "Layout -> box (26x4) children=2"
+            },
+            "tones": { "type": "ok", "props": "ok", "children": "ok", "layout": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Building a Functional Headless Terminal ANSI Reconciler in Pure JavaScript",
-      "codeHash": "988569d834deb4c8194ba48b4c88d76842ac65df34e383282f5379152edf4b12",
+      "partTitle": "Double-Buffered Terminal Line Diffing & Escaped ANSI Patching",
+      "codeHash": "5d39a9b3aca02ca723358365edb96e86c82cbfe6c93293a249ee14db18c32498",
       "spec": {
         "template": "states",
-        "title": "Terminal Rendering Pipeline",
+        "title": "Double-Buffered ANSI Diff Cycle",
         "states": [
-          {
-            "id": "traversal",
-            "label": "Tree Traversal",
-            "text": "Depth-First Traversal",
-            "tone": "ok"
-          },
-          {
-            "id": "formatting",
-            "label": "ANSI Encoding",
-            "text": "ANSI Escape Sequences",
-            "tone": "data"
-          },
-          {
-            "id": "output",
-            "label": "Screen Paint",
-            "text": "stdout",
-            "tone": "idle"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "traversal",
-            "to": "formatting",
-            "label": "Format Nodes"
-          },
-          {
-            "from": "formatting",
-            "to": "output",
-            "label": "Flush Buffer"
-          }
+          { "id": "mount", "label": "Initial Mount" },
+          { "id": "diffing", "label": "Line Diff Pass" },
+          { "id": "patched", "label": "ANSI Row Patch" },
+          { "id": "swapped", "label": "Buffers Swapped" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "traversal"
-            ],
-            "caption": "Terminal rendering converts virtual trees into command-line output."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "formatting"
-            ],
-            "caption": "ANSI escape sequences apply colors and text formatting in the shell."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "output"
-            ],
-            "caption": "The serializer compiles styled jsx text into colored terminal output."
+            "caption": "Initial mount paints every row cleanly against an empty previous buffer.",
+            "currentState": "mount",
+            "transition": { "from": "mount", "to": "mount", "label": { "out": 1 } },
+            "tone": "data"
+          },
+          {
+            "at": "say4",
+            "caption": "Line diff compares previous and next buffers skipping identical rows.",
+            "currentState": "diffing",
+            "transition": { "from": "mount", "to": "diffing", "label": { "out": 2 } },
+            "tone": "data"
+          },
+          {
+            "at": "say5",
+            "caption": "Minimal escaped ANSI cursor sequence updates only the changed status row.",
+            "currentState": "patched",
+            "transition": { "from": "diffing", "to": "patched", "label": { "out": 3 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say6",
+            "caption": "Swapping line buffers prepares cleanly for the next commit without flicker.",
+            "currentState": "swapped",
+            "transition": { "from": "patched", "to": "swapped", "label": { "out": 2 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Terminal Rendering Pipeline",
+        "title": "Double-Buffered ANSI Diff Cycle",
         "states": [
-          {
-            "id": "traversal",
-            "label": "Tree Traversal",
-            "text": "Depth-First Traversal",
-            "tone": "ok"
-          },
-          {
-            "id": "formatting",
-            "label": "ANSI Encoding",
-            "text": "ANSI Escape Sequences",
-            "tone": "data"
-          },
-          {
-            "id": "output",
-            "label": "Screen Paint",
-            "text": "stdout",
-            "tone": "idle"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "traversal",
-            "to": "formatting",
-            "label": "Format Nodes"
-          },
-          {
-            "from": "formatting",
-            "to": "output",
-            "label": "Flush Buffer"
-          }
+          { "id": "mount", "label": "Initial Mount" },
+          { "id": "diffing", "label": "Line Diff Pass" },
+          { "id": "patched", "label": "ANSI Row Patch" },
+          { "id": "swapped", "label": "Buffers Swapped" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "traversal"
-            ],
-            "caption": "Terminal rendering converts virtual trees into command-line output."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "formatting"
-            ],
-            "caption": "ANSI escape sequences apply colors and text formatting in the shell."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "output"
-            ],
-            "caption": "The serializer compiles styled jsx text into colored terminal output."
+            "caption": "Initial mount paints every row cleanly against an empty previous buffer.",
+            "currentState": "mount",
+            "transition": { "from": "mount", "to": "mount", "label": "Frame 1 mount -> repainted=4/4 lines" },
+            "tone": "data"
+          },
+          {
+            "at": "say4",
+            "caption": "Line diff compares previous and next buffers skipping identical rows.",
+            "currentState": "diffing",
+            "transition": { "from": "mount", "to": "diffing", "label": "Frame 2 diff -> repainted=1/4 line (row 3)" },
+            "tone": "data"
+          },
+          {
+            "at": "say5",
+            "caption": "Minimal escaped ANSI cursor sequence updates only the changed status row.",
+            "currentState": "patched",
+            "transition": { "from": "diffing", "to": "patched", "label": "ANSI patch -> \\x1b[3;1H\\x1b[32m| Status: HEALTHY            |\\x1b[0m" },
+            "tone": "ok"
+          },
+          {
+            "at": "say6",
+            "caption": "Swapping line buffers prepares cleanly for the next commit without flicker.",
+            "currentState": "swapped",
+            "transition": { "from": "patched", "to": "swapped", "label": "prevBuffer swapped (1/4 row repainted)" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Complete Custom Renderer Simulation: Scheduling Fibers, Diffing Text Nodes, and Committing Terminal Virtual Layouts",
-      "codeHash": "89d39042abb8954ad4e4b23278892626e9cd92496ad66985a689362b72edf57c",
+      "partTitle": "PinIT's End-to-End Headless HostConfig Reconciler & CLI Telemetry Engine",
+      "codeHash": "214c0971811ba3e133297aa6cbbcd64fceecedf4f170a9c7a1bee343ee7b3812",
       "spec": {
         "template": "flow",
-        "title": "Custom Renderer Execution Cycle",
+        "title": "PinIT Headless CLI Reconciler Flow",
         "nodes": [
-          {
-            "id": "mount",
-            "label": "Initial Mount",
-            "text": "mount",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "diff",
-            "label": "Diffing Phase",
-            "text": "diffPayload",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "repaint",
-            "label": "Buffer Repaint",
-            "text": "renderToScreen",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "mount",
-            "to": "diff",
-            "label": "Telemetry Event"
-          },
-          {
-            "from": "diff",
-            "to": "repaint",
-            "label": "Frame Repaint"
-          }
+          { "id": "alloc", "label": "createVirtualNode", "tappable": true },
+          { "id": "diff", "label": "computePropDiff", "tappable": true },
+          { "id": "commit", "label": "commitCalls", "tappable": true },
+          { "id": "flush", "label": "changedRows", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "mount"
-            ],
-            "caption": "The renderer performs an initial mount pass to construct the screen."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "diff"
-            ],
-            "caption": "The host config abstraction drives custom terminal reconcilers cleanly."
+            "caption": "Mount phase constructs host status rows cleanly via virtual node allocator.",
+            "values": {
+              "alloc": { "out": 1 },
+              "diff": { "text": "null" },
+              "commit": { "text": "commitCalls" },
+              "flush": { "text": "prevBuffer" }
+            },
+            "tones": { "alloc": "data", "diff": "idle", "commit": "idle", "flush": "idle" },
+            "arrows": [["alloc", "diff"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "repaint"
-            ],
-            "caption": "Minimal mutation payloads repaint the terminal frame buffer."
+            "caption": "Identical header and queue props return null skipping commit updates.",
+            "values": {
+              "alloc": { "text": "root" },
+              "diff": { "text": "null" },
+              "commit": { "text": "commitUpdate" },
+              "flush": { "text": "nextBuffer" }
+            },
+            "tones": { "alloc": "ok", "diff": "ok", "commit": "idle", "flush": "idle" },
+            "arrows": [["diff", "commit"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Single changed build row commits one node update and flushes one line.",
+            "values": {
+              "alloc": { "text": "root" },
+              "diff": { "text": "Build: PASSED" },
+              "commit": { "out": 1 },
+              "flush": { "out": 2 }
+            },
+            "tones": { "alloc": "ok", "diff": "data", "commit": "ok", "flush": "ok" },
+            "arrows": [["commit", "flush"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Deterministic reconciler proves minimal commit calls and minimal line repaints.",
+            "values": {
+              "alloc": { "text": "createVirtualNode" },
+              "diff": { "text": "computePropDiff" },
+              "commit": { "out": 1 },
+              "flush": { "out": 2 }
+            },
+            "tones": { "alloc": "ok", "diff": "ok", "commit": "ok", "flush": "ok" },
+            "arrows": [["alloc", "diff"], ["diff", "commit"], ["commit", "flush"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Custom Renderer Execution Cycle",
+        "title": "PinIT Headless CLI Reconciler Flow",
         "nodes": [
-          {
-            "id": "mount",
-            "label": "Initial Mount",
-            "text": "mount",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "diff",
-            "label": "Diffing Phase",
-            "text": "diffPayload",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "repaint",
-            "label": "Buffer Repaint",
-            "text": "renderToScreen",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "mount",
-            "to": "diff",
-            "label": "Telemetry Event"
-          },
-          {
-            "from": "diff",
-            "to": "repaint",
-            "label": "Frame Repaint"
-          }
+          { "id": "alloc", "label": "createVirtualNode", "tappable": true },
+          { "id": "diff", "label": "computePropDiff", "tappable": true },
+          { "id": "commit", "label": "commitCalls", "tappable": true },
+          { "id": "flush", "label": "changedRows", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "mount"
-            ],
-            "caption": "The renderer performs an initial mount pass to construct the screen."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "diff"
-            ],
-            "caption": "The host config abstraction drives custom terminal reconcilers cleanly."
+            "caption": "Mount phase constructs host status rows cleanly via virtual node allocator.",
+            "values": {
+              "alloc": "Mounted lines=3 | commitUpdate calls=1",
+              "diff": "Pending update",
+              "commit": "0 commits yet",
+              "flush": "3 initial lines painted"
+            },
+            "tones": { "alloc": "data", "diff": "idle", "commit": "idle", "flush": "idle" },
+            "arrows": [["alloc", "diff"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "repaint"
-            ],
-            "caption": "Minimal mutation payloads repaint the terminal frame buffer."
+            "caption": "Identical header and queue props return null skipping commit updates.",
+            "values": {
+              "alloc": "header + queue nodes",
+              "diff": "computePropDiff -> null (2x)",
+              "commit": "Skipped on unchanged rows",
+              "flush": "Rows 1 & 3 untouched"
+            },
+            "tones": { "alloc": "ok", "diff": "ok", "commit": "idle", "flush": "idle" },
+            "arrows": [["diff", "commit"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Single changed build row commits one node update and flushes one line.",
+            "values": {
+              "alloc": "build node",
+              "diff": "{ text: 'Build: PASSED' }",
+              "commit": "Mounted lines=3 | commitUpdate calls=1",
+              "flush": "Repainted=1/3 -> row 2: [build] Build: PASSED"
+            },
+            "tones": { "alloc": "ok", "diff": "data", "commit": "ok", "flush": "ok" },
+            "arrows": [["commit", "flush"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Deterministic reconciler proves minimal commit calls and minimal line repaints.",
+            "values": {
+              "alloc": "3 shallow-cloned nodes",
+              "diff": "2 null bailouts, 1 patch",
+              "commit": "Mounted lines=3 | commitUpdate calls=1",
+              "flush": "Repainted=1/3 -> row 2: [build] Build: PASSED"
+            },
+            "tones": { "alloc": "ok", "diff": "ok", "commit": "ok", "flush": "ok" },
+            "arrows": [["alloc", "diff"], ["diff", "commit"], ["commit", "flush"]]
           }
         ]
       }

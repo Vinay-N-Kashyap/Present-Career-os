@@ -21,11 +21,15 @@ export interface LessonCodeMeta {
 
 export function resolveLessonCodeMeta(questId: string): LessonCodeMeta {
   const id = (questId || '').toLowerCase();
-  const parsedPrefix = parseQuestId(questId || '')?.prefix;
+  const parsed = parseQuestId(questId || '');
+  const parsedPrefix = parsed?.prefix;
   const fallbackPrefix = id.split(/-d\d+|-day/i)[0] || '';
   const prefix = parsedPrefix || fallbackPrefix;
   const language = prefix ? getLongLessonLanguage(prefix) : undefined;
 
+  if ((prefix === 'react-basics' || id.startsWith('react-basics-')) && parsed?.dayNum && parsed.dayNum <= 7) {
+    return { fileName: 'main.js', commandPrompt: '$ node main.js', languageLabel: 'JavaScript' };
+  }
   if (id.includes('react') || prefix.includes('react')) {
     return { fileName: 'app.tsx', commandPrompt: '$ npx tsx app.tsx', languageLabel: 'React / TSX' };
   }

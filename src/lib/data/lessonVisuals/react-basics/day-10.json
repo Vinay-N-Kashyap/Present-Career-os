@@ -2,1389 +2,606 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 10,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Reconciliation Mechanics of Array Children & The Multi-Child Diffing Algorithm",
-      "codeHash": "2d6fcdf246d9f1cb7fe1900248ddefd3005f5d55bc85c6adf9958e752b8b0356",
+      "partIndex": 0,
+      "partTitle": "Turning JavaScript Arrays into JSX Lists with .map()",
+      "codeHash": "27248801af4cd94c38ac06bf51472154f1e78d1a98b1e0b0fbf1da853e3cbd0d",
       "spec": {
         "template": "flow",
-        "title": "Two Pass Multi Child Diffing Algorithm and Map Resolution",
+        "title": "Mapping Data Arrays into JSX List Rows",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "linear",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "keys",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Map",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Fiber",
-            "tappable": false
-          }
+          { "id": "items", "label": "items", "tappable": true },
+          { "id": "rows", "label": "rows", "tappable": true },
+          { "id": "renderJobList", "label": "renderJobList", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Rendering collections of dynamic data occurs in the UI layer.",
-            "values": {
-              "n1": {
-                "text": "linear"
-              },
-              "n2": {
-                "text": "keys"
-              },
-              "n3": {
-                "text": "Map"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "General purpose tree diffing requires complex traversal algorithms.",
+            "caption": "Transform JavaScript array items into matching list elements.",
             "values": {
-              "n1": {
-                "text": "linear"
-              },
-              "n2": {
-                "text": "keys"
-              },
-              "n3": {
-                "text": "Map"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+              "items": { "text": "Frontend" },
+              "rows": { "text": "" },
+              "renderJobList": { "var": "renderJobList", "line": 1 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Reconciliation divides children array processing into two distinct passes.",
-            "values": {
-              "n1": {
-                "text": "linear"
-              },
-              "n2": {
-                "text": "keys"
-              },
-              "n3": {
-                "text": "Map"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "items": "data", "rows": "idle", "renderJobList": "data" },
+            "arrows": [["items", "rows"]]
           },
           {
             "at": "say4",
-            "caption": "Key mismatch terminates the first traversal pass immediately.",
+            "caption": "Build a new array of elements inside unordered list tags.",
             "values": {
-              "n1": {
-                "text": "linear"
-              },
-              "n2": {
-                "text": "keys"
-              },
-              "n3": {
-                "text": "Map"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+              "items": { "text": "Backend" },
+              "rows": { "var": "rows", "line": 2 },
+              "renderJobList": { "out": 1 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "items": "data", "rows": "ok", "renderJobList": "ok" },
+            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Return empty list tags cleanly when items array holds zero rows.",
+            "values": {
+              "items": { "text": "[]" },
+              "rows": { "text": "[]" },
+              "renderJobList": { "out": 3 }
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "items": "idle", "rows": "idle", "renderJobList": "ok" },
+            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Verify four example arrays render matching list item output.",
+            "values": {
+              "items": { "text": "Mobile" },
+              "rows": { "out": 2 },
+              "renderJobList": { "out": 4 }
+            },
+            "tones": { "items": "ok", "rows": "ok", "renderJobList": "ok" },
+            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Two Pass Multi Child Diffing Algorithm and Map Resolution",
+        "title": "Mapping Data Arrays into JSX List Rows",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "linear",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "keys",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Map",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Fiber",
-            "tappable": false
-          }
+          { "id": "items", "label": "items", "tappable": true },
+          { "id": "rows", "label": "rows", "tappable": true },
+          { "id": "renderJobList", "label": "renderJobList", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Rendering collections of dynamic data occurs in the UI layer.",
-            "values": {
-              "n1": {
-                "text": "linear"
-              },
-              "n2": {
-                "text": "keys"
-              },
-              "n3": {
-                "text": "Map"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "General purpose tree diffing requires complex traversal algorithms.",
+            "caption": "Transform JavaScript array items into matching list elements.",
             "values": {
-              "n1": {
-                "text": "linear"
-              },
-              "n2": {
-                "text": "keys"
-              },
-              "n3": {
-                "text": "Map"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+              "items": "['Frontend', 'Backend']",
+              "rows": "(waiting for .map())",
+              "renderJobList": "function renderJobList({ items })"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Reconciliation divides children array processing into two distinct passes.",
-            "values": {
-              "n1": {
-                "text": "linear"
-              },
-              "n2": {
-                "text": "keys"
-              },
-              "n3": {
-                "text": "Map"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "items": "data", "rows": "idle", "renderJobList": "data" },
+            "arrows": [["items", "rows"]]
           },
           {
             "at": "say4",
-            "caption": "Key mismatch terminates the first traversal pass immediately.",
+            "caption": "Build a new array of elements inside unordered list tags.",
             "values": {
-              "n1": {
-                "text": "linear"
-              },
-              "n2": {
-                "text": "keys"
-              },
-              "n3": {
-                "text": "Map"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+              "items": "['Frontend', 'Backend']",
+              "rows": "['<li>Frontend</li>', '<li>Backend</li>']",
+              "renderJobList": "<ul><li>Frontend</li><li>Backend</li></ul>"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "items": "data", "rows": "ok", "renderJobList": "ok" },
+            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Return empty list tags cleanly when items array holds zero rows.",
+            "values": {
+              "items": "[] (0 items)",
+              "rows": "[] (map skips cleanly)",
+              "renderJobList": "<ul></ul>"
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "items": "idle", "rows": "idle", "renderJobList": "ok" },
+            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Verify four example arrays render matching list item output.",
+            "values": {
+              "items": "['Design', 'Data', 'Mobile']",
+              "rows": "Single: <ul><li>DevOps</li></ul>",
+              "renderJobList": "<ul><li>Design</li><li>Data</li><li>Mobile</li></ul>"
+            },
+            "tones": { "items": "ok", "rows": "ok", "renderJobList": "ok" },
+            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
           }
         ]
       }
     },
     {
-      "partTitle": "The Pitfalls of Array Indices as Keys: Mutation Inversion & State Corruption",
-      "codeHash": "23858384df6351b7ff3305523177e5c9ccc95109acb78154ffe9da33706f9f4c",
+      "partIndex": 1,
+      "partTitle": "Why Every List Item Needs a Stable Key Prop (Not Array Index!)",
+      "codeHash": "279730e47e365d4bb97c141670a7054f6061e3c148d7e94cd0dfdfd1affc3d83",
       "spec": {
-        "template": "boxes",
-        "title": "Stable Primary Key vs Positional Index Key Under Mutation",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "index",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Mutation Inversion",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "key",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Fiber",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Index Key Mismatch vs Permanent ID Key",
+        "leftLabel": "Positional Key: key={idx}",
+        "rightLabel": "Entity Key: key={job.id}",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Passing array indices as keys creates dangerous anti patterns.",
-            "values": {
-              "b1": {
-                "text": "index"
-              },
-              "b2": {
-                "text": "Mutation Inversion"
-              },
-              "b3": {
-                "text": "key"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Prepending a new entry shifts existing task list items downward.",
-            "values": {
-              "b1": {
-                "text": "index"
-              },
-              "b2": {
-                "text": "Mutation Inversion"
-              },
-              "b3": {
-                "text": "key"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Matching index keys causes components to reuse the wrong fiber.",
-            "values": {
-              "b1": {
-                "text": "index"
-              },
-              "b2": {
-                "text": "Mutation Inversion"
-              },
-              "b3": {
-                "text": "key"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Uncontrolled inputs and text selections lose state consistency.",
-            "values": {
-              "b1": {
-                "text": "index"
-              },
-              "b2": {
-                "text": "Mutation Inversion"
-              },
-              "b3": {
-                "text": "key"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
+            "caption": "Watch index zero keep Frontend note inside prepended Urgent row.",
+            "left": {
+              "code": "idx = 0 (was Frontend, now Urgent QA)",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "job.id = 'job-0' (new record)",
+              "result": { "out": 5 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Avoid random keys that destroy focus and rebuild every list row.",
+            "left": {
+              "code": "key={Math.random()}",
+              "result": { "text": "random" },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "key={job.id}",
+              "result": { "text": "stable" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Keep permanent identifiers paired cleanly with each job object.",
+            "left": {
+              "code": "[key-1] Frontend",
+              "result": { "out": 3 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "[key-job-1] Frontend",
+              "result": { "out": 6 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Verify stable keys lock Check Vercel onto the Frontend item row.",
+            "left": {
+              "code": "simulatePrepend(true)",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "simulatePrepend(false)",
+              "result": { "out": 6 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Stable Primary Key vs Positional Index Key Under Mutation",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "index",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Mutation Inversion",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "key",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Fiber",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Index Key Mismatch vs Permanent ID Key",
+        "leftLabel": "Positional Key: key={idx}",
+        "rightLabel": "Entity Key: key={job.id}",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Passing array indices as keys creates dangerous anti patterns.",
-            "values": {
-              "b1": {
-                "text": "index"
-              },
-              "b2": {
-                "text": "Mutation Inversion"
-              },
-              "b3": {
-                "text": "key"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Prepending a new entry shifts existing task list items downward.",
-            "values": {
-              "b1": {
-                "text": "index"
-              },
-              "b2": {
-                "text": "Mutation Inversion"
-              },
-              "b3": {
-                "text": "key"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Matching index keys causes components to reuse the wrong fiber.",
-            "values": {
-              "b1": {
-                "text": "index"
-              },
-              "b2": {
-                "text": "Mutation Inversion"
-              },
-              "b3": {
-                "text": "key"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Uncontrolled inputs and text selections lose state consistency.",
-            "values": {
-              "b1": {
-                "text": "index"
-              },
-              "b2": {
-                "text": "Mutation Inversion"
-              },
-              "b3": {
-                "text": "key"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
+            "caption": "Watch index zero keep Frontend note inside prepended Urgent row.",
+            "left": {
+              "code": "idx = 0 (was Frontend, now Urgent QA)",
+              "result": "[key-0] Urgent QA -> note: Check Vercel (WRONG!)",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "job.id = 'job-0' (new record)",
+              "result": "[key-job-0] Urgent QA -> note: Brand new note",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Avoid random keys that destroy focus and rebuild every list row.",
+            "left": {
+              "code": "key={Math.random()}",
+              "result": "New key every render -> unmounts input focus!",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "key={job.id}",
+              "result": "Stable ID preserves DOM node & typed notes",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Keep permanent identifiers paired cleanly with each job object.",
+            "left": {
+              "code": "[key-1] Frontend",
+              "result": "[key-1] Frontend -> note: Check Stripe (WRONG!)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "[key-job-1] Frontend",
+              "result": "[key-job-1] Frontend -> note: Check Vercel",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Verify stable keys lock Check Vercel onto the Frontend item row.",
+            "left": {
+              "code": "simulatePrepend(true)",
+              "result": "Positional keys shift state onto wrong jobs",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "simulatePrepend(false)",
+              "result": "Entity IDs keep every row note matched safely",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "DOM Node Reordering Heuristics & Keyed Fiber Lifecycle (Placement, Update, Deletion)",
-      "codeHash": "6749563a1a49172eb834859525bfadf942424153d2b63eaee7038f85088628d6",
+      "partIndex": 2,
+      "partTitle": "Rules for Good Keys and Keyed React.Fragment Wrappers",
+      "codeHash": "87ab7ca84fa69c5ab99b53a15575bdd6fea04ca4278d2a4d85ef920507bebc02",
       "spec": {
-        "template": "flow",
-        "title": "Last Placed Index Tracking and Minimal DOM Relocation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "DOM",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "lastPlacedIndex",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Placement",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "insertBefore",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Keyed Fragment Sibling Pairs in Mapped Lists",
+        "boxes": [
+          { "id": "sampleJobs", "label": "sampleJobs", "tappable": true },
+          { "id": "formatGlossaryRows", "label": "formatGlossaryRows", "tappable": true },
+          { "id": "rows", "label": "rows", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Reconciliation schedules physical DOM manipulations for the commit phase.",
-            "values": {
-              "n1": {
-                "text": "DOM"
-              },
-              "n2": {
-                "text": "lastPlacedIndex"
-              },
-              "n3": {
-                "text": "Placement"
-              },
-              "n4": {
-                "text": "insertBefore"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "DOM node mutations trigger expensive browser style recalculations.",
+            "caption": "Keep keys unique only among siblings inside the same mapped array.",
             "values": {
-              "n1": {
-                "text": "DOM"
-              },
-              "n2": {
-                "text": "lastPlacedIndex"
-              },
-              "n3": {
-                "text": "Placement"
-              },
-              "n4": {
-                "text": "insertBefore"
-              }
+              "sampleJobs": { "var": "sampleJobs", "line": 9 },
+              "formatGlossaryRows": { "text": "unique" },
+              "rows": { "text": "" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "sampleJobs": "data", "formatGlossaryRows": "data", "rows": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "Tracking lastPlacedIndex records the highest old fiber position placed.",
+            "at": "say6",
+            "caption": "Spell full Fragment tag cleanly to attach key prop on sibling pairs.",
             "values": {
-              "n1": {
-                "text": "DOM"
-              },
-              "n2": {
-                "text": "lastPlacedIndex"
-              },
-              "n3": {
-                "text": "Placement"
-              },
-              "n4": {
-                "text": "insertBefore"
-              }
+              "sampleJobs": { "text": "Fragment" },
+              "formatGlossaryRows": { "var": "formatGlossaryRows", "line": 1 },
+              "rows": { "var": "rows", "line": 2 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "sampleJobs": "data", "formatGlossaryRows": "ok", "rows": "data" }
           },
           {
-            "at": "say4",
-            "caption": "Nodes with lower indices move rightward and receive placement flags.",
+            "at": "say8",
+            "caption": "Output paired term and detail rows for Vercel and Stripe companies.",
             "values": {
-              "n1": {
-                "text": "DOM"
-              },
-              "n2": {
-                "text": "lastPlacedIndex"
-              },
-              "n3": {
-                "text": "Placement"
-              },
-              "n4": {
-                "text": "insertBefore"
-              }
+              "sampleJobs": { "text": "Vercel" },
+              "formatGlossaryRows": { "out": 1 },
+              "rows": { "out": 2 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "sampleJobs": "ok", "formatGlossaryRows": "ok", "rows": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Place key strictly on outermost returned element inside loops.",
+            "values": {
+              "sampleJobs": { "text": "Stripe" },
+              "formatGlossaryRows": { "out": 1 },
+              "rows": { "out": 2 }
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "sampleJobs": "ok", "formatGlossaryRows": "ok", "rows": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Last Placed Index Tracking and Minimal DOM Relocation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "DOM",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "lastPlacedIndex",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Placement",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "insertBefore",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Keyed Fragment Sibling Pairs in Mapped Lists",
+        "boxes": [
+          { "id": "sampleJobs", "label": "sampleJobs", "tappable": true },
+          { "id": "formatGlossaryRows", "label": "formatGlossaryRows", "tappable": true },
+          { "id": "rows", "label": "rows", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Reconciliation schedules physical DOM manipulations for the commit phase.",
-            "values": {
-              "n1": {
-                "text": "DOM"
-              },
-              "n2": {
-                "text": "lastPlacedIndex"
-              },
-              "n3": {
-                "text": "Placement"
-              },
-              "n4": {
-                "text": "insertBefore"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "DOM node mutations trigger expensive browser style recalculations.",
+            "caption": "Keep keys unique only among siblings inside the same mapped array.",
             "values": {
-              "n1": {
-                "text": "DOM"
-              },
-              "n2": {
-                "text": "lastPlacedIndex"
-              },
-              "n3": {
-                "text": "Placement"
-              },
-              "n4": {
-                "text": "insertBefore"
-              }
+              "sampleJobs": "[{ id: 'j1' }, { id: 'j2' }]",
+              "formatGlossaryRows": "Unique within each parent .map() list",
+              "rows": "(waiting)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "sampleJobs": "data", "formatGlossaryRows": "data", "rows": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "Tracking lastPlacedIndex records the highest old fiber position placed.",
+            "at": "say6",
+            "caption": "Spell full Fragment tag cleanly to attach key prop on sibling pairs.",
             "values": {
-              "n1": {
-                "text": "DOM"
-              },
-              "n2": {
-                "text": "lastPlacedIndex"
-              },
-              "n3": {
-                "text": "Placement"
-              },
-              "n4": {
-                "text": "insertBefore"
-              }
+              "sampleJobs": "<React.Fragment key={job.id}>",
+              "formatGlossaryRows": "Shorthand <>...</> rejects props cleanly",
+              "rows": "Pairs <dt> and <dd> with zero <div> wrapper"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "sampleJobs": "data", "formatGlossaryRows": "ok", "rows": "data" }
           },
           {
-            "at": "say4",
-            "caption": "Nodes with lower indices move rightward and receive placement flags.",
+            "at": "say8",
+            "caption": "Output paired term and detail rows for Vercel and Stripe companies.",
             "values": {
-              "n1": {
-                "text": "DOM"
-              },
-              "n2": {
-                "text": "lastPlacedIndex"
-              },
-              "n3": {
-                "text": "Placement"
-              },
-              "n4": {
-                "text": "insertBefore"
-              }
+              "sampleJobs": "j1 -> Vercel | j2 -> Stripe",
+              "formatGlossaryRows": "[key=j1] <dt>Vercel</dt><dd>Frontend</dd>",
+              "rows": "[key=j2] <dt>Stripe</dt><dd>Backend</dd>"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "sampleJobs": "ok", "formatGlossaryRows": "ok", "rows": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Place key strictly on outermost returned element inside loops.",
+            "values": {
+              "sampleJobs": "Outer loop tag owns key={job.id}",
+              "formatGlossaryRows": "Valid semantic <dl> children rendered",
+              "rows": "Zero duplicate sibling keys allowed"
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "sampleJobs": "ok", "formatGlossaryRows": "ok", "rows": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Virtualization Architecture for Large Collections: Windowing, Overscan & Layout Slicing",
-      "codeHash": "3cf8c420954b897c51c14f61302a92237ffc2085208208cd397fe666ebc794ac",
+      "partIndex": 3,
+      "partTitle": "Validating Unique List IDs with JavaScript Set and hasUniqueIds",
+      "codeHash": "d2671d4d3ab58fee07d569291fda2374d655e615eb54ea56255692e667ca4d62",
       "spec": {
-        "template": "boxes",
-        "title": "Viewport Virtualization and Scroll Windowing Engine",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Virtualization",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Windowing",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "viewport",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "overscan",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Single-Pass Set Duplicate Detection States",
+        "states": [
+          { "id": "init", "label": "Empty Set" },
+          { "id": "scan", "label": "Collecting IDs" },
+          { "id": "dup", "label": "Duplicate Found" },
+          { "id": "clean", "label": "All Unique" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Browsers face physical limits managing thousands of simultaneous DOM nodes.",
-            "values": {
-              "b1": {
-                "text": "Virtualization"
-              },
-              "b2": {
-                "text": "Windowing"
-              },
-              "b3": {
-                "text": "viewport"
-              },
-              "b4": {
-                "text": "overscan"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "List virtualization and windowing display massive datasets efficiently.",
-            "values": {
-              "b1": {
-                "text": "Virtualization"
-              },
-              "b2": {
-                "text": "Windowing"
-              },
-              "b3": {
-                "text": "viewport"
-              },
-              "b4": {
-                "text": "overscan"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Virtualized lists calculate container height and precise item positions.",
-            "values": {
-              "b1": {
-                "text": "Virtualization"
-              },
-              "b2": {
-                "text": "Windowing"
-              },
-              "b3": {
-                "text": "viewport"
-              },
-              "b4": {
-                "text": "overscan"
-              }
+            "caption": "Create empty seen Set clipboard before scanning job items.",
+            "currentState": "init",
+            "transition": {
+              "from": "init",
+              "to": "scan",
+              "label": { "var": "seen", "line": 2 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tone": "data"
           },
           {
-            "at": "say4",
-            "caption": "Overscan buffers render extra items to prevent visual scroll flashes.",
-            "values": {
-              "b1": {
-                "text": "Virtualization"
-              },
-              "b2": {
-                "text": "Windowing"
-              },
-              "b3": {
-                "text": "viewport"
-              },
-              "b4": {
-                "text": "overscan"
-              }
+            "at": "say9",
+            "caption": "Handle string IDs and empty arrays cleanly inside one Set loop.",
+            "currentState": "scan",
+            "transition": {
+              "from": "scan",
+              "to": "clean",
+              "label": { "out": 4 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tone": "ok"
+          },
+          {
+            "at": "say12",
+            "caption": "Catch repeated identifier immediately and return false early.",
+            "currentState": "dup",
+            "transition": {
+              "from": "scan",
+              "to": "dup",
+              "label": { "out": 3 }
+            },
+            "tone": "error"
+          },
+          {
+            "at": "say13",
+            "caption": "Confirm unique feed identifiers safely before React builds keys.",
+            "currentState": "clean",
+            "transition": {
+              "from": "init",
+              "to": "clean",
+              "label": { "out": 5 }
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Viewport Virtualization and Scroll Windowing Engine",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Virtualization",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Windowing",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "viewport",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "overscan",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Single-Pass Set Duplicate Detection States",
+        "states": [
+          { "id": "init", "label": "Empty Set" },
+          { "id": "scan", "label": "Collecting IDs" },
+          { "id": "dup", "label": "Duplicate Found" },
+          { "id": "clean", "label": "All Unique" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Browsers face physical limits managing thousands of simultaneous DOM nodes.",
-            "values": {
-              "b1": {
-                "text": "Virtualization"
-              },
-              "b2": {
-                "text": "Windowing"
-              },
-              "b3": {
-                "text": "viewport"
-              },
-              "b4": {
-                "text": "overscan"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "List virtualization and windowing display massive datasets efficiently.",
-            "values": {
-              "b1": {
-                "text": "Virtualization"
-              },
-              "b2": {
-                "text": "Windowing"
-              },
-              "b3": {
-                "text": "viewport"
-              },
-              "b4": {
-                "text": "overscan"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Virtualized lists calculate container height and precise item positions.",
-            "values": {
-              "b1": {
-                "text": "Virtualization"
-              },
-              "b2": {
-                "text": "Windowing"
-              },
-              "b3": {
-                "text": "viewport"
-              },
-              "b4": {
-                "text": "overscan"
-              }
+            "caption": "Create empty seen Set clipboard before scanning job items.",
+            "currentState": "init",
+            "transition": {
+              "from": "init",
+              "to": "scan",
+              "label": "const seen = new Set() created inside call"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tone": "data"
           },
           {
-            "at": "say4",
-            "caption": "Overscan buffers render extra items to prevent visual scroll flashes.",
-            "values": {
-              "b1": {
-                "text": "Virtualization"
-              },
-              "b2": {
-                "text": "Windowing"
-              },
-              "b3": {
-                "text": "viewport"
-              },
-              "b4": {
-                "text": "overscan"
-              }
+            "at": "say9",
+            "caption": "Handle string IDs and empty arrays cleanly inside one Set loop.",
+            "currentState": "scan",
+            "transition": {
+              "from": "scan",
+              "to": "clean",
+              "label": "String IDs: true (seen={'a','b','c'})"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tone": "ok"
+          },
+          {
+            "at": "say12",
+            "caption": "Catch repeated identifier immediately and return false early.",
+            "currentState": "dup",
+            "transition": {
+              "from": "scan",
+              "to": "dup",
+              "label": "Spread dup: false (seen.has(10) === true)"
+            },
+            "tone": "error"
+          },
+          {
+            "at": "say13",
+            "caption": "Confirm unique feed identifiers safely before React builds keys.",
+            "currentState": "clean",
+            "transition": {
+              "from": "init",
+              "to": "clean",
+              "label": "Empty list: true (returns true safely)"
+            },
+            "tone": "ok"
           }
         ]
       }
     },
     {
-      "partTitle": "Milestone 2 Capstone: Architecting the High-Throughput Dynamic Feed Engine",
-      "codeHash": "c8be7d4dcb2a24fb035cde126b1c63356935f32f5cd563d5c94a68af23decb2a",
+      "partIndex": 4,
+      "partTitle": "Filtering Lists, Empty States & Your PinIT Job Tracker Board",
+      "codeHash": "833c27fd669bad3db70ae665bf1f61dfdd4dfa5415282855448d9a6291a0d450",
       "spec": {
-        "template": "boxes",
-        "title": "Milestone Two Capstone Dynamic Feed Engine Architecture",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Capstone",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "WebSocket",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "dynamic",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "GPU",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "Filter First -> Empty Fallback -> Keyed List Map",
+        "nodes": [
+          { "id": "trackerJobs", "label": "trackerJobs", "tappable": true },
+          { "id": "matching", "label": "matching", "tappable": true },
+          { "id": "renderTrackerBoard", "label": "renderTrackerBoard", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Architecture capstone synthesizes modern frontend engineering principles.",
-            "values": {
-              "b1": {
-                "text": "Capstone"
-              },
-              "b2": {
-                "text": "WebSocket"
-              },
-              "b3": {
-                "text": "dynamic"
-              },
-              "b4": {
-                "text": "GPU"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Enterprise platforms construct dynamic feed engines for high throughput.",
+            "caption": "Filter immutable job array first then map surviving entries cleanly.",
             "values": {
-              "b1": {
-                "text": "Capstone"
-              },
-              "b2": {
-                "text": "WebSocket"
-              },
-              "b3": {
-                "text": "dynamic"
-              },
-              "b4": {
-                "text": "GPU"
-              }
+              "trackerJobs": { "var": "trackerJobs", "line": 10 },
+              "matching": { "var": "matching", "line": 2 },
+              "renderTrackerBoard": { "text": "" }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Raw telemetry packets enter the multi stage ingestion pipeline.",
-            "values": {
-              "b1": {
-                "text": "Capstone"
-              },
-              "b2": {
-                "text": "WebSocket"
-              },
-              "b3": {
-                "text": "dynamic"
-              },
-              "b4": {
-                "text": "GPU"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "trackerJobs": "data", "matching": "data", "renderTrackerBoard": "idle" },
+            "arrows": [["trackerJobs", "matching"]]
           },
           {
             "at": "say4",
-            "caption": "Windowed virtualization controllers calculate visible slice boundaries.",
+            "caption": "Check matching length after filter for helpful empty fallback UI.",
             "values": {
-              "b1": {
-                "text": "Capstone"
-              },
-              "b2": {
-                "text": "WebSocket"
-              },
-              "b3": {
-                "text": "dynamic"
-              },
-              "b4": {
-                "text": "GPU"
-              }
+              "trackerJobs": { "text": "offer" },
+              "matching": { "text": "empty" },
+              "renderTrackerBoard": { "out": 2 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "trackerJobs": "data", "matching": "idle", "renderTrackerBoard": "ok" },
+            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Keep interview rows cleanly keyed while offer renders empty text.",
+            "values": {
+              "trackerJobs": { "text": "interview" },
+              "matching": { "var": "matching", "line": 2 },
+              "renderTrackerBoard": { "out": 1 }
+            },
+            "tones": { "trackerJobs": "data", "matching": "ok", "renderTrackerBoard": "ok" },
+            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Leave source list length unchanged so sibling tabs keep records.",
+            "values": {
+              "trackerJobs": { "out": 3 },
+              "matching": { "out": 1 },
+              "renderTrackerBoard": { "out": 2 }
+            },
+            "tones": { "trackerJobs": "ok", "matching": "ok", "renderTrackerBoard": "ok" },
+            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Milestone Two Capstone Dynamic Feed Engine Architecture",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Capstone",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "WebSocket",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "dynamic",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "GPU",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "Filter First -> Empty Fallback -> Keyed List Map",
+        "nodes": [
+          { "id": "trackerJobs", "label": "trackerJobs", "tappable": true },
+          { "id": "matching", "label": "matching", "tappable": true },
+          { "id": "renderTrackerBoard", "label": "renderTrackerBoard", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Architecture capstone synthesizes modern frontend engineering principles.",
-            "values": {
-              "b1": {
-                "text": "Capstone"
-              },
-              "b2": {
-                "text": "WebSocket"
-              },
-              "b3": {
-                "text": "dynamic"
-              },
-              "b4": {
-                "text": "GPU"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Enterprise platforms construct dynamic feed engines for high throughput.",
+            "caption": "Filter immutable job array first then map surviving entries cleanly.",
             "values": {
-              "b1": {
-                "text": "Capstone"
-              },
-              "b2": {
-                "text": "WebSocket"
-              },
-              "b3": {
-                "text": "dynamic"
-              },
-              "b4": {
-                "text": "GPU"
-              }
+              "trackerJobs": "3 job objects passed via read-only prop",
+              "matching": "jobs.filter(j => j.status === statusFilter)",
+              "renderTrackerBoard": "(waiting for length check)"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Raw telemetry packets enter the multi stage ingestion pipeline.",
-            "values": {
-              "b1": {
-                "text": "Capstone"
-              },
-              "b2": {
-                "text": "WebSocket"
-              },
-              "b3": {
-                "text": "dynamic"
-              },
-              "b4": {
-                "text": "GPU"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "trackerJobs": "data", "matching": "data", "renderTrackerBoard": "idle" },
+            "arrows": [["trackerJobs", "matching"]]
           },
           {
             "at": "say4",
-            "caption": "Windowed virtualization controllers calculate visible slice boundaries.",
+            "caption": "Check matching length after filter for helpful empty fallback UI.",
             "values": {
-              "b1": {
-                "text": "Capstone"
-              },
-              "b2": {
-                "text": "WebSocket"
-              },
-              "b3": {
-                "text": "dynamic"
-              },
-              "b4": {
-                "text": "GPU"
-              }
+              "trackerJobs": "statusFilter = 'offer'",
+              "matching": "[] (0 matches)",
+              "renderTrackerBoard": "<p>No jobs with status: offer</p>"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "trackerJobs": "data", "matching": "idle", "renderTrackerBoard": "ok" },
+            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Keep interview rows cleanly keyed while offer renders empty text.",
+            "values": {
+              "trackerJobs": "statusFilter = 'interview'",
+              "matching": "2 matching rows (id='1', id='2')",
+              "renderTrackerBoard": "<ul>[key=1] Frontend - Vercel | [key=2] Backend - Stripe</ul>"
+            },
+            "tones": { "trackerJobs": "data", "matching": "ok", "renderTrackerBoard": "ok" },
+            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Leave source list length unchanged so sibling tabs keep records.",
+            "values": {
+              "trackerJobs": "Source list unchanged length: 3",
+              "matching": "Interview tab renders 2 keyed rows",
+              "renderTrackerBoard": "Offer tab shows clean empty fallback"
+            },
+            "tones": { "trackerJobs": "ok", "matching": "ok", "renderTrackerBoard": "ok" },
+            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
           }
         ]
       }

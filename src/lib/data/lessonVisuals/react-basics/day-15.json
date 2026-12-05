@@ -2,1305 +2,640 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 15,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Lowest Common Ancestor (LCA) Heuristics & The 'Lifting State Up' Algorithm",
-      "codeHash": "6332442942850150c3bbe2be467e21a8cbbc530d73cc7a11c92699b6314c3d84",
+      "partIndex": 0,
+      "partTitle": "Why Siblings Need Lifted State & One Single Source of Truth",
+      "codeHash": "c6afc901320193cad3389916b9f677d77a78e798d9fad7bf8f678102a44a9c15",
       "spec": {
         "template": "flow",
-        "title": "Lowest Common Ancestor State Lifting Architecture",
+        "title": "Lifted Parent State: Props Flow Down, Callbacks Flow Up",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "LCA",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "state",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "props",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Fiber",
-            "tappable": false
-          }
+          { "id": "tracker", "label": "tracker", "tappable": true },
+          { "id": "addJob", "label": "addJob", "tappable": true },
+          { "id": "jobs", "label": "jobs", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Component trees require rigorous state architecture.",
-            "values": {
-              "n1": {
-                "text": "LCA"
-              },
-              "n2": {
-                "text": "state"
-              },
-              "n3": {
-                "text": "props"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Naive implementations maintain duplicate state copies.",
-            "values": {
-              "n1": {
-                "text": "LCA"
-              },
-              "n2": {
-                "text": "state"
-              },
-              "n3": {
-                "text": "props"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Engineers trace component hierarchy to locate shared parent.",
-            "values": {
-              "n1": {
-                "text": "LCA"
-              },
-              "n2": {
-                "text": "state"
-              },
-              "n3": {
-                "text": "props"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Fiber engine processes updates at lowest common ancestor.",
+            "caption": "Lift shared jobs state up to closest common parent component.",
             "values": {
-              "n1": {
-                "text": "LCA"
-              },
-              "n2": {
-                "text": "state"
-              },
-              "n3": {
-                "text": "props"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+              "tracker": { "var": "tracker", "line": 10 },
+              "addJob": { "text": "parent" },
+              "jobs": { "var": "jobs", "line": 2 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "tracker": "data", "addJob": "idle", "jobs": "data" },
+            "arrows": [["tracker", "jobs"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Send user submit actions upward through parent callback props.",
+            "values": {
+              "tracker": { "text": "onAddJob" },
+              "addJob": { "var": "addJob", "line": 3 },
+              "jobs": { "out": 1 }
             },
-            "arrows": []
+            "tones": { "tracker": "data", "addJob": "ok", "jobs": "data" },
+            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Expose upward addJob callback and downward jobs prop cleanly.",
+            "values": {
+              "tracker": { "var": "createJobTracker", "line": 1 },
+              "addJob": { "text": "Stripe" },
+              "jobs": { "out": 2 }
+            },
+            "tones": { "tracker": "ok", "addJob": "ok", "jobs": "ok" },
+            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Verify sibling job list receives newly submitted Backend role.",
+            "values": {
+              "tracker": { "out": 2 },
+              "addJob": { "text": "Backend" },
+              "jobs": { "out": 3 }
+            },
+            "tones": { "tracker": "ok", "addJob": "ok", "jobs": "ok" },
+            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Lowest Common Ancestor State Lifting Architecture",
+        "title": "Lifted Parent State: Props Flow Down, Callbacks Flow Up",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "LCA",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "state",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "props",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Fiber",
-            "tappable": false
-          }
+          { "id": "tracker", "label": "tracker", "tappable": true },
+          { "id": "addJob", "label": "addJob", "tappable": true },
+          { "id": "jobs", "label": "jobs", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Component trees require rigorous state architecture.",
-            "values": {
-              "n1": {
-                "text": "LCA"
-              },
-              "n2": {
-                "text": "state"
-              },
-              "n3": {
-                "text": "props"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Naive implementations maintain duplicate state copies.",
-            "values": {
-              "n1": {
-                "text": "LCA"
-              },
-              "n2": {
-                "text": "state"
-              },
-              "n3": {
-                "text": "props"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Engineers trace component hierarchy to locate shared parent.",
-            "values": {
-              "n1": {
-                "text": "LCA"
-              },
-              "n2": {
-                "text": "state"
-              },
-              "n3": {
-                "text": "props"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Fiber engine processes updates at lowest common ancestor.",
+            "caption": "Lift shared jobs state up to closest common parent component.",
             "values": {
-              "n1": {
-                "text": "LCA"
-              },
-              "n2": {
-                "text": "state"
-              },
-              "n3": {
-                "text": "props"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+              "tracker": "JobTrackerApp holds 1 single source of truth",
+              "addJob": "(waiting for AddJobForm submit)",
+              "jobs": "[{ id: 1, title: 'Frontend', company: 'Vercel' }]"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "tracker": "data", "addJob": "idle", "jobs": "data" },
+            "arrows": [["tracker", "jobs"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Send user submit actions upward through parent callback props.",
+            "values": {
+              "tracker": "Passes onAddJob={handleAddJob} down to form",
+              "addJob": "AddJobForm calls onAddJob(newJob) upward",
+              "jobs": "Initial list count: 1"
             },
-            "arrows": []
+            "tones": { "tracker": "data", "addJob": "ok", "jobs": "data" },
+            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Expose upward addJob callback and downward jobs prop cleanly.",
+            "values": {
+              "tracker": "setJobs((prev) => [...prev, newJob])",
+              "addJob": "{ id: 2, title: 'Backend', company: 'Stripe' }",
+              "jobs": "After AddJobForm submits: 2"
+            },
+            "tones": { "tracker": "ok", "addJob": "ok", "jobs": "ok" },
+            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Verify sibling job list receives newly submitted Backend role.",
+            "values": {
+              "tracker": "Re-renders both siblings in lockstep",
+              "addJob": "Backend submitted cleanly",
+              "jobs": "Latest card shown in JobList: Backend"
+            },
+            "tones": { "tracker": "ok", "addJob": "ok", "jobs": "ok" },
+            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
           }
         ]
       }
     },
     {
-      "partTitle": "State Colocation Principles: Pushing State Down to Contain Re-Render Blast Radiuses",
-      "codeHash": "8d22a503bc438feb64b91ddcb8da9fe9268673f520ae73d75886eb7cebe12d05",
+      "partIndex": 1,
+      "partTitle": "Deleting Items from Lifted Array State with removeJob(jobs, id)",
+      "codeHash": "d663e1c84f402ac41b610a3fbd37574b003cb76697c3c1ebe80399f761f8ba45",
       "spec": {
         "template": "boxes",
-        "title": "State Colocation & Blast Radius Isolation",
+        "title": "Immutable Deletion via jobs.filter(job => job.id !== id)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "colocation",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "over-hoisting",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "blast",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "radius",
-            "tappable": false
-          }
+          { "id": "jobs", "label": "jobs", "tappable": true },
+          { "id": "removeJob", "label": "removeJob", "tappable": true },
+          { "id": "afterDelete", "label": "afterDelete", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "State colocation serves as complementary architectural rule.",
-            "values": {
-              "b1": {
-                "text": "colocation"
-              },
-              "b2": {
-                "text": "over-hoisting"
-              },
-              "b3": {
-                "text": "blast"
-              },
-              "b4": {
-                "text": "radius"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Over-hoisting creates severe re-render blast radiuses.",
+            "caption": "Report deleted card identifier upward through onDelete callback.",
             "values": {
-              "b1": {
-                "text": "colocation"
-              },
-              "b2": {
-                "text": "over-hoisting"
-              },
-              "b3": {
-                "text": "blast"
-              },
-              "b4": {
-                "text": "radius"
-              }
+              "jobs": { "var": "jobs", "line": 5 },
+              "removeJob": { "var": "removeJob", "line": 1 },
+              "afterDelete": { "text": "" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "jobs": "data", "removeJob": "data", "afterDelete": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "Profiler flamegraph visualizes excessive rendering costs.",
+            "at": "say5",
+            "caption": "Build brand new filtered array leaving original jobs untouched.",
             "values": {
-              "b1": {
-                "text": "colocation"
-              },
-              "b2": {
-                "text": "over-hoisting"
-              },
-              "b3": {
-                "text": "blast"
-              },
-              "b4": {
-                "text": "radius"
-              }
+              "jobs": { "out": 2 },
+              "removeJob": { "text": "filter" },
+              "afterDelete": { "var": "afterDelete", "line": 10 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "jobs": "data", "removeJob": "ok", "afterDelete": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Colocation confines state to components that consume data.",
+            "at": "say9",
+            "caption": "Confirm remaining titles preserve order while original length stays.",
             "values": {
-              "b1": {
-                "text": "colocation"
-              },
-              "b2": {
-                "text": "over-hoisting"
-              },
-              "b3": {
-                "text": "blast"
-              },
-              "b4": {
-                "text": "radius"
-              }
+              "jobs": { "out": 2 },
+              "removeJob": { "text": "Frontend" },
+              "afterDelete": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "jobs": "ok", "removeJob": "ok", "afterDelete": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Verify fresh array reference and safe non matching identifier handling.",
+            "values": {
+              "jobs": { "out": 4 },
+              "removeJob": { "out": 3 },
+              "afterDelete": { "out": 1 }
             },
-            "arrows": []
+            "tones": { "jobs": "ok", "removeJob": "ok", "afterDelete": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "State Colocation & Blast Radius Isolation",
+        "title": "Immutable Deletion via jobs.filter(job => job.id !== id)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "colocation",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "over-hoisting",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "blast",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "radius",
-            "tappable": false
-          }
+          { "id": "jobs", "label": "jobs", "tappable": true },
+          { "id": "removeJob", "label": "removeJob", "tappable": true },
+          { "id": "afterDelete", "label": "afterDelete", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "State colocation serves as complementary architectural rule.",
-            "values": {
-              "b1": {
-                "text": "colocation"
-              },
-              "b2": {
-                "text": "over-hoisting"
-              },
-              "b3": {
-                "text": "blast"
-              },
-              "b4": {
-                "text": "radius"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Over-hoisting creates severe re-render blast radiuses.",
+            "caption": "Report deleted card identifier upward through onDelete callback.",
             "values": {
-              "b1": {
-                "text": "colocation"
-              },
-              "b2": {
-                "text": "over-hoisting"
-              },
-              "b3": {
-                "text": "blast"
-              },
-              "b4": {
-                "text": "radius"
-              }
+              "jobs": "[#1 Frontend, #2 Backend, #3 QA]",
+              "removeJob": "Child calls onDelete(2) -> removeJob(prev, 2)",
+              "afterDelete": "(awaiting .filter())"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "jobs": "data", "removeJob": "data", "afterDelete": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "Profiler flamegraph visualizes excessive rendering costs.",
+            "at": "say5",
+            "caption": "Build brand new filtered array leaving original jobs untouched.",
             "values": {
-              "b1": {
-                "text": "colocation"
-              },
-              "b2": {
-                "text": "over-hoisting"
-              },
-              "b3": {
-                "text": "blast"
-              },
-              "b4": {
-                "text": "radius"
-              }
+              "jobs": "Original array length: 3 (zero .splice mutation!)",
+              "removeJob": "jobs.filter((job) => job.id !== 2)",
+              "afterDelete": "New 2-item array copy returned cleanly"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "jobs": "data", "removeJob": "ok", "afterDelete": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Colocation confines state to components that consume data.",
+            "at": "say9",
+            "caption": "Confirm remaining titles preserve order while original length stays.",
             "values": {
-              "b1": {
-                "text": "colocation"
-              },
-              "b2": {
-                "text": "over-hoisting"
-              },
-              "b3": {
-                "text": "blast"
-              },
-              "b4": {
-                "text": "radius"
-              }
+              "jobs": "Input jobs stays length 3 untouched",
+              "removeJob": "Skipped id 2 cleanly",
+              "afterDelete": "Remaining titles: Frontend, QA"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "jobs": "ok", "removeJob": "ok", "afterDelete": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Verify fresh array reference and safe non matching identifier handling.",
+            "values": {
+              "jobs": "Delete missing id 99 -> length stays 3",
+              "removeJob": "New array ref? true (afterDelete !== jobs)",
+              "afterDelete": "Remaining titles: Frontend, QA"
             },
-            "arrows": []
+            "tones": { "jobs": "ok", "removeJob": "ok", "afterDelete": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Mitigating Prop Drilling via Component Composition: Inversion of Control with Children Slots",
-      "codeHash": "70a0415a70a93536fdb1079a87dd9fb995975619601c5ed1dacd81e169810188",
+      "partIndex": 2,
+      "partTitle": "Updating One Item in Lifted State with changeJobStatus(jobs, id, status)",
+      "codeHash": "58645cdb32fb7448b39baea8e26cb308cecc1087d756303bd03f79ecf9e4e98a",
       "spec": {
-        "template": "flow",
-        "title": "Component Composition & Inversion of Control Slots",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "drilling",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "composition",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "children",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "slots",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Mutating / Dropping Fields vs .map() + { ...job, status }",
+        "leftLabel": "Mutating or Dropping Fields",
+        "rightLabel": "Immutable .map() + { ...job, status }",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Deep component trees create pervasive prop drilling pain.",
-            "values": {
-              "n1": {
-                "text": "drilling"
-              },
-              "n2": {
-                "text": "composition"
-              },
-              "n3": {
-                "text": "children"
-              },
-              "n4": {
-                "text": "slots"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Prop drilling exposes sensitive data to intermediate nodes.",
-            "values": {
-              "n1": {
-                "text": "drilling"
-              },
-              "n2": {
-                "text": "composition"
-              },
-              "n3": {
-                "text": "children"
-              },
-              "n4": {
-                "text": "slots"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Component composition eliminates prop drilling via slots.",
-            "values": {
-              "n1": {
-                "text": "drilling"
-              },
-              "n2": {
-                "text": "composition"
-              },
-              "n3": {
-                "text": "children"
-              },
-              "n4": {
-                "text": "slots"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Layout containers render children slots without drilling.",
-            "values": {
-              "n1": {
-                "text": "drilling"
-              },
-              "n2": {
-                "text": "composition"
-              },
-              "n3": {
-                "text": "children"
-              },
-              "n4": {
-                "text": "slots"
-              }
+            "caption": "Build new outer array while keeping non matching cards untouched.",
+            "left": {
+              "code": "job.status = status; return job;",
+              "result": { "text": "mutates" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "jobs.map(j => j.id === id ? { ...j, status } : j)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Spread existing properties first before overwriting matching status.",
+            "left": {
+              "code": "return { status };",
+              "result": { "text": "title" },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "return { ...job, status };",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Preserve title and company fields instead of wiping card keys.",
+            "left": {
+              "code": "{ id: job.id, status } // missing ...job",
+              "result": { "text": "wipes" },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "{ ...job, status } // keeps title & id",
+              "result": { "var": "updated", "line": 9 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Confirm original card stays intact alongside fresh array copy.",
+            "left": {
+              "code": "board[1].status overwritten in place",
+              "result": { "out": 3 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "updated !== board && updated[1] !== board[1]",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Component Composition & Inversion of Control Slots",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "drilling",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "composition",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "children",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "slots",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Mutating / Dropping Fields vs .map() + { ...job, status }",
+        "leftLabel": "Mutating or Dropping Fields",
+        "rightLabel": "Immutable .map() + { ...job, status }",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Deep component trees create pervasive prop drilling pain.",
-            "values": {
-              "n1": {
-                "text": "drilling"
-              },
-              "n2": {
-                "text": "composition"
-              },
-              "n3": {
-                "text": "children"
-              },
-              "n4": {
-                "text": "slots"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Prop drilling exposes sensitive data to intermediate nodes.",
-            "values": {
-              "n1": {
-                "text": "drilling"
-              },
-              "n2": {
-                "text": "composition"
-              },
-              "n3": {
-                "text": "children"
-              },
-              "n4": {
-                "text": "slots"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Component composition eliminates prop drilling via slots.",
-            "values": {
-              "n1": {
-                "text": "drilling"
-              },
-              "n2": {
-                "text": "composition"
-              },
-              "n3": {
-                "text": "children"
-              },
-              "n4": {
-                "text": "slots"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Layout containers render children slots without drilling.",
-            "values": {
-              "n1": {
-                "text": "drilling"
-              },
-              "n2": {
-                "text": "composition"
-              },
-              "n3": {
-                "text": "children"
-              },
-              "n4": {
-                "text": "slots"
-              }
+            "caption": "Build new outer array while keeping non matching cards untouched.",
+            "left": {
+              "code": "job.status = status; return job;",
+              "result": "Mutates original board object in place!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "jobs.map(j => j.id === id ? { ...j, status } : j)",
+              "result": "Untouched card 1: Frontend -> applied",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Spread existing properties first before overwriting matching status.",
+            "left": {
+              "code": "return { status };",
+              "result": "Wipes out id and title from the card!",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "return { ...job, status };",
+              "result": "Updated card 2: Backend -> interview",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Preserve title and company fields instead of wiping card keys.",
+            "left": {
+              "code": "{ id: job.id, status } // missing ...job",
+              "result": "Drops title, company, and extra fields!",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "{ ...job, status } // keeps title & id",
+              "result": "Preserves Backend title while setting interview",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Confirm original card stays intact alongside fresh array copy.",
+            "left": {
+              "code": "board[1].status overwritten in place",
+              "result": "Original card 2 intact? true (only when copied!)",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "updated !== board && updated[1] !== board[1]",
+              "result": "New array & card copy? true",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "Relational State Normalization: Redux/Flux byId Entity Tables vs Deeply Nested Trees",
-      "codeHash": "c9f27730d80c2f98f2b54672e2191612f5de78268cb7122e112b60b134bdb412",
+      "partIndex": 3,
+      "partTitle": "Keeping Local State Close, Derived Values & children Composition",
+      "codeHash": "6374c79d60e287ff2b47c08d5dd27e36114acd2beacc96087448c9f433145f06",
       "spec": {
-        "template": "boxes",
-        "title": "Relational State Normalization byId Dictionary Architecture",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "normalization",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "byId",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "allIds",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "relational",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Prop Drilling & Duplicate State vs Derived Values & children",
+        "leftLabel": "Prop Drilling & Extra State",
+        "rightLabel": "Derived Counts & children Shell",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Data-intensive enterprise apps manage relational state.",
-            "values": {
-              "b1": {
-                "text": "normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "relational"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Nested state hierarchies increase immutability friction.",
-            "values": {
-              "b1": {
-                "text": "normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "relational"
-              }
+            "caption": "Keep local drawer and form draft state inside owning components.",
+            "left": {
+              "code": "Lift showNotes & draftText into top App",
+              "result": { "text": "local" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Entity duplication triggers synchronization state bugs.",
-            "values": {
-              "b1": {
-                "text": "normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "relational"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Keep showNotes in JobCard, lift only jobs",
+              "result": { "var": "jobs", "line": 11 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say4",
-            "caption": "State normalization flattens entities into table stores.",
-            "values": {
-              "b1": {
-                "text": "normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "relational"
-              }
+            "caption": "Compute derived offer counts directly during render without extra state.",
+            "left": {
+              "code": "const [offerCount, setOfferCount] = useState(0)",
+              "result": { "text": "duplicate" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "right": {
+              "code": "const offers = jobs.filter(j => j.status === 'offer').length",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Accept composed children inside layout shell instead of drilling props.",
+            "left": {
+              "code": "<DashboardShell offers={offers} /> // drills prop",
+              "result": { "text": "Prop Drilling" },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "<DashboardShell><Summary offers={offers} /></DashboardShell>",
+              "result": { "var": "renderShell", "line": 7 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Verify derived stats and composed shell markup print cleanly.",
+            "left": {
+              "code": "3 middle wrappers forwarding offers",
+              "result": { "out": 1 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "renderShell('<p>Offers: 2</p>')",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Relational State Normalization byId Dictionary Architecture",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "normalization",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "byId",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "allIds",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "relational",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Prop Drilling & Duplicate State vs Derived Values & children",
+        "leftLabel": "Prop Drilling & Extra State",
+        "rightLabel": "Derived Counts & children Shell",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Data-intensive enterprise apps manage relational state.",
-            "values": {
-              "b1": {
-                "text": "normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "relational"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Nested state hierarchies increase immutability friction.",
-            "values": {
-              "b1": {
-                "text": "normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "relational"
-              }
+            "caption": "Keep local drawer and form draft state inside owning components.",
+            "left": {
+              "code": "Lift showNotes & draftText into top App",
+              "result": "Clutters parent with UI-only toggles",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Entity duplication triggers synchronization state bugs.",
-            "values": {
-              "b1": {
-                "text": "normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "relational"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Keep showNotes in JobCard, lift only jobs",
+              "result": "Parent owns shared jobs; cards own local UI",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say4",
-            "caption": "State normalization flattens entities into table stores.",
-            "values": {
-              "b1": {
-                "text": "normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "relational"
-              }
+            "caption": "Compute derived offer counts directly during render without extra state.",
+            "left": {
+              "code": "const [offerCount, setOfferCount] = useState(0)",
+              "result": "Easy to drift out of sync with jobs array",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "right": {
+              "code": "const offers = jobs.filter(j => j.status === 'offer').length",
+              "result": "Derived stats: 3 total | 2 offers (0 extra state)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Accept composed children inside layout shell instead of drilling props.",
+            "left": {
+              "code": "<DashboardShell offers={offers} /> // drills prop",
+              "result": "Forces layout wrappers to forward unused props",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "<DashboardShell><Summary offers={offers} /></DashboardShell>",
+              "result": "Shell stays reusable and decoupled via children",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Verify derived stats and composed shell markup print cleanly.",
+            "left": {
+              "code": "3 middle wrappers forwarding offers",
+              "result": "Derived stats: 3 total | 2 offers",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "renderShell('<p>Offers: 2</p>')",
+              "result": "<main class=\"shell\"><p>Offers: 2</p></main>",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "Milestone 3 Capstone: The Multi-Step Transaction & Checkout Engine",
-      "codeHash": "451d7386b15cf7141c671c5ed3fa2ad068c409a819e4074b69e2a914660413b7",
+      "partIndex": 4,
+      "partTitle": "Block 3 Capstone: Connecting Add, Update & Delete in PinIT Job Tracker",
+      "codeHash": "ed4f091a32f7ac8054b20e099efb94943221df7e4e4af9dcb4b717ebdd0d5f7d",
       "spec": {
-        "template": "flow",
-        "title": "Milestone 3 Transaction Engine State Machine",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "wizard",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "transaction",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "machine",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "idempotency",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "PinIT Job Tracker Immutable Board Lifecycle (Add -> Promote -> Remove)",
+        "states": [
+          { "id": "seed", "label": "Seed (1 Job)" },
+          { "id": "added", "label": "Added Backend" },
+          { "id": "promoted", "label": "Offer Status" },
+          { "id": "cleaned", "label": "Removed #1" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Capstone engine synthesizes enterprise state architecture.",
-            "values": {
-              "n1": {
-                "text": "wizard"
-              },
-              "n2": {
-                "text": "transaction"
-              },
-              "n3": {
-                "text": "machine"
-              },
-              "n4": {
-                "text": "idempotency"
-              }
+            "at": "say7",
+            "caption": "Centralize lifted jobs array with add, status, and delete callbacks.",
+            "currentState": "seed",
+            "transition": {
+              "from": "seed",
+              "to": "added",
+              "label": { "var": "addJob", "line": 1 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
-            "at": "say2",
-            "caption": "Multi-step transaction flows require transactional rigor.",
-            "values": {
-              "n1": {
-                "text": "wizard"
-              },
-              "n2": {
-                "text": "transaction"
-              },
-              "n3": {
-                "text": "machine"
-              },
-              "n4": {
-                "text": "idempotency"
-              }
+            "at": "say8",
+            "caption": "Combine spread add, map status update, and filter delete helpers.",
+            "currentState": "added",
+            "transition": {
+              "from": "added",
+              "to": "promoted",
+              "label": { "var": "changeJobStatus", "line": 2 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
-            "at": "say3",
-            "caption": "Controller owns centralized state at lowest common ancestor.",
-            "values": {
-              "n1": {
-                "text": "wizard"
-              },
-              "n2": {
-                "text": "transaction"
-              },
-              "n3": {
-                "text": "machine"
-              },
-              "n4": {
-                "text": "idempotency"
-              }
+            "at": "say9",
+            "caption": "Trace adding Backend, promoting status to offer, and removing Frontend.",
+            "currentState": "promoted",
+            "transition": {
+              "from": "promoted",
+              "to": "cleaned",
+              "label": { "var": "removeJob", "line": 5 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "ok"
           },
           {
-            "at": "say4",
-            "caption": "Session persistence and idempotency keys secure checkout.",
-            "values": {
-              "n1": {
-                "text": "wizard"
-              },
-              "n2": {
-                "text": "transaction"
-              },
-              "n3": {
-                "text": "machine"
-              },
-              "n4": {
-                "text": "idempotency"
-              }
+            "at": "say10",
+            "caption": "Derive final job count and active offer total straight from board.",
+            "currentState": "cleaned",
+            "transition": {
+              "from": "promoted",
+              "to": "cleaned",
+              "label": { "out": 2 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Milestone 3 Transaction Engine State Machine",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "wizard",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "transaction",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "machine",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "idempotency",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "PinIT Job Tracker Immutable Board Lifecycle (Add -> Promote -> Remove)",
+        "states": [
+          { "id": "seed", "label": "Seed (1 Job)" },
+          { "id": "added", "label": "Added Backend" },
+          { "id": "promoted", "label": "Offer Status" },
+          { "id": "cleaned", "label": "Removed #1" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Capstone engine synthesizes enterprise state architecture.",
-            "values": {
-              "n1": {
-                "text": "wizard"
-              },
-              "n2": {
-                "text": "transaction"
-              },
-              "n3": {
-                "text": "machine"
-              },
-              "n4": {
-                "text": "idempotency"
-              }
+            "at": "say7",
+            "caption": "Centralize lifted jobs array with add, status, and delete callbacks.",
+            "currentState": "seed",
+            "transition": {
+              "from": "seed",
+              "to": "added",
+              "label": "addJob appends Backend via [...jobs, newJob]"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
-            "at": "say2",
-            "caption": "Multi-step transaction flows require transactional rigor.",
-            "values": {
-              "n1": {
-                "text": "wizard"
-              },
-              "n2": {
-                "text": "transaction"
-              },
-              "n3": {
-                "text": "machine"
-              },
-              "n4": {
-                "text": "idempotency"
-              }
+            "at": "say8",
+            "caption": "Combine spread add, map status update, and filter delete helpers.",
+            "currentState": "added",
+            "transition": {
+              "from": "added",
+              "to": "promoted",
+              "label": "changeJobStatus promotes id 2 to 'offer'"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
-            "at": "say3",
-            "caption": "Controller owns centralized state at lowest common ancestor.",
-            "values": {
-              "n1": {
-                "text": "wizard"
-              },
-              "n2": {
-                "text": "transaction"
-              },
-              "n3": {
-                "text": "machine"
-              },
-              "n4": {
-                "text": "idempotency"
-              }
+            "at": "say9",
+            "caption": "Trace adding Backend, promoting status to offer, and removing Frontend.",
+            "currentState": "promoted",
+            "transition": {
+              "from": "promoted",
+              "to": "cleaned",
+              "label": "removeJob filters out id 1 immutably"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "ok"
           },
           {
-            "at": "say4",
-            "caption": "Session persistence and idempotency keys secure checkout.",
-            "values": {
-              "n1": {
-                "text": "wizard"
-              },
-              "n2": {
-                "text": "transaction"
-              },
-              "n3": {
-                "text": "machine"
-              },
-              "n4": {
-                "text": "idempotency"
-              }
+            "at": "say10",
+            "caption": "Derive final job count and active offer total straight from board.",
+            "currentState": "cleaned",
+            "transition": {
+              "from": "promoted",
+              "to": "cleaned",
+              "label": "Remaining job: Backend (offer) | Offer count: 1"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
+            "tone": "ok"
           }
         ]
       }

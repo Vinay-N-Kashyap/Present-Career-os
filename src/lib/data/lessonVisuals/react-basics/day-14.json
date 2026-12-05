@@ -2,1305 +2,640 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 14,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "The Controlled Component Paradigm: Single Source of Truth & Synchronous Keystroke Reconciliation",
-      "codeHash": "53031797e5133b9bf16b06c9eceadefaa3c9418ec589f2ce9d0f69e5e1b5ca14",
+      "partIndex": 0,
+      "partTitle": "Controlled Inputs: Connecting value and onChange to useState",
+      "codeHash": "c41419a668ba30f9ab420350e12661d742393882f37383ae054b6336cb989805",
       "spec": {
-        "template": "flow",
-        "title": "Controlled Component Keystroke Reconciliation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "controlled",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "value",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "onChange",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "re-render",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Locked Input Missing onChange vs Controlled useState Loop",
+        "leftLabel": "Missing onChange (Frozen Box)",
+        "rightLabel": "Controlled (value + onChange)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "User input creates volatile events in frontend engineering.",
-            "values": {
-              "n1": {
-                "text": "controlled"
-              },
-              "n2": {
-                "text": "value"
-              },
-              "n3": {
-                "text": "onChange"
-              },
-              "n4": {
-                "text": "re-render"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Controlled inputs require synchronized state bindings.",
-            "values": {
-              "n1": {
-                "text": "controlled"
-              },
-              "n2": {
-                "text": "value"
-              },
-              "n3": {
-                "text": "onChange"
-              },
-              "n4": {
-                "text": "re-render"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "React evaluates component tree during reconciliation.",
-            "values": {
-              "n1": {
-                "text": "controlled"
-              },
-              "n2": {
-                "text": "value"
-              },
-              "n3": {
-                "text": "onChange"
-              },
-              "n4": {
-                "text": "re-render"
-              }
+            "caption": "Connect input value prop and onChange setter directly to state.",
+            "left": {
+              "code": "<input value={title} />",
+              "result": { "var": "titleState", "line": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "onChange={(e) => setTitle(e.target.value)}",
+              "result": { "var": "typing", "line": 11 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Every single keypress triggers complete rendering overhead.",
-            "values": {
-              "n1": {
-                "text": "controlled"
-              },
-              "n2": {
-                "text": "value"
-              },
-              "n3": {
-                "text": "onChange"
-              },
-              "n4": {
-                "text": "re-render"
-              }
+            "at": "say5",
+            "caption": "Notice missing onChange freezes input read only at initial text.",
+            "left": {
+              "code": "simulateControlledTyping(typing, false)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
+            "right": {
+              "code": "simulateControlledTyping(typing, true)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Compute live character count straight from state without DOM queries.",
+            "left": {
+              "code": "Uncontrolled DOM query needed",
+              "result": { "text": "locked" },
+              "tone": "idle",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "{title.length} characters",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Verify controlled typing stores Frontend and reports exact length.",
+            "left": {
+              "code": "Missing onChange output",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Controlled value & count",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Controlled Component Keystroke Reconciliation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "controlled",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "value",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "onChange",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "re-render",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Locked Input Missing onChange vs Controlled useState Loop",
+        "leftLabel": "Missing onChange (Frozen Box)",
+        "rightLabel": "Controlled (value + onChange)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "User input creates volatile events in frontend engineering.",
-            "values": {
-              "n1": {
-                "text": "controlled"
-              },
-              "n2": {
-                "text": "value"
-              },
-              "n3": {
-                "text": "onChange"
-              },
-              "n4": {
-                "text": "re-render"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Controlled inputs require synchronized state bindings.",
-            "values": {
-              "n1": {
-                "text": "controlled"
-              },
-              "n2": {
-                "text": "value"
-              },
-              "n3": {
-                "text": "onChange"
-              },
-              "n4": {
-                "text": "re-render"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "React evaluates component tree during reconciliation.",
-            "values": {
-              "n1": {
-                "text": "controlled"
-              },
-              "n2": {
-                "text": "value"
-              },
-              "n3": {
-                "text": "onChange"
-              },
-              "n4": {
-                "text": "re-render"
-              }
+            "caption": "Connect input value prop and onChange setter directly to state.",
+            "left": {
+              "code": "<input value={title} />",
+              "result": "titleState starts '' and never receives updates",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "onChange={(e) => setTitle(e.target.value)}",
+              "result": "Streams 'F' -> 'Fr' -> 'Fro' -> 'Frontend' into state",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Every single keypress triggers complete rendering overhead.",
-            "values": {
-              "n1": {
-                "text": "controlled"
-              },
-              "n2": {
-                "text": "value"
-              },
-              "n3": {
-                "text": "onChange"
-              },
-              "n4": {
-                "text": "re-render"
-              }
+            "at": "say5",
+            "caption": "Notice missing onChange freezes input read only at initial text.",
+            "left": {
+              "code": "simulateControlledTyping(typing, false)",
+              "result": "Missing onChange: \"\" (box stays locked!)",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
+            "right": {
+              "code": "simulateControlledTyping(typing, true)",
+              "result": "Controlled value: \"Frontend\"",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Compute live character count straight from state without DOM queries.",
+            "left": {
+              "code": "Uncontrolled DOM query needed",
+              "result": "State stays empty while typing",
+              "tone": "idle",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "{title.length} characters",
+              "result": "Character count: 8 computed directly in JSX",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Verify controlled typing stores Frontend and reports exact length.",
+            "left": {
+              "code": "Missing onChange output",
+              "result": "Stuck at \"\" across all 4 keystrokes",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Controlled value & count",
+              "result": "\"Frontend\" synced cleanly (length 8)",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "The Uncontrolled Component Alternative: DOM Ref Buffers & Performance in High-Frequency Inputs",
-      "codeHash": "55f744a83de3074a19db875bbc70920ce47980bba2b07967592cfb45d97f21e7",
+      "partIndex": 1,
+      "partTitle": "Managing Multiple Form Fields Cleanly with One State Object (updateField)",
+      "codeHash": "ced837bb6be5dd593b629af94c2f87b6c21645cf962975854f14871464808ad6",
       "spec": {
         "template": "boxes",
-        "title": "Uncontrolled Component Ref Buffer Architecture",
+        "title": "Immutable Multi-Field Form Updates via { ...form, [name]: value }",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "uncontrolled",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "buffer",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "useRef",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "DOM",
-            "tappable": false
-          }
+          { "id": "initialForm", "label": "initialForm", "tappable": true },
+          { "id": "step1", "label": "step1", "tappable": true },
+          { "id": "step2", "label": "step2", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Enterprise applications require optimal typing performance.",
-            "values": {
-              "b1": {
-                "text": "uncontrolled"
-              },
-              "b2": {
-                "text": "buffer"
-              },
-              "b3": {
-                "text": "useRef"
-              },
-              "b4": {
-                "text": "DOM"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Native input buffer maintains physical element state.",
+            "caption": "Store related job fields together inside one tidy state object.",
             "values": {
-              "b1": {
-                "text": "uncontrolled"
-              },
-              "b2": {
-                "text": "buffer"
-              },
-              "b3": {
-                "text": "useRef"
-              },
-              "b4": {
-                "text": "DOM"
-              }
+              "initialForm": { "var": "initialForm", "line": 5 },
+              "step1": { "text": "" },
+              "step2": { "text": "" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Mutable ref container stores reference to element.",
-            "values": {
-              "b1": {
-                "text": "uncontrolled"
-              },
-              "b2": {
-                "text": "buffer"
-              },
-              "b3": {
-                "text": "useRef"
-              },
-              "b4": {
-                "text": "DOM"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "initialForm": "data", "step1": "idle", "step2": "idle" }
           },
           {
             "at": "say4",
-            "caption": "Uncontrolled architectures show dramatic memory advantage.",
+            "caption": "Wrap dynamic key in square brackets to update matching property.",
             "values": {
-              "b1": {
-                "text": "uncontrolled"
-              },
-              "b2": {
-                "text": "buffer"
-              },
-              "b3": {
-                "text": "useRef"
-              },
-              "b4": {
-                "text": "DOM"
-              }
+              "initialForm": { "var": "updateField", "line": 1 },
+              "step1": { "var": "step1", "line": 6 },
+              "step2": { "text": "interview" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "initialForm": "data", "step1": "ok", "step2": "idle" }
+          },
+          {
+            "at": "say7",
+            "caption": "Preserve sibling fields while returning brand new form reference.",
+            "values": {
+              "initialForm": { "text": "TCS" },
+              "step1": { "out": 1 },
+              "step2": { "out": 2 }
             },
-            "arrows": []
+            "tones": { "initialForm": "data", "step1": "ok", "step2": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Confirm new reference while keeping initial title intact.",
+            "values": {
+              "initialForm": { "out": 3 },
+              "step1": { "out": 1 },
+              "step2": { "var": "step2", "line": 7 }
+            },
+            "tones": { "initialForm": "ok", "step1": "ok", "step2": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Uncontrolled Component Ref Buffer Architecture",
+        "title": "Immutable Multi-Field Form Updates via { ...form, [name]: value }",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "uncontrolled",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "buffer",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "useRef",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "DOM",
-            "tappable": false
-          }
+          { "id": "initialForm", "label": "initialForm", "tappable": true },
+          { "id": "step1", "label": "step1", "tappable": true },
+          { "id": "step2", "label": "step2", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Enterprise applications require optimal typing performance.",
-            "values": {
-              "b1": {
-                "text": "uncontrolled"
-              },
-              "b2": {
-                "text": "buffer"
-              },
-              "b3": {
-                "text": "useRef"
-              },
-              "b4": {
-                "text": "DOM"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Native input buffer maintains physical element state.",
+            "caption": "Store related job fields together inside one tidy state object.",
             "values": {
-              "b1": {
-                "text": "uncontrolled"
-              },
-              "b2": {
-                "text": "buffer"
-              },
-              "b3": {
-                "text": "useRef"
-              },
-              "b4": {
-                "text": "DOM"
-              }
+              "initialForm": "{ title: '', company: 'TCS', status: 'applied' }",
+              "step1": "(waiting for title change)",
+              "step2": "(waiting for status change)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Mutable ref container stores reference to element.",
-            "values": {
-              "b1": {
-                "text": "uncontrolled"
-              },
-              "b2": {
-                "text": "buffer"
-              },
-              "b3": {
-                "text": "useRef"
-              },
-              "b4": {
-                "text": "DOM"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "initialForm": "data", "step1": "idle", "step2": "idle" }
           },
           {
             "at": "say4",
-            "caption": "Uncontrolled architectures show dramatic memory advantage.",
+            "caption": "Wrap dynamic key in square brackets to update matching property.",
             "values": {
-              "b1": {
-                "text": "uncontrolled"
-              },
-              "b2": {
-                "text": "buffer"
-              },
-              "b3": {
-                "text": "useRef"
-              },
-              "b4": {
-                "text": "DOM"
-              }
+              "initialForm": "{ ...form, [name]: value }",
+              "step1": "name='title' -> sets title: 'Frontend Dev'",
+              "step2": "Next: name='status' -> 'interview'"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "initialForm": "data", "step1": "ok", "step2": "idle" }
+          },
+          {
+            "at": "say7",
+            "caption": "Preserve sibling fields while returning brand new form reference.",
+            "values": {
+              "initialForm": "company: 'TCS' preserved via ...form",
+              "step1": "Step 1: Frontend Dev | TCS",
+              "step2": "Step 2: Frontend Dev | interview"
             },
-            "arrows": []
+            "tones": { "initialForm": "data", "step1": "ok", "step2": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Confirm new reference while keeping initial title intact.",
+            "values": {
+              "initialForm": "New ref? true | Initial intact? true",
+              "step1": "step1 !== initialForm (immutable copy)",
+              "step2": "All fields synced via 1 shared handler"
+            },
+            "tones": { "initialForm": "ok", "step1": "ok", "step2": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Native FormData API & Declarative Form Submission Pipelines: Multi-Field Extraction Without State Overhead",
-      "codeHash": "fff3b97fbe8c225237aef455d77c7ea5b4aebe84c13a9714cb6d63912ce09c80",
+      "partIndex": 2,
+      "partTitle": "Checkboxes, Select Dropdowns, and Textareas in Controlled Forms",
+      "codeHash": "52ace16d85d6ac648cc50e61eb5b42909eb4c16b9f4ca04eeb6019b7ca5999f9",
       "spec": {
         "template": "flow",
-        "title": "Native FormData Extraction & Submission Pipeline",
+        "title": "Unified Event Reader for Checkbox, Select & Textarea Controls",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "FormData",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "form",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "submit",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "boundary",
-            "tappable": false
-          }
+          { "id": "events", "label": "events", "tappable": true },
+          { "id": "readControlValue", "label": "readControlValue", "tappable": true },
+          { "id": "jobDraft", "label": "jobDraft", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Overuse of state creates pervasive legacy complexity.",
-            "values": {
-              "n1": {
-                "text": "FormData"
-              },
-              "n2": {
-                "text": "form"
-              },
-              "n3": {
-                "text": "submit"
-              },
-              "n4": {
-                "text": "boundary"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "FormData compiles fields directly from form element.",
+            "caption": "Standardize select and textarea controls with value and onChange.",
             "values": {
-              "n1": {
-                "text": "FormData"
-              },
-              "n2": {
-                "text": "form"
-              },
-              "n3": {
-                "text": "submit"
-              },
-              "n4": {
-                "text": "boundary"
-              }
+              "events": { "var": "events", "line": 6 },
+              "readControlValue": { "text": "value" },
+              "jobDraft": { "var": "jobDraft", "line": 5 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "events": "data", "readControlValue": "data", "jobDraft": "idle" },
+            "arrows": [["events", "readControlValue"]]
           },
           {
-            "at": "say3",
-            "caption": "Submit handler prevents full page browser navigation.",
+            "at": "say5",
+            "caption": "Bind checkboxes with checked prop and read boolean target flag.",
             "values": {
-              "n1": {
-                "text": "FormData"
-              },
-              "n2": {
-                "text": "form"
-              },
-              "n3": {
-                "text": "submit"
-              },
-              "n4": {
-                "text": "boundary"
-              }
+              "events": { "text": "checkbox" },
+              "readControlValue": { "text": "checked" },
+              "jobDraft": { "out": 1 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "events": "data", "readControlValue": "ok", "jobDraft": "ok" },
+            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
           },
           {
-            "at": "say4",
-            "caption": "Traversal methods retrieve values for complex schemas.",
+            "at": "say7",
+            "caption": "Branch cleanly on checkbox type inside one shared value helper.",
             "values": {
-              "n1": {
-                "text": "FormData"
-              },
-              "n2": {
-                "text": "form"
-              },
-              "n3": {
-                "text": "submit"
-              },
-              "n4": {
-                "text": "boundary"
-              }
+              "events": { "text": "select-one" },
+              "readControlValue": { "var": "readControlValue", "line": 1 },
+              "jobDraft": { "out": 2 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "events": "data", "readControlValue": "ok", "jobDraft": "ok" },
+            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Verify boolean remote flag, dropdown status, and notes output.",
+            "values": {
+              "events": { "text": "textarea" },
+              "readControlValue": { "out": 1 },
+              "jobDraft": { "out": 3 }
             },
-            "arrows": []
+            "tones": { "events": "ok", "readControlValue": "ok", "jobDraft": "ok" },
+            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Native FormData Extraction & Submission Pipeline",
+        "title": "Unified Event Reader for Checkbox, Select & Textarea Controls",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "FormData",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "form",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "submit",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "boundary",
-            "tappable": false
-          }
+          { "id": "events", "label": "events", "tappable": true },
+          { "id": "readControlValue", "label": "readControlValue", "tappable": true },
+          { "id": "jobDraft", "label": "jobDraft", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Overuse of state creates pervasive legacy complexity.",
-            "values": {
-              "n1": {
-                "text": "FormData"
-              },
-              "n2": {
-                "text": "form"
-              },
-              "n3": {
-                "text": "submit"
-              },
-              "n4": {
-                "text": "boundary"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "FormData compiles fields directly from form element.",
+            "caption": "Standardize select and textarea controls with value and onChange.",
             "values": {
-              "n1": {
-                "text": "FormData"
-              },
-              "n2": {
-                "text": "form"
-              },
-              "n3": {
-                "text": "submit"
-              },
-              "n4": {
-                "text": "boundary"
-              }
+              "events": "3 controls: checkbox, select-one, textarea",
+              "readControlValue": "Select & textarea use target.value",
+              "jobDraft": "{ remote: false, status: 'applied', notes: '' }"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "events": "data", "readControlValue": "data", "jobDraft": "idle" },
+            "arrows": [["events", "readControlValue"]]
           },
           {
-            "at": "say3",
-            "caption": "Submit handler prevents full page browser navigation.",
+            "at": "say5",
+            "caption": "Bind checkboxes with checked prop and read boolean target flag.",
             "values": {
-              "n1": {
-                "text": "FormData"
-              },
-              "n2": {
-                "text": "form"
-              },
-              "n3": {
-                "text": "submit"
-              },
-              "n4": {
-                "text": "boundary"
-              }
+              "events": "checkbox emits checked: true (not value: 'on'!)",
+              "readControlValue": "Returns target.checked -> true",
+              "jobDraft": "Remote boolean: true boolean"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "events": "data", "readControlValue": "ok", "jobDraft": "ok" },
+            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
           },
           {
-            "at": "say4",
-            "caption": "Traversal methods retrieve values for complex schemas.",
+            "at": "say7",
+            "caption": "Branch cleanly on checkbox type inside one shared value helper.",
             "values": {
-              "n1": {
-                "text": "FormData"
-              },
-              "n2": {
-                "text": "form"
-              },
-              "n3": {
-                "text": "submit"
-              },
-              "n4": {
-                "text": "boundary"
-              }
+              "events": "select-one emits value: 'interview'",
+              "readControlValue": "target.type === 'checkbox' ? checked : value",
+              "jobDraft": "Selected status: interview"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "events": "data", "readControlValue": "ok", "jobDraft": "ok" },
+            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Verify boolean remote flag, dropdown status, and notes output.",
+            "values": {
+              "events": "textarea emits 'Prepare React hooks'",
+              "readControlValue": "remote: true (boolean), status: 'interview'",
+              "jobDraft": "Notes text: Prepare React hooks"
             },
-            "arrows": []
+            "tones": { "events": "ok", "readControlValue": "ok", "jobDraft": "ok" },
+            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Asynchronous Validation Engines: Debouncing, Microtask Validation Queues & Cancellation Tokens",
-      "codeHash": "5fa220af45bd8077b09aca81590d0bc2e9d269ccb8d1b87d51b19fc3324b9b66",
+      "partIndex": 3,
+      "partTitle": "Form Submission with onSubmit, e.preventDefault() & Resetting State",
+      "codeHash": "da7e5fcdb6b8fba4096d8d1762757fc578bc2cc2a12b9044d6a7093e75b7eaef",
       "spec": {
-        "template": "boxes",
-        "title": "Asynchronous Validation Queue & Cancellation Tokens",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "validation",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "asynchronous",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "AbortController",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "signal",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Form onSubmit Lifecycle: Page Reload Hazard vs Clean Reset",
+        "states": [
+          { "id": "filled", "label": "Form Filled" },
+          { "id": "reloaded", "label": "Reload Wiped State" },
+          { "id": "saved", "label": "Job Saved" },
+          { "id": "cleared", "label": "Reset EMPTY_FORM" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Validation boundaries ensure robust data integrity.",
-            "values": {
-              "b1": {
-                "text": "validation"
-              },
-              "b2": {
-                "text": "asynchronous"
-              },
-              "b3": {
-                "text": "AbortController"
-              },
-              "b4": {
-                "text": "signal"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Asynchronous validation hazards create network races.",
-            "values": {
-              "b1": {
-                "text": "validation"
-              },
-              "b2": {
-                "text": "asynchronous"
-              },
-              "b3": {
-                "text": "AbortController"
-              },
-              "b4": {
-                "text": "signal"
-              }
+            "caption": "Wrap inputs inside form onSubmit so Enter submits automatically.",
+            "currentState": "filled",
+            "transition": {
+              "from": "filled",
+              "to": "saved",
+              "label": { "var": "submitJobForm", "line": 3 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Cancellation tokens eliminate dangerous race conditions.",
-            "values": {
-              "b1": {
-                "text": "validation"
-              },
-              "b2": {
-                "text": "asynchronous"
-              },
-              "b3": {
-                "text": "AbortController"
-              },
-              "b4": {
-                "text": "signal"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Passing controller signal cancels outdated network requests.",
-            "values": {
-              "b1": {
-                "text": "validation"
-              },
-              "b2": {
-                "text": "asynchronous"
-              },
-              "b3": {
-                "text": "AbortController"
-              },
-              "b4": {
-                "text": "signal"
-              }
+            "caption": "Stop browser full page reload that wipes React state memory.",
+            "currentState": "reloaded",
+            "transition": {
+              "from": "filled",
+              "to": "reloaded",
+              "label": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tone": "error"
+          },
+          {
+            "at": "say6",
+            "caption": "Clear all controlled inputs cleanly by resetting form state.",
+            "currentState": "cleared",
+            "transition": {
+              "from": "saved",
+              "to": "cleared",
+              "label": { "var": "EMPTY_FORM", "line": 1 }
             },
-            "arrows": []
+            "tone": "ok"
+          },
+          {
+            "at": "say11",
+            "caption": "Compare wiped reload path against saved and reset state output.",
+            "currentState": "saved",
+            "transition": {
+              "from": "filled",
+              "to": "saved",
+              "label": { "out": 2 }
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Asynchronous Validation Queue & Cancellation Tokens",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "validation",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "asynchronous",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "AbortController",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "signal",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Form onSubmit Lifecycle: Page Reload Hazard vs Clean Reset",
+        "states": [
+          { "id": "filled", "label": "Form Filled" },
+          { "id": "reloaded", "label": "Reload Wiped State" },
+          { "id": "saved", "label": "Job Saved" },
+          { "id": "cleared", "label": "Reset EMPTY_FORM" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Validation boundaries ensure robust data integrity.",
-            "values": {
-              "b1": {
-                "text": "validation"
-              },
-              "b2": {
-                "text": "asynchronous"
-              },
-              "b3": {
-                "text": "AbortController"
-              },
-              "b4": {
-                "text": "signal"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Asynchronous validation hazards create network races.",
-            "values": {
-              "b1": {
-                "text": "validation"
-              },
-              "b2": {
-                "text": "asynchronous"
-              },
-              "b3": {
-                "text": "AbortController"
-              },
-              "b4": {
-                "text": "signal"
-              }
+            "caption": "Wrap inputs inside form onSubmit so Enter submits automatically.",
+            "currentState": "filled",
+            "transition": {
+              "from": "filled",
+              "to": "saved",
+              "label": "<form onSubmit={handleSubmit}> handles Enter & click"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Cancellation tokens eliminate dangerous race conditions.",
-            "values": {
-              "b1": {
-                "text": "validation"
-              },
-              "b2": {
-                "text": "asynchronous"
-              },
-              "b3": {
-                "text": "AbortController"
-              },
-              "b4": {
-                "text": "signal"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Passing controller signal cancels outdated network requests.",
-            "values": {
-              "b1": {
-                "text": "validation"
-              },
-              "b2": {
-                "text": "asynchronous"
-              },
-              "b3": {
-                "text": "AbortController"
-              },
-              "b4": {
-                "text": "signal"
-              }
+            "caption": "Stop browser full page reload that wipes React state memory.",
+            "currentState": "reloaded",
+            "transition": {
+              "from": "filled",
+              "to": "reloaded",
+              "label": "Forgot preventDefault -> RELOAD_WIPED_STATE"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tone": "error"
+          },
+          {
+            "at": "say6",
+            "caption": "Clear all controlled inputs cleanly by resetting form state.",
+            "currentState": "cleared",
+            "transition": {
+              "from": "saved",
+              "to": "cleared",
+              "label": "setForm(EMPTY_FORM) clears every field cleanly"
             },
-            "arrows": []
+            "tone": "ok"
+          },
+          {
+            "at": "say11",
+            "caption": "Compare wiped reload path against saved and reset state output.",
+            "currentState": "saved",
+            "transition": {
+              "from": "filled",
+              "to": "saved",
+              "label": "Called preventDefault -> SAVED_AND_RESET (Frontend)"
+            },
+            "tone": "ok"
           }
         ]
       }
     },
     {
-      "partTitle": "Schema-Driven Validation & Finite State Machine Form Controllers: Zod-Style Declarative Parsers",
-      "codeHash": "07c166538a681e9ca49a07dd1c376262dab0abb1e5e08e648cbcfa89fb9bdddb",
+      "partIndex": 4,
+      "partTitle": "Validating Form Inputs & Displaying Friendly Errors (validateJobForm)",
+      "codeHash": "7feaeeba055aaa328e90531152440d3a4ff3d190a8edd885d11362b9e7d9be9e",
       "spec": {
-        "template": "flow",
-        "title": "Declarative Schema Parser & Isomorphic Contract Engine",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "schema",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Zod",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "isomorphic",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "parsers",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Invalid Blank Inputs vs Valid Trimmed Job Form",
+        "leftLabel": "Invalid / Space-Only Form",
+        "rightLabel": "Valid Trimmed Job Form",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Imperative validation logic creates fragile codebases.",
-            "values": {
-              "n1": {
-                "text": "schema"
-              },
-              "n2": {
-                "text": "Zod"
-              },
-              "n3": {
-                "text": "isomorphic"
-              },
-              "n4": {
-                "text": "parsers"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Immutable schema defines declarative validation rules.",
-            "values": {
-              "n1": {
-                "text": "schema"
-              },
-              "n2": {
-                "text": "Zod"
-              },
-              "n3": {
-                "text": "isomorphic"
-              },
-              "n4": {
-                "text": "parsers"
-              }
+            "caption": "Extract form validation into pure helper returning error messages.",
+            "left": {
+              "code": "validateJobForm({ title: '', company: '' })",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Parsing transformations sanitize and normalize field inputs.",
-            "values": {
-              "n1": {
-                "text": "schema"
-              },
-              "n2": {
-                "text": "Zod"
-              },
-              "n3": {
-                "text": "isomorphic"
-              },
-              "n4": {
-                "text": "parsers"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "validateJobForm({ title: 'Dev', company: 'TCS' })",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say4",
-            "caption": "Isomorphic schemas share identical code across servers.",
-            "values": {
-              "n1": {
-                "text": "schema"
-              },
-              "n2": {
-                "text": "Zod"
-              },
-              "n3": {
-                "text": "isomorphic"
-              },
-              "n4": {
-                "text": "parsers"
-              }
+            "caption": "Trim spaces cleanly and check both required fields independently.",
+            "left": {
+              "code": "{ title: '   ', company: 'Stripe' }",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "!form.title || !form.title.trim()",
+              "result": { "var": "errors", "line": 2 },
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Render keyed error list conditionally using strict positive length.",
+            "left": {
+              "code": "{ title: 'Dev', company: '' }",
+              "result": { "out": 3 },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "{errors.length > 0 && <ul>...</ul>}",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Verify empty, space only, missing company, and valid outputs.",
+            "left": {
+              "code": "found.length > 0 -> block submit",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "found.length === 0 -> save & reset",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Declarative Schema Parser & Isomorphic Contract Engine",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "schema",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Zod",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "isomorphic",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "parsers",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Invalid Blank Inputs vs Valid Trimmed Job Form",
+        "leftLabel": "Invalid / Space-Only Form",
+        "rightLabel": "Valid Trimmed Job Form",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Imperative validation logic creates fragile codebases.",
-            "values": {
-              "n1": {
-                "text": "schema"
-              },
-              "n2": {
-                "text": "Zod"
-              },
-              "n3": {
-                "text": "isomorphic"
-              },
-              "n4": {
-                "text": "parsers"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Immutable schema defines declarative validation rules.",
-            "values": {
-              "n1": {
-                "text": "schema"
-              },
-              "n2": {
-                "text": "Zod"
-              },
-              "n3": {
-                "text": "isomorphic"
-              },
-              "n4": {
-                "text": "parsers"
-              }
+            "caption": "Extract form validation into pure helper returning error messages.",
+            "left": {
+              "code": "validateJobForm({ title: '', company: '' })",
+              "result": "['Title is required', 'Company is required']",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Parsing transformations sanitize and normalize field inputs.",
-            "values": {
-              "n1": {
-                "text": "schema"
-              },
-              "n2": {
-                "text": "Zod"
-              },
-              "n3": {
-                "text": "isomorphic"
-              },
-              "n4": {
-                "text": "parsers"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "validateJobForm({ title: 'Dev', company: 'TCS' })",
+              "result": "[] (Valid count: 0)",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say4",
-            "caption": "Isomorphic schemas share identical code across servers.",
-            "values": {
-              "n1": {
-                "text": "schema"
-              },
-              "n2": {
-                "text": "Zod"
-              },
-              "n3": {
-                "text": "isomorphic"
-              },
-              "n4": {
-                "text": "parsers"
-              }
+            "caption": "Trim spaces cleanly and check both required fields independently.",
+            "left": {
+              "code": "{ title: '   ', company: 'Stripe' }",
+              "result": "Spaces title: Title is required",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "!form.title || !form.title.trim()",
+              "result": "Separate if checks report all missing fields at once",
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Render keyed error list conditionally using strict positive length.",
+            "left": {
+              "code": "{ title: 'Dev', company: '' }",
+              "result": "Missing company: Company is required",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "{errors.length > 0 && <ul>...</ul>}",
+              "result": "Hides error list cleanly when Valid count: 0",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Verify empty, space only, missing company, and valid outputs.",
+            "left": {
+              "code": "found.length > 0 -> block submit",
+              "result": "Shows both errors & keeps user's typed text intact",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "found.length === 0 -> save & reset",
+              "result": "Clears errors, saves job, resets inputs to ''",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }

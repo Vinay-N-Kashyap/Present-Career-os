@@ -1,629 +1,629 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 46,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "The Anatomy of State Tearing: How Concurrent Time Slicing Produces Visual Inconsistencies with Mutable Global State",
-      "codeHash": "3b84aa72af7a87d0de60778b20d3790757e2baf635625856587383357dc25fad",
+      "partTitle": "What Is State Tearing in Concurrent Rendering & Building isSnapshotTorn()",
+      "codeHash": "7335dddb8fef27acbdfe10f271f6c014ab3039205d9be38d4e33898c451c8a27",
       "spec": {
-        "template": "compare",
-        "title": "State Tearing vs Synchronized Stores",
-        "left": {
-          "title": "Naive Store",
-          "subtitle": "State Tearing",
-          "items": [
-            {
-              "label": "Concurrent Yield",
-              "text": "concurrent",
-              "tone": "error"
-            },
-            {
-              "label": "Inconsistent DOM",
-              "text": "tearing",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Synchronized Store",
-          "subtitle": "Tear-Free Store",
-          "items": [
-            {
-              "label": "Snapshot Check",
-              "text": "getSnapshot",
-              "tone": "ok"
-            },
-            {
-              "label": "Synchronous Commit",
-              "text": "subscribe",
-              "tone": "ok"
-            }
-          ]
-        },
+        "template": "states",
+        "title": "Mid-Render State Tearing Timeline",
+        "states": [
+          { "id": "slice1", "label": "Header Reads Slice" },
+          { "id": "mutated", "label": "External Store Mutates" },
+          { "id": "slice2", "label": "Footer Reads Slice" },
+          { "id": "torn", "label": "Torn Commit Detected" }
+        ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Concurrent time slicing yields execution to background browser tasks."
+            "caption": "Header reads external store price before React yields for scroll.",
+            "currentState": "slice1",
+            "transition": { "from": "slice1", "to": "slice1", "label": { "out": 2 } },
+            "tone": "data"
+          },
+          {
+            "at": "say4",
+            "caption": "External mutation updates price directly while render remains paused.",
+            "currentState": "mutated",
+            "transition": { "from": "slice1", "to": "mutated", "label": { "text": "externalStore.price" } },
+            "tone": "error"
           },
           {
             "at": "say5",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Conflicting values render across components during external mutations."
+            "caption": "Footer resumes rendering and reads the newer external store price.",
+            "currentState": "slice2",
+            "transition": { "from": "mutated", "to": "slice2", "label": { "text": "'155'" } },
+            "tone": "error"
           },
           {
             "at": "say6",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Built-in state hooks remain immune to tearing via Fiber queues."
+            "caption": "Contradictory header and footer versions reveal visual state tearing.",
+            "currentState": "torn",
+            "transition": { "from": "slice2", "to": "torn", "label": { "out": 1 } },
+            "tone": "error"
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "State Tearing vs Synchronized Stores",
-        "left": {
-          "title": "Naive Store",
-          "subtitle": "State Tearing",
-          "items": [
-            {
-              "label": "Concurrent Yield",
-              "text": "concurrent",
-              "tone": "error"
-            },
-            {
-              "label": "Inconsistent DOM",
-              "text": "tearing",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Synchronized Store",
-          "subtitle": "Tear-Free Store",
-          "items": [
-            {
-              "label": "Snapshot Check",
-              "text": "getSnapshot",
-              "tone": "ok"
-            },
-            {
-              "label": "Synchronous Commit",
-              "text": "subscribe",
-              "tone": "ok"
-            }
-          ]
-        },
+        "template": "states",
+        "title": "Mid-Render State Tearing Timeline",
+        "states": [
+          { "id": "slice1", "label": "Header Reads Slice" },
+          { "id": "mutated", "label": "External Store Mutates" },
+          { "id": "slice2", "label": "Footer Reads Slice" },
+          { "id": "torn", "label": "Torn Commit Detected" }
+        ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Concurrent time slicing yields execution to background browser tasks."
+            "caption": "Header reads external store price before React yields for scroll.",
+            "currentState": "slice1",
+            "transition": { "from": "slice1", "to": "slice1", "label": "(\"150\", \"150\") -> false" },
+            "tone": "data"
+          },
+          {
+            "at": "say4",
+            "caption": "External mutation updates price directly while render remains paused.",
+            "currentState": "mutated",
+            "transition": { "from": "slice1", "to": "mutated", "label": "externalStore.price: '150' -> '155'" },
+            "tone": "error"
           },
           {
             "at": "say5",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Conflicting values render across components during external mutations."
+            "caption": "Footer resumes rendering and reads the newer external store price.",
+            "currentState": "slice2",
+            "transition": { "from": "mutated", "to": "slice2", "label": "Footer reads '155'" },
+            "tone": "error"
           },
           {
             "at": "say6",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Built-in state hooks remain immune to tearing via Fiber queues."
+            "caption": "Contradictory header and footer versions reveal visual state tearing.",
+            "currentState": "torn",
+            "transition": { "from": "slice2", "to": "torn", "label": "(\"150\", \"155\") -> true" },
+            "tone": "error"
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "The useSyncExternalStore Contract: subscribe, getSnapshot, getServerSnapshot & Re-render Scheduling",
-      "codeHash": "d0c74e2618ed3a925ec71e93a7b6da142f01040c8cafeef10bcdf15d984bd17e",
+      "partTitle": "Inside useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)",
+      "codeHash": "2b44b0d58a7009d2ba20a96122500f15085c8230ae33b616908f11d5065924f0",
       "spec": {
-        "template": "boxes",
-        "title": "useSyncExternalStore Contract",
-        "boxes": [
-          {
-            "id": "b1",
-            "title": "Subscription Callback",
-            "desc": "subscribe",
-            "tone": "data"
-          },
-          {
-            "id": "b2",
-            "title": "Client Snapshot",
-            "desc": "getSnapshot",
-            "tone": "ok"
-          },
-          {
-            "id": "b3",
-            "title": "Server Snapshot",
-            "desc": "getServerSnapshot",
-            "tone": "idle"
-          },
-          {
-            "id": "b4",
-            "title": "Validation Check",
-            "desc": "isTorn",
-            "tone": "ok"
-          }
+        "template": "flow",
+        "title": "useSyncExternalStore Recovery Pipeline",
+        "nodes": [
+          { "id": "sub", "label": "subscribe", "tappable": true },
+          { "id": "snap", "label": "getSnapshot", "tappable": true },
+          { "id": "guard", "label": "isSnapshotTorn", "tappable": true },
+          { "id": "sync", "label": "SyncLane", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "The hook coordinates subscription listeners with synchronous reads."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "b2"
-            ],
-            "caption": "getSnapshot returns the current immutable snapshot of store state."
+            "caption": "Subscribe registers listener callback and returns a clean cleanup.",
+            "values": {
+              "sub": { "out": 2 },
+              "snap": { "text": "getSnapshot()" },
+              "guard": { "text": "isSnapshotTorn" },
+              "sync": { "text": "SyncLane" }
+            },
+            "tones": { "sub": "data", "snap": "idle", "guard": "idle", "sync": "idle" },
+            "arrows": [["sub", "snap"]]
           },
           {
-            "at": "say6",
-            "highlight": [
-              "b2",
-              "b4"
-            ],
-            "caption": "React detects mid-render store mutations and restarts synchronously."
+            "at": "say4",
+            "caption": "Snapshot returns current immutable slice during render and commit.",
+            "values": {
+              "sub": { "text": "subscribe" },
+              "snap": { "text": "150" },
+              "guard": { "text": "checkIfSnapshotChanged" },
+              "sync": { "text": "SyncLane" }
+            },
+            "tones": { "sub": "ok", "snap": "data", "guard": "idle", "sync": "idle" },
+            "arrows": [["snap", "guard"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Server snapshot guarantees deterministic initial hydration consistency.",
+            "values": {
+              "sub": { "text": "subscribe" },
+              "snap": { "text": "getServerSnapshot()" },
+              "guard": { "text": "hydration" },
+              "sync": { "text": "SyncLane" }
+            },
+            "tones": { "sub": "ok", "snap": "ok", "guard": "data", "sync": "ok" },
+            "arrows": [["guard", "sync"]]
+          },
+          {
+            "at": "say7",
+            "caption": "External change triggers synchronous recovery for one tear-free commit.",
+            "values": {
+              "sub": { "out": 2 },
+              "snap": { "text": "155" },
+              "guard": { "text": "TEAR DETECTED" },
+              "sync": { "out": 1 }
+            },
+            "tones": { "sub": "ok", "snap": "error", "guard": "data", "sync": "ok" },
+            "arrows": [["sub", "snap"], ["snap", "guard"], ["guard", "sync"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "useSyncExternalStore Contract",
-        "boxes": [
-          {
-            "id": "b1",
-            "title": "Subscription Callback",
-            "desc": "subscribe",
-            "tone": "data"
-          },
-          {
-            "id": "b2",
-            "title": "Client Snapshot",
-            "desc": "getSnapshot",
-            "tone": "ok"
-          },
-          {
-            "id": "b3",
-            "title": "Server Snapshot",
-            "desc": "getServerSnapshot",
-            "tone": "idle"
-          },
-          {
-            "id": "b4",
-            "title": "Validation Check",
-            "desc": "isTorn",
-            "tone": "ok"
-          }
+        "template": "flow",
+        "title": "useSyncExternalStore Recovery Pipeline",
+        "nodes": [
+          { "id": "sub", "label": "subscribe", "tappable": true },
+          { "id": "snap", "label": "getSnapshot", "tappable": true },
+          { "id": "guard", "label": "isSnapshotTorn", "tappable": true },
+          { "id": "sync", "label": "SyncLane", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "The hook coordinates subscription listeners with synchronous reads."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "b2"
-            ],
-            "caption": "getSnapshot returns the current immutable snapshot of store state."
+            "caption": "Subscribe registers listener callback and returns a clean cleanup.",
+            "values": {
+              "sub": "notifications=1, listenersAfterUnsub=1",
+              "snap": "Awaiting getSnapshot()",
+              "guard": "Pre-commit guard ready",
+              "sync": "Idle"
+            },
+            "tones": { "sub": "data", "snap": "idle", "guard": "idle", "sync": "idle" },
+            "arrows": [["sub", "snap"]]
           },
           {
-            "at": "say6",
-            "highlight": [
-              "b2",
-              "b4"
-            ],
-            "caption": "React detects mid-render store mutations and restarts synchronously."
+            "at": "say4",
+            "caption": "Snapshot returns current immutable slice during render and commit.",
+            "values": {
+              "sub": "Listener active",
+              "snap": "startSnap = '150'",
+              "guard": "checkIfSnapshotChanged",
+              "sync": "Pending"
+            },
+            "tones": { "sub": "ok", "snap": "data", "guard": "idle", "sync": "idle" },
+            "arrows": [["snap", "guard"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Server snapshot guarantees deterministic initial hydration consistency.",
+            "values": {
+              "sub": "SSR-safe subscription",
+              "snap": "getServerSnapshot() => true",
+              "guard": "Zero hydration mismatch",
+              "sync": "Hydrated cleanly"
+            },
+            "tones": { "sub": "ok", "snap": "ok", "guard": "data", "sync": "ok" },
+            "arrows": [["guard", "sync"]]
+          },
+          {
+            "at": "say7",
+            "caption": "External change triggers synchronous recovery for one tear-free commit.",
+            "values": {
+              "sub": "notifications=1, listenersAfterUnsub=1",
+              "snap": "External moved to '155'",
+              "guard": "TEAR DETECTED (150 -> 155)",
+              "sync": "TEAR DETECTED (150 -> 155) -> SyncLane recovery: header=155, footer=155"
+            },
+            "tones": { "sub": "ok", "snap": "error", "guard": "data", "sync": "ok" },
+            "arrows": [["sub", "snap"], ["snap", "guard"], ["guard", "sync"]]
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Snapshot Stability & Referential Equality: Avoiding Infinite Render Loops with Memoized Selectors",
-      "codeHash": "44bc6dc7b9adbc2994cc81dd61bb5b62ae8b8a679af62ed3e197470d03b693a6",
+      "partTitle": "Preventing Infinite Loops with Stable Snapshots & Building memoizeSliceSelector()",
+      "codeHash": "b8a8b3fe1d77a3315dd8f383edae2760d4866fdcfa110843411c7641840e53a5",
       "spec": {
-        "template": "states",
-        "title": "Snapshot Referential Stability",
-        "states": [
-          {
-            "id": "s1",
-            "title": "Primitive Snapshot",
-            "desc": "primitive",
-            "tone": "ok"
-          },
-          {
-            "id": "s2",
-            "title": "Unstable Object",
-            "desc": "unstableSelector",
-            "tone": "error"
-          },
-          {
-            "id": "s3",
-            "title": "Memoized Cache",
-            "desc": "memoizedSelector",
-            "tone": "ok"
-          },
-          {
-            "id": "s4",
-            "title": "Loop Guard",
-            "desc": "maxLoopExceeded",
-            "tone": "ok"
-          }
-        ],
+        "template": "compare",
+        "title": "Uncached Snapshot vs memoizeSliceSelector",
+        "leftLabel": "Uncached Literal",
+        "rightLabel": "Memoized Slice",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "s1"
-            ],
-            "caption": "React checks snapshot equality using strict referential comparisons."
+            "at": "say3",
+            "caption": "Allocating fresh objects every call loops endlessly in memory.",
+            "left": {
+              "code": "() => ({ val: store.val })",
+              "result": { "text": "infinite loop" },
+              "tone": "error",
+              "checks": ["New heap address every call"]
+            },
+            "right": {
+              "code": "memoizeSliceSelector(s1, s2)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["Reuses exact s1 reference"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "s2"
-            ],
-            "caption": "Allocating fresh objects causes infinite loops and fatal crashes."
+            "caption": "Returning cached slice reference lets React bail out cleanly.",
+            "left": {
+              "code": "new { val: 42 } !== prev",
+              "result": { "text": "Maximum update depth exceeded" },
+              "tone": "error",
+              "checks": ["Never settles"]
+            },
+            "right": {
+              "code": "prevSlice.val === nextSlice.val",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["Object.is stays true"]
+            }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "Memoized selectors cache derived results to protect render stability."
+            "at": "say9",
+            "caption": "First render guards null safely and returns incoming slice.",
+            "left": {
+              "code": "prevSlice.val (no guard!)",
+              "result": { "text": "TypeError" },
+              "tone": "error",
+              "checks": ["Crashes initial mount"]
+            },
+            "right": {
+              "code": "memoizeSliceSelector(null, s2)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Null-safe short-circuit"]
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Direct equality keeps cached references for falsy zero values cleanly.",
+            "left": {
+              "code": "prevSlice.val && eq (BUG!)",
+              "result": { "text": "Falsy values" },
+              "tone": "error",
+              "checks": ["Breaks on falsy 0 or ''"]
+            },
+            "right": {
+              "code": "memoizeSliceSelector(z1, z2)",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": ["Preserves falsy 0 & '' refs"]
+            }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Snapshot Referential Stability",
-        "states": [
-          {
-            "id": "s1",
-            "title": "Primitive Snapshot",
-            "desc": "primitive",
-            "tone": "ok"
-          },
-          {
-            "id": "s2",
-            "title": "Unstable Object",
-            "desc": "unstableSelector",
-            "tone": "error"
-          },
-          {
-            "id": "s3",
-            "title": "Memoized Cache",
-            "desc": "memoizedSelector",
-            "tone": "ok"
-          },
-          {
-            "id": "s4",
-            "title": "Loop Guard",
-            "desc": "maxLoopExceeded",
-            "tone": "ok"
-          }
-        ],
+        "template": "compare",
+        "title": "Uncached Snapshot vs memoizeSliceSelector",
+        "leftLabel": "Uncached Literal",
+        "rightLabel": "Memoized Slice",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "s1"
-            ],
-            "caption": "React checks snapshot equality using strict referential comparisons."
+            "at": "say3",
+            "caption": "Allocating fresh objects every call loops endlessly in memory.",
+            "left": {
+              "code": "() => ({ val: store.val })",
+              "result": "Object.is -> false (infinite loop!)",
+              "tone": "error",
+              "checks": ["New heap address every call"]
+            },
+            "right": {
+              "code": "memoizeSliceSelector(s1, s2)",
+              "result": "same val 42 -> keptPrevRef=true",
+              "tone": "ok",
+              "checks": ["Reuses exact s1 reference"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "s2"
-            ],
-            "caption": "Allocating fresh objects causes infinite loops and fatal crashes."
+            "caption": "Returning cached slice reference lets React bail out cleanly.",
+            "left": {
+              "code": "new { val: 42 } !== prev",
+              "result": "Maximum update depth exceeded",
+              "tone": "error",
+              "checks": ["Never settles"]
+            },
+            "right": {
+              "code": "prevSlice.val === nextSlice.val",
+              "result": "same val 42 -> keptPrevRef=true",
+              "tone": "ok",
+              "checks": ["Object.is stays true"]
+            }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "Memoized selectors cache derived results to protect render stability."
+            "at": "say9",
+            "caption": "First render guards null safely and returns incoming slice.",
+            "left": {
+              "code": "prevSlice.val (no guard!)",
+              "result": "Throws TypeError on null",
+              "tone": "error",
+              "checks": ["Crashes initial mount"]
+            },
+            "right": {
+              "code": "memoizeSliceSelector(null, s2)",
+              "result": "first render (null) -> sameAsS2=true",
+              "tone": "ok",
+              "checks": ["Null-safe short-circuit"]
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Direct equality keeps cached references for falsy zero values cleanly.",
+            "left": {
+              "code": "prevSlice.val && eq (BUG!)",
+              "result": "Drops cache on falsy val=0",
+              "tone": "error",
+              "checks": ["Breaks on falsy 0 or ''"]
+            },
+            "right": {
+              "code": "memoizeSliceSelector(z1, z2)",
+              "result": "falsy 0 -> keptPrevRef=true",
+              "tone": "ok",
+              "checks": ["Preserves falsy 0 & '' refs"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Building an Enterprise Observable State Store (Zustand/Redux Core Architecture) in Pure JavaScript",
-      "codeHash": "6caa7561ac1618ca61be2584f0462cba67b9e909fccc0f3b2a257558303eac88",
+      "partTitle": "Production External Store Architecture: Immutable Snapshots & Safe Subscriptions",
+      "codeHash": "63b14b56f948bf3448eb5905a38099a4e57c12b1e507f063a607d5b5f136178a",
       "spec": {
         "template": "boxes",
-        "title": "Observable Store Engine",
+        "title": "Production External Store Mechanics",
         "boxes": [
-          {
-            "id": "o1",
-            "title": "State Snapshot",
-            "desc": "getState",
-            "tone": "idle"
-          },
-          {
-            "id": "o2",
-            "title": "Action Dispatcher",
-            "desc": "setState",
-            "tone": "data"
-          },
-          {
-            "id": "o3",
-            "title": "Subscriber Set",
-            "desc": "listeners",
-            "tone": "ok"
-          },
-          {
-            "id": "o4",
-            "title": "Slice Selector",
-            "desc": "useStore",
-            "tone": "ok"
-          }
+          { "id": "root", "label": "state", "tappable": true },
+          { "id": "listeners", "label": "listeners", "tappable": true },
+          { "id": "cache", "label": "priceCache", "tappable": true },
+          { "id": "renders", "label": "priceRenders", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "o1",
-              "o2"
-            ],
-            "caption": "Observable stores decouple state storage from the component tree."
+            "caption": "Immutable root replacement yields clean state references on mount.",
+            "values": {
+              "root": { "text": "livePrice: 150" },
+              "listeners": { "text": "subscribe" },
+              "cache": { "text": "priceCache" },
+              "renders": { "out": 1 }
+            },
+            "tones": { "root": "data", "listeners": "idle", "cache": "ok", "renders": "ok" }
           },
           {
             "at": "say3",
-            "highlight": [
-              "o3",
-              "o4"
-            ],
-            "caption": "Components subscribe to isolated slices without tree-wide re-renders."
+            "caption": "Defensive listener snapshot delivers notifications safely across subscribers.",
+            "values": {
+              "root": { "text": "unreadAlerts: 3" },
+              "listeners": { "text": "Array.from(listeners)" },
+              "cache": { "text": "150 === 150" },
+              "renders": { "text": "priceRenders" }
+            },
+            "tones": { "root": "data", "listeners": "data", "cache": "idle", "renders": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "o1",
-              "o3"
-            ],
-            "caption": "The immutable state engine notifies listeners when values change."
+            "caption": "Selector returns cached price object so React skips rendering.",
+            "values": {
+              "root": { "text": "unreadAlerts: 3" },
+              "listeners": { "text": "Array.from(listeners)" },
+              "cache": { "text": "prevPriceSlice" },
+              "renders": { "out": 2 }
+            },
+            "tones": { "root": "idle", "listeners": "ok", "cache": "ok", "renders": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Updating live price triggers clean re-render when selected value changes.",
+            "values": {
+              "root": { "text": "livePrice: 155" },
+              "listeners": { "text": "Array.from(listeners)" },
+              "cache": { "text": "memoizeSliceSelector" },
+              "renders": { "out": 3 }
+            },
+            "tones": { "root": "ok", "listeners": "ok", "cache": "data", "renders": "data" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Observable Store Engine",
+        "title": "Production External Store Mechanics",
         "boxes": [
-          {
-            "id": "o1",
-            "title": "State Snapshot",
-            "desc": "getState",
-            "tone": "idle"
-          },
-          {
-            "id": "o2",
-            "title": "Action Dispatcher",
-            "desc": "setState",
-            "tone": "data"
-          },
-          {
-            "id": "o3",
-            "title": "Subscriber Set",
-            "desc": "listeners",
-            "tone": "ok"
-          },
-          {
-            "id": "o4",
-            "title": "Slice Selector",
-            "desc": "useStore",
-            "tone": "ok"
-          }
+          { "id": "root", "label": "state", "tappable": true },
+          { "id": "listeners", "label": "listeners", "tappable": true },
+          { "id": "cache", "label": "priceCache", "tappable": true },
+          { "id": "renders", "label": "priceRenders", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "o1",
-              "o2"
-            ],
-            "caption": "Observable stores decouple state storage from the component tree."
+            "caption": "Immutable root replacement yields clean state references on mount.",
+            "values": {
+              "root": "{ livePrice: 150, unreadAlerts: 2 }",
+              "listeners": "1 active subscriber",
+              "cache": "{ val: 150 }",
+              "renders": "Initial -> val=150, renders=1"
+            },
+            "tones": { "root": "data", "listeners": "idle", "cache": "ok", "renders": "ok" }
           },
           {
             "at": "say3",
-            "highlight": [
-              "o3",
-              "o4"
-            ],
-            "caption": "Components subscribe to isolated slices without tree-wide re-renders."
+            "caption": "Defensive listener snapshot delivers notifications safely across subscribers.",
+            "values": {
+              "root": "{ livePrice: 150, unreadAlerts: 3 }",
+              "listeners": "Array.from(listeners) snapshot",
+              "cache": "150 === 150 unchanged",
+              "renders": "Checking bailout"
+            },
+            "tones": { "root": "data", "listeners": "data", "cache": "idle", "renders": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "o1",
-              "o3"
-            ],
-            "caption": "The immutable state engine notifies listeners when values change."
+            "caption": "Selector returns cached price object so React skips rendering.",
+            "values": {
+              "root": "{ livePrice: 150, unreadAlerts: 3 }",
+              "listeners": "Notified safely",
+              "cache": "Kept prevPriceSlice ref",
+              "renders": "After unreadAlerts=3 -> val=150, renders=1 (bailed out!)"
+            },
+            "tones": { "root": "idle", "listeners": "ok", "cache": "ok", "renders": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Updating live price triggers clean re-render when selected value changes.",
+            "values": {
+              "root": "{ livePrice: 155, unreadAlerts: 3 }",
+              "listeners": "Notified safely",
+              "cache": "New { val: 155 }",
+              "renders": "After livePrice=155 -> val=155, renders=2"
+            },
+            "tones": { "root": "ok", "listeners": "ok", "cache": "data", "renders": "data" }
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Benchmarking Concurrent Rendering with useSyncExternalStore: 100% Tear-Free State Guarantees Under Heavy Load",
-      "codeHash": "130008569d471c00ea9c4e26a2b58aa7f0aa7505c916f9a16f1a845662dd1f05",
+      "partTitle": "PinIT's End-to-End Tear-Free Concurrent Store & Consistency Benchmark",
+      "codeHash": "41f8f42ffa3be23c64875a960ea928e438134ed21f087d8a071fb8d0674791eb",
       "spec": {
-        "template": "flow",
-        "title": "Concurrent Benchmark Suite",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "State Mutation",
-            "desc": "dispatchUpdate",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Yield Check",
-            "desc": "simulateYield",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Pre-Commit Audit",
-            "desc": "auditConsistency",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Tear-Free Commit",
-            "desc": "isTearFree",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "simulateYield"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "auditConsistency"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "isTearFree"
-          }
-        ],
+        "template": "compare",
+        "title": "Naive Reader vs useSyncExternalStore Benchmark",
+        "leftLabel": "Naive Reader",
+        "rightLabel": "useSyncExternalStore",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "n1"
-            ],
-            "caption": "The benchmark simulates high-frequency financial trading workloads."
+            "caption": "Benchmark simulates concurrent frames where store mutates mid-render.",
+            "left": {
+              "code": "read store.price directly",
+              "result": { "text": "Naive External Store Reader" },
+              "tone": "idle",
+              "checks": ["Vulnerable on yield gaps"]
+            },
+            "right": {
+              "code": "memoizeSliceSelector + guard",
+              "result": { "text": "useSyncExternalStore" },
+              "tone": "data",
+              "checks": ["Guards mid-render writes"]
+            }
           },
           {
             "at": "say3",
-            "highlight": [
-              "n1",
-              "n2"
-            ],
-            "caption": "Naive subscriptions suffer tearing during concurrent yield intervals."
+            "caption": "Naive external reader commits contradictory prices on torn frames.",
+            "left": {
+              "code": "Header(150) + Footer(151)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": ["Half of frames torn"]
+            },
+            "right": {
+              "code": "isSnapshotTorn(start, end)",
+              "result": { "text": "isSnapshotTorn" },
+              "tone": "data",
+              "checks": ["Never commits mismatch"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "n3",
-              "n4"
-            ],
-            "caption": "useSyncExternalStore delivers absolute data integrity without tears."
+            "caption": "Protected reader triggers synchronous recovery for full frame integrity.",
+            "left": {
+              "code": "commits torn UI directly",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": ["50% UI integrity"]
+            },
+            "right": {
+              "code": "SyncLane recovery pass",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["100% UI integrity"]
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Deterministic benchmark proves reusable hook eliminates every torn frame.",
+            "left": {
+              "code": "Naive external subscription",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": ["50 torn commits"]
+            },
+            "right": {
+              "code": "usePinITStoreSlice hook",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["0 torn commits"]
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Concurrent Benchmark Suite",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "State Mutation",
-            "desc": "dispatchUpdate",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Yield Check",
-            "desc": "simulateYield",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Pre-Commit Audit",
-            "desc": "auditConsistency",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Tear-Free Commit",
-            "desc": "isTearFree",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "simulateYield"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "auditConsistency"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "isTearFree"
-          }
-        ],
+        "template": "compare",
+        "title": "Naive Reader vs useSyncExternalStore Benchmark",
+        "leftLabel": "Naive Reader",
+        "rightLabel": "useSyncExternalStore",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "n1"
-            ],
-            "caption": "The benchmark simulates high-frequency financial trading workloads."
+            "caption": "Benchmark simulates concurrent frames where store mutates mid-render.",
+            "left": {
+              "code": "read store.price directly",
+              "result": "No pre-commit snapshot check",
+              "tone": "idle",
+              "checks": ["Vulnerable on yield gaps"]
+            },
+            "right": {
+              "code": "memoizeSliceSelector + guard",
+              "result": "Checks every commit snapshot",
+              "tone": "data",
+              "checks": ["Guards mid-render writes"]
+            }
           },
           {
             "at": "say3",
-            "highlight": [
-              "n1",
-              "n2"
-            ],
-            "caption": "Naive subscriptions suffer tearing during concurrent yield intervals."
+            "caption": "Naive external reader commits contradictory prices on torn frames.",
+            "left": {
+              "code": "Header(150) + Footer(151)",
+              "result": "Naive Reader -> tornFrames=50/100 (50% integrity)",
+              "tone": "error",
+              "checks": ["Half of frames torn"]
+            },
+            "right": {
+              "code": "isSnapshotTorn(start, end)",
+              "result": "Detects mid-render mutation immediately",
+              "tone": "data",
+              "checks": ["Never commits mismatch"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "n3",
-              "n4"
-            ],
-            "caption": "useSyncExternalStore delivers absolute data integrity without tears."
+            "caption": "Protected reader triggers synchronous recovery for full frame integrity.",
+            "left": {
+              "code": "commits torn UI directly",
+              "result": "Naive Reader -> tornFrames=50/100 (50% integrity)",
+              "tone": "error",
+              "checks": ["50% UI integrity"]
+            },
+            "right": {
+              "code": "SyncLane recovery pass",
+              "result": "useSyncExternalStore -> tornFrames=0/100, recoveries=50 (100% integrity)",
+              "tone": "ok",
+              "checks": ["100% UI integrity"]
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Deterministic benchmark proves reusable hook eliminates every torn frame.",
+            "left": {
+              "code": "Naive external subscription",
+              "result": "Naive Reader -> tornFrames=50/100 (50% integrity)",
+              "tone": "error",
+              "checks": ["50 torn commits"]
+            },
+            "right": {
+              "code": "usePinITStoreSlice hook",
+              "result": "useSyncExternalStore -> tornFrames=0/100, recoveries=50 (100% integrity)",
+              "tone": "ok",
+              "checks": ["0 torn commits"]
+            }
           }
         ]
       }

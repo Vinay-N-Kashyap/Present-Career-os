@@ -2,1369 +2,638 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 32,
-  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
-  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "Urgent vs Transition Updates: High-Priority Keystrokes vs Low-Priority State Changes",
-      "codeHash": "d117aeaaec1914bc4069afa52e95ca4c9fe1fb5666a80aef70fa830656ac6235",
+      "partIndex": 0,
+      "partTitle": "Urgent vs Transition Updates: Why Controlled Inputs Must Never Wait",
+      "codeHash": "558bb40eab8b6a0ca25ac4561ed1c242c273d137694554b3ea5db77b8b718906",
       "spec": {
-        "template": "boxes",
-        "title": "Urgent vs Transition State Update Prioritization",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "urgent"
-          },
-          {
-            "id": "b2",
-            "label": "transition"
-          },
-          {
-            "id": "b3",
-            "label": "urgentQueue"
-          },
-          {
-            "id": "b4",
-            "label": "transitionQueue"
-          }
-        ],
+        "template": "compare",
+        "title": "Coupled Blocking State vs Split Urgent + Transition State",
+        "leftLabel": "Coupled State (Laggy)",
+        "rightLabel": "Split useTransition (Smooth)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Legacy rendering treated all state updates with identical urgency.",
-            "values": {
-              "b1": {
-                "text": "urgent"
-              },
-              "b2": {
-                "text": "transition"
-              },
-              "b3": {
-                "text": "urgentQueue"
-              },
-              "b4": {
-                "text": "transitionQueue"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Debounce introduced artificial delay compromising fast user typing.",
-            "values": {
-              "b1": {
-                "text": "urgent"
-              },
-              "b2": {
-                "text": "transition"
-              },
-              "b3": {
-                "text": "urgentQueue"
-              },
-              "b4": {
-                "text": "transitionQueue"
-              }
+            "caption": "Controlled text boxes need urgent updates so every keystroke echoes fast.",
+            "left": {
+              "code": "One state updates input + 10,000 rows together",
+              "result": { "var": "coupled", "line": 14 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Urgent updates require immediate hardware feedback under fifty ms.",
-            "values": {
-              "b1": {
-                "text": "urgent"
-              },
-              "b2": {
-                "text": "transition"
-              },
-              "b3": {
-                "text": "urgentQueue"
-              },
-              "b4": {
-                "text": "transitionQueue"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
+            "right": {
+              "code": "setInputValue(next) runs urgently right away",
+              "result": { "var": "split", "line": 15 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say4",
-            "caption": "Transition updates compute large filtered datasets in background.",
-            "values": {
-              "b1": {
-                "text": "urgent"
-              },
-              "b2": {
-                "text": "transition"
-              },
-              "b3": {
-                "text": "urgentQueue"
-              },
-              "b4": {
-                "text": "transitionQueue"
-              }
+            "caption": "Coupling typing to heavy list filtering makes every keystroke stutter.",
+            "left": {
+              "code": "simulateCoupledInput(2, 46) -> 48ms block!",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "data"
+            "right": {
+              "code": "Separate inputValue from transition filterQuery",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Mark heavy filtering with startTransition so urgent typing never waits.",
+            "left": {
+              "code": "Input waits behind slow 46ms list work",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "startTransition(() => setFilterQuery(next))",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Compare coupled blocking lag against split urgent and background work.",
+            "left": {
+              "code": "coupled -> sluggish=true (48ms lag)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "split -> sluggish=false (2ms instant echo)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Urgent vs Transition State Update Prioritization",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "urgent"
-          },
-          {
-            "id": "b2",
-            "label": "transition"
-          },
-          {
-            "id": "b3",
-            "label": "urgentQueue"
-          },
-          {
-            "id": "b4",
-            "label": "transitionQueue"
-          }
-        ],
+        "template": "compare",
+        "title": "Coupled Blocking State vs Split Urgent + Transition State",
+        "leftLabel": "Coupled State (Laggy)",
+        "rightLabel": "Split useTransition (Smooth)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Legacy rendering treated all state updates with identical urgency.",
-            "values": {
-              "b1": {
-                "text": "urgent"
-              },
-              "b2": {
-                "text": "transition"
-              },
-              "b3": {
-                "text": "urgentQueue"
-              },
-              "b4": {
-                "text": "transitionQueue"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Debounce introduced artificial delay compromising fast user typing.",
-            "values": {
-              "b1": {
-                "text": "urgent"
-              },
-              "b2": {
-                "text": "transition"
-              },
-              "b3": {
-                "text": "urgentQueue"
-              },
-              "b4": {
-                "text": "transitionQueue"
-              }
+            "caption": "Controlled text boxes need urgent updates so every keystroke echoes fast.",
+            "left": {
+              "code": "One state updates input + 10,000 rows together",
+              "result": "Input freezes for 48ms on every single key!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Urgent updates require immediate hardware feedback under fifty ms.",
-            "values": {
-              "b1": {
-                "text": "urgent"
-              },
-              "b2": {
-                "text": "transition"
-              },
-              "b3": {
-                "text": "urgentQueue"
-              },
-              "b4": {
-                "text": "transitionQueue"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
+            "right": {
+              "code": "setInputValue(next) runs urgently right away",
+              "result": "Keystroke paints cleanly in 2ms!",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say4",
-            "caption": "Transition updates compute large filtered datasets in background.",
-            "values": {
-              "b1": {
-                "text": "urgent"
-              },
-              "b2": {
-                "text": "transition"
-              },
-              "b3": {
-                "text": "urgentQueue"
-              },
-              "b4": {
-                "text": "transitionQueue"
-              }
+            "caption": "Coupling typing to heavy list filtering makes every keystroke stutter.",
+            "left": {
+              "code": "simulateCoupledInput(2, 46) -> 48ms block!",
+              "result": "coupled -> inputLag=48ms, sluggish=true",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "data"
+            "right": {
+              "code": "Separate inputValue from transition filterQuery",
+              "result": "split -> inputLag=2ms, background=46ms, sluggish=false",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Mark heavy filtering with startTransition so urgent typing never waits.",
+            "left": {
+              "code": "Input waits behind slow 46ms list work",
+              "result": "coupled -> inputLag=48ms, sluggish=true",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "startTransition(() => setFilterQuery(next))",
+              "result": "split -> inputLag=2ms, background=46ms, sluggish=false",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Compare coupled blocking lag against split urgent and background work.",
+            "left": {
+              "code": "coupled -> sluggish=true (48ms lag)",
+              "result": "coupled -> inputLag=48ms, sluggish=true",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "split -> sluggish=false (2ms instant echo)",
+              "result": "split -> inputLag=2ms, background=46ms, sluggish=false",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Anatomy of startTransition: Marking State Updates with Low-Priority Lanes",
-      "codeHash": "aaef2d0e2c6191f3f862e91d34caa189a62d081aafd5458e79a604defe8ea0a2",
+      "partIndex": 1,
+      "partTitle": "How startTransition Schedules Updates & Building scheduleUpdate()",
+      "codeHash": "3763e3b9598290c9f0f2e0a92c8824d8f2369dce0294278a84bbdb670b8f0872",
       "spec": {
         "template": "flow",
-        "title": "React Concurrent Lanes and startTransition Context",
+        "title": "Transition Scheduler Flow: scheduleUpdate -> Urgent vs Transition",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Sync"
-          },
-          {
-            "id": "n2",
-            "label": "Default"
-          },
-          {
-            "id": "n3",
-            "label": "Transition"
-          },
-          {
-            "id": "n4",
-            "label": "startTransition"
-          }
+          { "id": "scheduleUpdate", "label": "scheduleUpdate", "tappable": true },
+          { "id": "u1", "label": "u1", "tappable": true },
+          { "id": "u2", "label": "u2", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Hook useTransition returns pending boolean and transition launcher.",
-            "values": {
-              "n1": {
-                "text": "Sync"
-              },
-              "n2": {
-                "text": "Default"
-              },
-              "n3": {
-                "text": "Transition"
-              },
-              "n4": {
-                "text": "startTransition"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n3"
-              ]
-            ]
-          },
-          {
             "at": "say2",
-            "caption": "Bitmask lanes allocate priority levels across concurrent work units.",
+            "caption": "Tag synchronous state setters inside startTransition with low priority.",
             "values": {
-              "n1": {
-                "text": "Sync"
-              },
-              "n2": {
-                "text": "Default"
-              },
-              "n3": {
-                "text": "Transition"
-              },
-              "n4": {
-                "text": "startTransition"
-              }
+              "scheduleUpdate": { "text": "isUrgent" },
+              "u1": { "var": "u1", "line": 9 },
+              "u2": { "var": "u2", "line": 10 }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Callback context assigns transition lane bitmask to state setters.",
-            "values": {
-              "n1": {
-                "text": "Sync"
-              },
-              "n2": {
-                "text": "Default"
-              },
-              "n3": {
-                "text": "Transition"
-              },
-              "n4": {
-                "text": "startTransition"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n3"
-              ]
-            ]
+            "tones": { "scheduleUpdate": "data", "u1": "ok", "u2": "data" },
+            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
           },
           {
             "at": "say4",
-            "caption": "Context resets to null after scope execution completes cleanly.",
+            "caption": "Call setState synchronously inside startTransition rather than setTimeout.",
             "values": {
-              "n1": {
-                "text": "Sync"
-              },
-              "n2": {
-                "text": "Default"
-              },
-              "n3": {
-                "text": "Transition"
-              },
-              "n4": {
-                "text": "startTransition"
-              }
+              "scheduleUpdate": { "text": "high" },
+              "u1": { "out": 1 },
+              "u2": { "text": "low" }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "data" },
+            "arrows": [["scheduleUpdate", "u1"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Return priority, preserved payload, and isPending from scheduleUpdate.",
+            "values": {
+              "scheduleUpdate": { "text": "payload" },
+              "u1": { "out": 1 },
+              "u2": { "out": 2 }
             },
-            "arrows": [
-              [
-                "n3",
-                "n1"
-              ]
-            ]
+            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "ok" },
+            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Verify urgent strings, transition arrays, and objects keep exact payloads.",
+            "values": {
+              "scheduleUpdate": { "out": 3 },
+              "u1": { "out": 1 },
+              "u2": { "out": 2 }
+            },
+            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "ok" },
+            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "React Concurrent Lanes and startTransition Context",
+        "title": "Transition Scheduler Flow: scheduleUpdate -> Urgent vs Transition",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Sync"
-          },
-          {
-            "id": "n2",
-            "label": "Default"
-          },
-          {
-            "id": "n3",
-            "label": "Transition"
-          },
-          {
-            "id": "n4",
-            "label": "startTransition"
-          }
+          { "id": "scheduleUpdate", "label": "scheduleUpdate", "tappable": true },
+          { "id": "u1", "label": "u1", "tappable": true },
+          { "id": "u2", "label": "u2", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Hook useTransition returns pending boolean and transition launcher.",
-            "values": {
-              "n1": {
-                "text": "Sync"
-              },
-              "n2": {
-                "text": "Default"
-              },
-              "n3": {
-                "text": "Transition"
-              },
-              "n4": {
-                "text": "startTransition"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n3"
-              ]
-            ]
-          },
-          {
             "at": "say2",
-            "caption": "Bitmask lanes allocate priority levels across concurrent work units.",
+            "caption": "Tag synchronous state setters inside startTransition with low priority.",
             "values": {
-              "n1": {
-                "text": "Sync"
-              },
-              "n2": {
-                "text": "Default"
-              },
-              "n3": {
-                "text": "Transition"
-              },
-              "n4": {
-                "text": "startTransition"
-              }
+              "scheduleUpdate": "Inspects isUrgent flag + preserves payload",
+              "u1": "Urgent: { priority: 'high', isPending: false }",
+              "u2": "Transition: { priority: 'low', isPending: true }"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Callback context assigns transition lane bitmask to state setters.",
-            "values": {
-              "n1": {
-                "text": "Sync"
-              },
-              "n2": {
-                "text": "Default"
-              },
-              "n3": {
-                "text": "Transition"
-              },
-              "n4": {
-                "text": "startTransition"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n3"
-              ]
-            ]
+            "tones": { "scheduleUpdate": "data", "u1": "ok", "u2": "data" },
+            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
           },
           {
             "at": "say4",
-            "caption": "Context resets to null after scope execution completes cleanly.",
+            "caption": "Call setState synchronously inside startTransition rather than setTimeout.",
             "values": {
-              "n1": {
-                "text": "Sync"
-              },
-              "n2": {
-                "text": "Default"
-              },
-              "n3": {
-                "text": "Transition"
-              },
-              "n4": {
-                "text": "startTransition"
-              }
+              "scheduleUpdate": "Transition scope ends as soon as callback returns",
+              "u1": "urgent text -> priority=high, pending=false, payload=React",
+              "u2": "Synchronous setter gets priority: 'low' cleanly"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "data" },
+            "arrows": [["scheduleUpdate", "u1"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Return priority, preserved payload, and isPending from scheduleUpdate.",
+            "values": {
+              "scheduleUpdate": "Preserves string, array, and object payloads intact",
+              "u1": "urgent text -> priority=high, pending=false, payload=React",
+              "u2": "transition list -> priority=low, pending=true, len=3"
             },
-            "arrows": [
-              [
-                "n3",
-                "n1"
-              ]
-            ]
+            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "ok" },
+            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Verify urgent strings, transition arrays, and objects keep exact payloads.",
+            "values": {
+              "scheduleUpdate": "urgent obj -> priority=high, pending=false, query=Design",
+              "u1": "urgent text -> priority=high, pending=false, payload=React",
+              "u2": "transition list -> priority=low, pending=true, len=3"
+            },
+            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "ok" },
+            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
           }
         ]
       }
     },
     {
-      "partTitle": "The isPending Flag: Designing Non-Blocking User Feedback and Shimmer Indicators",
-      "codeHash": "440d0daf32702c806e1942aaa39171d9b085bbd77320023c291be611d7a96c8c",
+      "partIndex": 2,
+      "partTitle": "Calm Loading Feedback with isPending & Building formatPendingBadge()",
+      "codeHash": "2dbe7d8e385f795ab0dc4029e431a4eabbe8d649afc0e09502fcec181d3dede8",
       "spec": {
         "template": "boxes",
-        "title": "isPending Transition Lifecycle and Shimmer Feedback",
+        "title": "isPending Lifecycle & Dynamic formatPendingBadge(isPending, query)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "isPending"
-          },
-          {
-            "id": "b2",
-            "label": "run"
-          },
-          {
-            "id": "b3",
-            "label": "tracker"
-          },
-          {
-            "id": "b4",
-            "label": "filtered"
-          }
+          { "id": "isPending", "label": "isPending", "tappable": true },
+          { "id": "query", "label": "query", "tappable": true },
+          { "id": "formatPendingBadge", "label": "formatPendingBadge", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "User requires visual feedback that asynchronous transition is active.",
+            "at": "say5",
+            "caption": "Show full crisp opacity and a Synced pill whenever isPending is false.",
             "values": {
-              "b1": {
-                "text": "isPending"
-              },
-              "b2": {
-                "text": "run"
-              },
-              "b3": {
-                "text": "tracker"
-              },
-              "b4": {
-                "text": "filtered"
-              }
+              "isPending": { "text": "false" },
+              "query": { "text": "React" },
+              "formatPendingBadge": { "out": 3 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "isPending": "idle", "query": "data", "formatPendingBadge": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Flag flips to true immediately to render skeleton shimmer states.",
+            "at": "say6",
+            "caption": "Keep existing rows gently dimmed while isPending signals active updates.",
             "values": {
-              "b1": {
-                "text": "isPending"
-              },
-              "b2": {
-                "text": "run"
-              },
-              "b3": {
-                "text": "tracker"
-              },
-              "b4": {
-                "text": "filtered"
-              }
+              "isPending": { "text": "true" },
+              "query": { "text": "React" },
+              "formatPendingBadge": { "out": 1 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "isPending": "data", "query": "data", "formatPendingBadge": "data" }
           },
           {
-            "at": "say3",
-            "caption": "Existing interface remains visible and clickable during transition.",
+            "at": "say7",
+            "caption": "Flip isPending back to false and Synced once React commits the draft.",
             "values": {
-              "b1": {
-                "text": "isPending"
-              },
-              "b2": {
-                "text": "run"
-              },
-              "b3": {
-                "text": "tracker"
-              },
-              "b4": {
-                "text": "filtered"
-              }
+              "isPending": { "text": "false" },
+              "query": { "text": "Design" },
+              "formatPendingBadge": { "out": 4 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "isPending": "ok", "query": "ok", "formatPendingBadge": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Flag returns to false atomically when background mutations commit.",
+            "at": "say10",
+            "caption": "Interpolate the live query string dynamically inside formatPendingBadge.",
             "values": {
-              "b1": {
-                "text": "isPending"
-              },
-              "b2": {
-                "text": "run"
-              },
-              "b3": {
-                "text": "tracker"
-              },
-              "b4": {
-                "text": "filtered"
-              }
+              "isPending": { "out": 1 },
+              "query": { "out": 2 },
+              "formatPendingBadge": { "out": 3 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "isPending": "data", "query": "data", "formatPendingBadge": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "isPending Transition Lifecycle and Shimmer Feedback",
+        "title": "isPending Lifecycle & Dynamic formatPendingBadge(isPending, query)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "isPending"
-          },
-          {
-            "id": "b2",
-            "label": "run"
-          },
-          {
-            "id": "b3",
-            "label": "tracker"
-          },
-          {
-            "id": "b4",
-            "label": "filtered"
-          }
+          { "id": "isPending", "label": "isPending", "tappable": true },
+          { "id": "query", "label": "query", "tappable": true },
+          { "id": "formatPendingBadge", "label": "formatPendingBadge", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "User requires visual feedback that asynchronous transition is active.",
+            "at": "say5",
+            "caption": "Show full crisp opacity and a Synced pill whenever isPending is false.",
             "values": {
-              "b1": {
-                "text": "isPending"
-              },
-              "b2": {
-                "text": "run"
-              },
-              "b3": {
-                "text": "tracker"
-              },
-              "b4": {
-                "text": "filtered"
-              }
+              "isPending": "false (idle, opacity: 1)",
+              "query": "'React'",
+              "formatPendingBadge": "synced React -> Synced"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "isPending": "idle", "query": "data", "formatPendingBadge": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Flag flips to true immediately to render skeleton shimmer states.",
+            "at": "say6",
+            "caption": "Keep existing rows gently dimmed while isPending signals active updates.",
             "values": {
-              "b1": {
-                "text": "isPending"
-              },
-              "b2": {
-                "text": "run"
-              },
-              "b3": {
-                "text": "tracker"
-              },
-              "b4": {
-                "text": "filtered"
-              }
+              "isPending": "true (dimmed opacity: 0.65, aria-busy=true)",
+              "query": "'React' interpolated dynamically",
+              "formatPendingBadge": "pending React -> Updating (React)..."
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "isPending": "data", "query": "data", "formatPendingBadge": "data" }
           },
+          {
+            "at": "say7",
+            "caption": "Flip isPending back to false and Synced once React commits the draft.",
+            "values": {
+              "isPending": "false (commit complete!)",
+              "query": "'Design'",
+              "formatPendingBadge": "synced Design -> Synced"
+            },
+            "tones": { "isPending": "ok", "query": "ok", "formatPendingBadge": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Interpolate the live query string dynamically inside formatPendingBadge.",
+            "values": {
+              "isPending": "pending React -> Updating (React)...",
+              "query": "pending Engineer -> Updating (Engineer)...",
+              "formatPendingBadge": "synced React -> Synced"
+            },
+            "tones": { "isPending": "data", "query": "data", "formatPendingBadge": "ok" }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 3,
+      "partTitle": "Concurrent Interruption in Action: Discarding Stale Drafts Cleanly",
+      "codeHash": "d2f96ed532301fab40e859c2b383d49615f4649f9658832ea329224f433239bd",
+      "spec": {
+        "template": "compare",
+        "title": "Synchronous Wasted Commits vs Concurrent Stale Draft Abandonment",
+        "leftLabel": "Sync (Commits Every Draft)",
+        "rightLabel": "Concurrent (Discards Stale)",
+        "steps": [
           {
             "at": "say3",
-            "caption": "Existing interface remains visible and clickable during transition.",
-            "values": {
-              "b1": {
-                "text": "isPending"
-              },
-              "b2": {
-                "text": "run"
-              },
-              "b3": {
-                "text": "tracker"
-              },
-              "b4": {
-                "text": "filtered"
-              }
+            "caption": "Synchronous apps waste DOM commits rendering obsolete intermediate lists.",
+            "left": {
+              "code": "Commits 'R', then 'Re', then 'Rea' (3 full renders)",
+              "result": { "text": "R" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
+            "right": {
+              "code": "Renders drafts off-screen in workInProgress",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Flag returns to false atomically when background mutations commit.",
-            "values": {
-              "b1": {
-                "text": "isPending"
-              },
-              "b2": {
-                "text": "run"
-              },
-              "b3": {
-                "text": "tracker"
-              },
-              "b4": {
-                "text": "filtered"
-              }
+            "at": "say6",
+            "caption": "React pauses the obsolete draft at the next yield check when typing continues.",
+            "left": {
+              "code": "Forces 'R' to reach 100% before handling 'e'",
+              "result": { "text": "Re" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "Pauses 'R' at 20% and echoes 'Re' immediately",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Abandon unfinished off-screen drafts cleanly so zero stale rows hit the DOM.",
+            "left": {
+              "code": "Screen flickers through outdated search results",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Discards both 'R' and 'Re' off-screen cleanly",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Trace a rapid burst discarding stale drafts and committing only the final query.",
+            "left": {
+              "code": "3 full DOM commits wasted for 3 keystrokes",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "simulateTypingBurst(['R', 'Re', 'Rea'])",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "compare",
+        "title": "Synchronous Wasted Commits vs Concurrent Stale Draft Abandonment",
+        "leftLabel": "Sync (Commits Every Draft)",
+        "rightLabel": "Concurrent (Discards Stale)",
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Synchronous apps waste DOM commits rendering obsolete intermediate lists.",
+            "left": {
+              "code": "Commits 'R', then 'Re', then 'Rea' (3 full renders)",
+              "result": "Wastes CPU committing stale 'R' and 'Re' lists!",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Renders drafts off-screen in workInProgress",
+              "result": "draft \"R\" paused at 20% -> DISCARDED (superseded)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "React pauses the obsolete draft at the next yield check when typing continues.",
+            "left": {
+              "code": "Forces 'R' to reach 100% before handling 'e'",
+              "result": "Typing 'Re' stalls behind obsolete 'R' rows",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Pauses 'R' at 20% and echoes 'Re' immediately",
+              "result": "draft \"R\" paused at 20% -> DISCARDED (superseded)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Abandon unfinished off-screen drafts cleanly so zero stale rows hit the DOM.",
+            "left": {
+              "code": "Screen flickers through outdated search results",
+              "result": "draft \"Re\" paused at 20% -> DISCARDED (superseded)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Discards both 'R' and 'Re' off-screen cleanly",
+              "result": "summary -> committed=Rea, abandonedDrafts=2",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Trace a rapid burst discarding stale drafts and committing only the final query.",
+            "left": {
+              "code": "3 full DOM commits wasted for 3 keystrokes",
+              "result": "2 obsolete drafts never needed to paint!",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "simulateTypingBurst(['R', 'Re', 'Rea'])",
+              "result": "draft \"Rea\" completed 100% -> COMMITTED to DOM",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Concurrent Interruption in Action: Bailing Out and Discarding Obsolete Renders",
-      "codeHash": "92cd05903da6f5496a3cf078db39f521db9f734030985a8ca75064ccea771b7b",
+      "partIndex": 4,
+      "partTitle": "Building a Real Interruptible Transition Dispatcher with Stale-Commit Guard",
+      "codeHash": "428b00daebcc2b689e1165520e1722b30570169e80bba5e9b102ca4f384bd423",
       "spec": {
         "template": "flow",
-        "title": "Concurrent Interruption and Obsolete Render Abandonment",
+        "title": "Stale-Commit Guard Flow: Dispatcher -> Ticket 1 Discarded -> Ticket 2 Committed",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "activeTask"
-          },
-          {
-            "id": "n2",
-            "label": "abandonedTasks"
-          },
-          {
-            "id": "n3",
-            "label": "committedTasks"
-          },
-          {
-            "id": "n4",
-            "label": "dispatcher"
-          }
+          { "id": "disp", "label": "disp", "tappable": true },
+          { "id": "t1", "label": "t1", "tappable": true },
+          { "id": "t2", "label": "t2", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Concurrent engine can abandon background work that becomes obsolete.",
-            "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "abandonedTasks"
-              },
-              "n3": {
-                "text": "committedTasks"
-              },
-              "n4": {
-                "text": "dispatcher"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n1"
-              ]
-            ]
-          },
-          {
             "at": "say2",
-            "caption": "Rapid typing in search box schedules multiple successive queries.",
+            "caption": "Build three crisp methods inside createTransitionDispatcher for tickets.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "abandonedTasks"
-              },
-              "n3": {
-                "text": "committedTasks"
-              },
-              "n4": {
-                "text": "dispatcher"
-              }
+              "disp": { "var": "disp", "line": 26 },
+              "t1": { "var": "t1", "line": 28 },
+              "t2": { "var": "t2", "line": 30 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Incoming keystroke pauses active transition render immediately.",
-            "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "abandonedTasks"
-              },
-              "n3": {
-                "text": "committedTasks"
-              },
-              "n4": {
-                "text": "dispatcher"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n3"
-              ]
-            ]
+            "tones": { "disp": "data", "t1": "data", "t2": "data" },
+            "arrows": [["disp", "t1"], ["t1", "t2"]]
           },
           {
             "at": "say4",
-            "caption": "Stale background tree is discarded in memory without DOM mutation.",
+            "caption": "Increment latestId and mark isPending true for each scheduled ticket.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "abandonedTasks"
-              },
-              "n3": {
-                "text": "committedTasks"
-              },
-              "n4": {
-                "text": "dispatcher"
-              }
+              "disp": { "text": "Engineer" },
+              "t1": { "text": "Eng" },
+              "t2": { "text": "Engineer" }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "disp": "ok", "t1": "idle", "t2": "ok" },
+            "arrows": [["disp", "t1"], ["t1", "t2"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Guard commitTransition so stale tickets fail the latestId equality check.",
+            "values": {
+              "disp": { "text": "latestId" },
+              "t1": { "out": 1 },
+              "t2": { "text": "isPending" }
             },
-            "arrows": [
-              [
-                "n1",
-                "n3"
-              ]
-            ]
+            "tones": { "disp": "data", "t1": "error", "t2": "data" },
+            "arrows": [["disp", "t1"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Discard superseded ticket one and commit only the latest ticket cleanly.",
+            "values": {
+              "disp": { "out": 3 },
+              "t1": { "out": 1 },
+              "t2": { "out": 2 }
+            },
+            "tones": { "disp": "ok", "t1": "error", "t2": "ok" },
+            "arrows": [["disp", "t1"], ["t1", "t2"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Concurrent Interruption and Obsolete Render Abandonment",
+        "title": "Stale-Commit Guard Flow: Dispatcher -> Ticket 1 Discarded -> Ticket 2 Committed",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "activeTask"
-          },
-          {
-            "id": "n2",
-            "label": "abandonedTasks"
-          },
-          {
-            "id": "n3",
-            "label": "committedTasks"
-          },
-          {
-            "id": "n4",
-            "label": "dispatcher"
-          }
+          { "id": "disp", "label": "disp", "tappable": true },
+          { "id": "t1", "label": "t1", "tappable": true },
+          { "id": "t2", "label": "t2", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Concurrent engine can abandon background work that becomes obsolete.",
-            "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "abandonedTasks"
-              },
-              "n3": {
-                "text": "committedTasks"
-              },
-              "n4": {
-                "text": "dispatcher"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n1"
-              ]
-            ]
-          },
-          {
             "at": "say2",
-            "caption": "Rapid typing in search box schedules multiple successive queries.",
+            "caption": "Build three crisp methods inside createTransitionDispatcher for tickets.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "abandonedTasks"
-              },
-              "n3": {
-                "text": "committedTasks"
-              },
-              "n4": {
-                "text": "dispatcher"
-              }
+              "disp": "Dispatcher tracks latestId + urgent query",
+              "t1": "Ticket #1 scheduled for 'Eng'",
+              "t2": "Ticket #2 scheduled for 'Engineer'"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Incoming keystroke pauses active transition render immediately.",
-            "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "abandonedTasks"
-              },
-              "n3": {
-                "text": "committedTasks"
-              },
-              "n4": {
-                "text": "dispatcher"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n3"
-              ]
-            ]
+            "tones": { "disp": "data", "t1": "data", "t2": "data" },
+            "arrows": [["disp", "t1"], ["t1", "t2"]]
           },
           {
             "at": "say4",
-            "caption": "Stale background tree is discarded in memory without DOM mutation.",
+            "caption": "Increment latestId and mark isPending true for each scheduled ticket.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "abandonedTasks"
-              },
-              "n3": {
-                "text": "committedTasks"
-              },
-              "n4": {
-                "text": "dispatcher"
-              }
+              "disp": "Urgent input echoes 'Engineer' immediately",
+              "t1": "Ticket #1 ('Eng') now behind latestId = 2",
+              "t2": "Ticket #2 ('Engineer') holds latestId = 2"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n3"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Building a Priority-Aware Concurrent Transition Dispatcher in Pure JavaScript",
-      "codeHash": "2d7ada79c3476f79ae507b944ad143e33e3d478bc8a02ba470468394eb3c35c4",
-      "spec": {
-        "template": "flow",
-        "title": "Priority Aware Concurrent Transition Dispatcher",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "dispatchUrgent"
+            "tones": { "disp": "ok", "t1": "idle", "t2": "ok" },
+            "arrows": [["disp", "t1"], ["t1", "t2"]]
           },
           {
-            "id": "n2",
-            "label": "startTransition"
-          },
-          {
-            "id": "n3",
-            "label": "isPending"
-          },
-          {
-            "id": "n4",
-            "label": "currentId"
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Custom dispatcher synthesizes urgent and transition update queues.",
+            "at": "say5",
+            "caption": "Guard commitTransition so stale tickets fail the latestId equality check.",
             "values": {
-              "n1": {
-                "text": "dispatchUrgent"
-              },
-              "n2": {
-                "text": "startTransition"
-              },
-              "n3": {
-                "text": "isPending"
-              },
-              "n4": {
-                "text": "currentId"
-              }
+              "disp": "if (ticket.id !== latestId) discard!",
+              "t1": "t1 attempt -> DISCARDED (stale #1 for Eng)",
+              "t2": "Still waiting for #2 (isPending stays true)"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "disp": "data", "t1": "error", "t2": "data" },
+            "arrows": [["disp", "t1"]]
           },
           {
-            "at": "say2",
-            "caption": "Dispatcher manages high priority tasks and background filter tasks.",
+            "at": "say9",
+            "caption": "Discard superseded ticket one and commit only the latest ticket cleanly.",
             "values": {
-              "n1": {
-                "text": "dispatchUrgent"
-              },
-              "n2": {
-                "text": "startTransition"
-              },
-              "n3": {
-                "text": "isPending"
-              },
-              "n4": {
-                "text": "currentId"
-              }
+              "disp": "final query=Engineer, rows=2, pending=false",
+              "t1": "t1 attempt -> DISCARDED (stale #1 for Eng)",
+              "t2": "t2 attempt -> COMMITTED #2 (2 rows, isPending=false)"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Urgent dispatch executes immediately and signals interruption flag.",
-            "values": {
-              "n1": {
-                "text": "dispatchUrgent"
-              },
-              "n2": {
-                "text": "startTransition"
-              },
-              "n3": {
-                "text": "isPending"
-              },
-              "n4": {
-                "text": "currentId"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "ok",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n4"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Transition ID comparison discards stale results before committing.",
-            "values": {
-              "n1": {
-                "text": "dispatchUrgent"
-              },
-              "n2": {
-                "text": "startTransition"
-              },
-              "n3": {
-                "text": "isPending"
-              },
-              "n4": {
-                "text": "currentId"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n2"
-              ]
-            ]
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Priority Aware Concurrent Transition Dispatcher",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "dispatchUrgent"
-          },
-          {
-            "id": "n2",
-            "label": "startTransition"
-          },
-          {
-            "id": "n3",
-            "label": "isPending"
-          },
-          {
-            "id": "n4",
-            "label": "currentId"
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Custom dispatcher synthesizes urgent and transition update queues.",
-            "values": {
-              "n1": {
-                "text": "dispatchUrgent"
-              },
-              "n2": {
-                "text": "startTransition"
-              },
-              "n3": {
-                "text": "isPending"
-              },
-              "n4": {
-                "text": "currentId"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "Dispatcher manages high priority tasks and background filter tasks.",
-            "values": {
-              "n1": {
-                "text": "dispatchUrgent"
-              },
-              "n2": {
-                "text": "startTransition"
-              },
-              "n3": {
-                "text": "isPending"
-              },
-              "n4": {
-                "text": "currentId"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Urgent dispatch executes immediately and signals interruption flag.",
-            "values": {
-              "n1": {
-                "text": "dispatchUrgent"
-              },
-              "n2": {
-                "text": "startTransition"
-              },
-              "n3": {
-                "text": "isPending"
-              },
-              "n4": {
-                "text": "currentId"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "ok",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n4"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Transition ID comparison discards stale results before committing.",
-            "values": {
-              "n1": {
-                "text": "dispatchUrgent"
-              },
-              "n2": {
-                "text": "startTransition"
-              },
-              "n3": {
-                "text": "isPending"
-              },
-              "n4": {
-                "text": "currentId"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n2"
-              ]
-            ]
+            "tones": { "disp": "ok", "t1": "error", "t2": "ok" },
+            "arrows": [["disp", "t1"], ["t1", "t2"]]
           }
         ]
       }

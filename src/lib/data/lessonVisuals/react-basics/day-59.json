@@ -1,703 +1,595 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 59,
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "RFC-0104 Blueprint: Executive Summary, Architectural Mandate & Technical Motivation",
-      "codeHash": "1beab5656ba0f793051b13193175ce9604c4a19c0b6d97e8d0fd0740abeb44e8",
+      "codeHash": "5ff37d21ad58f9d9d41994bb5f3c8b978ac064a4a1804709ee54fc1e4e5bbfc5",
       "spec": {
         "template": "boxes",
-        "title": "RFC-0104 Four Core Architectural Pillars",
+        "title": "RFC-0104 Numerical Pillar Gate",
         "boxes": [
-          {
-            "id": "edge",
-            "label": "Edge Routing",
-            "text": "Sub-Millisecond Token Auth",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "stream",
-            "label": "Hybrid Streaming",
-            "text": "Partial Prerendering Shell",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sdui",
-            "label": "Server-Driven UI",
-            "text": "Polymorphic Block Registry",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sec",
-            "label": "Zero-Trust Security",
-            "text": "WebCrypto Token Limiter",
-            "tone": "ok",
-            "tappable": false
-          }
+          { "id": "edge", "label": "edgeRouting", "tappable": true },
+          { "id": "ppr", "label": "hybridStreaming", "tappable": true },
+          { "id": "sdui", "label": "serverDrivenUI", "tappable": true },
+          { "id": "auth", "label": "zeroTrustAndModes", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "edge",
-              "stream"
-            ],
-            "caption": "The enterprise RFC codifies foundational architectural transformations."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "stream",
-              "sdui"
-            ],
-            "caption": "The edge platform combines hybrid streaming and server driven interfaces."
+            "caption": "Mandates unify routing, streaming, and JWS token verification cleanly.",
+            "values": {
+              "edge": { "text": "edgeMaxMs" },
+              "ppr": { "text": "Next-PPR" },
+              "sdui": { "text": "Zod" },
+              "auth": { "text": "JWS_VERIFY" }
+            },
+            "tones": { "edge": "ok", "ppr": "data", "sdui": "idle", "auth": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "sdui",
-              "sec"
-            ],
-            "caption": "Change advisory board scorecards systematically inspect all four pillars."
+            "caption": "Numerical limit checks catch regressions unlike weak boolean checks.",
+            "values": {
+              "edge": { "text": "edgeMaxMs" },
+              "ppr": { "text": "shellBudgetMs" },
+              "sdui": { "text": "sduiVersion" },
+              "auth": { "text": "hasRollbackPlan" }
+            },
+            "tones": { "edge": "ok", "ppr": "ok", "sdui": "ok", "auth": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Passing specifications approve cleanly while excessive shell delays fail review.",
+            "values": {
+              "edge": { "out": 1 },
+              "ppr": { "out": 2 },
+              "sdui": { "out": 1 },
+              "auth": { "out": 1 }
+            },
+            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "auth": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Printed results verify every concrete invariant while catching draft delays.",
+            "values": {
+              "edge": { "out": 1 },
+              "ppr": { "out": 2 },
+              "sdui": { "text": "APPROVED_BY_ARB" },
+              "auth": { "text": "REVISION_REQUIRED" }
+            },
+            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "auth": "error" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "RFC-0104 Four Core Architectural Pillars",
+        "title": "RFC-0104 Numerical Pillar Gate",
         "boxes": [
-          {
-            "id": "edge",
-            "label": "Edge Routing",
-            "text": "Sub-Millisecond Token Auth",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "stream",
-            "label": "Hybrid Streaming",
-            "text": "Partial Prerendering Shell",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sdui",
-            "label": "Server-Driven UI",
-            "text": "Polymorphic Block Registry",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sec",
-            "label": "Zero-Trust Security",
-            "text": "WebCrypto Token Limiter",
-            "tone": "ok",
-            "tappable": false
-          }
+          { "id": "edge", "label": "edgeRouting", "tappable": true },
+          { "id": "ppr", "label": "hybridStreaming", "tappable": true },
+          { "id": "sdui", "label": "serverDrivenUI", "tappable": true },
+          { "id": "auth", "label": "zeroTrustAndModes", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "edge",
-              "stream"
-            ],
-            "caption": "The enterprise RFC codifies foundational architectural transformations."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "stream",
-              "sdui"
-            ],
-            "caption": "The edge platform combines hybrid streaming and server driven interfaces."
+            "caption": "Mandates unify routing, streaming, and JWS token verification cleanly.",
+            "values": {
+              "edge": "edgeMaxMs",
+              "ppr": "Next-PPR",
+              "sdui": "Zod",
+              "auth": "JWS_VERIFY"
+            },
+            "tones": { "edge": "ok", "ppr": "data", "sdui": "idle", "auth": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "sdui",
-              "sec"
-            ],
-            "caption": "Change advisory board scorecards systematically inspect all four pillars."
+            "caption": "Numerical limit checks catch regressions unlike weak boolean checks.",
+            "values": {
+              "edge": "edgeMaxMs",
+              "ppr": "shellBudgetMs",
+              "sdui": "sduiVersion",
+              "auth": "hasRollbackPlan"
+            },
+            "tones": { "edge": "ok", "ppr": "ok", "sdui": "ok", "auth": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Passing specifications approve cleanly while excessive shell delays fail review.",
+            "values": {
+              "edge": "RFC-0104   -> status=APPROVED_BY_ARB | score=100% | failed=0",
+              "ppr": "DraftCheck -> status=REVISION_REQUIRED | score=75% | failed=hybridStreaming",
+              "sdui": "RFC-0104   -> status=APPROVED_BY_ARB | score=100% | failed=0",
+              "auth": "RFC-0104   -> status=APPROVED_BY_ARB | score=100% | failed=0"
+            },
+            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "auth": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Printed results verify every concrete invariant while catching draft delays.",
+            "values": {
+              "edge": "RFC-0104   -> status=APPROVED_BY_ARB | score=100% | failed=0",
+              "ppr": "DraftCheck -> status=REVISION_REQUIRED | score=75% | failed=hybridStreaming",
+              "sdui": "APPROVED_BY_ARB",
+              "auth": "REVISION_REQUIRED"
+            },
+            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "auth": "error" }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Multi-Tiered System Topology Specification & Latency Budget Engineering",
-      "codeHash": "440316f7a974a7d72ee2633e3d893c363774bb156660e1812f7e91ff678ad286",
+      "partTitle": "Server-Side Processing Latency Budgets & Building auditLatencyBudget()",
+      "codeHash": "f94fdb09e9b5602a0f1c696ef17dd7a91b7239aeda05f701c4554f79adf259bb",
       "spec": {
         "template": "flow",
-        "title": "Multi-Tiered Platform Latency Budget Pipeline",
+        "title": "Server Processing Latency Stages",
         "nodes": [
-          {
-            "id": "dns",
-            "label": "Edge DNS",
-            "text": "Anycast Resolution",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "auth",
-            "label": "Edge Auth",
-            "text": "Sub-Millisecond Verification",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "shell",
-            "label": "Static Shell",
-            "text": "Instantaneous Contentful Paint",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "rsc",
-            "label": "RSC Stream",
-            "text": "Personalized Dynamic Slots",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "dns",
-            "to": "auth",
-            "label": "Resolve"
-          },
-          {
-            "from": "auth",
-            "to": "shell",
-            "label": "Authorize"
-          },
-          {
-            "from": "shell",
-            "to": "rsc",
-            "label": "Stream Content"
-          }
+          { "id": "stages", "label": "stageDurations", "tappable": true },
+          { "id": "sum", "label": "totalDuration", "tappable": true },
+          { "id": "limit", "label": "maxBudgetMs", "tappable": true },
+          { "id": "audit", "label": "withinBudget", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "dns",
-              "auth"
-            ],
-            "caption": "Performance is governed by strict end to end latency budget engineering."
+            "caption": "Processing splits measure server work separately from cellular RTT.",
+            "values": {
+              "stages": { "text": "rfcStages" },
+              "sum": { "text": "40.5ms" },
+              "limit": { "text": "50.0" },
+              "audit": { "text": "auditLatencyBudget" }
+            },
+            "tones": { "stages": "data", "sum": "ok", "limit": "idle", "audit": "idle" },
+            "arrows": [["stages", "sum"]]
           },
           {
-            "at": "say3",
-            "highlight": [
-              "auth",
-              "shell"
-            ],
-            "caption": "Edge middleware executes fast token verification without touching origins."
+            "at": "say5",
+            "caption": "Rounding floating sums to two decimals prevents false threshold failures.",
+            "values": {
+              "stages": { "text": "ieeeFloat" },
+              "sum": { "out": 2 },
+              "limit": { "text": "0.3" },
+              "audit": { "text": "withinBudget" }
+            },
+            "tones": { "stages": "ok", "sum": "ok", "limit": "ok", "audit": "idle" },
+            "arrows": [["sum", "limit"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "shell",
-              "rsc"
-            ],
-            "caption": "The pre-compiled static shell delivers instantaneous contentful paint."
+            "at": "say8",
+            "caption": "The suite verifies nominal splits, exact edges, tight budgets, and empty arrays.",
+            "values": {
+              "stages": { "text": "exactEdge" },
+              "sum": { "out": 1 },
+              "limit": { "text": "tightBudget" },
+              "audit": { "out": 2 }
+            },
+            "tones": { "stages": "ok", "sum": "ok", "limit": "error", "audit": "ok" },
+            "arrows": [["limit", "audit"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Rounding before comparing ensures total duration matches the boolean outcome.",
+            "values": {
+              "stages": { "text": "rfcStages" },
+              "sum": { "out": 1 },
+              "limit": { "text": "maxBudgetMs" },
+              "audit": { "out": 2 }
+            },
+            "tones": { "stages": "ok", "sum": "ok", "limit": "ok", "audit": "ok" },
+            "arrows": [["limit", "audit"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Multi-Tiered Platform Latency Budget Pipeline",
+        "title": "Server Processing Latency Stages",
         "nodes": [
-          {
-            "id": "dns",
-            "label": "Edge DNS",
-            "text": "Anycast Resolution",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "auth",
-            "label": "Edge Auth",
-            "text": "Sub-Millisecond Verification",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "shell",
-            "label": "Static Shell",
-            "text": "Instantaneous Contentful Paint",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "rsc",
-            "label": "RSC Stream",
-            "text": "Personalized Dynamic Slots",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "dns",
-            "to": "auth",
-            "label": "Resolve"
-          },
-          {
-            "from": "auth",
-            "to": "shell",
-            "label": "Authorize"
-          },
-          {
-            "from": "shell",
-            "to": "rsc",
-            "label": "Stream Content"
-          }
+          { "id": "stages", "label": "stageDurations", "tappable": true },
+          { "id": "sum", "label": "totalDuration", "tappable": true },
+          { "id": "limit", "label": "maxBudgetMs", "tappable": true },
+          { "id": "audit", "label": "withinBudget", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "dns",
-              "auth"
-            ],
-            "caption": "Performance is governed by strict end to end latency budget engineering."
+            "caption": "Processing splits measure server work separately from cellular RTT.",
+            "values": {
+              "stages": "rfcStages",
+              "sum": "40.5ms",
+              "limit": "50.0",
+              "audit": "auditLatencyBudget"
+            },
+            "tones": { "stages": "data", "sum": "ok", "limit": "idle", "audit": "idle" },
+            "arrows": [["stages", "sum"]]
           },
           {
-            "at": "say3",
-            "highlight": [
-              "auth",
-              "shell"
-            ],
-            "caption": "Edge middleware executes fast token verification without touching origins."
+            "at": "say5",
+            "caption": "Rounding floating sums to two decimals prevents false threshold failures.",
+            "values": {
+              "stages": "ieeeFloat",
+              "sum": "Checks -> tight=false(15) | float=0.3(true) | empty=true",
+              "limit": "0.3",
+              "audit": "withinBudget"
+            },
+            "tones": { "stages": "ok", "sum": "ok", "limit": "ok", "audit": "idle" },
+            "arrows": [["sum", "limit"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "shell",
-              "rsc"
-            ],
-            "caption": "The pre-compiled static shell delivers instantaneous contentful paint."
+            "at": "say8",
+            "caption": "The suite verifies nominal splits, exact edges, tight budgets, and empty arrays.",
+            "values": {
+              "stages": "exactEdge",
+              "sum": "RFC -> total=40.5ms | ok=true | exactOk=true",
+              "limit": "tightBudget",
+              "audit": "Checks -> tight=false(15) | float=0.3(true) | empty=true"
+            },
+            "tones": { "stages": "ok", "sum": "ok", "limit": "error", "audit": "ok" },
+            "arrows": [["limit", "audit"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Rounding before comparing ensures total duration matches the boolean outcome.",
+            "values": {
+              "stages": "rfcStages",
+              "sum": "RFC -> total=40.5ms | ok=true | exactOk=true",
+              "limit": "maxBudgetMs",
+              "audit": "Checks -> tight=false(15) | float=0.3(true) | empty=true"
+            },
+            "tones": { "stages": "ok", "sum": "ok", "limit": "ok", "audit": "ok" },
+            "arrows": [["limit", "audit"]]
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Reliability, Disaster Recovery & Multi-Region Fallback Router",
-      "codeHash": "2f1deb59be21be81537f0d902804ab9a2c85a9ccbfa6cd401e8d2d133a0164dc",
+      "partTitle": "3-State Edge Circuit Breakers (CLOSED, OPEN, HALF-OPEN) & evaluateCircuitState()",
+      "codeHash": "fc8abd9717c121c70f52960d4b55d428abf38c9e0fe2305e06eb1699427c1c62",
       "spec": {
         "template": "states",
-        "title": "Edge Circuit Breaker Regional Fallback States",
+        "title": "Per-Region 3-State Circuit Breaker",
         "states": [
-          {
-            "id": "closed",
-            "label": "Closed Normal",
-            "text": "Primary Origin Traffic",
-            "tone": "ok"
-          },
-          {
-            "id": "open",
-            "label": "Open Tripped",
-            "text": "Secondary Failover Region",
-            "tone": "error"
-          },
-          {
-            "id": "half",
-            "label": "Half Open",
-            "text": "Canary Probe Recovery",
-            "tone": "data"
-          },
-          {
-            "id": "stale",
-            "label": "Stale Degrade",
-            "text": "Local Edge Cache Shell",
-            "tone": "data"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "closed",
-            "to": "open",
-            "label": "Failure Burst"
-          },
-          {
-            "from": "open",
-            "to": "half",
-            "label": "Canary Probe"
-          },
-          {
-            "from": "half",
-            "to": "closed",
-            "label": "Canary Success"
-          },
-          {
-            "from": "open",
-            "to": "stale",
-            "label": "Global Outage"
-          }
+          { "id": "closed", "label": "CLOSED" },
+          { "id": "open", "label": "OPEN" },
+          { "id": "half", "label": "HALF-OPEN" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "closed"
-            ],
-            "caption": "Edge nodes continuously monitor upstream origin health across regions."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "closed",
-              "open"
-            ],
-            "caption": "The edge router shifts subsequent traffic to secondary failover regions."
+            "caption": "Each region owns isolated failure tracking so outages stay contained locally.",
+            "currentState": "open",
+            "transition": { "from": "closed", "to": "open", "label": { "out": 2 } },
+            "tone": "error"
           },
           {
             "at": "say4",
-            "highlight": [
-              "open",
-              "stale"
-            ],
-            "caption": "Stale degradation policies serve cached static shells during outages."
+            "caption": "Expiring the cooldown moves open breakers cleanly into half-open test recovery.",
+            "currentState": "half",
+            "transition": { "from": "open", "to": "half", "label": { "text": "canProbeOrRoute" } },
+            "tone": "data"
+          },
+          {
+            "at": "say7",
+            "caption": "Threshold checks handle dynamic limits with inclusive equality.",
+            "currentState": "open",
+            "transition": { "from": "closed", "to": "open", "label": { "out": 1 } },
+            "tone": "error"
+          },
+          {
+            "at": "say11",
+            "caption": "Typed resilience breakers track isolated states across each region cleanly.",
+            "currentState": "closed",
+            "transition": { "from": "half", "to": "closed", "label": { "out": 2 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Edge Circuit Breaker Regional Fallback States",
+        "title": "Per-Region 3-State Circuit Breaker",
         "states": [
-          {
-            "id": "closed",
-            "label": "Closed Normal",
-            "text": "Primary Origin Traffic",
-            "tone": "ok"
-          },
-          {
-            "id": "open",
-            "label": "Open Tripped",
-            "text": "Secondary Failover Region",
-            "tone": "error"
-          },
-          {
-            "id": "half",
-            "label": "Half Open",
-            "text": "Canary Probe Recovery",
-            "tone": "data"
-          },
-          {
-            "id": "stale",
-            "label": "Stale Degrade",
-            "text": "Local Edge Cache Shell",
-            "tone": "data"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "closed",
-            "to": "open",
-            "label": "Failure Burst"
-          },
-          {
-            "from": "open",
-            "to": "half",
-            "label": "Canary Probe"
-          },
-          {
-            "from": "half",
-            "to": "closed",
-            "label": "Canary Success"
-          },
-          {
-            "from": "open",
-            "to": "stale",
-            "label": "Global Outage"
-          }
+          { "id": "closed", "label": "CLOSED" },
+          { "id": "open", "label": "OPEN" },
+          { "id": "half", "label": "HALF-OPEN" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "closed"
-            ],
-            "caption": "Edge nodes continuously monitor upstream origin health across regions."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "closed",
-              "open"
-            ],
-            "caption": "The edge router shifts subsequent traffic to secondary failover regions."
+            "caption": "Each region owns isolated failure tracking so outages stay contained locally.",
+            "currentState": "open",
+            "transition": { "from": "closed", "to": "open", "label": "RegionFSM  -> us=OPEN | eu=CLOSED | afterCooldown=HALF-OPEN | afterSuccess=CLOSED" },
+            "tone": "error"
           },
           {
             "at": "say4",
-            "highlight": [
-              "open",
-              "stale"
-            ],
-            "caption": "Stale degradation policies serve cached static shells during outages."
+            "caption": "Expiring the cooldown moves open breakers cleanly into half-open test recovery.",
+            "currentState": "half",
+            "transition": { "from": "open", "to": "half", "label": "canProbeOrRoute" },
+            "tone": "data"
+          },
+          {
+            "at": "say7",
+            "caption": "Threshold checks handle dynamic limits with inclusive equality.",
+            "currentState": "open",
+            "transition": { "from": "closed", "to": "open", "label": "Thresholds -> 0=CLOSED | 3=OPEN | over=OPEN | dyn=OPEN" },
+            "tone": "error"
+          },
+          {
+            "at": "say11",
+            "caption": "Typed resilience breakers track isolated states across each region cleanly.",
+            "currentState": "closed",
+            "transition": { "from": "half", "to": "closed", "label": "RegionFSM  -> us=OPEN | eu=CLOSED | afterCooldown=HALF-OPEN | afterSuccess=CLOSED" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Cross-Functional Governance & Team Topologies: Zod Schemas & CI Conformance",
-      "codeHash": "bf9ecc8d2cf78d608a317609a1ea9c0ce4e6de5db648ae2e2fa3632ab0a1d9b4",
+      "partTitle": "Team Topologies, Inverse Conway Maneuver & Live Runtime Zod Validation",
+      "codeHash": "439ed404f1b27fc957eca2b63a06f7e09b6fcca6c164f95250eea565073dd72e",
       "spec": {
-        "template": "flow",
-        "title": "Cross-Functional Domain Governance Gate",
-        "nodes": [
-          {
-            "id": "design",
-            "label": "Design System",
-            "text": "Atomic Token Primitives",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "platform",
-            "label": "Edge Core",
-            "text": "Middleware Caching Proxies",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "squad",
-            "label": "Feature Squad",
-            "text": "Autonomous Domain Units",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "gate",
-            "label": "Zod Gate",
-            "text": "Runtime Schema Conformance",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "design",
-            "to": "squad",
-            "label": "Visual Tokens"
-          },
-          {
-            "from": "platform",
-            "to": "squad",
-            "label": "Edge Tooling"
-          },
-          {
-            "from": "squad",
-            "to": "gate",
-            "label": "Validate Schema"
-          }
-        ],
+        "template": "compare",
+        "title": "Runtime Zod Validation vs Bad Contracts",
+        "leftLabel": "Valid Contract",
+        "rightLabel": "Rejected Payload",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "design",
-              "platform",
-              "squad"
-            ],
-            "caption": "Engineering structure decouples core platform and feature domain squads."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "squad",
-              "gate"
-            ],
-            "caption": "Inter-domain communication is governed by automated schema validation."
+            "caption": "Platform and stream teams align cleanly around bounded runtime schema contracts.",
+            "left": {
+              "code": "auditTeamGovernance('Platform', 100, good)",
+              "result": { "text": "Platform" },
+              "tone": "ok",
+              "checks": ["Four team types"]
+            },
+            "right": {
+              "code": "auditTeamGovernance('Platform', 99, good)",
+              "result": { "text": "ciPassRatePct" },
+              "tone": "error",
+              "checks": ["Requires 100% gate"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "gate"
-            ],
-            "caption": "Continuous integration linters enforce schema coverage and test rates."
+            "caption": "Runtime schema checks catch erased TypeScript mismatches and negative heights.",
+            "left": {
+              "code": "parseSduiContract({ id: 'hero-1', kind: 'CTA', heightPx: 120 })",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Schema passed"]
+            },
+            "right": {
+              "code": "parseSduiContract({ id: 99, kind: 'EVAL_JS', heightPx: -10 })",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["Field errors"]
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "The governance gate approves valid contracts while listing every failed field.",
+            "left": {
+              "code": "g1.approved === true",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["kind=CTA, h=120"]
+            },
+            "right": {
+              "code": "g2.errors",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["Three violations"]
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Contract parsing validates real types and enums instead of trivial booleans.",
+            "left": {
+              "code": "SduiWidgetContract.parse(payload)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Safe contract"]
+            },
+            "right": {
+              "code": "errors: id_string,kind_enum,height_positive",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["Blocked release"]
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Cross-Functional Domain Governance Gate",
-        "nodes": [
-          {
-            "id": "design",
-            "label": "Design System",
-            "text": "Atomic Token Primitives",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "platform",
-            "label": "Edge Core",
-            "text": "Middleware Caching Proxies",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "squad",
-            "label": "Feature Squad",
-            "text": "Autonomous Domain Units",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "gate",
-            "label": "Zod Gate",
-            "text": "Runtime Schema Conformance",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "design",
-            "to": "squad",
-            "label": "Visual Tokens"
-          },
-          {
-            "from": "platform",
-            "to": "squad",
-            "label": "Edge Tooling"
-          },
-          {
-            "from": "squad",
-            "to": "gate",
-            "label": "Validate Schema"
-          }
-        ],
+        "template": "compare",
+        "title": "Runtime Zod Validation vs Bad Contracts",
+        "leftLabel": "Valid Contract",
+        "rightLabel": "Rejected Payload",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "design",
-              "platform",
-              "squad"
-            ],
-            "caption": "Engineering structure decouples core platform and feature domain squads."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "squad",
-              "gate"
-            ],
-            "caption": "Inter-domain communication is governed by automated schema validation."
+            "caption": "Platform and stream teams align cleanly around bounded runtime schema contracts.",
+            "left": {
+              "code": "auditTeamGovernance('Platform', 100, good)",
+              "result": "Platform",
+              "tone": "ok",
+              "checks": ["Four team types"]
+            },
+            "right": {
+              "code": "auditTeamGovernance('Platform', 99, good)",
+              "result": "ciPassRatePct",
+              "tone": "error",
+              "checks": ["Requires 100% gate"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "gate"
-            ],
-            "caption": "Continuous integration linters enforce schema coverage and test rates."
+            "caption": "Runtime schema checks catch erased TypeScript mismatches and negative heights.",
+            "left": {
+              "code": "parseSduiContract({ id: 'hero-1', kind: 'CTA', heightPx: 120 })",
+              "result": "Valid -> approved=true | kind=CTA | h=120",
+              "tone": "ok",
+              "checks": ["Schema passed"]
+            },
+            "right": {
+              "code": "parseSduiContract({ id: 99, kind: 'EVAL_JS', heightPx: -10 })",
+              "result": "Bad   -> approved=false | errors=id_string,kind_enum,height_positive",
+              "tone": "error",
+              "checks": ["Field errors"]
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "The governance gate approves valid contracts while listing every failed field.",
+            "left": {
+              "code": "g1.approved === true",
+              "result": "Valid -> approved=true | kind=CTA | h=120",
+              "tone": "ok",
+              "checks": ["kind=CTA, h=120"]
+            },
+            "right": {
+              "code": "g2.errors",
+              "result": "Bad   -> approved=false | errors=id_string,kind_enum,height_positive",
+              "tone": "error",
+              "checks": ["Three violations"]
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Contract parsing validates real types and enums instead of trivial booleans.",
+            "left": {
+              "code": "SduiWidgetContract.parse(payload)",
+              "result": "Valid -> approved=true | kind=CTA | h=120",
+              "tone": "ok",
+              "checks": ["Safe contract"]
+            },
+            "right": {
+              "code": "errors: id_string,kind_enum,height_positive",
+              "result": "Bad   -> approved=false | errors=id_string,kind_enum,height_positive",
+              "tone": "error",
+              "checks": ["Blocked release"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "The Principal Architect Viva & Financial ROI Defense: $4.0M Economic Value",
-      "codeHash": "1dfae55bdd369cfbc5c8f7b5f85be675ece133e58a960d9f6a56d26f18c55b9f",
+      "partTitle": "Honest Net-Margin FinOps ROI Modeling & Executive RFC Defense",
+      "codeHash": "594a39fd89a6fa65700a3f05045de0e136167346eebdb1c86c814381c4bebfa0",
       "spec": {
-        "template": "compare",
-        "title": "RFC-0104 Financial ROI Model Breakdown",
-        "left": {
-          "title": "Hosting Cost Reduction",
-          "lines": [
-            "Edge Compute Offloading",
-            "CDN Asset Absorption",
-            "Database Read Sharding",
-            "Annual Cloud Savings"
-          ]
-        },
-        "right": {
-          "title": "Revenue Conversion Lift",
-          "lines": [
-            "Sub-Fifty Millisecond Latency",
-            "Zero Layout Shift Spikes",
-            "Conservative Conversion Lift",
-            "Gross Revenue Lift"
-          ]
-        },
+        "template": "boxes",
+        "title": "Executive Net-Margin FinOps Defense",
+        "boxes": [
+          { "id": "infra", "label": "netInfraSavings", "tappable": true },
+          { "id": "profit", "label": "incrementalGrossProfit", "tappable": true },
+          { "id": "roi", "label": "netRoiPct", "tappable": true },
+          { "id": "payback", "label": "paybackMonths", "tappable": true }
+        ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Edge caching dramatically reduces origin compute load and cloud expense."
+            "caption": "Margin adjustment converts incremental revenue lift into genuine gross profit.",
+            "values": {
+              "infra": { "text": "legacyOriginUsd" },
+              "profit": { "text": "grossMarginRate" },
+              "roi": { "text": "netRoiPct" },
+              "payback": { "text": "paybackMonths" }
+            },
+            "tones": { "infra": "idle", "profit": "ok", "roi": "idle", "payback": "idle" }
           },
           {
             "at": "say3",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "Faster render latency yields measurable customer conversion rate gains."
+            "caption": "Net infrastructure savings subtract new edge operating costs honestly.",
+            "values": {
+              "infra": { "text": "newEdgeCostUsd" },
+              "profit": { "text": "incrementalGrossProfit" },
+              "roi": { "text": "netRoiPct" },
+              "payback": { "text": "paybackMonths" }
+            },
+            "tones": { "infra": "ok", "profit": "ok", "roi": "data", "payback": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Combined annual economic benefits earn executive review board approval."
+            "caption": "Subtracting build cost yields accurate net return and fast payback.",
+            "values": {
+              "infra": { "out": 2 },
+              "profit": { "out": 2 },
+              "roi": { "out": 2 },
+              "payback": { "out": 2 }
+            },
+            "tones": { "infra": "ok", "profit": "ok", "roi": "ok", "payback": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Verified technical budgets pair cleanly with conservative executive financials.",
+            "values": {
+              "infra": { "out": 1 },
+              "profit": { "out": 2 },
+              "roi": { "out": 2 },
+              "payback": { "out": 2 }
+            },
+            "tones": { "infra": "ok", "profit": "ok", "roi": "ok", "payback": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "RFC-0104 Financial ROI Model Breakdown",
-        "left": {
-          "title": "Hosting Cost Reduction",
-          "lines": [
-            "Edge Compute Offloading",
-            "CDN Asset Absorption",
-            "Database Read Sharding",
-            "Annual Cloud Savings"
-          ]
-        },
-        "right": {
-          "title": "Revenue Conversion Lift",
-          "lines": [
-            "Sub-Fifty Millisecond Latency",
-            "Zero Layout Shift Spikes",
-            "Conservative Conversion Lift",
-            "Gross Revenue Lift"
-          ]
-        },
+        "template": "boxes",
+        "title": "Executive Net-Margin FinOps Defense",
+        "boxes": [
+          { "id": "infra", "label": "netInfraSavings", "tappable": true },
+          { "id": "profit", "label": "incrementalGrossProfit", "tappable": true },
+          { "id": "roi", "label": "netRoiPct", "tappable": true },
+          { "id": "payback", "label": "paybackMonths", "tappable": true }
+        ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Edge caching dramatically reduces origin compute load and cloud expense."
+            "caption": "Margin adjustment converts incremental revenue lift into genuine gross profit.",
+            "values": {
+              "infra": "legacyOriginUsd",
+              "profit": "grossMarginRate",
+              "roi": "netRoiPct",
+              "payback": "paybackMonths"
+            },
+            "tones": { "infra": "idle", "profit": "ok", "roi": "idle", "payback": "idle" }
           },
           {
             "at": "say3",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "Faster render latency yields measurable customer conversion rate gains."
+            "caption": "Net infrastructure savings subtract new edge operating costs honestly.",
+            "values": {
+              "infra": "newEdgeCostUsd",
+              "profit": "incrementalGrossProfit",
+              "roi": "netRoiPct",
+              "payback": "paybackMonths"
+            },
+            "tones": { "infra": "ok", "profit": "ok", "roi": "data", "payback": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Combined annual economic benefits earn executive review board approval."
+            "caption": "Subtracting build cost yields accurate net return and fast payback.",
+            "values": {
+              "infra": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo",
+              "profit": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo",
+              "roi": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo",
+              "payback": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo"
+            },
+            "tones": { "infra": "ok", "profit": "ok", "roi": "ok", "payback": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Verified technical budgets pair cleanly with conservative executive financials.",
+            "values": {
+              "infra": "Tech -> lat=40.5ms(true) | cb=CLOSED->OPEN",
+              "profit": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo",
+              "roi": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo",
+              "payback": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo"
+            },
+            "tones": { "infra": "ok", "profit": "ok", "roi": "ok", "payback": "ok" }
           }
         ]
       }

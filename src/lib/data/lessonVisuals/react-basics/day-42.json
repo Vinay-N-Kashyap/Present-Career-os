@@ -1,629 +1,487 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 42,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "The Bottlenecks of Traditional SSR: Time to First Byte (TTFB) Waterfall, Blocking Data Fetching, and All-or-Nothing HTML Generation",
-      "codeHash": "b48102b67539e4375e7eb3ef19d7588a7ff629bb302384f6d828791844b2cedf",
+      "partTitle": "The Blocking SSR Waterfall vs. HTTP Chunked HTML Streaming (TTFB & FCP)",
+      "codeHash": "4fe02b70b23cd6bbf0b9dba935c9678e4fc0102070d98ed25b23ea353ccde51a",
       "spec": {
         "template": "compare",
-        "title": "Blocking Waterfall vs Streaming SSR",
-        "left": {
-          "title": "Traditional Blocking SSR",
-          "subtitle": "Traditional-Blocking-SSR",
-          "items": [
-            {
-              "label": "Waterfall TTFB",
-              "text": "Traditional-Blocking-SSR",
-              "tone": "error"
-            },
-            {
-              "label": "Slow Query Block",
-              "text": "SlowRecommendations",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Streaming SSR Suspense",
-          "subtitle": "Streaming-SSR-Suspense",
-          "items": [
-            {
-              "label": "Immediate Shell",
-              "text": "Streaming-SSR-Suspense",
-              "tone": "ok"
-            },
-            {
-              "label": "Background Promise",
-              "text": "isStreaming",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Traditional Blocking SSR vs. HTTP Chunked Streaming SSR",
+        "leftLabel": "Blocking SSR",
+        "rightLabel": "Streaming SSR",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The blocking server waterfall delays bytes until all queries finish."
+            "caption": "Avoid waiting on the slowest database query before sending byte one.",
+            "left": { "code": "renderToString() awaits all DBs", "result": { "out": 1 }, "tone": "error", "checks": ["Blank white screen"] },
+            "right": { "code": "renderToPipeableStream() flushes early", "result": { "out": 2 }, "tone": "ok", "checks": ["Instant shell byte"] }
           },
           {
             "at": "say4",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "Fast components remain blocked waiting for slow database dependencies."
+            "caption": "Flush the head and navigation shell immediately via chunked encoding.",
+            "left": { "code": "blockingTtfb = slowestQueryMs", "result": { "out": 1 }, "tone": "error", "checks": ["High TTFB latency"] },
+            "right": { "code": "streamingTtfb = shellMs", "result": { "out": 2 }, "tone": "ok", "checks": ["Fast early flush"] }
           },
           {
-            "at": "say7",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Streaming splits pages into immediate shells and background boundaries."
+            "at": "say5",
+            "caption": "Download stylesheets in parallel while slow database queries still run.",
+            "left": { "code": "CSS waits until DB ends", "result": { "out": 1 }, "tone": "error", "checks": ["Serial waterfall"] },
+            "right": { "code": "CSS downloads during DB time", "result": { "out": 3 }, "tone": "ok", "checks": ["Parallelized assets"] }
+          },
+          {
+            "at": "say11",
+            "caption": "Accelerate First Paint cleanly over a single open HTTP chunked stream.",
+            "left": { "code": "Blocking FirstPaint = 350ms", "result": { "out": 1 }, "tone": "error", "checks": ["Slow initial paint"] },
+            "right": { "code": "Streaming FirstPaint = 62ms", "result": { "out": 3 }, "tone": "ok", "checks": ["Dramatic speedup"] }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Blocking Waterfall vs Streaming SSR",
-        "left": {
-          "title": "Traditional Blocking SSR",
-          "subtitle": "Traditional-Blocking-SSR",
-          "items": [
-            {
-              "label": "Waterfall TTFB",
-              "text": "Traditional-Blocking-SSR",
-              "tone": "error"
-            },
-            {
-              "label": "Slow Query Block",
-              "text": "SlowRecommendations",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Streaming SSR Suspense",
-          "subtitle": "Streaming-SSR-Suspense",
-          "items": [
-            {
-              "label": "Immediate Shell",
-              "text": "Streaming-SSR-Suspense",
-              "tone": "ok"
-            },
-            {
-              "label": "Background Promise",
-              "text": "isStreaming",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Traditional Blocking SSR vs. HTTP Chunked Streaming SSR",
+        "leftLabel": "Blocking SSR",
+        "rightLabel": "Streaming SSR",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The blocking server waterfall delays bytes until all queries finish."
+            "caption": "Avoid waiting on the slowest database query before sending byte one.",
+            "left": { "code": "renderToString() awaits all DBs", "result": "Blocking SSR -> TTFB=300ms, FirstPaint=350ms", "tone": "error", "checks": ["Blank white screen"] },
+            "right": { "code": "renderToPipeableStream() flushes early", "result": "Streaming SSR -> TTFB=12ms, FirstPaint=62ms", "tone": "ok", "checks": ["Instant shell byte"] }
           },
           {
             "at": "say4",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "Fast components remain blocked waiting for slow database dependencies."
+            "caption": "Flush the head and navigation shell immediately via chunked encoding.",
+            "left": { "code": "blockingTtfb = slowestQueryMs", "result": "TTFB stuck at 300ms", "tone": "error", "checks": ["High TTFB latency"] },
+            "right": { "code": "streamingTtfb = shellMs", "result": "TTFB drops immediately to 12ms", "tone": "ok", "checks": ["Fast early flush"] }
           },
           {
-            "at": "say7",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Streaming splits pages into immediate shells and background boundaries."
+            "at": "say5",
+            "caption": "Download stylesheets in parallel while slow database queries still run.",
+            "left": { "code": "CSS waits until DB ends", "result": "300ms + 50ms CSS = 350ms", "tone": "error", "checks": ["Serial waterfall"] },
+            "right": { "code": "CSS downloads during DB time", "result": "TTFB Improvement -> 288ms faster early flush", "tone": "ok", "checks": ["Parallelized assets"] }
+          },
+          {
+            "at": "say11",
+            "caption": "Accelerate First Paint cleanly over a single open HTTP chunked stream.",
+            "left": { "code": "Blocking FirstPaint = 350ms", "result": "Blocking SSR -> TTFB=300ms, FirstPaint=350ms", "tone": "error", "checks": ["Slow initial paint"] },
+            "right": { "code": "Streaming FirstPaint = 62ms", "result": "TTFB Improvement -> 288ms faster early flush", "tone": "ok", "checks": ["Dramatic speedup"] }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Asynchronous HTML Streaming Mechanics: Leveraging Node.js renderToPipeableStream and Web ReadableStreams for Early Shell Flushes",
-      "codeHash": "3b067c6769fa3ad5d08d7497552088a34312286e0ead1fc359b929e9f9f2aecd",
+      "partTitle": "Early Shell Flushes, Suspense Markers & Building buildSuspenseSlot(id, fallbackText)",
+      "codeHash": "3149bfa8b2906a8f28fb21581bf96996ea0de095e63c97bad6e78fcce4feb782",
       "spec": {
         "template": "boxes",
-        "title": "Asynchronous Stream Mechanics",
+        "title": "Suspense Placeholder Builder: buildSuspenseSlot(id, fallbackText)",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Document Head Flush",
-            "desc": "DOCTYPE",
-            "tone": "data"
-          },
-          {
-            "id": "b2",
-            "title": "Asset Preload Scanner",
-            "desc": "preload scanner",
-            "tone": "ok"
-          },
-          {
-            "id": "b3",
-            "title": "Stream Lifecycle",
-            "desc": "onShellReady",
-            "tone": "ok"
-          },
-          {
-            "id": "b4",
-            "title": "Socket Flow Control",
-            "desc": "stream backpressure",
-            "tone": "idle"
-          }
+          { "id": "id", "label": "id", "tappable": true },
+          { "id": "fallback", "label": "fallbackText", "tappable": true },
+          { "id": "slot", "label": "buildSuspenseSlot", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "b1"
-            ],
-            "caption": "Chunked transfer encoding flushes the initial document head immediately."
+            "at": "say4",
+            "caption": "Insert a zero-layout template anchor so late chunks find their exact slot.",
+            "values": {
+              "id": { "text": "slot0" },
+              "fallback": { "text": "fallbackText" },
+              "slot": { "out": 1 }
+            },
+            "tones": { "id": "data", "fallback": "data", "slot": "ok" }
           },
           {
-            "at": "say3",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "The browser scanner discovers stylesheets while server executes queries."
+            "at": "say12",
+            "caption": "Render descriptive loading skeletons cleanly inside the fallback wrapper.",
+            "values": {
+              "id": { "text": "slot2" },
+              "fallback": { "text": "fallbackText" },
+              "slot": { "out": 2 }
+            },
+            "tones": { "id": "ok", "fallback": "ok", "slot": "ok" }
           },
           {
-            "at": "say5",
-            "highlight": [
-              "b3",
-              "b4"
-            ],
-            "caption": "The streaming engine pauses rendering when client socket buffers saturate."
+            "at": "say13",
+            "caption": "Support string boundary identifiers seamlessly inside template attributes.",
+            "values": {
+              "id": { "text": "slotSalary" },
+              "fallback": { "text": "fallbackText" },
+              "slot": { "out": 3 }
+            },
+            "tones": { "id": "ok", "fallback": "ok", "slot": "ok" }
+          },
+          {
+            "at": "say14",
+            "caption": "Handle empty fallback strings cleanly without omitting wrapper tags.",
+            "values": {
+              "id": { "text": "slotEmpty" },
+              "fallback": { "text": "fallbackText" },
+              "slot": { "out": 4 }
+            },
+            "tones": { "id": "ok", "fallback": "idle", "slot": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Asynchronous Stream Mechanics",
+        "title": "Suspense Placeholder Builder: buildSuspenseSlot(id, fallbackText)",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Document Head Flush",
-            "desc": "DOCTYPE",
-            "tone": "data"
-          },
-          {
-            "id": "b2",
-            "title": "Asset Preload Scanner",
-            "desc": "preload scanner",
-            "tone": "ok"
-          },
-          {
-            "id": "b3",
-            "title": "Stream Lifecycle",
-            "desc": "onShellReady",
-            "tone": "ok"
-          },
-          {
-            "id": "b4",
-            "title": "Socket Flow Control",
-            "desc": "stream backpressure",
-            "tone": "idle"
-          }
+          { "id": "id", "label": "id", "tappable": true },
+          { "id": "fallback", "label": "fallbackText", "tappable": true },
+          { "id": "slot", "label": "buildSuspenseSlot", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "b1"
-            ],
-            "caption": "Chunked transfer encoding flushes the initial document head immediately."
+            "at": "say4",
+            "caption": "Insert a zero-layout template anchor so late chunks find their exact slot.",
+            "values": {
+              "id": "0 -> B:0",
+              "fallback": "'Loading...'",
+              "slot": "slot0 -> <!--$?--><template id=\"B:0\"></template><div class=\"fallback\">Loading...</div><!--/$-->"
+            },
+            "tones": { "id": "data", "fallback": "data", "slot": "ok" }
           },
           {
-            "at": "say3",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "The browser scanner discovers stylesheets while server executes queries."
+            "at": "say12",
+            "caption": "Render descriptive loading skeletons cleanly inside the fallback wrapper.",
+            "values": {
+              "id": "2 -> B:2",
+              "fallback": "'Loading reviews...'",
+              "slot": "slot2 -> <!--$?--><template id=\"B:2\"></template><div class=\"fallback\">Loading reviews...</div><!--/$-->"
+            },
+            "tones": { "id": "ok", "fallback": "ok", "slot": "ok" }
           },
           {
-            "at": "say5",
-            "highlight": [
-              "b3",
-              "b4"
-            ],
-            "caption": "The streaming engine pauses rendering when client socket buffers saturate."
+            "at": "say13",
+            "caption": "Support string boundary identifiers seamlessly inside template attributes.",
+            "values": {
+              "id": "'salary' -> B:salary",
+              "fallback": "'Fetching market data...'",
+              "slot": "slotSalary -> <!--$?--><template id=\"B:salary\"></template><div class=\"fallback\">Fetching market data...</div><!--/$-->"
+            },
+            "tones": { "id": "ok", "fallback": "ok", "slot": "ok" }
+          },
+          {
+            "at": "say14",
+            "caption": "Handle empty fallback strings cleanly without omitting wrapper tags.",
+            "values": {
+              "id": "5 -> B:5",
+              "fallback": "'' (empty string)",
+              "slot": "slotEmpty -> <!--$?--><template id=\"B:5\"></template><div class=\"fallback\"></div><!--/$-->"
+            },
+            "tones": { "id": "ok", "fallback": "idle", "slot": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Out-of-Order Chunk Streaming with Suspense: Boundary Placeholders and Inline Script Swapping ($RC)",
-      "codeHash": "c24914c14da6d15055ac51af968d91ea2355625173d1308f9e09f9ebffd59ff4",
+      "partTitle": "Out-of-Order Chunk Insertion & Building generateRcScript(boundaryId, contentId)",
+      "codeHash": "eed24d3acf0700ab5f2e00c63907eba14721a186d37c76ddfead3c6096956744",
       "spec": {
         "template": "states",
-        "title": "Out-of-Order DOM Swapping",
+        "title": "Out-of-Order Streaming Resolution: Shell -> Fast Chunk -> Slow Chunk",
         "states": [
-          {
-            "id": "s1",
-            "title": "Placeholder Template",
-            "desc": "template",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Skeleton Fallback",
-            "desc": "skeleton",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Deferred Data Chunk",
-            "desc": "data promise",
-            "tone": "ok"
-          },
-          {
-            "id": "s4",
-            "title": "Inline Replacement",
-            "desc": "Replace Content",
-            "tone": "ok"
-          }
+          { "id": "shell", "label": "Early Shell" },
+          { "id": "fast", "label": "Fast Chunk" },
+          { "id": "slow", "label": "Slow Chunk" },
+          { "id": "complete", "label": "Complete" }
         ],
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "s1",
-              "s2"
-            ],
-            "caption": "Suspense boundaries emit placeholder templates and fallback skeletons."
+            "at": "say4",
+            "caption": "Park resolved late HTML safely inside a hidden payload container.",
+            "currentState": "shell",
+            "transition": { "from": "shell", "to": "fast", "label": { "out": 1 } },
+            "tone": "data"
           },
           {
-            "at": "say6",
-            "highlight": [
-              "s2",
-              "s3"
-            ],
-            "caption": "Deferred data promises resolve in the background on the server runtime."
+            "at": "say5",
+            "caption": "Move unwrapped child nodes out of the hidden container visibly in place.",
+            "currentState": "fast",
+            "transition": { "from": "shell", "to": "fast", "label": { "out": 4 } },
+            "tone": "ok"
           },
           {
-            "at": "say8",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "Inline replacement scripts swap resolved content directly into the DOM."
+            "at": "say9",
+            "caption": "Keep boundaryId first and contentId second with zero spaces after comma.",
+            "currentState": "fast",
+            "transition": { "from": "fast", "to": "slow", "label": { "out": 2 } },
+            "tone": "data"
+          },
+          {
+            "at": "say16",
+            "caption": "Trace out-of-order swap simulation across all four generateRcScript calls.",
+            "currentState": "complete",
+            "transition": { "from": "slow", "to": "complete", "label": { "out": 5 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Out-of-Order DOM Swapping",
+        "title": "Out-of-Order Streaming Resolution: Shell -> Fast Chunk -> Slow Chunk",
         "states": [
-          {
-            "id": "s1",
-            "title": "Placeholder Template",
-            "desc": "template",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Skeleton Fallback",
-            "desc": "skeleton",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Deferred Data Chunk",
-            "desc": "data promise",
-            "tone": "ok"
-          },
-          {
-            "id": "s4",
-            "title": "Inline Replacement",
-            "desc": "Replace Content",
-            "tone": "ok"
-          }
+          { "id": "shell", "label": "Early Shell" },
+          { "id": "fast", "label": "Fast Chunk" },
+          { "id": "slow", "label": "Slow Chunk" },
+          { "id": "complete", "label": "Complete" }
         ],
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "s1",
-              "s2"
-            ],
-            "caption": "Suspense boundaries emit placeholder templates and fallback skeletons."
+            "at": "say4",
+            "caption": "Park resolved late HTML safely inside a hidden payload container.",
+            "currentState": "shell",
+            "transition": { "from": "shell", "to": "fast", "label": "same ids (0,0) -> <script>$RC(\"B:0\",\"S:0\")</script>" },
+            "tone": "data"
           },
           {
-            "at": "say6",
-            "highlight": [
-              "s2",
-              "s3"
-            ],
-            "caption": "Deferred data promises resolve in the background on the server runtime."
+            "at": "say5",
+            "caption": "Move unwrapped child nodes out of the hidden container visibly in place.",
+            "currentState": "fast",
+            "transition": { "from": "shell", "to": "fast", "label": "EMIT <script>$RC(\"B:1\",\"S:1\")</script> -> B:1 now displays \"Senior React Role - Remote\"" },
+            "tone": "ok"
           },
           {
-            "at": "say8",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "Inline replacement scripts swap resolved content directly into the DOM."
+            "at": "say9",
+            "caption": "Keep boundaryId first and contentId second with zero spaces after comma.",
+            "currentState": "fast",
+            "transition": { "from": "fast", "to": "slow", "label": "distinct ids (2,5) -> <script>$RC(\"B:2\",\"S:5\")</script>" },
+            "tone": "data"
+          },
+          {
+            "at": "say16",
+            "caption": "Trace out-of-order swap simulation across all four generateRcScript calls.",
+            "currentState": "complete",
+            "transition": { "from": "slow", "to": "complete", "label": "EMIT <script>$RC(\"B:0\",\"S:0\")</script> -> B:0 now displays \"4.8/5 Rating (420 Reviews)\"" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Streaming SEO, HTTP Status Codes & Error Boundary Shells: Handling Mid-Stream Exceptions and Fallback Shell Integrity",
-      "codeHash": "ea1944d68ef5712d91bdc3d89f9dcebd6acf584e3821ca624667742abd7ad8fc",
+      "partTitle": "Streaming Error Boundaries: Pre-Shell HTTP 500 vs. Post-Shell Isolation",
+      "codeHash": "9567835d98419208bd1b11b67cf698f460a1b233065803f9d1ee20838c1fb643",
       "spec": {
         "template": "boxes",
-        "title": "Mid-Stream Error Recovery Shells",
+        "title": "Streaming Error Handling: Pre-Shell Status vs. Post-Shell Isolation",
         "boxes": [
-          {
-            "id": "e1",
-            "title": "Header Commitment",
-            "desc": "onShellReady",
-            "tone": "ok"
-          },
-          {
-            "id": "e2",
-            "title": "Boundary Fallback",
-            "desc": "Error Boundary Fallbacks",
-            "tone": "data"
-          },
-          {
-            "id": "e3",
-            "title": "Client Recovery",
-            "desc": "client-side recovery",
-            "tone": "idle"
-          },
-          {
-            "id": "e4",
-            "title": "Crawler Indexing",
-            "desc": "onAllReady",
-            "tone": "ok"
-          }
+          { "id": "flushed", "label": "shellFlushed", "tappable": true },
+          { "id": "status", "label": "httpStatus", "tappable": true },
+          { "id": "isolated", "label": "isolatedErrors", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "e1"
-            ],
-            "caption": "The server flushes status headers during the initial shell lifecycle."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "e1",
-              "e2"
-            ],
-            "caption": "Exceptions occurring mid-stream trigger localized error fallbacks."
+            "caption": "Return a clean server error status when failure happens before shell flush.",
+            "values": {
+              "flushed": { "text": "false" },
+              "status": { "out": 2 },
+              "isolated": { "text": "isolatedErrors" }
+            },
+            "tones": { "flushed": "idle", "status": "error", "isolated": "idle" }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "e2",
-              "e3"
-            ],
-            "caption": "Client recovery allows browsers to re-render failed components cleanly."
+            "at": "say4",
+            "caption": "Lock response status headers permanently once the early shell flushes.",
+            "values": {
+              "flushed": { "text": "true" },
+              "status": { "out": 4 },
+              "isolated": { "text": "isolatedErrors" }
+            },
+            "tones": { "flushed": "ok", "status": "ok", "isolated": "idle" }
+          },
+          {
+            "at": "say5",
+            "caption": "Isolate post-shell failures cleanly inside their own boundary fallback.",
+            "values": {
+              "flushed": { "text": "true" },
+              "status": { "out": 4 },
+              "isolated": { "out": 5 }
+            },
+            "tones": { "flushed": "ok", "status": "ok", "isolated": "error" }
+          },
+          {
+            "at": "say10",
+            "caption": "Keep healthy sibling Suspense widgets streaming cleanly beside isolated errors.",
+            "values": {
+              "flushed": { "text": "true" },
+              "status": { "out": 4 },
+              "isolated": { "out": 6 }
+            },
+            "tones": { "flushed": "ok", "status": "ok", "isolated": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Mid-Stream Error Recovery Shells",
+        "title": "Streaming Error Handling: Pre-Shell Status vs. Post-Shell Isolation",
         "boxes": [
-          {
-            "id": "e1",
-            "title": "Header Commitment",
-            "desc": "onShellReady",
-            "tone": "ok"
-          },
-          {
-            "id": "e2",
-            "title": "Boundary Fallback",
-            "desc": "Error Boundary Fallbacks",
-            "tone": "data"
-          },
-          {
-            "id": "e3",
-            "title": "Client Recovery",
-            "desc": "client-side recovery",
-            "tone": "idle"
-          },
-          {
-            "id": "e4",
-            "title": "Crawler Indexing",
-            "desc": "onAllReady",
-            "tone": "ok"
-          }
+          { "id": "flushed", "label": "shellFlushed", "tappable": true },
+          { "id": "status", "label": "httpStatus", "tappable": true },
+          { "id": "isolated", "label": "isolatedErrors", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "e1"
-            ],
-            "caption": "The server flushes status headers during the initial shell lifecycle."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "e1",
-              "e2"
-            ],
-            "caption": "Exceptions occurring mid-stream trigger localized error fallbacks."
+            "caption": "Return a clean server error status when failure happens before shell flush.",
+            "values": {
+              "flushed": "false (headers unsent)",
+              "status": "PRE-SHELL ERROR (ShellAuth) -> HTTP 500 (full error page)",
+              "isolated": "[] (full error response)"
+            },
+            "tones": { "flushed": "idle", "status": "error", "isolated": "idle" }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "e2",
-              "e3"
-            ],
-            "caption": "Client recovery allows browsers to re-render failed components cleanly."
+            "at": "say4",
+            "caption": "Lock response status headers permanently once the early shell flushes.",
+            "values": {
+              "flushed": "true (shell on wire)",
+              "status": "SHELL FLUSHED -> HTTP 200 OK (headers locked)",
+              "isolated": "[] (healthy stream open)"
+            },
+            "tones": { "flushed": "ok", "status": "ok", "isolated": "idle" }
+          },
+          {
+            "at": "say5",
+            "caption": "Isolate post-shell failures cleanly inside their own boundary fallback.",
+            "values": {
+              "flushed": "true (page stays live)",
+              "status": "HTTP 200 OK remains intact",
+              "isolated": "POST-SHELL ERROR (B:0 (Reviews)) -> HTTP 200 stays intact; isolate ErrorBoundary fallback"
+            },
+            "tones": { "flushed": "ok", "status": "ok", "isolated": "error" }
+          },
+          {
+            "at": "say10",
+            "caption": "Keep healthy sibling Suspense widgets streaming cleanly beside isolated errors.",
+            "values": {
+              "flushed": "true",
+              "status": "HTTP 200 OK",
+              "isolated": "CHUNK OK (B:1 (Summary)) -> swapped cleanly alongside isolated error"
+            },
+            "tones": { "flushed": "ok", "status": "ok", "isolated": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Full Asynchronous Streaming SSR Pipeline Engine: Simulating Immediate Shell Flush, Deferred Promise Chunks & DOM Swapping",
-      "codeHash": "448ef3f4ba74367ff8319fa2c2da49404b857195e2b1f8e7764c6a308fbeaedc",
+      "partTitle": "PinIT's Complete End-to-End Streaming SSR Engine",
+      "codeHash": "94bc4308c69273880d0dc768b7b45c8c6f32d66e6d3b1b8578731975f5da5d16",
       "spec": {
         "template": "flow",
-        "title": "Asynchronous Streaming SSR Lifecycle",
+        "title": "PinIT Streaming Pipeline: shellHtml -> flushResolved -> visibleDom",
         "nodes": [
-          {
-            "id": "p1",
-            "label": "startStream",
-            "desc": "FLUSH_HEAD",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "p2",
-            "label": "emitSuspenseSlot",
-            "desc": "FLUSH_SLOT_0",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "p3",
-            "label": "resolveAsyncChunk",
-            "desc": "RESOLVE_CHUNK_0",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "p4",
-            "label": "closeStream",
-            "desc": "CLOSE_STREAM",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "p1",
-            "to": "p2",
-            "label": "buffer"
-          },
-          {
-            "from": "p2",
-            "to": "p3",
-            "label": "stream"
-          },
-          {
-            "from": "p3",
-            "to": "p4",
-            "label": "events"
-          }
+          { "id": "shell", "label": "shellHtml", "tappable": true },
+          { "id": "flush", "label": "flushResolved", "tappable": true },
+          { "id": "dom", "label": "visibleDom", "tappable": true }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "p1"
-            ],
-            "caption": "Phase one flushes document doctype and head elements immediately."
+            "caption": "Flush the early navigation shell carrying both Suspense placeholder slots.",
+            "values": {
+              "shell": { "out": 1 },
+              "flush": { "text": "buildSuspenseSlot" },
+              "dom": { "text": "visibleDom" }
+            },
+            "tones": { "shell": "ok", "flush": "data", "dom": "idle" },
+            "arrows": [["shell", "flush"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "p2"
-            ],
-            "caption": "Phase two registers suspense boundaries and emits fallback spinners."
+            "caption": "Stream the faster summary payload first and unwrap it visibly in place.",
+            "values": {
+              "shell": { "out": 1 },
+              "flush": { "out": 2 },
+              "dom": { "out": 2 }
+            },
+            "tones": { "shell": "ok", "flush": "ok", "dom": "ok" },
+            "arrows": [["shell", "flush"], ["flush", "dom"]]
           },
           {
             "at": "say5",
-            "highlight": [
-              "p3"
-            ],
-            "caption": "Phase three resolves background data and streams replacement scripts."
+            "caption": "Stream slower reviews next and swap them cleanly into their exact slot.",
+            "values": {
+              "shell": { "out": 1 },
+              "flush": { "out": 3 },
+              "dom": { "out": 3 }
+            },
+            "tones": { "shell": "ok", "flush": "ok", "dom": "ok" },
+            "arrows": [["flush", "dom"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Flush matching closing HTML tags cleanly once every boundary resolves.",
+            "values": {
+              "shell": { "out": 1 },
+              "flush": { "out": 4 },
+              "dom": { "out": 4 }
+            },
+            "tones": { "shell": "ok", "flush": "ok", "dom": "ok" },
+            "arrows": [["shell", "flush"], ["flush", "dom"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Asynchronous Streaming SSR Lifecycle",
+        "title": "PinIT Streaming Pipeline: shellHtml -> flushResolved -> visibleDom",
         "nodes": [
-          {
-            "id": "p1",
-            "label": "startStream",
-            "desc": "FLUSH_HEAD",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "p2",
-            "label": "emitSuspenseSlot",
-            "desc": "FLUSH_SLOT_0",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "p3",
-            "label": "resolveAsyncChunk",
-            "desc": "RESOLVE_CHUNK_0",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "p4",
-            "label": "closeStream",
-            "desc": "CLOSE_STREAM",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "p1",
-            "to": "p2",
-            "label": "buffer"
-          },
-          {
-            "from": "p2",
-            "to": "p3",
-            "label": "stream"
-          },
-          {
-            "from": "p3",
-            "to": "p4",
-            "label": "events"
-          }
+          { "id": "shell", "label": "shellHtml", "tappable": true },
+          { "id": "flush", "label": "flushResolved", "tappable": true },
+          { "id": "dom", "label": "visibleDom", "tappable": true }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "p1"
-            ],
-            "caption": "Phase one flushes document doctype and head elements immediately."
+            "caption": "Flush the early navigation shell carrying both Suspense placeholder slots.",
+            "values": {
+              "shell": "Chunk 1 (12ms shell) -> has B:0=true, has B:1=true",
+              "flush": "both B:0 & B:1 slots open",
+              "dom": "shows calm skeletons immediately"
+            },
+            "tones": { "shell": "ok", "flush": "data", "dom": "idle" },
+            "arrows": [["shell", "flush"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "p2"
-            ],
-            "caption": "Phase two registers suspense boundaries and emits fallback spinners."
+            "caption": "Stream the faster summary payload first and unwrap it visibly in place.",
+            "values": {
+              "shell": "stream open over HTTP",
+              "flush": "<script>$RC(\"B:1\",\"S:1\")</script>",
+              "dom": "Chunk (80ms) -> visible B:1=<p>Remote React Lead</p>"
+            },
+            "tones": { "shell": "ok", "flush": "ok", "dom": "ok" },
+            "arrows": [["shell", "flush"], ["flush", "dom"]]
           },
           {
             "at": "say5",
-            "highlight": [
-              "p3"
-            ],
-            "caption": "Phase three resolves background data and streams replacement scripts."
+            "caption": "Stream slower reviews next and swap them cleanly into their exact slot.",
+            "values": {
+              "shell": "stream open over HTTP",
+              "flush": "<script>$RC(\"B:0\",\"S:0\")</script>",
+              "dom": "Chunk (250ms) -> visible B:0=<p>4.9 Stars</p>"
+            },
+            "tones": { "shell": "ok", "flush": "ok", "dom": "ok" },
+            "arrows": [["flush", "dom"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Flush matching closing HTML tags cleanly once every boundary resolves.",
+            "values": {
+              "shell": "all boundaries settled (pending=0)",
+              "flush": "Stream closed -> totalChunks=4, closingTag=</div></body></html>",
+              "dom": "complete, valid visible document"
+            },
+            "tones": { "shell": "ok", "flush": "ok", "dom": "ok" },
+            "arrows": [["shell", "flush"], ["flush", "dom"]]
           }
         ]
       }

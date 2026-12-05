@@ -2,1305 +2,638 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 21,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "React Context Internals: Dependency Injection & Fiber Tree Ancestor Traversal",
-      "codeHash": "bc6d32426f5a091dcc198bdbe1513dc74fb1b4bb034a70df72a0d8bc9f062f2b",
+      "partIndex": 0,
+      "partTitle": "The Prop Drilling Problem & Why React Context Exists",
+      "codeHash": "ea6673162c7761dea0bf93ea6bbef555a4ea9b06ffb3f46a2020a9fdb697a5c2",
       "spec": {
-        "template": "flow",
-        "title": "Context Dependency Injection & Fiber Tree Traversal",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Context",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Provider",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "traversal",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Prop Drilling Through Middle Layers vs Direct React Context Channel",
+        "leftLabel": "Prop Drilling (4 Layers)",
+        "rightLabel": "React Context (Direct Read)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Engineers master context dependency injection mechanisms.",
-            "values": {
-              "n1": {
-                "text": "Context"
-              },
-              "n2": {
-                "text": "Provider"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "traversal"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Fiber reconciler completely rearchitects pipeline traversal.",
-            "values": {
-              "n1": {
-                "text": "Context"
-              },
-              "n2": {
-                "text": "Provider"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "traversal"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Reconciliation pops context values from the stack.",
-            "values": {
-              "n1": {
-                "text": "Context"
-              },
-              "n2": {
-                "text": "Provider"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "traversal"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Context supports scoped hierarchical provider instances.",
-            "values": {
-              "n1": {
-                "text": "Context"
-              },
-              "n2": {
-                "text": "Provider"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "traversal"
-              }
+            "caption": "Passing theme through DashboardLayout and Sidebar forwards unused props.",
+            "left": {
+              "code": "App -> Layout -> Sidebar -> Filter -> Badge",
+              "result": { "text": "Sidebar" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "Middle layers stay clean without theme prop",
+              "result": { "text": "ThemeBadge" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "A classroom whiteboard lets any student read shared data directly.",
+            "left": {
+              "code": "Pass paper note down every row",
+              "result": { "text": "row" },
+              "tone": "idle",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "Post once on shared classroom whiteboard",
+              "result": { "text": "whiteboard" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Place values in a Provider so deeply nested children use useContext.",
+            "left": {
+              "code": "Rewire 4 files when moving Badge",
+              "result": { "text": "prop" },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "const theme = useContext(ThemeContext)",
+              "result": { "var": "appProviders", "line": 5 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Read shared theme and user directly while missing keys use fallback.",
+            "left": {
+              "code": "readShared(appProviders, 'ctx_currency', 'USD')",
+              "result": { "out": 3 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "readShared(appProviders, 'ctx_theme', 'light')",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Context Dependency Injection & Fiber Tree Traversal",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Context",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Provider",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "traversal",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Prop Drilling Through Middle Layers vs Direct React Context Channel",
+        "leftLabel": "Prop Drilling (4 Layers)",
+        "rightLabel": "React Context (Direct Read)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Engineers master context dependency injection mechanisms.",
-            "values": {
-              "n1": {
-                "text": "Context"
-              },
-              "n2": {
-                "text": "Provider"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "traversal"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Fiber reconciler completely rearchitects pipeline traversal.",
-            "values": {
-              "n1": {
-                "text": "Context"
-              },
-              "n2": {
-                "text": "Provider"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "traversal"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Reconciliation pops context values from the stack.",
-            "values": {
-              "n1": {
-                "text": "Context"
-              },
-              "n2": {
-                "text": "Provider"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "traversal"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Context supports scoped hierarchical provider instances.",
-            "values": {
-              "n1": {
-                "text": "Context"
-              },
-              "n2": {
-                "text": "Provider"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "traversal"
-              }
+            "caption": "Passing theme through DashboardLayout and Sidebar forwards unused props.",
+            "left": {
+              "code": "App -> Layout -> Sidebar -> Filter -> Badge",
+              "result": "Layout, Sidebar, and FilterPanel never use theme",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "Middle layers stay clean without theme prop",
+              "result": "Only ThemeBadge subscribes to ThemeContext",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "A classroom whiteboard lets any student read shared data directly.",
+            "left": {
+              "code": "Pass paper note down every row",
+              "result": "Interrupts every middle classmate unnecessarily",
+              "tone": "idle",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "Post once on shared classroom whiteboard",
+              "result": "Any row glances up and reads directly",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Place values in a Provider so deeply nested children use useContext.",
+            "left": {
+              "code": "Rewire 4 files when moving Badge",
+              "result": "Brittle prop chains break on layout moves",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "const theme = useContext(ThemeContext)",
+              "result": "appProviders = { ctx_theme: 'dark', ctx_user: 'Maya' }",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Read shared theme and user directly while missing keys use fallback.",
+            "left": {
+              "code": "readShared(appProviders, 'ctx_currency', 'USD')",
+              "result": "SalaryTag fallback: USD",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "readShared(appProviders, 'ctx_theme', 'light')",
+              "result": "ThemeBadge reads: dark",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "The Re-Render Broadcast Problem: Object.is Value Propagation & Unintended Subtree Churn",
-      "codeHash": "8987ed29b4667e9dcae6aa6121ddd7c9bd1ac27bdf7e77e4652bc54acbd85eb7",
+      "partIndex": 1,
+      "partTitle": "Creating a Context, Providers & Fallback Defaults with resolveContextValue()",
+      "codeHash": "33b112c70a5eef32d96a0acf8ff7b3aedb967f39ff6a730ce5900f6e4f7603ea",
       "spec": {
-        "template": "boxes",
-        "title": "Re-Render Broadcast Problem & Subtree Churn",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "broadcast",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "memo",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Object.is",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Provider",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "resolveContextValue(providers, contextId, fallback): Preserving Falsy Values",
+        "nodes": [
+          { "id": "providers", "label": "providers", "tappable": true },
+          { "id": "resolveContextValue", "label": "resolveContextValue", "tappable": true },
+          { "id": "fallback", "label": "fallback", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Context propagation triggers notorious broadcast hazards.",
-            "values": {
-              "b1": {
-                "text": "broadcast"
-              },
-              "b2": {
-                "text": "memo"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "Provider"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Commit phase executes propagateContextChange across fibers.",
+            "caption": "Call createContext with a default value as your safety net fallback.",
             "values": {
-              "b1": {
-                "text": "broadcast"
-              },
-              "b2": {
-                "text": "memo"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "Provider"
-              }
+              "providers": { "var": "providers", "line": 5 },
+              "resolveContextValue": { "var": "resolveContextValue", "line": 1 },
+              "fallback": { "text": "light" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "providers": "data", "resolveContextValue": "data", "fallback": "idle" },
+            "arrows": [["providers", "resolveContextValue"]]
           },
           {
-            "at": "say3",
-            "caption": "Memo bailouts fail to block context state propagation.",
+            "at": "say6",
+            "caption": "Using logical OR throws away real falsy provider values silently.",
             "values": {
-              "b1": {
-                "text": "broadcast"
-              },
-              "b2": {
-                "text": "memo"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "Provider"
-              }
+              "providers": { "text": "false" },
+              "resolveContextValue": { "text": "||" },
+              "fallback": { "text": "true" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "providers": "data", "resolveContextValue": "error", "fallback": "error" },
+            "arrows": [["providers", "resolveContextValue"], ["fallback", "resolveContextValue"]]
           },
           {
-            "at": "say4",
-            "caption": "Fresh object literals allocate new heap addresses on render.",
+            "at": "say9",
+            "caption": "Check not undefined so false, zero, and empty strings survive intact.",
             "values": {
-              "b1": {
-                "text": "broadcast"
-              },
-              "b2": {
-                "text": "memo"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "Provider"
-              }
+              "providers": { "out": 3 },
+              "resolveContextValue": { "out": 4 },
+              "fallback": { "out": 5 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
+            "tones": { "providers": "ok", "resolveContextValue": "ok", "fallback": "ok" },
+            "arrows": [["providers", "resolveContextValue"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Trace theme, missing locale, and falsy provider values step by step.",
+            "values": {
+              "providers": { "out": 1 },
+              "resolveContextValue": { "out": 3 },
+              "fallback": { "out": 2 }
             },
-            "arrows": []
+            "tones": { "providers": "ok", "resolveContextValue": "ok", "fallback": "data" },
+            "arrows": [["providers", "resolveContextValue"], ["fallback", "resolveContextValue"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Re-Render Broadcast Problem & Subtree Churn",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "broadcast",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "memo",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Object.is",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Provider",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "resolveContextValue(providers, contextId, fallback): Preserving Falsy Values",
+        "nodes": [
+          { "id": "providers", "label": "providers", "tappable": true },
+          { "id": "resolveContextValue", "label": "resolveContextValue", "tappable": true },
+          { "id": "fallback", "label": "fallback", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Context propagation triggers notorious broadcast hazards.",
-            "values": {
-              "b1": {
-                "text": "broadcast"
-              },
-              "b2": {
-                "text": "memo"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "Provider"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Commit phase executes propagateContextChange across fibers.",
+            "caption": "Call createContext with a default value as your safety net fallback.",
             "values": {
-              "b1": {
-                "text": "broadcast"
-              },
-              "b2": {
-                "text": "memo"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "Provider"
-              }
+              "providers": "{ ctx_theme: 'dark', ctx_compact: false, ctx_count: 0 }",
+              "resolveContextValue": "Checks providers[contextId] !== undefined",
+              "fallback": "Safety net when key is missing"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "providers": "data", "resolveContextValue": "data", "fallback": "idle" },
+            "arrows": [["providers", "resolveContextValue"]]
           },
           {
-            "at": "say3",
-            "caption": "Memo bailouts fail to block context state propagation.",
+            "at": "say6",
+            "caption": "Using logical OR throws away real falsy provider values silently.",
             "values": {
-              "b1": {
-                "text": "broadcast"
-              },
-              "b2": {
-                "text": "memo"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "Provider"
-              }
+              "providers": "ctx_compact is false (real value!)",
+              "resolveContextValue": "Buggy || treats false/0/'' as missing",
+              "fallback": "Wrongly overwrites false with true!"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "providers": "data", "resolveContextValue": "error", "fallback": "error" },
+            "arrows": [["providers", "resolveContextValue"], ["fallback", "resolveContextValue"]]
           },
           {
-            "at": "say4",
-            "caption": "Fresh object literals allocate new heap addresses on render.",
+            "at": "say9",
+            "caption": "Check not undefined so false, zero, and empty strings survive intact.",
             "values": {
-              "b1": {
-                "text": "broadcast"
-              },
-              "b2": {
-                "text": "memo"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "Provider"
-              }
+              "providers": "compact: false",
+              "resolveContextValue": "count: 0 (preserved!)",
+              "fallback": "query length: 0 (empty string kept!)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
+            "tones": { "providers": "ok", "resolveContextValue": "ok", "fallback": "ok" },
+            "arrows": [["providers", "resolveContextValue"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Trace theme, missing locale, and falsy provider values step by step.",
+            "values": {
+              "providers": "theme: dark",
+              "resolveContextValue": "compact: false",
+              "fallback": "locale: en-US (key missing -> fallback)"
             },
-            "arrows": []
+            "tones": { "providers": "ok", "resolveContextValue": "ok", "fallback": "data" },
+            "arrows": [["providers", "resolveContextValue"], ["fallback", "resolveContextValue"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Context Splitting Architecture: Decoupling Volatile State from Stable Dispatch Functions",
-      "codeHash": "f9bcc8f25f24d0830c848b334e97f9986e5f5839c28c6f23b042297733d2dc92",
-      "spec": {
-        "template": "flow",
-        "title": "Context Splitting Architecture & Action Dispatch Isolation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "splitting",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "dispatch",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "actions",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "stable",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Architects apply context splitting to isolate re-renders.",
-            "values": {
-              "n1": {
-                "text": "splitting"
-              },
-              "n2": {
-                "text": "dispatch"
-              },
-              "n3": {
-                "text": "actions"
-              },
-              "n4": {
-                "text": "stable"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Bundling state and dispatch together forces unwanted renders.",
-            "values": {
-              "n1": {
-                "text": "splitting"
-              },
-              "n2": {
-                "text": "dispatch"
-              },
-              "n3": {
-                "text": "actions"
-              },
-              "n4": {
-                "text": "stable"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Consumer components remain untouched when state updates.",
-            "values": {
-              "n1": {
-                "text": "splitting"
-              },
-              "n2": {
-                "text": "dispatch"
-              },
-              "n3": {
-                "text": "actions"
-              },
-              "n4": {
-                "text": "stable"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Split-context pattern forms foundation of enterprise kits.",
-            "values": {
-              "n1": {
-                "text": "splitting"
-              },
-              "n2": {
-                "text": "dispatch"
-              },
-              "n3": {
-                "text": "actions"
-              },
-              "n4": {
-                "text": "stable"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Context Splitting Architecture & Action Dispatch Isolation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "splitting",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "dispatch",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "actions",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "stable",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Architects apply context splitting to isolate re-renders.",
-            "values": {
-              "n1": {
-                "text": "splitting"
-              },
-              "n2": {
-                "text": "dispatch"
-              },
-              "n3": {
-                "text": "actions"
-              },
-              "n4": {
-                "text": "stable"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Bundling state and dispatch together forces unwanted renders.",
-            "values": {
-              "n1": {
-                "text": "splitting"
-              },
-              "n2": {
-                "text": "dispatch"
-              },
-              "n3": {
-                "text": "actions"
-              },
-              "n4": {
-                "text": "stable"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Consumer components remain untouched when state updates.",
-            "values": {
-              "n1": {
-                "text": "splitting"
-              },
-              "n2": {
-                "text": "dispatch"
-              },
-              "n3": {
-                "text": "actions"
-              },
-              "n4": {
-                "text": "stable"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Split-context pattern forms foundation of enterprise kits.",
-            "values": {
-              "n1": {
-                "text": "splitting"
-              },
-              "n2": {
-                "text": "dispatch"
-              },
-              "n3": {
-                "text": "actions"
-              },
-              "n4": {
-                "text": "stable"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Fine-Grained Selectors & External Stores: useSyncExternalStore & Context Alternatives",
-      "codeHash": "92911ecd5b4699486c6b7c2feecb7170ed036f2eb461737acb59e99db1e98746",
+      "partIndex": 2,
+      "partTitle": "Nested Providers, Scoped Overrides & Safe Custom Hooks like useTheme()",
+      "codeHash": "bcdecace1bf6d49edacd7e41f35cd658fe8413db9c1a8403a3361262f249a72e",
       "spec": {
         "template": "boxes",
-        "title": "Fine-Grained Selectors & External Store Subscriptions",
+        "title": "Nested Provider Scopes: Nearest Override Wins + Guarded Custom Hooks",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "selectors",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "useSyncExternalStore",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "subscription",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "snapshot",
-            "tappable": false
-          }
+          { "id": "scopes", "label": "scopes", "tappable": true },
+          { "id": "resolveNearest", "label": "resolveNearest", "tappable": true },
+          { "id": "AuthProvider", "label": "AuthProvider", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Complex state slices contain multiple independent fields.",
-            "values": {
-              "b1": {
-                "text": "selectors"
-              },
-              "b2": {
-                "text": "useSyncExternalStore"
-              },
-              "b3": {
-                "text": "subscription"
-              },
-              "b4": {
-                "text": "snapshot"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Hook subscribes directly to external store snapshot.",
-            "values": {
-              "b1": {
-                "text": "selectors"
-              },
-              "b2": {
-                "text": "useSyncExternalStore"
-              },
-              "b3": {
-                "text": "subscription"
-              },
-              "b4": {
-                "text": "snapshot"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Architects pair selectors with shallow equality comparators.",
+            "caption": "React walks upwards and stops at the nearest matching Provider above.",
             "values": {
-              "b1": {
-                "text": "selectors"
-              },
-              "b2": {
-                "text": "useSyncExternalStore"
-              },
-              "b3": {
-                "text": "subscription"
-              },
-              "b4": {
-                "text": "snapshot"
-              }
+              "scopes": { "var": "scopes", "line": 8 },
+              "resolveNearest": { "var": "resolveNearest", "line": 1 },
+              "AuthProvider": { "text": "" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "scopes": "data", "resolveNearest": "data", "AuthProvider": "idle" }
           },
           {
-            "at": "say4",
-            "caption": "Identical snapshots prevent hydration mismatch errors.",
+            "at": "say5",
+            "caption": "Scan nested scopes from innermost modal to outermost app root.",
             "values": {
-              "b1": {
-                "text": "selectors"
-              },
-              "b2": {
-                "text": "useSyncExternalStore"
-              },
-              "b3": {
-                "text": "subscription"
-              },
-              "b4": {
-                "text": "snapshot"
-              }
+              "scopes": { "text": "light" },
+              "resolveNearest": { "out": 1 },
+              "AuthProvider": { "text": "" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "idle" }
+          },
+          {
+            "at": "say6",
+            "caption": "Inner modal overrides theme to light while inheriting user Maya.",
+            "values": {
+              "scopes": { "out": 1 },
+              "resolveNearest": { "out": 2 },
+              "AuthProvider": { "out": 3 }
             },
-            "arrows": []
+            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "data" }
+          },
+          {
+            "at": "say11",
+            "caption": "Guard custom hooks to throw a clear error when Provider is missing.",
+            "values": {
+              "scopes": { "text": "useAuth" },
+              "resolveNearest": { "out": 2 },
+              "AuthProvider": { "text": "AuthProvider" }
+            },
+            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Fine-Grained Selectors & External Store Subscriptions",
+        "title": "Nested Provider Scopes: Nearest Override Wins + Guarded Custom Hooks",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "selectors",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "useSyncExternalStore",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "subscription",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "snapshot",
-            "tappable": false
-          }
+          { "id": "scopes", "label": "scopes", "tappable": true },
+          { "id": "resolveNearest", "label": "resolveNearest", "tappable": true },
+          { "id": "AuthProvider", "label": "AuthProvider", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Complex state slices contain multiple independent fields.",
-            "values": {
-              "b1": {
-                "text": "selectors"
-              },
-              "b2": {
-                "text": "useSyncExternalStore"
-              },
-              "b3": {
-                "text": "subscription"
-              },
-              "b4": {
-                "text": "snapshot"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Hook subscribes directly to external store snapshot.",
-            "values": {
-              "b1": {
-                "text": "selectors"
-              },
-              "b2": {
-                "text": "useSyncExternalStore"
-              },
-              "b3": {
-                "text": "subscription"
-              },
-              "b4": {
-                "text": "snapshot"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Architects pair selectors with shallow equality comparators.",
+            "caption": "React walks upwards and stops at the nearest matching Provider above.",
             "values": {
-              "b1": {
-                "text": "selectors"
-              },
-              "b2": {
-                "text": "useSyncExternalStore"
-              },
-              "b3": {
-                "text": "subscription"
-              },
-              "b4": {
-                "text": "snapshot"
-              }
+              "scopes": "Outer: { theme: 'dark', user: 'Maya' } -> Inner: { theme: 'light' }",
+              "resolveNearest": "Walks backwards from innermost to outermost",
+              "AuthProvider": "(custom hook wrapper ready)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "scopes": "data", "resolveNearest": "data", "AuthProvider": "idle" }
           },
           {
-            "at": "say4",
-            "caption": "Identical snapshots prevent hydration mismatch errors.",
+            "at": "say5",
+            "caption": "Scan nested scopes from innermost modal to outermost app root.",
             "values": {
-              "b1": {
-                "text": "selectors"
-              },
-              "b2": {
-                "text": "useSyncExternalStore"
-              },
-              "b3": {
-                "text": "subscription"
-              },
-              "b4": {
-                "text": "snapshot"
-              }
+              "scopes": "Inner PreviewModal overrides ctx_theme to 'light'",
+              "resolveNearest": "modal theme: light (nearest wins!)",
+              "AuthProvider": "(next: check outer user scope)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "idle" }
+          },
+          {
+            "at": "say6",
+            "caption": "Inner modal overrides theme to light while inheriting user Maya.",
+            "values": {
+              "scopes": "modal theme: light",
+              "resolveNearest": "modal user: Maya (inherited from root)",
+              "AuthProvider": "modal locale: en-US (fallback)"
             },
-            "arrows": []
+            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "data" }
+          },
+          {
+            "at": "say11",
+            "caption": "Guard custom hooks to throw a clear error when Provider is missing.",
+            "values": {
+              "scopes": "useAuth() hides useContext + AuthContext boilerplate",
+              "resolveNearest": "modal user: Maya",
+              "AuthProvider": "if (!ctx) throw new Error('useAuth must be used inside AuthProvider')"
+            },
+            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Enterprise Modular Theme & Authentication Topology Engine: The Complete Production System",
-      "codeHash": "ea77b345c3c7bb1abacddb59a05f1fe3fa30b44e343e2e0234e311fb8211a45f",
+      "partIndex": 3,
+      "partTitle": "How Context Checks for Changes: Object.is Reference Stability & canDispatchBypassRender()",
+      "codeHash": "d5d0ab260f783e4288d939841d321f3fefc77ff2b62811d16cdd34b325bc008c",
+      "spec": {
+        "template": "compare",
+        "title": "Object.is Reference Stability: Fresh Inline Function vs Stable Reference",
+        "leftLabel": "Fresh Inline () => {} (Re-Renders)",
+        "rightLabel": "Stable Reference (Bypass Render)",
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "React compares old and next Provider values using Object.is checks.",
+            "left": {
+              "code": "Object.is(prev, next) === false",
+              "result": { "text": "false" },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Object.is(prev, next) === true",
+              "result": { "var": "canDispatchBypassRender", "line": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Two separate inline arrow functions have different identities in memory.",
+            "left": {
+              "code": "canDispatchBypassRender(d1, () => {})",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "canDispatchBypassRender(d1, d1)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Split changing state from stable updaters so action buttons stay calm.",
+            "left": {
+              "code": "One giant { status, setStatus } object",
+              "result": { "out": 3 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "FilterStateContext + FilterSetContext",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Verify same references bypass rendering while fresh functions re-render.",
+            "left": {
+              "code": "canDispatchBypassRender(d1, d2)",
+              "result": { "out": 3 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "canDispatchBypassRender(NaN, NaN)",
+              "result": { "out": 5 },
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "compare",
+        "title": "Object.is Reference Stability: Fresh Inline Function vs Stable Reference",
+        "leftLabel": "Fresh Inline () => {} (Re-Renders)",
+        "rightLabel": "Stable Reference (Bypass Render)",
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "React compares old and next Provider values using Object.is checks.",
+            "left": {
+              "code": "Object.is(prev, next) === false",
+              "result": "Wakes up every consumer to re-render",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Object.is(prev, next) === true",
+              "result": "Value unchanged -> consumers skip work",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Two separate inline arrow functions have different identities in memory.",
+            "left": {
+              "code": "canDispatchBypassRender(d1, () => {})",
+              "result": "fresh inline fn: false",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "canDispatchBypassRender(d1, d1)",
+              "result": "same ref d1, d1: true",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Split changing state from stable updaters so action buttons stay calm.",
+            "left": {
+              "code": "One giant { status, setStatus } object",
+              "result": "different fn d1, d2: false (extra re-renders)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "FilterStateContext + FilterSetContext",
+              "result": "same primitive: true (buttons stay calm)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Verify same references bypass rendering while fresh functions re-render.",
+            "left": {
+              "code": "canDispatchBypassRender(d1, d2)",
+              "result": "different fn d1, d2: false",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "canDispatchBypassRender(NaN, NaN)",
+              "result": "NaN vs NaN: true (Object.is handles NaN!)",
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Choosing the Right Tool in PinIT: Props vs Local State vs React Context",
+      "codeHash": "8ec703207df340fc9e7295ecea0d370d9f3272ee3ab157c6809bcf535cbf265b",
       "spec": {
         "template": "flow",
-        "title": "Enterprise Provider Topology & Modular Engine Pipeline",
+        "title": "PinIT Provider Stack: Root Settings -> Scoped Modal -> Stable Setters",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "topology",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "authentication",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "composition",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "governance",
-            "tappable": false
-          }
+          { "id": "rootProviders", "label": "rootProviders", "tappable": true },
+          { "id": "modalProviders", "label": "modalProviders", "tappable": true },
+          { "id": "stableSetter", "label": "stableSetter", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Synthesized mastery of dependency injection containers.",
-            "values": {
-              "n1": {
-                "text": "topology"
-              },
-              "n2": {
-                "text": "authentication"
-              },
-              "n3": {
-                "text": "composition"
-              },
-              "n4": {
-                "text": "governance"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Declarative composition flattens provider bootstrapping.",
-            "values": {
-              "n1": {
-                "text": "topology"
-              },
-              "n2": {
-                "text": "authentication"
-              },
-              "n3": {
-                "text": "composition"
-              },
-              "n4": {
-                "text": "governance"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Performance engineers audit architectures with profilers.",
+            "caption": "Keep single-component UI state inside local useState right where used.",
             "values": {
-              "n1": {
-                "text": "topology"
-              },
-              "n2": {
-                "text": "authentication"
-              },
-              "n3": {
-                "text": "composition"
-              },
-              "n4": {
-                "text": "governance"
-              }
+              "rootProviders": { "var": "rootProviders", "line": 9 },
+              "modalProviders": { "text": "" },
+              "stableSetter": { "text": "" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "rootProviders": "data", "modalProviders": "idle", "stableSetter": "idle" },
+            "arrows": [["rootProviders", "modalProviders"]]
           },
           {
             "at": "say4",
-            "caption": "Robust governance enforces automated static analysis rules.",
+            "caption": "Pass direct parent-to-child data through normal transparent props.",
             "values": {
-              "n1": {
-                "text": "topology"
-              },
-              "n2": {
-                "text": "authentication"
-              },
-              "n3": {
-                "text": "composition"
-              },
-              "n4": {
-                "text": "governance"
-              }
+              "rootProviders": { "out": 1 },
+              "modalProviders": { "var": "modalProviders", "line": 10 },
+              "stableSetter": { "text": "" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "rootProviders": "ok", "modalProviders": "data", "stableSetter": "idle" },
+            "arrows": [["rootProviders", "modalProviders"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Reserve React Context for app-wide settings shared across many screens.",
+            "values": {
+              "rootProviders": { "out": 1 },
+              "modalProviders": { "out": 2 },
+              "stableSetter": { "out": 3 }
             },
-            "arrows": []
+            "tones": { "rootProviders": "ok", "modalProviders": "ok", "stableSetter": "data" },
+            "arrows": [["rootProviders", "modalProviders"], ["modalProviders", "stableSetter"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Verify root dark theme, modal light override, fallback, and stability.",
+            "values": {
+              "rootProviders": { "out": 1 },
+              "modalProviders": { "out": 2 },
+              "stableSetter": { "out": 4 }
+            },
+            "tones": { "rootProviders": "ok", "modalProviders": "ok", "stableSetter": "ok" },
+            "arrows": [["rootProviders", "modalProviders"], ["modalProviders", "stableSetter"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Enterprise Provider Topology & Modular Engine Pipeline",
+        "title": "PinIT Provider Stack: Root Settings -> Scoped Modal -> Stable Setters",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "topology",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "authentication",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "composition",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "governance",
-            "tappable": false
-          }
+          { "id": "rootProviders", "label": "rootProviders", "tappable": true },
+          { "id": "modalProviders", "label": "modalProviders", "tappable": true },
+          { "id": "stableSetter", "label": "stableSetter", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Synthesized mastery of dependency injection containers.",
-            "values": {
-              "n1": {
-                "text": "topology"
-              },
-              "n2": {
-                "text": "authentication"
-              },
-              "n3": {
-                "text": "composition"
-              },
-              "n4": {
-                "text": "governance"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Declarative composition flattens provider bootstrapping.",
-            "values": {
-              "n1": {
-                "text": "topology"
-              },
-              "n2": {
-                "text": "authentication"
-              },
-              "n3": {
-                "text": "composition"
-              },
-              "n4": {
-                "text": "governance"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Performance engineers audit architectures with profilers.",
+            "caption": "Keep single-component UI state inside local useState right where used.",
             "values": {
-              "n1": {
-                "text": "topology"
-              },
-              "n2": {
-                "text": "authentication"
-              },
-              "n3": {
-                "text": "composition"
-              },
-              "n4": {
-                "text": "governance"
-              }
+              "rootProviders": "{ ctx_theme: 'dark', ctx_user: 'Maya' }",
+              "modalProviders": "(single dropdown stays in local useState)",
+              "stableSetter": "(waiting)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "rootProviders": "data", "modalProviders": "idle", "stableSetter": "idle" },
+            "arrows": [["rootProviders", "modalProviders"]]
           },
           {
             "at": "say4",
-            "caption": "Robust governance enforces automated static analysis rules.",
+            "caption": "Pass direct parent-to-child data through normal transparent props.",
             "values": {
-              "n1": {
-                "text": "topology"
-              },
-              "n2": {
-                "text": "authentication"
-              },
-              "n3": {
-                "text": "composition"
-              },
-              "n4": {
-                "text": "governance"
-              }
+              "rootProviders": "root theme: dark",
+              "modalProviders": "JobCard takes direct props; modal overrides theme",
+              "stableSetter": "(ready)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "rootProviders": "ok", "modalProviders": "data", "stableSetter": "idle" },
+            "arrows": [["rootProviders", "modalProviders"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Reserve React Context for app-wide settings shared across many screens.",
+            "values": {
+              "rootProviders": "root theme: dark",
+              "modalProviders": "modal theme: light",
+              "stableSetter": "currency fallback: USD"
             },
-            "arrows": []
+            "tones": { "rootProviders": "ok", "modalProviders": "ok", "stableSetter": "data" },
+            "arrows": [["rootProviders", "modalProviders"], ["modalProviders", "stableSetter"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Verify root dark theme, modal light override, fallback, and stability.",
+            "values": {
+              "rootProviders": "root theme: dark",
+              "modalProviders": "modal theme: light",
+              "stableSetter": "setter stable bypass: true"
+            },
+            "tones": { "rootProviders": "ok", "modalProviders": "ok", "stableSetter": "ok" },
+            "arrows": [["rootProviders", "modalProviders"], ["modalProviders", "stableSetter"]]
           }
         ]
       }

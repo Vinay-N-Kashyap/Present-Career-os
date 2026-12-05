@@ -2,1305 +2,638 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 30,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Architectural Blueprint: End-to-End System Design of the Job Tracker Enterprise Platform",
-      "codeHash": "9832ceac8970583a352fc09cea250b70618125649ce5d8efdaaeb28ebf723f81",
+      "partIndex": 0,
+      "partTitle": "The Full-Stack Map of PinIT: How All 30 Days Connect Together",
+      "codeHash": "09e5be47661819468a9462a49b42be4b5fb024561439146f52be1d04306a2aad",
       "spec": {
         "template": "flow",
-        "title": "Enterprise Multi Tier System Topology",
+        "title": "PinIT 4-Layer Request Lifecycle: UI -> Auth -> API -> PostgreSQL",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Edge",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Next",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Client",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "PostgresConnector",
-            "tappable": false
-          }
+          { "id": "req", "label": "req", "tappable": true },
+          { "id": "traceFullStackRequest", "label": "traceFullStackRequest", "tappable": true },
+          { "id": "PostgreSQL", "label": "PostgreSQL", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Asynchronous worker queues process compute tasks with retries.",
-            "values": {
-              "n1": {
-                "text": "Edge"
-              },
-              "n2": {
-                "text": "Next"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "PostgresConnector"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Edge perimeter terminates handshakes and executes middleware.",
-            "values": {
-              "n1": {
-                "text": "Edge"
-              },
-              "n2": {
-                "text": "Next"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "PostgresConnector"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Server components stream dynamic markup inside suspense boundaries.",
-            "values": {
-              "n1": {
-                "text": "Edge"
-              },
-              "n2": {
-                "text": "Next"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "PostgresConnector"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Interactive client islands connect to resilient data stores.",
+            "caption": "Capture user clicks cleanly in React UI components and state hooks first.",
             "values": {
-              "n1": {
-                "text": "Edge"
-              },
-              "n2": {
-                "text": "Next"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "PostgresConnector"
-              }
+              "req": { "text": "Maya" },
+              "traceFullStackRequest": { "text": "React" },
+              "PostgreSQL": { "text": "201" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
+            "tones": { "req": "data", "traceFullStackRequest": "data", "PostgreSQL": "idle" },
+            "arrows": [["req", "traceFullStackRequest"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Send HttpOnly session cookies and CSRF headers cleanly across the network.",
+            "values": {
+              "req": { "text": "Guest" },
+              "traceFullStackRequest": { "out": 2 },
+              "PostgreSQL": { "text": "401" }
             },
-            "arrows": []
+            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "idle" },
+            "arrows": [["req", "traceFullStackRequest"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Guard API routes with CSRF checks and validateJobPayload before saving.",
+            "values": {
+              "req": { "text": "Hi" },
+              "traceFullStackRequest": { "out": 3 },
+              "PostgreSQL": { "text": "422" }
+            },
+            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "idle" },
+            "arrows": [["req", "traceFullStackRequest"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Trace a valid job click cleanly from React UI down to PostgreSQL storage.",
+            "values": {
+              "req": { "out": 2 },
+              "traceFullStackRequest": { "out": 3 },
+              "PostgreSQL": { "out": 1 }
+            },
+            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "ok" },
+            "arrows": [["req", "traceFullStackRequest"], ["traceFullStackRequest", "PostgreSQL"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Enterprise Multi Tier System Topology",
+        "title": "PinIT 4-Layer Request Lifecycle: UI -> Auth -> API -> PostgreSQL",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Edge",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Next",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Client",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "PostgresConnector",
-            "tappable": false
-          }
+          { "id": "req", "label": "req", "tappable": true },
+          { "id": "traceFullStackRequest", "label": "traceFullStackRequest", "tappable": true },
+          { "id": "PostgreSQL", "label": "PostgreSQL", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Asynchronous worker queues process compute tasks with retries.",
-            "values": {
-              "n1": {
-                "text": "Edge"
-              },
-              "n2": {
-                "text": "Next"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "PostgresConnector"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Edge perimeter terminates handshakes and executes middleware.",
-            "values": {
-              "n1": {
-                "text": "Edge"
-              },
-              "n2": {
-                "text": "Next"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "PostgresConnector"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Server components stream dynamic markup inside suspense boundaries.",
-            "values": {
-              "n1": {
-                "text": "Edge"
-              },
-              "n2": {
-                "text": "Next"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "PostgresConnector"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Interactive client islands connect to resilient data stores.",
+            "caption": "Capture user clicks cleanly in React UI components and state hooks first.",
             "values": {
-              "n1": {
-                "text": "Edge"
-              },
-              "n2": {
-                "text": "Next"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "PostgresConnector"
-              }
+              "req": "Maya clicks 'Add Job' in Layer 1 React UI",
+              "traceFullStackRequest": "Builds POST /api/jobs payload from form state",
+              "PostgreSQL": "Waiting for verified server request"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
+            "tones": { "req": "data", "traceFullStackRequest": "data", "PostgreSQL": "idle" },
+            "arrows": [["req", "traceFullStackRequest"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Send HttpOnly session cookies and CSRF headers cleanly across the network.",
+            "values": {
+              "req": "Guest missing session cookie",
+              "traceFullStackRequest": "guest click -> L2 AUTH -> 401 Unauthorized (stopped before API)",
+              "PostgreSQL": "Protected — DB never touched!"
             },
-            "arrows": []
+            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "idle" },
+            "arrows": [["req", "traceFullStackRequest"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Guard API routes with CSRF checks and validateJobPayload before saving.",
+            "values": {
+              "req": "Short title 'Hi' (< 3 trimmed chars)",
+              "traceFullStackRequest": "short title -> L3 VALIDATE -> 422 Invalid title (stopped before DB)",
+              "PostgreSQL": "Protected — bad input blocked at door!"
+            },
+            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "idle" },
+            "arrows": [["req", "traceFullStackRequest"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Trace a valid job click cleanly from React UI down to PostgreSQL storage.",
+            "values": {
+              "req": "guest click -> L2 AUTH -> 401 Unauthorized (stopped before API)",
+              "traceFullStackRequest": "short title -> L3 VALIDATE -> 422 Invalid title (stopped before DB)",
+              "PostgreSQL": "valid click -> L4 DATABASE -> 201 Created (React Engineer saved for Maya)"
+            },
+            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "ok" },
+            "arrows": [["req", "traceFullStackRequest"], ["traceFullStackRequest", "PostgreSQL"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Normalized Client Cache Engine: Entity Lookup Tables & Optimistic State Reducers",
-      "codeHash": "8401619599f19130cab837e122b320cbda4950e9ca0be7b7bcfd577424c8e222",
+      "partIndex": 1,
+      "partTitle": "Instant Lookups with Normalized State: byId, allIds & normalizeJobList()",
+      "codeHash": "96e38a934c8f7b883726c9c809772a683875322f909195b9deceeb3fa5a26cd5",
       "spec": {
-        "template": "boxes",
-        "title": "Normalized Client Cache Architecture",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "byId",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "allIds",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "optimistic",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "rollback",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Scanning Raw Job Arrays vs Normalized { byId, allIds } State",
+        "leftLabel": "Raw Array Lookups",
+        "rightLabel": "Normalized { byId, allIds }",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Optimistic reordering projects sorted column positions smoothly.",
-            "values": {
-              "b1": {
-                "text": "byId"
-              },
-              "b2": {
-                "text": "allIds"
-              },
-              "b3": {
-                "text": "optimistic"
-              },
-              "b4": {
-                "text": "rollback"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Store selectors memoize state slices to prevent rerenders.",
-            "values": {
-              "b1": {
-                "text": "byId"
-              },
-              "b2": {
-                "text": "allIds"
-              },
-              "b3": {
-                "text": "optimistic"
-              },
-              "b4": {
-                "text": "rollback"
-              }
+            "caption": "Scanning arrays slows lookups and risks stale copies across screens.",
+            "left": {
+              "code": "jobs.find((j) => j.id === 'j2')",
+              "result": { "var": "rawJobs", "line": 11 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Tabular entity dictionaries enable constant time record access.",
-            "values": {
-              "b1": {
-                "text": "byId"
-              },
-              "b2": {
-                "text": "allIds"
-              },
-              "b3": {
-                "text": "optimistic"
-              },
-              "b4": {
-                "text": "rollback"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "byId['j2'] instant single-step lookup",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say4",
-            "caption": "Rollback closures restore exact prior state upon mutation errors.",
-            "values": {
-              "b1": {
-                "text": "byId"
-              },
-              "b2": {
-                "text": "allIds"
-              },
-              "b3": {
-                "text": "optimistic"
-              },
-              "b4": {
-                "text": "rollback"
-              }
+            "caption": "Pair an instant byId lookup dictionary with an ordered allIds display list.",
+            "left": {
+              "code": "Duplicate job copies drift out of sync",
+              "result": { "text": "INTERVIEWING" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
+            "right": {
+              "code": "allIds.map((id) => byId[id])",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Initialize an empty byId lookup object and an empty allIds order array.",
+            "left": {
+              "code": "Crashing if jobs is [] or null",
+              "result": { "text": "null" },
+              "tone": "idle",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "normalizeJobList([]) -> { byId: {}, allIds: [] }",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say15",
+            "caption": "Trace normalizeJobList preserving order and updating records immutably.",
+            "left": {
+              "code": "Before update: norm.byId['j2'].status",
+              "result": { "out": 2 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "{ ...norm.byId, j2: { ...norm.byId.j2, status: 'OFFER' } }",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Normalized Client Cache Architecture",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "byId",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "allIds",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "optimistic",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "rollback",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Scanning Raw Job Arrays vs Normalized { byId, allIds } State",
+        "leftLabel": "Raw Array Lookups",
+        "rightLabel": "Normalized { byId, allIds }",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Optimistic reordering projects sorted column positions smoothly.",
-            "values": {
-              "b1": {
-                "text": "byId"
-              },
-              "b2": {
-                "text": "allIds"
-              },
-              "b3": {
-                "text": "optimistic"
-              },
-              "b4": {
-                "text": "rollback"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Store selectors memoize state slices to prevent rerenders.",
-            "values": {
-              "b1": {
-                "text": "byId"
-              },
-              "b2": {
-                "text": "allIds"
-              },
-              "b3": {
-                "text": "optimistic"
-              },
-              "b4": {
-                "text": "rollback"
-              }
+            "caption": "Scanning arrays slows lookups and risks stale copies across screens.",
+            "left": {
+              "code": "jobs.find((j) => j.id === 'j2')",
+              "result": "Scans 3+ array items linearly on every lookup",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Tabular entity dictionaries enable constant time record access.",
-            "values": {
-              "b1": {
-                "text": "byId"
-              },
-              "b2": {
-                "text": "allIds"
-              },
-              "b3": {
-                "text": "optimistic"
-              },
-              "b4": {
-                "text": "rollback"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "byId['j2'] instant single-step lookup",
+              "result": "instant lookup j2 -> UI Engineer (INTERVIEWING)",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say4",
-            "caption": "Rollback closures restore exact prior state upon mutation errors.",
-            "values": {
-              "b1": {
-                "text": "byId"
-              },
-              "b2": {
-                "text": "allIds"
-              },
-              "b3": {
-                "text": "optimistic"
-              },
-              "b4": {
-                "text": "rollback"
-              }
+            "caption": "Pair an instant byId lookup dictionary with an ordered allIds display list.",
+            "left": {
+              "code": "Duplicate job copies drift out of sync",
+              "result": "Sidebar still shows old INTERVIEWING status!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
+            "right": {
+              "code": "allIds.map((id) => byId[id])",
+              "result": "allIds order -> j1, j2, j3 (exact order preserved!)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Initialize an empty byId lookup object and an empty allIds order array.",
+            "left": {
+              "code": "Crashing if jobs is [] or null",
+              "result": "Unguarded .forEach throws TypeError on null",
+              "tone": "idle",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "normalizeJobList([]) -> { byId: {}, allIds: [] }",
+              "result": "empty list -> ids=0, keys=0",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say15",
+            "caption": "Trace normalizeJobList preserving order and updating records immutably.",
+            "left": {
+              "code": "Before update: norm.byId['j2'].status",
+              "result": "instant lookup j2 -> UI Engineer (INTERVIEWING)",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "{ ...norm.byId, j2: { ...norm.byId.j2, status: 'OFFER' } }",
+              "result": "after immutable update -> OFFER",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "Full-Stack Security & Data Integrity Audit: CSP, CORS, Rate Limiting & RLS",
-      "codeHash": "622b5de2fc638e3a16fe849abf87d833a856b107964b027b337d4d491bc8380a",
-      "spec": {
-        "template": "flow",
-        "title": "Defense in Depth Security Architecture",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "headers",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "sanitized",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "security",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "policies",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Automated security tests enforce zero trust access on commits.",
-            "values": {
-              "n1": {
-                "text": "headers"
-              },
-              "n2": {
-                "text": "sanitized"
-              },
-              "n3": {
-                "text": "security"
-              },
-              "n4": {
-                "text": "policies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Threat modeling framework mitigates spoofing and data tampering.",
-            "values": {
-              "n1": {
-                "text": "headers"
-              },
-              "n2": {
-                "text": "sanitized"
-              },
-              "n3": {
-                "text": "security"
-              },
-              "n4": {
-                "text": "policies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Content Security Policy with dynamic nonces blocks inline scripts.",
-            "values": {
-              "n1": {
-                "text": "headers"
-              },
-              "n2": {
-                "text": "sanitized"
-              },
-              "n3": {
-                "text": "security"
-              },
-              "n4": {
-                "text": "policies"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Row Level Security policies enforce strict candidate tenant isolation.",
-            "values": {
-              "n1": {
-                "text": "headers"
-              },
-              "n2": {
-                "text": "sanitized"
-              },
-              "n3": {
-                "text": "security"
-              },
-              "n4": {
-                "text": "policies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Defense in Depth Security Architecture",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "headers",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "sanitized",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "security",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "policies",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Automated security tests enforce zero trust access on commits.",
-            "values": {
-              "n1": {
-                "text": "headers"
-              },
-              "n2": {
-                "text": "sanitized"
-              },
-              "n3": {
-                "text": "security"
-              },
-              "n4": {
-                "text": "policies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Threat modeling framework mitigates spoofing and data tampering.",
-            "values": {
-              "n1": {
-                "text": "headers"
-              },
-              "n2": {
-                "text": "sanitized"
-              },
-              "n3": {
-                "text": "security"
-              },
-              "n4": {
-                "text": "policies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Content Security Policy with dynamic nonces blocks inline scripts.",
-            "values": {
-              "n1": {
-                "text": "headers"
-              },
-              "n2": {
-                "text": "sanitized"
-              },
-              "n3": {
-                "text": "security"
-              },
-              "n4": {
-                "text": "policies"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Row Level Security policies enforce strict candidate tenant isolation.",
-            "values": {
-              "n1": {
-                "text": "headers"
-              },
-              "n2": {
-                "text": "sanitized"
-              },
-              "n3": {
-                "text": "security"
-              },
-              "n4": {
-                "text": "policies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Performance Profiling & Core Web Vitals Optimization: LCP, INP, CLS & Bundles",
-      "codeHash": "a98dd60b02533b940c774917c305887d17ebcc437d45e94881f90032e64d1598",
+      "partIndex": 2,
+      "partTitle": "Pre-Launch Safety Check: Security Headers, Escaped Text & Ownership Guards",
+      "codeHash": "1b492034b8cea89430c4f4d9768299d6fbaab7a107397b5d77e9b761397a13d7",
       "spec": {
         "template": "boxes",
-        "title": "Core Web Vitals Threshold Budget",
+        "title": "Pre-Launch Defense-in-Depth: Strict CSP, Escaped HTML & Ownership",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "lcp",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "inp",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "cls",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "metrics",
-            "tappable": false
-          }
+          { "id": "headers", "label": "headers", "tappable": true },
+          { "id": "escapeHtml", "label": "escapeHtml", "tappable": true },
+          { "id": "canEditJob", "label": "canEditJob", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Build pipeline validates performance budgets before deployment.",
-            "values": {
-              "b1": {
-                "text": "lcp"
-              },
-              "b2": {
-                "text": "inp"
-              },
-              "b3": {
-                "text": "cls"
-              },
-              "b4": {
-                "text": "metrics"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "data"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Deterministic object schemas stabilize memory allocations in RAM.",
-            "values": {
-              "b1": {
-                "text": "lcp"
-              },
-              "b2": {
-                "text": "inp"
-              },
-              "b3": {
-                "text": "cls"
-              },
-              "b4": {
-                "text": "metrics"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Largest Contentful Paint measures perceived loading speed of cards.",
+            "caption": "Ship a strict Content-Security-Policy without unsafe-eval or framing.",
             "values": {
-              "b1": {
-                "text": "lcp"
-              },
-              "b2": {
-                "text": "inp"
-              },
-              "b3": {
-                "text": "cls"
-              },
-              "b4": {
-                "text": "metrics"
-              }
+              "headers": { "var": "headers", "line": 21 },
+              "escapeHtml": { "text": "DENY" },
+              "canEditJob": { "out": 1 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "headers": "ok", "escapeHtml": "data", "canEditJob": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Cumulative Layout Shift tracks visual element movements on render.",
+            "at": "say6",
+            "caption": "Escape raw HTML angle brackets so untrusted user text renders harmlessly.",
             "values": {
-              "b1": {
-                "text": "lcp"
-              },
-              "b2": {
-                "text": "inp"
-              },
-              "b3": {
-                "text": "cls"
-              },
-              "b4": {
-                "text": "metrics"
-              }
+              "headers": { "text": "nosniff" },
+              "escapeHtml": { "out": 2 },
+              "canEditJob": { "text": "ALLOW" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
+            "tones": { "headers": "ok", "escapeHtml": "ok", "canEditJob": "data" }
+          },
+          {
+            "at": "say8",
+            "caption": "Verify record ownership on the server so another user receives forbidden.",
+            "values": {
+              "headers": { "out": 3 },
+              "escapeHtml": { "text": "u2" },
+              "canEditJob": { "out": 4 }
             },
-            "arrows": []
+            "tones": { "headers": "ok", "escapeHtml": "error", "canEditJob": "error" }
+          },
+          {
+            "at": "say10",
+            "caption": "Trace strict headers, escaped script tags, and ownership access guards.",
+            "values": {
+              "headers": { "out": 1 },
+              "escapeHtml": { "out": 2 },
+              "canEditJob": { "out": 4 }
+            },
+            "tones": { "headers": "ok", "escapeHtml": "ok", "canEditJob": "error" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Core Web Vitals Threshold Budget",
+        "title": "Pre-Launch Defense-in-Depth: Strict CSP, Escaped HTML & Ownership",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "lcp",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "inp",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "cls",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "metrics",
-            "tappable": false
-          }
+          { "id": "headers", "label": "headers", "tappable": true },
+          { "id": "escapeHtml", "label": "escapeHtml", "tappable": true },
+          { "id": "canEditJob", "label": "canEditJob", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Build pipeline validates performance budgets before deployment.",
-            "values": {
-              "b1": {
-                "text": "lcp"
-              },
-              "b2": {
-                "text": "inp"
-              },
-              "b3": {
-                "text": "cls"
-              },
-              "b4": {
-                "text": "metrics"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "data"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Deterministic object schemas stabilize memory allocations in RAM.",
-            "values": {
-              "b1": {
-                "text": "lcp"
-              },
-              "b2": {
-                "text": "inp"
-              },
-              "b3": {
-                "text": "cls"
-              },
-              "b4": {
-                "text": "metrics"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Largest Contentful Paint measures perceived loading speed of cards.",
+            "caption": "Ship a strict Content-Security-Policy without unsafe-eval or framing.",
             "values": {
-              "b1": {
-                "text": "lcp"
-              },
-              "b2": {
-                "text": "inp"
-              },
-              "b3": {
-                "text": "cls"
-              },
-              "b4": {
-                "text": "metrics"
-              }
+              "headers": "default-src 'self'; script-src 'self'; frame-ancestors 'none'",
+              "escapeHtml": "X-Frame-Options: DENY blocks clickjacking",
+              "canEditJob": "CSP safe (no unsafe-eval)? true"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "headers": "ok", "escapeHtml": "data", "canEditJob": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Cumulative Layout Shift tracks visual element movements on render.",
+            "at": "say6",
+            "caption": "Escape raw HTML angle brackets so untrusted user text renders harmlessly.",
             "values": {
-              "b1": {
-                "text": "lcp"
-              },
-              "b2": {
-                "text": "inp"
-              },
-              "b3": {
-                "text": "cls"
-              },
-              "b4": {
-                "text": "metrics"
-              }
+              "headers": "X-Content-Type-Options: nosniff enabled",
+              "escapeHtml": "escaped input -> &lt;script&gt;hi&lt;/script&gt;",
+              "canEditJob": "Neutralized text can never execute as script"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
+            "tones": { "headers": "ok", "escapeHtml": "ok", "canEditJob": "data" }
+          },
+          {
+            "at": "say8",
+            "caption": "Verify record ownership on the server so another user receives forbidden.",
+            "values": {
+              "headers": "owner Maya -> ALLOW (u1 === u1)",
+              "escapeHtml": "Sam (u2) tries editing Maya's job (u1)",
+              "canEditJob": "other user Sam -> FORBIDDEN_403"
             },
-            "arrows": []
+            "tones": { "headers": "ok", "escapeHtml": "error", "canEditJob": "error" }
+          },
+          {
+            "at": "say10",
+            "caption": "Trace strict headers, escaped script tags, and ownership access guards.",
+            "values": {
+              "headers": "CSP safe (no unsafe-eval)? true",
+              "escapeHtml": "escaped input -> &lt;script&gt;hi&lt;/script&gt;",
+              "canEditJob": "other user Sam -> FORBIDDEN_403"
+            },
+            "tones": { "headers": "ok", "escapeHtml": "ok", "canEditJob": "error" }
           }
         ]
       }
     },
     {
-      "partTitle": "Production Deployment Gate: CI/CD Pipeline Verification, Monitoring & Month 1 Defense",
-      "codeHash": "469d260049665959748a723d10ca0b0caaf5ad351af54d42b7f33ab5ab9c595d",
+      "partIndex": 3,
+      "partTitle": "Making PinIT Feel Fast: Core Web Vitals (LCP, INP & CLS) Made Simple",
+      "codeHash": "517b73a417f2516bcab5a77ab987ad5ebd668e655c504d1d02fcd17acddf4778",
+      "spec": {
+        "template": "compare",
+        "title": "Un-Tuned Slow Page vs Tuned PinIT Core Web Vitals (LCP, INP, CLS)",
+        "leftLabel": "Un-Tuned Page",
+        "rightLabel": "Tuned PinIT Budget",
+        "steps": [
+          {
+            "at": "say5",
+            "caption": "Measure how quickly the largest visible content finishes painting for LCP.",
+            "left": {
+              "code": "lcpMs: 3400 (> 2500ms budget)",
+              "result": { "var": "slow", "line": 13 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "SSG/SSR + Server Components -> lcpMs: 1400",
+              "result": { "var": "tuned", "line": 12 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Keep button clicks and typing snappy by lowering interaction delay for INP.",
+            "left": {
+              "code": "inpMs: 260 (sluggish clicks > 200ms)",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "React.lazy + optimistic UI -> inpMs: 90",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say14",
+            "caption": "Reserve explicit image width and height so page cards never jump around.",
+            "left": {
+              "code": "Un-sized logo -> cls: 0.25 (layout jump!)",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "<img width={40} height={40} /> -> cls: 0.04",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say16",
+            "caption": "Trace evaluateWebVitals passing tuned dashboards and flagging slow pages.",
+            "left": {
+              "code": "evaluateWebVitals({ lcpMs: 3400, inpMs: 260, cls: 0.25 })",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "evaluateWebVitals({ lcpMs: 1400, inpMs: 90, cls: 0.04 })",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "compare",
+        "title": "Un-Tuned Slow Page vs Tuned PinIT Core Web Vitals (LCP, INP, CLS)",
+        "leftLabel": "Un-Tuned Page",
+        "rightLabel": "Tuned PinIT Budget",
+        "steps": [
+          {
+            "at": "say5",
+            "caption": "Measure how quickly the largest visible content finishes painting for LCP.",
+            "left": {
+              "code": "lcpMs: 3400 (> 2500ms budget)",
+              "result": "Users wait over 3 seconds staring at blank UI",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "SSG/SSR + Server Components -> lcpMs: 1400",
+              "result": "Fast 1.4s main paint well under 2500ms!",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Keep button clicks and typing snappy by lowering interaction delay for INP.",
+            "left": {
+              "code": "inpMs: 260 (sluggish clicks > 200ms)",
+              "result": "un-tuned page -> FAIL: fix LCP, INP, CLS (ok=false)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "React.lazy + optimistic UI -> inpMs: 90",
+              "result": "PinIT tuned -> PASS: 3/3 vitals within budget (ok=true)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say14",
+            "caption": "Reserve explicit image width and height so page cards never jump around.",
+            "left": {
+              "code": "Un-sized logo -> cls: 0.25 (layout jump!)",
+              "result": "un-tuned page -> FAIL: fix LCP, INP, CLS (ok=false)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "<img width={40} height={40} /> -> cls: 0.04",
+              "result": "exact thresholds -> PASS: 3/3 vitals within budget (ok=true)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say16",
+            "caption": "Trace evaluateWebVitals passing tuned dashboards and flagging slow pages.",
+            "left": {
+              "code": "evaluateWebVitals({ lcpMs: 3400, inpMs: 260, cls: 0.25 })",
+              "result": "un-tuned page -> FAIL: fix LCP, INP, CLS (ok=false)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "evaluateWebVitals({ lcpMs: 1400, inpMs: 90, cls: 0.04 })",
+              "result": "PinIT tuned -> PASS: 3/3 vitals within budget (ok=true)",
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Your Launch Checklist: evaluateDeploymentGate() & Month 1 Graduation",
+      "codeHash": "6e8741ac04aed45df605a0926e163c5399fb144e13fb3c2852a51095c44dd8c7",
       "spec": {
         "template": "flow",
-        "title": "Production Deployment Gate Pipeline",
+        "title": "Month 1 Deployment Gate: 5 Strict Boolean Checks -> Launch Approval",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "checklist",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "verification",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "deployment",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "production",
-            "tappable": false
-          }
+          { "id": "keys", "label": "keys", "tappable": true },
+          { "id": "passed", "label": "passed", "tappable": true },
+          { "id": "evaluateDeploymentGate", "label": "evaluateDeploymentGate", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Canary traffic routing directs five percent of traffic safely.",
-            "values": {
-              "n1": {
-                "text": "checklist"
-              },
-              "n2": {
-                "text": "verification"
-              },
-              "n3": {
-                "text": "deployment"
-              },
-              "n4": {
-                "text": "production"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Standalone output shrinks deployment container images drastically.",
-            "values": {
-              "n1": {
-                "text": "checklist"
-              },
-              "n2": {
-                "text": "verification"
-              },
-              "n3": {
-                "text": "deployment"
-              },
-              "n4": {
-                "text": "production"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Deployment gate pipeline validates automated verification criteria.",
+            "caption": "Require all five mandatory boolean launch checks before deploying live.",
             "values": {
-              "n1": {
-                "text": "checklist"
-              },
-              "n2": {
-                "text": "verification"
-              },
-              "n3": {
-                "text": "deployment"
-              },
-              "n4": {
-                "text": "production"
-              }
+              "keys": { "var": "keys", "line": 2 },
+              "passed": { "text": "5" },
+              "evaluateDeploymentGate": { "out": 1 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "keys": "data", "passed": "ok", "evaluateDeploymentGate": "ok" },
+            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
           },
           {
-            "at": "say4",
-            "caption": "Automated test suites and migrations pass before blue-green release.",
+            "at": "say11",
+            "caption": "Check strict boolean equality so truthy strings cannot sneak past the gate.",
             "values": {
-              "n1": {
-                "text": "checklist"
-              },
-              "n2": {
-                "text": "verification"
-              },
-              "n3": {
-                "text": "deployment"
-              },
-              "n4": {
-                "text": "production"
-              }
+              "keys": { "text": "yes" },
+              "passed": { "text": "4" },
+              "evaluateDeploymentGate": { "out": 3 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
+            "tones": { "keys": "error", "passed": "error", "evaluateDeploymentGate": "error" },
+            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+          },
+          {
+            "at": "say13",
+            "caption": "Approve deployment only when every required check passes for a full score.",
+            "values": {
+              "keys": { "text": "databaseMigrationsApplied" },
+              "passed": { "out": 2 },
+              "evaluateDeploymentGate": { "out": 1 }
             },
-            "arrows": []
+            "tones": { "keys": "data", "passed": "error", "evaluateDeploymentGate": "ok" },
+            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Trace ready checklists, missing migrations, sneaky strings, and null input.",
+            "values": {
+              "keys": { "out": 1 },
+              "passed": { "out": 2 },
+              "evaluateDeploymentGate": { "out": 4 }
+            },
+            "tones": { "keys": "ok", "passed": "error", "evaluateDeploymentGate": "error" },
+            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Production Deployment Gate Pipeline",
+        "title": "Month 1 Deployment Gate: 5 Strict Boolean Checks -> Launch Approval",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "checklist",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "verification",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "deployment",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "production",
-            "tappable": false
-          }
+          { "id": "keys", "label": "keys", "tappable": true },
+          { "id": "passed", "label": "passed", "tappable": true },
+          { "id": "evaluateDeploymentGate", "label": "evaluateDeploymentGate", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Canary traffic routing directs five percent of traffic safely.",
-            "values": {
-              "n1": {
-                "text": "checklist"
-              },
-              "n2": {
-                "text": "verification"
-              },
-              "n3": {
-                "text": "deployment"
-              },
-              "n4": {
-                "text": "production"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Standalone output shrinks deployment container images drastically.",
-            "values": {
-              "n1": {
-                "text": "checklist"
-              },
-              "n2": {
-                "text": "verification"
-              },
-              "n3": {
-                "text": "deployment"
-              },
-              "n4": {
-                "text": "production"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Deployment gate pipeline validates automated verification criteria.",
+            "caption": "Require all five mandatory boolean launch checks before deploying live.",
             "values": {
-              "n1": {
-                "text": "checklist"
-              },
-              "n2": {
-                "text": "verification"
-              },
-              "n3": {
-                "text": "deployment"
-              },
-              "n4": {
-                "text": "production"
-              }
+              "keys": "TS, Tests, Security, Web Vitals, DB Migrations",
+              "passed": "5 / 5 strictly === true",
+              "evaluateDeploymentGate": "5/5 ready -> approved=true, score=100"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "keys": "data", "passed": "ok", "evaluateDeploymentGate": "ok" },
+            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
           },
           {
-            "at": "say4",
-            "caption": "Automated test suites and migrations pass before blue-green release.",
+            "at": "say11",
+            "caption": "Check strict boolean equality so truthy strings cannot sneak past the gate.",
             "values": {
-              "n1": {
-                "text": "checklist"
-              },
-              "n2": {
-                "text": "verification"
-              },
-              "n3": {
-                "text": "deployment"
-              },
-              "n4": {
-                "text": "production"
-              }
+              "keys": "typescriptCompiled: 'yes' (rejected!)",
+              "passed": "4 / 5 true -> blocks accidental launch",
+              "evaluateDeploymentGate": "sneaky string -> approved=false, score=80"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
+            "tones": { "keys": "error", "passed": "error", "evaluateDeploymentGate": "error" },
+            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+          },
+          {
+            "at": "say13",
+            "caption": "Approve deployment only when every required check passes for a full score.",
+            "values": {
+              "keys": "Missing DB migration keeps plane at gate",
+              "passed": "4/5 missing db -> approved=false, score=80",
+              "evaluateDeploymentGate": "5/5 ready -> approved=true, score=100"
             },
-            "arrows": []
+            "tones": { "keys": "data", "passed": "error", "evaluateDeploymentGate": "ok" },
+            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Trace ready checklists, missing migrations, sneaky strings, and null input.",
+            "values": {
+              "keys": "5/5 ready -> approved=true, score=100",
+              "passed": "4/5 missing db -> approved=false, score=80",
+              "evaluateDeploymentGate": "null input -> approved=false, score=0"
+            },
+            "tones": { "keys": "ok", "passed": "error", "evaluateDeploymentGate": "error" },
+            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
           }
         ]
       }

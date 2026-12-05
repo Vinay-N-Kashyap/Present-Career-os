@@ -1,683 +1,603 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 60,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "Architecture Synthesis: Autonomous Trading Desk & Edge Streaming Topology",
-      "codeHash": "0c84e4273ac2e5a3e3352493cfaf4b933d69291ef1c2654cf479080bd8bc7582",
+      "partTitle": "Full 60-Day System Synthesis: Uniting Month 1 Foundations & Month 2 Architecture",
+      "codeHash": "fa7b8e6464570c2c041f10888e5fd3b58d8b244290a3d7beb2b5909b58c0a441",
       "spec": {
-        "template": "boxes",
-        "title": "HyperGrid Platform Subsystem Topology Synthesis",
-        "boxes": [
-          {
-            "id": "ingress",
-            "label": "Edge Ingress",
-            "text": "HTTP/3-QUIC Ingress Protocol",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "engine",
-            "label": "Trading Engine",
-            "text": "Circular Ring Buffer Mode",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sdui",
-            "label": "SDUI Registry",
-            "text": "Polymorphic Component Schema",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "resilience",
-            "label": "Multi-Region",
-            "text": "Automated Failover Cluster",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "HyperGrid Month 1 + Month 2 Synthesis Gate",
+        "leftLabel": "Nominal Synthesis",
+        "rightLabel": "Missing COEP Block",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "ingress"
-            ],
-            "caption": "HyperGrid engineers real-time streaming platforms with zero layout shift."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "ingress",
-              "engine"
-            ],
-            "caption": "Edge ingress terminates secure connections and streams static shells."
+            "caption": "Month-one immutable state and normalized entities pair with new layers.",
+            "left": {
+              "code": "month1Core: normalizedOk",
+              "result": { "text": "recordMap" },
+              "tone": "ok",
+              "checks": ["Immutable state"]
+            },
+            "right": {
+              "code": "unvalidated flags",
+              "result": { "text": "DEGRADED_BLOCK" },
+              "tone": "error",
+              "checks": ["Caught before deploy"]
+            }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "engine",
-              "sdui"
-            ],
-            "caption": "Circular buffer trading engines coordinate high-frequency ticker updates."
+            "at": "say5",
+            "caption": "Worker telemetry requires cross-origin isolation and frame budgets under limit.",
+            "left": {
+              "code": "coepEnabled: true, frameCommitMs: 6.4",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Safe 60 FPS"]
+            },
+            "right": {
+              "code": "coepEnabled: false",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["Blocked telemetry"]
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "The topology validator catches missing isolation headers dynamically.",
+            "left": {
+              "code": "synthesizeHyperGridTopology(nominal)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["healthy=4/4"]
+            },
+            "right": {
+              "code": "synthesizeHyperGridTopology(badCoep)",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["failed=telemetryEngine"]
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Healthy checks advance to canary while missing isolation blocks deploy.",
+            "left": {
+              "code": "READY_FOR_CANARY",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["All 4 layers green"]
+            },
+            "right": {
+              "code": "DEGRADED_BLOCK",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["Deploy blocked"]
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "HyperGrid Platform Subsystem Topology Synthesis",
-        "boxes": [
-          {
-            "id": "ingress",
-            "label": "Edge Ingress",
-            "text": "HTTP/3-QUIC Ingress Protocol",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "engine",
-            "label": "Trading Engine",
-            "text": "Circular Ring Buffer Mode",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sdui",
-            "label": "SDUI Registry",
-            "text": "Polymorphic Component Schema",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "resilience",
-            "label": "Multi-Region",
-            "text": "Automated Failover Cluster",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "HyperGrid Month 1 + Month 2 Synthesis Gate",
+        "leftLabel": "Nominal Synthesis",
+        "rightLabel": "Missing COEP Block",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "ingress"
-            ],
-            "caption": "HyperGrid engineers real-time streaming platforms with zero layout shift."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "ingress",
-              "engine"
-            ],
-            "caption": "Edge ingress terminates secure connections and streams static shells."
+            "caption": "Month-one immutable state and normalized entities pair with new layers.",
+            "left": {
+              "code": "month1Core: normalizedOk",
+              "result": "recordMap",
+              "tone": "ok",
+              "checks": ["Immutable state"]
+            },
+            "right": {
+              "code": "unvalidated flags",
+              "result": "DEGRADED_BLOCK",
+              "tone": "error",
+              "checks": ["Caught before deploy"]
+            }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "engine",
-              "sdui"
-            ],
-            "caption": "Circular buffer trading engines coordinate high-frequency ticker updates."
+            "at": "say5",
+            "caption": "Worker telemetry requires cross-origin isolation and frame budgets under limit.",
+            "left": {
+              "code": "coepEnabled: true, frameCommitMs: 6.4",
+              "result": "Nominal -> status=READY_FOR_CANARY | healthy=4/4",
+              "tone": "ok",
+              "checks": ["Safe 60 FPS"]
+            },
+            "right": {
+              "code": "coepEnabled: false",
+              "result": "BadCoep -> status=DEGRADED_BLOCK | healthy=3/4 | failed=telemetryEngine",
+              "tone": "error",
+              "checks": ["Blocked telemetry"]
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "The topology validator catches missing isolation headers dynamically.",
+            "left": {
+              "code": "synthesizeHyperGridTopology(nominal)",
+              "result": "Nominal -> status=READY_FOR_CANARY | healthy=4/4",
+              "tone": "ok",
+              "checks": ["healthy=4/4"]
+            },
+            "right": {
+              "code": "synthesizeHyperGridTopology(badCoep)",
+              "result": "BadCoep -> status=DEGRADED_BLOCK | healthy=3/4 | failed=telemetryEngine",
+              "tone": "error",
+              "checks": ["failed=telemetryEngine"]
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Healthy checks advance to canary while missing isolation blocks deploy.",
+            "left": {
+              "code": "READY_FOR_CANARY",
+              "result": "Nominal -> status=READY_FOR_CANARY | healthy=4/4",
+              "tone": "ok",
+              "checks": ["All 4 layers green"]
+            },
+            "right": {
+              "code": "DEGRADED_BLOCK",
+              "result": "BadCoep -> status=DEGRADED_BLOCK | healthy=3/4 | failed=telemetryEngine",
+              "tone": "error",
+              "checks": ["Deploy blocked"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Zero-Downtime Blue/Green Edge Traffic Migration & Canary Ingress",
-      "codeHash": "179a90fb7877628aab257d4541b8c57521baa222ae43ca2d54474919e6c8475f",
+      "partTitle": "Blue/Green Canary Rollout, 99.99% Threshold & Real Aborted Rollback",
+      "codeHash": "e5db17fe6ede36e30dd34c6d0510448d525108eb0942e4cc94727464d4f8a416",
       "spec": {
         "template": "flow",
-        "title": "Canary Ingress Traffic Migration Pipeline",
+        "title": "Blue/Green Canary Traffic & Rollback Flow",
         "nodes": [
-          {
-            "id": "base",
-            "label": "Baseline",
-            "text": "Blue Primary Active",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "canary",
-            "label": "Canary Phase",
-            "text": "Ten Percent Green",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "split",
-            "label": "Split Phase",
-            "text": "Fifty Fifty Split",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "cutover",
-            "label": "Full Cutover",
-            "text": "Green Primary Active",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "base",
-            "to": "canary",
-            "label": "Canary Shift"
-          },
-          {
-            "from": "canary",
-            "to": "split",
-            "label": "Scale Traffic"
-          },
-          {
-            "from": "split",
-            "to": "cutover",
-            "label": "Complete Cutover"
-          }
+          { "id": "rps", "label": "totalRps", "tappable": true },
+          { "id": "ratio", "label": "trafficRatio", "tappable": true },
+          { "id": "health", "label": "canaryHealthy", "tappable": true },
+          { "id": "status", "label": "finalGreenPct", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "base",
-              "canary"
-            ],
-            "caption": "Canary traffic migration progresses through four disciplined phases."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "canary",
-              "split"
-            ],
-            "caption": "Automated monitoring agents inspect operational metrics at the edge."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "split",
-              "cutover"
-            ],
-            "caption": "Edge routers shift traffic back to stable blue clusters upon failure."
+            "caption": "The rollout splits incoming traffic dynamically using traffic ratios.",
+            "values": {
+              "rps": { "text": "totalRps" },
+              "ratio": { "text": "greenRps" },
+              "health": { "text": "canarySuccessRate" },
+              "status": { "text": "PROMOTED_GREEN_100" }
+            },
+            "tones": { "rps": "data", "ratio": "ok", "health": "idle", "status": "idle" },
+            "arrows": [["rps", "ratio"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Canary gating checks good interaction budgets before full promotion.",
+            "values": {
+              "rps": { "text": "10,000" },
+              "ratio": { "text": "blueRps" },
+              "health": { "text": "inpP75Ms" },
+              "status": { "out": 1 }
+            },
+            "tones": { "rps": "ok", "ratio": "ok", "health": "ok", "status": "ok" },
+            "arrows": [["ratio", "health"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Healthy canaries promote cleanly while failing builds roll back immediately.",
+            "values": {
+              "rps": { "text": "executeBlueGreenMigration" },
+              "ratio": { "out": 1 },
+              "health": { "text": "ABORTED_ROLLBACK_BLUE_100" },
+              "status": { "out": 2 }
+            },
+            "tones": { "rps": "ok", "ratio": "ok", "health": "error", "status": "error" },
+            "arrows": [["health", "status"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Both traffic outputs confirm immediate rollback down to zero green allocation.",
+            "values": {
+              "rps": { "out": 1 },
+              "ratio": { "out": 1 },
+              "health": { "out": 2 },
+              "status": { "out": 2 }
+            },
+            "tones": { "rps": "ok", "ratio": "ok", "health": "error", "status": "error" },
+            "arrows": [["health", "status"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Canary Ingress Traffic Migration Pipeline",
+        "title": "Blue/Green Canary Traffic & Rollback Flow",
         "nodes": [
-          {
-            "id": "base",
-            "label": "Baseline",
-            "text": "Blue Primary Active",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "canary",
-            "label": "Canary Phase",
-            "text": "Ten Percent Green",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "split",
-            "label": "Split Phase",
-            "text": "Fifty Fifty Split",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "cutover",
-            "label": "Full Cutover",
-            "text": "Green Primary Active",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "base",
-            "to": "canary",
-            "label": "Canary Shift"
-          },
-          {
-            "from": "canary",
-            "to": "split",
-            "label": "Scale Traffic"
-          },
-          {
-            "from": "split",
-            "to": "cutover",
-            "label": "Complete Cutover"
-          }
+          { "id": "rps", "label": "totalRps", "tappable": true },
+          { "id": "ratio", "label": "trafficRatio", "tappable": true },
+          { "id": "health", "label": "canaryHealthy", "tappable": true },
+          { "id": "status", "label": "finalGreenPct", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "base",
-              "canary"
-            ],
-            "caption": "Canary traffic migration progresses through four disciplined phases."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "canary",
-              "split"
-            ],
-            "caption": "Automated monitoring agents inspect operational metrics at the edge."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "split",
-              "cutover"
-            ],
-            "caption": "Edge routers shift traffic back to stable blue clusters upon failure."
+            "caption": "The rollout splits incoming traffic dynamically using traffic ratios.",
+            "values": {
+              "rps": "totalRps",
+              "ratio": "greenRps",
+              "health": "canarySuccessRate",
+              "status": "PROMOTED_GREEN_100"
+            },
+            "tones": { "rps": "data", "ratio": "ok", "health": "idle", "status": "idle" },
+            "arrows": [["rps", "ratio"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Canary gating checks good interaction budgets before full promotion.",
+            "values": {
+              "rps": "10,000",
+              "ratio": "blueRps",
+              "health": "inpP75Ms",
+              "status": "Healthy -> PROMOTED_GREEN_100 | split=9000/1000 | finalGreen=100%"
+            },
+            "tones": { "rps": "ok", "ratio": "ok", "health": "ok", "status": "ok" },
+            "arrows": [["ratio", "health"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Healthy canaries promote cleanly while failing builds roll back immediately.",
+            "values": {
+              "rps": "executeBlueGreenMigration",
+              "ratio": "Healthy -> PROMOTED_GREEN_100 | split=9000/1000 | finalGreen=100%",
+              "health": "ABORTED_ROLLBACK_BLUE_100",
+              "status": "Failing -> ABORTED_ROLLBACK_BLUE_100 | phases=CANARY_10->ROLLBACK_BLUE_100 | finalGreen=0%"
+            },
+            "tones": { "rps": "ok", "ratio": "ok", "health": "error", "status": "error" },
+            "arrows": [["health", "status"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Both traffic outputs confirm immediate rollback down to zero green allocation.",
+            "values": {
+              "rps": "Healthy -> PROMOTED_GREEN_100 | split=9000/1000 | finalGreen=100%",
+              "ratio": "Healthy -> PROMOTED_GREEN_100 | split=9000/1000 | finalGreen=100%",
+              "health": "Failing -> ABORTED_ROLLBACK_BLUE_100 | phases=CANARY_10->ROLLBACK_BLUE_100 | finalGreen=0%",
+              "status": "Failing -> ABORTED_ROLLBACK_BLUE_100 | phases=CANARY_10->ROLLBACK_BLUE_100 | finalGreen=0%"
+            },
+            "tones": { "rps": "ok", "ratio": "ok", "health": "error", "status": "error" },
+            "arrows": [["health", "status"]]
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Automated SLA Verification & 10-Vector Production Gate",
-      "codeHash": "96e136b72cc892445df26be2201a5cabc5c698a2e870adb5b9720c58a1424b3e",
+      "partTitle": "Event Loop Honesty, 10-Vector Production SLA & Building scoreSlaVectors()",
+      "codeHash": "b3f659784fb72c6bbe5d76e3ab4f3bdde00d3114d4b72a086dd78603356d8ce2",
       "spec": {
-        "template": "states",
-        "title": "Ten-Vector Production SLA Quality Gate",
-        "states": [
-          {
-            "id": "ttfb",
-            "label": "Shell TTFB",
-            "text": "Sub-25ms Edge Cache",
-            "tone": "ok"
-          },
-          {
-            "id": "cls",
-            "label": "Zero CLS",
-            "text": "Mathematical Zero Shift",
-            "tone": "ok"
-          },
-          {
-            "id": "fps",
-            "label": "Ticker FPS",
-            "text": "High Frame Rate Stream",
-            "tone": "ok"
-          },
-          {
-            "id": "leak",
-            "label": "Zero Leak",
-            "text": "Clean Heap Snapshots",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "ttfb",
-            "to": "cls",
-            "label": "Hydrate Shell"
-          },
-          {
-            "from": "cls",
-            "to": "fps",
-            "label": "Animate Ticker"
-          },
-          {
-            "from": "fps",
-            "to": "leak",
-            "label": "Recycle Memory"
-          }
+        "template": "boxes",
+        "title": "10-Vector SLA Scorecard & Event Loop",
+        "boxes": [
+          { "id": "yield", "label": "frameCommitMs", "tappable": true },
+          { "id": "vectors", "label": "tenVectors", "tappable": true },
+          { "id": "score", "label": "scoreSlaVectors", "tappable": true },
+          { "id": "empty", "label": "isCertified", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "ttfb"
-            ],
-            "caption": "Automated audit engines validate platforms against ten rigorous vectors."
+            "caption": "Yielding via macrotasks keeps frames fast without blocking painting.",
+            "values": {
+              "yield": { "text": "scheduler.yield()" },
+              "vectors": { "text": "tenVectors" },
+              "score": { "text": "scoreSlaVectors" },
+              "empty": { "text": "isCertified" }
+            },
+            "tones": { "yield": "ok", "vectors": "data", "score": "idle", "empty": "idle" }
           },
           {
-            "at": "say3",
-            "highlight": [
-              "cls",
-              "fps"
-            ],
-            "caption": "High-frequency trading tickers maintain smooth frame animation rates."
+            "at": "say5",
+            "caption": "Guarding empty inputs prevents division errors from falsely returning ready.",
+            "values": {
+              "yield": { "text": "frameCommitMs" },
+              "vectors": { "text": "resultsArray" },
+              "score": { "out": 2 },
+              "empty": { "out": 2 }
+            },
+            "tones": { "yield": "ok", "vectors": "ok", "score": "error", "empty": "error" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "fps",
-              "leak"
-            ],
-            "caption": "Long-running browser heap snapshots confirm zero memory leak retention."
+            "at": "say8",
+            "caption": "Full vector scores certify completely while failures stay uncertified.",
+            "values": {
+              "yield": { "out": 1 },
+              "vectors": { "out": 1 },
+              "score": { "out": 1 },
+              "empty": { "out": 2 }
+            },
+            "tones": { "yield": "ok", "vectors": "ok", "score": "ok", "empty": "data" }
+          },
+          {
+            "at": "say10",
+            "caption": "Printed scores confirm empty-list checks alongside clean rounding.",
+            "values": {
+              "yield": { "out": 1 },
+              "vectors": { "out": 1 },
+              "score": { "out": 2 },
+              "empty": { "out": 2 }
+            },
+            "tones": { "yield": "ok", "vectors": "ok", "score": "ok", "empty": "error" }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Ten-Vector Production SLA Quality Gate",
-        "states": [
-          {
-            "id": "ttfb",
-            "label": "Shell TTFB",
-            "text": "Sub-25ms Edge Cache",
-            "tone": "ok"
-          },
-          {
-            "id": "cls",
-            "label": "Zero CLS",
-            "text": "Mathematical Zero Shift",
-            "tone": "ok"
-          },
-          {
-            "id": "fps",
-            "label": "Ticker FPS",
-            "text": "High Frame Rate Stream",
-            "tone": "ok"
-          },
-          {
-            "id": "leak",
-            "label": "Zero Leak",
-            "text": "Clean Heap Snapshots",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "ttfb",
-            "to": "cls",
-            "label": "Hydrate Shell"
-          },
-          {
-            "from": "cls",
-            "to": "fps",
-            "label": "Animate Ticker"
-          },
-          {
-            "from": "fps",
-            "to": "leak",
-            "label": "Recycle Memory"
-          }
+        "template": "boxes",
+        "title": "10-Vector SLA Scorecard & Event Loop",
+        "boxes": [
+          { "id": "yield", "label": "frameCommitMs", "tappable": true },
+          { "id": "vectors", "label": "tenVectors", "tappable": true },
+          { "id": "score", "label": "scoreSlaVectors", "tappable": true },
+          { "id": "empty", "label": "isCertified", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "ttfb"
-            ],
-            "caption": "Automated audit engines validate platforms against ten rigorous vectors."
+            "caption": "Yielding via macrotasks keeps frames fast without blocking painting.",
+            "values": {
+              "yield": "scheduler.yield()",
+              "vectors": "tenVectors",
+              "score": "scoreSlaVectors",
+              "empty": "isCertified"
+            },
+            "tones": { "yield": "ok", "vectors": "data", "score": "idle", "empty": "idle" }
           },
           {
-            "at": "say3",
-            "highlight": [
-              "cls",
-              "fps"
-            ],
-            "caption": "High-frequency trading tickers maintain smooth frame animation rates."
+            "at": "say5",
+            "caption": "Guarding empty inputs prevents division errors from falsely returning ready.",
+            "values": {
+              "yield": "frameCommitMs",
+              "vectors": "resultsArray",
+              "score": "Edges  -> half4=50% | emptyScore=0 | emptyCert=false",
+              "empty": "Edges  -> half4=50% | emptyScore=0 | emptyCert=false"
+            },
+            "tones": { "yield": "ok", "vectors": "ok", "score": "error", "empty": "error" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "fps",
-              "leak"
-            ],
-            "caption": "Long-running browser heap snapshots confirm zero memory leak retention."
+            "at": "say8",
+            "caption": "Full vector scores certify completely while failures stay uncertified.",
+            "values": {
+              "yield": "Full10 -> score=100% | cert=true | dropOne=90%(false)",
+              "vectors": "Full10 -> score=100% | cert=true | dropOne=90%(false)",
+              "score": "Full10 -> score=100% | cert=true | dropOne=90%(false)",
+              "empty": "Edges  -> half4=50% | emptyScore=0 | emptyCert=false"
+            },
+            "tones": { "yield": "ok", "vectors": "ok", "score": "ok", "empty": "data" }
+          },
+          {
+            "at": "say10",
+            "caption": "Printed scores confirm empty-list checks alongside clean rounding.",
+            "values": {
+              "yield": "Full10 -> score=100% | cert=true | dropOne=90%(false)",
+              "vectors": "Full10 -> score=100% | cert=true | dropOne=90%(false)",
+              "score": "Edges  -> half4=50% | emptyScore=0 | emptyCert=false",
+              "empty": "Edges  -> half4=50% | emptyScore=0 | emptyCert=false"
+            },
+            "tones": { "yield": "ok", "vectors": "ok", "score": "ok", "empty": "error" }
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Production Chaos Engineering, Telemetry Auditing & Auto-Recovery",
-      "codeHash": "135fb4cab15b8e36e2bca92984596d6fd87716269544413b708cf01a0b41e91c",
+      "partTitle": "Chaos Engineering Failover, Circuit Breaker Recovery & Idempotency Keys",
+      "codeHash": "66f9299a232bee13ea4a73f05ca22fb3891aeccff384187dd8584252326030bf",
       "spec": {
         "template": "states",
-        "title": "Production Chaos Injection & Automated Recovery",
+        "title": "Idempotent Chaos Failover State Machine",
         "states": [
-          {
-            "id": "inject",
-            "label": "Fault Inject",
-            "text": "Simulate Primary Outage",
-            "tone": "error"
-          },
-          {
-            "id": "detect",
-            "label": "Health Detect",
-            "text": "HTTP 503 Status Code",
-            "tone": "error"
-          },
-          {
-            "id": "failover",
-            "label": "Edge Failover",
-            "text": "Sub-50ms Region Switch",
-            "tone": "ok"
-          },
-          {
-            "id": "audit",
-            "label": "Audit Trail",
-            "text": "Immutable Recovery Log",
-            "tone": "data"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "inject",
-            "to": "detect",
-            "label": "Outage Tripped"
-          },
-          {
-            "from": "detect",
-            "to": "failover",
-            "label": "Circuit Open"
-          },
-          {
-            "from": "failover",
-            "to": "audit",
-            "label": "Log Telemetry"
-          }
+          { "id": "open", "label": "CIRCUIT_OPEN_SWITCHED" },
+          { "id": "cached", "label": "DEDUPLICATED_CACHED" },
+          { "id": "breach", "label": "SLA_SWITCH_BREACH" }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "inject",
-              "detect"
-            ],
-            "caption": "Edge monitoring nodes detect origin failure bursts during chaos trials."
+            "caption": "Local switches meet strict millisecond budgets and block slow delays.",
+            "currentState": "open",
+            "transition": { "from": "open", "to": "open", "label": { "out": 1 } },
+            "tone": "ok"
           },
           {
             "at": "say3",
-            "highlight": [
-              "detect",
-              "failover"
-            ],
-            "caption": "Circuit breakers redirect global incoming traffic to failover clusters."
+            "caption": "Unique confirmation keys deduplicate retries cleanly across drops.",
+            "currentState": "cached",
+            "transition": { "from": "open", "to": "cached", "label": { "out": 2 } },
+            "tone": "ok"
           },
           {
-            "at": "say4",
-            "highlight": [
-              "failover",
-              "audit"
-            ],
-            "caption": "Telemetry pipelines record distributed traces to pinpoint bottlenecks."
+            "at": "say6",
+            "caption": "Fast switches commit cleanly while excessive latency fails the gate check.",
+            "currentState": "breach",
+            "transition": { "from": "open", "to": "breach", "label": { "out": 2 } },
+            "tone": "error"
+          },
+          {
+            "at": "say8",
+            "caption": "Retrying the same confirmation key returns cached state cleanly.",
+            "currentState": "cached",
+            "transition": { "from": "open", "to": "cached", "label": { "text": "idem-409" } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Production Chaos Injection & Automated Recovery",
+        "title": "Idempotent Chaos Failover State Machine",
         "states": [
-          {
-            "id": "inject",
-            "label": "Fault Inject",
-            "text": "Simulate Primary Outage",
-            "tone": "error"
-          },
-          {
-            "id": "detect",
-            "label": "Health Detect",
-            "text": "HTTP 503 Status Code",
-            "tone": "error"
-          },
-          {
-            "id": "failover",
-            "label": "Edge Failover",
-            "text": "Sub-50ms Region Switch",
-            "tone": "ok"
-          },
-          {
-            "id": "audit",
-            "label": "Audit Trail",
-            "text": "Immutable Recovery Log",
-            "tone": "data"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "inject",
-            "to": "detect",
-            "label": "Outage Tripped"
-          },
-          {
-            "from": "detect",
-            "to": "failover",
-            "label": "Circuit Open"
-          },
-          {
-            "from": "failover",
-            "to": "audit",
-            "label": "Log Telemetry"
-          }
+          { "id": "open", "label": "CIRCUIT_OPEN_SWITCHED" },
+          { "id": "cached", "label": "DEDUPLICATED_CACHED" },
+          { "id": "breach", "label": "SLA_SWITCH_BREACH" }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "inject",
-              "detect"
-            ],
-            "caption": "Edge monitoring nodes detect origin failure bursts during chaos trials."
+            "caption": "Local switches meet strict millisecond budgets and block slow delays.",
+            "currentState": "open",
+            "transition": { "from": "open", "to": "open", "label": "Failover -> outcome=CIRCUIT_OPEN_SWITCHED | state=OPEN | execCount=2" },
+            "tone": "ok"
           },
           {
             "at": "say3",
-            "highlight": [
-              "detect",
-              "failover"
-            ],
-            "caption": "Circuit breakers redirect global incoming traffic to failover clusters."
+            "caption": "Unique confirmation keys deduplicate retries cleanly across drops.",
+            "currentState": "cached",
+            "transition": { "from": "open", "to": "cached", "label": "Retry    -> outcome=DEDUPLICATED_CACHED | execCount=2 | slow=SLA_SWITCH_BREACH(false)" },
+            "tone": "ok"
           },
           {
-            "at": "say4",
-            "highlight": [
-              "failover",
-              "audit"
-            ],
-            "caption": "Telemetry pipelines record distributed traces to pinpoint bottlenecks."
+            "at": "say6",
+            "caption": "Fast switches commit cleanly while excessive latency fails the gate check.",
+            "currentState": "breach",
+            "transition": { "from": "open", "to": "breach", "label": "Retry    -> outcome=DEDUPLICATED_CACHED | execCount=2 | slow=SLA_SWITCH_BREACH(false)" },
+            "tone": "error"
+          },
+          {
+            "at": "say8",
+            "caption": "Retrying the same confirmation key returns cached state cleanly.",
+            "currentState": "cached",
+            "transition": { "from": "open", "to": "cached", "label": "idem-409" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Grand Master Capstone Accreditation, Frontend Architecture Completion & Architectural Certification",
-      "codeHash": "1258268d31433ebc1561059e4651de698692df7408b49eb0f9cdc0caaf0845a4",
+      "partTitle": "60-Day Full-Stack React Graduation Gate & Building certifyCourseCompletion()",
+      "codeHash": "1c1f5753d0c43b32e82abc2462eb4d6f7905e5ead899be374acd98677a361851",
       "spec": {
-        "template": "compare",
-        "title": "Sixty-Day Full-Stack Architectural Curriculum Synthesis",
-        "left": {
-          "title": "Month One: Core Foundations",
-          "lines": [
-            "Component Architecture Models",
-            "Fiber DOM Reconciliation",
-            "State Machines and Reducers",
-            "Performance Profiling Audits"
-          ]
-        },
-        "right": {
-          "title": "Month Two: Enterprise Systems",
-          "lines": [
-            "Next App Router and RSC",
-            "Partial Prerendering Streaming",
-            "High-Frequency Trading Engines",
-            "Architectural RFC Defense"
-          ]
-        },
+        "template": "flow",
+        "title": "60-Day Full-Stack React Graduation Seal",
+        "nodes": [
+          { "id": "days", "label": "daysCompleted", "tappable": true },
+          { "id": "miles", "label": "milestonesDone", "tappable": true },
+          { "id": "sla", "label": "scoreSlaVectors", "tappable": true },
+          { "id": "cert", "label": "certifyCourseCompletion", "tappable": true }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Month one established mastery of component models and reconciliation."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "Month two scaled into distributed edge runtimes and streaming systems."
+            "caption": "Month-one foundations cover immutable reducers, hooks, routing, and security.",
+            "values": {
+              "days": { "text": "60" },
+              "miles": { "text": "10" },
+              "sla": { "text": "scoreSlaVectors" },
+              "cert": { "text": "IN_PROGRESS" }
+            },
+            "tones": { "days": "ok", "miles": "ok", "sla": "data", "cert": "idle" },
+            "arrows": [["days", "miles"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Curriculum completion confers the distinguished react architect honors."
+            "at": "say7",
+            "caption": "Strict equality checks require both sixty days and ten milestones.",
+            "values": {
+              "days": { "text": "daysCompleted === 60" },
+              "miles": { "text": "milestonesDone === 10" },
+              "sla": { "out": 1 },
+              "cert": { "out": 2 }
+            },
+            "tones": { "days": "ok", "miles": "ok", "sla": "ok", "cert": "error" },
+            "arrows": [["miles", "sla"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Combined scorecard and completion checks test passing and edge cases.",
+            "values": {
+              "days": { "text": "grad" },
+              "miles": { "text": "missMile" },
+              "sla": { "out": 1 },
+              "cert": { "out": 2 }
+            },
+            "tones": { "days": "ok", "miles": "error", "sla": "ok", "cert": "ok" },
+            "arrows": [["sla", "cert"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Printed results certify graduates while guarding incomplete inputs.",
+            "values": {
+              "days": { "out": 1 },
+              "miles": { "out": 2 },
+              "sla": { "out": 1 },
+              "cert": { "out": 1 }
+            },
+            "tones": { "days": "ok", "miles": "error", "sla": "ok", "cert": "ok" },
+            "arrows": [["sla", "cert"]]
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Sixty-Day Full-Stack Architectural Curriculum Synthesis",
-        "left": {
-          "title": "Month One: Core Foundations",
-          "lines": [
-            "Component Architecture Models",
-            "Fiber DOM Reconciliation",
-            "State Machines and Reducers",
-            "Performance Profiling Audits"
-          ]
-        },
-        "right": {
-          "title": "Month Two: Enterprise Systems",
-          "lines": [
-            "Next App Router and RSC",
-            "Partial Prerendering Streaming",
-            "High-Frequency Trading Engines",
-            "Architectural RFC Defense"
-          ]
-        },
+        "template": "flow",
+        "title": "60-Day Full-Stack React Graduation Seal",
+        "nodes": [
+          { "id": "days", "label": "daysCompleted", "tappable": true },
+          { "id": "miles", "label": "milestonesDone", "tappable": true },
+          { "id": "sla", "label": "scoreSlaVectors", "tappable": true },
+          { "id": "cert", "label": "certifyCourseCompletion", "tappable": true }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Month one established mastery of component models and reconciliation."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "Month two scaled into distributed edge runtimes and streaming systems."
+            "caption": "Month-one foundations cover immutable reducers, hooks, routing, and security.",
+            "values": {
+              "days": "60",
+              "miles": "10",
+              "sla": "scoreSlaVectors",
+              "cert": "IN_PROGRESS"
+            },
+            "tones": { "days": "ok", "miles": "ok", "sla": "data", "cert": "idle" },
+            "arrows": [["days", "miles"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Curriculum completion confers the distinguished react architect honors."
+            "at": "say7",
+            "caption": "Strict equality checks require both sixty days and ten milestones.",
+            "values": {
+              "days": "daysCompleted === 60",
+              "miles": "milestonesDone === 10",
+              "sla": "Graduate -> 60/60 (100%) | complete=true | title=DISTINGUISHED_FULL_STACK_REACT_ARCHITECT | sla=100%(true)",
+              "cert": "Guards   -> missMile=IN_PROGRESS | missDay=IN_PROGRESS | over=IN_PROGRESS | zero=IN_PROGRESS(0%)"
+            },
+            "tones": { "days": "ok", "miles": "ok", "sla": "ok", "cert": "error" },
+            "arrows": [["miles", "sla"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Combined scorecard and completion checks test passing and edge cases.",
+            "values": {
+              "days": "grad",
+              "miles": "missMile",
+              "sla": "Graduate -> 60/60 (100%) | complete=true | title=DISTINGUISHED_FULL_STACK_REACT_ARCHITECT | sla=100%(true)",
+              "cert": "Guards   -> missMile=IN_PROGRESS | missDay=IN_PROGRESS | over=IN_PROGRESS | zero=IN_PROGRESS(0%)"
+            },
+            "tones": { "days": "ok", "miles": "error", "sla": "ok", "cert": "ok" },
+            "arrows": [["sla", "cert"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Printed results certify graduates while guarding incomplete inputs.",
+            "values": {
+              "days": "Graduate -> 60/60 (100%) | complete=true | title=DISTINGUISHED_FULL_STACK_REACT_ARCHITECT | sla=100%(true)",
+              "miles": "Guards   -> missMile=IN_PROGRESS | missDay=IN_PROGRESS | over=IN_PROGRESS | zero=IN_PROGRESS(0%)",
+              "sla": "Graduate -> 60/60 (100%) | complete=true | title=DISTINGUISHED_FULL_STACK_REACT_ARCHITECT | sla=100%(true)",
+              "cert": "Graduate -> 60/60 (100%) | complete=true | title=DISTINGUISHED_FULL_STACK_REACT_ARCHITECT | sla=100%(true)"
+            },
+            "tones": { "days": "ok", "miles": "error", "sla": "ok", "cert": "ok" },
+            "arrows": [["sla", "cert"]]
           }
         ]
       }

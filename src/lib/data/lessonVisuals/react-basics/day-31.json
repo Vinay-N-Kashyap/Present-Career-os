@@ -2,1369 +2,596 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 31,
-  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
-  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "From Stack Reconciler to Fiber: Why Synchronous Tree Traversal Froze the Main Thread",
-      "codeHash": "518fbe7052e8a5884bb2802b836dcecf564dda031d68bac9f8ad2577ad25f2ba",
+      "partIndex": 0,
+      "partTitle": "Why Recursive Rendering Freezes Big Lists: The 16.67ms Budget & Fiber",
+      "codeHash": "5ea045a4f0cdf052aaa7f3abd2eca22f5ebb970670a3e49453b9c7bb0bcfcae9",
       "spec": {
-        "template": "boxes",
-        "title": "Reconciliation Architecture: Synchronous Stack vs Concurrent Fiber",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Stack"
-          },
-          {
-            "id": "b2",
-            "label": "Header"
-          },
-          {
-            "id": "b3",
-            "label": "DataGrid"
-          },
-          {
-            "id": "b4",
-            "label": "Fiber"
-          }
-        ],
+        "template": "compare",
+        "title": "Blocking Sync Stack Recursion vs Cooperative Fiber Slices",
+        "leftLabel": "Sync Stack (Blocking)",
+        "rightLabel": "Fiber Slices (Interruptible)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Legacy stack reconciler traverses components synchronously.",
-            "values": {
-              "b1": {
-                "text": "Stack"
-              },
-              "b2": {
-                "text": "Header"
-              },
-              "b3": {
-                "text": "DataGrid"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Single browser thread shares execution and user interactions.",
-            "values": {
-              "b1": {
-                "text": "Stack"
-              },
-              "b2": {
-                "text": "Header"
-              },
-              "b3": {
-                "text": "DataGrid"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Synchronous recursion blocks urgent input events completely.",
-            "values": {
-              "b1": {
-                "text": "Stack"
-              },
-              "b2": {
-                "text": "Header"
-              },
-              "b3": {
-                "text": "DataGrid"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
+            "caption": "Recursive stack rendering locks the main thread until every row finishes.",
+            "left": {
+              "code": "runSyncStack(12, 2) -> runs all rows nonstop",
+              "result": { "var": "syncRes", "line": 25 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
+            "right": {
+              "code": "Split rendering into small pausable Fiber units",
+              "result": { "text": "Fiber" },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Fiber allocates heap nodes enabling interruptible rendering.",
-            "values": {
-              "b1": {
-                "text": "Stack"
-              },
-              "b2": {
-                "text": "Header"
-              },
-              "b3": {
-                "text": "DataGrid"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
+            "at": "say6",
+            "caption": "Fiber replaces call-stack recursion with pausable unit-by-unit work.",
+            "left": {
+              "code": "Call stack cannot pause mid-list",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "right": {
+              "code": "Each component becomes a small Fiber node object",
+              "result": { "var": "fiberRes", "line": 26 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Synchronous rendering blows past the frame budget and stalls keystrokes.",
+            "left": {
+              "code": "blockedMs = 24ms (> 16.67ms budget)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Yield after every short cooperative slice",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Fiber slices yield rapidly so typing stays inside the frame budget.",
+            "left": {
+              "code": "runSyncStack(12, 2) -> droppedFrame=true",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "runFiberSlices(12, 2, 4) -> wait=4ms, droppedFrame=false",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Reconciliation Architecture: Synchronous Stack vs Concurrent Fiber",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Stack"
-          },
-          {
-            "id": "b2",
-            "label": "Header"
-          },
-          {
-            "id": "b3",
-            "label": "DataGrid"
-          },
-          {
-            "id": "b4",
-            "label": "Fiber"
-          }
-        ],
+        "template": "compare",
+        "title": "Blocking Sync Stack Recursion vs Cooperative Fiber Slices",
+        "leftLabel": "Sync Stack (Blocking)",
+        "rightLabel": "Fiber Slices (Interruptible)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Legacy stack reconciler traverses components synchronously.",
-            "values": {
-              "b1": {
-                "text": "Stack"
-              },
-              "b2": {
-                "text": "Header"
-              },
-              "b3": {
-                "text": "DataGrid"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Single browser thread shares execution and user interactions.",
-            "values": {
-              "b1": {
-                "text": "Stack"
-              },
-              "b2": {
-                "text": "Header"
-              },
-              "b3": {
-                "text": "DataGrid"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Synchronous recursion blocks urgent input events completely.",
-            "values": {
-              "b1": {
-                "text": "Stack"
-              },
-              "b2": {
-                "text": "Header"
-              },
-              "b3": {
-                "text": "DataGrid"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
+            "caption": "Recursive stack rendering locks the main thread until every row finishes.",
+            "left": {
+              "code": "runSyncStack(12, 2) -> runs all rows nonstop",
+              "result": "Locked for full 24ms with zero pause points",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
+            "right": {
+              "code": "Split rendering into small pausable Fiber units",
+              "result": "Ready to yield between tiny work slices",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Fiber allocates heap nodes enabling interruptible rendering.",
-            "values": {
-              "b1": {
-                "text": "Stack"
-              },
-              "b2": {
-                "text": "Header"
-              },
-              "b3": {
-                "text": "DataGrid"
-              },
-              "b4": {
-                "text": "Fiber"
-              }
+            "at": "say6",
+            "caption": "Fiber replaces call-stack recursion with pausable unit-by-unit work.",
+            "left": {
+              "code": "Call stack cannot pause mid-list",
+              "result": "Sync stack -> wait=24ms, droppedFrame=true",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "right": {
+              "code": "Each component becomes a small Fiber node object",
+              "result": "6 cooperative slices, 4ms per slice",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Synchronous rendering blows past the frame budget and stalls keystrokes.",
+            "left": {
+              "code": "blockedMs = 24ms (> 16.67ms budget)",
+              "result": "Sync stack -> wait=24ms, droppedFrame=true",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Yield after every short cooperative slice",
+              "result": "Fiber slices -> slices=6, wait=4ms, droppedFrame=false",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Fiber slices yield rapidly so typing stays inside the frame budget.",
+            "left": {
+              "code": "runSyncStack(12, 2) -> droppedFrame=true",
+              "result": "Sync stack -> wait=24ms, droppedFrame=true",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "runFiberSlices(12, 2, 4) -> wait=4ms, droppedFrame=false",
+              "result": "Fiber slices -> slices=6, wait=4ms, droppedFrame=false",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "The Fiber Node Topology: Child, Sibling, Return, and the Traversal Pointer Walk",
-      "codeHash": "c58dcbff5858cd659381aa6b5d2ae626c1fef1037153a7208125d75b4b8526c3",
+      "partIndex": 1,
+      "partTitle": "Linked Fiber Nodes: child, sibling, return & Building linkFiberNodes()",
+      "codeHash": "5d308c79fc827b21c4b009080a3b575110a5a8f9f35c6af785ae761527101bf4",
       "spec": {
         "template": "flow",
-        "title": "Fiber Node Singly-Linked Pointer Topology",
+        "title": "Linked Fiber Tree: hostRoot -> appFiber -> headerFiber",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Root"
-          },
-          {
-            "id": "n2",
-            "label": "App"
-          },
-          {
-            "id": "n3",
-            "label": "nav"
-          },
-          {
-            "id": "n4",
-            "label": "main"
-          }
+          { "id": "hostRoot", "label": "hostRoot", "tappable": true },
+          { "id": "appFiber", "label": "appFiber", "tappable": true },
+          { "id": "headerFiber", "label": "headerFiber", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Parent fiber maintains a child pointer to its first child.",
-            "values": {
-              "n1": {
-                "text": "Root"
-              },
-              "n2": {
-                "text": "App"
-              },
-              "n3": {
-                "text": "nav"
-              },
-              "n4": {
-                "text": "main"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
             "at": "say2",
-            "caption": "First child references subsequent children via sibling pointers.",
+            "caption": "Connect every Fiber node using child, sibling, and return pointer fields.",
             "values": {
-              "n1": {
-                "text": "Root"
-              },
-              "n2": {
-                "text": "App"
-              },
-              "n3": {
-                "text": "nav"
-              },
-              "n4": {
-                "text": "main"
-              }
+              "hostRoot": { "var": "hostRoot", "line": 5 },
+              "appFiber": { "var": "appFiber", "line": 6 },
+              "headerFiber": { "var": "headerFiber", "line": 7 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Return pointer references parent address for virtual stack return.",
-            "values": {
-              "n1": {
-                "text": "Root"
-              },
-              "n2": {
-                "text": "App"
-              },
-              "n3": {
-                "text": "nav"
-              },
-              "n4": {
-                "text": "main"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "hostRoot": "data", "appFiber": "data", "headerFiber": "data" },
+            "arrows": [["hostRoot", "appFiber"], ["appFiber", "headerFiber"]]
           },
           {
             "at": "say4",
-            "caption": "Depth first traversal walks pointer topology in constant stack space.",
+            "caption": "Point child downward to the first child or null on a leaf component.",
             "values": {
-              "n1": {
-                "text": "Root"
-              },
-              "n2": {
-                "text": "App"
-              },
-              "n3": {
-                "text": "nav"
-              },
-              "n4": {
-                "text": "main"
-              }
+              "hostRoot": { "out": 1 },
+              "appFiber": { "out": 2 },
+              "headerFiber": { "out": 4 }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "hostRoot": "ok", "appFiber": "ok", "headerFiber": "data" },
+            "arrows": [["hostRoot", "appFiber"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Store the parent link in return so finished children climb back cleanly.",
+            "values": {
+              "hostRoot": { "text": "null" },
+              "appFiber": { "text": "Root" },
+              "headerFiber": { "out": 3 }
             },
-            "arrows": [
-              [
-                "n4",
-                "n2"
-              ]
-            ]
+            "tones": { "hostRoot": "idle", "appFiber": "ok", "headerFiber": "ok" },
+            "arrows": [["appFiber", "headerFiber"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Map parent to return while returning child and sibling in linkFiberNodes.",
+            "values": {
+              "hostRoot": { "out": 1 },
+              "appFiber": { "out": 2 },
+              "headerFiber": { "out": 3 }
+            },
+            "tones": { "hostRoot": "ok", "appFiber": "ok", "headerFiber": "ok" },
+            "arrows": [["hostRoot", "appFiber"], ["appFiber", "headerFiber"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Fiber Node Singly-Linked Pointer Topology",
+        "title": "Linked Fiber Tree: hostRoot -> appFiber -> headerFiber",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Root"
-          },
-          {
-            "id": "n2",
-            "label": "App"
-          },
-          {
-            "id": "n3",
-            "label": "nav"
-          },
-          {
-            "id": "n4",
-            "label": "main"
-          }
+          { "id": "hostRoot", "label": "hostRoot", "tappable": true },
+          { "id": "appFiber", "label": "appFiber", "tappable": true },
+          { "id": "headerFiber", "label": "headerFiber", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Parent fiber maintains a child pointer to its first child.",
-            "values": {
-              "n1": {
-                "text": "Root"
-              },
-              "n2": {
-                "text": "App"
-              },
-              "n3": {
-                "text": "nav"
-              },
-              "n4": {
-                "text": "main"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
             "at": "say2",
-            "caption": "First child references subsequent children via sibling pointers.",
+            "caption": "Connect every Fiber node using child, sibling, and return pointer fields.",
             "values": {
-              "n1": {
-                "text": "Root"
-              },
-              "n2": {
-                "text": "App"
-              },
-              "n3": {
-                "text": "nav"
-              },
-              "n4": {
-                "text": "main"
-              }
+              "hostRoot": "{ child: 'App', sibling: null, return: null }",
+              "appFiber": "{ child: 'App', sibling: null, return: 'Root' }",
+              "headerFiber": "{ child: 'Header', sibling: 'Sidebar', return: 'App' }"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Return pointer references parent address for virtual stack return.",
-            "values": {
-              "n1": {
-                "text": "Root"
-              },
-              "n2": {
-                "text": "App"
-              },
-              "n3": {
-                "text": "nav"
-              },
-              "n4": {
-                "text": "main"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "hostRoot": "data", "appFiber": "data", "headerFiber": "data" },
+            "arrows": [["hostRoot", "appFiber"], ["appFiber", "headerFiber"]]
           },
           {
             "at": "say4",
-            "caption": "Depth first traversal walks pointer topology in constant stack space.",
+            "caption": "Point child downward to the first child or null on a leaf component.",
             "values": {
-              "n1": {
-                "text": "Root"
-              },
-              "n2": {
-                "text": "App"
-              },
-              "n3": {
-                "text": "nav"
-              },
-              "n4": {
-                "text": "main"
-              }
+              "hostRoot": "hostRoot -> return=null, child=App, sibling=null",
+              "appFiber": "appFiber -> return=Root, child=App, sibling=null",
+              "headerFiber": "leafFiber -> return=Header, child=null, sibling=NavLinks"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "hostRoot": "ok", "appFiber": "ok", "headerFiber": "data" },
+            "arrows": [["hostRoot", "appFiber"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Store the parent link in return so finished children climb back cleanly.",
+            "values": {
+              "hostRoot": "Top HostRoot has return = null",
+              "appFiber": "Points upward via return = 'Root'",
+              "headerFiber": "headerFiber -> return=App, child=Header, sibling=Sidebar"
             },
-            "arrows": [
-              [
-                "n4",
-                "n2"
-              ]
-            ]
+            "tones": { "hostRoot": "idle", "appFiber": "ok", "headerFiber": "ok" },
+            "arrows": [["appFiber", "headerFiber"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Map parent to return while returning child and sibling in linkFiberNodes.",
+            "values": {
+              "hostRoot": "hostRoot -> return=null, child=App, sibling=null",
+              "appFiber": "appFiber -> return=Root, child=App, sibling=null",
+              "headerFiber": "headerFiber -> return=App, child=Header, sibling=Sidebar"
+            },
+            "tones": { "hostRoot": "ok", "appFiber": "ok", "headerFiber": "ok" },
+            "arrows": [["hostRoot", "appFiber"], ["appFiber", "headerFiber"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Double Buffering: Current vs Work-in-Progress Trees and Atomic DOM Commit",
-      "codeHash": "a6a5df0e3c7259be34b906b0965bcf83ad7c579ad2c12dd2ac8ba45f9e8e4397",
-      "spec": {
-        "template": "flow",
-        "title": "Fiber Double Buffering: Current vs Work In Progress",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "currentRoot"
-          },
-          {
-            "id": "n2",
-            "label": "wipRoot"
-          },
-          {
-            "id": "n3",
-            "label": "alternate"
-          },
-          {
-            "id": "n4",
-            "label": "activeTree"
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Double buffering guarantees visual consistency during interrupted renders.",
-            "values": {
-              "n1": {
-                "text": "currentRoot"
-              },
-              "n2": {
-                "text": "wipRoot"
-              },
-              "n3": {
-                "text": "alternate"
-              },
-              "n4": {
-                "text": "activeTree"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "Graphics engines maintain front buffer and back buffer in memory.",
-            "values": {
-              "n1": {
-                "text": "currentRoot"
-              },
-              "n2": {
-                "text": "wipRoot"
-              },
-              "n3": {
-                "text": "alternate"
-              },
-              "n4": {
-                "text": "activeTree"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Alternate pointer links current tree to work in progress tree.",
-            "values": {
-              "n1": {
-                "text": "currentRoot"
-              },
-              "n2": {
-                "text": "wipRoot"
-              },
-              "n3": {
-                "text": "alternate"
-              },
-              "n4": {
-                "text": "activeTree"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n1"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Render phase mutates memory tree while visible screen remains untouched.",
-            "values": {
-              "n1": {
-                "text": "currentRoot"
-              },
-              "n2": {
-                "text": "wipRoot"
-              },
-              "n3": {
-                "text": "alternate"
-              },
-              "n4": {
-                "text": "activeTree"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n2"
-              ]
-            ]
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Fiber Double Buffering: Current vs Work In Progress",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "currentRoot"
-          },
-          {
-            "id": "n2",
-            "label": "wipRoot"
-          },
-          {
-            "id": "n3",
-            "label": "alternate"
-          },
-          {
-            "id": "n4",
-            "label": "activeTree"
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Double buffering guarantees visual consistency during interrupted renders.",
-            "values": {
-              "n1": {
-                "text": "currentRoot"
-              },
-              "n2": {
-                "text": "wipRoot"
-              },
-              "n3": {
-                "text": "alternate"
-              },
-              "n4": {
-                "text": "activeTree"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "Graphics engines maintain front buffer and back buffer in memory.",
-            "values": {
-              "n1": {
-                "text": "currentRoot"
-              },
-              "n2": {
-                "text": "wipRoot"
-              },
-              "n3": {
-                "text": "alternate"
-              },
-              "n4": {
-                "text": "activeTree"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Alternate pointer links current tree to work in progress tree.",
-            "values": {
-              "n1": {
-                "text": "currentRoot"
-              },
-              "n2": {
-                "text": "wipRoot"
-              },
-              "n3": {
-                "text": "alternate"
-              },
-              "n4": {
-                "text": "activeTree"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n1"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Render phase mutates memory tree while visible screen remains untouched.",
-            "values": {
-              "n1": {
-                "text": "currentRoot"
-              },
-              "n2": {
-                "text": "wipRoot"
-              },
-              "n3": {
-                "text": "alternate"
-              },
-              "n4": {
-                "text": "activeTree"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n2"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "The Scheduler and Cooperative Multitasking: 5ms Time Slices with shouldYield",
-      "codeHash": "e8670d3523553f9fa321fffcade9fe9066e83975f56e7cac46b525d19ee77a9c",
+      "partIndex": 2,
+      "partTitle": "Double Buffering: current vs workInProgress & Atomic Commit Swap",
+      "codeHash": "191efe6c9a36a290fa97438d8343640770e9dd9e6ab6dbbc1e82221ea6296fdf",
       "spec": {
         "template": "boxes",
-        "title": "Scheduler Cooperative Multitasking Time Slicing",
+        "title": "Double Buffering: Live current Tree vs Off-Screen workInProgress Draft",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "renderNav"
-          },
-          {
-            "id": "b2",
-            "label": "renderTable"
-          },
-          {
-            "id": "b3",
-            "label": "renderRows"
-          },
-          {
-            "id": "b4",
-            "label": "renderFooter"
-          }
+          { "id": "root", "label": "root", "tappable": true },
+          { "id": "draft", "label": "draft", "tappable": true },
+          { "id": "commitSwap", "label": "commitSwap", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Scheduler starts task processing and records initial timestamp.",
-            "values": {
-              "b1": {
-                "text": "renderNav"
-              },
-              "b2": {
-                "text": "renderTable"
-              },
-              "b3": {
-                "text": "renderRows"
-              },
-              "b4": {
-                "text": "renderFooter"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Continuous work evaluates task slices while time permits.",
-            "values": {
-              "b1": {
-                "text": "renderNav"
-              },
-              "b2": {
-                "text": "renderTable"
-              },
-              "b3": {
-                "text": "renderRows"
-              },
-              "b4": {
-                "text": "renderFooter"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Time check detects slice limit and signals cooperatively to yield.",
-            "values": {
-              "b1": {
-                "text": "renderNav"
-              },
-              "b2": {
-                "text": "renderTable"
-              },
-              "b3": {
-                "text": "renderRows"
-              },
-              "b4": {
-                "text": "renderFooter"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "error",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Scheduler yields main thread back to browser event queue.",
+            "caption": "Keep the live current tree untouched so the screen never tears mid-render.",
             "values": {
-              "b1": {
-                "text": "renderNav"
-              },
-              "b2": {
-                "text": "renderTable"
-              },
-              "b3": {
-                "text": "renderRows"
-              },
-              "b4": {
-                "text": "renderFooter"
-              }
+              "root": { "var": "root", "line": 18 },
+              "draft": { "text": "v1: 100 jobs" },
+              "commitSwap": { "out": 1 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "root": "ok", "draft": "idle", "commitSwap": "data" }
+          },
+          {
+            "at": "say5",
+            "caption": "Build new filtered rows privately off-screen inside workInProgress.",
+            "values": {
+              "root": { "out": 1 },
+              "draft": { "var": "draft", "line": 19 },
+              "commitSwap": { "out": 2 }
+            },
+            "tones": { "root": "ok", "draft": "data", "commitSwap": "data" }
+          },
+          {
+            "at": "say7",
+            "caption": "Flip the single root pointer atomically at Commit once the draft is ready.",
+            "values": {
+              "root": { "out": 3 },
+              "draft": { "text": "v2: 12 React jobs" },
+              "commitSwap": { "out": 3 }
+            },
+            "tones": { "root": "ok", "draft": "ok", "commitSwap": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Recycle the old current tree via alternate for the next render draft.",
+            "values": {
+              "root": { "out": 3 },
+              "draft": { "out": 4 },
+              "commitSwap": { "text": "alternate" }
+            },
+            "tones": { "root": "ok", "draft": "data", "commitSwap": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Scheduler Cooperative Multitasking Time Slicing",
+        "title": "Double Buffering: Live current Tree vs Off-Screen workInProgress Draft",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "renderNav"
-          },
-          {
-            "id": "b2",
-            "label": "renderTable"
-          },
-          {
-            "id": "b3",
-            "label": "renderRows"
-          },
-          {
-            "id": "b4",
-            "label": "renderFooter"
-          }
+          { "id": "root", "label": "root", "tappable": true },
+          { "id": "draft", "label": "draft", "tappable": true },
+          { "id": "commitSwap", "label": "commitSwap", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Scheduler starts task processing and records initial timestamp.",
-            "values": {
-              "b1": {
-                "text": "renderNav"
-              },
-              "b2": {
-                "text": "renderTable"
-              },
-              "b3": {
-                "text": "renderRows"
-              },
-              "b4": {
-                "text": "renderFooter"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Continuous work evaluates task slices while time permits.",
-            "values": {
-              "b1": {
-                "text": "renderNav"
-              },
-              "b2": {
-                "text": "renderTable"
-              },
-              "b3": {
-                "text": "renderRows"
-              },
-              "b4": {
-                "text": "renderFooter"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Time check detects slice limit and signals cooperatively to yield.",
-            "values": {
-              "b1": {
-                "text": "renderNav"
-              },
-              "b2": {
-                "text": "renderTable"
-              },
-              "b3": {
-                "text": "renderRows"
-              },
-              "b4": {
-                "text": "renderFooter"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "error",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Scheduler yields main thread back to browser event queue.",
+            "caption": "Keep the live current tree untouched so the screen never tears mid-render.",
             "values": {
-              "b1": {
-                "text": "renderNav"
-              },
-              "b2": {
-                "text": "renderTable"
-              },
-              "b3": {
-                "text": "renderRows"
-              },
-              "b4": {
-                "text": "renderFooter"
-              }
+              "root": "current -> 'v1: 100 jobs' (visible screen)",
+              "draft": "Twin alternate waiting backstage",
+              "commitSwap": "mid-render screen -> v1: 100 jobs"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "root": "ok", "draft": "idle", "commitSwap": "data" }
+          },
+          {
+            "at": "say5",
+            "caption": "Build new filtered rows privately off-screen inside workInProgress.",
+            "values": {
+              "root": "mid-render screen -> v1: 100 jobs",
+              "draft": "wip draft building 'v2: 12 React jobs'",
+              "commitSwap": "mid-render draft -> v2: 12 React jobs"
+            },
+            "tones": { "root": "ok", "draft": "data", "commitSwap": "data" }
+          },
+          {
+            "at": "say7",
+            "caption": "Flip the single root pointer atomically at Commit once the draft is ready.",
+            "values": {
+              "root": "after atomic commit -> v2: 12 React jobs",
+              "draft": "Finished draft promoted to live current!",
+              "commitSwap": "root.current = finishedDraft (instant flip)"
+            },
+            "tones": { "root": "ok", "draft": "ok", "commitSwap": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Recycle the old current tree via alternate for the next render draft.",
+            "values": {
+              "root": "after atomic commit -> v2: 12 React jobs",
+              "draft": "recycled alternate -> v1: 100 jobs",
+              "commitSwap": "Old nodes reused cleanly via .alternate"
+            },
+            "tones": { "root": "ok", "draft": "data", "commitSwap": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Simulating an Interruptible Concurrent Fiber Work Loop in Pure JavaScript",
-      "codeHash": "e756c31950d157797aa6166e570fa789d984b7afd96339fedcf2821de4c65361",
+      "partIndex": 3,
+      "partTitle": "Cooperative 5ms Slicing & Priority Lanes with classifyLane()",
+      "codeHash": "f43cf13f491ecde6dcf46d9308f99a547fb93cbe48c9dd05ff311510f790b1fa",
       "spec": {
-        "template": "flow",
-        "title": "Concurrent Work Loop Pointer Traversal and Yielding",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "App"
-          },
-          {
-            "id": "n2",
-            "label": "Header"
-          },
-          {
-            "id": "n3",
-            "label": "Content"
-          },
-          {
-            "id": "n4",
-            "label": "Footer"
-          }
+        "template": "boxes",
+        "title": "Priority Lanes Classifier & Cooperative Yield Guard",
+        "boxes": [
+          { "id": "samples", "label": "samples", "tappable": true },
+          { "id": "classifyLane", "label": "classifyLane", "tappable": true },
+          { "id": "shouldYield", "label": "shouldYield", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Concurrent loop initializes traversal at root component node.",
+            "at": "say2",
+            "caption": "Check shouldYield after each Fiber unit so browser input runs smoothly.",
             "values": {
-              "n1": {
-                "text": "App"
-              },
-              "n2": {
-                "text": "Header"
-              },
-              "n3": {
-                "text": "Content"
-              },
-              "n4": {
-                "text": "Footer"
-              }
+              "samples": { "text": "3" },
+              "classifyLane": { "text": "urgent" },
+              "shouldYield": { "out": 2 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "samples": "data", "classifyLane": "ok", "shouldYield": "ok" }
           },
+          {
+            "at": "say9",
+            "caption": "Sort lane IDs into urgent, transition, or idle using classifyLane.",
+            "values": {
+              "samples": { "var": "samples", "line": 11 },
+              "classifyLane": { "out": 1 },
+              "shouldYield": { "text": "5" }
+            },
+            "tones": { "samples": "data", "classifyLane": "ok", "shouldYield": "data" }
+          },
+          {
+            "at": "say13",
+            "caption": "Include exact upper boundaries in urgent and transition without off-by-one.",
+            "values": {
+              "samples": { "text": "2" },
+              "classifyLane": { "text": "transition" },
+              "shouldYield": { "out": 3 }
+            },
+            "tones": { "samples": "ok", "classifyLane": "ok", "shouldYield": "error" }
+          },
+          {
+            "at": "say14",
+            "caption": "Verify all lane boundaries and cooperative yielding cleanly without timers.",
+            "values": {
+              "samples": { "out": 1 },
+              "classifyLane": { "out": 2 },
+              "shouldYield": { "out": 3 }
+            },
+            "tones": { "samples": "ok", "classifyLane": "ok", "shouldYield": "ok" }
+          }
+        ]
+      },
+      "filled": {
+        "template": "boxes",
+        "title": "Priority Lanes Classifier & Cooperative Yield Guard",
+        "boxes": [
+          { "id": "samples", "label": "samples", "tappable": true },
+          { "id": "classifyLane", "label": "classifyLane", "tappable": true },
+          { "id": "shouldYield", "label": "shouldYield", "tappable": true }
+        ],
+        "steps": [
           {
             "at": "say2",
-            "caption": "Reconciler descends child pointer to process first nested child.",
+            "caption": "Check shouldYield after each Fiber unit so browser input runs smoothly.",
             "values": {
-              "n1": {
-                "text": "App"
-              },
-              "n2": {
-                "text": "Header"
-              },
-              "n3": {
-                "text": "Content"
-              },
-              "n4": {
-                "text": "Footer"
-              }
+              "samples": "Elapsed slice time: 3ms (< 5ms limit)",
+              "classifyLane": "Urgent typing jumps ahead on yield",
+              "shouldYield": "yield at 3ms? false (keep working)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "samples": "data", "classifyLane": "ok", "shouldYield": "ok" }
           },
           {
-            "at": "say3",
-            "caption": "Work loop traverses sibling pointers when leaf nodes complete.",
+            "at": "say9",
+            "caption": "Sort lane IDs into urgent, transition, or idle using classifyLane.",
             "values": {
-              "n1": {
-                "text": "App"
-              },
-              "n2": {
-                "text": "Header"
-              },
-              "n3": {
-                "text": "Content"
-              },
-              "n4": {
-                "text": "Footer"
-              }
+              "samples": "[1, 2, 3, 5, 6, 8] boundary test set",
+              "classifyLane": "lanes -> 1:urgent, 2:urgent, 3:transition, 5:transition, 6:idle, 8:idle",
+              "shouldYield": "5ms cooperative yield threshold"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "samples": "data", "classifyLane": "ok", "shouldYield": "data" }
           },
           {
-            "at": "say4",
-            "caption": "Return pointer ascends back to parent completing traversal pass.",
+            "at": "say13",
+            "caption": "Include exact upper boundaries in urgent and transition without off-by-one.",
             "values": {
-              "n1": {
-                "text": "App"
-              },
-              "n2": {
-                "text": "Header"
-              },
-              "n3": {
-                "text": "Content"
-              },
-              "n4": {
-                "text": "Footer"
-              }
+              "samples": "2 -> urgent (<= 2), 5 -> transition (<= 5)",
+              "classifyLane": "6+ -> idle standby background work",
+              "shouldYield": "yield at 5ms? true (pause for browser!)"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "samples": "ok", "classifyLane": "ok", "shouldYield": "error" }
+          },
+          {
+            "at": "say14",
+            "caption": "Verify all lane boundaries and cooperative yielding cleanly without timers.",
+            "values": {
+              "samples": "lanes -> 1:urgent, 2:urgent, 3:transition, 5:transition, 6:idle, 8:idle",
+              "classifyLane": "yield at 3ms? false",
+              "shouldYield": "yield at 5ms? true"
             },
-            "arrows": [
-              [
-                "n4",
-                "n1"
-              ]
-            ]
+            "tones": { "samples": "ok", "classifyLane": "ok", "shouldYield": "ok" }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Tracing the Interruptible Work Loop: Pause, Yield & Resume Cleanly",
+      "codeHash": "f168cabba6e9f104e4b71159e6a74627760106d263006112d250e9eaed23e439",
+      "spec": {
+        "template": "flow",
+        "title": "Interruptible Work Loop: Root -> performUnitOfWork -> Slice Commit",
+        "nodes": [
+          { "id": "root", "label": "root", "tappable": true },
+          { "id": "performUnitOfWork", "label": "performUnitOfWork", "tappable": true },
+          { "id": "runSlice", "label": "runSlice", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Wire every nested component node with exact child, sibling, and return links.",
+            "values": {
+              "root": { "var": "root", "line": 5 },
+              "performUnitOfWork": { "text": "Logo" },
+              "runSlice": { "text": "JobGrid" }
+            },
+            "tones": { "root": "data", "performUnitOfWork": "data", "runSlice": "idle" },
+            "arrows": [["root", "performUnitOfWork"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Trace performUnitOfWork walking child, sibling, and return step by step.",
+            "values": {
+              "root": { "text": "Header" },
+              "performUnitOfWork": { "text": "return" },
+              "runSlice": { "out": 1 }
+            },
+            "tones": { "root": "ok", "performUnitOfWork": "ok", "runSlice": "data" },
+            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Climb from nested Logo back through Header return to reach JobGrid.",
+            "values": {
+              "root": { "text": "Logo" },
+              "performUnitOfWork": { "text": "JobGrid" },
+              "runSlice": { "out": 1 }
+            },
+            "tones": { "root": "data", "performUnitOfWork": "ok", "runSlice": "ok" },
+            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Pause cleanly after the first slice and finish committing in the next slice.",
+            "values": {
+              "root": { "out": 1 },
+              "performUnitOfWork": { "text": "Footer" },
+              "runSlice": { "out": 2 }
+            },
+            "tones": { "root": "ok", "performUnitOfWork": "ok", "runSlice": "ok" },
+            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Concurrent Work Loop Pointer Traversal and Yielding",
+        "title": "Interruptible Work Loop: Root -> performUnitOfWork -> Slice Commit",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "App"
-          },
-          {
-            "id": "n2",
-            "label": "Header"
-          },
-          {
-            "id": "n3",
-            "label": "Content"
-          },
-          {
-            "id": "n4",
-            "label": "Footer"
-          }
+          { "id": "root", "label": "root", "tappable": true },
+          { "id": "performUnitOfWork", "label": "performUnitOfWork", "tappable": true },
+          { "id": "runSlice", "label": "runSlice", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Concurrent loop initializes traversal at root component node.",
-            "values": {
-              "n1": {
-                "text": "App"
-              },
-              "n2": {
-                "text": "Header"
-              },
-              "n3": {
-                "text": "Content"
-              },
-              "n4": {
-                "text": "Footer"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
             "at": "say2",
-            "caption": "Reconciler descends child pointer to process first nested child.",
+            "caption": "Wire every nested component node with exact child, sibling, and return links.",
             "values": {
-              "n1": {
-                "text": "App"
-              },
-              "n2": {
-                "text": "Header"
-              },
-              "n3": {
-                "text": "Content"
-              },
-              "n4": {
-                "text": "Footer"
-              }
+              "root": "Root -> Header -> Logo + JobGrid + Footer",
+              "performUnitOfWork": "Logo.return = Header (2-level link wired)",
+              "runSlice": "Waiting to walk tree in 3-node slices"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "root": "data", "performUnitOfWork": "data", "runSlice": "idle" },
+            "arrows": [["root", "performUnitOfWork"]]
           },
           {
-            "at": "say3",
-            "caption": "Work loop traverses sibling pointers when leaf nodes complete.",
+            "at": "say7",
+            "caption": "Trace performUnitOfWork walking child, sibling, and return step by step.",
             "values": {
-              "n1": {
-                "text": "App"
-              },
-              "n2": {
-                "text": "Header"
-              },
-              "n3": {
-                "text": "Content"
-              },
-              "n4": {
-                "text": "Footer"
-              }
+              "root": "Visits Root -> Header -> Logo first",
+              "performUnitOfWork": "Follows child, then sibling, then climbs return",
+              "runSlice": "Slice 1 done: Root -> Header -> Logo | paused before: JobGrid"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "root": "ok", "performUnitOfWork": "ok", "runSlice": "data" },
+            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
           },
           {
-            "at": "say4",
-            "caption": "Return pointer ascends back to parent completing traversal pass.",
+            "at": "say12",
+            "caption": "Climb from nested Logo back through Header return to reach JobGrid.",
             "values": {
-              "n1": {
-                "text": "App"
-              },
-              "n2": {
-                "text": "Header"
-              },
-              "n3": {
-                "text": "Content"
-              },
-              "n4": {
-                "text": "Footer"
-              }
+              "root": "Logo has no child or sibling",
+              "performUnitOfWork": "Climbs Logo.return -> Header.sibling (JobGrid)!",
+              "runSlice": "Slice 1 pauses cleanly holding nextUnit = JobGrid"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "root": "data", "performUnitOfWork": "ok", "runSlice": "ok" },
+            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Pause cleanly after the first slice and finish committing in the next slice.",
+            "values": {
+              "root": "Slice 1 done: Root -> Header -> Logo | paused before: JobGrid",
+              "performUnitOfWork": "Slice 2 processes JobGrid -> Footer -> null",
+              "runSlice": "Slice 2 commit: Root -> Header -> Logo -> JobGrid -> Footer | remaining: null"
             },
-            "arrows": [
-              [
-                "n4",
-                "n1"
-              ]
-            ]
+            "tones": { "root": "ok", "performUnitOfWork": "ok", "runSlice": "ok" },
+            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
           }
         ]
       }

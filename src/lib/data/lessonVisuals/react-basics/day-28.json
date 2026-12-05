@@ -2,1217 +2,638 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 28,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Rendering Paradigms: CSR, SSR, SSG & Incremental Static Regeneration (ISR)",
-      "codeHash": "0495f0f08879d70db050098263e2fcf3a488442ecdee873cb1bf9751befe00e4",
+      "partIndex": 0,
+      "partTitle": "Where HTML Gets Built: CSR, SSG, ISR & SSR with classifyRenderingStrategy()",
+      "codeHash": "3f9cb1a7c38997006789c14a64ccf3d7733a489c00346b76e6deae09a021961e",
+      "spec": {
+        "template": "flow",
+        "title": "Rendering Precedence Funnel: SSR -> SSG -> ISR -> CSR",
+        "nodes": [
+          { "id": "hasDynamicAuth", "label": "hasDynamicAuth", "tappable": true },
+          { "id": "isStatic", "label": "isStatic", "tappable": true },
+          { "id": "classifyRenderingStrategy", "label": "classifyRenderingStrategy", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say10",
+            "caption": "Check hasDynamicAuth first so private user routes always render with SSR.",
+            "values": {
+              "hasDynamicAuth": { "text": "true" },
+              "isStatic": { "text": "true" },
+              "classifyRenderingStrategy": { "out": 5 }
+            },
+            "tones": { "hasDynamicAuth": "ok", "isStatic": "idle", "classifyRenderingStrategy": "ok" },
+            "arrows": [["hasDynamicAuth", "classifyRenderingStrategy"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Pre-build public static content once at build time as fast cached SSG.",
+            "values": {
+              "hasDynamicAuth": { "text": "false" },
+              "isStatic": { "text": "true" },
+              "classifyRenderingStrategy": { "out": 2 }
+            },
+            "tones": { "hasDynamicAuth": "idle", "isStatic": "ok", "classifyRenderingStrategy": "ok" },
+            "arrows": [["isStatic", "classifyRenderingStrategy"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Choose ISR only when revalidateSeconds is a strictly positive interval.",
+            "values": {
+              "hasDynamicAuth": { "text": "false" },
+              "isStatic": { "text": "60" },
+              "classifyRenderingStrategy": { "out": 3 }
+            },
+            "tones": { "hasDynamicAuth": "idle", "isStatic": "data", "classifyRenderingStrategy": "ok" },
+            "arrows": [["isStatic", "classifyRenderingStrategy"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Trace all routes through classifyRenderingStrategy including auth override.",
+            "values": {
+              "hasDynamicAuth": { "out": 1 },
+              "isStatic": { "out": 4 },
+              "classifyRenderingStrategy": { "out": 5 }
+            },
+            "tones": { "hasDynamicAuth": "ok", "isStatic": "data", "classifyRenderingStrategy": "ok" },
+            "arrows": [["hasDynamicAuth", "classifyRenderingStrategy"], ["isStatic", "classifyRenderingStrategy"]]
+          }
+        ]
+      },
+      "filled": {
+        "template": "flow",
+        "title": "Rendering Precedence Funnel: SSR -> SSG -> ISR -> CSR",
+        "nodes": [
+          { "id": "hasDynamicAuth", "label": "hasDynamicAuth", "tappable": true },
+          { "id": "isStatic", "label": "isStatic", "tappable": true },
+          { "id": "classifyRenderingStrategy", "label": "classifyRenderingStrategy", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say10",
+            "caption": "Check hasDynamicAuth first so private user routes always render with SSR.",
+            "values": {
+              "hasDynamicAuth": "true (Highest Priority!)",
+              "isStatic": "true (overridden by auth)",
+              "classifyRenderingStrategy": "precedence (static + auth) -> SSR"
+            },
+            "tones": { "hasDynamicAuth": "ok", "isStatic": "idle", "classifyRenderingStrategy": "ok" },
+            "arrows": [["hasDynamicAuth", "classifyRenderingStrategy"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Pre-build public static content once at build time as fast cached SSG.",
+            "values": {
+              "hasDynamicAuth": "false (no personal cookies)",
+              "isStatic": "true (unchanging /about page)",
+              "classifyRenderingStrategy": "about page (static) -> SSG"
+            },
+            "tones": { "hasDynamicAuth": "idle", "isStatic": "ok", "classifyRenderingStrategy": "ok" },
+            "arrows": [["isStatic", "classifyRenderingStrategy"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Choose ISR only when revalidateSeconds is a strictly positive interval.",
+            "values": {
+              "hasDynamicAuth": "false",
+              "isStatic": "false, revalidateSeconds = 60 (> 0)",
+              "classifyRenderingStrategy": "job board (60s) -> ISR"
+            },
+            "tones": { "hasDynamicAuth": "idle", "isStatic": "data", "classifyRenderingStrategy": "ok" },
+            "arrows": [["isStatic", "classifyRenderingStrategy"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Trace all routes through classifyRenderingStrategy including auth override.",
+            "values": {
+              "hasDynamicAuth": "dashboard (auth) -> SSR",
+              "isStatic": "scratchpad (none) -> CSR",
+              "classifyRenderingStrategy": "precedence (static + auth) -> SSR"
+            },
+            "tones": { "hasDynamicAuth": "ok", "isStatic": "data", "classifyRenderingStrategy": "ok" },
+            "arrows": [["hasDynamicAuth", "classifyRenderingStrategy"], ["isStatic", "classifyRenderingStrategy"]]
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 1,
+      "partTitle": "Hydration: Bringing Server HTML to Life & detectHydrationMismatch()",
+      "codeHash": "9b06ae76fc34201460d920447eab1e5a420eddef54c1dee9daf65b1594f41b8b",
       "spec": {
         "template": "compare",
-        "title": "Modern Rendering Strategies Comparison",
-        "left": {
-          "id": "c1",
-          "label": "static",
-          "tappable": false
-        },
-        "right": {
-          "id": "c2",
-          "label": "dynamic",
-          "tappable": false
-        },
+        "title": "Non-Deterministic Render Mismatch vs Clean useEffect Hydration",
+        "leftLabel": "Hydration Mismatch Risk",
+        "rightLabel": "Deterministic Hydration",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Static generation delivers instant edge cache delivery.",
-            "values": {
-              "c1": {
-                "text": "static"
-              },
-              "c2": {
-                "text": "dynamic"
-              }
-            },
-            "tones": {
-              "c1": "ok",
-              "c2": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Dynamic rendering executes on demand per incoming request.",
-            "values": {
-              "c1": {
-                "text": "static"
-              },
-              "c2": {
-                "text": "dynamic"
-              }
+            "caption": "Hydration attaches React event listeners directly onto server HTML nodes.",
+            "left": {
+              "code": "Server HTML alone (buttons not wired)",
+              "result": { "text": "HTML" },
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "c1": "idle",
-              "c2": "data"
-            },
-            "arrows": []
+            "right": {
+              "code": "React hydrates existing DOM nodes",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say3",
-            "caption": "Incremental static regeneration updates pages in background.",
-            "values": {
-              "c1": {
-                "text": "static"
-              },
-              "c2": {
-                "text": "dynamic"
-              }
+            "at": "say7",
+            "caption": "Rendering live timestamps during SSR breaks server and browser alignment.",
+            "left": {
+              "code": "detectHydrationMismatch('10:00', '10:01')",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "c1": "ok",
-              "c2": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Keep initial server and client text identical",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Hybrid architecture balances latency against fresh data.",
-            "values": {
-              "c1": {
-                "text": "static"
-              },
-              "c2": {
-                "text": "dynamic"
-              }
+            "at": "say10",
+            "caption": "Render a deterministic placeholder first and update browser values later.",
+            "left": {
+              "code": "new Date() directly inside render",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "c1": "idle",
-              "c2": "idle"
+            "right": {
+              "code": "useState('--:--') + useEffect(() => setTime(...))",
+              "result": { "text": "useEffect" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Compare serverText and clientText strictly to catch hydration mismatches.",
+            "left": {
+              "code": "detectHydrationMismatch('Job', 'job')",
+              "result": { "out": 3 },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "{ matched: serverText === clientText, serverText, clientText }",
+              "result": { "var": "r1", "line": 9 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Modern Rendering Strategies Comparison",
-        "left": {
-          "id": "c1",
-          "label": "static",
-          "tappable": false
-        },
-        "right": {
-          "id": "c2",
-          "label": "dynamic",
-          "tappable": false
-        },
+        "title": "Non-Deterministic Render Mismatch vs Clean useEffect Hydration",
+        "leftLabel": "Hydration Mismatch Risk",
+        "rightLabel": "Deterministic Hydration",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Static generation delivers instant edge cache delivery.",
-            "values": {
-              "c1": {
-                "text": "static"
-              },
-              "c2": {
-                "text": "dynamic"
-              }
-            },
-            "tones": {
-              "c1": "ok",
-              "c2": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Dynamic rendering executes on demand per incoming request.",
-            "values": {
-              "c1": {
-                "text": "static"
-              },
-              "c2": {
-                "text": "dynamic"
-              }
+            "caption": "Hydration attaches React event listeners directly onto server HTML nodes.",
+            "left": {
+              "code": "Server HTML alone (buttons not wired)",
+              "result": "Instant readable paint before JS boots",
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "c1": "idle",
-              "c2": "data"
-            },
-            "arrows": []
+            "right": {
+              "code": "React hydrates existing DOM nodes",
+              "result": "heading match -> matched=true (PinIT Jobs)",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say3",
-            "caption": "Incremental static regeneration updates pages in background.",
-            "values": {
-              "c1": {
-                "text": "static"
-              },
-              "c2": {
-                "text": "dynamic"
-              }
+            "at": "say7",
+            "caption": "Rendering live timestamps during SSR breaks server and browser alignment.",
+            "left": {
+              "code": "detectHydrationMismatch('10:00', '10:01')",
+              "result": "clock mismatch -> matched=false (10:00 vs 10:01)",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "c1": "ok",
-              "c2": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Keep initial server and client text identical",
+              "result": "heading match -> matched=true (PinIT Jobs)",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Hybrid architecture balances latency against fresh data.",
-            "values": {
-              "c1": {
-                "text": "static"
-              },
-              "c2": {
-                "text": "dynamic"
-              }
+            "at": "say10",
+            "caption": "Render a deterministic placeholder first and update browser values later.",
+            "left": {
+              "code": "new Date() directly inside render",
+              "result": "clock mismatch -> matched=false (10:00 vs 10:01)",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "c1": "idle",
-              "c2": "idle"
+            "right": {
+              "code": "useState('--:--') + useEffect(() => setTime(...))",
+              "result": "Safe '--:--' hydrates cleanly, then updates in browser!",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Compare serverText and clientText strictly to catch hydration mismatches.",
+            "left": {
+              "code": "detectHydrationMismatch('Job', 'job')",
+              "result": "case mismatch -> matched=false (Job vs job)",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "{ matched: serverText === clientText, serverText, clientText }",
+              "result": "Returns all 3 diagnostic fields cleanly",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "The Hydration Contract: DOM Deserialization, Fiber Reconciliation & Mismatch Pitfalls",
-      "codeHash": "b4eafd1b7e6c7e9c43302ea1b6a6ba5fcf5eea89928f04e5c9b646fbdac6c77e",
+      "partIndex": 2,
+      "partTitle": "Server Components vs Client Components: Sending Less JavaScript",
+      "codeHash": "b279bcbd7b8bb38987f36cc4d97a5c110f3f74ca1da43be58bfa1be3e57d1fda",
       "spec": {
         "template": "boxes",
-        "title": "Hydration Tree Reconciliation Contract",
+        "title": "React Server Components vs Client Leaf Bundle Weight",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "server",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "DOM",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "mismatch",
-            "tappable": false
-          }
+          { "id": "pageParts", "label": "pageParts", "tappable": true },
+          { "id": "stats", "label": "stats", "tappable": true },
+          { "id": "calculateClientBundle", "label": "calculateClientBundle", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Browser receives static server markup without hydration.",
-            "values": {
-              "b1": {
-                "text": "server"
-              },
-              "b2": {
-                "text": "DOM"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "mismatch"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Reconciler walks existing DOM tree attaching listeners.",
-            "values": {
-              "b1": {
-                "text": "server"
-              },
-              "b2": {
-                "text": "DOM"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "mismatch"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Fiber tree adopts existing nodes during reconciliation.",
+            "caption": "Server Components run on the server and ship zero library code to phones.",
             "values": {
-              "b1": {
-                "text": "server"
-              },
-              "b2": {
-                "text": "DOM"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "mismatch"
-              }
+              "pageParts": { "var": "pageParts", "line": 13 },
+              "stats": { "text": "server" },
+              "calculateClientBundle": { "out": 2 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "pageParts": "data", "stats": "ok", "calculateClientBundle": "ok" }
           },
           {
             "at": "say4",
-            "caption": "Unexpected mismatch triggers full client re-render pass.",
+            "caption": "Add the client directive only to interactive leaves needing browser hooks.",
             "values": {
-              "b1": {
-                "text": "server"
-              },
-              "b2": {
-                "text": "DOM"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "mismatch"
-              }
+              "pageParts": { "text": "SaveJobButton" },
+              "stats": { "text": "client" },
+              "calculateClientBundle": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "error"
+            "tones": { "pageParts": "data", "stats": "data", "calculateClientBundle": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Push the client boundary down to small interactive leaves like buttons.",
+            "values": {
+              "pageParts": { "text": "SearchFilterBar" },
+              "stats": { "var": "stats", "line": 21 },
+              "calculateClientBundle": { "out": 3 }
             },
-            "arrows": []
+            "tones": { "pageParts": "ok", "stats": "ok", "calculateClientBundle": "ok" }
+          },
+          {
+            "at": "say14",
+            "caption": "Trace calculateClientBundle keeping read-only widgets out of the browser.",
+            "values": {
+              "pageParts": { "out": 1 },
+              "stats": { "out": 2 },
+              "calculateClientBundle": { "out": 3 }
+            },
+            "tones": { "pageParts": "data", "stats": "ok", "calculateClientBundle": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Hydration Tree Reconciliation Contract",
+        "title": "React Server Components vs Client Leaf Bundle Weight",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "server",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "DOM",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "mismatch",
-            "tappable": false
-          }
+          { "id": "pageParts", "label": "pageParts", "tappable": true },
+          { "id": "stats", "label": "stats", "tappable": true },
+          { "id": "calculateClientBundle", "label": "calculateClientBundle", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Browser receives static server markup without hydration.",
-            "values": {
-              "b1": {
-                "text": "server"
-              },
-              "b2": {
-                "text": "DOM"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "mismatch"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Reconciler walks existing DOM tree attaching listeners.",
-            "values": {
-              "b1": {
-                "text": "server"
-              },
-              "b2": {
-                "text": "DOM"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "mismatch"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Fiber tree adopts existing nodes during reconciliation.",
+            "caption": "Server Components run on the server and ship zero library code to phones.",
             "values": {
-              "b1": {
-                "text": "server"
-              },
-              "b2": {
-                "text": "DOM"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "mismatch"
-              }
+              "pageParts": "3 read-only Server views (95 + 30 + 20 KB)",
+              "stats": "Runs purely on server (0 KB downloaded)",
+              "calculateClientBundle": "kept on server (0 KB shipped): 145 KB"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "pageParts": "data", "stats": "ok", "calculateClientBundle": "ok" }
           },
           {
             "at": "say4",
-            "caption": "Unexpected mismatch triggers full client re-render pass.",
+            "caption": "Add the client directive only to interactive leaves needing browser hooks.",
             "values": {
-              "b1": {
-                "text": "server"
-              },
-              "b2": {
-                "text": "DOM"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "mismatch"
-              }
+              "pageParts": "SaveJobButton (6 KB) + SearchFilterBar (12 KB)",
+              "stats": "Marked 'use client' for useState & onClick",
+              "calculateClientBundle": "shipped to browser: 18 KB"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "error"
+            "tones": { "pageParts": "data", "stats": "data", "calculateClientBundle": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Push the client boundary down to small interactive leaves like buttons.",
+            "values": {
+              "pageParts": "Only tiny leaves ship JS to browser",
+              "stats": "{ clientKb: 18, serverKb: 145, savedPct: 89 }",
+              "calculateClientBundle": "browser JS reduction: 89%"
             },
-            "arrows": []
+            "tones": { "pageParts": "ok", "stats": "ok", "calculateClientBundle": "ok" }
+          },
+          {
+            "at": "say14",
+            "caption": "Trace calculateClientBundle keeping read-only widgets out of the browser.",
+            "values": {
+              "pageParts": "shipped to browser: 18 KB",
+              "stats": "kept on server (0 KB shipped): 145 KB",
+              "calculateClientBundle": "browser JS reduction: 89%"
+            },
+            "tones": { "pageParts": "data", "stats": "ok", "calculateClientBundle": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "React Server Components (RSC): Execution Isolation & The RSC Wire Format",
-      "codeHash": "82832b23d15645d77a462b933f770a18e0ff4030e36d17a256555f15843de6c8",
+      "partIndex": 3,
+      "partTitle": "Streaming with <Suspense>: Showing Fast Parts First",
+      "codeHash": "9808d5d209c98be10219670e240a7e9b1be6d20fd947960d32cc8853892c0f0c",
       "spec": {
         "template": "flow",
-        "title": "React Server Component Wire Stream",
+        "title": "Streaming SSR Timeline: Instant Shell -> Streamed Suspense Panels",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Server",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Actions",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Components",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "directive",
-            "tappable": false
-          }
+          { "id": "sections", "label": "sections", "tappable": true },
+          { "id": "planStreamOrder", "label": "planStreamOrder", "tappable": true },
+          { "id": "SalaryInsights", "label": "SalaryInsights", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Server components integrate with server actions cleanly.",
-            "values": {
-              "n1": {
-                "text": "Server"
-              },
-              "n2": {
-                "text": "Actions"
-              },
-              "n3": {
-                "text": "Components"
-              },
-              "n4": {
-                "text": "directive"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Backend queries fetch analytics for dashboard layout.",
-            "values": {
-              "n1": {
-                "text": "Server"
-              },
-              "n2": {
-                "text": "Actions"
-              },
-              "n3": {
-                "text": "Components"
-              },
-              "n4": {
-                "text": "directive"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Components paradigm separates server and client models.",
-            "values": {
-              "n1": {
-                "text": "Server"
-              },
-              "n2": {
-                "text": "Actions"
-              },
-              "n3": {
-                "text": "Components"
-              },
-              "n4": {
-                "text": "directive"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Directive use client creates clean component boundary.",
+            "caption": "Flush the initial HTML shell immediately without waiting on slow queries.",
             "values": {
-              "n1": {
-                "text": "Server"
-              },
-              "n2": {
-                "text": "Actions"
-              },
-              "n3": {
-                "text": "Components"
-              },
-              "n4": {
-                "text": "directive"
-              }
+              "sections": { "var": "sections", "line": 11 },
+              "planStreamOrder": { "out": 1 },
+              "SalaryInsights": { "text": "Suspense" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "sections": "data", "planStreamOrder": "ok", "SalaryInsights": "idle" },
+            "arrows": [["sections", "planStreamOrder"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Stream ready HTML for SavedStats down the open connection once it finishes.",
+            "values": {
+              "sections": { "text": "SavedStats" },
+              "planStreamOrder": { "out": 2 },
+              "SalaryInsights": { "text": "350" }
             },
-            "arrows": []
+            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "data" },
+            "arrows": [["sections", "planStreamOrder"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Prioritize hydrating the section a user clicks while slow panels stream.",
+            "values": {
+              "sections": { "text": "JobList" },
+              "planStreamOrder": { "out": 1 },
+              "SalaryInsights": { "out": 3 }
+            },
+            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "ok" },
+            "arrows": [["sections", "planStreamOrder"], ["planStreamOrder", "SalaryInsights"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Trace planStreamOrder flushing fast shell parts ahead of slower panels.",
+            "values": {
+              "sections": { "out": 1 },
+              "planStreamOrder": { "out": 2 },
+              "SalaryInsights": { "out": 3 }
+            },
+            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "ok" },
+            "arrows": [["sections", "planStreamOrder"], ["planStreamOrder", "SalaryInsights"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "React Server Component Wire Stream",
+        "title": "Streaming SSR Timeline: Instant Shell -> Streamed Suspense Panels",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Server",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Actions",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Components",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "directive",
-            "tappable": false
-          }
+          { "id": "sections", "label": "sections", "tappable": true },
+          { "id": "planStreamOrder", "label": "planStreamOrder", "tappable": true },
+          { "id": "SalaryInsights", "label": "SalaryInsights", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Server components integrate with server actions cleanly.",
-            "values": {
-              "n1": {
-                "text": "Server"
-              },
-              "n2": {
-                "text": "Actions"
-              },
-              "n3": {
-                "text": "Components"
-              },
-              "n4": {
-                "text": "directive"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Backend queries fetch analytics for dashboard layout.",
-            "values": {
-              "n1": {
-                "text": "Server"
-              },
-              "n2": {
-                "text": "Actions"
-              },
-              "n3": {
-                "text": "Components"
-              },
-              "n4": {
-                "text": "directive"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Components paradigm separates server and client models.",
-            "values": {
-              "n1": {
-                "text": "Server"
-              },
-              "n2": {
-                "text": "Actions"
-              },
-              "n3": {
-                "text": "Components"
-              },
-              "n4": {
-                "text": "directive"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Directive use client creates clean component boundary.",
+            "caption": "Flush the initial HTML shell immediately without waiting on slow queries.",
             "values": {
-              "n1": {
-                "text": "Server"
-              },
-              "n2": {
-                "text": "Actions"
-              },
-              "n3": {
-                "text": "Components"
-              },
-              "n4": {
-                "text": "directive"
-              }
+              "sections": "4 dashboard panels (0ms, 120ms, 350ms)",
+              "planStreamOrder": "0ms SHELL: HeaderNav, JobList",
+              "SalaryInsights": "Shows calm <Suspense> skeleton at 0ms"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "sections": "data", "planStreamOrder": "ok", "SalaryInsights": "idle" },
+            "arrows": [["sections", "planStreamOrder"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Stream ready HTML for SavedStats down the open connection once it finishes.",
+            "values": {
+              "sections": "SavedStats query resolves on server",
+              "planStreamOrder": "120ms STREAM: SavedStats",
+              "SalaryInsights": "Still querying analytics (finishes at 350ms)"
             },
-            "arrows": []
+            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "data" },
+            "arrows": [["sections", "planStreamOrder"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Prioritize hydrating the section a user clicks while slow panels stream.",
+            "values": {
+              "sections": "JobList hydrates first on user click!",
+              "planStreamOrder": "0ms SHELL: HeaderNav, JobList",
+              "SalaryInsights": "350ms STREAM: SalaryInsights"
+            },
+            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "ok" },
+            "arrows": [["sections", "planStreamOrder"], ["planStreamOrder", "SalaryInsights"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Trace planStreamOrder flushing fast shell parts ahead of slower panels.",
+            "values": {
+              "sections": "0ms SHELL: HeaderNav, JobList",
+              "planStreamOrder": "120ms STREAM: SavedStats",
+              "SalaryInsights": "350ms STREAM: SalaryInsights"
+            },
+            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "ok" },
+            "arrows": [["sections", "planStreamOrder"], ["planStreamOrder", "SalaryInsights"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Asynchronous Streaming SSR with Suspense: HTML Chunk Flushing & Selective Hydration",
-      "codeHash": "20c88d2778b68ade547cbd6de4451bb08a790f1f54961565e58641b160036d68",
+      "partIndex": 4,
+      "partTitle": "Crossing the Server-to-Client Boundary Safely: Props & children Slots",
+      "codeHash": "0d6b2117c2a62665a6f75d3c54105c016f1322aa0b5dca35b7be0775fbfc34ed",
       "spec": {
-        "template": "boxes",
-        "title": "Streaming Suspense Chunk Pipeline",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "streaming",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "fallback",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Encoding",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "template",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Blocked Server-to-Client Props vs Safe Serializable Props & {children}",
+        "leftLabel": "Blocked Across Boundary",
+        "rightLabel": "Safe Serializable Pattern",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Streaming SSR drastically reduces server memory usage.",
-            "values": {
-              "b1": {
-                "text": "streaming"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "Encoding"
-              },
-              "b4": {
-                "text": "template"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Boundary renders fallback error message into stream.",
-            "values": {
-              "b1": {
-                "text": "streaming"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "Encoding"
-              },
-              "b4": {
-                "text": "template"
-              }
+            "caption": "Props crossing from Server to Client Components must be serializable.",
+            "left": {
+              "code": "Passing server functions or Symbols",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "{ id: '42', title: 'React Dev', remote: true }",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say3",
-            "caption": "Chunked Transfer Encoding flushes HTML progressively.",
-            "values": {
-              "b1": {
-                "text": "streaming"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "Encoding"
-              },
-              "b4": {
-                "text": "template"
-              }
+            "at": "say5",
+            "caption": "Keep onClick callbacks inside Client Components and pass plain data props.",
+            "left": {
+              "code": "checkSerializableProps({ id: '42', onClick: () => {} })",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Pass jobId='42' and define onClick inside client file",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Resolved component renders inside hidden template tag.",
-            "values": {
-              "b1": {
-                "text": "streaming"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "Encoding"
-              },
-              "b4": {
-                "text": "template"
-              }
+            "at": "say9",
+            "caption": "Pass pre-rendered Server views into Client modals via the children slot.",
+            "left": {
+              "code": "Client file directly importing Server Component",
+              "result": { "text": "JobDetailsServer" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "right": {
+              "code": "<JobModal><JobDetailsServer id='42' /></JobModal>",
+              "result": { "text": "children" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Trace checkSerializableProps approving plain data while blocking functions.",
+            "left": {
+              "code": "checkSerializableProps({ id: '42', tag: Symbol('x') })",
+              "result": { "out": 3 },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "checkSerializableProps({ id: '42', title: 'React Dev', remote: true })",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Streaming Suspense Chunk Pipeline",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "streaming",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "fallback",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Encoding",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "template",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Blocked Server-to-Client Props vs Safe Serializable Props & {children}",
+        "leftLabel": "Blocked Across Boundary",
+        "rightLabel": "Safe Serializable Pattern",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Streaming SSR drastically reduces server memory usage.",
-            "values": {
-              "b1": {
-                "text": "streaming"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "Encoding"
-              },
-              "b4": {
-                "text": "template"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Boundary renders fallback error message into stream.",
-            "values": {
-              "b1": {
-                "text": "streaming"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "Encoding"
-              },
-              "b4": {
-                "text": "template"
-              }
+            "caption": "Props crossing from Server to Client Components must be serializable.",
+            "left": {
+              "code": "Passing server functions or Symbols",
+              "result": "callback prop -> BLOCKED (onClick is function)",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "{ id: '42', title: 'React Dev', remote: true }",
+              "result": "plain job props -> SERIALIZABLE",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say3",
-            "caption": "Chunked Transfer Encoding flushes HTML progressively.",
-            "values": {
-              "b1": {
-                "text": "streaming"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "Encoding"
-              },
-              "b4": {
-                "text": "template"
-              }
+            "at": "say5",
+            "caption": "Keep onClick callbacks inside Client Components and pass plain data props.",
+            "left": {
+              "code": "checkSerializableProps({ id: '42', onClick: () => {} })",
+              "result": "callback prop -> BLOCKED (onClick is function)",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Pass jobId='42' and define onClick inside client file",
+              "result": "plain job props -> SERIALIZABLE",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Resolved component renders inside hidden template tag.",
-            "values": {
-              "b1": {
-                "text": "streaming"
-              },
-              "b2": {
-                "text": "fallback"
-              },
-              "b3": {
-                "text": "Encoding"
-              },
-              "b4": {
-                "text": "template"
-              }
+            "at": "say9",
+            "caption": "Pass pre-rendered Server views into Client modals via the children slot.",
+            "left": {
+              "code": "Client file directly importing Server Component",
+              "result": "Pulls heavy JobDetailsServer into browser JS!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Server-Client Boundary: Serialization Invariants & The Component Slot Pattern",
-      "codeHash": "b9fce4b70a3660f696c3eb342f9aa9445f9c6b5402e7d5f0bd8d66817c8ffb2b",
-      "spec": {
-        "template": "flow",
-        "title": "Server Client Boundary Slot Topology",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "boundary",
-            "tappable": false
+            "right": {
+              "code": "<JobModal><JobDetailsServer id='42' /></JobModal>",
+              "result": "Server renders children first — 0 KB JS shipped!",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "id": "n2",
-            "label": "Server",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Client",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "children",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Directive use client defines boundary in module graph.",
-            "values": {
-              "n1": {
-                "text": "boundary"
-              },
-              "n2": {
-                "text": "Server"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "children"
-              }
+            "at": "say10",
+            "caption": "Trace checkSerializableProps approving plain data while blocking functions.",
+            "left": {
+              "code": "checkSerializableProps({ id: '42', tag: Symbol('x') })",
+              "result": "symbol prop -> BLOCKED (tag is symbol)",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Server component evaluates data before passing to slot.",
-            "values": {
-              "n1": {
-                "text": "boundary"
-              },
-              "n2": {
-                "text": "Server"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "children"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Client component manages local interactive state wrapper.",
-            "values": {
-              "n1": {
-                "text": "boundary"
-              },
-              "n2": {
-                "text": "Server"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "children"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Children slot pattern composes server tree without bloat.",
-            "values": {
-              "n1": {
-                "text": "boundary"
-              },
-              "n2": {
-                "text": "Server"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "children"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Server Client Boundary Slot Topology",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "boundary",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Server",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Client",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "children",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Directive use client defines boundary in module graph.",
-            "values": {
-              "n1": {
-                "text": "boundary"
-              },
-              "n2": {
-                "text": "Server"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "children"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Server component evaluates data before passing to slot.",
-            "values": {
-              "n1": {
-                "text": "boundary"
-              },
-              "n2": {
-                "text": "Server"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "children"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Client component manages local interactive state wrapper.",
-            "values": {
-              "n1": {
-                "text": "boundary"
-              },
-              "n2": {
-                "text": "Server"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "children"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Children slot pattern composes server tree without bloat.",
-            "values": {
-              "n1": {
-                "text": "boundary"
-              },
-              "n2": {
-                "text": "Server"
-              },
-              "n3": {
-                "text": "Client"
-              },
-              "n4": {
-                "text": "children"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
+            "right": {
+              "code": "checkSerializableProps({ id: '42', title: 'React Dev', remote: true })",
+              "result": "plain job props -> SERIALIZABLE",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }

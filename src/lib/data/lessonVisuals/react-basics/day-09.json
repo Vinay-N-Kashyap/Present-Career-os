@@ -2,1389 +2,640 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 9,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Unidirectional Data Flow & State Ownership: Top-Down Invariants, Props Passing & Single Sources of Truth",
-      "codeHash": "9065b6210548020e3a4545bde46e641633da55ac20756bf129ce9ade810a395d",
+      "partIndex": 0,
+      "partTitle": "Passing Props Top-Down and Calling Parent Handlers",
+      "codeHash": "6c26258704d60bbafafb9e61319e5c08defad33d837389a0c2d0700659eb288a",
       "spec": {
         "template": "flow",
-        "title": "Top Down Props Propagation and Event Callback Architecture",
+        "title": "Top-Down Props Bundle & Upward Callback Flow",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Single Source of Truth",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "props",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Controlled Components",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Unidirectional Data Flow",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Data travels down the component tree strictly in one direction.",
-            "values": {
-              "n1": {
-                "text": "Single Source of Truth"
-              },
-              "n2": {
-                "text": "props"
-              },
-              "n3": {
-                "text": "Controlled Components"
-              },
-              "n4": {
-                "text": "Unidirectional Data Flow"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "The root component maintains the single source of truth.",
-            "values": {
-              "n1": {
-                "text": "Single Source of Truth"
-              },
-              "n2": {
-                "text": "props"
-              },
-              "n3": {
-                "text": "Controlled Components"
-              },
-              "n4": {
-                "text": "Unidirectional Data Flow"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Child components receive inputs passively through props.",
-            "values": {
-              "n1": {
-                "text": "Single Source of Truth"
-              },
-              "n2": {
-                "text": "props"
-              },
-              "n3": {
-                "text": "Controlled Components"
-              },
-              "n4": {
-                "text": "Unidirectional Data Flow"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say6",
-            "caption": "Controlled components report state changes through callbacks.",
-            "values": {
-              "n1": {
-                "text": "Single Source of Truth"
-              },
-              "n2": {
-                "text": "props"
-              },
-              "n3": {
-                "text": "Controlled Components"
-              },
-              "n4": {
-                "text": "Unidirectional Data Flow"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Top Down Props Propagation and Event Callback Architecture",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Single Source of Truth",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "props",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Controlled Components",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Unidirectional Data Flow",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Data travels down the component tree strictly in one direction.",
-            "values": {
-              "n1": {
-                "text": "Single Source of Truth"
-              },
-              "n2": {
-                "text": "props"
-              },
-              "n3": {
-                "text": "Controlled Components"
-              },
-              "n4": {
-                "text": "Unidirectional Data Flow"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "The root component maintains the single source of truth.",
-            "values": {
-              "n1": {
-                "text": "Single Source of Truth"
-              },
-              "n2": {
-                "text": "props"
-              },
-              "n3": {
-                "text": "Controlled Components"
-              },
-              "n4": {
-                "text": "Unidirectional Data Flow"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Child components receive inputs passively through props.",
-            "values": {
-              "n1": {
-                "text": "Single Source of Truth"
-              },
-              "n2": {
-                "text": "props"
-              },
-              "n3": {
-                "text": "Controlled Components"
-              },
-              "n4": {
-                "text": "Unidirectional Data Flow"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say6",
-            "caption": "Controlled components report state changes through callbacks.",
-            "values": {
-              "n1": {
-                "text": "Single Source of Truth"
-              },
-              "n2": {
-                "text": "props"
-              },
-              "n3": {
-                "text": "Controlled Components"
-              },
-              "n4": {
-                "text": "Unidirectional Data Flow"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Props Immutability & Defensive Freezing: The Read-Only Contract, Shallow Object.freeze & Anti-Patterns",
-      "codeHash": "d740b0c33dde48ff1b82b253578f935883a0555086a679ea70f9d0b66dffa3c4",
-      "spec": {
-        "template": "boxes",
-        "title": "Props Immutability Enforcement and Shallow Object Freezing",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "props",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Object.freeze()",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Shallow",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "React.memo",
-            "tappable": false
-          }
+          { "id": "TrackerBoard", "label": "TrackerBoard", "tappable": true },
+          { "id": "props", "label": "props", "tappable": true },
+          { "id": "JobRow", "label": "JobRow", "tappable": true },
+          { "id": "handleOpen", "label": "handleOpen", "tappable": true }
         ],
         "steps": [
           {
             "at": "say1",
-            "caption": "Incoming props represent an immutable snapshot of configuration.",
+            "caption": "Collect JSX attributes into one plain props object for the child.",
             "values": {
-              "b1": {
-                "text": "props"
-              },
-              "b2": {
-                "text": "Object.freeze()"
-              },
-              "b3": {
-                "text": "Shallow"
-              },
-              "b4": {
-                "text": "React.memo"
-              }
+              "TrackerBoard": { "var": "TrackerBoard", "line": 9 },
+              "props": { "text": "props" },
+              "JobRow": { "var": "JobRow", "line": 1 },
+              "handleOpen": { "text": "" }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "TrackerBoard": "data", "props": "data", "JobRow": "idle", "handleOpen": "idle" },
+            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"]]
           },
           {
-            "at": "say2",
-            "caption": "Development engines freeze prop descriptors to prevent mutation.",
+            "at": "say5",
+            "caption": "Send click callbacks whose names start with on downward as props.",
             "values": {
-              "b1": {
-                "text": "props"
-              },
-              "b2": {
-                "text": "Object.freeze()"
-              },
-              "b3": {
-                "text": "Shallow"
-              },
-              "b4": {
-                "text": "React.memo"
-              }
+              "TrackerBoard": { "var": "handleOpen", "line": 10 },
+              "props": { "text": "onOpen" },
+              "JobRow": { "out": 1 },
+              "handleOpen": { "var": "handleOpen", "line": 10 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "TrackerBoard": "data", "props": "ok", "JobRow": "data", "handleOpen": "data" },
+            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"]]
           },
           {
-            "at": "say3",
-            "caption": "Native freezing applies shallow protection to top level keys.",
+            "at": "say8",
+            "caption": "Trace JobRow running handleOpen callback then returning layout text.",
             "values": {
-              "b1": {
-                "text": "props"
-              },
-              "b2": {
-                "text": "Object.freeze()"
-              },
-              "b3": {
-                "text": "Shallow"
-              },
-              "b4": {
-                "text": "React.memo"
-              }
+              "TrackerBoard": { "out": 3 },
+              "props": { "out": 1 },
+              "JobRow": { "out": 3 },
+              "handleOpen": { "out": 2 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "TrackerBoard": "ok", "props": "ok", "JobRow": "ok", "handleOpen": "ok" },
+            "arrows": [["JobRow", "handleOpen"], ["handleOpen", "TrackerBoard"]]
           },
           {
-            "at": "say4",
-            "caption": "Referential equality allows memoized components to skip renders.",
+            "at": "say12",
+            "caption": "Keep JobRow reusable with one-way props and parent click handlers.",
             "values": {
-              "b1": {
-                "text": "props"
-              },
-              "b2": {
-                "text": "Object.freeze()"
-              },
-              "b3": {
-                "text": "Shallow"
-              },
-              "b4": {
-                "text": "React.memo"
-              }
+              "TrackerBoard": { "var": "TrackerBoard", "line": 9 },
+              "props": { "text": "title" },
+              "JobRow": { "out": 3 },
+              "handleOpen": { "out": 2 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "TrackerBoard": "ok", "props": "data", "JobRow": "ok", "handleOpen": "ok" },
+            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"], ["JobRow", "handleOpen"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Props Immutability Enforcement and Shallow Object Freezing",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "props",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Object.freeze()",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Shallow",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "React.memo",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "Top-Down Props Bundle & Upward Callback Flow",
+        "nodes": [
+          { "id": "TrackerBoard", "label": "TrackerBoard", "tappable": true },
+          { "id": "props", "label": "props", "tappable": true },
+          { "id": "JobRow", "label": "JobRow", "tappable": true },
+          { "id": "handleOpen", "label": "handleOpen", "tappable": true }
         ],
         "steps": [
           {
             "at": "say1",
-            "caption": "Incoming props represent an immutable snapshot of configuration.",
+            "caption": "Collect JSX attributes into one plain props object for the child.",
             "values": {
-              "b1": {
-                "text": "props"
-              },
-              "b2": {
-                "text": "Object.freeze()"
-              },
-              "b3": {
-                "text": "Shallow"
-              },
-              "b4": {
-                "text": "React.memo"
-              }
+              "TrackerBoard": "Parent owner creates handleOpen",
+              "props": "{ title: 'Frontend Dev', company: 'Vercel', onOpen }",
+              "JobRow": "Child receives single props bundle",
+              "handleOpen": "(passed as props.onOpen)"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "TrackerBoard": "data", "props": "data", "JobRow": "idle", "handleOpen": "idle" },
+            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"]]
           },
           {
-            "at": "say2",
-            "caption": "Development engines freeze prop descriptors to prevent mutation.",
+            "at": "say5",
+            "caption": "Send click callbacks whose names start with on downward as props.",
             "values": {
-              "b1": {
-                "text": "props"
-              },
-              "b2": {
-                "text": "Object.freeze()"
-              },
-              "b3": {
-                "text": "Shallow"
-              },
-              "b4": {
-                "text": "React.memo"
-              }
+              "TrackerBoard": "Passes onOpen: handleOpen downward",
+              "props": "onOpen is guarded by typeof check",
+              "JobRow": "Rendering row: Frontend Dev at Vercel",
+              "handleOpen": "Ready when child invokes props.onOpen"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "TrackerBoard": "data", "props": "ok", "JobRow": "data", "handleOpen": "data" },
+            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"]]
           },
           {
-            "at": "say3",
-            "caption": "Native freezing applies shallow protection to top level keys.",
+            "at": "say8",
+            "caption": "Trace JobRow running handleOpen callback then returning layout text.",
             "values": {
-              "b1": {
-                "text": "props"
-              },
-              "b2": {
-                "text": "Object.freeze()"
-              },
-              "b3": {
-                "text": "Shallow"
-              },
-              "b4": {
-                "text": "React.memo"
-              }
+              "TrackerBoard": "Returned card: Frontend Dev (Vercel)",
+              "props": "props stayed read-only during render",
+              "JobRow": "Returns 'Frontend Dev (Vercel)'",
+              "handleOpen": "Parent notified to open: Frontend Dev"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "TrackerBoard": "ok", "props": "ok", "JobRow": "ok", "handleOpen": "ok" },
+            "arrows": [["JobRow", "handleOpen"], ["handleOpen", "TrackerBoard"]]
           },
           {
-            "at": "say4",
-            "caption": "Referential equality allows memoized components to skip renders.",
+            "at": "say12",
+            "caption": "Keep JobRow reusable with one-way props and parent click handlers.",
             "values": {
-              "b1": {
-                "text": "props"
-              },
-              "b2": {
-                "text": "Object.freeze()"
-              },
-              "b3": {
-                "text": "Shallow"
-              },
-              "b4": {
-                "text": "React.memo"
-              }
+              "TrackerBoard": "Owns handlers & reuses JobRow cleanly",
+              "props": "Data flows down one way cleanly",
+              "JobRow": "Draws UI without editing parent data",
+              "handleOpen": "Handles click signals from any card"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "TrackerBoard": "ok", "props": "data", "JobRow": "ok", "handleOpen": "ok" },
+            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"], ["JobRow", "handleOpen"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Component Composition Paradigms: Compound Components, Props.children & Inversion of Control",
-      "codeHash": "38f4eed5b931cf60f4cd24be959d01a74793250fc5d41d9f86505ea387a6eb8e",
-      "spec": {
-        "template": "flow",
-        "title": "Compound Component Composition and Inversion of Control",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "props.children",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Compound Component",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "React.cloneElement()",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Inversion of Control",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Containers render nested child elements using the children prop.",
-            "values": {
-              "n1": {
-                "text": "props.children"
-              },
-              "n2": {
-                "text": "Compound Component"
-              },
-              "n3": {
-                "text": "React.cloneElement()"
-              },
-              "n4": {
-                "text": "Inversion of Control"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Compound systems coordinate sub components through shared state.",
-            "values": {
-              "n1": {
-                "text": "props.children"
-              },
-              "n2": {
-                "text": "Compound Component"
-              },
-              "n3": {
-                "text": "React.cloneElement()"
-              },
-              "n4": {
-                "text": "Inversion of Control"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Legacy implementations clone elements to inject implicit props.",
-            "values": {
-              "n1": {
-                "text": "props.children"
-              },
-              "n2": {
-                "text": "Compound Component"
-              },
-              "n3": {
-                "text": "React.cloneElement()"
-              },
-              "n4": {
-                "text": "Inversion of Control"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say8",
-            "caption": "Engineers build maintainable component libraries using composition.",
-            "values": {
-              "n1": {
-                "text": "props.children"
-              },
-              "n2": {
-                "text": "Compound Component"
-              },
-              "n3": {
-                "text": "React.cloneElement()"
-              },
-              "n4": {
-                "text": "Inversion of Control"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Compound Component Composition and Inversion of Control",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "props.children",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Compound Component",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "React.cloneElement()",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Inversion of Control",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Containers render nested child elements using the children prop.",
-            "values": {
-              "n1": {
-                "text": "props.children"
-              },
-              "n2": {
-                "text": "Compound Component"
-              },
-              "n3": {
-                "text": "React.cloneElement()"
-              },
-              "n4": {
-                "text": "Inversion of Control"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Compound systems coordinate sub components through shared state.",
-            "values": {
-              "n1": {
-                "text": "props.children"
-              },
-              "n2": {
-                "text": "Compound Component"
-              },
-              "n3": {
-                "text": "React.cloneElement()"
-              },
-              "n4": {
-                "text": "Inversion of Control"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Legacy implementations clone elements to inject implicit props.",
-            "values": {
-              "n1": {
-                "text": "props.children"
-              },
-              "n2": {
-                "text": "Compound Component"
-              },
-              "n3": {
-                "text": "React.cloneElement()"
-              },
-              "n4": {
-                "text": "Inversion of Control"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say8",
-            "caption": "Engineers build maintainable component libraries using composition.",
-            "values": {
-              "n1": {
-                "text": "props.children"
-              },
-              "n2": {
-                "text": "Compound Component"
-              },
-              "n3": {
-                "text": "React.cloneElement()"
-              },
-              "n4": {
-                "text": "Inversion of Control"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Type-Safe Prop Contracts with TypeScript: Discriminated Union Props, Polymorphic 'as' Props & Generics",
-      "codeHash": "d67db8f15af4581145c11aaa787a2e911b2f68e9aaf98b901b4cc8c45717b71b",
+      "partIndex": 1,
+      "partTitle": "Read-Only Props Invariant and Safe Array Copies",
+      "codeHash": "dcf31876cd56954061c8e258db4d95684a7ea27f0bc11c5140b381c7dcb0b151",
       "spec": {
         "template": "compare",
-        "title": "Discriminated Union Props vs Fragile Boolean Combinations",
-        "rows": [
-          {
-            "id": "r1",
-            "label": "Discriminated Union Props",
-            "tappable": false
-          },
-          {
-            "id": "r2",
-            "label": "TypeScript",
-            "tappable": false
-          },
-          {
-            "id": "r3",
-            "label": "Polymorphic Component",
-            "tappable": false
-          },
-          {
-            "id": "r4",
-            "label": "Forwarded Refs",
-            "tappable": false
-          }
-        ],
+        "title": "Mutating Inputs vs Read-Only Props & Spread Copies",
+        "leftLabel": "Direct Write / In-Place .sort()",
+        "rightLabel": "Read-Only Props & [...arr].sort()",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Static type systems eliminate invalid runtime state errors.",
-            "values": {
-              "r1": {
-                "text": "Discriminated Union Props"
-              },
-              "r2": {
-                "text": "TypeScript"
-              },
-              "r3": {
-                "text": "Polymorphic Component"
-              },
-              "r4": {
-                "text": "Forwarded Refs"
-              }
-            },
-            "tones": {
-              "r1": "data",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Discriminated unions link variant tags with matching companion props.",
-            "values": {
-              "r1": {
-                "text": "Discriminated Union Props"
-              },
-              "r2": {
-                "text": "TypeScript"
-              },
-              "r3": {
-                "text": "Polymorphic Component"
-              },
-              "r4": {
-                "text": "Forwarded Refs"
-              }
-            },
-            "tones": {
-              "r1": "data",
-              "r2": "data",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Polymorphic components validate custom element render tags.",
-            "values": {
-              "r1": {
-                "text": "Discriminated Union Props"
-              },
-              "r2": {
-                "text": "TypeScript"
-              },
-              "r3": {
-                "text": "Polymorphic Component"
-              },
-              "r4": {
-                "text": "Forwarded Refs"
-              }
-            },
-            "tones": {
-              "r1": "data",
-              "r2": "data",
-              "r3": "data",
-              "r4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Forwarded refs pass element handles safely to parent observers.",
-            "values": {
-              "r1": {
-                "text": "Discriminated Union Props"
-              },
-              "r2": {
-                "text": "TypeScript"
-              },
-              "r3": {
-                "text": "Polymorphic Component"
-              },
-              "r4": {
-                "text": "Forwarded Refs"
-              }
+            "caption": "Compare direct prop reassignment failing against frozen object guards.",
+            "left": {
+              "code": "props.theme = 'light';",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "data",
-              "r2": "ok",
-              "r3": "ok",
-              "r4": "ok"
+            "right": {
+              "code": "Object.freeze({ title: 'UI Engineer', theme: 'dark' })",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Spot how array sort changes original items unless copied beforehand.",
+            "left": {
+              "code": "originalJobs.sort()",
+              "result": { "text": "sort" },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "const sortedCopy = [...originalJobs].sort();",
+              "result": { "var": "sortedCopy", "line": 16 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Copy originalJobs with spread syntax before sorting safely inside.",
+            "left": {
+              "code": "Mutates parent array reference",
+              "result": { "text": "Data" },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "const sortedCopy = [...originalJobs].sort();",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Keep original parent array intact while producing sorted copy list.",
+            "left": {
+              "code": "props.theme = 'light'",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "originalJobs + sortedCopy",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Discriminated Union Props vs Fragile Boolean Combinations",
-        "rows": [
-          {
-            "id": "r1",
-            "label": "Discriminated Union Props",
-            "tappable": false
-          },
-          {
-            "id": "r2",
-            "label": "TypeScript",
-            "tappable": false
-          },
-          {
-            "id": "r3",
-            "label": "Polymorphic Component",
-            "tappable": false
-          },
-          {
-            "id": "r4",
-            "label": "Forwarded Refs",
-            "tappable": false
-          }
-        ],
+        "title": "Mutating Inputs vs Read-Only Props & Spread Copies",
+        "leftLabel": "Direct Write / In-Place .sort()",
+        "rightLabel": "Read-Only Props & [...arr].sort()",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Static type systems eliminate invalid runtime state errors.",
-            "values": {
-              "r1": {
-                "text": "Discriminated Union Props"
-              },
-              "r2": {
-                "text": "TypeScript"
-              },
-              "r3": {
-                "text": "Polymorphic Component"
-              },
-              "r4": {
-                "text": "Forwarded Refs"
-              }
-            },
-            "tones": {
-              "r1": "data",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Discriminated unions link variant tags with matching companion props.",
-            "values": {
-              "r1": {
-                "text": "Discriminated Union Props"
-              },
-              "r2": {
-                "text": "TypeScript"
-              },
-              "r3": {
-                "text": "Polymorphic Component"
-              },
-              "r4": {
-                "text": "Forwarded Refs"
-              }
-            },
-            "tones": {
-              "r1": "data",
-              "r2": "data",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Polymorphic components validate custom element render tags.",
-            "values": {
-              "r1": {
-                "text": "Discriminated Union Props"
-              },
-              "r2": {
-                "text": "TypeScript"
-              },
-              "r3": {
-                "text": "Polymorphic Component"
-              },
-              "r4": {
-                "text": "Forwarded Refs"
-              }
-            },
-            "tones": {
-              "r1": "data",
-              "r2": "data",
-              "r3": "data",
-              "r4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Forwarded refs pass element handles safely to parent observers.",
-            "values": {
-              "r1": {
-                "text": "Discriminated Union Props"
-              },
-              "r2": {
-                "text": "TypeScript"
-              },
-              "r3": {
-                "text": "Polymorphic Component"
-              },
-              "r4": {
-                "text": "Forwarded Refs"
-              }
+            "caption": "Compare direct prop reassignment failing against frozen object guards.",
+            "left": {
+              "code": "props.theme = 'light';",
+              "result": "Blocked direct edit: TypeError",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "data",
-              "r2": "ok",
-              "r3": "ok",
-              "r4": "ok"
+            "right": {
+              "code": "Object.freeze({ title: 'UI Engineer', theme: 'dark' })",
+              "result": "Badge[UI Engineer:dark]",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Spot how array sort changes original items unless copied beforehand.",
+            "left": {
+              "code": "originalJobs.sort()",
+              "result": "Danger: mutates caller's array in memory!",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "const sortedCopy = [...originalJobs].sort();",
+              "result": "Clones [Data, Backend, AI] before sorting",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Copy originalJobs with spread syntax before sorting safely inside.",
+            "left": {
+              "code": "Mutates parent array reference",
+              "result": "Siblings lose original item ordering",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "const sortedCopy = [...originalJobs].sort();",
+              "result": "Sorted copy: AI, Backend, Data",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Keep original parent array intact while producing sorted copy list.",
+            "left": {
+              "code": "props.theme = 'light'",
+              "result": "Strict mode throws TypeError cleanly",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "originalJobs + sortedCopy",
+              "result": "Original stays: Data, Backend, AI",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Default Props vs Destructuring Defaults: Evaluation Timing, Nullish Coalescing & Modern Best Practices",
-      "codeHash": "19e02eb628d502d1cd46a7c57bff7ad174e2fd5e2047f3cb4361181ea0beb346",
+      "partIndex": 2,
+      "partTitle": "Default Prop Values for Missing Optional Inputs",
+      "codeHash": "4dc7eff91b9fbed54da597121de3f08848318e9ac0825ac393a6aec27d3efb2b",
       "spec": {
         "template": "boxes",
-        "title": "Modern Parameter Destructuring Defaults and Fallback Evaluation",
+        "title": "Destructuring Defaults vs Nullish Coalescing (??)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "defaultProps",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Destructuring Defaults",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Nullish Coalescing",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "React",
-            "tappable": false
-          }
+          { "id": "Button", "label": "Button", "tappable": true },
+          { "id": "Tag", "label": "Tag", "tappable": true },
+          { "id": "finalTone", "label": "finalTone", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Static default properties face deprecation in modern architectures.",
+            "caption": "Fill missing color prop cleanly using default parameter value.",
             "values": {
-              "b1": {
-                "text": "defaultProps"
-              },
-              "b2": {
-                "text": "Destructuring Defaults"
-              },
-              "b3": {
-                "text": "Nullish Coalescing"
-              },
-              "b4": {
-                "text": "React"
-              }
+              "Button": { "var": "Button", "line": 1 },
+              "Tag": { "text": "" },
+              "finalTone": { "text": "" }
             },
-            "tones": {
-              "b1": "error",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Destructuring defaults provide clean parameter fallback assignments.",
-            "values": {
-              "b1": {
-                "text": "defaultProps"
-              },
-              "b2": {
-                "text": "Destructuring Defaults"
-              },
-              "b3": {
-                "text": "Nullish Coalescing"
-              },
-              "b4": {
-                "text": "React"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "Button": "data", "Tag": "idle", "finalTone": "idle" }
           },
           {
             "at": "say5",
-            "caption": "Undefined values trigger fallbacks while null preserves presence.",
+            "caption": "Use nullish coalescing fallback when API responses deliver null.",
             "values": {
-              "b1": {
-                "text": "defaultProps"
-              },
-              "b2": {
-                "text": "Destructuring Defaults"
-              },
-              "b3": {
-                "text": "Nullish Coalescing"
-              },
-              "b4": {
-                "text": "React"
-              }
+              "Button": { "text": "undefined" },
+              "Tag": { "var": "Tag", "line": 5 },
+              "finalTone": { "var": "finalTone", "line": 6 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "Button": "data", "Tag": "data", "finalTone": "ok" }
           },
           {
             "at": "say7",
-            "caption": "Nullish coalescing avoids false positive fallbacks for zero and false.",
+            "caption": "Render default blue styling first then apply explicit red class.",
             "values": {
-              "b1": {
-                "text": "defaultProps"
-              },
-              "b2": {
-                "text": "Destructuring Defaults"
-              },
-              "b3": {
-                "text": "Nullish Coalescing"
-              },
-              "b4": {
-                "text": "React"
-              }
+              "Button": { "out": 1 },
+              "Tag": { "out": 2 },
+              "finalTone": { "text": "" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "Button": "ok", "Tag": "ok", "finalTone": "idle" }
+          },
+          {
+            "at": "say8",
+            "caption": "Fall back cleanly on undefined while Tag rescues null to slate.",
+            "values": {
+              "Button": { "out": 3 },
+              "Tag": { "out": 4 },
+              "finalTone": { "out": 4 }
+            },
+            "tones": { "Button": "ok", "Tag": "ok", "finalTone": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Modern Parameter Destructuring Defaults and Fallback Evaluation",
+        "title": "Destructuring Defaults vs Nullish Coalescing (??)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "defaultProps",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Destructuring Defaults",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Nullish Coalescing",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "React",
-            "tappable": false
-          }
+          { "id": "Button", "label": "Button", "tappable": true },
+          { "id": "Tag", "label": "Tag", "tappable": true },
+          { "id": "finalTone", "label": "finalTone", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Static default properties face deprecation in modern architectures.",
+            "caption": "Fill missing color prop cleanly using default parameter value.",
             "values": {
-              "b1": {
-                "text": "defaultProps"
-              },
-              "b2": {
-                "text": "Destructuring Defaults"
-              },
-              "b3": {
-                "text": "Nullish Coalescing"
-              },
-              "b4": {
-                "text": "React"
-              }
+              "Button": "{ label, color = 'blue' } defaults missing prop",
+              "Tag": "(idle until null input check)",
+              "finalTone": "(waiting)"
             },
-            "tones": {
-              "b1": "error",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Destructuring defaults provide clean parameter fallback assignments.",
-            "values": {
-              "b1": {
-                "text": "defaultProps"
-              },
-              "b2": {
-                "text": "Destructuring Defaults"
-              },
-              "b3": {
-                "text": "Nullish Coalescing"
-              },
-              "b4": {
-                "text": "React"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "Button": "data", "Tag": "idle", "finalTone": "idle" }
           },
           {
             "at": "say5",
-            "caption": "Undefined values trigger fallbacks while null preserves presence.",
+            "caption": "Use nullish coalescing fallback when API responses deliver null.",
             "values": {
-              "b1": {
-                "text": "defaultProps"
-              },
-              "b2": {
-                "text": "Destructuring Defaults"
-              },
-              "b3": {
-                "text": "Nullish Coalescing"
-              },
-              "b4": {
-                "text": "React"
-              }
+              "Button": "= 'blue' fires on omitted or undefined",
+              "Tag": "tone ?? 'slate' catches undefined AND null",
+              "finalTone": "Resolved 'slate' cleanly (keeps 0 or '')"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "Button": "data", "Tag": "data", "finalTone": "ok" }
           },
           {
             "at": "say7",
-            "caption": "Nullish coalescing avoids false positive fallbacks for zero and false.",
+            "caption": "Render default blue styling first then apply explicit red class.",
             "values": {
-              "b1": {
-                "text": "defaultProps"
-              },
-              "b2": {
-                "text": "Destructuring Defaults"
-              },
-              "b3": {
-                "text": "Nullish Coalescing"
-              },
-              "b4": {
-                "text": "React"
-              }
+              "Button": "<button class=\"blue\">Save</button>",
+              "Tag": "Override: <button class=\"red\">Delete</button>",
+              "finalTone": "(not used on Button)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
+            "tones": { "Button": "ok", "Tag": "ok", "finalTone": "idle" }
+          },
+          {
+            "at": "say8",
+            "caption": "Fall back cleanly on undefined while Tag rescues null to slate.",
+            "values": {
+              "Button": "<button class=\"blue\">Draft</button>",
+              "Tag": "<span class=\"slate\">Remote</span>",
+              "finalTone": "tone: null rescued -> 'slate'"
+            },
+            "tones": { "Button": "ok", "Tag": "ok", "finalTone": "ok" }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 3,
+      "partTitle": "Dynamic Expressions in Props and the Badge Component",
+      "codeHash": "fd9aa7bc12071b1310594f9885f875d3a65479328e37fc0335e78aa72cf1084d",
+      "spec": {
+        "template": "compare",
+        "title": "Badge Zero State vs Dynamic Job Counts",
+        "leftLabel": "Zero Count (count === 0)",
+        "rightLabel": "Dynamic Count (> 0)",
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Select distinct messages dynamically using one ternary expression.",
+            "left": {
+              "code": "count === 0 ? 'No new jobs' : ...",
+              "result": { "var": "Badge", "line": 1 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "count + ' new jobs'",
+              "result": { "var": "message", "line": 2 },
+              "tone": "data",
+              "checks": []
             }
+          },
+          {
+            "at": "say6",
+            "caption": "Measure alerts length inside HeaderBar and pass count downward.",
+            "left": {
+              "code": "HeaderBar({ alerts: [] })",
+              "result": { "var": "HeaderBar", "line": 6 },
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "Badge({ count: totalAlerts })",
+              "result": { "var": "totalAlerts", "line": 7 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Show No new jobs on zero while positive counts show plural jobs.",
+            "left": {
+              "code": "Badge({ count: 0 })",
+              "result": { "out": 1 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "Badge({ count: 3 }) & Badge({ count: 12 })",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Delegate array length dynamically so header badge stays accurate.",
+            "left": {
+              "code": "0 -> No new jobs (exact match)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            },
+            "right": {
+              "code": "HeaderBar({ alerts: ['A', 'B'] })",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "compare",
+        "title": "Badge Zero State vs Dynamic Job Counts",
+        "leftLabel": "Zero Count (count === 0)",
+        "rightLabel": "Dynamic Count (> 0)",
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Select distinct messages dynamically using one ternary expression.",
+            "left": {
+              "code": "count === 0 ? 'No new jobs' : ...",
+              "result": "Takes left ternary branch cleanly",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "count + ' new jobs'",
+              "result": "Formats live count inside <span>",
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Measure alerts length inside HeaderBar and pass count downward.",
+            "left": {
+              "code": "HeaderBar({ alerts: [] })",
+              "result": "alerts.length === 0 passes 0 down",
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "Badge({ count: totalAlerts })",
+              "result": "Computes totalAlerts = 2 dynamically",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Show No new jobs on zero while positive counts show plural jobs.",
+            "left": {
+              "code": "Badge({ count: 0 })",
+              "result": "<span>No new jobs</span>",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "Badge({ count: 3 }) & Badge({ count: 12 })",
+              "result": "<span>3 new jobs</span> / <span>12 new jobs</span>",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Delegate array length dynamically so header badge stays accurate.",
+            "left": {
+              "code": "0 -> No new jobs (exact match)",
+              "result": "<span>No new jobs</span>",
+              "tone": "ok",
+              "checks": []
+            },
+            "right": {
+              "code": "HeaderBar({ alerts: ['A', 'B'] })",
+              "result": "<span>2 new jobs</span>",
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Composing Flexible Containers with props.children",
+      "codeHash": "1c08b8ee0e4a3f56b0b9bce336f9f46f30723ba56e93183049f9e4965f5a1aff",
+      "spec": {
+        "template": "boxes",
+        "title": "Flexible Wrapper Slots via props.children",
+        "boxes": [
+          { "id": "Panel", "label": "Panel", "tappable": true },
+          { "id": "topCard", "label": "topCard", "tappable": true },
+          { "id": "noteCard", "label": "noteCard", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say4",
+            "caption": "Collect nested JSX tags automatically inside props children slot.",
+            "values": {
+              "Panel": { "var": "Panel", "line": 1 },
+              "topCard": { "text": "" },
+              "noteCard": { "text": "" }
+            },
+            "tones": { "Panel": "data", "topCard": "idle", "noteCard": "idle" }
+          },
+          {
+            "at": "say5",
+            "caption": "Format both array children lists and single string notes inside.",
+            "values": {
+              "Panel": { "var": "body", "line": 2 },
+              "topCard": { "var": "topCard", "line": 6 },
+              "noteCard": { "var": "noteCard", "line": 10 }
+            },
+            "tones": { "Panel": "data", "topCard": "data", "noteCard": "data" }
+          },
+          {
+            "at": "say7",
+            "caption": "Frame distinct job cards and tip text using one shared Panel.",
+            "values": {
+              "Panel": { "text": "heading" },
+              "topCard": { "out": 1 },
+              "noteCard": { "out": 2 }
+            },
+            "tones": { "Panel": "ok", "topCard": "ok", "noteCard": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Group job details badges and buttons cleanly inside JobCard slots.",
+            "values": {
+              "Panel": { "text": "ReactNode" },
+              "topCard": { "out": 1 },
+              "noteCard": { "out": 2 }
+            },
+            "tones": { "Panel": "ok", "topCard": "ok", "noteCard": "ok" }
+          }
+        ]
+      },
+      "filled": {
+        "template": "boxes",
+        "title": "Flexible Wrapper Slots via props.children",
+        "boxes": [
+          { "id": "Panel", "label": "Panel", "tappable": true },
+          { "id": "topCard", "label": "topCard", "tappable": true },
+          { "id": "noteCard", "label": "noteCard", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say4",
+            "caption": "Collect nested JSX tags automatically inside props children slot.",
+            "values": {
+              "Panel": "Frames { heading, children } without hardcoding",
+              "topCard": "<Panel heading=\"Interviews\">...</Panel>",
+              "noteCard": "<Panel heading=\"Tip\">...</Panel>"
+            },
+            "tones": { "Panel": "data", "topCard": "idle", "noteCard": "idle" }
+          },
+          {
+            "at": "say5",
+            "caption": "Format both array children lists and single string notes inside.",
+            "values": {
+              "Panel": "Checks Array.isArray(children) cleanly",
+              "topCard": "Array children joined with ' | '",
+              "noteCard": "Single string child placed directly in <div>"
+            },
+            "tones": { "Panel": "data", "topCard": "data", "noteCard": "data" }
+          },
+          {
+            "at": "say7",
+            "caption": "Frame distinct job cards and tip text using one shared Panel.",
+            "values": {
+              "Panel": "Zero changes needed in Panel itself",
+              "topCard": "<section><h2>Interviews</h2><div>Stripe - Friday | Apply button</div></section>",
+              "noteCard": "<section><h2>Tip</h2><div>Send a thank-you note after every call</div></section>"
+            },
+            "tones": { "Panel": "ok", "topCard": "ok", "noteCard": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Group job details badges and buttons cleanly inside JobCard slots.",
+            "values": {
+              "Panel": "TypeScript: children: React.ReactNode",
+              "topCard": "Hosts JobItem, Badge & Button together",
+              "noteCard": "Keeps spacing uniform across all tracker cards"
+            },
+            "tones": { "Panel": "ok", "topCard": "ok", "noteCard": "ok" }
           }
         ]
       }

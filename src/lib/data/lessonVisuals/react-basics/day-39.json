@@ -2,1225 +2,482 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 39,
-  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
-  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "The Dual-Render Lifecycle of useDeferredValue: Urgent First, Deferred Second",
-      "codeHash": "b35c741a2e73712880aea7dd849459f4f0ca6979ae50151f5a2836ce6d8e2b04",
+      "partIndex": 0,
+      "partTitle": "How useDeferredValue Works: Dual-Render Lifecycle When You Do Not Own setState",
+      "codeHash": "eb4a5dbc6974ac6c33f3ba532add1a04e3390578f643b5a4024654c4b921960f",
       "spec": {
-        "template": "boxes",
-        "title": "Dual Render Lifecycle",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "currentValue"
-          },
-          {
-            "id": "b2",
-            "label": "deferredValue"
-          },
-          {
-            "id": "b3",
-            "label": "childRenderCount"
-          },
-          {
-            "id": "b4",
-            "label": "renderChild"
-          }
+        "template": "flow",
+        "title": "Dual-Render Lifecycle: rawQuery -> useDeferredValue -> deferredQuery",
+        "nodes": [
+          { "id": "raw", "label": "latestRaw", "tappable": true },
+          { "id": "defer", "label": "useDeferredValue", "tappable": true },
+          { "id": "committed", "label": "committedValue", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Urgent render executes immediately using previous stale value.",
-            "values": {
-              "b1": {
-                "text": "currentValue"
-              },
-              "b2": {
-                "text": "deferredValue"
-              },
-              "b3": {
-                "text": "childRenderCount"
-              },
-              "b4": {
-                "text": "renderChild"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Scheduler dispatches background render passing new value to hook.",
-            "values": {
-              "b1": {
-                "text": "currentValue"
-              },
-              "b2": {
-                "text": "deferredValue"
-              },
-              "b3": {
-                "text": "childRenderCount"
-              },
-              "b4": {
-                "text": "renderChild"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Hook bifurcates single prop change into urgent and deferred passes.",
+            "caption": "Return the previous committed value during urgent synchronous Pass One.",
             "values": {
-              "b1": {
-                "text": "currentValue"
-              },
-              "b2": {
-                "text": "deferredValue"
-              },
-              "b3": {
-                "text": "childRenderCount"
-              },
-              "b4": {
-                "text": "renderChild"
-              }
+              "raw": { "out": 1 },
+              "defer": { "text": "useDeferredValue" },
+              "committed": { "text": "committedValue" }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "ok"
-            }
+            "tones": { "raw": "ok", "defer": "data", "committed": "idle" },
+            "arrows": [["raw", "defer"]]
           },
           {
             "at": "say5",
-            "caption": "Comparing fresh prop against deferred value detects stale interface.",
+            "caption": "Abort superseded background passes automatically whenever rapid typing arrives.",
             "values": {
-              "b1": {
-                "text": "currentValue"
-              },
-              "b2": {
-                "text": "deferredValue"
-              },
-              "b3": {
-                "text": "childRenderCount"
-              },
-              "b4": {
-                "text": "renderChild"
-              }
+              "raw": { "out": 2 },
+              "defer": { "out": 3 },
+              "committed": { "text": "committedValue" }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "raw": "ok", "defer": "error", "committed": "idle" },
+            "arrows": [["raw", "defer"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Commit the latest deferred value cleanly once background rendering finishes.",
+            "values": {
+              "raw": { "out": 4 },
+              "defer": { "text": "flushDeferredPass" },
+              "committed": { "out": 4 }
+            },
+            "tones": { "raw": "ok", "defer": "ok", "committed": "ok" },
+            "arrows": [["defer", "committed"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Keep Pass One snappy while Pass Two catches up cleanly in the background.",
+            "values": {
+              "raw": { "out": 5 },
+              "defer": { "text": "useDeferredValue" },
+              "committed": { "out": 6 }
+            },
+            "tones": { "raw": "ok", "defer": "ok", "committed": "ok" },
+            "arrows": [["raw", "defer"], ["defer", "committed"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Dual Render Lifecycle",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "currentValue"
-          },
-          {
-            "id": "b2",
-            "label": "deferredValue"
-          },
-          {
-            "id": "b3",
-            "label": "childRenderCount"
-          },
-          {
-            "id": "b4",
-            "label": "renderChild"
-          }
+        "template": "flow",
+        "title": "Dual-Render Lifecycle: rawQuery -> useDeferredValue -> deferredQuery",
+        "nodes": [
+          { "id": "raw", "label": "latestRaw", "tappable": true },
+          { "id": "defer", "label": "useDeferredValue", "tappable": true },
+          { "id": "committed", "label": "committedValue", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Urgent render executes immediately using previous stale value.",
-            "values": {
-              "b1": {
-                "text": "currentValue"
-              },
-              "b2": {
-                "text": "deferredValue"
-              },
-              "b3": {
-                "text": "childRenderCount"
-              },
-              "b4": {
-                "text": "renderChild"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Scheduler dispatches background render passing new value to hook.",
-            "values": {
-              "b1": {
-                "text": "currentValue"
-              },
-              "b2": {
-                "text": "deferredValue"
-              },
-              "b3": {
-                "text": "childRenderCount"
-              },
-              "b4": {
-                "text": "renderChild"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Hook bifurcates single prop change into urgent and deferred passes.",
+            "caption": "Return the previous committed value during urgent synchronous Pass One.",
             "values": {
-              "b1": {
-                "text": "currentValue"
-              },
-              "b2": {
-                "text": "deferredValue"
-              },
-              "b3": {
-                "text": "childRenderCount"
-              },
-              "b4": {
-                "text": "renderChild"
-              }
+              "raw": "Pass 1 (Urgent): raw=\"R\", deferred=\"\" (stale=true)",
+              "defer": "holds previous '' during Pass 1",
+              "committed": "'' (unchanged, non-blocking)"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "ok"
-            }
+            "tones": { "raw": "ok", "defer": "data", "committed": "idle" },
+            "arrows": [["raw", "defer"]]
           },
           {
             "at": "say5",
-            "caption": "Comparing fresh prop against deferred value detects stale interface.",
+            "caption": "Abort superseded background passes automatically whenever rapid typing arrives.",
             "values": {
-              "b1": {
-                "text": "currentValue"
-              },
-              "b2": {
-                "text": "deferredValue"
-              },
-              "b3": {
-                "text": "childRenderCount"
-              },
-              "b4": {
-                "text": "renderChild"
-              }
+              "raw": "Pass 1 (Urgent): raw=\"Re\", deferred=\"\" (stale=true)",
+              "defer": "-> aborted stale Pass 2 for \"R\"",
+              "committed": "'' (skips obsolete 'R' render)"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "raw": "ok", "defer": "error", "committed": "idle" },
+            "arrows": [["raw", "defer"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Commit the latest deferred value cleanly once background rendering finishes.",
+            "values": {
+              "raw": "Pass 2 (Deferred Commit): raw=\"Re\", deferred=\"Re\" (stale=false)",
+              "defer": "flushDeferredPass()",
+              "committed": "committedValue=\"Re\" (stale=false)"
+            },
+            "tones": { "raw": "ok", "defer": "ok", "committed": "ok" },
+            "arrows": [["defer", "committed"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Keep Pass One snappy while Pass Two catches up cleanly in the background.",
+            "values": {
+              "raw": "Pass 1 (Urgent): raw=\"React\", deferred=\"Re\" (stale=true)",
+              "defer": "interruptible Pass 2 scheduled",
+              "committed": "Pass 2 (Deferred Commit): raw=\"React\", deferred=\"React\" (stale=false)"
+            },
+            "tones": { "raw": "ok", "defer": "ok", "committed": "ok" },
+            "arrows": [["raw", "defer"], ["defer", "committed"]]
           }
         ]
       }
     },
     {
-      "partTitle": "useDeferredValue vs setTimeout Debounce: Architectural Benchmarks",
-      "codeHash": "e077ac696981d5c81773386295de4c4a53b41e8b86721c10ff6e0812c2879765",
+      "partIndex": 1,
+      "partTitle": "Debouncing vs. useDeferredValue: Honest Benchmarks & When You Still Need Debounce",
+      "codeHash": "a4a0d10c538c876e577c0a90a8902d2ad45bda6a73fec202079e2c8a0892b0a1",
       "spec": {
-        "template": "states",
-        "title": "Adaptive Scheduling vs Debounce",
-        "states": [
-          {
-            "id": "s1",
-            "label": "deviceType"
-          },
-          {
-            "id": "s2",
-            "label": "computeDurationMs"
-          },
-          {
-            "id": "s3",
-            "label": "debounceDelayMs"
-          },
-          {
-            "id": "s4",
-            "label": "deferredWaitMs"
-          }
-        ],
+        "template": "compare",
+        "title": "Fixed Debouncing vs. Hardware-Adaptive useDeferredValue",
+        "leftLabel": "Fixed Debounce",
+        "rightLabel": "useDeferredValue",
         "steps": [
           {
-            "at": "say2",
-            "caption": "Timer debouncing locks calculations into rigid arbitrary delays.",
-            "values": {
-              "s1": {
-                "text": "deviceType"
-              },
-              "s2": {
-                "text": "computeDurationMs"
-              },
-              "s3": {
-                "text": "debounceDelayMs"
-              },
-              "s4": {
-                "text": "deferredWaitMs"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "error",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Debouncing on slow budget mobile phones drops frames and freezes.",
-            "values": {
-              "s1": {
-                "text": "deviceType"
-              },
-              "s2": {
-                "text": "computeDurationMs"
-              },
-              "s3": {
-                "text": "debounceDelayMs"
-              },
-              "s4": {
-                "text": "deferredWaitMs"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "error",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Deferred values adapt dynamically to hardware computational capacity.",
-            "values": {
-              "s1": {
-                "text": "deviceType"
-              },
-              "s2": {
-                "text": "computeDurationMs"
-              },
-              "s3": {
-                "text": "debounceDelayMs"
-              },
-              "s4": {
-                "text": "deferredWaitMs"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "data",
-              "s4": "ok"
-            }
+            "caption": "Use debouncing when throttling remote network requests over the wire.",
+            "left": { "code": "debounce(fetchJobs, 300)", "result": { "text": "debounceWaitMs" }, "tone": "ok", "checks": ["Limits API calls"] },
+            "right": { "code": "useDeferredValue(query)", "result": { "text": "deferredTotalMs" }, "tone": "data", "checks": ["For CPU rendering"] }
           },
           {
             "at": "say5",
-            "caption": "Adaptive scheduling begins immediately without enforcing idle delays.",
-            "values": {
-              "s1": {
-                "text": "deviceType"
-              },
-              "s2": {
-                "text": "computeDurationMs"
-              },
-              "s3": {
-                "text": "debounceDelayMs"
-              },
-              "s4": {
-                "text": "deferredWaitMs"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "caption": "Avoid arbitrary idle waits on fast laptops during local list filtering.",
+            "left": { "code": "300ms wait + 15ms render", "result": { "out": 1 }, "tone": "error", "checks": ["Wasted idle delay"] },
+            "right": { "code": "0ms wait + 15ms render", "result": { "out": 1 }, "tone": "ok", "checks": ["Starts immediately"] }
+          },
+          {
+            "at": "say6",
+            "caption": "Prevent dropped frames on slower budget phones via interruptible slicing.",
+            "left": { "code": "300ms wait + 140ms sync", "result": { "out": 2 }, "tone": "error", "checks": ["Eight dropped frames"] },
+            "right": { "code": "0ms wait + 5ms slices", "result": { "out": 2 }, "tone": "ok", "checks": ["Zero dropped frames"] }
+          },
+          {
+            "at": "say13",
+            "caption": "Combine network debouncing with deferred local UI rendering cleanly.",
+            "left": { "code": "debounceTotalMs = 440ms", "result": { "out": 2 }, "tone": "error", "checks": ["Fixed delay constant"] },
+            "right": { "code": "deferredTotalMs = 140ms", "result": { "out": 1 }, "tone": "ok", "checks": ["Adapts to CPU speed"] }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Adaptive Scheduling vs Debounce",
-        "states": [
-          {
-            "id": "s1",
-            "label": "deviceType"
-          },
-          {
-            "id": "s2",
-            "label": "computeDurationMs"
-          },
-          {
-            "id": "s3",
-            "label": "debounceDelayMs"
-          },
-          {
-            "id": "s4",
-            "label": "deferredWaitMs"
-          }
-        ],
+        "template": "compare",
+        "title": "Fixed Debouncing vs. Hardware-Adaptive useDeferredValue",
+        "leftLabel": "Fixed Debounce",
+        "rightLabel": "useDeferredValue",
         "steps": [
           {
-            "at": "say2",
-            "caption": "Timer debouncing locks calculations into rigid arbitrary delays.",
-            "values": {
-              "s1": {
-                "text": "deviceType"
-              },
-              "s2": {
-                "text": "computeDurationMs"
-              },
-              "s3": {
-                "text": "debounceDelayMs"
-              },
-              "s4": {
-                "text": "deferredWaitMs"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "error",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Debouncing on slow budget mobile phones drops frames and freezes.",
-            "values": {
-              "s1": {
-                "text": "deviceType"
-              },
-              "s2": {
-                "text": "computeDurationMs"
-              },
-              "s3": {
-                "text": "debounceDelayMs"
-              },
-              "s4": {
-                "text": "deferredWaitMs"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "error",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Deferred values adapt dynamically to hardware computational capacity.",
-            "values": {
-              "s1": {
-                "text": "deviceType"
-              },
-              "s2": {
-                "text": "computeDurationMs"
-              },
-              "s3": {
-                "text": "debounceDelayMs"
-              },
-              "s4": {
-                "text": "deferredWaitMs"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "data",
-              "s4": "ok"
-            }
+            "caption": "Use debouncing when throttling remote network requests over the wire.",
+            "left": { "code": "debounce(fetchJobs, 300)", "result": "Saves backend HTTP calls", "tone": "ok", "checks": ["Limits API calls"] },
+            "right": { "code": "useDeferredValue(query)", "result": "Optimizes local CPU rendering", "tone": "data", "checks": ["For CPU rendering"] }
           },
           {
             "at": "say5",
-            "caption": "Adaptive scheduling begins immediately without enforcing idle delays.",
-            "values": {
-              "s1": {
-                "text": "deviceType"
-              },
-              "s2": {
-                "text": "computeDurationMs"
-              },
-              "s3": {
-                "text": "debounceDelayMs"
-              },
-              "s4": {
-                "text": "deferredWaitMs"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "caption": "Avoid arbitrary idle waits on fast laptops during local list filtering.",
+            "left": { "code": "300ms wait + 15ms render", "result": "Fast Laptop: Debounce=315ms", "tone": "error", "checks": ["Wasted idle delay"] },
+            "right": { "code": "0ms wait + 15ms render", "result": "Fast Laptop -> Deferred=15ms (saved 300ms)", "tone": "ok", "checks": ["Starts immediately"] }
+          },
+          {
+            "at": "say6",
+            "caption": "Prevent dropped frames on slower budget phones via interruptible slicing.",
+            "left": { "code": "300ms wait + 140ms sync", "result": "Budget Phone: Debounce=440ms (drops=8)", "tone": "error", "checks": ["Eight dropped frames"] },
+            "right": { "code": "0ms wait + 5ms slices", "result": "Budget Phone -> Deferred=140ms (drops=0, saved 300ms)", "tone": "ok", "checks": ["Zero dropped frames"] }
+          },
+          {
+            "at": "say13",
+            "caption": "Combine network debouncing with deferred local UI rendering cleanly.",
+            "left": { "code": "debounceTotalMs = 440ms", "result": "Fixed timer lags laptops & drops phone frames", "tone": "error", "checks": ["Fixed delay constant"] },
+            "right": { "code": "deferredTotalMs = 140ms", "result": "Hardware-adaptive: 15ms laptop, 0 drops phone", "tone": "ok", "checks": ["Adapts to CPU speed"] }
           }
         ]
       }
     },
     {
-      "partTitle": "Visual Staleness and Intentional Lag: query !== deferredQuery Styling",
-      "codeHash": "1bf9b05f00ac70f5d2942b8de569c4213e11ab3df13c69ecf130a1ded983c5a1",
+      "partIndex": 2,
+      "partTitle": "Visual Staleness Signaling & Building evaluateStaleness(rawQuery, deferredQuery)",
+      "codeHash": "62e772bd6122fc87c136a39f01981b99508d4dc3976e136feca310b85281992b",
       "spec": {
         "template": "states",
-        "title": "Visual Staleness Feedback",
+        "title": "Visual Staleness Lifecycle: Synced <-> Updating",
         "states": [
-          {
-            "id": "s1",
-            "label": "rawQuery"
-          },
-          {
-            "id": "s2",
-            "label": "deferredQuery"
-          },
-          {
-            "id": "s3",
-            "label": "visualState"
-          },
-          {
-            "id": "s4",
-            "label": "getVisualState"
-          }
+          { "id": "synced", "label": "Synced" },
+          { "id": "updating", "label": "Updating..." }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Comparing prop against deferred value evaluates to true while stale.",
-            "values": {
-              "s1": {
-                "text": "rawQuery"
-              },
-              "s2": {
-                "text": "deferredQuery"
-              },
-              "s3": {
-                "text": "visualState"
-              },
-              "s4": {
-                "text": "getVisualState"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
+            "at": "say10",
+            "caption": "Flag typing ahead as stale with Updating badge and gentle dimming.",
+            "currentState": "updating",
+            "transition": { "from": "synced", "to": "updating", "label": { "out": 1 } },
+            "tone": "data"
           },
           {
-            "at": "say2",
-            "caption": "Reduced opacity signals background work while preserving context.",
-            "values": {
-              "s1": {
-                "text": "rawQuery"
-              },
-              "s2": {
-                "text": "deferredQuery"
-              },
-              "s3": {
-                "text": "visualState"
-              },
-              "s4": {
-                "text": "getVisualState"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "data",
-              "s4": "ok"
-            }
+            "at": "say11",
+            "caption": "Detect same-length differing words strictly rather than checking length alone.",
+            "currentState": "updating",
+            "transition": { "from": "updating", "to": "updating", "label": { "out": 2 } },
+            "tone": "data"
           },
           {
-            "at": "say3",
-            "caption": "Intentional dimming maintains reading flow without layout shifts.",
-            "values": {
-              "s1": {
-                "text": "rawQuery"
-              },
-              "s2": {
-                "text": "deferredQuery"
-              },
-              "s3": {
-                "text": "visualState"
-              },
-              "s4": {
-                "text": "getVisualState"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "data",
-              "s4": "ok"
-            }
+            "at": "say12",
+            "caption": "Flip cleanly back to Synced once rawQuery and deferredQuery match.",
+            "currentState": "synced",
+            "transition": { "from": "updating", "to": "synced", "label": { "out": 3 } },
+            "tone": "ok"
           },
           {
-            "at": "say4",
-            "caption": "Dimming stale results maintains full reading context without jitter.",
-            "values": {
-              "s1": {
-                "text": "rawQuery"
-              },
-              "s2": {
-                "text": "deferredQuery"
-              },
-              "s3": {
-                "text": "visualState"
-              },
-              "s4": {
-                "text": "getVisualState"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "at": "say15",
+            "caption": "Use strict inequality so string and number mismatches flag Updating properly.",
+            "currentState": "updating",
+            "transition": { "from": "synced", "to": "updating", "label": { "out": 6 } },
+            "tone": "error"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Visual Staleness Feedback",
+        "title": "Visual Staleness Lifecycle: Synced <-> Updating",
         "states": [
-          {
-            "id": "s1",
-            "label": "rawQuery"
-          },
-          {
-            "id": "s2",
-            "label": "deferredQuery"
-          },
-          {
-            "id": "s3",
-            "label": "visualState"
-          },
-          {
-            "id": "s4",
-            "label": "getVisualState"
-          }
+          { "id": "synced", "label": "Synced" },
+          { "id": "updating", "label": "Updating..." }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Comparing prop against deferred value evaluates to true while stale.",
-            "values": {
-              "s1": {
-                "text": "rawQuery"
-              },
-              "s2": {
-                "text": "deferredQuery"
-              },
-              "s3": {
-                "text": "visualState"
-              },
-              "s4": {
-                "text": "getVisualState"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
+            "at": "say10",
+            "caption": "Flag typing ahead as stale with Updating badge and gentle dimming.",
+            "currentState": "updating",
+            "transition": { "from": "synced", "to": "updating", "label": "\"React\" vs \"Rea\" -> isStale=true, badge=\"Updating...\", opacity=0.6" },
+            "tone": "data"
           },
           {
-            "at": "say2",
-            "caption": "Reduced opacity signals background work while preserving context.",
-            "values": {
-              "s1": {
-                "text": "rawQuery"
-              },
-              "s2": {
-                "text": "deferredQuery"
-              },
-              "s3": {
-                "text": "visualState"
-              },
-              "s4": {
-                "text": "getVisualState"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "data",
-              "s4": "ok"
-            }
+            "at": "say11",
+            "caption": "Detect same-length differing words strictly rather than checking length alone.",
+            "currentState": "updating",
+            "transition": { "from": "updating", "to": "updating", "label": "\"React\" vs \"Redux\" -> isStale=true, badge=\"Updating...\", opacity=0.6" },
+            "tone": "data"
           },
           {
-            "at": "say3",
-            "caption": "Intentional dimming maintains reading flow without layout shifts.",
-            "values": {
-              "s1": {
-                "text": "rawQuery"
-              },
-              "s2": {
-                "text": "deferredQuery"
-              },
-              "s3": {
-                "text": "visualState"
-              },
-              "s4": {
-                "text": "getVisualState"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "data",
-              "s4": "ok"
-            }
+            "at": "say12",
+            "caption": "Flip cleanly back to Synced once rawQuery and deferredQuery match.",
+            "currentState": "synced",
+            "transition": { "from": "updating", "to": "synced", "label": "\"React\" vs \"React\" -> isStale=false, badge=\"Synced\", opacity=1" },
+            "tone": "ok"
           },
           {
-            "at": "say4",
-            "caption": "Dimming stale results maintains full reading context without jitter.",
-            "values": {
-              "s1": {
-                "text": "rawQuery"
-              },
-              "s2": {
-                "text": "deferredQuery"
-              },
-              "s3": {
-                "text": "visualState"
-              },
-              "s4": {
-                "text": "getVisualState"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "at": "say15",
+            "caption": "Use strict inequality so string and number mismatches flag Updating properly.",
+            "currentState": "updating",
+            "transition": { "from": "synced", "to": "updating", "label": "\"1\" vs 1 -> isStale=true, badge=\"Updating...\", opacity=0.6" },
+            "tone": "error"
           }
         ]
       }
     },
     {
-      "partTitle": "Bailout Optimization with React.memo: Preventing Premature Child Renders",
-      "codeHash": "0487f617ae8e08e2180f8af0ec5c09f51c7c718683d312b22b05b948cb1e2f85",
+      "partIndex": 3,
+      "partTitle": "Why useDeferredValue Needs React.memo & Building shouldMemoBailout()",
+      "codeHash": "fb7e41e63f45d9a6f8585645e32751128616b9fd9ca8cbece16191d8dbb38a0d",
       "spec": {
         "template": "boxes",
-        "title": "Memo Bailout Prerequisite",
+        "title": "Strict Identity Bailout Guard: shouldMemoBailout(prevProp, nextProp)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "unmemoizedRenderCount"
-          },
-          {
-            "id": "b2",
-            "label": "memoizedRenderCount"
-          },
-          {
-            "id": "b3",
-            "label": "prevMemoizedProp"
-          },
-          {
-            "id": "b4",
-            "label": "simulatePhase1"
-          }
+          { "id": "prev", "label": "prevProp", "tappable": true },
+          { "id": "next", "label": "nextProp", "tappable": true },
+          { "id": "bailout", "label": "shouldMemoBailout", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Standard parent renders unconditionally execute nested child trees.",
+            "at": "say7",
+            "caption": "Skip heavy child renders during Pass One when deferredQuery stays identical.",
             "values": {
-              "b1": {
-                "text": "unmemoizedRenderCount"
-              },
-              "b2": {
-                "text": "memoizedRenderCount"
-              },
-              "b3": {
-                "text": "prevMemoizedProp"
-              },
-              "b4": {
-                "text": "simulatePhase1"
-              }
+              "prev": { "out": 1 },
+              "next": { "out": 7 },
+              "bailout": { "out": 1 }
             },
-            "tones": {
-              "b1": "error",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "prev": "ok", "next": "ok", "bailout": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Unmemoized children re-run expensive renders during urgent passes.",
+            "at": "say8",
+            "caption": "Run heavy child rendering during Pass Two once deferredQuery actually changes.",
             "values": {
-              "b1": {
-                "text": "unmemoizedRenderCount"
-              },
-              "b2": {
-                "text": "memoizedRenderCount"
-              },
-              "b3": {
-                "text": "prevMemoizedProp"
-              },
-              "b4": {
-                "text": "simulatePhase1"
-              }
+              "prev": { "out": 2 },
+              "next": { "out": 8 },
+              "bailout": { "out": 2 }
             },
-            "tones": {
-              "b1": "error",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "prev": "data", "next": "ok", "bailout": "data" }
           },
           {
-            "at": "say3",
-            "caption": "Unmemoized child re-runs layout algorithms synchronously in urgent pass.",
+            "at": "say14",
+            "caption": "Reject loose type coercion strictly by comparing with triple equals.",
             "values": {
-              "b1": {
-                "text": "unmemoizedRenderCount"
-              },
-              "b2": {
-                "text": "memoizedRenderCount"
-              },
-              "b3": {
-                "text": "prevMemoizedProp"
-              },
-              "b4": {
-                "text": "simulatePhase1"
-              }
+              "prev": { "out": 3 },
+              "next": { "out": 4 },
+              "bailout": { "out": 4 }
             },
-            "tones": {
-              "b1": "error",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "prev": "data", "next": "error", "bailout": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Memoized child bails out of rendering leaving the thread free to paint.",
+            "at": "say15",
+            "caption": "Avoid fresh inline object literals because distinct references break bailout.",
             "values": {
-              "b1": {
-                "text": "unmemoizedRenderCount"
-              },
-              "b2": {
-                "text": "memoizedRenderCount"
-              },
-              "b3": {
-                "text": "prevMemoizedProp"
-              },
-              "b4": {
-                "text": "simulatePhase1"
-              }
+              "prev": { "out": 5 },
+              "next": { "out": 6 },
+              "bailout": { "out": 6 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "prev": "ok", "next": "error", "bailout": "error" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Memo Bailout Prerequisite",
+        "title": "Strict Identity Bailout Guard: shouldMemoBailout(prevProp, nextProp)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "unmemoizedRenderCount"
-          },
-          {
-            "id": "b2",
-            "label": "memoizedRenderCount"
-          },
-          {
-            "id": "b3",
-            "label": "prevMemoizedProp"
-          },
-          {
-            "id": "b4",
-            "label": "simulatePhase1"
-          }
+          { "id": "prev", "label": "prevProp", "tappable": true },
+          { "id": "next", "label": "nextProp", "tappable": true },
+          { "id": "bailout", "label": "shouldMemoBailout", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Standard parent renders unconditionally execute nested child trees.",
+            "at": "say7",
+            "caption": "Skip heavy child renders during Pass One when deferredQuery stays identical.",
             "values": {
-              "b1": {
-                "text": "unmemoizedRenderCount"
-              },
-              "b2": {
-                "text": "memoizedRenderCount"
-              },
-              "b3": {
-                "text": "prevMemoizedProp"
-              },
-              "b4": {
-                "text": "simulatePhase1"
-              }
+              "prev": "'Rea'",
+              "next": "after Pass 1 (bailout) -> heavyRenders=0",
+              "bailout": "same string (Rea, Rea) -> true"
             },
-            "tones": {
-              "b1": "error",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "prev": "ok", "next": "ok", "bailout": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Unmemoized children re-run expensive renders during urgent passes.",
+            "at": "say8",
+            "caption": "Run heavy child rendering during Pass Two once deferredQuery actually changes.",
             "values": {
-              "b1": {
-                "text": "unmemoizedRenderCount"
-              },
-              "b2": {
-                "text": "memoizedRenderCount"
-              },
-              "b3": {
-                "text": "prevMemoizedProp"
-              },
-              "b4": {
-                "text": "simulatePhase1"
-              }
+              "prev": "'Rea' -> 'React'",
+              "next": "after Pass 2 (commit) -> heavyRenders=1",
+              "bailout": "diff string (Rea, React) -> false"
             },
-            "tones": {
-              "b1": "error",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "prev": "data", "next": "ok", "bailout": "data" }
           },
           {
-            "at": "say3",
-            "caption": "Unmemoized child re-runs layout algorithms synchronously in urgent pass.",
+            "at": "say14",
+            "caption": "Reject loose type coercion strictly by comparing with triple equals.",
             "values": {
-              "b1": {
-                "text": "unmemoizedRenderCount"
-              },
-              "b2": {
-                "text": "memoizedRenderCount"
-              },
-              "b3": {
-                "text": "prevMemoizedProp"
-              },
-              "b4": {
-                "text": "simulatePhase1"
-              }
+              "prev": "same length diff (Rea, Vue) -> false",
+              "next": "strict types (1, \"1\") -> false",
+              "bailout": "false (strict === required)"
             },
-            "tones": {
-              "b1": "error",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "prev": "data", "next": "error", "bailout": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Memoized child bails out of rendering leaving the thread free to paint.",
+            "at": "say15",
+            "caption": "Avoid fresh inline object literals because distinct references break bailout.",
             "values": {
-              "b1": {
-                "text": "unmemoizedRenderCount"
-              },
-              "b2": {
-                "text": "memoizedRenderCount"
-              },
-              "b3": {
-                "text": "prevMemoizedProp"
-              },
-              "b4": {
-                "text": "simulatePhase1"
-              }
+              "prev": "same obj ref -> true",
+              "next": "new inline obj ref -> false",
+              "bailout": "false ({} !== {})"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "prev": "ok", "next": "error", "bailout": "error" }
           }
         ]
       }
     },
     {
-      "partTitle": "Building a Production Responsive Search Engine with useDeferredValue in Pure JavaScript",
-      "codeHash": "290551ac73d5521c4d126d38f76798aa6b4008a915168c8e8623207da3cb1ef3",
+      "partIndex": 4,
+      "partTitle": "PinIT's Complete Consumer-Side Deferred Search Engine",
+      "codeHash": "404c3d2eaa872174ad922723db06bfd456a9375be4e8f34cc5052007ca941916",
       "spec": {
         "template": "boxes",
-        "title": "Responsive Search Architecture",
+        "title": "PinIT Deferred Search Engine: Pass 1 Bailout & Pass 2 Sync",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "rawQuery"
-          },
-          {
-            "id": "b2",
-            "label": "deferredQuery"
-          },
-          {
-            "id": "b3",
-            "label": "lastRenderedQuery"
-          },
-          {
-            "id": "b4",
-            "label": "flushDeferredPass"
-          }
+          { "id": "rawQuery", "label": "rawQuery", "tappable": true },
+          { "id": "deferredQuery", "label": "deferredQuery", "tappable": true },
+          { "id": "filterRuns", "label": "filterRuns", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Search architecture decouples input capture from background passes.",
-            "values": {
-              "b1": {
-                "text": "rawQuery"
-              },
-              "b2": {
-                "text": "deferredQuery"
-              },
-              "b3": {
-                "text": "lastRenderedQuery"
-              },
-              "b4": {
-                "text": "flushDeferredPass"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Input updates instantaneously while background pass filters catalog.",
-            "values": {
-              "b1": {
-                "text": "rawQuery"
-              },
-              "b2": {
-                "text": "deferredQuery"
-              },
-              "b3": {
-                "text": "lastRenderedQuery"
-              },
-              "b4": {
-                "text": "flushDeferredPass"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Mastering deferred values enables building high throughput search.",
+            "caption": "Bail out on Pass One keystrokes so filterRuns stays zero while updating.",
             "values": {
-              "b1": {
-                "text": "rawQuery"
-              },
-              "b2": {
-                "text": "deferredQuery"
-              },
-              "b3": {
-                "text": "lastRenderedQuery"
-              },
-              "b4": {
-                "text": "flushDeferredPass"
-              }
+              "rawQuery": { "out": 1 },
+              "deferredQuery": { "text": "deferredQuery" },
+              "filterRuns": { "out": 1 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tones": { "rawQuery": "ok", "deferredQuery": "idle", "filterRuns": "ok" }
+          },
+          {
+            "at": "say4",
+            "caption": "Bail out again on rapid typing while keeping filterRuns at zero.",
+            "values": {
+              "rawQuery": { "out": 2 },
+              "deferredQuery": { "text": "deferredQuery" },
+              "filterRuns": { "out": 2 }
+            },
+            "tones": { "rawQuery": "ok", "deferredQuery": "idle", "filterRuns": "ok" }
           },
           {
             "at": "say5",
-            "caption": "Engine verifies memo bailouts and comprehensive performance telemetry.",
+            "caption": "Flush Pass Two once to compute matches and restore Synced status.",
             "values": {
-              "b1": {
-                "text": "rawQuery"
-              },
-              "b2": {
-                "text": "deferredQuery"
-              },
-              "b3": {
-                "text": "lastRenderedQuery"
-              },
-              "b4": {
-                "text": "flushDeferredPass"
-              }
+              "rawQuery": { "out": 3 },
+              "deferredQuery": { "out": 3 },
+              "filterRuns": { "out": 3 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "rawQuery": "ok", "deferredQuery": "ok", "filterRuns": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Bail out cleanly on final typing before committing exact React matches.",
+            "values": {
+              "rawQuery": { "out": 4 },
+              "deferredQuery": { "out": 5 },
+              "filterRuns": { "out": 5 }
+            },
+            "tones": { "rawQuery": "ok", "deferredQuery": "ok", "filterRuns": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Responsive Search Architecture",
+        "title": "PinIT Deferred Search Engine: Pass 1 Bailout & Pass 2 Sync",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "rawQuery"
-          },
-          {
-            "id": "b2",
-            "label": "deferredQuery"
-          },
-          {
-            "id": "b3",
-            "label": "lastRenderedQuery"
-          },
-          {
-            "id": "b4",
-            "label": "flushDeferredPass"
-          }
+          { "id": "rawQuery", "label": "rawQuery", "tappable": true },
+          { "id": "deferredQuery", "label": "deferredQuery", "tappable": true },
+          { "id": "filterRuns", "label": "filterRuns", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Search architecture decouples input capture from background passes.",
-            "values": {
-              "b1": {
-                "text": "rawQuery"
-              },
-              "b2": {
-                "text": "deferredQuery"
-              },
-              "b3": {
-                "text": "lastRenderedQuery"
-              },
-              "b4": {
-                "text": "flushDeferredPass"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Input updates instantaneously while background pass filters catalog.",
-            "values": {
-              "b1": {
-                "text": "rawQuery"
-              },
-              "b2": {
-                "text": "deferredQuery"
-              },
-              "b3": {
-                "text": "lastRenderedQuery"
-              },
-              "b4": {
-                "text": "flushDeferredPass"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Mastering deferred values enables building high throughput search.",
+            "caption": "Bail out on Pass One keystrokes so filterRuns stays zero while updating.",
             "values": {
-              "b1": {
-                "text": "rawQuery"
-              },
-              "b2": {
-                "text": "deferredQuery"
-              },
-              "b3": {
-                "text": "lastRenderedQuery"
-              },
-              "b4": {
-                "text": "flushDeferredPass"
-              }
+              "rawQuery": "Pass 1 \"R\" -> bailout=true, badge=\"Updating...\"",
+              "deferredQuery": "'' (still previous value)",
+              "filterRuns": "0 (skipped heavy filter!)"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tones": { "rawQuery": "ok", "deferredQuery": "idle", "filterRuns": "ok" }
+          },
+          {
+            "at": "say4",
+            "caption": "Bail out again on rapid typing while keeping filterRuns at zero.",
+            "values": {
+              "rawQuery": "Pass 1 \"Rea\" -> bailout=true, badge=\"Updating...\"",
+              "deferredQuery": "'' (skips obsolete 'R')",
+              "filterRuns": "0 (still zero work!)"
+            },
+            "tones": { "rawQuery": "ok", "deferredQuery": "idle", "filterRuns": "ok" }
           },
           {
             "at": "say5",
-            "caption": "Engine verifies memo bailouts and comprehensive performance telemetry.",
+            "caption": "Flush Pass Two once to compute matches and restore Synced status.",
             "values": {
-              "b1": {
-                "text": "rawQuery"
-              },
-              "b2": {
-                "text": "deferredQuery"
-              },
-              "b3": {
-                "text": "lastRenderedQuery"
-              },
-              "b4": {
-                "text": "flushDeferredPass"
-              }
+              "rawQuery": "\"Rea\" === \"Rea\"",
+              "deferredQuery": "Pass 2 \"Rea\" -> matches=3, badge=\"Synced\"",
+              "filterRuns": "1 (ran once cleanly)"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "rawQuery": "ok", "deferredQuery": "ok", "filterRuns": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Bail out cleanly on final typing before committing exact React matches.",
+            "values": {
+              "rawQuery": "Pass 1 \"React\" -> bailout=true, badge=\"Updating...\"",
+              "deferredQuery": "Pass 2 \"React\" -> matches=3, badge=\"Synced\"",
+              "filterRuns": "2 total passes across 3 keystrokes"
+            },
+            "tones": { "rawQuery": "ok", "deferredQuery": "ok", "filterRuns": "ok" }
           }
         ]
       }

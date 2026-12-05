@@ -6,558 +6,560 @@
   "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "V8 Memory Architecture: Execution Stack Frames vs The Managed Garbage-Collected Heap",
-      "codeHash": "03edefe8ea5dd86ec8b412b67181828c4d016684033aabb8bfc7621587735e4d",
-      "spec": {
-        "template": "flow",
-        "title": "V8 Runtime Architecture and Memory Topology",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Call Stack",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Stack Frame",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Heap Memory",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Garbage Collector",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "The engine allocates memory across stack frames and the managed heap.",
-            "values": {
-              "n1": {
-                "text": "V8 JavaScript engine"
-              },
-              "n2": {
-                "text": "hardware memory"
-              },
-              "n3": {
-                "text": "heap memory"
-              },
-              "n4": {
-                "text": "call stack"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "Function calls push stack frames with fixed-size local variables.",
-            "values": {
-              "n1": {
-                "text": "Call Stack"
-              },
-              "n2": {
-                "text": "stack frames"
-              },
-              "n3": {
-                "text": "stack pointer"
-              },
-              "n4": {
-                "text": "hardware memory"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Dynamic objects allocate persistent space inside the managed heap.",
-            "values": {
-              "n1": {
-                "text": "dynamically sized"
-              },
-              "n2": {
-                "text": "Managed Memory Heap"
-              },
-              "n3": {
-                "text": "New Space"
-              },
-              "n4": {
-                "text": "Old Space"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "The garbage collector analyzes heap topology to reclaim dead objects.",
-            "values": {
-              "n1": {
-                "text": "heap memory"
-              },
-              "n2": {
-                "text": "garbage collector"
-              },
-              "n3": {
-                "text": "Scavenger"
-              },
-              "n4": {
-                "text": "Mark-Sweep"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      },
-      "filled": {
-        "step": 1
-      }
-    },
-    {
-      "partTitle": "Primitive Value Copying vs Reference Pointer Sharing: The Mechanics of Memory Addresses",
-      "codeHash": "6b95e053699ad48f5349139e6be84ae5299df22dc6800897153e74e8e1063eed",
+      "partIndex": 0,
+      "partTitle": "Variables as Labelled Storage Boxes: const vs let and Clean Naming",
+      "codeHash": "e38f7bd41465c9a5d77ac93dbdaac821147a8c31a38953103805f8289ff68e12",
       "spec": {
         "template": "boxes",
-        "title": "Stack Memory Allocation and Heap Reference Resolution",
+        "title": "const Locked Box vs let Reusable Tag",
+        "layout": "grid",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Primitive Value",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Stack Memory",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Reference Pointer",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Heap Object",
-            "tappable": false
-          }
+          { "id": "b1", "label": "const", "accent": "sky", "tappable": true },
+          { "id": "b2", "label": "roleTitle", "accent": "violet", "tappable": true },
+          { "id": "b3", "label": "let", "accent": "emerald", "tappable": true },
+          { "id": "b4", "label": "interviewRound", "accent": "amber", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Primitive types allocate independent data values directly on the stack.",
-            "values": {
-              "b1": {
-                "text": "primitive types"
-              },
-              "b2": {
-                "text": "stack"
-              },
-              "b3": {
-                "text": "reference"
-              },
-              "b4": {
-                "text": "heap object"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Assigning an object copies only its heap memory address pointer.",
+            "caption": "Use const to lock a fixed label onto one value.",
+            "highlights": ["b1"],
+            "activeBox": "b1",
+            "tones": { "b1": "ok" },
             "values": {
-              "b1": {
-                "text": "Reference Copy"
-              },
-              "b2": {
-                "text": "stack"
-              },
-              "b3": {
-                "text": "pointer"
-              },
-              "b4": {
-                "text": "heap object"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "ok"
+              "b1": { "text": "PinIT Labs" }
             }
           },
           {
             "at": "say3",
-            "caption": "Mutating shared references introduces side effects across components.",
+            "caption": "Use let when a status or counter needs updates later.",
+            "highlights": ["b3", "b4"],
+            "activeBox": "b3",
+            "tones": { "b3": "data", "b4": "data" },
             "values": {
-              "b1": {
-                "text": "pointer"
-              },
-              "b2": {
-                "text": "reference"
-              },
-              "b3": {
-                "text": "stack"
-              },
-              "b4": {
-                "text": "heap object"
-              }
-            },
-            "tones": {
-              "b1": "error",
-              "b2": "error",
-              "b3": "error",
-              "b4": "idle"
+              "b3": { "text": "Saved" }
             }
           },
           {
-            "at": "say4",
-            "caption": "Strict equality evaluates reference identity rather than contents.",
+            "at": "say5",
+            "caption": "Clear camelCase variable names keep your boxes readable and distinct.",
+            "highlights": ["b2"],
+            "activeBox": "b2",
+            "tones": { "b2": "ok" },
             "values": {
-              "b1": {
-                "text": "strict equality"
-              },
-              "b2": {
-                "text": "reference"
-              },
-              "b3": {
-                "text": "memory address"
-              },
-              "b4": {
-                "text": "pointer"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
+              "b2": { "text": "Frontend Developer" }
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Update jobStatus to Interviewing and inspect the updated output.",
+            "highlights": ["b3", "b4"],
+            "activeBox": "b4",
+            "tones": { "b3": "ok", "b4": "ok" },
+            "values": {
+              "b3": { "text": "Interviewing" },
+              "b4": { "text": "interviewRound" }
             }
           }
         ]
       },
       "filled": {
-        "step": 1
-      }
-    },
-    {
-      "partTitle": "Immutability as an Architectural Invariant: Why In-Place Object Mutation Breaks React State",
-      "codeHash": "7daf6a5105dafea7f73402ce352d6952c030994c3421a680463ff544ad59455f",
-      "spec": {
-        "template": "compare",
-        "title": "Mutable In-Place Mutation vs Immutable State Derivation",
-        "left": {
-          "title": "Mutable In-Place Mutation",
-          "items": [
-            "Overwrites existing heap payload",
-            "Preserves identical memory pointer",
-            "Fails React Object.is equality",
-            "Triggers subtle silent UI bugs"
-          ]
-        },
-        "right": {
-          "title": "Immutable State Derivation",
-          "items": [
-            "Allocates brand new container copy",
-            "Produces distinct memory pointer",
-            "Enables O(1) shallow detection",
-            "Guarantees predictable rendering"
-          ]
-        },
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Immutability is an architectural invariant ensuring system predictability."
-          },
-          {
-            "at": "say2",
-            "caption": "Mutable state requires expensive recursive traversal for change detection."
-          },
-          {
-            "at": "say3",
-            "caption": "Immutability enables fast shallow reference comparison in constant time."
-          },
-          {
-            "at": "say4",
-            "caption": "Immutable state snapshots allow concurrent rendering without tearing."
-          }
-        ]
-      },
-      "filled": {
-        "step": 1
-      }
-    },
-    {
-      "partTitle": "Type Coercion Hazards, IEEE 754 Floating-Point Precision & BigInt Arithmetic",
-      "codeHash": "205c55a7b3019e8d32ab0334c8503f635c40228b6f67fa247e4b267b956c8314",
-      "spec": {
-        "template": "states",
-        "title": "JavaScript Numeric Precision and Coercion Dynamics",
-        "states": [
-          {
-            "id": "s1",
-            "label": "Dynamic Weak Typing",
-            "active": true
-          },
-          {
-            "id": "s2",
-            "label": "Implicit String Coercion",
-            "active": false
-          },
-          {
-            "id": "s3",
-            "label": "IEEE 754 Binary Float",
-            "active": false
-          },
-          {
-            "id": "s4",
-            "label": "Exact BigInt Arithmetic",
-            "active": false
-          }
+        "template": "boxes",
+        "title": "const Locked Box vs let Reusable Tag",
+        "layout": "grid",
+        "boxes": [
+          { "id": "b1", "label": "const", "accent": "sky", "tappable": true },
+          { "id": "b2", "label": "roleTitle", "accent": "violet", "tappable": true },
+          { "id": "b3", "label": "let", "accent": "emerald", "tappable": true },
+          { "id": "b4", "label": "interviewRound", "accent": "amber", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Weak typing permits implicit coercion during binary operations."
-          },
-          {
             "at": "say2",
-            "caption": "Addition with strings prioritizes concatenation over numeric math."
+            "caption": "Use const to lock a fixed label onto one value.",
+            "highlights": ["b1"],
+            "activeBox": "b1",
+            "tones": { "b1": "ok" },
+            "values": {
+              "b1": "companyName: 'PinIT Labs'"
+            }
           },
           {
             "at": "say3",
-            "caption": "Loose equality triggers multi-step conversions between types."
+            "caption": "Use let when a status or counter needs updates later.",
+            "highlights": ["b3", "b4"],
+            "activeBox": "b3",
+            "tones": { "b3": "data", "b4": "data" },
+            "values": {
+              "b3": "jobStatus: 'Saved'",
+              "b4": "1"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Clear camelCase variable names keep your boxes readable and distinct.",
+            "highlights": ["b2"],
+            "activeBox": "b2",
+            "tones": { "b2": "ok" },
+            "values": {
+              "b2": "Frontend Developer"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Update jobStatus to Interviewing and inspect the updated output.",
+            "highlights": ["b3", "b4"],
+            "activeBox": "b4",
+            "tones": { "b3": "ok", "b4": "ok" },
+            "values": {
+              "b3": "Interviewing",
+              "b4": "3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 1,
+      "partTitle": "The Five Everyday Data Types: String, Number, Boolean, Undefined, and Null",
+      "codeHash": "14b2c16c682ec2ec666473c5d1ca2c2c81b9853e9fa313e043c8b28be4d8958a",
+      "spec": {
+        "template": "boxes",
+        "title": "Five Core JavaScript Data Types",
+        "layout": "grid",
+        "boxes": [
+          { "id": "t1", "label": "string", "accent": "sky", "tappable": true },
+          { "id": "t2", "label": "number", "accent": "emerald", "tappable": true },
+          { "id": "t3", "label": "boolean", "accent": "violet", "tappable": true },
+          { "id": "t4", "label": "null", "accent": "amber", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Matching quotes always store text as a string.",
+            "highlights": ["t1"],
+            "activeBox": "t1",
+            "tones": { "t1": "data" },
+            "values": {
+              "t1": { "text": "Backend Engineer" }
+            }
+          },
+          {
+            "at": "say3",
+            "caption": "Digits written cleanly without quotes represent numeric math values.",
+            "highlights": ["t2"],
+            "activeBox": "t2",
+            "tones": { "t2": "ok" },
+            "values": {
+              "t2": { "text": "number" }
+            }
           },
           {
             "at": "say4",
-            "caption": "IEEE binary float standard represents numbers in sixty-four bits."
+            "caption": "Strict yes or no toggles use an unquoted boolean switch.",
+            "highlights": ["t3"],
+            "activeBox": "t3",
+            "tones": { "t3": "ok" },
+            "values": {
+              "t3": { "text": "boolean" }
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Inspect types with typeof and check missing values with triple equals.",
+            "highlights": ["t4"],
+            "activeBox": "t4",
+            "tones": { "t4": "data" },
+            "values": {
+              "t4": { "text": "referralCode === null" }
+            }
           }
         ]
       },
       "filled": {
-        "step": 1
+        "template": "boxes",
+        "title": "Five Core JavaScript Data Types",
+        "layout": "grid",
+        "boxes": [
+          { "id": "t1", "label": "string", "accent": "sky", "tappable": true },
+          { "id": "t2", "label": "number", "accent": "emerald", "tappable": true },
+          { "id": "t3", "label": "boolean", "accent": "violet", "tappable": true },
+          { "id": "t4", "label": "null", "accent": "amber", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Matching quotes always store text as a string.",
+            "highlights": ["t1"],
+            "activeBox": "t1",
+            "tones": { "t1": "data" },
+            "values": {
+              "t1": "'Backend Engineer'"
+            }
+          },
+          {
+            "at": "say3",
+            "caption": "Digits written cleanly without quotes represent numeric math values.",
+            "highlights": ["t2"],
+            "activeBox": "t2",
+            "tones": { "t2": "ok" },
+            "values": {
+              "t2": "600000 (typeof: 'number')"
+            }
+          },
+          {
+            "at": "say4",
+            "caption": "Strict yes or no toggles use an unquoted boolean switch.",
+            "highlights": ["t3"],
+            "activeBox": "t3",
+            "tones": { "t3": "ok" },
+            "values": {
+              "t3": "true (typeof: 'boolean')"
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Inspect types with typeof and check missing values with triple equals.",
+            "highlights": ["t4"],
+            "activeBox": "t4",
+            "tones": { "t4": "data" },
+            "values": {
+              "t4": "undefined vs null (=== null)"
+            }
+          }
+        ]
       }
     },
     {
-      "partTitle": "Production TypeScript Type-Narrowing: Discriminated Unions, Strict Null Checks & Runtime Guards",
-      "codeHash": "fbd2c518de461fd3a6fa169c90a2cf87b8f371641201bdbbfdcdce73478c0848",
+      "partIndex": 2,
+      "partTitle": "Joining Text and Checking Salary Rules with +, Template Literals, >=, and ===",
+      "codeHash": "13a4a8bfe1d8099e3f9d516f9212ce7f5545322d8b8c66b12ce7e5debad36011",
       "spec": {
         "template": "flow",
-        "title": "TypeScript Compilation and Runtime Schema Validation",
+        "title": "Job Description & Target Salary Rule",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "TypeScript AST",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Discriminated Union",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Exhaustiveness Check",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Runtime Guard",
-            "tappable": false
-          }
+          { "id": "n1", "label": "title", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "salary", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "boolean", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "true", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "+ ' pays ' +" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "compare >=" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "result" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "TypeScript enforces static type safety during development.",
-            "values": {
-              "n1": {
-                "text": "static type"
-              },
-              "n2": {
-                "text": "compiles"
-              },
-              "n3": {
-                "text": "JavaScript"
-              },
-              "n4": {
-                "text": "runtimes"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
             "at": "say2",
-            "caption": "Discriminated unions combine interface schemas sharing a discriminant.",
+            "caption": "Plus glues title text and spacing together into readable job cards.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "n1": {
-                "text": "Discriminated Union"
-              },
-              "n2": {
-                "text": "interface schemas"
-              },
-              "n3": {
-                "text": "Discriminant"
-              },
-              "n4": {
-                "text": "TypeScript"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+              "n1": { "text": "Frontend Developer" }
+            }
           },
           {
-            "at": "say3",
-            "caption": "Modeled union states make impossible domain states unrepresentable.",
+            "at": "say5",
+            "caption": "Every numeric comparison produces a crisp boolean true or false.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
             "values": {
-              "n1": {
-                "text": "Discriminated Union"
-              },
-              "n2": {
-                "text": "TypeScript"
-              },
-              "n3": {
-                "text": "interface schemas"
-              },
-              "n4": {
-                "text": "Discriminant"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n3": { "text": "boolean" }
+            }
           },
           {
-            "at": "say4",
-            "caption": "Assigning unhandled variants to never guarantees build-time coverage.",
+            "at": "example",
+            "caption": "Filter checks verify the listing meets target threshold bounds.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
             "values": {
-              "n1": {
-                "text": "never"
-              },
-              "n2": {
-                "text": "TypeScript"
-              },
-              "n3": {
-                "text": "compile-time"
-              },
-              "n4": {
-                "text": "Discriminated Union"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n4": { "text": "Backend Engineer pays 600000" }
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Verify designer salary satisfies target minimum cleanly.",
+            "highlights": ["n4"],
+            "values": {
+              "n1": { "text": "UI Designer" },
+              "n4": { "text": "isGoodSalary" }
+            }
           }
         ]
       },
       "filled": {
-        "step": 1
+        "template": "flow",
+        "title": "Job Description & Target Salary Rule",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "n1", "label": "title", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "salary", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "boolean", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "true", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "+ ' pays ' +" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "compare >=" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "result" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Plus glues title text and spacing together into readable job cards.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
+            "values": {
+              "n1": "Frontend Developer",
+              "n2": "Frontend Developer pays 400000"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Every numeric comparison produces a crisp boolean true or false.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
+            "values": {
+              "n2": "500000 vs 499999",
+              "n3": "true / false"
+            }
+          },
+          {
+            "at": "example",
+            "caption": "Filter checks verify the listing meets target threshold bounds.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n3": "600000 >= 500000",
+              "n4": "true (Target Match)"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Verify designer salary satisfies target minimum cleanly.",
+            "highlights": ["n4"],
+            "values": {
+              "n1": "UI Designer",
+              "n4": "UI Designer pays 550000 -> true"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 3,
+      "partTitle": "Real-World Number and Equality Traps: Coercion (==), 0.1 + 0.2, and BigInt",
+      "codeHash": "638afdbfce356868bfe2c74192f65a600ddf749e5fff3d8395887e76fffe4249",
+      "spec": {
+        "template": "compare",
+        "title": "Risky Guessing vs Safe Checks",
+        "leftLabel": "Coercion Traps",
+        "rightLabel": "Safe Patterns",
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Mixing text and numbers glues digits together instead of adding.",
+            "left": {
+              "code": "'400000' + 50000",
+              "result": { "text": "40000050000" },
+              "tone": "error"
+            },
+            "right": {
+              "code": "Number('400000') + 50000",
+              "result": { "text": "450000" },
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "say3",
+            "caption": "Strict triple equals rejects mismatched types instead of guessing.",
+            "left": {
+              "code": "50 == '50'",
+              "result": { "text": "50 == '50'" },
+              "tone": "error"
+            },
+            "right": {
+              "code": "50 === '50'",
+              "result": { "text": "false" },
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Integer cents keep money totals exact without binary rounding.",
+            "left": {
+              "code": "0.1 + 0.2",
+              "result": { "text": "0.30000000000000004" },
+              "tone": "error"
+            },
+            "right": {
+              "code": "const bonusCents = 10 + 20;",
+              "result": { "text": "30 cents" },
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Verify parsed numbers safely add up instead of gluing text.",
+            "left": {
+              "code": "Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2",
+              "result": { "text": "Number.MAX_SAFE_INTEGER" },
+              "tone": "error"
+            },
+            "right": {
+              "code": "9007199254740991n + 2n",
+              "result": { "text": "BigInt" },
+              "tone": "ok"
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "compare",
+        "title": "Risky Guessing vs Safe Checks",
+        "leftLabel": "Coercion Traps",
+        "rightLabel": "Safe Patterns",
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Mixing text and numbers glues digits together instead of adding.",
+            "left": {
+              "code": "'400000' + 50000",
+              "result": "'40000050000' (string)",
+              "tone": "error"
+            },
+            "right": {
+              "code": "Number('400000') + 50000",
+              "result": "450000 (number)",
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "say3",
+            "caption": "Strict triple equals rejects mismatched types instead of guessing.",
+            "left": {
+              "code": "50 == '50'",
+              "result": "true (hides mismatch)",
+              "tone": "error"
+            },
+            "right": {
+              "code": "50 === '50'",
+              "result": "false (honest type check)",
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Integer cents keep money totals exact without binary rounding.",
+            "left": {
+              "code": "0.1 + 0.2",
+              "result": "0.30000000000000004",
+              "tone": "error"
+            },
+            "right": {
+              "code": "const bonusCents = 10 + 20;",
+              "result": "30 cents ($0.30 exact)",
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Verify parsed numbers safely add up instead of gluing text.",
+            "left": {
+              "code": "Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2",
+              "result": "true (overflow bug!)",
+              "tone": "error"
+            },
+            "right": {
+              "code": "9007199254740991n + 2n",
+              "result": "'9007199254740993' (exact BigInt)",
+              "tone": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Sticky Notes vs Shared Folders: Copying Values vs Changing Shared Data",
+      "codeHash": "4be019157caccd1eb0412f2f28f1a727cb839813e75a8c1c3411d075fba7817d",
+      "spec": {
+        "template": "states",
+        "title": "Shared Folder vs Fresh Object Copy",
+        "states": [
+          { "id": "primitive", "label": "Sticky Notes", "summary": "Separate copies", "tone": "ok" },
+          { "id": "shared", "label": "Shared Folder", "summary": "Same object box", "tone": "error" },
+          { "id": "fresh", "label": "Fresh Spread Copy", "summary": "New object box", "tone": "data" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Copying numbers makes independent sticky notes safely.",
+            "currentState": "primitive",
+            "tone": "ok",
+            "transition": { "from": "primitive", "to": "primitive", "label": "salaryB = 600000" }
+          },
+          {
+            "at": "say3",
+            "caption": "Assigning an object shares the same folder across both labels.",
+            "currentState": "shared",
+            "tone": "error",
+            "transition": { "from": "primitive", "to": "shared", "label": "sharedRef = cardA" }
+          },
+          {
+            "at": "say6",
+            "caption": "Object spread builds a fresh folder so React spots changes reliably.",
+            "currentState": "fresh",
+            "tone": "data",
+            "transition": { "from": "shared", "to": "fresh", "label": "{ ...cardA, status }" }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Create another fresh copy and confirm status updates stay separate.",
+            "currentState": "fresh",
+            "tone": "ok",
+            "transition": { "from": "fresh", "to": "fresh", "label": "{ ...freshCard, status }" }
+          }
+        ]
+      },
+      "filled": {
+        "template": "states",
+        "title": "Shared Folder vs Fresh Object Copy",
+        "states": [
+          { "id": "primitive", "label": "Sticky Notes", "summary": "salaryA = 500000 stays safe", "tone": "ok" },
+          { "id": "shared", "label": "Shared Folder", "summary": "sharedRef === cardA (same box!)", "tone": "error" },
+          { "id": "fresh", "label": "Fresh Spread Copy", "summary": "cardA !== freshCard (true)", "tone": "data" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Copying numbers makes independent sticky notes safely.",
+            "currentState": "primitive",
+            "tone": "ok",
+            "transition": { "from": "primitive", "to": "primitive", "label": "salaryA: 500000 | salaryB: 600000" }
+          },
+          {
+            "at": "say3",
+            "caption": "Assigning an object shares the same folder across both labels.",
+            "currentState": "shared",
+            "tone": "error",
+            "transition": { "from": "primitive", "to": "shared", "label": "sharedRef.status -> alters cardA" }
+          },
+          {
+            "at": "say6",
+            "caption": "Object spread builds a fresh folder so React spots changes reliably.",
+            "currentState": "fresh",
+            "tone": "data",
+            "transition": { "from": "shared", "to": "fresh", "label": "{ ...cardA, status: 'Interviewing' }" }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Create another fresh copy and confirm status updates stay separate.",
+            "currentState": "fresh",
+            "tone": "ok",
+            "transition": { "from": "fresh", "to": "fresh", "label": "{ ...freshCard, status: 'Offer' }" }
+          }
+        ]
       }
     }
   ]

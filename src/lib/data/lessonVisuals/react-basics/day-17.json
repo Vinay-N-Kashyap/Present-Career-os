@@ -2,1305 +2,638 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 17,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Lexical Closures & The Stale State Trap: Frozen Execution Snapshots",
-      "codeHash": "5d4e87b12229c55f050148af2d969de9933f2bb8ace3c13180a2f726accb2039",
+      "partIndex": 0,
+      "partTitle": "How fetch Works with useEffect (Why async Goes Inside the Effect)",
+      "codeHash": "fd267b178d8a3332825542a43dc4092db2f9a647284cd4f903aebbb85c58d7d4",
       "spec": {
-        "template": "flow",
-        "title": "Lexical Closure Snapshots & Stale Scope Hazards",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "closures",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "stale",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "state",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "render",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Async useEffect Callback vs Inner async loadJobs() Helper",
+        "leftLabel": "Wrong: useEffect(async () => ...)",
+        "rightLabel": "Right: Inner async loadJobs()",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Engineers master lexical closures to prevent production bugs.",
-            "values": {
-              "n1": {
-                "text": "closures"
-              },
-              "n2": {
-                "text": "stale"
-              },
-              "n3": {
-                "text": "state"
-              },
-              "n4": {
-                "text": "render"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Instance variables mutate at persistent heap addresses.",
-            "values": {
-              "n1": {
-                "text": "closures"
-              },
-              "n2": {
-                "text": "stale"
-              },
-              "n3": {
-                "text": "state"
-              },
-              "n4": {
-                "text": "render"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Inner functions capture state during each render pass.",
-            "values": {
-              "n1": {
-                "text": "closures"
-              },
-              "n2": {
-                "text": "stale"
-              },
-              "n3": {
-                "text": "state"
-              },
-              "n4": {
-                "text": "render"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Interval timers trigger stale closure hazards in effects.",
-            "values": {
-              "n1": {
-                "text": "closures"
-              },
-              "n2": {
-                "text": "stale"
-              },
-              "n3": {
-                "text": "state"
-              },
-              "n4": {
-                "text": "render"
-              }
+            "caption": "Avoid async effect callbacks that always return a JavaScript Promise.",
+            "left": {
+              "code": "useEffect(async () => await fetch(...), [])",
+              "result": { "var": "badEffect", "line": 8 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
+            "right": {
+              "code": "useEffect(() => { loadJobs(); }, [])",
+              "result": { "var": "goodEffect", "line": 9 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Define inner async loadJobs helper inside synchronous useEffect callback.",
+            "left": {
+              "code": "Outer callback returns Promise",
+              "result": { "text": "Promise" },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "async function loadJobs() { ... } loadJobs();",
+              "result": { "text": "loadJobs" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Pass empty dependency brackets so mount fetch runs strictly once.",
+            "left": {
+              "code": "Missing [] -> re-fetches every render!",
+              "result": { "text": "mount" },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "}, []); // fetches once on mount",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Compare invalid Promise return against clean inner async helper output.",
+            "left": {
+              "code": "checkEffectReturn(badEffect, ...)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "checkEffectReturn(goodEffect, ...)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Lexical Closure Snapshots & Stale Scope Hazards",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "closures",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "stale",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "state",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "render",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Async useEffect Callback vs Inner async loadJobs() Helper",
+        "leftLabel": "Wrong: useEffect(async () => ...)",
+        "rightLabel": "Right: Inner async loadJobs()",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Engineers master lexical closures to prevent production bugs.",
-            "values": {
-              "n1": {
-                "text": "closures"
-              },
-              "n2": {
-                "text": "stale"
-              },
-              "n3": {
-                "text": "state"
-              },
-              "n4": {
-                "text": "render"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Instance variables mutate at persistent heap addresses.",
-            "values": {
-              "n1": {
-                "text": "closures"
-              },
-              "n2": {
-                "text": "stale"
-              },
-              "n3": {
-                "text": "state"
-              },
-              "n4": {
-                "text": "render"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Inner functions capture state during each render pass.",
-            "values": {
-              "n1": {
-                "text": "closures"
-              },
-              "n2": {
-                "text": "stale"
-              },
-              "n3": {
-                "text": "state"
-              },
-              "n4": {
-                "text": "render"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Interval timers trigger stale closure hazards in effects.",
-            "values": {
-              "n1": {
-                "text": "closures"
-              },
-              "n2": {
-                "text": "stale"
-              },
-              "n3": {
-                "text": "state"
-              },
-              "n4": {
-                "text": "render"
-              }
+            "caption": "Avoid async effect callbacks that always return a JavaScript Promise.",
+            "left": {
+              "code": "useEffect(async () => await fetch(...), [])",
+              "result": "Returns Promise instead of undefined or cleanup!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
+            "right": {
+              "code": "useEffect(() => { loadJobs(); }, [])",
+              "result": "Outer effect stays sync & returns cleanup cleanly",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Define inner async loadJobs helper inside synchronous useEffect callback.",
+            "left": {
+              "code": "Outer callback returns Promise",
+              "result": "Triggers React console warning on teardown",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "async function loadJobs() { ... } loadJobs();",
+              "result": "Clean async/await inside without breaking React",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Pass empty dependency brackets so mount fetch runs strictly once.",
+            "left": {
+              "code": "Missing [] -> re-fetches every render!",
+              "result": "Infinite API flood after setJobs()",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "}, []); // fetches once on mount",
+              "result": "Valid single mount fetch -> sets initial jobs",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Compare invalid Promise return against clean inner async helper output.",
+            "left": {
+              "code": "checkEffectReturn(badEffect, ...)",
+              "result": "INVALID (returned a Promise instead of cleanup!)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "checkEffectReturn(goodEffect, ...)",
+              "result": "VALID (returns undefined or cleanup function)",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "The Exhaustive-Deps Lint Rule & areHookInputsEqual Comparison Mechanics",
-      "codeHash": "716779f6e61721143016f1843819cf418b75afa59b75e5c1d7b709b08e8f8c6e",
+      "partIndex": 1,
+      "partTitle": "Reading Server JSON Safely (res.ok, res.json(), and parseJobsResponse)",
+      "codeHash": "2cf46fbf21ccc7fb4956a7489eafb17c08c5d88ca6a121d6f78a953b9754118d",
       "spec": {
-        "template": "boxes",
-        "title": "Exhaustive Dependencies & Fiber Shallow Comparison",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "dependencies",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "exhaustive-deps",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "shallow",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "comparison",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "Defensive Fetch Pipeline: Check res.ok -> parseJobsResponse(json)",
+        "nodes": [
+          { "id": "json", "label": "json", "tappable": true },
+          { "id": "parseJobsResponse", "label": "parseJobsResponse", "tappable": true },
+          { "id": "handleApiPayload", "label": "handleApiPayload", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Development tooling emits ubiquitous lint diagnostics.",
-            "values": {
-              "b1": {
-                "text": "dependencies"
-              },
-              "b2": {
-                "text": "exhaustive-deps"
-              },
-              "b3": {
-                "text": "shallow"
-              },
-              "b4": {
-                "text": "comparison"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Exhaustive dependencies enforce synchronization integrity.",
+            "caption": "Check response status before parsing JSON so HTTP errors throw cleanly.",
             "values": {
-              "b1": {
-                "text": "dependencies"
-              },
-              "b2": {
-                "text": "exhaustive-deps"
-              },
-              "b3": {
-                "text": "shallow"
-              },
-              "b4": {
-                "text": "comparison"
-              }
+              "json": { "text": "res.ok" },
+              "parseJobsResponse": { "text": "JSON" },
+              "handleApiPayload": { "var": "handleApiPayload", "line": 5 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "json": "data", "parseJobsResponse": "idle", "handleApiPayload": "data" },
+            "arrows": [["json", "handleApiPayload"]]
           },
           {
-            "at": "say3",
-            "caption": "Static lint analysis constructs abstract syntax trees.",
+            "at": "say5",
+            "caption": "Guard missing payloads with pure parseJobsResponse array validation.",
             "values": {
-              "b1": {
-                "text": "dependencies"
-              },
-              "b2": {
-                "text": "exhaustive-deps"
-              },
-              "b3": {
-                "text": "shallow"
-              },
-              "b4": {
-                "text": "comparison"
-              }
+              "json": { "text": "Array.isArray" },
+              "parseJobsResponse": { "var": "parseJobsResponse", "line": 1 },
+              "handleApiPayload": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "json": "data", "parseJobsResponse": "ok", "handleApiPayload": "ok" },
+            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
           },
           {
-            "at": "say4",
-            "caption": "Fiber reconciler performs shallow reference comparison.",
+            "at": "say9",
+            "caption": "Verify valid envelopes load jobs while missing keys safely return empty.",
             "values": {
-              "b1": {
-                "text": "dependencies"
-              },
-              "b2": {
-                "text": "exhaustive-deps"
-              },
-              "b3": {
-                "text": "shallow"
-              },
-              "b4": {
-                "text": "comparison"
-              }
+              "json": { "text": "{}" },
+              "parseJobsResponse": { "out": 2 },
+              "handleApiPayload": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "json": "ok", "parseJobsResponse": "ok", "handleApiPayload": "ok" },
+            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Handle null payloads and HTTP failures cleanly without crashing.",
+            "values": {
+              "json": { "text": "null" },
+              "parseJobsResponse": { "out": 3 },
+              "handleApiPayload": { "out": 4 }
             },
-            "arrows": []
+            "tones": { "json": "idle", "parseJobsResponse": "ok", "handleApiPayload": "error" },
+            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Exhaustive Dependencies & Fiber Shallow Comparison",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "dependencies",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "exhaustive-deps",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "shallow",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "comparison",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "Defensive Fetch Pipeline: Check res.ok -> parseJobsResponse(json)",
+        "nodes": [
+          { "id": "json", "label": "json", "tappable": true },
+          { "id": "parseJobsResponse", "label": "parseJobsResponse", "tappable": true },
+          { "id": "handleApiPayload", "label": "handleApiPayload", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Development tooling emits ubiquitous lint diagnostics.",
-            "values": {
-              "b1": {
-                "text": "dependencies"
-              },
-              "b2": {
-                "text": "exhaustive-deps"
-              },
-              "b3": {
-                "text": "shallow"
-              },
-              "b4": {
-                "text": "comparison"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Exhaustive dependencies enforce synchronization integrity.",
+            "caption": "Check response status before parsing JSON so HTTP errors throw cleanly.",
             "values": {
-              "b1": {
-                "text": "dependencies"
-              },
-              "b2": {
-                "text": "exhaustive-deps"
-              },
-              "b3": {
-                "text": "shallow"
-              },
-              "b4": {
-                "text": "comparison"
-              }
+              "json": "if (!res.ok) throw new Error('HTTP ' + status)",
+              "parseJobsResponse": "(runs only when res.ok is true)",
+              "handleApiPayload": "Catches 404/500 before res.json()"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "ok",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "json": "data", "parseJobsResponse": "idle", "handleApiPayload": "data" },
+            "arrows": [["json", "handleApiPayload"]]
           },
           {
-            "at": "say3",
-            "caption": "Static lint analysis constructs abstract syntax trees.",
+            "at": "say5",
+            "caption": "Guard missing payloads with pure parseJobsResponse array validation.",
             "values": {
-              "b1": {
-                "text": "dependencies"
-              },
-              "b2": {
-                "text": "exhaustive-deps"
-              },
-              "b3": {
-                "text": "shallow"
-              },
-              "b4": {
-                "text": "comparison"
-              }
+              "json": "{ data: [{ title: 'FE' }, { title: 'BE' }] }",
+              "parseJobsResponse": "(json && Array.isArray(json.data)) ? json.data : []",
+              "handleApiPayload": "Valid envelope: Loaded 2 jobs"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "json": "data", "parseJobsResponse": "ok", "handleApiPayload": "ok" },
+            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
           },
           {
-            "at": "say4",
-            "caption": "Fiber reconciler performs shallow reference comparison.",
+            "at": "say9",
+            "caption": "Verify valid envelopes load jobs while missing keys safely return empty.",
             "values": {
-              "b1": {
-                "text": "dependencies"
-              },
-              "b2": {
-                "text": "exhaustive-deps"
-              },
-              "b3": {
-                "text": "shallow"
-              },
-              "b4": {
-                "text": "comparison"
-              }
+              "json": "{} (missing data key)",
+              "parseJobsResponse": "Missing data key: Loaded 0 jobs ([])",
+              "handleApiPayload": "Valid envelope: Loaded 2 jobs"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "json": "ok", "parseJobsResponse": "ok", "handleApiPayload": "ok" },
+            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Handle null payloads and HTTP failures cleanly without crashing.",
+            "values": {
+              "json": "null or HTTP 404 response",
+              "parseJobsResponse": "Null payload: 0 (returns [] safely)",
+              "handleApiPayload": "HTTP 404 response: HTTP error 404"
             },
-            "arrows": []
+            "tones": { "json": "idle", "parseJobsResponse": "ok", "handleApiPayload": "error" },
+            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Object & Array Dependency Reference Instability: Memory Addresses vs Primitive Values",
-      "codeHash": "55205c8f4ea27e2fe67c5099bdd4499c3282b1125a91acd9d640027f22c03c10",
+      "partIndex": 2,
+      "partTitle": "The 3-State Request UI Pattern (loading, error, success & RequestView)",
+      "codeHash": "c87611e97a1f23b64253ff2d37ab974d711087d5a2bdd0472ac9751e7103b12a",
       "spec": {
-        "template": "flow",
-        "title": "Object Reference Instability & Heap Reallocation Loop",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "reference",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "instability",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "objects",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "arrays",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Mutually Exclusive 3-State RequestView Transitions",
+        "states": [
+          { "id": "loading", "label": "loading (Loading...)" },
+          { "id": "error", "label": "error (Something went wrong)" },
+          { "id": "success", "label": "success (Done)" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Reference instability loops trigger infinite effect runs.",
-            "values": {
-              "n1": {
-                "text": "reference"
-              },
-              "n2": {
-                "text": "instability"
-              },
-              "n3": {
-                "text": "objects"
-              },
-              "n4": {
-                "text": "arrays"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Runtime memory allocation impacts dependency comparators.",
-            "values": {
-              "n1": {
-                "text": "reference"
-              },
-              "n2": {
-                "text": "instability"
-              },
-              "n3": {
-                "text": "objects"
-              },
-              "n4": {
-                "text": "arrays"
-              }
+            "caption": "Track one mutually exclusive status across loading, error, and success.",
+            "currentState": "loading",
+            "transition": {
+              "from": "loading",
+              "to": "success",
+              "label": { "var": "renderRequestView", "line": 1 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
-            "at": "say3",
-            "caption": "Object literals allocate fresh heap pointers on render.",
-            "values": {
-              "n1": {
-                "text": "reference"
-              },
-              "n2": {
-                "text": "instability"
-              },
-              "n3": {
-                "text": "objects"
-              },
-              "n4": {
-                "text": "arrays"
-              }
+            "at": "say5",
+            "caption": "Return distinct div markup per stage inside RequestView component.",
+            "currentState": "error",
+            "transition": {
+              "from": "loading",
+              "to": "error",
+              "label": { "out": 2 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "error"
           },
           {
-            "at": "say4",
-            "caption": "Failed comparison schedules unnecessary effect execution.",
-            "values": {
-              "n1": {
-                "text": "reference"
-              },
-              "n2": {
-                "text": "instability"
-              },
-              "n3": {
-                "text": "objects"
-              },
-              "n4": {
-                "text": "arrays"
-              }
+            "at": "say10",
+            "caption": "Output loading indicator, error message, and done element cleanly.",
+            "currentState": "success",
+            "transition": {
+              "from": "loading",
+              "to": "success",
+              "label": { "out": 3 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
+            "tone": "ok"
+          },
+          {
+            "at": "say12",
+            "caption": "Clear previous error banners automatically by switching back to loading.",
+            "currentState": "loading",
+            "transition": {
+              "from": "error",
+              "to": "loading",
+              "label": { "out": 1 }
             },
-            "arrows": []
+            "tone": "data"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Object Reference Instability & Heap Reallocation Loop",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "reference",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "instability",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "objects",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "arrays",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Mutually Exclusive 3-State RequestView Transitions",
+        "states": [
+          { "id": "loading", "label": "loading (Loading...)" },
+          { "id": "error", "label": "error (Something went wrong)" },
+          { "id": "success", "label": "success (Done)" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Reference instability loops trigger infinite effect runs.",
-            "values": {
-              "n1": {
-                "text": "reference"
-              },
-              "n2": {
-                "text": "instability"
-              },
-              "n3": {
-                "text": "objects"
-              },
-              "n4": {
-                "text": "arrays"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Runtime memory allocation impacts dependency comparators.",
-            "values": {
-              "n1": {
-                "text": "reference"
-              },
-              "n2": {
-                "text": "instability"
-              },
-              "n3": {
-                "text": "objects"
-              },
-              "n4": {
-                "text": "arrays"
-              }
+            "caption": "Track one mutually exclusive status across loading, error, and success.",
+            "currentState": "loading",
+            "transition": {
+              "from": "loading",
+              "to": "success",
+              "label": "useState<'loading' | 'error' | 'success'>('loading')"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
-            "at": "say3",
-            "caption": "Object literals allocate fresh heap pointers on render.",
-            "values": {
-              "n1": {
-                "text": "reference"
-              },
-              "n2": {
-                "text": "instability"
-              },
-              "n3": {
-                "text": "objects"
-              },
-              "n4": {
-                "text": "arrays"
-              }
+            "at": "say5",
+            "caption": "Return distinct div markup per stage inside RequestView component.",
+            "currentState": "error",
+            "transition": {
+              "from": "loading",
+              "to": "error",
+              "label": "error -> <div>Something went wrong</div>"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "error"
           },
           {
-            "at": "say4",
-            "caption": "Failed comparison schedules unnecessary effect execution.",
-            "values": {
-              "n1": {
-                "text": "reference"
-              },
-              "n2": {
-                "text": "instability"
-              },
-              "n3": {
-                "text": "objects"
-              },
-              "n4": {
-                "text": "arrays"
-              }
+            "at": "say10",
+            "caption": "Output loading indicator, error message, and done element cleanly.",
+            "currentState": "success",
+            "transition": {
+              "from": "loading",
+              "to": "success",
+              "label": "success -> <div>Done</div>"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
+            "tone": "ok"
+          },
+          {
+            "at": "say12",
+            "caption": "Clear previous error banners automatically by switching back to loading.",
+            "currentState": "loading",
+            "transition": {
+              "from": "error",
+              "to": "loading",
+              "label": "loading -> <div>Loading...</div> (error cleared)"
             },
-            "arrows": []
+            "tone": "data"
           }
         ]
       }
     },
     {
-      "partTitle": "Function Dependencies & Reference Stabilization: Closure Inlining vs useCallback",
-      "codeHash": "716040aff7a2e86fa7e3746665f67a36de339f4cb62d0b5a6ef5ee6c3386a1a6",
+      "partIndex": 3,
+      "partTitle": "Refetching on [search] & Ignoring Stale Responses with a Cleanup Flag",
+      "codeHash": "092c057297d1c1b86cedc3776ef3380cff4d49771632843631f89e75fd764998",
       "spec": {
-        "template": "boxes",
-        "title": "Function Reference Stabilization & Memoization",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "useCallback",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "functions",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "stabilization",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "inlining",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Unguarded Fetch Race vs Cleanup Flag (let cancelled = false)",
+        "leftLabel": "No Cleanup Guard (Stale Overwrite)",
+        "rightLabel": "With Cleanup Guard (cancelled = true)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Function declarations inside components introduce instability.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "functions"
-              },
-              "b3": {
-                "text": "stabilization"
-              },
-              "b4": {
-                "text": "inlining"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Removing functions from dependencies triggers lint errors.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "functions"
-              },
-              "b3": {
-                "text": "stabilization"
-              },
-              "b4": {
-                "text": "inlining"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Closure inlining embeds functions directly inside effects.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "functions"
-              },
-              "b3": {
-                "text": "stabilization"
-              },
-              "b4": {
-                "text": "inlining"
-              }
+            "caption": "Spot slow earlier search replies overwriting fresher screen results.",
+            "left": {
+              "code": "Slow 'react' finishes AFTER fast 'node'",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Fast 'node' response sets screen first",
+              "result": { "out": 2 },
+              "tone": "data",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Shared consumer functions require stable memoized pointers.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "functions"
-              },
-              "b3": {
-                "text": "stabilization"
-              },
-              "b4": {
-                "text": "inlining"
-              }
+            "at": "say5",
+            "caption": "Flip local cancelled flag inside cleanup before invoking state setters.",
+            "left": {
+              "code": "No return () => { cancelled = true; }",
+              "result": { "var": "req1Cancelled", "line": 3 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "right": {
+              "code": "return () => { cancelled = true; };",
+              "result": { "text": "cancelled" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Keep fresh node results safe while ignoring late stale react reply.",
+            "left": {
+              "code": "Late 'react' overwrites screen!",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "if (!cancelled) setJobs(data);",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Compare stale overwrite failure against guarded latest search output.",
+            "left": {
+              "code": "simulateSearchRace(false)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "simulateSearchRace(true)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Function Reference Stabilization & Memoization",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "useCallback",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "functions",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "stabilization",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "inlining",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Unguarded Fetch Race vs Cleanup Flag (let cancelled = false)",
+        "leftLabel": "No Cleanup Guard (Stale Overwrite)",
+        "rightLabel": "With Cleanup Guard (cancelled = true)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Function declarations inside components introduce instability.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "functions"
-              },
-              "b3": {
-                "text": "stabilization"
-              },
-              "b4": {
-                "text": "inlining"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Removing functions from dependencies triggers lint errors.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "functions"
-              },
-              "b3": {
-                "text": "stabilization"
-              },
-              "b4": {
-                "text": "inlining"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Closure inlining embeds functions directly inside effects.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "functions"
-              },
-              "b3": {
-                "text": "stabilization"
-              },
-              "b4": {
-                "text": "inlining"
-              }
+            "caption": "Spot slow earlier search replies overwriting fresher screen results.",
+            "left": {
+              "code": "Slow 'react' finishes AFTER fast 'node'",
+              "result": "Shows react jobs even while box says 'node'!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Fast 'node' response sets screen first",
+              "result": "Screen displays fresh node jobs cleanly",
+              "tone": "data",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Shared consumer functions require stable memoized pointers.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "functions"
-              },
-              "b3": {
-                "text": "stabilization"
-              },
-              "b4": {
-                "text": "inlining"
-              }
+            "at": "say5",
+            "caption": "Flip local cancelled flag inside cleanup before invoking state setters.",
+            "left": {
+              "code": "No return () => { cancelled = true; }",
+              "result": "req1Cancelled stays false forever",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "right": {
+              "code": "return () => { cancelled = true; };",
+              "result": "Cleanup marks superseded Request 1 cancelled",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Keep fresh node results safe while ignoring late stale react reply.",
+            "left": {
+              "code": "Late 'react' overwrites screen!",
+              "result": "Without cleanup flag: react jobs (STALE!)",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "if (!cancelled) setJobs(data);",
+              "result": "With cleanup flag: node jobs (stale reply ignored)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Compare stale overwrite failure against guarded latest search output.",
+            "left": {
+              "code": "simulateSearchRace(false)",
+              "result": "react jobs (STALE!)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "simulateSearchRace(true)",
+              "result": "node jobs (always matches latest search)",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "The Mutable Ref Bridge & useEffectEvent: Reading Live State Without Subscription Loops",
-      "codeHash": "765260460525d6a9f6415872ccdefd66e90d7877c0bb82ee3b0169f270f435e5",
+      "partIndex": 4,
+      "partTitle": "Putting It Together: PinIT Live Job Feed with Retry Button",
+      "codeHash": "28165134337be50eb2ffb39672da207f6adcb209110b9547af68dfc6b2e07505",
       "spec": {
-        "template": "flow",
-        "title": "Mutable Ref Bridge & Live State Synchronization",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "ref",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "bridge",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "current",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "staleness",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "PinIT Live Job Feed: Failed Attempt -> Retry Counter -> Success",
+        "boxes": [
+          { "id": "firstTry", "label": "firstTry", "tappable": true },
+          { "id": "runFeedAttempt", "label": "runFeedAttempt", "tappable": true },
+          { "id": "retryTry", "label": "retryTry", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Architectures encounter dilemmas across effect boundaries.",
-            "values": {
-              "n1": {
-                "text": "ref"
-              },
-              "n2": {
-                "text": "bridge"
-              },
-              "n3": {
-                "text": "current"
-              },
-              "n4": {
-                "text": "staleness"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Volatile dependency triggers unwanted subscription teardown.",
-            "values": {
-              "n1": {
-                "text": "ref"
-              },
-              "n2": {
-                "text": "bridge"
-              },
-              "n3": {
-                "text": "current"
-              },
-              "n4": {
-                "text": "staleness"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Mutable ref bridges decouple live values from dependencies.",
+            "caption": "Increment attempt counter state inside effect dependencies on retry click.",
             "values": {
-              "n1": {
-                "text": "ref"
-              },
-              "n2": {
-                "text": "bridge"
-              },
-              "n3": {
-                "text": "current"
-              },
-              "n4": {
-                "text": "staleness"
-              }
+              "firstTry": { "text": "attempt" },
+              "runFeedAttempt": { "var": "runFeedAttempt", "line": 5 },
+              "retryTry": { "text": "" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "firstTry": "data", "runFeedAttempt": "data", "retryTry": "idle" }
           },
           {
-            "at": "say4",
-            "caption": "Effects read live state via ref current without staleness.",
+            "at": "say6",
+            "caption": "Recover from failure cleanly when retry parses valid job arrays.",
             "values": {
-              "n1": {
-                "text": "ref"
-              },
-              "n2": {
-                "text": "bridge"
-              },
-              "n3": {
-                "text": "current"
-              },
-              "n4": {
-                "text": "staleness"
-              }
+              "firstTry": { "var": "firstTry", "line": 10 },
+              "runFeedAttempt": { "var": "parseJobsResponse", "line": 1 },
+              "retryTry": { "var": "retryTry", "line": 11 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "firstTry": "error", "runFeedAttempt": "ok", "retryTry": "ok" }
+          },
+          {
+            "at": "say7",
+            "caption": "Simulate failed first fetch followed by clean successful retry attempt.",
+            "values": {
+              "firstTry": { "out": 1 },
+              "runFeedAttempt": { "out": 2 },
+              "retryTry": { "out": 3 }
             },
-            "arrows": []
+            "tones": { "firstTry": "error", "runFeedAttempt": "ok", "retryTry": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Confirm graceful error handling and populated frontend role after retry.",
+            "values": {
+              "firstTry": { "out": 1 },
+              "runFeedAttempt": { "out": 2 },
+              "retryTry": { "out": 3 }
+            },
+            "tones": { "firstTry": "idle", "runFeedAttempt": "ok", "retryTry": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Mutable Ref Bridge & Live State Synchronization",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "ref",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "bridge",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "current",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "staleness",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "PinIT Live Job Feed: Failed Attempt -> Retry Counter -> Success",
+        "boxes": [
+          { "id": "firstTry", "label": "firstTry", "tappable": true },
+          { "id": "runFeedAttempt", "label": "runFeedAttempt", "tappable": true },
+          { "id": "retryTry", "label": "retryTry", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Architectures encounter dilemmas across effect boundaries.",
-            "values": {
-              "n1": {
-                "text": "ref"
-              },
-              "n2": {
-                "text": "bridge"
-              },
-              "n3": {
-                "text": "current"
-              },
-              "n4": {
-                "text": "staleness"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Volatile dependency triggers unwanted subscription teardown.",
-            "values": {
-              "n1": {
-                "text": "ref"
-              },
-              "n2": {
-                "text": "bridge"
-              },
-              "n3": {
-                "text": "current"
-              },
-              "n4": {
-                "text": "staleness"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Mutable ref bridges decouple live values from dependencies.",
+            "caption": "Increment attempt counter state inside effect dependencies on retry click.",
             "values": {
-              "n1": {
-                "text": "ref"
-              },
-              "n2": {
-                "text": "bridge"
-              },
-              "n3": {
-                "text": "current"
-              },
-              "n4": {
-                "text": "staleness"
-              }
+              "firstTry": "attempt = 0 -> clicks Retry -> attempt = 1",
+              "runFeedAttempt": "useEffect watches [attempt] to re-fetch",
+              "retryTry": "(awaiting retry response)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "firstTry": "data", "runFeedAttempt": "data", "retryTry": "idle" }
           },
           {
-            "at": "say4",
-            "caption": "Effects read live state via ref current without staleness.",
+            "at": "say6",
+            "caption": "Recover from failure cleanly when retry parses valid job arrays.",
             "values": {
-              "n1": {
-                "text": "ref"
-              },
-              "n2": {
-                "text": "bridge"
-              },
-              "n3": {
-                "text": "current"
-              },
-              "n4": {
-                "text": "staleness"
-              }
+              "firstTry": "Initial server failure -> status: 'error'",
+              "runFeedAttempt": "parseJobsResponse extracts 2 live roles",
+              "retryTry": "Retry succeeds -> status: 'success'"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "firstTry": "error", "runFeedAttempt": "ok", "retryTry": "ok" }
+          },
+          {
+            "at": "say7",
+            "caption": "Simulate failed first fetch followed by clean successful retry attempt.",
+            "values": {
+              "firstTry": "Attempt 1: error | jobs: 0",
+              "runFeedAttempt": "Attempt 2: success | jobs: 2",
+              "retryTry": "First role: Frontend"
             },
-            "arrows": []
+            "tones": { "firstTry": "error", "runFeedAttempt": "ok", "retryTry": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Confirm graceful error handling and populated frontend role after retry.",
+            "values": {
+              "firstTry": "Attempt 1 failed cleanly with 0 crashes",
+              "runFeedAttempt": "Attempt 2 populated 2 live PinIT jobs",
+              "retryTry": "First role: Frontend ready on screen"
+            },
+            "tones": { "firstTry": "idle", "runFeedAttempt": "ok", "retryTry": "ok" }
           }
         ]
       }

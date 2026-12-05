@@ -2,1305 +2,638 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 19,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "The Anatomy of a Ref: Heap Object Identity vs Reactive State Snapshots",
-      "codeHash": "c52c6b241b7f67901a415e0e916dbcc4c611d5fbb6a31da2947ba78c702c7bb6",
+      "partIndex": 0,
+      "partTitle": "How Multi-Page React Apps Work: URLs, Paths & Client-Side Navigation",
+      "codeHash": "aa0309111782f5928356fb486aaf414a72640f8f7e4c8819721b1768bf7b57c1",
       "spec": {
-        "template": "flow",
-        "title": "Mutable Ref Heap Identity vs Reactive Snapshots",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "useRef",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "heap",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "identity",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Fiber",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Traditional Full Reload vs Smooth React Client-Side Routing",
+        "leftLabel": "Traditional Multi-Page Reload",
+        "rightLabel": "React SPA Client-Side Routing",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Mutable references provide persistent memory in architecture.",
-            "values": {
-              "n1": {
-                "text": "useRef"
-              },
-              "n2": {
-                "text": "heap"
-              },
-              "n3": {
-                "text": "identity"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Fiber reconciler executes hook mounting in architecture.",
-            "values": {
-              "n1": {
-                "text": "useRef"
-              },
-              "n2": {
-                "text": "heap"
-              },
-              "n3": {
-                "text": "identity"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+            "caption": "Traditional sites reload entire HTML documents causing white flashes.",
+            "left": {
+              "code": "GET /jobs -> download full HTML",
+              "result": { "text": "flash" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Keep HTML shell alive once",
+              "result": { "text": "smoothly" },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say3",
-            "caption": "Module level variables share scope across all instances.",
-            "values": {
-              "n1": {
-                "text": "useRef"
-              },
-              "n2": {
-                "text": "heap"
-              },
-              "n3": {
-                "text": "identity"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+            "caption": "Single page React apps update URL paths and swap views smoothly.",
+            "left": {
+              "code": "Rebuild header and styles again",
+              "result": { "text": "scratch" },
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "onNavigate('/jobs') -> swap view",
+              "result": { "var": "pageTitleFor", "line": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Lazy initialization manages expensive instantiated objects.",
-            "values": {
-              "n1": {
-                "text": "useRef"
-              },
-              "n2": {
-                "text": "heap"
-              },
-              "n3": {
-                "text": "identity"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+            "at": "say8",
+            "caption": "Real URLs let users bookmark screens, share links, and navigate back.",
+            "left": {
+              "code": "Hidden state only -> URL stays /",
+              "result": { "text": "home" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "Pathname /jobs/42 in address bar",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Helper pageTitleFor maps root, jobs, saved, and unknown paths cleanly.",
+            "left": {
+              "code": "pageTitleFor('/unknown')",
+              "result": { "out": 4 },
+              "tone": "data",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "pageTitleFor('/saved')",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Mutable Ref Heap Identity vs Reactive Snapshots",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "useRef",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "heap",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "identity",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Fiber",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Traditional Full Reload vs Smooth React Client-Side Routing",
+        "leftLabel": "Traditional Multi-Page Reload",
+        "rightLabel": "React SPA Client-Side Routing",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Mutable references provide persistent memory in architecture.",
-            "values": {
-              "n1": {
-                "text": "useRef"
-              },
-              "n2": {
-                "text": "heap"
-              },
-              "n3": {
-                "text": "identity"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Fiber reconciler executes hook mounting in architecture.",
-            "values": {
-              "n1": {
-                "text": "useRef"
-              },
-              "n2": {
-                "text": "heap"
-              },
-              "n3": {
-                "text": "identity"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+            "caption": "Traditional sites reload entire HTML documents causing white flashes.",
+            "left": {
+              "code": "GET /jobs -> download full HTML",
+              "result": "Full page teardown + brief white flash",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Keep HTML shell alive once",
+              "result": "Instant component swap with zero flicker",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say3",
-            "caption": "Module level variables share scope across all instances.",
-            "values": {
-              "n1": {
-                "text": "useRef"
-              },
-              "n2": {
-                "text": "heap"
-              },
-              "n3": {
-                "text": "identity"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+            "caption": "Single page React apps update URL paths and swap views smoothly.",
+            "left": {
+              "code": "Rebuild header and styles again",
+              "result": "Loses shared UI state on every click",
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "onNavigate('/jobs') -> swap view",
+              "result": "NavBar stays mounted while main view updates",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Lazy initialization manages expensive instantiated objects.",
-            "values": {
-              "n1": {
-                "text": "useRef"
-              },
-              "n2": {
-                "text": "heap"
-              },
-              "n3": {
-                "text": "identity"
-              },
-              "n4": {
-                "text": "Fiber"
-              }
+            "at": "say8",
+            "caption": "Real URLs let users bookmark screens, share links, and navigate back.",
+            "left": {
+              "code": "Hidden state only -> URL stays /",
+              "result": "Shared links drop friends back on home",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "Pathname /jobs/42 in address bar",
+              "result": "/jobs -> All Jobs (bookmarkable & shareable)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Helper pageTitleFor maps root, jobs, saved, and unknown paths cleanly.",
+            "left": {
+              "code": "pageTitleFor('/unknown')",
+              "result": "/unknown -> Page Not Found",
+              "tone": "data",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "pageTitleFor('/saved')",
+              "result": "/saved -> Saved Jobs",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "Host DOM Node Binding & Encapsulation: forwardRef and useImperativeHandle",
-      "codeHash": "3f3f22a2596e210792c89e4e66f4cd8c75d58a40db84bf78c199cc989a359d09",
+      "partIndex": 1,
+      "partTitle": "Matching Static & Dynamic Routes: Writing matchRoute(path)",
+      "codeHash": "0efc6ba55c7727a763ea0ca2011304fa3f60388903031aed7f80593d1472c45d",
       "spec": {
-        "template": "boxes",
-        "title": "Host DOM Node Encapsulation & Imperative Handles",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "forwardRef",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "useImperativeHandle",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "DOM",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "encapsulation",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "matchRoute(path): Static Checks -> split('/') -> Dynamic Guards",
+        "nodes": [
+          { "id": "path", "label": "path", "tappable": true },
+          { "id": "parts", "label": "parts", "tappable": true },
+          { "id": "matchRoute", "label": "matchRoute", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Mutable refs establish direct bindings to host elements.",
-            "values": {
-              "b1": {
-                "text": "forwardRef"
-              },
-              "b2": {
-                "text": "useImperativeHandle"
-              },
-              "b3": {
-                "text": "DOM"
-              },
-              "b4": {
-                "text": "encapsulation"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "React coordinates ref bindings during the commit phase.",
-            "values": {
-              "b1": {
-                "text": "forwardRef"
-              },
-              "b2": {
-                "text": "useImperativeHandle"
-              },
-              "b3": {
-                "text": "DOM"
-              },
-              "b4": {
-                "text": "encapsulation"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Engineers pass refs down through component architectures.",
-            "values": {
-              "b1": {
-                "text": "forwardRef"
-              },
-              "b2": {
-                "text": "useImperativeHandle"
-              },
-              "b3": {
-                "text": "DOM"
-              },
-              "b4": {
-                "text": "encapsulation"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Conditional nodes require careful notification callbacks.",
+            "caption": "Split the URL path on slashes to inspect each segment safely.",
             "values": {
-              "b1": {
-                "text": "forwardRef"
-              },
-              "b2": {
-                "text": "useImperativeHandle"
-              },
-              "b3": {
-                "text": "DOM"
-              },
-              "b4": {
-                "text": "encapsulation"
-              }
+              "path": { "text": "/jobs/42" },
+              "parts": { "var": "parts", "line": 4 },
+              "matchRoute": { "text": "" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "path": "data", "parts": "data", "matchRoute": "idle" },
+            "arrows": [["path", "parts"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Trailing slash splits with an empty third slot that fails validation.",
+            "values": {
+              "path": { "text": "/jobs/" },
+              "parts": { "text": "jobs" },
+              "matchRoute": { "out": 4 }
             },
-            "arrows": []
+            "tones": { "path": "error", "parts": "error", "matchRoute": "error" },
+            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Four plain segment checks verify length, root slash, jobs, and id.",
+            "values": {
+              "path": { "text": "/jobs/42" },
+              "parts": { "text": "parts.length === 3" },
+              "matchRoute": { "out": 3 }
+            },
+            "tones": { "path": "ok", "parts": "ok", "matchRoute": "ok" },
+            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Check static home and jobs routes before dynamic detail fallback.",
+            "values": {
+              "path": { "out": 1 },
+              "parts": { "out": 2 },
+              "matchRoute": { "out": 6 }
+            },
+            "tones": { "path": "ok", "parts": "ok", "matchRoute": "data" },
+            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Host DOM Node Encapsulation & Imperative Handles",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "forwardRef",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "useImperativeHandle",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "DOM",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "encapsulation",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "matchRoute(path): Static Checks -> split('/') -> Dynamic Guards",
+        "nodes": [
+          { "id": "path", "label": "path", "tappable": true },
+          { "id": "parts", "label": "parts", "tappable": true },
+          { "id": "matchRoute", "label": "matchRoute", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Mutable refs establish direct bindings to host elements.",
-            "values": {
-              "b1": {
-                "text": "forwardRef"
-              },
-              "b2": {
-                "text": "useImperativeHandle"
-              },
-              "b3": {
-                "text": "DOM"
-              },
-              "b4": {
-                "text": "encapsulation"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "React coordinates ref bindings during the commit phase.",
-            "values": {
-              "b1": {
-                "text": "forwardRef"
-              },
-              "b2": {
-                "text": "useImperativeHandle"
-              },
-              "b3": {
-                "text": "DOM"
-              },
-              "b4": {
-                "text": "encapsulation"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Engineers pass refs down through component architectures.",
-            "values": {
-              "b1": {
-                "text": "forwardRef"
-              },
-              "b2": {
-                "text": "useImperativeHandle"
-              },
-              "b3": {
-                "text": "DOM"
-              },
-              "b4": {
-                "text": "encapsulation"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Conditional nodes require careful notification callbacks.",
+            "caption": "Split the URL path on slashes to inspect each segment safely.",
             "values": {
-              "b1": {
-                "text": "forwardRef"
-              },
-              "b2": {
-                "text": "useImperativeHandle"
-              },
-              "b3": {
-                "text": "DOM"
-              },
-              "b4": {
-                "text": "encapsulation"
-              }
+              "path": "'/jobs/42'",
+              "parts": "['', 'jobs', '42'] (length 3)",
+              "matchRoute": "(ready to check four guards)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "path": "data", "parts": "data", "matchRoute": "idle" },
+            "arrows": [["path", "parts"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Trailing slash splits with an empty third slot that fails validation.",
+            "values": {
+              "path": "'/jobs/'",
+              "parts": "['', 'jobs', ''] -> parts[2] is empty!",
+              "matchRoute": "/jobs/ => not-found"
             },
-            "arrows": []
+            "tones": { "path": "error", "parts": "error", "matchRoute": "error" },
+            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Four plain segment checks verify length, root slash, jobs, and id.",
+            "values": {
+              "path": "'/jobs/42'",
+              "parts": "len===3 && '' && 'jobs' && '42'",
+              "matchRoute": "/jobs/42 => job-detail"
+            },
+            "tones": { "path": "ok", "parts": "ok", "matchRoute": "ok" },
+            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Check static home and jobs routes before dynamic detail fallback.",
+            "values": {
+              "path": "/ => home",
+              "parts": "/jobs => jobs",
+              "matchRoute": "/xyz => not-found"
+            },
+            "tones": { "path": "ok", "parts": "ok", "matchRoute": "data" },
+            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Non-Visual Mutable Infrastructure: Managing Timers, AbortControllers & WebSockets",
-      "codeHash": "17ad300132935939af1af6e550af220cdae40002b9c0affb1c6e361d8b885949",
-      "spec": {
-        "template": "flow",
-        "title": "Non-Visual Infrastructure & Network Cancellation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "timers",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "AbortController",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "infrastructure",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "cancellation",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Mutable refs serve as backbone for enterprise applications.",
-            "values": {
-              "n1": {
-                "text": "timers"
-              },
-              "n2": {
-                "text": "AbortController"
-              },
-              "n3": {
-                "text": "infrastructure"
-              },
-              "n4": {
-                "text": "cancellation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Engineers manage interval timers inside component loops.",
-            "values": {
-              "n1": {
-                "text": "timers"
-              },
-              "n2": {
-                "text": "AbortController"
-              },
-              "n3": {
-                "text": "infrastructure"
-              },
-              "n4": {
-                "text": "cancellation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Immutable ref container stores timer handles cleanly.",
-            "values": {
-              "n1": {
-                "text": "timers"
-              },
-              "n2": {
-                "text": "AbortController"
-              },
-              "n3": {
-                "text": "infrastructure"
-              },
-              "n4": {
-                "text": "cancellation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Infrastructure pattern manages network cancellation tokens.",
-            "values": {
-              "n1": {
-                "text": "timers"
-              },
-              "n2": {
-                "text": "AbortController"
-              },
-              "n3": {
-                "text": "infrastructure"
-              },
-              "n4": {
-                "text": "cancellation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Non-Visual Infrastructure & Network Cancellation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "timers",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "AbortController",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "infrastructure",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "cancellation",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Mutable refs serve as backbone for enterprise applications.",
-            "values": {
-              "n1": {
-                "text": "timers"
-              },
-              "n2": {
-                "text": "AbortController"
-              },
-              "n3": {
-                "text": "infrastructure"
-              },
-              "n4": {
-                "text": "cancellation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Engineers manage interval timers inside component loops.",
-            "values": {
-              "n1": {
-                "text": "timers"
-              },
-              "n2": {
-                "text": "AbortController"
-              },
-              "n3": {
-                "text": "infrastructure"
-              },
-              "n4": {
-                "text": "cancellation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Immutable ref container stores timer handles cleanly.",
-            "values": {
-              "n1": {
-                "text": "timers"
-              },
-              "n2": {
-                "text": "AbortController"
-              },
-              "n3": {
-                "text": "infrastructure"
-              },
-              "n4": {
-                "text": "cancellation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Infrastructure pattern manages network cancellation tokens.",
-            "values": {
-              "n1": {
-                "text": "timers"
-              },
-              "n2": {
-                "text": "AbortController"
-              },
-              "n3": {
-                "text": "infrastructure"
-              },
-              "n4": {
-                "text": "cancellation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "The usePrevious Pattern: Zero-Cost Temporal State Differencing",
-      "codeHash": "cdc2510d5c0fb014f41bd42320907d98ffcef653676079380263f1faea1814c3",
+      "partIndex": 2,
+      "partTitle": "Extracting URL Parameters: Building jobIdFromPath(path) Safely",
+      "codeHash": "87ae7e89633dac2b607eff71312675b829f6f7027370406f23c4ce235c7a34bf",
       "spec": {
         "template": "boxes",
-        "title": "Temporal State Differencing & usePrevious Lifecycle",
+        "title": "Safe URL Parameter Extraction with jobIdFromPath(path)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "usePrevious",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "temporal",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "differencing",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "lifecycle",
-            "tappable": false
-          }
+          { "id": "path", "label": "path", "tappable": true },
+          { "id": "parts", "label": "parts", "tappable": true },
+          { "id": "jobIdFromPath", "label": "jobIdFromPath", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "The usePrevious hook provides state-differencing primitives.",
-            "values": {
-              "b1": {
-                "text": "usePrevious"
-              },
-              "b2": {
-                "text": "temporal"
-              },
-              "b3": {
-                "text": "differencing"
-              },
-              "b4": {
-                "text": "lifecycle"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Production tickers animate based on price differentials.",
+            "caption": "Dynamic route parameters identify which specific job posting to show.",
             "values": {
-              "b1": {
-                "text": "usePrevious"
-              },
-              "b2": {
-                "text": "temporal"
-              },
-              "b3": {
-                "text": "differencing"
-              },
-              "b4": {
-                "text": "lifecycle"
-              }
+              "path": { "text": "/jobs/42" },
+              "parts": { "var": "parts", "line": 2 },
+              "jobIdFromPath": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "path": "data", "parts": "data", "jobIdFromPath": "ok" }
           },
           {
-            "at": "say3",
-            "caption": "Storing previous values in state triggers redundant renders.",
+            "at": "say7",
+            "caption": "Check the jobs section so buggy helpers never extract a user posting.",
             "values": {
-              "b1": {
-                "text": "usePrevious"
-              },
-              "b2": {
-                "text": "temporal"
-              },
-              "b3": {
-                "text": "differencing"
-              },
-              "b4": {
-                "text": "lifecycle"
-              }
+              "path": { "text": "/users/42" },
+              "parts": { "text": "users" },
+              "jobIdFromPath": { "out": 5 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "path": "error", "parts": "error", "jobIdFromPath": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Execution lifecycle tracks values across consecutive renders.",
+            "at": "say10",
+            "caption": "Extracted URL parameters always return as strings for numeric or slug ids.",
             "values": {
-              "b1": {
-                "text": "usePrevious"
-              },
-              "b2": {
-                "text": "temporal"
-              },
-              "b3": {
-                "text": "differencing"
-              },
-              "b4": {
-                "text": "lifecycle"
-              }
+              "path": { "text": "/jobs/react-99" },
+              "parts": { "text": "react-99" },
+              "jobIdFromPath": { "out": 2 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "path": "data", "parts": "ok", "jobIdFromPath": "ok" }
+          },
+          {
+            "at": "say12",
+            "caption": "Valid detail paths yield their exact id while invalid shapes return null.",
+            "values": {
+              "path": { "text": "/jobs/42/edit" },
+              "parts": { "text": "edit" },
+              "jobIdFromPath": { "out": 6 }
             },
-            "arrows": []
+            "tones": { "path": "error", "parts": "error", "jobIdFromPath": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Temporal State Differencing & usePrevious Lifecycle",
+        "title": "Safe URL Parameter Extraction with jobIdFromPath(path)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "usePrevious",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "temporal",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "differencing",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "lifecycle",
-            "tappable": false
-          }
+          { "id": "path", "label": "path", "tappable": true },
+          { "id": "parts", "label": "parts", "tappable": true },
+          { "id": "jobIdFromPath", "label": "jobIdFromPath", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "The usePrevious hook provides state-differencing primitives.",
-            "values": {
-              "b1": {
-                "text": "usePrevious"
-              },
-              "b2": {
-                "text": "temporal"
-              },
-              "b3": {
-                "text": "differencing"
-              },
-              "b4": {
-                "text": "lifecycle"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Production tickers animate based on price differentials.",
+            "caption": "Dynamic route parameters identify which specific job posting to show.",
             "values": {
-              "b1": {
-                "text": "usePrevious"
-              },
-              "b2": {
-                "text": "temporal"
-              },
-              "b3": {
-                "text": "differencing"
-              },
-              "b4": {
-                "text": "lifecycle"
-              }
+              "path": "'/jobs/42'",
+              "parts": "['', 'jobs', '42']",
+              "jobIdFromPath": "/jobs/42 => '42'"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "path": "data", "parts": "data", "jobIdFromPath": "ok" }
           },
           {
-            "at": "say3",
-            "caption": "Storing previous values in state triggers redundant renders.",
+            "at": "say7",
+            "caption": "Check the jobs section so buggy helpers never extract a user posting.",
             "values": {
-              "b1": {
-                "text": "usePrevious"
-              },
-              "b2": {
-                "text": "temporal"
-              },
-              "b3": {
-                "text": "differencing"
-              },
-              "b4": {
-                "text": "lifecycle"
-              }
+              "path": "'/users/42'",
+              "parts": "parts[1] is 'users' !== 'jobs'",
+              "jobIdFromPath": "/users/42 => null (blocked safely)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "path": "error", "parts": "error", "jobIdFromPath": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Execution lifecycle tracks values across consecutive renders.",
+            "at": "say10",
+            "caption": "Extracted URL parameters always return as strings for numeric or slug ids.",
             "values": {
-              "b1": {
-                "text": "usePrevious"
-              },
-              "b2": {
-                "text": "temporal"
-              },
-              "b3": {
-                "text": "differencing"
-              },
-              "b4": {
-                "text": "lifecycle"
-              }
+              "path": "'/jobs/react-99'",
+              "parts": "['', 'jobs', 'react-99']",
+              "jobIdFromPath": "/jobs/react-99 => 'react-99'"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "path": "data", "parts": "ok", "jobIdFromPath": "ok" }
+          },
+          {
+            "at": "say12",
+            "caption": "Valid detail paths yield their exact id while invalid shapes return null.",
+            "values": {
+              "path": "'/jobs/42/edit'",
+              "parts": "length 4 !== 3 (extra segment)",
+              "jobIdFromPath": "/jobs/42/edit => null"
             },
-            "arrows": []
+            "tones": { "path": "error", "parts": "error", "jobIdFromPath": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Capstone: Building an In-Memory LRU Query Cache with Imperative Facade Controls",
-      "codeHash": "c926d5980747412bc396644d2ce263dbe869c2ae88146bd78da977da86b35ee1",
+      "partIndex": 3,
+      "partTitle": "Query Strings & Search Filters in the URL: Keeping Filters Shareable",
+      "codeHash": "97f02bfd6698942a86fe1a3a8695dc985c13583ccf8a282012a4f46ebd8a0874",
+      "spec": {
+        "template": "compare",
+        "title": "Path Parameters vs URLSearchParams Query Strings",
+        "leftLabel": "Path Parameter (/jobs/42)",
+        "rightLabel": "Query String (?status=interview&q=react)",
+        "steps": [
+          {
+            "at": "say4",
+            "caption": "Use a path parameter to identify which exact item is loaded.",
+            "left": {
+              "code": "/jobs/42",
+              "result": { "text": "item" },
+              "tone": "ok",
+              "checks": []
+            },
+            "right": {
+              "code": "/jobs (no query still works)",
+              "result": { "text": "all" },
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Use a query string for optional filters, search words, and sorting.",
+            "left": {
+              "code": "Required resource identity",
+              "result": { "text": "jobs" },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "new URLSearchParams('?status=interview&q=react')",
+              "result": { "var": "params", "line": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Missing query keys return null so fallback defaults stay clean.",
+            "left": {
+              "code": "params.get('status')",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            },
+            "right": {
+              "code": "params.get('remote') || 'any'",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Parse query keys and build a brand-new shareable path cleanly.",
+            "left": {
+              "code": "params.get('q')",
+              "result": { "out": 2 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "'/jobs?' + next.toString()",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "compare",
+        "title": "Path Parameters vs URLSearchParams Query Strings",
+        "leftLabel": "Path Parameter (/jobs/42)",
+        "rightLabel": "Query String (?status=interview&q=react)",
+        "steps": [
+          {
+            "at": "say4",
+            "caption": "Use a path parameter to identify which exact item is loaded.",
+            "left": {
+              "code": "/jobs/42",
+              "result": "Identifies one exact job posting",
+              "tone": "ok",
+              "checks": []
+            },
+            "right": {
+              "code": "/jobs (no query still works)",
+              "result": "Shows full unfiltered jobs list",
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Use a query string for optional filters, search words, and sorting.",
+            "left": {
+              "code": "Required resource identity",
+              "result": "Belongs in the URL pathname",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "new URLSearchParams('?status=interview&q=react')",
+              "result": "Parses status='interview', q='react' safely",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Missing query keys return null so fallback defaults stay clean.",
+            "left": {
+              "code": "params.get('status')",
+              "result": "status: interview",
+              "tone": "ok",
+              "checks": []
+            },
+            "right": {
+              "code": "params.get('remote') || 'any'",
+              "result": "remote: any (null triggers default)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Parse query keys and build a brand-new shareable path cleanly.",
+            "left": {
+              "code": "params.get('q')",
+              "result": "query: react",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "'/jobs?' + next.toString()",
+              "result": "share url: /jobs?status=applied&q=frontend",
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Handling Not-Found Pages, Active Links & Browser History Safely",
+      "codeHash": "cf81601ac2fa36c0ca89ee8e118b5a97dd30770f7bbf07d5909cece382e059e9",
       "spec": {
         "template": "flow",
-        "title": "In-Memory LRU Cache & Imperative Facade Controls",
+        "title": "Navigation State Pipeline: matchRoute + jobIdFromPath -> buildNavState",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "cache",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "LRU",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "capacity",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "TTL",
-            "tappable": false
-          }
+          { "id": "matchRoute", "label": "matchRoute", "tappable": true },
+          { "id": "jobIdFromPath", "label": "jobIdFromPath", "tappable": true },
+          { "id": "buildNavState", "label": "buildNavState", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Architectural construction synthesizes persistent memory cells.",
-            "values": {
-              "n1": {
-                "text": "cache"
-              },
-              "n2": {
-                "text": "LRU"
-              },
-              "n3": {
-                "text": "capacity"
-              },
-              "n4": {
-                "text": "TTL"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Cache maintains maximum capacity and evicts oldest items.",
-            "values": {
-              "n1": {
-                "text": "cache"
-              },
-              "n2": {
-                "text": "LRU"
-              },
-              "n3": {
-                "text": "capacity"
-              },
-              "n4": {
-                "text": "TTL"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Engine re-inserts accessed keys at the end of the map.",
+            "caption": "Keep the jobs tab highlighted while viewing nested job detail pages.",
             "values": {
-              "n1": {
-                "text": "cache"
-              },
-              "n2": {
-                "text": "LRU"
-              },
-              "n3": {
-                "text": "capacity"
-              },
-              "n4": {
-                "text": "TTL"
-              }
+              "matchRoute": { "text": "job-detail" },
+              "jobIdFromPath": { "text": "42" },
+              "buildNavState": { "var": "activeTab", "line": 17 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "matchRoute": "ok", "jobIdFromPath": "ok", "buildNavState": "ok" },
+            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
           },
           {
             "at": "say4",
-            "caption": "Senior architects enrich caches with expiration timestamps.",
+            "caption": "Combine matchRoute and jobIdFromPath to build clear breadcrumb trails.",
             "values": {
-              "n1": {
-                "text": "cache"
-              },
-              "n2": {
-                "text": "LRU"
-              },
-              "n3": {
-                "text": "capacity"
-              },
-              "n4": {
-                "text": "TTL"
-              }
+              "matchRoute": { "var": "route", "line": 15 },
+              "jobIdFromPath": { "var": "id", "line": 16 },
+              "buildNavState": { "out": 3 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "matchRoute": "data", "jobIdFromPath": "data", "buildNavState": "ok" },
+            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Listen for browser popstate events in useEffect with clean removal.",
+            "values": {
+              "matchRoute": { "text": "popstate" },
+              "jobIdFromPath": { "text": "cleanup" },
+              "buildNavState": { "out": 2 }
             },
-            "arrows": []
+            "tones": { "matchRoute": "data", "jobIdFromPath": "ok", "buildNavState": "ok" },
+            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Verify active tabs and breadcrumbs across home, jobs, detail, and oops.",
+            "values": {
+              "matchRoute": { "out": 1 },
+              "jobIdFromPath": { "out": 3 },
+              "buildNavState": { "out": 4 }
+            },
+            "tones": { "matchRoute": "ok", "jobIdFromPath": "ok", "buildNavState": "error" },
+            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "In-Memory LRU Cache & Imperative Facade Controls",
+        "title": "Navigation State Pipeline: matchRoute + jobIdFromPath -> buildNavState",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "cache",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "LRU",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "capacity",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "TTL",
-            "tappable": false
-          }
+          { "id": "matchRoute", "label": "matchRoute", "tappable": true },
+          { "id": "jobIdFromPath", "label": "jobIdFromPath", "tappable": true },
+          { "id": "buildNavState", "label": "buildNavState", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Architectural construction synthesizes persistent memory cells.",
-            "values": {
-              "n1": {
-                "text": "cache"
-              },
-              "n2": {
-                "text": "LRU"
-              },
-              "n3": {
-                "text": "capacity"
-              },
-              "n4": {
-                "text": "TTL"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Cache maintains maximum capacity and evicts oldest items.",
-            "values": {
-              "n1": {
-                "text": "cache"
-              },
-              "n2": {
-                "text": "LRU"
-              },
-              "n3": {
-                "text": "capacity"
-              },
-              "n4": {
-                "text": "TTL"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Engine re-inserts accessed keys at the end of the map.",
+            "caption": "Keep the jobs tab highlighted while viewing nested job detail pages.",
             "values": {
-              "n1": {
-                "text": "cache"
-              },
-              "n2": {
-                "text": "LRU"
-              },
-              "n3": {
-                "text": "capacity"
-              },
-              "n4": {
-                "text": "TTL"
-              }
+              "matchRoute": "route = 'job-detail'",
+              "jobIdFromPath": "id = '42'",
+              "buildNavState": "activeTab stays 'jobs' on detail pages"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "matchRoute": "ok", "jobIdFromPath": "ok", "buildNavState": "ok" },
+            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
           },
           {
             "at": "say4",
-            "caption": "Senior architects enrich caches with expiration timestamps.",
+            "caption": "Combine matchRoute and jobIdFromPath to build clear breadcrumb trails.",
             "values": {
-              "n1": {
-                "text": "cache"
-              },
-              "n2": {
-                "text": "LRU"
-              },
-              "n3": {
-                "text": "capacity"
-              },
-              "n4": {
-                "text": "TTL"
-              }
+              "matchRoute": "Classifies route ('home'|'jobs'|'job-detail')",
+              "jobIdFromPath": "Extracts '#42' for detail breadcrumb",
+              "buildNavState": "/jobs/42 => tab: jobs | crumb: Home / Jobs / #42"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "matchRoute": "data", "jobIdFromPath": "data", "buildNavState": "ok" },
+            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Listen for browser popstate events in useEffect with clean removal.",
+            "values": {
+              "matchRoute": "window 'popstate' updates path state",
+              "jobIdFromPath": "useEffect cleanup removes listener on unmount",
+              "buildNavState": "/jobs => tab: jobs | crumb: Home / Jobs"
             },
-            "arrows": []
+            "tones": { "matchRoute": "data", "jobIdFromPath": "ok", "buildNavState": "ok" },
+            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Verify active tabs and breadcrumbs across home, jobs, detail, and oops.",
+            "values": {
+              "matchRoute": "/ => tab: home | crumb: Home",
+              "jobIdFromPath": "/jobs/42 => tab: jobs | crumb: Home / Jobs / #42",
+              "buildNavState": "/oops => tab: none | crumb: Home / Not Found"
+            },
+            "tones": { "matchRoute": "ok", "jobIdFromPath": "ok", "buildNavState": "error" },
+            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
           }
         ]
       }

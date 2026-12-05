@@ -2,1310 +2,637 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 6,
-  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
-  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "Destructuring Protocols: Array Iteration Semantics vs Object Property Enumeration & Default Value Evaluation",
-      "codeHash": "9ded8c9161bbcc33bfdee7df4414656b8c1178c66049cabb7c1564584cb82171",
-      "spec": {
-        "template": "flow",
-        "title": "Destructuring Protocols and Default Value Evaluation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Array Destructuring",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "ToObject",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Object Destructuring",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Default Value Evaluation",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Array destructuring consumes source collections through iterators.",
-            "values": {
-              "n1": {
-                "text": "Array Destructuring"
-              },
-              "n2": {
-                "text": "ToObject"
-              },
-              "n3": {
-                "text": "Object Destructuring"
-              },
-              "n4": {
-                "text": "Default Value Evaluation"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Object destructuring performs internal to object conversion first.",
-            "values": {
-              "n1": {
-                "text": "Array Destructuring"
-              },
-              "n2": {
-                "text": "ToObject"
-              },
-              "n3": {
-                "text": "Object Destructuring"
-              },
-              "n4": {
-                "text": "Default Value Evaluation"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Nested destructuring extracts properties across deep payload trees.",
-            "values": {
-              "n1": {
-                "text": "Array Destructuring"
-              },
-              "n2": {
-                "text": "ToObject"
-              },
-              "n3": {
-                "text": "Object Destructuring"
-              },
-              "n4": {
-                "text": "Default Value Evaluation"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say5",
-            "caption": "Default value evaluation triggers only when values are undefined.",
-            "values": {
-              "n1": {
-                "text": "Array Destructuring"
-              },
-              "n2": {
-                "text": "ToObject"
-              },
-              "n3": {
-                "text": "Object Destructuring"
-              },
-              "n4": {
-                "text": "Default Value Evaluation"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Destructuring Protocols and Default Value Evaluation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Array Destructuring",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "ToObject",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Object Destructuring",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Default Value Evaluation",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Array destructuring consumes source collections through iterators.",
-            "values": {
-              "n1": {
-                "text": "Array Destructuring"
-              },
-              "n2": {
-                "text": "ToObject"
-              },
-              "n3": {
-                "text": "Object Destructuring"
-              },
-              "n4": {
-                "text": "Default Value Evaluation"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Object destructuring performs internal to object conversion first.",
-            "values": {
-              "n1": {
-                "text": "Array Destructuring"
-              },
-              "n2": {
-                "text": "ToObject"
-              },
-              "n3": {
-                "text": "Object Destructuring"
-              },
-              "n4": {
-                "text": "Default Value Evaluation"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Nested destructuring extracts properties across deep payload trees.",
-            "values": {
-              "n1": {
-                "text": "Array Destructuring"
-              },
-              "n2": {
-                "text": "ToObject"
-              },
-              "n3": {
-                "text": "Object Destructuring"
-              },
-              "n4": {
-                "text": "Default Value Evaluation"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say5",
-            "caption": "Default value evaluation triggers only when values are undefined.",
-            "values": {
-              "n1": {
-                "text": "Array Destructuring"
-              },
-              "n2": {
-                "text": "ToObject"
-              },
-              "n3": {
-                "text": "Object Destructuring"
-              },
-              "n4": {
-                "text": "Default Value Evaluation"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Tagged Template Literals: AST String Interpolation, Cooked vs Raw Buffers & Secure Domain-Specific Languages",
-      "codeHash": "e6abaf38d0bb4c4e110fb7abfbfd4df0164c48d4568353b9a0116efed34e68e5",
-      "spec": {
-        "template": "boxes",
-        "title": "Tagged Template Literals and Security Sanitization",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "tagged template",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "TemplateStringsArray",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Call Site Memoization",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Security Sanitization",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Tagged template handlers receive static chunks and dynamic expressions.",
-            "values": {
-              "b1": {
-                "text": "tagged template"
-              },
-              "b2": {
-                "text": "TemplateStringsArray"
-              },
-              "b3": {
-                "text": "Call Site Memoization"
-              },
-              "b4": {
-                "text": "Security Sanitization"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Call site memoization caches static string arrays across invocations.",
-            "values": {
-              "b1": {
-                "text": "tagged template"
-              },
-              "b2": {
-                "text": "TemplateStringsArray"
-              },
-              "b3": {
-                "text": "Call Site Memoization"
-              },
-              "b4": {
-                "text": "Security Sanitization"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "The template strings array exposes cooked and raw literal buffers.",
-            "values": {
-              "b1": {
-                "text": "tagged template"
-              },
-              "b2": {
-                "text": "TemplateStringsArray"
-              },
-              "b3": {
-                "text": "Call Site Memoization"
-              },
-              "b4": {
-                "text": "Security Sanitization"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say6",
-            "caption": "Security sanitization escapes untrusted inputs before string assembly.",
-            "values": {
-              "b1": {
-                "text": "tagged template"
-              },
-              "b2": {
-                "text": "TemplateStringsArray"
-              },
-              "b3": {
-                "text": "Call Site Memoization"
-              },
-              "b4": {
-                "text": "Security Sanitization"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
-          }
-        ]
-      },
-      "filled": {
-        "template": "boxes",
-        "title": "Tagged Template Literals and Security Sanitization",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "tagged template",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "TemplateStringsArray",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Call Site Memoization",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Security Sanitization",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Tagged template handlers receive static chunks and dynamic expressions.",
-            "values": {
-              "b1": {
-                "text": "tagged template"
-              },
-              "b2": {
-                "text": "TemplateStringsArray"
-              },
-              "b3": {
-                "text": "Call Site Memoization"
-              },
-              "b4": {
-                "text": "Security Sanitization"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Call site memoization caches static string arrays across invocations.",
-            "values": {
-              "b1": {
-                "text": "tagged template"
-              },
-              "b2": {
-                "text": "TemplateStringsArray"
-              },
-              "b3": {
-                "text": "Call Site Memoization"
-              },
-              "b4": {
-                "text": "Security Sanitization"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "The template strings array exposes cooked and raw literal buffers.",
-            "values": {
-              "b1": {
-                "text": "tagged template"
-              },
-              "b2": {
-                "text": "TemplateStringsArray"
-              },
-              "b3": {
-                "text": "Call Site Memoization"
-              },
-              "b4": {
-                "text": "Security Sanitization"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say6",
-            "caption": "Security sanitization escapes untrusted inputs before string assembly.",
-            "values": {
-              "b1": {
-                "text": "tagged template"
-              },
-              "b2": {
-                "text": "TemplateStringsArray"
-              },
-              "b3": {
-                "text": "Call Site Memoization"
-              },
-              "b4": {
-                "text": "Security Sanitization"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Rest Parameters vs The Arguments Object: V8 Frame Allocation, Variadic Functions & Spread Mechanics",
-      "codeHash": "7eb6d36b2bfb2a40a8bae9e338da32508887d5a6303cd297450b13c9835d3a9f",
+      "partIndex": 0,
+      "partTitle": "Clean Text Formatting with Backtick Template Strings",
+      "codeHash": "8953c24f6582663ac09bc2a7adec0b78ad7647683eb229b16b89248b1d74ec72",
       "spec": {
         "template": "compare",
-        "title": "Rest Parameters vs The Arguments Object Allocation",
-        "rows": [
-          {
-            "id": "r1",
-            "label": "arguments",
-            "tappable": false
-          },
-          {
-            "id": "r2",
-            "label": "Rest Parameters",
-            "tappable": false
-          },
-          {
-            "id": "r3",
-            "label": "Spread",
-            "tappable": false
-          },
-          {
-            "id": "r4",
-            "label": "Call Stack Frame Limits",
-            "tappable": false
-          }
-        ],
+        "title": "Backtick Templates vs Plain Single Quotes",
+        "leftLabel": "Plain Quotes (Literal Text)",
+        "rightLabel": "Backticks (Live Interpolation)",
         "steps": [
           {
-            "at": "say2",
-            "caption": "The legacy arguments object provides non array index properties.",
-            "values": {
-              "r1": {
-                "text": "arguments"
-              },
-              "r2": {
-                "text": "Rest Parameters"
-              },
-              "r3": {
-                "text": "Spread"
-              },
-              "r4": {
-                "text": "Call Stack Frame Limits"
-              }
+            "at": "say1",
+            "caption": "Compare manual plus gluing against readable template placeholders.",
+            "left": {
+              "code": "title + ' at ' + company",
+              "result": { "text": "+ ' at ' +" },
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "r1": "error",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "idle"
+            "right": {
+              "code": "`${title} at ${company}`",
+              "result": { "var": "headline", "line": 6 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Rest parameters construct genuine array instances on the stack frame.",
-            "values": {
-              "r1": {
-                "text": "arguments"
-              },
-              "r2": {
-                "text": "Rest Parameters"
-              },
-              "r3": {
-                "text": "Spread"
-              },
-              "r4": {
-                "text": "Call Stack Frame Limits"
-              }
+            "at": "say5",
+            "caption": "Evaluate ternary conditions directly inside template holes.",
+            "left": {
+              "code": "'Jobs left: ' + saved + active",
+              "result": { "text": "" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "error",
-              "r2": "data",
-              "r3": "idle",
-              "r4": "idle"
+            "right": {
+              "code": "`${title} (${salary >= 500000 ? 'Target' : 'Standard'})`",
+              "result": { "var": "salaryTag", "line": 7 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say6",
-            "caption": "Spread syntax expands iterable collections into separate parameters.",
-            "values": {
-              "r1": {
-                "text": "arguments"
-              },
-              "r2": {
-                "text": "Rest Parameters"
-              },
-              "r3": {
-                "text": "Spread"
-              },
-              "r4": {
-                "text": "Call Stack Frame Limits"
-              }
+            "at": "say8",
+            "caption": "Spot why single quotes keep dollar braces as raw text.",
+            "left": {
+              "code": "'${title} at ${company}'",
+              "result": { "out": 3 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "idle",
-              "r2": "data",
-              "r3": "data",
-              "r4": "idle"
+            "right": {
+              "code": "`${title} at ${company}`",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say7",
-            "caption": "Excessive array spread risks exceeding call stack frame limits.",
-            "values": {
-              "r1": {
-                "text": "arguments"
-              },
-              "r2": {
-                "text": "Rest Parameters"
-              },
-              "r3": {
-                "text": "Spread"
-              },
-              "r4": {
-                "text": "Call Stack Frame Limits"
-              }
+            "at": "say9",
+            "caption": "Keep apostrophes unescaped inside readable query templates.",
+            "left": {
+              "code": "don't",
+              "result": { "text": "" },
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "r1": "idle",
-              "r2": "ok",
-              "r3": "ok",
-              "r4": "error"
+            "right": {
+              "code": "`https://pinit.in/?role=${title}`",
+              "result": { "text": "URLSearchParams" },
+              "tone": "data",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Rest Parameters vs The Arguments Object Allocation",
-        "rows": [
-          {
-            "id": "r1",
-            "label": "arguments",
-            "tappable": false
-          },
-          {
-            "id": "r2",
-            "label": "Rest Parameters",
-            "tappable": false
-          },
-          {
-            "id": "r3",
-            "label": "Spread",
-            "tappable": false
-          },
-          {
-            "id": "r4",
-            "label": "Call Stack Frame Limits",
-            "tappable": false
-          }
-        ],
+        "title": "Backtick Templates vs Plain Single Quotes",
+        "leftLabel": "Plain Quotes (Literal Text)",
+        "rightLabel": "Backticks (Live Interpolation)",
         "steps": [
           {
-            "at": "say2",
-            "caption": "The legacy arguments object provides non array index properties.",
-            "values": {
-              "r1": {
-                "text": "arguments"
-              },
-              "r2": {
-                "text": "Rest Parameters"
-              },
-              "r3": {
-                "text": "Spread"
-              },
-              "r4": {
-                "text": "Call Stack Frame Limits"
-              }
+            "at": "say1",
+            "caption": "Compare manual plus gluing against readable template placeholders.",
+            "left": {
+              "code": "title + ' at ' + company",
+              "result": "Easy to forget space around 'at'",
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "r1": "error",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "idle"
+            "right": {
+              "code": "`${title} at ${company}`",
+              "result": "Developer at Infosys",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Rest parameters construct genuine array instances on the stack frame.",
-            "values": {
-              "r1": {
-                "text": "arguments"
-              },
-              "r2": {
-                "text": "Rest Parameters"
-              },
-              "r3": {
-                "text": "Spread"
-              },
-              "r4": {
-                "text": "Call Stack Frame Limits"
-              }
+            "at": "say5",
+            "caption": "Evaluate ternary conditions directly inside template holes.",
+            "left": {
+              "code": "'Jobs left: ' + saved + active",
+              "result": "Accidental string gluing without parens!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "error",
-              "r2": "data",
-              "r3": "idle",
-              "r4": "idle"
+            "right": {
+              "code": "`${title} (${salary >= 500000 ? 'Target' : 'Standard'})`",
+              "result": "Developer (Target)",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say6",
-            "caption": "Spread syntax expands iterable collections into separate parameters.",
-            "values": {
-              "r1": {
-                "text": "arguments"
-              },
-              "r2": {
-                "text": "Rest Parameters"
-              },
-              "r3": {
-                "text": "Spread"
-              },
-              "r4": {
-                "text": "Call Stack Frame Limits"
-              }
+            "at": "say8",
+            "caption": "Spot why single quotes keep dollar braces as raw text.",
+            "left": {
+              "code": "'${title} at ${company}'",
+              "result": "Plain quotes trap: ${title} at ${company}",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "idle",
-              "r2": "data",
-              "r3": "data",
-              "r4": "idle"
+            "right": {
+              "code": "`${title} at ${company}`",
+              "result": "Job Headline: Developer at Infosys",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say7",
-            "caption": "Excessive array spread risks exceeding call stack frame limits.",
-            "values": {
-              "r1": {
-                "text": "arguments"
-              },
-              "r2": {
-                "text": "Rest Parameters"
-              },
-              "r3": {
-                "text": "Spread"
-              },
-              "r4": {
-                "text": "Call Stack Frame Limits"
-              }
+            "at": "say9",
+            "caption": "Keep apostrophes unescaped inside readable query templates.",
+            "left": {
+              "code": "'It\\'s ' + title",
+              "result": "Requires backslash before apostrophe",
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "r1": "idle",
-              "r2": "ok",
-              "r3": "ok",
-              "r4": "error"
+            "right": {
+              "code": "`https://pinit.in/?role=${title}`",
+              "result": "https://pinit.in/?role=Developer",
+              "tone": "data",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Well-Known Symbols & Runtime Metaprogramming: Symbol.iterator, Symbol.toPrimitive & Symbol.hasInstance",
-      "codeHash": "38752d7d005c7a14f23ad997ec8375bcaa3fc30fb5581315c04fe8811b834d78",
+      "partIndex": 1,
+      "partTitle": "Object Destructuring, Renaming, and Safe Default Values",
+      "codeHash": "59858496030e1888994bbeb4bbc28e0984319987793ef1cdfbd8e805ff10aa0a",
       "spec": {
         "template": "boxes",
-        "title": "Well-Known Symbols and Metaprogramming Interfaces",
+        "title": "Trace Object Destructuring & Default Rules",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Symbol.iterator",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Global Symbol Registry",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Symbol.toPrimitive",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Symbol.hasInstance",
-            "tappable": false
-          }
+          { "id": "job", "label": "job", "tappable": true },
+          { "id": "title", "label": "title", "tappable": true },
+          { "id": "status", "label": "status", "tappable": true },
+          { "id": "roleName", "label": "roleName", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "The iterator symbol defines custom collection traversal protocols.",
+            "caption": "Unpack keys directly by name into crisp local variables.",
             "values": {
-              "b1": {
-                "text": "Symbol.iterator"
-              },
-              "b2": {
-                "text": "Global Symbol Registry"
-              },
-              "b3": {
-                "text": "Symbol.toPrimitive"
-              },
-              "b4": {
-                "text": "Symbol.hasInstance"
-              }
+              "job": { "var": "cardWithDefault", "line": 7 },
+              "title": { "text": "'Developer'" },
+              "status": { "text": "'applied'" },
+              "roleName": { "text": "" }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "job": "data", "title": "ok", "status": "ok", "roleName": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "The global symbol registry shares unique symbols across runtime scopes.",
+            "at": "say5",
+            "caption": "Rename extracted title locally while source key stays intact.",
             "values": {
-              "b1": {
-                "text": "Symbol.iterator"
-              },
-              "b2": {
-                "text": "Global Symbol Registry"
-              },
-              "b3": {
-                "text": "Symbol.toPrimitive"
-              },
-              "b4": {
-                "text": "Symbol.hasInstance"
-              }
+              "job": { "var": "cardWithDefault", "line": 7 },
+              "title": { "text": "job.title" },
+              "status": { "out": 1 },
+              "roleName": { "var": "roleName", "line": 9 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "job": "data", "title": "data", "status": "ok", "roleName": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "The to primitive symbol overrides type coercion deterministically.",
+            "at": "say7",
+            "caption": "Keep explicit null untouched because defaults check undefined.",
             "values": {
-              "b1": {
-                "text": "Symbol.iterator"
-              },
-              "b2": {
-                "text": "Global Symbol Registry"
-              },
-              "b3": {
-                "text": "Symbol.toPrimitive"
-              },
-              "b4": {
-                "text": "Symbol.hasInstance"
-              }
+              "job": { "var": "cardWithNull", "line": 8 },
+              "title": { "text": "'Designer'" },
+              "status": { "out": 2 },
+              "roleName": { "out": 3 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "job": "data", "title": "data", "status": "error", "roleName": "idle" }
           },
           {
-            "at": "say6",
-            "caption": "The has instance symbol customizes instanceof behavior on classes.",
+            "at": "say9",
+            "caption": "Guard missing function arguments using an empty object default.",
             "values": {
-              "b1": {
-                "text": "Symbol.iterator"
-              },
-              "b2": {
-                "text": "Global Symbol Registry"
-              },
-              "b3": {
-                "text": "Symbol.toPrimitive"
-              },
-              "b4": {
-                "text": "Symbol.hasInstance"
-              }
+              "job": { "text": "function jobCard({ title, company } = {})" },
+              "title": { "text": "undefined" },
+              "status": { "text": "'applied'" },
+              "roleName": { "text": "TypeError" }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "job": "ok", "title": "ok", "status": "ok", "roleName": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Well-Known Symbols and Metaprogramming Interfaces",
+        "title": "Trace Object Destructuring & Default Rules",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Symbol.iterator",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Global Symbol Registry",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Symbol.toPrimitive",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Symbol.hasInstance",
-            "tappable": false
-          }
+          { "id": "job", "label": "job", "tappable": true },
+          { "id": "title", "label": "title", "tappable": true },
+          { "id": "status", "label": "status", "tappable": true },
+          { "id": "roleName", "label": "roleName", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "The iterator symbol defines custom collection traversal protocols.",
+            "caption": "Unpack keys directly by name into crisp local variables.",
             "values": {
-              "b1": {
-                "text": "Symbol.iterator"
-              },
-              "b2": {
-                "text": "Global Symbol Registry"
-              },
-              "b3": {
-                "text": "Symbol.toPrimitive"
-              },
-              "b4": {
-                "text": "Symbol.hasInstance"
-              }
+              "job": "{ title: 'Developer', company: 'Infosys' }",
+              "title": "'Developer'",
+              "status": "missing -> falls back to 'applied'",
+              "roleName": "(idle)"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "job": "data", "title": "ok", "status": "ok", "roleName": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "The global symbol registry shares unique symbols across runtime scopes.",
+            "at": "say5",
+            "caption": "Rename extracted title locally while source key stays intact.",
             "values": {
-              "b1": {
-                "text": "Symbol.iterator"
-              },
-              "b2": {
-                "text": "Global Symbol Registry"
-              },
-              "b3": {
-                "text": "Symbol.toPrimitive"
-              },
-              "b4": {
-                "text": "Symbol.hasInstance"
-              }
+              "job": "Still owns job.title",
+              "title": "Read from right-hand object",
+              "status": "Default applied: Developer at Infosys [applied]",
+              "roleName": "'Developer' (local alias)"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "job": "data", "title": "data", "status": "ok", "roleName": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "The to primitive symbol overrides type coercion deterministically.",
+            "at": "say7",
+            "caption": "Keep explicit null untouched because defaults check undefined.",
             "values": {
-              "b1": {
-                "text": "Symbol.iterator"
-              },
-              "b2": {
-                "text": "Global Symbol Registry"
-              },
-              "b3": {
-                "text": "Symbol.toPrimitive"
-              },
-              "b4": {
-                "text": "Symbol.hasInstance"
-              }
+              "job": "{ title: 'Designer', company: 'Figma', status: null }",
+              "title": "'Designer'",
+              "status": "Null keeps null: Designer at Figma [null]",
+              "roleName": "Renamed local variable: Developer"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "job": "data", "title": "data", "status": "error", "roleName": "idle" }
           },
           {
-            "at": "say6",
-            "caption": "The has instance symbol customizes instanceof behavior on classes.",
+            "at": "say9",
+            "caption": "Guard missing function arguments using an empty object default.",
             "values": {
-              "b1": {
-                "text": "Symbol.iterator"
-              },
-              "b2": {
-                "text": "Global Symbol Registry"
-              },
-              "b3": {
-                "text": "Symbol.toPrimitive"
-              },
-              "b4": {
-                "text": "Symbol.hasInstance"
-              }
+              "job": "function jobCard({ title, company } = {})",
+              "title": "undefined (no TypeError thrown)",
+              "status": "'applied'",
+              "roleName": "Crash-safe destructuring pattern"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "job": "ok", "title": "ok", "status": "ok", "roleName": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Modern Object Property Manipulation: Computed Property Names, Object.hasOwn & Property Descriptor Integrity",
-      "codeHash": "83c3667ae48fd00940ca9e20419eddb3cd0a87dd710606037d8c49a4376fe462",
+      "partIndex": 2,
+      "partTitle": "Array Destructuring and Rest (...rest) Parameters",
+      "codeHash": "d6341fefaaad22f8952b2b663d7591b8e29d705492672c5334f649f7495f65e4",
       "spec": {
-        "template": "states",
-        "title": "Object Property Security, Descriptors, and Computed Keys",
-        "states": [
-          {
-            "id": "s1",
-            "label": "Object.hasOwn",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "Prototype Pollution",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Property Descriptors",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "computed property",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Trace Positional Slots and ...rest Packing",
+        "boxes": [
+          { "id": "pipeline", "label": "pipeline", "tappable": true },
+          { "id": "topPick", "label": "topPick", "tappable": true },
+          { "id": "secondPick", "label": "secondPick", "tappable": true },
+          { "id": "remainingPicks", "label": "remainingPicks", "tappable": true },
+          { "id": "skills", "label": "skills", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say3",
-            "caption": "Defending microservices against prototype pollution requires vigilance.",
+            "at": "say2",
+            "caption": "Bind array entries strictly by position from left to right.",
             "values": {
-              "s1": {
-                "text": "Object.hasOwn"
-              },
-              "s2": {
-                "text": "Prototype Pollution"
-              },
-              "s3": {
-                "text": "Property Descriptors"
-              },
-              "s4": {
-                "text": "computed property"
-              }
+              "pipeline": { "var": "pipeline", "line": 2 },
+              "topPick": { "out": 1 },
+              "secondPick": { "out": 2 },
+              "remainingPicks": { "text": "" },
+              "skills": { "text": "" }
             },
-            "tones": {
-              "s1": "idle",
-              "s2": "error",
-              "s3": "idle",
-              "s4": "idle"
+            "tones": { "pipeline": "data", "topPick": "ok", "secondPick": "ok", "remainingPicks": "idle", "skills": "idle" }
+          },
+          {
+            "at": "say5",
+            "caption": "Pack remaining array items cleanly while pipeline stays intact.",
+            "values": {
+              "pipeline": { "var": "pipeline", "line": 2 },
+              "topPick": { "var": "topPick", "line": 4 },
+              "secondPick": { "var": "secondPick", "line": 4 },
+              "remainingPicks": { "out": 3 },
+              "skills": { "text": "" }
+            },
+            "tones": { "pipeline": "ok", "topPick": "data", "secondPick": "data", "remainingPicks": "ok", "skills": "idle" }
+          },
+          {
+            "at": "say6",
+            "caption": "Collect trailing function arguments into genuine array skills.",
+            "values": {
+              "pipeline": { "text": "tagRole('Frontend Dev', 'HTML', 'CSS', 'JavaScript')" },
+              "topPick": { "text": "'Frontend Dev'" },
+              "secondPick": { "text": ".join(', ')" },
+              "remainingPicks": { "text": "['HTML', 'CSS', 'JavaScript']" },
+              "skills": { "out": 4 }
+            },
+            "tones": { "pipeline": "data", "topPick": "data", "secondPick": "ok", "remainingPicks": "data", "skills": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Place rest last always; zero extras gives empty array.",
+            "values": {
+              "pipeline": { "text": "tagRole('Intern')" },
+              "topPick": { "text": "'Intern'" },
+              "secondPick": { "text": "(first, ...middle, last)" },
+              "remainingPicks": { "text": "SyntaxError" },
+              "skills": { "text": "[]" }
+            },
+            "tones": { "pipeline": "ok", "topPick": "data", "secondPick": "error", "remainingPicks": "error", "skills": "ok" }
+          }
+        ]
+      },
+      "filled": {
+        "template": "boxes",
+        "title": "Trace Positional Slots and ...rest Packing",
+        "boxes": [
+          { "id": "pipeline", "label": "pipeline", "tappable": true },
+          { "id": "topPick", "label": "topPick", "tappable": true },
+          { "id": "secondPick", "label": "secondPick", "tappable": true },
+          { "id": "remainingPicks", "label": "remainingPicks", "tappable": true },
+          { "id": "skills", "label": "skills", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Bind array entries strictly by position from left to right.",
+            "values": {
+              "pipeline": "['Dev at TCS', 'QA at Infosys', 'Lead at Wipro', 'PM at Google']",
+              "topPick": "Top pick: Dev at TCS",
+              "secondPick": "Second pick: QA at Infosys",
+              "remainingPicks": "(collecting tail...)",
+              "skills": "(idle)"
+            },
+            "tones": { "pipeline": "data", "topPick": "ok", "secondPick": "ok", "remainingPicks": "idle", "skills": "idle" }
+          },
+          {
+            "at": "say5",
+            "caption": "Pack remaining array items cleanly while pipeline stays intact.",
+            "values": {
+              "pipeline": "Length 4 preserved (no mutation)",
+              "topPick": "'Dev at TCS'",
+              "secondPick": "'QA at Infosys'",
+              "remainingPicks": "['Lead at Wipro', 'PM at Google'] (count: 2)",
+              "skills": "(function rest next)"
+            },
+            "tones": { "pipeline": "ok", "topPick": "data", "secondPick": "data", "remainingPicks": "ok", "skills": "idle" }
+          },
+          {
+            "at": "say6",
+            "caption": "Collect trailing function arguments into genuine array skills.",
+            "values": {
+              "pipeline": "tagRole('Frontend Dev', 'HTML', 'CSS', 'JavaScript')",
+              "topPick": "role = 'Frontend Dev'",
+              "secondPick": "Array.isArray(skills) === true",
+              "remainingPicks": "['HTML', 'CSS', 'JavaScript']",
+              "skills": "Frontend Dev -> HTML, CSS, JavaScript"
+            },
+            "tones": { "pipeline": "data", "topPick": "data", "secondPick": "ok", "remainingPicks": "data", "skills": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Place rest last always; zero extras gives empty array.",
+            "values": {
+              "pipeline": "tagRole('Intern') with zero extra args",
+              "topPick": "role = 'Intern'",
+              "secondPick": "(first, ...middle, last) -> SyntaxError!",
+              "remainingPicks": "Rest always last in list",
+              "skills": "[] (safe empty Array)"
+            },
+            "tones": { "pipeline": "ok", "topPick": "data", "secondPick": "error", "remainingPicks": "error", "skills": "ok" }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 3,
+      "partTitle": "Copying and Merging Safely with Spread ({ ...job, status })",
+      "codeHash": "a36d3d543d76e0f009244784c028312cdb3f7ecbda587589ca69c4054a016066",
+      "spec": {
+        "template": "flow",
+        "title": "Non-Mutating Spread Copy & Override Flow",
+        "nodes": [
+          { "id": "job1", "label": "job1", "tappable": true },
+          { "id": "updateStatus", "label": "updateStatus", "tappable": true },
+          { "id": "updatedJob1", "label": "updatedJob1", "tappable": true },
+          { "id": "merged", "label": "merged", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say1",
+            "caption": "Pour existing items into a brand-new container with spread.",
+            "values": {
+              "job1": { "var": "job1", "line": 6 },
+              "updateStatus": { "text": "" },
+              "updatedJob1": { "text": "" },
+              "merged": { "var": "merged", "line": 11 }
+            },
+            "tones": { "job1": "data", "updateStatus": "idle", "updatedJob1": "idle", "merged": "idle" },
+            "arrows": [["job1", "updateStatus"]]
+          },
+          {
+            "at": "say3",
+            "caption": "Copy fields via spread first, then apply updated status last.",
+            "values": {
+              "job1": { "out": 2 },
+              "updateStatus": { "text": "{ ...job, status: status }" },
+              "updatedJob1": { "out": 1 },
+              "merged": { "text": "[...urgent, ...saved]" }
+            },
+            "tones": { "job1": "data", "updateStatus": "data", "updatedJob1": "ok", "merged": "data" },
+            "arrows": [["job1", "updateStatus"], ["updateStatus", "updatedJob1"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Avoid placing spread after status where stale data wins.",
+            "values": {
+              "job1": { "text": "{ status, ...job }" },
+              "updateStatus": { "text": "status: status" },
+              "updatedJob1": { "text": "'applied'" },
+              "merged": { "text": "" }
+            },
+            "tones": { "job1": "error", "updateStatus": "error", "updatedJob1": "error", "merged": "idle" },
+            "arrows": [["updateStatus", "updatedJob1"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Confirm fresh object reference and intact original status.",
+            "values": {
+              "job1": { "out": 2 },
+              "updateStatus": { "out": 3 },
+              "updatedJob1": { "var": "updatedJob1", "line": 7 },
+              "merged": { "out": 4 }
+            },
+            "tones": { "job1": "ok", "updateStatus": "ok", "updatedJob1": "ok", "merged": "ok" },
+            "arrows": [["job1", "updateStatus"], ["updateStatus", "updatedJob1"], ["updatedJob1", "merged"]]
+          }
+        ]
+      },
+      "filled": {
+        "template": "flow",
+        "title": "Non-Mutating Spread Copy & Override Flow",
+        "nodes": [
+          { "id": "job1", "label": "job1", "tappable": true },
+          { "id": "updateStatus", "label": "updateStatus", "tappable": true },
+          { "id": "updatedJob1", "label": "updatedJob1", "tappable": true },
+          { "id": "merged", "label": "merged", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say1",
+            "caption": "Pour existing items into a brand-new container with spread.",
+            "values": {
+              "job1": "{ title: 'Dev', status: 'applied' }",
+              "updateStatus": "Ready to spread",
+              "updatedJob1": "(not allocated yet)",
+              "merged": "['Backend Eng', 'Frontend Dev', 'QA Analyst']"
+            },
+            "tones": { "job1": "data", "updateStatus": "idle", "updatedJob1": "idle", "merged": "idle" },
+            "arrows": [["job1", "updateStatus"]]
+          },
+          {
+            "at": "say3",
+            "caption": "Copy fields via spread first, then apply updated status last.",
+            "values": {
+              "job1": "Original job1 intact: applied",
+              "updateStatus": "{ ...job, status: 'offer' }",
+              "updatedJob1": "Updated status: offer (keeps all keys)",
+              "merged": "[...urgent, ...saved] (non-mutating)"
+            },
+            "tones": { "job1": "data", "updateStatus": "data", "updatedJob1": "ok", "merged": "data" },
+            "arrows": [["job1", "updateStatus"], ["updateStatus", "updatedJob1"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Avoid placing spread after status where stale data wins.",
+            "values": {
+              "job1": "Trap: { status: 'offer', ...job }",
+              "updateStatus": "Overwritten right-ward by ...job",
+              "updatedJob1": "Stale status 'applied' wins!",
+              "merged": "Put updated keys LAST"
+            },
+            "tones": { "job1": "error", "updateStatus": "error", "updatedJob1": "error", "merged": "idle" },
+            "arrows": [["updateStatus", "updatedJob1"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Confirm fresh object reference and intact original status.",
+            "values": {
+              "job1": "Original job1.status === 'applied'",
+              "updateStatus": "Distinct boxes? true",
+              "updatedJob1": "{ title: 'Dev', status: 'offer' }",
+              "merged": "Merged list length: 3"
+            },
+            "tones": { "job1": "ok", "updateStatus": "ok", "updatedJob1": "ok", "merged": "ok" },
+            "arrows": [["job1", "updateStatus"], ["updateStatus", "updatedJob1"], ["updatedJob1", "merged"]]
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Safe Optional Chaining (?.), Nullish Fallback (??), Dynamic Keys, and Object.hasOwn",
+      "codeHash": "0f3b6a38c68be9ede74e8ac04555c647c646851c5bb497d8a4d719cd5e15f799",
+      "spec": {
+        "template": "states",
+        "title": "Optional Chaining (?.) vs Nullish Fallback (??) & Dynamic Keys",
+        "states": [
+          { "id": "onsiteJob", "label": "onsiteJob" },
+          { "id": "remoteJob", "label": "remoteJob" },
+          { "id": "stipend", "label": "stipend" },
+          { "id": "patched", "label": "patched" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Read present nested city directly past optional chaining check.",
+            "currentState": "onsiteJob",
+            "tone": "ok",
+            "transition": {
+              "from": "onsiteJob",
+              "to": "onsiteJob",
+              "label": { "out": 1 }
+            }
+          },
+          {
+            "at": "say3",
+            "caption": "Stop calmly on missing location and return nullish fallback text.",
+            "currentState": "remoteJob",
+            "tone": "data",
+            "transition": {
+              "from": "onsiteJob",
+              "to": "remoteJob",
+              "label": { "out": 2 }
             }
           },
           {
             "at": "say4",
-            "caption": "Static object has own safely verifies properties on null prototypes.",
-            "values": {
-              "s1": {
-                "text": "Object.hasOwn"
-              },
-              "s2": {
-                "text": "Prototype Pollution"
-              },
-              "s3": {
-                "text": "Property Descriptors"
-              },
-              "s4": {
-                "text": "computed property"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say6",
-            "caption": "Property descriptors govern attribute writability and enumeration.",
-            "values": {
-              "s1": {
-                "text": "Object.hasOwn"
-              },
-              "s2": {
-                "text": "Prototype Pollution"
-              },
-              "s3": {
-                "text": "Property Descriptors"
-              },
-              "s4": {
-                "text": "computed property"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "data",
-              "s4": "idle"
+            "caption": "Check strictly for null or undefined while preserving stipend.",
+            "currentState": "stipend",
+            "tone": "ok",
+            "transition": {
+              "from": "remoteJob",
+              "to": "stipend",
+              "label": { "out": 3 }
             }
           },
           {
             "at": "say7",
-            "caption": "Dynamic computed property names enable atomic state record updates.",
-            "values": {
-              "s1": {
-                "text": "Object.hasOwn"
-              },
-              "s2": {
-                "text": "Prototype Pollution"
-              },
-              "s3": {
-                "text": "Property Descriptors"
-              },
-              "s4": {
-                "text": "computed property"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
+            "caption": "Set dynamic bracket key safely and check own property.",
+            "currentState": "patched",
+            "tone": "ok",
+            "transition": {
+              "from": "stipend",
+              "to": "patched",
+              "label": { "out": 4 }
             }
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Object Property Security, Descriptors, and Computed Keys",
+        "title": "Optional Chaining (?.) vs Nullish Fallback (??) & Dynamic Keys",
         "states": [
-          {
-            "id": "s1",
-            "label": "Object.hasOwn",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "Prototype Pollution",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Property Descriptors",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "computed property",
-            "tappable": false
-          }
+          { "id": "onsiteJob", "label": "onsiteJob" },
+          { "id": "remoteJob", "label": "remoteJob" },
+          { "id": "stipend", "label": "stipend" },
+          { "id": "patched", "label": "patched" }
         ],
         "steps": [
           {
+            "at": "say2",
+            "caption": "Read present nested city directly past optional chaining check.",
+            "currentState": "onsiteJob",
+            "tone": "ok",
+            "transition": {
+              "from": "onsiteJob",
+              "to": "onsiteJob",
+              "label": "Onsite city: Bengaluru"
+            }
+          },
+          {
             "at": "say3",
-            "caption": "Defending microservices against prototype pollution requires vigilance.",
-            "values": {
-              "s1": {
-                "text": "Object.hasOwn"
-              },
-              "s2": {
-                "text": "Prototype Pollution"
-              },
-              "s3": {
-                "text": "Property Descriptors"
-              },
-              "s4": {
-                "text": "computed property"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "error",
-              "s3": "idle",
-              "s4": "idle"
+            "caption": "Stop calmly on missing location and return nullish fallback text.",
+            "currentState": "remoteJob",
+            "tone": "data",
+            "transition": {
+              "from": "onsiteJob",
+              "to": "remoteJob",
+              "label": "Remote fallback: Remote"
             }
           },
           {
             "at": "say4",
-            "caption": "Static object has own safely verifies properties on null prototypes.",
-            "values": {
-              "s1": {
-                "text": "Object.hasOwn"
-              },
-              "s2": {
-                "text": "Prototype Pollution"
-              },
-              "s3": {
-                "text": "Property Descriptors"
-              },
-              "s4": {
-                "text": "computed property"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say6",
-            "caption": "Property descriptors govern attribute writability and enumeration.",
-            "values": {
-              "s1": {
-                "text": "Object.hasOwn"
-              },
-              "s2": {
-                "text": "Prototype Pollution"
-              },
-              "s3": {
-                "text": "Property Descriptors"
-              },
-              "s4": {
-                "text": "computed property"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "data",
-              "s4": "idle"
+            "caption": "Check strictly for null or undefined while preserving stipend.",
+            "currentState": "stipend",
+            "tone": "ok",
+            "transition": {
+              "from": "remoteJob",
+              "to": "stipend",
+              "label": "Zero stipend kept by ??: 0"
             }
           },
           {
             "at": "say7",
-            "caption": "Dynamic computed property names enable atomic state record updates.",
-            "values": {
-              "s1": {
-                "text": "Object.hasOwn"
-              },
-              "s2": {
-                "text": "Prototype Pollution"
-              },
-              "s3": {
-                "text": "Property Descriptors"
-              },
-              "s4": {
-                "text": "computed property"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
+            "caption": "Set dynamic bracket key safely and check own property.",
+            "currentState": "patched",
+            "tone": "ok",
+            "transition": {
+              "from": "stipend",
+              "to": "patched",
+              "label": "Dynamic key & hasOwn: interview | true"
             }
           }
         ]

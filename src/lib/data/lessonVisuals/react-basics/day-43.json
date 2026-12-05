@@ -1,633 +1,485 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 43,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "The Hydration Uncanny Valley: Static HTML Visible While Main Thread Freezes During Monolithic Tree Traversal",
-      "codeHash": "6e2d90fffea227599bd6cfd66890779d0b1d6e02ee9c1d9a2e888ab33f3e26b7",
+      "partTitle": "The Hydration Uncanny Valley, Long Tasks & Building calculateTbt(taskDurationMs)",
+      "codeHash": "e6c6356212c6b575b16888aaa570f308bad6165f6f89be607ba3d0a4aba53586",
       "spec": {
         "template": "compare",
-        "title": "Monolithic vs Selective Hydration",
-        "left": {
-          "title": "Monolithic Hydration",
-          "subtitle": "ReactDOM.hydrate",
-          "items": [
-            {
-              "label": "Main Thread",
-              "text": "totalHydrationTimeMs",
-              "tone": "error"
-            },
-            {
-              "label": "Blocking Penalty",
-              "text": "tbtPenaltyMs",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Selective Hydration",
-          "subtitle": "Selective Hydration",
-          "items": [
-            {
-              "label": "Island Slices",
-              "text": "Suspense",
-              "tone": "ok"
-            },
-            {
-              "label": "Zero Penalty",
-              "text": "Total Blocking Time",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Monolithic Hydration vs. Selective Hydration Total Blocking Time",
+        "leftLabel": "Monolithic Hydration",
+        "rightLabel": "Selective Islands",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Traditional hydration traverses the full document tree synchronously."
+            "caption": "Avoid freezing the main thread across all DOM nodes during hydration.",
+            "left": { "code": "ReactDOM.hydrate() all at once", "result": { "out": 1 }, "tone": "error", "checks": ["Uncanny Valley freeze"] },
+            "right": { "code": "Split into cooperative islands", "result": { "out": 6 }, "tone": "ok", "checks": ["Zero blocking time"] }
           },
           {
-            "at": "say3",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "The visible screen freezes while monolithic traversal locks main thread."
+            "at": "say13",
+            "caption": "Penalize only milliseconds strictly exceeding the Long Task threshold.",
+            "left": { "code": "calculateTbt(51)", "result": { "out": 3 }, "tone": "error", "checks": ["Exceeds threshold"] },
+            "right": { "code": "calculateTbt(50)", "result": { "out": 4 }, "tone": "ok", "checks": ["Exact boundary passes"] }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Selective hydration isolates subtrees into autonomous interactive islands."
+            "at": "say16",
+            "caption": "Return zero cleanly for idle or negative task duration inputs.",
+            "left": { "code": "taskDurationMs - 50 raw", "result": { "out": 2 }, "tone": "error", "checks": ["Negative TBT bug"] },
+            "right": { "code": "calculateTbt(0) & (-10)", "result": { "out": 7 }, "tone": "ok", "checks": ["Clean zero floor"] }
+          },
+          {
+            "at": "say19",
+            "caption": "Slice one monolithic hydration task into short islands to eliminate TBT.",
+            "left": { "code": "One monolithic 120ms pass", "result": { "out": 1 }, "tone": "error", "checks": ["Seventy ms TBT"] },
+            "right": { "code": "Four 30ms cooperative islands", "result": { "out": 9 }, "tone": "ok", "checks": ["Zero total TBT"] }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Monolithic vs Selective Hydration",
-        "left": {
-          "title": "Monolithic Hydration",
-          "subtitle": "ReactDOM.hydrate",
-          "items": [
-            {
-              "label": "Main Thread",
-              "text": "totalHydrationTimeMs",
-              "tone": "error"
-            },
-            {
-              "label": "Blocking Penalty",
-              "text": "tbtPenaltyMs",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Selective Hydration",
-          "subtitle": "Selective Hydration",
-          "items": [
-            {
-              "label": "Island Slices",
-              "text": "Suspense",
-              "tone": "ok"
-            },
-            {
-              "label": "Zero Penalty",
-              "text": "Total Blocking Time",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Monolithic Hydration vs. Selective Hydration Total Blocking Time",
+        "leftLabel": "Monolithic Hydration",
+        "rightLabel": "Selective Islands",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Traditional hydration traverses the full document tree synchronously."
+            "caption": "Avoid freezing the main thread across all DOM nodes during hydration.",
+            "left": { "code": "ReactDOM.hydrate() all at once", "result": "task=120ms -> TBT=70ms", "tone": "error", "checks": ["Uncanny Valley freeze"] },
+            "right": { "code": "Split into cooperative islands", "result": "task=30ms -> TBT=0ms", "tone": "ok", "checks": ["Zero blocking time"] }
           },
           {
-            "at": "say3",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "The visible screen freezes while monolithic traversal locks main thread."
+            "at": "say13",
+            "caption": "Penalize only milliseconds strictly exceeding the Long Task threshold.",
+            "left": { "code": "calculateTbt(51)", "result": "task=51ms -> TBT=1ms", "tone": "error", "checks": ["Exceeds threshold"] },
+            "right": { "code": "calculateTbt(50)", "result": "task=50ms -> TBT=0ms", "tone": "ok", "checks": ["Exact boundary passes"] }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Selective hydration isolates subtrees into autonomous interactive islands."
+            "at": "say16",
+            "caption": "Return zero cleanly for idle or negative task duration inputs.",
+            "left": { "code": "taskDurationMs - 50 raw", "result": "task=200ms -> TBT=150ms", "tone": "error", "checks": ["Negative TBT bug"] },
+            "right": { "code": "calculateTbt(0) & (-10)", "result": "task=0ms -> TBT=0ms", "tone": "ok", "checks": ["Clean zero floor"] }
+          },
+          {
+            "at": "say19",
+            "caption": "Slice one monolithic hydration task into short islands to eliminate TBT.",
+            "left": { "code": "One monolithic 120ms pass", "result": "70ms Total Blocking Time", "tone": "error", "checks": ["Seventy ms TBT"] },
+            "right": { "code": "Four 30ms cooperative islands", "result": "Monolithic (1x120ms) TBT=70ms vs Selective (4x30ms) TBT=0ms", "tone": "ok", "checks": ["Zero total TBT"] }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "React 18 hydrateRoot & Suspense Subtree Segmentation: Breaking the Monolithic Hydration Graph into Independent Concurrent Hydration Islands",
-      "codeHash": "4e9564114e1fdab5cb8a9a80a8818dcabfda82bb423173a1d07a043c832533d6",
+      "partTitle": "Segmenting Hydration Trees with React 18 hydrateRoot & <Suspense> Islands",
+      "codeHash": "06992e64627cd974e6f8aa90f7e994873c71ef7fc011d71a27d5c66d7ba7ae9b",
       "spec": {
         "template": "boxes",
-        "title": "Concurrent Subtree Fault Isolation",
+        "title": "Independent Suspense Hydration Islands Under hydrateRoot",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Concurrent Sub-Root",
-            "desc": "hydrateRoot",
-            "tone": "ok"
-          },
-          {
-            "id": "b2",
-            "title": "Suspense Boundary",
-            "desc": "Suspense",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Autonomous Island",
-            "desc": "independent island",
-            "tone": "idle"
-          },
-          {
-            "id": "b4",
-            "title": "Isolated Error Scope",
-            "desc": "hydration mismatch",
-            "tone": "ok"
-          }
+          { "id": "header", "label": "HeaderNav", "tappable": true },
+          { "id": "search", "label": "JobSearchBar", "tappable": true },
+          { "id": "reviews", "label": "CompanyReviews", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "b1"
-            ],
-            "caption": "Concurrent root hydration splits work across cooperative time slices."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "Suspense boundaries segment the component tree into independent islands."
+            "at": "say4",
+            "caption": "Hydrate ready top-of-page islands immediately without waiting on slow code.",
+            "values": {
+              "header": { "out": 1 },
+              "search": { "out": 2 },
+              "reviews": { "text": "CompanyReviews" }
+            },
+            "tones": { "header": "ok", "search": "ok", "reviews": "idle" }
           },
           {
             "at": "say5",
-            "highlight": [
-              "b3",
-              "b4"
-            ],
-            "caption": "Fault isolation confines hydration mismatches to individual subtrees."
+            "caption": "Yield cooperatively back to the browser main thread between each island.",
+            "values": {
+              "header": { "out": 1 },
+              "search": { "out": 2 },
+              "reviews": { "out": 3 }
+            },
+            "tones": { "header": "ok", "search": "ok", "reviews": "data" }
+          },
+          {
+            "at": "say6",
+            "caption": "Keep every individual island below the threshold for zero blocking time.",
+            "values": {
+              "header": { "out": 1 },
+              "search": { "out": 2 },
+              "reviews": { "out": 4 }
+            },
+            "tones": { "header": "ok", "search": "ok", "reviews": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Drop monolithic blocking time cleanly to zero with four segmented islands.",
+            "values": {
+              "header": { "out": 1 },
+              "search": { "out": 2 },
+              "reviews": { "out": 5 }
+            },
+            "tones": { "header": "ok", "search": "ok", "reviews": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Concurrent Subtree Fault Isolation",
+        "title": "Independent Suspense Hydration Islands Under hydrateRoot",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Concurrent Sub-Root",
-            "desc": "hydrateRoot",
-            "tone": "ok"
-          },
-          {
-            "id": "b2",
-            "title": "Suspense Boundary",
-            "desc": "Suspense",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Autonomous Island",
-            "desc": "independent island",
-            "tone": "idle"
-          },
-          {
-            "id": "b4",
-            "title": "Isolated Error Scope",
-            "desc": "hydration mismatch",
-            "tone": "ok"
-          }
+          { "id": "header", "label": "HeaderNav", "tappable": true },
+          { "id": "search", "label": "JobSearchBar", "tappable": true },
+          { "id": "reviews", "label": "CompanyReviews", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "b1"
-            ],
-            "caption": "Concurrent root hydration splits work across cooperative time slices."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "Suspense boundaries segment the component tree into independent islands."
+            "at": "say4",
+            "caption": "Hydrate ready top-of-page islands immediately without waiting on slow code.",
+            "values": {
+              "header": "Island [HeaderNav] -> 20ms (islandTbt=0ms, status=HYDRATED)",
+              "search": "Island [JobSearchBar] -> 28ms (islandTbt=0ms, status=HYDRATED)",
+              "reviews": "lazy chunk downloading..."
+            },
+            "tones": { "header": "ok", "search": "ok", "reviews": "idle" }
           },
           {
             "at": "say5",
-            "highlight": [
-              "b3",
-              "b4"
-            ],
-            "caption": "Fault isolation confines hydration mismatches to individual subtrees."
+            "caption": "Yield cooperatively back to the browser main thread between each island.",
+            "values": {
+              "header": "20ms (yields via MessageChannel)",
+              "search": "28ms (yields cleanly)",
+              "reviews": "Island [CompanyReviews] -> 35ms (islandTbt=0ms, status=HYDRATED)"
+            },
+            "tones": { "header": "ok", "search": "ok", "reviews": "data" }
+          },
+          {
+            "at": "say6",
+            "caption": "Keep every individual island below the threshold for zero blocking time.",
+            "values": {
+              "header": "20ms <= 50ms -> 0ms TBT",
+              "search": "28ms <= 50ms -> 0ms TBT",
+              "reviews": "Island [FooterLinks] -> 15ms (islandTbt=0ms, status=HYDRATED)"
+            },
+            "tones": { "header": "ok", "search": "ok", "reviews": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Drop monolithic blocking time cleanly to zero with four segmented islands.",
+            "values": {
+              "header": "All 4 Suspense islands hydrated",
+              "search": "Every island <= 35ms",
+              "reviews": "Monolithic total=98ms (TBT=48ms) vs Selective TBT=0ms"
+            },
+            "tones": { "header": "ok", "search": "ok", "reviews": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Event Replay & User-Driven Hydration Priority Promotion: Intercepting Clicks on Unhydrated Islands and Replaying Queued Events",
-      "codeHash": "4fe1dac302408b4c6705fdabb02e0622c0a5bb35444eed2dd17236f50342b8fb",
+      "partTitle": "Capture-Phase Click Promotion & Building promoteIslandPriority(island, isClicked)",
+      "codeHash": "5b43766c01b39b062e878b137daeecbebbdb496bf05c0acc44d01bf12e9f8a21",
       "spec": {
         "template": "states",
-        "title": "Event Interception & Priority Promotion",
+        "title": "Click-Driven Island Promotion: IDLE -> Intercepted -> URGENT_SYNC_LANE",
         "states": [
-          {
-            "id": "s1",
-            "title": "Unhydrated Island",
-            "desc": "top-level event listeners",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Event Capture",
-            "desc": "capture phase",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Priority Promotion",
-            "desc": "SyncLane",
-            "tone": "ok"
-          },
-          {
-            "id": "s4",
-            "title": "Interaction Replay",
-            "desc": "event queue",
-            "tone": "ok"
-          }
+          { "id": "idle", "label": "IDLE" },
+          { "id": "intercepted", "label": "Intercepted" },
+          { "id": "urgent", "label": "URGENT_SYNC_LANE" }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "s1",
-              "s2"
-            ],
-            "caption": "Capture phase listeners intercept clicks occurring on unhydrated targets."
+            "caption": "Intercept discrete clicks top-down during the capture phase at the root.",
+            "currentState": "intercepted",
+            "transition": { "from": "idle", "to": "intercepted", "label": { "out": 2 } },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "highlight": [
-              "s2",
-              "s3"
-            ],
-            "caption": "Target islands receive priority promotion to execute synchronous hydration."
+            "caption": "Promote the clicked island immutably to urgent priority right away.",
+            "currentState": "urgent",
+            "transition": { "from": "intercepted", "to": "urgent", "label": { "out": 1 } },
+            "tone": "ok"
           },
           {
-            "at": "say5",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "React synthesizes queued interactions and dispatches them to handlers."
+            "at": "say12",
+            "caption": "Keep unclicked islands cleanly at their existing default or idle priority.",
+            "currentState": "idle",
+            "transition": { "from": "idle", "to": "idle", "label": { "out": 3 } },
+            "tone": "idle"
+          },
+          {
+            "at": "say13",
+            "caption": "Return a fresh spread copy without mutating the original island object.",
+            "currentState": "urgent",
+            "transition": { "from": "intercepted", "to": "urgent", "label": { "out": 1 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Event Interception & Priority Promotion",
+        "title": "Click-Driven Island Promotion: IDLE -> Intercepted -> URGENT_SYNC_LANE",
         "states": [
-          {
-            "id": "s1",
-            "title": "Unhydrated Island",
-            "desc": "top-level event listeners",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Event Capture",
-            "desc": "capture phase",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Priority Promotion",
-            "desc": "SyncLane",
-            "tone": "ok"
-          },
-          {
-            "id": "s4",
-            "title": "Interaction Replay",
-            "desc": "event queue",
-            "tone": "ok"
-          }
+          { "id": "idle", "label": "IDLE" },
+          { "id": "intercepted", "label": "Intercepted" },
+          { "id": "urgent", "label": "URGENT_SYNC_LANE" }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "s1",
-              "s2"
-            ],
-            "caption": "Capture phase listeners intercept clicks occurring on unhydrated targets."
+            "caption": "Intercept discrete clicks top-down during the capture phase at the root.",
+            "currentState": "intercepted",
+            "transition": { "from": "idle", "to": "intercepted", "label": "unclicked IDLE -> id=apply-btn, priority=IDLE" },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "highlight": [
-              "s2",
-              "s3"
-            ],
-            "caption": "Target islands receive priority promotion to execute synchronous hydration."
+            "caption": "Promote the clicked island immutably to urgent priority right away.",
+            "currentState": "urgent",
+            "transition": { "from": "intercepted", "to": "urgent", "label": "clicked -> id=apply-btn, priority=URGENT_SYNC_LANE, immutable=true" },
+            "tone": "ok"
           },
           {
-            "at": "say5",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "React synthesizes queued interactions and dispatches them to handlers."
+            "at": "say12",
+            "caption": "Keep unclicked islands cleanly at their existing default or idle priority.",
+            "currentState": "idle",
+            "transition": { "from": "idle", "to": "idle", "label": "unclicked DEFAULT -> id=reviews, priority=DEFAULT" },
+            "tone": "idle"
+          },
+          {
+            "at": "say13",
+            "caption": "Return a fresh spread copy without mutating the original island object.",
+            "currentState": "urgent",
+            "transition": { "from": "intercepted", "to": "urgent", "label": "{ ...island, priority: 'URGENT_SYNC_LANE' } (immutable=true)" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Selective Hydration Scheduling Internals: Lane Bitmask Allocation during Hydration and Viewport-Driven Deferred Hydration",
-      "codeHash": "f7f5a1189f320149b4a351864058f1631f42cd5de2491b1929ea27cd5f1822f0",
+      "partTitle": "Viewport-Aware Island Scheduling: Above-the-Fold vs. Off-Screen Priority Lanes",
+      "codeHash": "07f6e392974ed44f55f12108c1ef22b8771ef826180741d88738a08fb961d07d",
       "spec": {
         "template": "boxes",
-        "title": "Hydration Priority Lane Allocation",
+        "title": "Viewport-Driven Hydration Priority Ladder: Clicked -> Visible -> Idle",
         "boxes": [
-          {
-            "id": "l1",
-            "title": "Urgent Sync Tier",
-            "desc": "SyncLane",
-            "tone": "ok"
-          },
-          {
-            "id": "l2",
-            "title": "Default Viewport Tier",
-            "desc": "DefaultLane",
-            "tone": "data"
-          },
-          {
-            "id": "l3",
-            "title": "Deferred Offscreen Tier",
-            "desc": "IdleLane",
-            "tone": "idle"
-          },
-          {
-            "id": "l4",
-            "title": "Observer Preload",
-            "desc": "IntersectionObserver",
-            "tone": "ok"
-          }
+          { "id": "apply", "label": "ApplyCard", "tappable": true },
+          { "id": "search", "label": "LiveSearchBar", "tappable": true },
+          { "id": "footer", "label": "FooterNewsletter", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "l1"
-            ],
-            "caption": "Direct user interaction assigns the clicked island to urgent sync lanes."
+            "at": "say8",
+            "caption": "Place any clicked island first in urgent lane ahead of all other work.",
+            "values": {
+              "apply": { "out": 1 },
+              "search": { "text": "DEFAULT_LANE" },
+              "footer": { "text": "IDLE_LANE" }
+            },
+            "tones": { "apply": "ok", "search": "data", "footer": "idle" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "l1",
-              "l2"
-            ],
-            "caption": "Visible elements hydrate progressively across cooperative default slices."
+            "at": "say9",
+            "caption": "Hydrate visible above-the-fold controls next on default priority.",
+            "values": {
+              "apply": { "out": 1 },
+              "search": { "out": 2 },
+              "footer": { "text": "IDLE_LANE" }
+            },
+            "tones": { "apply": "ok", "search": "ok", "footer": "idle" }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "l3",
-              "l4"
-            ],
-            "caption": "Viewport observers defer below the fold elements until user scrolls near."
+            "at": "say10",
+            "caption": "Pre-hydrate near-viewport charts cooperatively before the user scrolls.",
+            "values": {
+              "apply": { "out": 1 },
+              "search": { "out": 2 },
+              "footer": { "out": 3 }
+            },
+            "tones": { "apply": "ok", "search": "ok", "footer": "data" }
+          },
+          {
+            "at": "say11",
+            "caption": "Defer deep off-screen footer islands politely into idle priority last.",
+            "values": {
+              "apply": { "out": 1 },
+              "search": { "out": 2 },
+              "footer": { "out": 4 }
+            },
+            "tones": { "apply": "ok", "search": "ok", "footer": "idle" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Hydration Priority Lane Allocation",
+        "title": "Viewport-Driven Hydration Priority Ladder: Clicked -> Visible -> Idle",
         "boxes": [
-          {
-            "id": "l1",
-            "title": "Urgent Sync Tier",
-            "desc": "SyncLane",
-            "tone": "ok"
-          },
-          {
-            "id": "l2",
-            "title": "Default Viewport Tier",
-            "desc": "DefaultLane",
-            "tone": "data"
-          },
-          {
-            "id": "l3",
-            "title": "Deferred Offscreen Tier",
-            "desc": "IdleLane",
-            "tone": "idle"
-          },
-          {
-            "id": "l4",
-            "title": "Observer Preload",
-            "desc": "IntersectionObserver",
-            "tone": "ok"
-          }
+          { "id": "apply", "label": "ApplyCard", "tappable": true },
+          { "id": "search", "label": "LiveSearchBar", "tappable": true },
+          { "id": "footer", "label": "FooterNewsletter", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "l1"
-            ],
-            "caption": "Direct user interaction assigns the clicked island to urgent sync lanes."
+            "at": "say8",
+            "caption": "Place any clicked island first in urgent lane ahead of all other work.",
+            "values": {
+              "apply": "rank 1 -> ApplyCard (URGENT_SYNC_LANE)",
+              "search": "visible above-the-fold (rank 2)",
+              "footer": "offscreen (rank 4)"
+            },
+            "tones": { "apply": "ok", "search": "data", "footer": "idle" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "l1",
-              "l2"
-            ],
-            "caption": "Visible elements hydrate progressively across cooperative default slices."
+            "at": "say9",
+            "caption": "Hydrate visible above-the-fold controls next on default priority.",
+            "values": {
+              "apply": "rank 1 -> ApplyCard (URGENT_SYNC_LANE)",
+              "search": "rank 2 -> LiveSearchBar (DEFAULT_LANE)",
+              "footer": "waits politely in IDLE_LANE"
+            },
+            "tones": { "apply": "ok", "search": "ok", "footer": "idle" }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "l3",
-              "l4"
-            ],
-            "caption": "Viewport observers defer below the fold elements until user scrolls near."
+            "at": "say10",
+            "caption": "Pre-hydrate near-viewport charts cooperatively before the user scrolls.",
+            "values": {
+              "apply": "rank 1 -> ApplyCard",
+              "search": "rank 2 -> LiveSearchBar",
+              "footer": "rank 3 -> SalaryChart (TRANSITION_LANE)"
+            },
+            "tones": { "apply": "ok", "search": "ok", "footer": "data" }
+          },
+          {
+            "at": "say11",
+            "caption": "Defer deep off-screen footer islands politely into idle priority last.",
+            "values": {
+              "apply": "rank 1 -> ApplyCard (URGENT_SYNC_LANE)",
+              "search": "rank 2 -> LiveSearchBar (DEFAULT_LANE)",
+              "footer": "rank 4 -> FooterNewsletter (IDLE_LANE)"
+            },
+            "tones": { "apply": "ok", "search": "ok", "footer": "idle" }
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Deterministic Selective Hydration & Event Replay Engine: Implementing an Event Queue Buffer, Island Prioritization & Replay Simulator",
-      "codeHash": "4bf94c142a4110c691db24e305c13a0e1c8e0350392608fd6989fe86a75b0c49",
+      "partTitle": "PinIT's Complete Selective Hydration Runtime (With Real Event Buffering & Replay)",
+      "codeHash": "8caf5d60d93c9c48c33ad0387c84727bf7c1cb55aea6efabf360d2d426d7c676",
       "spec": {
         "template": "flow",
-        "title": "Deterministic Hydration Runtime Pipeline",
+        "title": "Selective Hydration Replay: interceptEvent -> promoteIslandPriority -> Replay",
         "nodes": [
-          {
-            "id": "f1",
-            "label": "addIsland",
-            "desc": "islands",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "f2",
-            "label": "userInteraction",
-            "desc": "eventLog",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "f3",
-            "label": "stepHydration",
-            "desc": "priority",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "f4",
-            "label": "eventLog",
-            "desc": "isHydrated",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "f1",
-            "to": "f2",
-            "label": "islands"
-          },
-          {
-            "from": "f2",
-            "to": "f3",
-            "label": "priority"
-          },
-          {
-            "from": "f3",
-            "to": "f4",
-            "label": "eventLog"
-          }
+          { "id": "intercept", "label": "interceptEvent", "tappable": true },
+          { "id": "promote", "label": "promoteIslandPriority", "tappable": true },
+          { "id": "replay", "label": "bufferedEvents", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "f1"
-            ],
-            "caption": "The island registry tracks boundary coordinates and hydration states."
+            "at": "say4",
+            "caption": "Buffer the intercepted click and promote ApplyButton to urgent priority.",
+            "values": {
+              "intercept": { "out": 1 },
+              "promote": { "text": "URGENT_SYNC_LANE" },
+              "replay": { "text": "bufferedEvents" }
+            },
+            "tones": { "intercept": "data", "promote": "ok", "replay": "idle" },
+            "arrows": [["intercept", "promote"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "f1",
-              "f2"
-            ],
-            "caption": "Event interceptors buffer interactions and elevate priority to maximum."
+            "at": "say5",
+            "caption": "Hydrate ApplyButton first and replay its buffered click handler cleanly.",
+            "values": {
+              "intercept": { "out": 1 },
+              "promote": { "out": 2 },
+              "replay": { "out": 3 }
+            },
+            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
+            "arrows": [["intercept", "promote"], ["promote", "replay"]]
           },
           {
             "at": "say6",
-            "highlight": [
-              "f3",
-              "f4"
-            ],
-            "caption": "The dispatcher extracts buffered interactions and executes live handlers."
+            "caption": "Hydrate remaining reviews and footer islands afterward with zero TBT.",
+            "values": {
+              "intercept": { "out": 4 },
+              "promote": { "out": 5 },
+              "replay": { "out": 6 }
+            },
+            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
+            "arrows": [["promote", "replay"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Drain every queued click cleanly until zero unplayed events remain.",
+            "values": {
+              "intercept": { "out": 2 },
+              "promote": { "out": 3 },
+              "replay": { "out": 6 }
+            },
+            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
+            "arrows": [["intercept", "promote"], ["promote", "replay"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Deterministic Hydration Runtime Pipeline",
+        "title": "Selective Hydration Replay: interceptEvent -> promoteIslandPriority -> Replay",
         "nodes": [
-          {
-            "id": "f1",
-            "label": "addIsland",
-            "desc": "islands",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "f2",
-            "label": "userInteraction",
-            "desc": "eventLog",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "f3",
-            "label": "stepHydration",
-            "desc": "priority",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "f4",
-            "label": "eventLog",
-            "desc": "isHydrated",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "f1",
-            "to": "f2",
-            "label": "islands"
-          },
-          {
-            "from": "f2",
-            "to": "f3",
-            "label": "priority"
-          },
-          {
-            "from": "f3",
-            "to": "f4",
-            "label": "eventLog"
-          }
+          { "id": "intercept", "label": "interceptEvent", "tappable": true },
+          { "id": "promote", "label": "promoteIslandPriority", "tappable": true },
+          { "id": "replay", "label": "bufferedEvents", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "f1"
-            ],
-            "caption": "The island registry tracks boundary coordinates and hydration states."
+            "at": "say4",
+            "caption": "Buffer the intercepted click and promote ApplyButton to urgent priority.",
+            "values": {
+              "intercept": "INTERCEPT click on ApplyButton -> promoted to URGENT_SYNC_LANE",
+              "promote": "priority='URGENT_SYNC_LANE' (rank 1)",
+              "replay": "[{ islandId: 'ApplyButton', eventType: 'click' }]"
+            },
+            "tones": { "intercept": "data", "promote": "ok", "replay": "idle" },
+            "arrows": [["intercept", "promote"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "f1",
-              "f2"
-            ],
-            "caption": "Event interceptors buffer interactions and elevate priority to maximum."
+            "at": "say5",
+            "caption": "Hydrate ApplyButton first and replay its buffered click handler cleanly.",
+            "values": {
+              "intercept": "click captured on unhydrated DOM",
+              "promote": "HYDRATED ApplyButton (URGENT_SYNC_LANE, 14ms, tbt=0ms)",
+              "replay": "REPLAYED \"click\" -> ApplyButton handler executed!"
+            },
+            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
+            "arrows": [["intercept", "promote"], ["promote", "replay"]]
           },
           {
             "at": "say6",
-            "highlight": [
-              "f3",
-              "f4"
-            ],
-            "caption": "The dispatcher extracts buffered interactions and executes live handlers."
+            "caption": "Hydrate remaining reviews and footer islands afterward with zero TBT.",
+            "values": {
+              "intercept": "HYDRATED CompanyReviews (DEFAULT, 32ms, tbt=0ms)",
+              "promote": "HYDRATED FooterLinks (IDLE, 18ms, tbt=0ms)",
+              "replay": "DONE -> totalTbt=0ms, unplayedEvents=0"
+            },
+            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
+            "arrows": [["promote", "replay"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Drain every queued click cleanly until zero unplayed events remain.",
+            "values": {
+              "intercept": "HYDRATED ApplyButton (14ms, tbt=0ms)",
+              "promote": "REPLAYED \"click\" -> ApplyButton handler executed!",
+              "replay": "DONE -> totalTbt=0ms, unplayedEvents=0"
+            },
+            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
+            "arrows": [["intercept", "promote"], ["promote", "replay"]]
           }
         ]
       }

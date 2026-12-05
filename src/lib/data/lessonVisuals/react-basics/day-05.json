@@ -2,1389 +2,626 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 5,
-  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
-  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "Iteration Mechanics & Loop Topologies: Classic For, For...of (Iterables), For...in (Prototype Pitfalls) & While Loops",
-      "codeHash": "80e9d94ae5f9ed87084e35560ce8b82d74c7097f5667df513cb6ba409718405d",
-      "spec": {
-        "template": "flow",
-        "title": "Loop Topologies, Iterable Protocols, and JIT Optimization",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "classic indexed",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "On-Stack Replacement",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Iterable Protocol",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "prototype chain",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Classic indexed loops run at raw machine speed in flat memory buffers.",
-            "values": {
-              "n1": {
-                "text": "classic indexed"
-              },
-              "n2": {
-                "text": "On-Stack Replacement"
-              },
-              "n3": {
-                "text": "Iterable Protocol"
-              },
-              "n4": {
-                "text": "prototype chain"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "On stack replacement upgrades long running loops directly in memory.",
-            "values": {
-              "n1": {
-                "text": "classic indexed"
-              },
-              "n2": {
-                "text": "On-Stack Replacement"
-              },
-              "n3": {
-                "text": "Iterable Protocol"
-              },
-              "n4": {
-                "text": "prototype chain"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "The iterable protocol governs standard iteration across collections.",
-            "values": {
-              "n1": {
-                "text": "classic indexed"
-              },
-              "n2": {
-                "text": "On-Stack Replacement"
-              },
-              "n3": {
-                "text": "Iterable Protocol"
-              },
-              "n4": {
-                "text": "prototype chain"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say6",
-            "caption": "Iterating arrays with prototype chain traversal causes deoptimization.",
-            "values": {
-              "n1": {
-                "text": "classic indexed"
-              },
-              "n2": {
-                "text": "On-Stack Replacement"
-              },
-              "n3": {
-                "text": "Iterable Protocol"
-              },
-              "n4": {
-                "text": "prototype chain"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "error"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Loop Topologies, Iterable Protocols, and JIT Optimization",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "classic indexed",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "On-Stack Replacement",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Iterable Protocol",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "prototype chain",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Classic indexed loops run at raw machine speed in flat memory buffers.",
-            "values": {
-              "n1": {
-                "text": "classic indexed"
-              },
-              "n2": {
-                "text": "On-Stack Replacement"
-              },
-              "n3": {
-                "text": "Iterable Protocol"
-              },
-              "n4": {
-                "text": "prototype chain"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "On stack replacement upgrades long running loops directly in memory.",
-            "values": {
-              "n1": {
-                "text": "classic indexed"
-              },
-              "n2": {
-                "text": "On-Stack Replacement"
-              },
-              "n3": {
-                "text": "Iterable Protocol"
-              },
-              "n4": {
-                "text": "prototype chain"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "The iterable protocol governs standard iteration across collections.",
-            "values": {
-              "n1": {
-                "text": "classic indexed"
-              },
-              "n2": {
-                "text": "On-Stack Replacement"
-              },
-              "n3": {
-                "text": "Iterable Protocol"
-              },
-              "n4": {
-                "text": "prototype chain"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say6",
-            "caption": "Iterating arrays with prototype chain traversal causes deoptimization.",
-            "values": {
-              "n1": {
-                "text": "classic indexed"
-              },
-              "n2": {
-                "text": "On-Stack Replacement"
-              },
-              "n3": {
-                "text": "Iterable Protocol"
-              },
-              "n4": {
-                "text": "prototype chain"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "error"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Declarative Collection Pipelines: Map, Filter, Reduce & The Algorithmic Overhead of Method Chaining",
-      "codeHash": "9109a4e2ceefd6df00dd95f9aa9e358799987c4d6e33591b6b17254ab19a0234",
+      "partIndex": 0,
+      "partTitle": "Repeating Work Cleanly with for and for...of Loops",
+      "codeHash": "0eeee15ddd1e62d0dfeabba8a198033bfd203235f01aa0538655044cc9ce32c6",
       "spec": {
         "template": "boxes",
-        "title": "Declarative Collection Pipelines and Single-Pass Aggregations",
+        "title": "Trace classic for vs for...of Loop",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Category Theory",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Functor Laws",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Single-Pass Aggregation",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Young Generation",
-            "tappable": false
-          }
+          { "id": "roles", "label": "roles", "tappable": true },
+          { "id": "i", "label": "i", "tappable": true },
+          { "id": "role", "label": "role", "tappable": true },
+          { "id": "targetList", "label": "targetList", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Chaining array methods creates heavy intermediate buffer allocations.",
+            "at": "say1",
+            "caption": "Start loop counter at slot zero before reading first role.",
             "values": {
-              "b1": {
-                "text": "Category Theory"
-              },
-              "b2": {
-                "text": "Functor Laws"
-              },
-              "b3": {
-                "text": "Single-Pass Aggregation"
-              },
-              "b4": {
-                "text": "Young Generation"
-              }
+              "roles": { "var": "roles", "line": 2 },
+              "i": { "text": "i = 0" },
+              "role": { "text": "" },
+              "targetList": { "var": "targetList", "line": 8 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "data"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Declarative collection pipelines satisfy mathematical functor laws.",
-            "values": {
-              "b1": {
-                "text": "Category Theory"
-              },
-              "b2": {
-                "text": "Functor Laws"
-              },
-              "b3": {
-                "text": "Single-Pass Aggregation"
-              },
-              "b4": {
-                "text": "Young Generation"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "roles": "data", "i": "data", "role": "idle", "targetList": "idle" }
           },
           {
             "at": "say4",
-            "caption": "Single pass aggregation eliminates multiple discarded array buffers.",
+            "caption": "Check strict less than and log matching slot item.",
             "values": {
-              "b1": {
-                "text": "Category Theory"
-              },
-              "b2": {
-                "text": "Functor Laws"
-              },
-              "b3": {
-                "text": "Single-Pass Aggregation"
-              },
-              "b4": {
-                "text": "Young Generation"
-              }
+              "roles": { "var": "roles", "line": 2 },
+              "i": { "text": "1 < 3" },
+              "role": { "text": "'QA Analyst'" },
+              "targetList": { "out": 2 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "roles": "data", "i": "ok", "role": "data", "targetList": "data" }
           },
           {
             "at": "say5",
-            "caption": "Avoiding nursery allocation protects the young generation from churn.",
+            "caption": "Stop cleanly before asking for undefined slot past end.",
             "values": {
-              "b1": {
-                "text": "Category Theory"
-              },
-              "b2": {
-                "text": "Functor Laws"
-              },
-              "b3": {
-                "text": "Single-Pass Aggregation"
-              },
-              "b4": {
-                "text": "Young Generation"
-              }
+              "roles": { "var": "roles", "line": 2 },
+              "i": { "text": "i < roles.length" },
+              "role": { "text": "roles[3]" },
+              "targetList": { "text": "undefined" }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "roles": "data", "i": "error", "role": "error", "targetList": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Visit each role cleanly without index math using for...of.",
+            "values": {
+              "roles": { "var": "roles", "line": 2 },
+              "i": { "text": "" },
+              "role": { "text": "for (const role of roles)" },
+              "targetList": { "var": "targetList", "line": 10 }
+            },
+            "tones": { "roles": "data", "i": "idle", "role": "ok", "targetList": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Declarative Collection Pipelines and Single-Pass Aggregations",
+        "title": "Trace classic for vs for...of Loop",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Category Theory",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Functor Laws",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Single-Pass Aggregation",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Young Generation",
-            "tappable": false
-          }
+          { "id": "roles", "label": "roles", "tappable": true },
+          { "id": "i", "label": "i", "tappable": true },
+          { "id": "role", "label": "role", "tappable": true },
+          { "id": "targetList", "label": "targetList", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Chaining array methods creates heavy intermediate buffer allocations.",
+            "at": "say1",
+            "caption": "Start loop counter at slot zero before reading first role.",
             "values": {
-              "b1": {
-                "text": "Category Theory"
-              },
-              "b2": {
-                "text": "Functor Laws"
-              },
-              "b3": {
-                "text": "Single-Pass Aggregation"
-              },
-              "b4": {
-                "text": "Young Generation"
-              }
+              "roles": "['Frontend Dev', 'QA Analyst', 'Backend Eng']",
+              "i": "0",
+              "role": "(idle)",
+              "targetList": "[]"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "data"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Declarative collection pipelines satisfy mathematical functor laws.",
-            "values": {
-              "b1": {
-                "text": "Category Theory"
-              },
-              "b2": {
-                "text": "Functor Laws"
-              },
-              "b3": {
-                "text": "Single-Pass Aggregation"
-              },
-              "b4": {
-                "text": "Young Generation"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "roles": "data", "i": "data", "role": "idle", "targetList": "idle" }
           },
           {
             "at": "say4",
-            "caption": "Single pass aggregation eliminates multiple discarded array buffers.",
+            "caption": "Check strict less than and log matching slot item.",
             "values": {
-              "b1": {
-                "text": "Category Theory"
-              },
-              "b2": {
-                "text": "Functor Laws"
-              },
-              "b3": {
-                "text": "Single-Pass Aggregation"
-              },
-              "b4": {
-                "text": "Young Generation"
-              }
+              "roles": "length = 3 (valid slots 0..2)",
+              "i": "1 (< 3 is true)",
+              "role": "roles[1] = 'QA Analyst'",
+              "targetList": "Slot 1: QA Analyst"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "roles": "data", "i": "ok", "role": "data", "targetList": "data" }
           },
           {
             "at": "say5",
-            "caption": "Avoiding nursery allocation protects the young generation from churn.",
+            "caption": "Stop cleanly before asking for undefined slot past end.",
             "values": {
-              "b1": {
-                "text": "Category Theory"
-              },
-              "b2": {
-                "text": "Functor Laws"
-              },
-              "b3": {
-                "text": "Single-Pass Aggregation"
-              },
-              "b4": {
-                "text": "Young Generation"
-              }
+              "roles": "Untouched ['Frontend Dev', ...]",
+              "i": "3 (3 < 3 is false -> exit)",
+              "role": "roles[3] = undefined avoided",
+              "targetList": "Indexed loop stops cleanly"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "roles": "data", "i": "error", "role": "error", "targetList": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Visit each role cleanly without index math using for...of.",
+            "values": {
+              "roles": "Still ['Frontend Dev', 'QA Analyst', 'Backend Eng']",
+              "i": "(no index needed in for...of)",
+              "role": "'Backend Eng' -> 'BACKEND ENG'",
+              "targetList": "['FRONTEND DEV', 'QA ANALYST', 'BACKEND ENG']"
+            },
+            "tones": { "roles": "data", "i": "idle", "role": "ok", "targetList": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Advanced Array Invariants: In-Place Mutation (Sort, Splice, Reverse) vs Immutable Derivation (ToSorted, ToSpliced, ToReversed)",
-      "codeHash": "b44c04fcc260928b365c6d0d035880ddcb2045151410b487506fc18df12ed98b",
+      "partIndex": 1,
+      "partTitle": "Transforming Every Item with .map()",
+      "codeHash": "14ed08a37c27375805fa93afebf80dbc4594000de13f71a5e0d937d3bae509cf",
+      "spec": {
+        "template": "flow",
+        "title": "Mapping Job Cards into Titles Without Mutation",
+        "nodes": [
+          { "id": "jobCards", "label": "jobCards", "tappable": true },
+          { "id": "getTitles", "label": "getTitles", "tappable": true },
+          { "id": "titles", "label": "titles", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say1",
+            "caption": "Feed three complete job objects into the map helper.",
+            "values": {
+              "jobCards": { "var": "jobCards", "line": 6 },
+              "getTitles": { "text": "" },
+              "titles": { "text": "[]" }
+            },
+            "tones": { "jobCards": "data", "getTitles": "idle", "titles": "idle" },
+            "arrows": [["jobCards", "getTitles"]]
+          },
+          {
+            "at": "say4",
+            "caption": "Run callback on every card to read its title string.",
+            "values": {
+              "jobCards": { "var": "jobCards", "line": 7 },
+              "getTitles": { "text": "job => job.title" },
+              "titles": { "out": 2 }
+            },
+            "tones": { "jobCards": "data", "getTitles": "data", "titles": "data" },
+            "arrows": [["jobCards", "getTitles"], ["getTitles", "titles"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Emit fresh same-length list keeping original cards untouched.",
+            "values": {
+              "jobCards": { "out": 3 },
+              "getTitles": { "text": "getTitles([])" },
+              "titles": { "var": "titles", "line": 12 }
+            },
+            "tones": { "jobCards": "ok", "getTitles": "ok", "titles": "ok" },
+            "arrows": [["getTitles", "titles"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Remember braces need explicit return inside arrow body.",
+            "values": {
+              "jobCards": { "text": "job => { job.title; }" },
+              "getTitles": { "text": "return" },
+              "titles": { "text": "[undefined, undefined]" }
+            },
+            "tones": { "jobCards": "data", "getTitles": "error", "titles": "error" },
+            "arrows": [["jobCards", "getTitles"]]
+          }
+        ]
+      },
+      "filled": {
+        "template": "flow",
+        "title": "Mapping Job Cards into Titles Without Mutation",
+        "nodes": [
+          { "id": "jobCards", "label": "jobCards", "tappable": true },
+          { "id": "getTitles", "label": "getTitles", "tappable": true },
+          { "id": "titles", "label": "titles", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say1",
+            "caption": "Feed three complete job objects into the map helper.",
+            "values": {
+              "jobCards": "3 objects: Dev (TCS), Tester (Infosys), Lead (Wipro)",
+              "getTitles": "Ready to map",
+              "titles": "[]"
+            },
+            "tones": { "jobCards": "data", "getTitles": "idle", "titles": "idle" },
+            "arrows": [["jobCards", "getTitles"]]
+          },
+          {
+            "at": "say4",
+            "caption": "Run callback on every card to read its title string.",
+            "values": {
+              "jobCards": "Slot 0 -> Slot 1 -> Slot 2",
+              "getTitles": "job => job.title",
+              "titles": "Extracted titles: Dev | Tester | Lead"
+            },
+            "tones": { "jobCards": "data", "getTitles": "data", "titles": "data" },
+            "arrows": [["jobCards", "getTitles"], ["getTitles", "titles"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Emit fresh same-length list keeping original cards untouched.",
+            "values": {
+              "jobCards": "Original card intact: TCS",
+              "getTitles": "getTitles([]) cleanly -> []",
+              "titles": "['Dev', 'Tester', 'Lead']"
+            },
+            "tones": { "jobCards": "ok", "getTitles": "ok", "titles": "ok" },
+            "arrows": [["getTitles", "titles"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Remember braces need explicit return inside arrow body.",
+            "values": {
+              "jobCards": "job => { job.title; }",
+              "getTitles": "Missing explicit return",
+              "titles": "[undefined, undefined, undefined]"
+            },
+            "tones": { "jobCards": "data", "getTitles": "error", "titles": "error" },
+            "arrows": [["jobCards", "getTitles"]]
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 2,
+      "partTitle": "Selecting Matching Items Cleanly with .filter(), .find(), and .some()",
+      "codeHash": "ab293e96e8ca8403863959fc2f05c98dc90985c7962645ee24dfa77bcdb340e5",
       "spec": {
         "template": "compare",
-        "title": "In-Place Array Mutation vs Immutable Derivation Contracts",
-        "rows": [
-          {
-            "id": "r1",
-            "label": "sort",
-            "tappable": false
-          },
-          {
-            "id": "r2",
-            "label": "toSorted",
-            "tappable": false
-          },
-          {
-            "id": "r3",
-            "label": "Timsort",
-            "tappable": false
-          },
-          {
-            "id": "r4",
-            "label": "Concurrent Mode",
-            "tappable": false
-          }
-        ],
+        "title": "Compare .map() vs .filter() vs .find()",
+        "leftLabel": "Mistaken .map() or Reverse Order",
+        "rightLabel": "Clean .filter() / .find() / .some()",
         "steps": [
           {
             "at": "say2",
-            "caption": "Built in sorting algorithms mutate original memory buffers in place.",
-            "values": {
-              "r1": {
-                "text": "sort"
-              },
-              "r2": {
-                "text": "toSorted"
-              },
-              "r3": {
-                "text": "Timsort"
-              },
-              "r4": {
-                "text": "Concurrent Mode"
-              }
+            "caption": "Test each job status against strict equality rule.",
+            "left": {
+              "code": "trackerJobs.map(j => j.status === 'interview')",
+              "result": { "text": "[false, true, true]" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "error",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Modern engines optimize sorting passes using the timsort algorithm.",
-            "values": {
-              "r1": {
-                "text": "sort"
-              },
-              "r2": {
-                "text": "toSorted"
-              },
-              "r3": {
-                "text": "Timsort"
-              },
-              "r4": {
-                "text": "Concurrent Mode"
-              }
-            },
-            "tones": {
-              "r1": "error",
-              "r2": "idle",
-              "r3": "data",
-              "r4": "idle"
+            "right": {
+              "code": "trackerJobs.filter(j => j.status === 'interview')",
+              "result": { "var": "interviews", "line": 12 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say5",
-            "caption": "In place array mutation breaks rendering in modern concurrent mode.",
-            "values": {
-              "r1": {
-                "text": "sort"
-              },
-              "r2": {
-                "text": "toSorted"
-              },
-              "r3": {
-                "text": "Timsort"
-              },
-              "r4": {
-                "text": "Concurrent Mode"
-              }
+            "caption": "Filter cards first before extracting matching title strings.",
+            "left": {
+              "code": "jobs.map(j => j.title).filter(j => j.status === 'interview')",
+              "result": { "text": "[]" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "error",
-              "r2": "idle",
-              "r3": "data",
-              "r4": "error"
+            "right": {
+              "code": "onlyInterviews(trackerJobs).map(j => j.title)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say6",
-            "caption": "Immutable derivation methods return fresh array copies deterministically.",
-            "values": {
-              "r1": {
-                "text": "sort"
-              },
-              "r2": {
-                "text": "toSorted"
-              },
-              "r3": {
-                "text": "Timsort"
-              },
-              "r4": {
-                "text": "Concurrent Mode"
-              }
+            "at": "say7",
+            "caption": "Use .find() for first object or .some() for boolean check.",
+            "left": {
+              "code": "trackerJobs.find(j => j.status === 'interview')",
+              "result": { "out": 3 },
+              "tone": "data",
+              "checks": []
             },
-            "tones": {
-              "r1": "idle",
-              "r2": "ok",
-              "r3": "ok",
-              "r4": "ok"
+            "right": {
+              "code": "trackerJobs.some(j => j.status === 'offer')",
+              "result": { "out": 4 },
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Confirm empty match returns empty array rather than null.",
+            "left": {
+              "code": "trackerJobs.find(j => j.status === 'offer')",
+              "result": { "text": "undefined" },
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "onlyInterviews([])",
+              "result": { "text": "[]" },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "In-Place Array Mutation vs Immutable Derivation Contracts",
-        "rows": [
-          {
-            "id": "r1",
-            "label": "sort",
-            "tappable": false
-          },
-          {
-            "id": "r2",
-            "label": "toSorted",
-            "tappable": false
-          },
-          {
-            "id": "r3",
-            "label": "Timsort",
-            "tappable": false
-          },
-          {
-            "id": "r4",
-            "label": "Concurrent Mode",
-            "tappable": false
-          }
-        ],
+        "title": "Compare .map() vs .filter() vs .find()",
+        "leftLabel": "Mistaken .map() or Reverse Order",
+        "rightLabel": "Clean .filter() / .find() / .some()",
         "steps": [
           {
             "at": "say2",
-            "caption": "Built in sorting algorithms mutate original memory buffers in place.",
-            "values": {
-              "r1": {
-                "text": "sort"
-              },
-              "r2": {
-                "text": "toSorted"
-              },
-              "r3": {
-                "text": "Timsort"
-              },
-              "r4": {
-                "text": "Concurrent Mode"
-              }
+            "caption": "Test each job status against strict equality rule.",
+            "left": {
+              "code": "trackerJobs.map(j => j.status === 'interview')",
+              "result": "[false, true, true] (booleans!)",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "error",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Modern engines optimize sorting passes using the timsort algorithm.",
-            "values": {
-              "r1": {
-                "text": "sort"
-              },
-              "r2": {
-                "text": "toSorted"
-              },
-              "r3": {
-                "text": "Timsort"
-              },
-              "r4": {
-                "text": "Concurrent Mode"
-              }
-            },
-            "tones": {
-              "r1": "error",
-              "r2": "idle",
-              "r3": "data",
-              "r4": "idle"
+            "right": {
+              "code": "trackerJobs.filter(j => j.status === 'interview')",
+              "result": "[{ id: 2, title: 'Dev' }, { id: 3, title: 'Designer' }]",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say5",
-            "caption": "In place array mutation breaks rendering in modern concurrent mode.",
-            "values": {
-              "r1": {
-                "text": "sort"
-              },
-              "r2": {
-                "text": "toSorted"
-              },
-              "r3": {
-                "text": "Timsort"
-              },
-              "r4": {
-                "text": "Concurrent Mode"
-              }
+            "caption": "Filter cards first before extracting matching title strings.",
+            "left": {
+              "code": "jobs.map(j => j.title).filter(j => j.status === 'interview')",
+              "result": "[] (plain string lacks .status)",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "error",
-              "r2": "idle",
-              "r3": "data",
-              "r4": "error"
+            "right": {
+              "code": "onlyInterviews(trackerJobs).map(j => j.title)",
+              "result": "Interview titles: Dev | Designer",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say6",
-            "caption": "Immutable derivation methods return fresh array copies deterministically.",
-            "values": {
-              "r1": {
-                "text": "sort"
-              },
-              "r2": {
-                "text": "toSorted"
-              },
-              "r3": {
-                "text": "Timsort"
-              },
-              "r4": {
-                "text": "Concurrent Mode"
-              }
+            "at": "say7",
+            "caption": "Use .find() for first object or .some() for boolean check.",
+            "left": {
+              "code": "trackerJobs.find(j => j.status === 'interview')",
+              "result": "First found id: 2",
+              "tone": "data",
+              "checks": []
             },
-            "tones": {
-              "r1": "idle",
-              "r2": "ok",
-              "r3": "ok",
-              "r4": "ok"
+            "right": {
+              "code": "trackerJobs.some(j => j.status === 'offer')",
+              "result": "Any offer yet? false",
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Confirm empty match returns empty array rather than null.",
+            "left": {
+              "code": "trackerJobs.find(j => j.status === 'offer')",
+              "result": "undefined (guard before reading keys)",
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "onlyInterviews([])",
+              "result": "[] (safe empty array of length 0)",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "React List Reconciliation & The Key Prop: Spatial Identity, Fiber Diffing & Index-As-Key Catastrophes",
-      "codeHash": "f331d364eccb07d92bd2067fc18d3839f9e747fbff9a5706c087413cf8436732",
+      "partIndex": 3,
+      "partTitle": "Summarizing Lists with .reduce() and Sorting Safely on Copies",
+      "codeHash": "763f77fb995aefd262d03caff7f6ccc0c86d06f3aad757ade2367d5b9c39fb7f",
       "spec": {
-        "template": "flow",
-        "title": "React Fiber List Reconciliation and Key Prop Heuristics",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Spatial Identity",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "ReactChildFiber",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "key prop",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Trace .reduce() Accumulator and Safe Copy Sort",
+        "boxes": [
+          { "id": "salaries", "label": "salaries", "tappable": true },
+          { "id": "totalSalary", "label": "totalSalary", "tappable": true },
+          { "id": "maxSalary", "label": "maxSalary", "tappable": true },
+          { "id": "sortedAscending", "label": "sortedAscending", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "The key prop establishes a spatial identity for each component fiber.",
+            "caption": "Start accumulator at zero before reading first item.",
             "values": {
-              "n1": {
-                "text": "Spatial Identity"
-              },
-              "n2": {
-                "text": "ReactChildFiber"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "key prop"
-              }
+              "salaries": { "var": "salaries", "line": 2 },
+              "totalSalary": { "text": "0" },
+              "maxSalary": { "text": "0" },
+              "sortedAscending": { "text": "" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "The fiber reconciler traverses child nodes to match existing elements.",
-            "values": {
-              "n1": {
-                "text": "Spatial Identity"
-              },
-              "n2": {
-                "text": "ReactChildFiber"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "key prop"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "salaries": "data", "totalSalary": "data", "maxSalary": "data", "sortedAscending": "idle" }
           },
           {
             "at": "say4",
-            "caption": "React indexes previous fibers in a temporary map keyed by their string.",
+            "caption": "Compare each salary offer to track the highest value.",
             "values": {
-              "n1": {
-                "text": "Spatial Identity"
-              },
-              "n2": {
-                "text": "ReactChildFiber"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "key prop"
-              }
+              "salaries": { "var": "salaries", "line": 2 },
+              "totalSalary": { "out": 1 },
+              "maxSalary": { "out": 2 },
+              "sortedAscending": { "text": "" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "salaries": "data", "totalSalary": "ok", "maxSalary": "ok", "sortedAscending": "idle" }
           },
           {
-            "at": "say5",
-            "caption": "Using array indices as keys creates severe UI state synchronization bugs.",
+            "at": "say6",
+            "caption": "Avoid bare sort without numeric subtraction comparator rule.",
             "values": {
-              "n1": {
-                "text": "Spatial Identity"
-              },
-              "n2": {
-                "text": "ReactChildFiber"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "key prop"
-              }
+              "salaries": { "text": "[45, 10, 85, 20].sort()" },
+              "totalSalary": { "text": "" },
+              "maxSalary": { "text": "'100' comes before '20'" },
+              "sortedAscending": { "text": "(a, b) => a - b" }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "error"
+            "tones": { "salaries": "error", "totalSalary": "idle", "maxSalary": "error", "sortedAscending": "error" }
+          },
+          {
+            "at": "say9",
+            "caption": "Spread copy first so numeric sort leaves source intact.",
+            "values": {
+              "salaries": { "out": 4 },
+              "totalSalary": { "out": 1 },
+              "maxSalary": { "out": 2 },
+              "sortedAscending": { "out": 3 }
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "salaries": "ok", "totalSalary": "ok", "maxSalary": "ok", "sortedAscending": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "React Fiber List Reconciliation and Key Prop Heuristics",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Spatial Identity",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "ReactChildFiber",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "key prop",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Trace .reduce() Accumulator and Safe Copy Sort",
+        "boxes": [
+          { "id": "salaries", "label": "salaries", "tappable": true },
+          { "id": "totalSalary", "label": "totalSalary", "tappable": true },
+          { "id": "maxSalary", "label": "maxSalary", "tappable": true },
+          { "id": "sortedAscending", "label": "sortedAscending", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "The key prop establishes a spatial identity for each component fiber.",
+            "caption": "Start accumulator at zero before reading first item.",
             "values": {
-              "n1": {
-                "text": "Spatial Identity"
-              },
-              "n2": {
-                "text": "ReactChildFiber"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "key prop"
-              }
+              "salaries": "[600000, 450000, 800000]",
+              "totalSalary": "0 (initial sum)",
+              "maxSalary": "0 (initial best)",
+              "sortedAscending": "(idle)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "The fiber reconciler traverses child nodes to match existing elements.",
-            "values": {
-              "n1": {
-                "text": "Spatial Identity"
-              },
-              "n2": {
-                "text": "ReactChildFiber"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "key prop"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "salaries": "data", "totalSalary": "data", "maxSalary": "data", "sortedAscending": "idle" }
           },
           {
             "at": "say4",
-            "caption": "React indexes previous fibers in a temporary map keyed by their string.",
+            "caption": "Compare each salary offer to track the highest value.",
             "values": {
-              "n1": {
-                "text": "Spatial Identity"
-              },
-              "n2": {
-                "text": "ReactChildFiber"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "key prop"
-              }
+              "salaries": "600k -> +450k -> +800k",
+              "totalSalary": "Total offered salaries: 1850000",
+              "maxSalary": "Highest offer: 800000",
+              "sortedAscending": "(original unchanged)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "salaries": "data", "totalSalary": "ok", "maxSalary": "ok", "sortedAscending": "idle" }
           },
           {
-            "at": "say5",
-            "caption": "Using array indices as keys creates severe UI state synchronization bugs.",
+            "at": "say6",
+            "caption": "Avoid bare sort without numeric subtraction comparator rule.",
             "values": {
-              "n1": {
-                "text": "Spatial Identity"
-              },
-              "n2": {
-                "text": "ReactChildFiber"
-              },
-              "n3": {
-                "text": "Fiber"
-              },
-              "n4": {
-                "text": "key prop"
-              }
+              "salaries": "[45, 10, 85, 20].sort() mutates in place!",
+              "totalSalary": "Bare .sort() converts numbers to strings",
+              "maxSalary": "'100' comes before '20'",
+              "sortedAscending": "Add (a, b) => a - b on a copy"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "error"
+            "tones": { "salaries": "error", "totalSalary": "idle", "maxSalary": "error", "sortedAscending": "error" }
+          },
+          {
+            "at": "say9",
+            "caption": "Spread copy first so numeric sort leaves source intact.",
+            "values": {
+              "salaries": "Original order: 600000 450000 800000",
+              "totalSalary": "1850000",
+              "maxSalary": "800000",
+              "sortedAscending": "[450000, 600000, 800000]"
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "salaries": "ok", "totalSalary": "ok", "maxSalary": "ok", "sortedAscending": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Milestone 1 Architecture Capstone: Building a High-Throughput In-Memory Relational Query & State Engine",
-      "codeHash": "42805b04490369473cc65f6dd4c4ec9e8a8739ec2b722c980fac914576587272",
+      "partIndex": 4,
+      "partTitle": "Week 1 Job Tracker Pipeline: Combining Loops, .filter(), .map(), and .reduce()",
+      "codeHash": "0d518859419bc3fca42d016db74a1f26f5829582e52a8c81b94f4d8b0968b94a",
       "spec": {
-        "template": "boxes",
-        "title": "Milestone Capstone In-Memory Relational Engine Architecture",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Data Ingestion",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "referential transparency",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "structural sharing",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Milestone 1",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "End-to-End Job Tracker List Pipeline",
+        "nodes": [
+          { "id": "board", "label": "board", "tappable": true },
+          { "id": "onlyInterviews", "label": "onlyInterviews", "tappable": true },
+          { "id": "getTitles", "label": "getTitles", "tappable": true },
+          { "id": "report", "label": "report", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Enterprise memory stores require rigorous transactional architecture.",
+            "caption": "Start from master array holding all tracked job cards.",
             "values": {
-              "b1": {
-                "text": "Data Ingestion"
-              },
-              "b2": {
-                "text": "referential transparency"
-              },
-              "b3": {
-                "text": "structural sharing"
-              },
-              "b4": {
-                "text": "Milestone 1"
-              }
+              "board": { "var": "board", "line": 27 },
+              "onlyInterviews": { "text": "" },
+              "getTitles": { "text": "" },
+              "report": { "text": "" }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "onlyInterviews": "idle", "getTitles": "idle", "report": "idle" },
+            "arrows": [["board", "onlyInterviews"]]
           },
           {
             "at": "say4",
-            "caption": "Immutable state updates with structural sharing ensure clean telemetry.",
+            "caption": "Keep interview cards first while board keeps all entries.",
             "values": {
-              "b1": {
-                "text": "Data Ingestion"
-              },
-              "b2": {
-                "text": "referential transparency"
-              },
-              "b3": {
-                "text": "structural sharing"
-              },
-              "b4": {
-                "text": "Milestone 1"
-              }
+              "board": { "out": 1 },
+              "onlyInterviews": { "var": "interviewJobs", "line": 15 },
+              "getTitles": { "text": "['Dev', 'Designer']" },
+              "report": { "text": "" }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "onlyInterviews": "ok", "getTitles": "data", "report": "data" },
+            "arrows": [["board", "onlyInterviews"], ["onlyInterviews", "getTitles"]]
           },
           {
-            "at": "say6",
-            "caption": "The data ingestion layer normalizes relational records into flat maps.",
+            "at": "say5",
+            "caption": "Guard top role fallback so zero matches stay safe.",
             "values": {
-              "b1": {
-                "text": "Data Ingestion"
-              },
-              "b2": {
-                "text": "referential transparency"
-              },
-              "b3": {
-                "text": "structural sharing"
-              },
-              "b4": {
-                "text": "Milestone 1"
-              }
+              "board": { "out": 3 },
+              "onlyInterviews": { "var": "interviewJobs", "line": 15 },
+              "getTitles": { "var": "interviewTitles", "line": 16 },
+              "report": { "out": 2 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "onlyInterviews": "data", "getTitles": "ok", "report": "ok" },
+            "arrows": [["onlyInterviews", "getTitles"], ["getTitles", "report"]]
           },
           {
-            "at": "say7",
-            "caption": "The capstone architecture guarantees deterministic relational throughput.",
+            "at": "say8",
+            "caption": "Filter before mapping so objects retain status fields.",
             "values": {
-              "b1": {
-                "text": "Data Ingestion"
-              },
-              "b2": {
-                "text": "referential transparency"
-              },
-              "b3": {
-                "text": "structural sharing"
-              },
-              "b4": {
-                "text": "Milestone 1"
-              }
+              "board": { "text": "[]" },
+              "onlyInterviews": { "text": "onlyInterviews([])" },
+              "getTitles": { "text": "getTitles([])" },
+              "report": { "var": "report", "line": 33 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "board": "ok", "onlyInterviews": "ok", "getTitles": "ok", "report": "ok" },
+            "arrows": [["board", "onlyInterviews"], ["onlyInterviews", "getTitles"], ["getTitles", "report"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Milestone Capstone In-Memory Relational Engine Architecture",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Data Ingestion",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "referential transparency",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "structural sharing",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Milestone 1",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "End-to-End Job Tracker List Pipeline",
+        "nodes": [
+          { "id": "board", "label": "board", "tappable": true },
+          { "id": "onlyInterviews", "label": "onlyInterviews", "tappable": true },
+          { "id": "getTitles", "label": "getTitles", "tappable": true },
+          { "id": "report", "label": "report", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Enterprise memory stores require rigorous transactional architecture.",
+            "caption": "Start from master array holding all tracked job cards.",
             "values": {
-              "b1": {
-                "text": "Data Ingestion"
-              },
-              "b2": {
-                "text": "referential transparency"
-              },
-              "b3": {
-                "text": "structural sharing"
-              },
-              "b4": {
-                "text": "Milestone 1"
-              }
+              "board": "3 jobs: Dev, Tester, Designer",
+              "onlyInterviews": "Waiting",
+              "getTitles": "Waiting",
+              "report": "{}"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "onlyInterviews": "idle", "getTitles": "idle", "report": "idle" },
+            "arrows": [["board", "onlyInterviews"]]
           },
           {
             "at": "say4",
-            "caption": "Immutable state updates with structural sharing ensure clean telemetry.",
+            "caption": "Keep interview cards first while board keeps all entries.",
             "values": {
-              "b1": {
-                "text": "Data Ingestion"
-              },
-              "b2": {
-                "text": "referential transparency"
-              },
-              "b3": {
-                "text": "structural sharing"
-              },
-              "b4": {
-                "text": "Milestone 1"
-              }
+              "board": "Total tracked: 3 (intact)",
+              "onlyInterviews": "[Dev, Designer] (count: 2)",
+              "getTitles": "['Dev', 'Designer']",
+              "report": "Summing target salaries..."
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "onlyInterviews": "ok", "getTitles": "data", "report": "data" },
+            "arrows": [["board", "onlyInterviews"], ["onlyInterviews", "getTitles"]]
           },
           {
-            "at": "say6",
-            "caption": "The data ingestion layer normalizes relational records into flat maps.",
+            "at": "say5",
+            "caption": "Guard top role fallback so zero matches stay safe.",
             "values": {
-              "b1": {
-                "text": "Data Ingestion"
-              },
-              "b2": {
-                "text": "referential transparency"
-              },
-              "b3": {
-                "text": "structural sharing"
-              },
-              "b4": {
-                "text": "Milestone 1"
-              }
+              "board": "Qualifying pay total: 1150000",
+              "onlyInterviews": "Interviews: 2",
+              "getTitles": "['Dev', 'Designer']",
+              "report": "topTitle: 'Dev' (fallback 'None')"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "board": "data", "onlyInterviews": "data", "getTitles": "ok", "report": "ok" },
+            "arrows": [["onlyInterviews", "getTitles"], ["getTitles", "report"]]
           },
           {
-            "at": "say7",
-            "caption": "The capstone architecture guarantees deterministic relational throughput.",
+            "at": "say8",
+            "caption": "Filter before mapping so objects retain status fields.",
             "values": {
-              "b1": {
-                "text": "Data Ingestion"
-              },
-              "b2": {
-                "text": "referential transparency"
-              },
-              "b3": {
-                "text": "structural sharing"
-              },
-              "b4": {
-                "text": "Milestone 1"
-              }
+              "board": "Empty [] handled smoothly",
+              "onlyInterviews": "onlyInterviews([]) -> []",
+              "getTitles": "getTitles([]) -> []",
+              "report": "{ total: 3, interviewCount: 2, topTitle: 'Dev', targetPayTotal: 1150000 }"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "board": "ok", "onlyInterviews": "ok", "getTitles": "ok", "report": "ok" },
+            "arrows": [["board", "onlyInterviews"], ["onlyInterviews", "getTitles"], ["getTitles", "report"]]
           }
         ]
       }

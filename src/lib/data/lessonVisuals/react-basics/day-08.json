@@ -2,1389 +2,616 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 8,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Deconstructing JSX: Syntactic Sugar, AST Transpilation & React.createElement vs _jsx Runtime",
-      "codeHash": "4c3becd91385cb6f3cf19eeb05f0c87c159dca803fa2bd0f975948f149c4e8d2",
+      "partIndex": 0,
+      "partTitle": "What Is a React Component? PascalCase Functions That Return UI",
+      "codeHash": "c85bcd499184aed788621934751df96df14f8a6a60a2a4bfcf6342b58c7d46d5",
       "spec": {
         "template": "flow",
-        "title": "JSX Abstract Syntax Tree Parsing and Transpiler Lowering",
+        "title": "PascalCase React Component Input to UI Flow",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "JSX",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Abstract Syntax Tree",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "React.createElement",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "New JSX Transform",
-            "tappable": false
-          }
+          { "id": "props", "label": "props", "tappable": true },
+          { "id": "Greeting", "label": "Greeting", "tappable": true },
+          { "id": "renderGreeting", "label": "renderGreeting", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Developers author declarative syntax inside frontend code.",
-            "values": {
-              "n1": {
-                "text": "JSX"
-              },
-              "n2": {
-                "text": "Abstract Syntax Tree"
-              },
-              "n3": {
-                "text": "React.createElement"
-              },
-              "n4": {
-                "text": "New JSX Transform"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Legacy compilers lower syntax to element creation calls.",
+            "caption": "Pass input props cleanly into a JavaScript UI component.",
             "values": {
-              "n1": {
-                "text": "JSX"
-              },
-              "n2": {
-                "text": "Abstract Syntax Tree"
-              },
-              "n3": {
-                "text": "React.createElement"
-              },
-              "n4": {
-                "text": "New JSX Transform"
-              }
+              "props": { "text": "props" },
+              "Greeting": { "var": "Greeting", "line": 2 },
+              "renderGreeting": { "text": "" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Compilers parse source code into an abstract syntax tree.",
-            "values": {
-              "n1": {
-                "text": "JSX"
-              },
-              "n2": {
-                "text": "Abstract Syntax Tree"
-              },
-              "n3": {
-                "text": "React.createElement"
-              },
-              "n4": {
-                "text": "New JSX Transform"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "props": "data", "Greeting": "data", "renderGreeting": "idle" },
+            "arrows": [["props", "Greeting"]]
           },
           {
             "at": "say4",
-            "caption": "The modern runtime imports transform helpers automatically.",
+            "caption": "Capitalize custom component names while HTML tags stay lowercase.",
             "values": {
-              "n1": {
-                "text": "JSX"
-              },
-              "n2": {
-                "text": "Abstract Syntax Tree"
-              },
-              "n3": {
-                "text": "React.createElement"
-              },
-              "n4": {
-                "text": "New JSX Transform"
-              }
+              "props": { "text": "Greeting" },
+              "Greeting": { "out": 4 },
+              "renderGreeting": { "text": "" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "props": "ok", "Greeting": "ok", "renderGreeting": "idle" },
+            "arrows": [["props", "Greeting"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Trace Greeting producing clean headings for Asha and Ravi.",
+            "values": {
+              "props": { "text": "Asha" },
+              "Greeting": { "out": 1 },
+              "renderGreeting": { "out": 2 }
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "props": "data", "Greeting": "ok", "renderGreeting": "ok" },
+            "arrows": [["props", "Greeting"], ["Greeting", "renderGreeting"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Confirm Greeting output matches Priya heading with capital start.",
+            "values": {
+              "props": { "text": "Priya" },
+              "Greeting": { "out": 4 },
+              "renderGreeting": { "out": 3 }
+            },
+            "tones": { "props": "ok", "Greeting": "ok", "renderGreeting": "ok" },
+            "arrows": [["props", "Greeting"], ["Greeting", "renderGreeting"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "JSX Abstract Syntax Tree Parsing and Transpiler Lowering",
+        "title": "PascalCase React Component Input to UI Flow",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "JSX",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Abstract Syntax Tree",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "React.createElement",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "New JSX Transform",
-            "tappable": false
-          }
+          { "id": "props", "label": "props", "tappable": true },
+          { "id": "Greeting", "label": "Greeting", "tappable": true },
+          { "id": "renderGreeting", "label": "renderGreeting", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Developers author declarative syntax inside frontend code.",
-            "values": {
-              "n1": {
-                "text": "JSX"
-              },
-              "n2": {
-                "text": "Abstract Syntax Tree"
-              },
-              "n3": {
-                "text": "React.createElement"
-              },
-              "n4": {
-                "text": "New JSX Transform"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Legacy compilers lower syntax to element creation calls.",
+            "caption": "Pass input props cleanly into a JavaScript UI component.",
             "values": {
-              "n1": {
-                "text": "JSX"
-              },
-              "n2": {
-                "text": "Abstract Syntax Tree"
-              },
-              "n3": {
-                "text": "React.createElement"
-              },
-              "n4": {
-                "text": "New JSX Transform"
-              }
+              "props": "{ name: 'Asha' }",
+              "Greeting": "function Greeting({ name })",
+              "renderGreeting": "(waiting)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Compilers parse source code into an abstract syntax tree.",
-            "values": {
-              "n1": {
-                "text": "JSX"
-              },
-              "n2": {
-                "text": "Abstract Syntax Tree"
-              },
-              "n3": {
-                "text": "React.createElement"
-              },
-              "n4": {
-                "text": "New JSX Transform"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "props": "data", "Greeting": "data", "renderGreeting": "idle" },
+            "arrows": [["props", "Greeting"]]
           },
           {
             "at": "say4",
-            "caption": "The modern runtime imports transform helpers automatically.",
+            "caption": "Capitalize custom component names while HTML tags stay lowercase.",
             "values": {
-              "n1": {
-                "text": "JSX"
-              },
-              "n2": {
-                "text": "Abstract Syntax Tree"
-              },
-              "n3": {
-                "text": "React.createElement"
-              },
-              "n4": {
-                "text": "New JSX Transform"
-              }
+              "props": "<Greeting /> = component | <h1> = HTML",
+              "Greeting": "Is PascalCase valid? true",
+              "renderGreeting": "(returns JSX tag)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "props": "ok", "Greeting": "ok", "renderGreeting": "idle" },
+            "arrows": [["props", "Greeting"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Trace Greeting producing clean headings for Asha and Ravi.",
+            "values": {
+              "props": "'Asha' / 'Ravi'",
+              "Greeting": "First render: <h1>Hello, Asha</h1>",
+              "renderGreeting": "Second render: <h1>Hello, Ravi</h1>"
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "props": "data", "Greeting": "ok", "renderGreeting": "ok" },
+            "arrows": [["props", "Greeting"], ["Greeting", "renderGreeting"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Confirm Greeting output matches Priya heading with capital start.",
+            "values": {
+              "props": "{ name: 'Priya' }",
+              "Greeting": "Is PascalCase valid? true",
+              "renderGreeting": "Third render: <h1>Hello, Priya</h1>"
+            },
+            "tones": { "props": "ok", "Greeting": "ok", "renderGreeting": "ok" },
+            "arrows": [["props", "Greeting"], ["Greeting", "renderGreeting"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Anatomy of a React Element: Symbol($$typeof), Type Descriptors, Props Invariants & XSS Protection",
-      "codeHash": "073f31a761647f3ee5dcc76a3854f63f811946f28037ab2c0759b50bc090a673",
-      "spec": {
-        "template": "boxes",
-        "title": "Anatomy of a React Element and Security Tagging",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "React Element",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "props",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Symbol.for('react.element')",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Object.freeze()",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "A lightweight object descriptor stores element properties.",
-            "values": {
-              "b1": {
-                "text": "React Element"
-              },
-              "b2": {
-                "text": "props"
-              },
-              "b3": {
-                "text": "Symbol.for('react.element')"
-              },
-              "b4": {
-                "text": "Object.freeze()"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "The element tag identifies host or composite components.",
-            "values": {
-              "b1": {
-                "text": "React Element"
-              },
-              "b2": {
-                "text": "props"
-              },
-              "b3": {
-                "text": "Symbol.for('react.element')"
-              },
-              "b4": {
-                "text": "Object.freeze()"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say5",
-            "caption": "Unique symbol prevents server side injection attacks.",
-            "values": {
-              "b1": {
-                "text": "React Element"
-              },
-              "b2": {
-                "text": "props"
-              },
-              "b3": {
-                "text": "Symbol.for('react.element')"
-              },
-              "b4": {
-                "text": "Object.freeze()"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say7",
-            "caption": "Development environments freeze descriptors immutably.",
-            "values": {
-              "b1": {
-                "text": "React Element"
-              },
-              "b2": {
-                "text": "props"
-              },
-              "b3": {
-                "text": "Symbol.for('react.element')"
-              },
-              "b4": {
-                "text": "Object.freeze()"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
-          }
-        ]
-      },
-      "filled": {
-        "template": "boxes",
-        "title": "Anatomy of a React Element and Security Tagging",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "React Element",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "props",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Symbol.for('react.element')",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Object.freeze()",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "A lightweight object descriptor stores element properties.",
-            "values": {
-              "b1": {
-                "text": "React Element"
-              },
-              "b2": {
-                "text": "props"
-              },
-              "b3": {
-                "text": "Symbol.for('react.element')"
-              },
-              "b4": {
-                "text": "Object.freeze()"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "The element tag identifies host or composite components.",
-            "values": {
-              "b1": {
-                "text": "React Element"
-              },
-              "b2": {
-                "text": "props"
-              },
-              "b3": {
-                "text": "Symbol.for('react.element')"
-              },
-              "b4": {
-                "text": "Object.freeze()"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say5",
-            "caption": "Unique symbol prevents server side injection attacks.",
-            "values": {
-              "b1": {
-                "text": "React Element"
-              },
-              "b2": {
-                "text": "props"
-              },
-              "b3": {
-                "text": "Symbol.for('react.element')"
-              },
-              "b4": {
-                "text": "Object.freeze()"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say7",
-            "caption": "Development environments freeze descriptors immutably.",
-            "values": {
-              "b1": {
-                "text": "React Element"
-              },
-              "b2": {
-                "text": "props"
-              },
-              "b3": {
-                "text": "Symbol.for('react.element')"
-              },
-              "b4": {
-                "text": "Object.freeze()"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "The Virtual DOM Hypothesis: In-Memory Representation, Declarative Trees & The Cost of Direct DOM Mutation",
-      "codeHash": "04791561e558ec8e031534ee20ac9670d4a76d34d54fc936ee6bf1e95374893d",
+      "partIndex": 1,
+      "partTitle": "Writing JSX: HTML-Style Tags Inside JavaScript & Curly Brace Expressions { }",
+      "codeHash": "bbb2a2d4d0655e3c7c14a8cef4e522fd2f892dcfa7367706dbba317f0b4f091c",
       "spec": {
         "template": "compare",
-        "title": "Virtual DOM In Memory Diffing vs Direct Mutation",
-        "rows": [
-          {
-            "id": "r1",
-            "label": "Virtual DOM",
-            "tappable": false
-          },
-          {
-            "id": "r2",
-            "label": "Reconciliation",
-            "tappable": false
-          },
-          {
-            "id": "r3",
-            "label": "Double-Buffering",
-            "tappable": false
-          },
-          {
-            "id": "r4",
-            "label": "JavaScript",
-            "tappable": false
-          }
-        ],
+        "title": "Valid JSX Expressions vs Escaped Quoted Strings",
+        "leftLabel": "Broken Quoted String or $",
+        "rightLabel": "Valid JSX {expression}",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Virtual trees maintain lightweight memory representations.",
-            "values": {
-              "r1": {
-                "text": "Virtual DOM"
-              },
-              "r2": {
-                "text": "Reconciliation"
-              },
-              "r3": {
-                "text": "Double-Buffering"
-              },
-              "r4": {
-                "text": "JavaScript"
-              }
-            },
-            "tones": {
-              "r1": "data",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Direct browser manipulations cause expensive reflow cascades.",
-            "values": {
-              "r1": {
-                "text": "Virtual DOM"
-              },
-              "r2": {
-                "text": "Reconciliation"
-              },
-              "r3": {
-                "text": "Double-Buffering"
-              },
-              "r4": {
-                "text": "JavaScript"
-              }
-            },
-            "tones": {
-              "r1": "data",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "data"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "In memory reconciliation calculates minimal required mutations.",
-            "values": {
-              "r1": {
-                "text": "Virtual DOM"
-              },
-              "r2": {
-                "text": "Reconciliation"
-              },
-              "r3": {
-                "text": "Double-Buffering"
-              },
-              "r4": {
-                "text": "JavaScript"
-              }
+            "caption": "Open curly braces inside JSX to evaluate live JavaScript.",
+            "left": {
+              "code": "<li>${title}</li>",
+              "result": { "text": "JSX" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "data",
-              "r2": "ok",
-              "r3": "idle",
-              "r4": "data"
+            "right": {
+              "code": "<li>{title} - {company}</li>",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Double buffering applies aggregated updates in single commits.",
-            "values": {
-              "r1": {
-                "text": "Virtual DOM"
-              },
-              "r2": {
-                "text": "Reconciliation"
-              },
-              "r3": {
-                "text": "Double-Buffering"
-              },
-              "r4": {
-                "text": "JavaScript"
-              }
+            "at": "say5",
+            "caption": "Verify spacing around dash stays accurate between title and company.",
+            "left": {
+              "code": "<li>{title}-{company}</li>",
+              "result": { "text": "Dev" },
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "r1": "ok",
-              "r2": "ok",
-              "r3": "ok",
-              "r4": "ok"
+            "right": {
+              "code": "<li>{title} - {company}</li>",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Avoid returning quoted markup strings that React must escape.",
+            "left": {
+              "code": "return `<li>${title} - ${company}</li>`;",
+              "result": { "out": 3 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "return <li>{title} - {company}</li>;",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Trace escapeTextLikeReact escaping string tags safely on screen.",
+            "left": {
+              "code": "brokenQuotedReturn({ title: 'Dev', company: 'TCS' })",
+              "result": { "out": 3 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "simulateJobItemJsx({ title: 'Dev', company: 'TCS' })",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Virtual DOM In Memory Diffing vs Direct Mutation",
-        "rows": [
-          {
-            "id": "r1",
-            "label": "Virtual DOM",
-            "tappable": false
-          },
-          {
-            "id": "r2",
-            "label": "Reconciliation",
-            "tappable": false
-          },
-          {
-            "id": "r3",
-            "label": "Double-Buffering",
-            "tappable": false
-          },
-          {
-            "id": "r4",
-            "label": "JavaScript",
-            "tappable": false
-          }
-        ],
+        "title": "Valid JSX Expressions vs Escaped Quoted Strings",
+        "leftLabel": "Broken Quoted String or $",
+        "rightLabel": "Valid JSX {expression}",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Virtual trees maintain lightweight memory representations.",
-            "values": {
-              "r1": {
-                "text": "Virtual DOM"
-              },
-              "r2": {
-                "text": "Reconciliation"
-              },
-              "r3": {
-                "text": "Double-Buffering"
-              },
-              "r4": {
-                "text": "JavaScript"
-              }
-            },
-            "tones": {
-              "r1": "data",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Direct browser manipulations cause expensive reflow cascades.",
-            "values": {
-              "r1": {
-                "text": "Virtual DOM"
-              },
-              "r2": {
-                "text": "Reconciliation"
-              },
-              "r3": {
-                "text": "Double-Buffering"
-              },
-              "r4": {
-                "text": "JavaScript"
-              }
-            },
-            "tones": {
-              "r1": "data",
-              "r2": "idle",
-              "r3": "idle",
-              "r4": "data"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "In memory reconciliation calculates minimal required mutations.",
-            "values": {
-              "r1": {
-                "text": "Virtual DOM"
-              },
-              "r2": {
-                "text": "Reconciliation"
-              },
-              "r3": {
-                "text": "Double-Buffering"
-              },
-              "r4": {
-                "text": "JavaScript"
-              }
+            "caption": "Open curly braces inside JSX to evaluate live JavaScript.",
+            "left": {
+              "code": "<li>${title}</li>",
+              "result": "Prints literal '$' before name in JSX!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "r1": "data",
-              "r2": "ok",
-              "r3": "idle",
-              "r4": "data"
+            "right": {
+              "code": "<li>{title} - {company}</li>",
+              "result": "JSX list item 1: <li>Dev - TCS</li>",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Double buffering applies aggregated updates in single commits.",
-            "values": {
-              "r1": {
-                "text": "Virtual DOM"
-              },
-              "r2": {
-                "text": "Reconciliation"
-              },
-              "r3": {
-                "text": "Double-Buffering"
-              },
-              "r4": {
-                "text": "JavaScript"
-              }
+            "at": "say5",
+            "caption": "Verify spacing around dash stays accurate between title and company.",
+            "left": {
+              "code": "<li>{title}-{company}</li>",
+              "result": "Missing spaces ('Dev-TCS') fails test",
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "r1": "ok",
-              "r2": "ok",
-              "r3": "ok",
-              "r4": "ok"
+            "right": {
+              "code": "<li>{title} - {company}</li>",
+              "result": "JSX list item 2: <li>Designer - Wipro</li>",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Avoid returning quoted markup strings that React must escape.",
+            "left": {
+              "code": "return `<li>${title} - ${company}</li>`;",
+              "result": "Quoted string trap: &lt;li&gt;Dev - TCS&lt;/li&gt;",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "return <li>{title} - {company}</li>;",
+              "result": "JSX list item 1: <li>Dev - TCS</li>",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Trace escapeTextLikeReact escaping string tags safely on screen.",
+            "left": {
+              "code": "brokenQuotedReturn({ title: 'Dev', company: 'TCS' })",
+              "result": "Quoted string trap: &lt;li&gt;Dev - TCS&lt;/li&gt;",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "simulateJobItemJsx({ title: 'Dev', company: 'TCS' })",
+              "result": "JSX list item 1: <li>Dev - TCS</li>",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Component Function Invariants: Pure Functions, Deterministic Tree Derivation & The Render Phase",
-      "codeHash": "848f7030a903cfdffb6f8c1f52cd5c936d273191a044168af87390258207cd03",
+      "partIndex": 2,
+      "partTitle": "Three Golden JSX Rules: One Root Tag, Closed Tags, and className",
+      "codeHash": "53210dab500906d1ee60d27c72ca6538867554920da0c3d6facf596d3e6f4aed",
       "spec": {
-        "template": "flow",
-        "title": "Pure Component Function Pipeline and Render Phase Isolation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Function Components",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Pure Function",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Render Phase",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "React.StrictMode",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "JSX className Mapping and Zero Render Guard",
+        "boxes": [
+          { "id": "formatAttrName", "label": "formatAttrName", "tappable": true },
+          { "id": "renderSlot", "label": "renderSlot", "tappable": true },
+          { "id": "jobCount", "label": "jobCount", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Components serve as primary building blocks of interfaces.",
+            "at": "say4",
+            "caption": "Convert reserved class attribute cleanly into JSX className.",
             "values": {
-              "n1": {
-                "text": "Function Components"
-              },
-              "n2": {
-                "text": "Pure Function"
-              },
-              "n3": {
-                "text": "Render Phase"
-              },
-              "n4": {
-                "text": "React.StrictMode"
-              }
+              "formatAttrName": { "out": 1 },
+              "renderSlot": { "text": "" },
+              "jobCount": { "var": "jobCount", "line": 15 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "formatAttrName": "ok", "renderSlot": "idle", "jobCount": "data" }
           },
           {
-            "at": "say2",
-            "caption": "Pure functions produce deterministic output from given inputs.",
+            "at": "say5",
+            "caption": "Notice booleans and null cleanly render nothing inside braces.",
             "values": {
-              "n1": {
-                "text": "Function Components"
-              },
-              "n2": {
-                "text": "Pure Function"
-              },
-              "n3": {
-                "text": "Render Phase"
-              },
-              "n4": {
-                "text": "React.StrictMode"
-              }
+              "formatAttrName": { "out": 2 },
+              "renderSlot": { "out": 3 },
+              "jobCount": { "text": "false" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "formatAttrName": "data", "renderSlot": "ok", "jobCount": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "The render phase remains free from external side effects.",
+            "at": "say6",
+            "caption": "Prevent visible stray number when empty list triggers short-circuit.",
             "values": {
-              "n1": {
-                "text": "Function Components"
-              },
-              "n2": {
-                "text": "Pure Function"
-              },
-              "n3": {
-                "text": "Render Phase"
-              },
-              "n4": {
-                "text": "React.StrictMode"
-              }
+              "formatAttrName": { "text": "className" },
+              "renderSlot": { "out": 4 },
+              "jobCount": { "text": "0" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "formatAttrName": "data", "renderSlot": "error", "jobCount": "error" }
           },
           {
-            "at": "say7",
-            "caption": "Strict mode executes components twice to catch mutations.",
+            "at": "say9",
+            "caption": "Trace mapped htmlFor and jobCount boolean hiding visible string.",
             "values": {
-              "n1": {
-                "text": "Function Components"
-              },
-              "n2": {
-                "text": "Pure Function"
-              },
-              "n3": {
-                "text": "Render Phase"
-              },
-              "n4": {
-                "text": "React.StrictMode"
-              }
+              "formatAttrName": { "out": 1 },
+              "renderSlot": { "out": 5 },
+              "jobCount": { "var": "jobCount", "line": 15 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "formatAttrName": "ok", "renderSlot": "ok", "jobCount": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Pure Component Function Pipeline and Render Phase Isolation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Function Components",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Pure Function",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Render Phase",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "React.StrictMode",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "JSX className Mapping and Zero Render Guard",
+        "boxes": [
+          { "id": "formatAttrName", "label": "formatAttrName", "tappable": true },
+          { "id": "renderSlot", "label": "renderSlot", "tappable": true },
+          { "id": "jobCount", "label": "jobCount", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Components serve as primary building blocks of interfaces.",
+            "at": "say4",
+            "caption": "Convert reserved class attribute cleanly into JSX className.",
             "values": {
-              "n1": {
-                "text": "Function Components"
-              },
-              "n2": {
-                "text": "Pure Function"
-              },
-              "n3": {
-                "text": "Render Phase"
-              },
-              "n4": {
-                "text": "React.StrictMode"
-              }
+              "formatAttrName": "JSX CSS attribute: className",
+              "renderSlot": "(waiting)",
+              "jobCount": "0"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "formatAttrName": "ok", "renderSlot": "idle", "jobCount": "data" }
           },
           {
-            "at": "say2",
-            "caption": "Pure functions produce deterministic output from given inputs.",
+            "at": "say5",
+            "caption": "Notice booleans and null cleanly render nothing inside braces.",
             "values": {
-              "n1": {
-                "text": "Function Components"
-              },
-              "n2": {
-                "text": "Pure Function"
-              },
-              "n3": {
-                "text": "Render Phase"
-              },
-              "n4": {
-                "text": "React.StrictMode"
-              }
+              "formatAttrName": "JSX label attribute: htmlFor",
+              "renderSlot": "False renders: \"\" (renders nothing!)",
+              "jobCount": "false / null / undefined -> invisible"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "formatAttrName": "data", "renderSlot": "ok", "jobCount": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "The render phase remains free from external side effects.",
+            "at": "say6",
+            "caption": "Prevent visible stray number when empty list triggers short-circuit.",
             "values": {
-              "n1": {
-                "text": "Function Components"
-              },
-              "n2": {
-                "text": "Pure Function"
-              },
-              "n3": {
-                "text": "Render Phase"
-              },
-              "n4": {
-                "text": "React.StrictMode"
-              }
+              "formatAttrName": "Write jobs.length > 0 && ...",
+              "renderSlot": "Zero renders visibly: \"0\"",
+              "jobCount": "0 is visible text in JSX!"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "formatAttrName": "data", "renderSlot": "error", "jobCount": "error" }
           },
           {
-            "at": "say7",
-            "caption": "Strict mode executes components twice to catch mutations.",
+            "at": "say9",
+            "caption": "Trace mapped htmlFor and jobCount boolean hiding visible string.",
             "values": {
-              "n1": {
-                "text": "Function Components"
-              },
-              "n2": {
-                "text": "Pure Function"
-              },
-              "n3": {
-                "text": "Render Phase"
-              },
-              "n4": {
-                "text": "React.StrictMode"
-              }
+              "formatAttrName": "className & htmlFor active",
+              "renderSlot": "Boolean check hides zero: \"\"",
+              "jobCount": "Safe boolean guard passes cleanly"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "formatAttrName": "ok", "renderSlot": "ok", "jobCount": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Fragment Topologies & Child Normalization: Keyed Fragments, Flat Arrays & Sibling Linking",
-      "codeHash": "3991dfa63381fa94054119e23a4d1fce6a9f27bba3404670b5ca99bddeab4011",
+      "partIndex": 3,
+      "partTitle": "Destructuring Props Cleanly & Reading TypeScript Parameter Hints (: { ... })",
+      "codeHash": "971ca5af45184dbdcddec78b0e1808ff3bbd4c195c7ccf12ea19131093ea2769",
       "spec": {
         "template": "boxes",
-        "title": "Fragment Topologies and Sibling Pointer Architecture",
+        "title": "Read-Only Props Destructuring & Pure Component Check",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Fragment",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Keyed Fragments",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Child Normalization",
-            "tappable": false
-          }
+          { "id": "props", "label": "props", "tappable": true },
+          { "id": "JobItem", "label": "JobItem", "tappable": true },
+          { "id": "sampleProps", "label": "sampleProps", "tappable": true },
+          { "id": "firstPass", "label": "firstPass", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Fragment containers group adjacent sibling elements cleanly.",
+            "at": "say2",
+            "caption": "Destructure keys cleanly at function header without repeating props.",
             "values": {
-              "b1": {
-                "text": "Fragment"
-              },
-              "b2": {
-                "text": "Keyed Fragments"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "Child Normalization"
-              }
+              "props": { "var": "sampleProps", "line": 8 },
+              "JobItem": { "var": "JobItem", "line": 2 },
+              "sampleProps": { "text": "" },
+              "firstPass": { "out": 1 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Dynamic collections require explicit keyed fragment wrappers.",
-            "values": {
-              "b1": {
-                "text": "Fragment"
-              },
-              "b2": {
-                "text": "Keyed Fragments"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "Child Normalization"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "props": "data", "JobItem": "ok", "sampleProps": "idle", "firstPass": "ok" }
           },
           {
             "at": "say4",
-            "caption": "Fiber nodes maintain continuous singly linked sibling chains.",
+            "caption": "Separate JavaScript destructuring cleanly from editor string type hint.",
             "values": {
-              "b1": {
-                "text": "Fragment"
-              },
-              "b2": {
-                "text": "Keyed Fragments"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "Child Normalization"
-              }
+              "props": { "text": "props" },
+              "JobItem": { "text": "JobItem" },
+              "sampleProps": { "text": "string" },
+              "firstPass": { "out": 1 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tones": { "props": "data", "JobItem": "data", "sampleProps": "ok", "firstPass": "data" }
           },
           {
-            "at": "say5",
-            "caption": "Child normalizers flatten arrays and discard inert primitives.",
+            "at": "say6",
+            "caption": "Keep incoming props untouched so repeated renders stay pure.",
             "values": {
-              "b1": {
-                "text": "Fragment"
-              },
-              "b2": {
-                "text": "Keyed Fragments"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "Child Normalization"
-              }
+              "props": { "var": "sampleProps", "line": 8 },
+              "JobItem": { "text": "JobItem" },
+              "sampleProps": { "out": 3 },
+              "firstPass": { "text": "" }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "props": "data", "JobItem": "data", "sampleProps": "ok", "firstPass": "idle" }
+          },
+          {
+            "at": "say10",
+            "caption": "Confirm frozen props produce identical deterministic output strings.",
+            "values": {
+              "props": { "var": "sampleProps", "line": 8 },
+              "JobItem": { "var": "secondPass", "line": 12 },
+              "sampleProps": { "out": 3 },
+              "firstPass": { "out": 2 }
+            },
+            "tones": { "props": "ok", "JobItem": "ok", "sampleProps": "ok", "firstPass": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Fragment Topologies and Sibling Pointer Architecture",
+        "title": "Read-Only Props Destructuring & Pure Component Check",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Fragment",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Keyed Fragments",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Child Normalization",
-            "tappable": false
-          }
+          { "id": "props", "label": "props", "tappable": true },
+          { "id": "JobItem", "label": "JobItem", "tappable": true },
+          { "id": "sampleProps", "label": "sampleProps", "tappable": true },
+          { "id": "firstPass", "label": "firstPass", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Fragment containers group adjacent sibling elements cleanly.",
+            "at": "say2",
+            "caption": "Destructure keys cleanly at function header without repeating props.",
             "values": {
-              "b1": {
-                "text": "Fragment"
-              },
-              "b2": {
-                "text": "Keyed Fragments"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "Child Normalization"
-              }
+              "props": "{ title: 'Dev', company: 'TCS' }",
+              "JobItem": "Unpacks { title, company }",
+              "sampleProps": "(idle)",
+              "firstPass": "First output: <li>Dev - TCS</li>"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Dynamic collections require explicit keyed fragment wrappers.",
-            "values": {
-              "b1": {
-                "text": "Fragment"
-              },
-              "b2": {
-                "text": "Keyed Fragments"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "Child Normalization"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "props": "data", "JobItem": "ok", "sampleProps": "idle", "firstPass": "ok" }
           },
           {
             "at": "say4",
-            "caption": "Fiber nodes maintain continuous singly linked sibling chains.",
+            "caption": "Separate JavaScript destructuring cleanly from editor string type hint.",
             "values": {
-              "b1": {
-                "text": "Fragment"
-              },
-              "b2": {
-                "text": "Keyed Fragments"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "Child Normalization"
-              }
+              "props": "Left of ':' unpacks keys",
+              "JobItem": "({ title, company }: { title: string; company: string })",
+              "sampleProps": "Right of ':' expects string types",
+              "firstPass": "<li>Dev - TCS</li>"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tones": { "props": "data", "JobItem": "data", "sampleProps": "ok", "firstPass": "data" }
           },
           {
-            "at": "say5",
-            "caption": "Child normalizers flatten arrays and discard inert primitives.",
+            "at": "say6",
+            "caption": "Keep incoming props untouched so repeated renders stay pure.",
             "values": {
-              "b1": {
-                "text": "Fragment"
-              },
-              "b2": {
-                "text": "Keyed Fragments"
-              },
-              "b3": {
-                "text": "Fiber"
-              },
-              "b4": {
-                "text": "Child Normalization"
-              }
+              "props": "Read-only input snapshot",
+              "JobItem": "Never sets props.title = ...",
+              "sampleProps": "Props object untouched? true",
+              "firstPass": "(deterministic)"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "props": "data", "JobItem": "data", "sampleProps": "ok", "firstPass": "idle" }
+          },
+          {
+            "at": "say10",
+            "caption": "Confirm frozen props produce identical deterministic output strings.",
+            "values": {
+              "props": "Object.freeze({ title: 'Dev', company: 'TCS' })",
+              "JobItem": "<li>Dev - TCS</li> (pass 2)",
+              "sampleProps": "Props object untouched? true",
+              "firstPass": "Pure & deterministic? true"
+            },
+            "tones": { "props": "ok", "JobItem": "ok", "sampleProps": "ok", "firstPass": "ok" }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Grouping Siblings with Fragments <>...</> & Rendering Job Tracker Cards",
+      "codeHash": "afe565547593976db84fd32cae1928cdfc7db7af1336a1f55eb398bdeb39229b",
+      "spec": {
+        "template": "flow",
+        "title": "Zero-Wrapper Fragment Sibling Assembly",
+        "nodes": [
+          { "id": "renderFragment", "label": "renderFragment", "tappable": true },
+          { "id": "Greeting", "label": "Greeting", "tappable": true },
+          { "id": "JobItem", "label": "JobItem", "tappable": true },
+          { "id": "dashboardMarkup", "label": "dashboardMarkup", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Group sibling tags cleanly inside empty angle bracket Fragment.",
+            "values": {
+              "renderFragment": { "var": "renderFragment", "line": 2 },
+              "Greeting": { "text": "" },
+              "JobItem": { "text": "" },
+              "dashboardMarkup": { "text": "" }
+            },
+            "tones": { "renderFragment": "data", "Greeting": "idle", "JobItem": "idle", "dashboardMarkup": "idle" },
+            "arrows": [["renderFragment", "Greeting"]]
+          },
+          {
+            "at": "say3",
+            "caption": "Keep table layouts clean dropping children without wrapper containers.",
+            "values": {
+              "renderFragment": { "out": 1 },
+              "Greeting": { "out": 1 },
+              "JobItem": { "text": "" },
+              "dashboardMarkup": { "text": "" }
+            },
+            "tones": { "renderFragment": "ok", "Greeting": "data", "JobItem": "idle", "dashboardMarkup": "idle" },
+            "arrows": [["renderFragment", "Greeting"], ["Greeting", "JobItem"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Avoid broken outer tags so screen readers parse semantic lists.",
+            "values": {
+              "renderFragment": { "out": 1 },
+              "Greeting": { "var": "Greeting", "line": 7 },
+              "JobItem": { "var": "JobItem", "line": 11 },
+              "dashboardMarkup": { "out": 2 }
+            },
+            "tones": { "renderFragment": "ok", "Greeting": "ok", "JobItem": "ok", "dashboardMarkup": "data" },
+            "arrows": [["Greeting", "JobItem"], ["JobItem", "dashboardMarkup"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Verify zero wrapper tags appear inside joined markup output.",
+            "values": {
+              "renderFragment": { "out": 1 },
+              "Greeting": { "var": "Greeting", "line": 7 },
+              "JobItem": { "var": "JobItem", "line": 11 },
+              "dashboardMarkup": { "var": "dashboardMarkup", "line": 15 }
+            },
+            "tones": { "renderFragment": "ok", "Greeting": "ok", "JobItem": "ok", "dashboardMarkup": "ok" },
+            "arrows": [["renderFragment", "Greeting"], ["Greeting", "JobItem"], ["JobItem", "dashboardMarkup"]]
+          }
+        ]
+      },
+      "filled": {
+        "template": "flow",
+        "title": "Zero-Wrapper Fragment Sibling Assembly",
+        "nodes": [
+          { "id": "renderFragment", "label": "renderFragment", "tappable": true },
+          { "id": "Greeting", "label": "Greeting", "tappable": true },
+          { "id": "JobItem", "label": "JobItem", "tappable": true },
+          { "id": "dashboardMarkup", "label": "dashboardMarkup", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Group sibling tags cleanly inside empty angle bracket Fragment.",
+            "values": {
+              "renderFragment": "<> ... </> groups siblings smoothly",
+              "Greeting": "Waiting",
+              "JobItem": "Waiting",
+              "dashboardMarkup": "[]"
+            },
+            "tones": { "renderFragment": "data", "Greeting": "idle", "JobItem": "idle", "dashboardMarkup": "idle" },
+            "arrows": [["renderFragment", "Greeting"]]
+          },
+          {
+            "at": "say3",
+            "caption": "Keep table layouts clean dropping children without wrapper containers.",
+            "values": {
+              "renderFragment": "Wrapper div added? false",
+              "Greeting": "Valid semantic placement inside <ul>",
+              "JobItem": "Sibling <li> items",
+              "dashboardMarkup": "(assembling)"
+            },
+            "tones": { "renderFragment": "ok", "Greeting": "data", "JobItem": "idle", "dashboardMarkup": "idle" },
+            "arrows": [["renderFragment", "Greeting"], ["Greeting", "JobItem"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Avoid broken outer tags so screen readers parse semantic lists.",
+            "values": {
+              "renderFragment": "Wrapper div added? false",
+              "Greeting": "<h1>Hello, Asha</h1>",
+              "JobItem": "<li>Dev - TCS</li> + <li>PM - Google</li>",
+              "dashboardMarkup": "Full clean output: <h1>Hello, Asha</h1>..."
+            },
+            "tones": { "renderFragment": "ok", "Greeting": "ok", "JobItem": "ok", "dashboardMarkup": "data" },
+            "arrows": [["Greeting", "JobItem"], ["JobItem", "dashboardMarkup"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Verify zero wrapper tags appear inside joined markup output.",
+            "values": {
+              "renderFragment": "Wrapper div added? false",
+              "Greeting": "<h1>Hello, Asha</h1>",
+              "JobItem": "<li>Dev - TCS</li><li>PM - Google</li>",
+              "dashboardMarkup": "<h1>Hello, Asha</h1><li>Dev - TCS</li><li>PM - Google</li>"
+            },
+            "tones": { "renderFragment": "ok", "Greeting": "ok", "JobItem": "ok", "dashboardMarkup": "ok" },
+            "arrows": [["renderFragment", "Greeting"], ["Greeting", "JobItem"], ["JobItem", "dashboardMarkup"]]
           }
         ]
       }

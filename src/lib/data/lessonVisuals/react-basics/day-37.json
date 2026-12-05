@@ -2,1273 +2,466 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 37,
-  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
-  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "From Numeric Priorities to Bitmasks: The Limitations of Integer Priority Levels",
-      "codeHash": "0691df8160239138fcb8c879770b63ca0c7ef5800cd732d32329d5802e107bec",
+      "partIndex": 0,
+      "partTitle": "From Priority Numbers to 31-Bit Lane Bitmasks & Building hasLane()",
+      "codeHash": "a56e1e977de35260f1cf56828a6578adeab921162b1385d396c897867136c4f5",
       "spec": {
         "template": "boxes",
-        "title": "Bitmask Priority Architecture",
+        "title": "Lane Bitmask Operations: Merge, Test hasLane & Clear",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "SyncLane"
-          },
-          {
-            "id": "b2",
-            "label": "InputContinuousLane"
-          },
-          {
-            "id": "b3",
-            "label": "DefaultLane"
-          },
-          {
-            "id": "b4",
-            "label": "IdleLane"
-          }
+          { "id": "pendingLanes", "label": "pendingLanes", "tappable": true },
+          { "id": "targetLane", "label": "targetLane", "tappable": true },
+          { "id": "hasLane", "label": "hasLane", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Scheduler divides concurrent work into cooperative slices.",
+            "at": "say9",
+            "caption": "Merge independent lanes into pendingLanes using bitwise OR without loops.",
             "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "InputContinuousLane"
-              },
-              "b3": {
-                "text": "DefaultLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
+              "pendingLanes": { "out": 1 },
+              "targetLane": { "text": "CONTINUOUS_LANE" },
+              "hasLane": { "out": 2 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "pendingLanes": "ok", "targetLane": "data", "hasLane": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Scalar integers introduce severe garbage collection churn in hot loop.",
+            "at": "say11",
+            "caption": "Test lane membership cleanly against zero to get a boolean result.",
             "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "InputContinuousLane"
-              },
-              "b3": {
-                "text": "DefaultLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
+              "pendingLanes": { "out": 1 },
+              "targetLane": { "text": "SYNC_LANE" },
+              "hasLane": { "out": 3 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "pendingLanes": "data", "targetLane": "idle", "hasLane": "error" }
           },
           {
-            "at": "say3",
-            "caption": "Decoupled lanes represent independent features without blind merging.",
+            "at": "say15",
+            "caption": "Check multi-bit mask overlap accurately while keeping boolean return types.",
             "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "InputContinuousLane"
-              },
-              "b3": {
-                "text": "DefaultLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
+              "pendingLanes": { "text": "pendingLanes" },
+              "targetLane": { "text": "IDLE_LANE" },
+              "hasLane": { "out": 5 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "pendingLanes": "data", "targetLane": "idle", "hasLane": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Small integers stored directly on stack execute without heap overhead.",
+            "at": "say17",
+            "caption": "Clear only the finished lane bit while keeping remaining lanes intact.",
             "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "InputContinuousLane"
-              },
-              "b3": {
-                "text": "DefaultLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
+              "pendingLanes": { "out": 6 },
+              "targetLane": { "text": "DEFAULT_LANE" },
+              "hasLane": { "out": 4 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "pendingLanes": "ok", "targetLane": "ok", "hasLane": "idle" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Bitmask Priority Architecture",
+        "title": "Lane Bitmask Operations: Merge, Test hasLane & Clear",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "SyncLane"
-          },
-          {
-            "id": "b2",
-            "label": "InputContinuousLane"
-          },
-          {
-            "id": "b3",
-            "label": "DefaultLane"
-          },
-          {
-            "id": "b4",
-            "label": "IdleLane"
-          }
+          { "id": "pendingLanes", "label": "pendingLanes", "tappable": true },
+          { "id": "targetLane", "label": "targetLane", "tappable": true },
+          { "id": "hasLane", "label": "hasLane", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Scheduler divides concurrent work into cooperative slices.",
+            "at": "say9",
+            "caption": "Merge independent lanes into pendingLanes using bitwise OR without loops.",
             "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "InputContinuousLane"
-              },
-              "b3": {
-                "text": "DefaultLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
+              "pendingLanes": "merged mask -> 0b0110",
+              "targetLane": "CONTINUOUS_LANE (0b0010)",
+              "hasLane": "has Continuous (0b0010)? true"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "pendingLanes": "ok", "targetLane": "data", "hasLane": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Scalar integers introduce severe garbage collection churn in hot loop.",
+            "at": "say11",
+            "caption": "Test lane membership cleanly against zero to get a boolean result.",
             "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "InputContinuousLane"
-              },
-              "b3": {
-                "text": "DefaultLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
+              "pendingLanes": "merged mask -> 0b0110",
+              "targetLane": "SYNC_LANE (0b0001)",
+              "hasLane": "has Sync (0b0001)? false"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "pendingLanes": "data", "targetLane": "idle", "hasLane": "error" }
           },
           {
-            "at": "say3",
-            "caption": "Decoupled lanes represent independent features without blind merging.",
+            "at": "say15",
+            "caption": "Check multi-bit mask overlap accurately while keeping boolean return types.",
             "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "InputContinuousLane"
-              },
-              "b3": {
-                "text": "DefaultLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
+              "pendingLanes": "0b1010 & 0b1100",
+              "targetLane": "IDLE_LANE (0b1000)",
+              "hasLane": "overlap (0b1010 & 0b1100)? true"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "pendingLanes": "data", "targetLane": "idle", "hasLane": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Small integers stored directly on stack execute without heap overhead.",
+            "at": "say17",
+            "caption": "Clear only the finished lane bit while keeping remaining lanes intact.",
             "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "InputContinuousLane"
-              },
-              "b3": {
-                "text": "DefaultLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
+              "pendingLanes": "after clear Continuous -> 0b0100",
+              "targetLane": "DEFAULT_LANE (0b0100 still active)",
+              "hasLane": "has Idle (0b1000)? false"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "pendingLanes": "ok", "targetLane": "ok", "hasLane": "idle" }
           }
         ]
       }
     },
     {
-      "partTitle": "The 31 Lanes Taxonomy: Discrete, Continuous, Default, Transition & Idle Lanes",
-      "codeHash": "1fdcf5493e335c61ce80245cbee180a96af2a2c05c85425c5c9ed6ff690ca6b9",
+      "partIndex": 1,
+      "partTitle": "React's Priority Lane Tiers: Sync, Continuous, Default, Transition & Idle",
+      "codeHash": "376a16a20a1977d383e5f6d00c96121687432fe3ab406430bed6c1df7a11c0dc",
       "spec": {
         "template": "states",
-        "title": "Lane Taxonomy Classification",
+        "title": "React Priority Lane Hierarchy: Lower Bits Mean Higher Urgency",
         "states": [
-          {
-            "id": "s1",
-            "label": "SyncLane"
-          },
-          {
-            "id": "s2",
-            "label": "InputContinuousLane"
-          },
-          {
-            "id": "s3",
-            "label": "DefaultLane"
-          },
-          {
-            "id": "s4",
-            "label": "IdleLane"
-          }
+          { "id": "sync", "label": "SyncLane" },
+          { "id": "continuous", "label": "InputContinuousLane" },
+          { "id": "default", "label": "DefaultLane" },
+          { "id": "transition", "label": "TransitionLane" },
+          { "id": "idle", "label": "IdleLane" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Granular taxonomy groups bits into semantic priority categories.",
-            "values": {
-              "s1": {
-                "text": "SyncLane"
-              },
-              "s2": {
-                "text": "InputContinuousLane"
-              },
-              "s3": {
-                "text": "DefaultLane"
-              },
-              "s4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Discrete user typing and clicks demand immediate synchronous execution.",
-            "values": {
-              "s1": {
-                "text": "SyncLane"
-              },
-              "s2": {
-                "text": "InputContinuousLane"
-              },
-              "s3": {
-                "text": "DefaultLane"
-              },
-              "s4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Continuous scroll events coalesce intermediate frames under heavy load.",
-            "values": {
-              "s1": {
-                "text": "SyncLane"
-              },
-              "s2": {
-                "text": "InputContinuousLane"
-              },
-              "s3": {
-                "text": "DefaultLane"
-              },
-              "s4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "ok",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Standard state updates originate from fetch promises and event hooks.",
-            "values": {
-              "s1": {
-                "text": "SyncLane"
-              },
-              "s2": {
-                "text": "InputContinuousLane"
-              },
-              "s3": {
-                "text": "DefaultLane"
-              },
-              "s4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "idle"
-            }
+            "caption": "Assign discrete keystrokes and clicks to SyncLane at the lowest bit.",
+            "currentState": "sync",
+            "transition": { "from": "sync", "to": "sync", "label": { "out": 1 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say5",
+            "caption": "Route smooth scroll and drag streams into InputContinuousLane next.",
+            "currentState": "continuous",
+            "transition": { "from": "sync", "to": "continuous", "label": { "out": 2 } },
+            "tone": "data"
+          },
+          {
+            "at": "say7",
+            "caption": "Place interruptible heavy UI updates into dedicated TransitionLane slots.",
+            "currentState": "transition",
+            "transition": { "from": "default", "to": "transition", "label": { "out": 4 } },
+            "tone": "data"
+          },
+          {
+            "at": "say8",
+            "caption": "Defer low-priority background telemetry politely into IdleLane.",
+            "currentState": "idle",
+            "transition": { "from": "transition", "to": "idle", "label": { "out": 5 } },
+            "tone": "idle"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Lane Taxonomy Classification",
+        "title": "React Priority Lane Hierarchy: Lower Bits Mean Higher Urgency",
         "states": [
-          {
-            "id": "s1",
-            "label": "SyncLane"
-          },
-          {
-            "id": "s2",
-            "label": "InputContinuousLane"
-          },
-          {
-            "id": "s3",
-            "label": "DefaultLane"
-          },
-          {
-            "id": "s4",
-            "label": "IdleLane"
-          }
+          { "id": "sync", "label": "SyncLane" },
+          { "id": "continuous", "label": "InputContinuousLane" },
+          { "id": "default", "label": "DefaultLane" },
+          { "id": "transition", "label": "TransitionLane" },
+          { "id": "idle", "label": "IdleLane" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Granular taxonomy groups bits into semantic priority categories.",
-            "values": {
-              "s1": {
-                "text": "SyncLane"
-              },
-              "s2": {
-                "text": "InputContinuousLane"
-              },
-              "s3": {
-                "text": "DefaultLane"
-              },
-              "s4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Discrete user typing and clicks demand immediate synchronous execution.",
-            "values": {
-              "s1": {
-                "text": "SyncLane"
-              },
-              "s2": {
-                "text": "InputContinuousLane"
-              },
-              "s3": {
-                "text": "DefaultLane"
-              },
-              "s4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Continuous scroll events coalesce intermediate frames under heavy load.",
-            "values": {
-              "s1": {
-                "text": "SyncLane"
-              },
-              "s2": {
-                "text": "InputContinuousLane"
-              },
-              "s3": {
-                "text": "DefaultLane"
-              },
-              "s4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "ok",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Standard state updates originate from fetch promises and event hooks.",
-            "values": {
-              "s1": {
-                "text": "SyncLane"
-              },
-              "s2": {
-                "text": "InputContinuousLane"
-              },
-              "s3": {
-                "text": "DefaultLane"
-              },
-              "s4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "idle"
-            }
+            "caption": "Assign discrete keystrokes and clicks to SyncLane at the lowest bit.",
+            "currentState": "sync",
+            "transition": { "from": "sync", "to": "sync", "label": "bit 1 (0b0000001) -> SYNC (Urgent Click/Type)" },
+            "tone": "ok"
+          },
+          {
+            "at": "say5",
+            "caption": "Route smooth scroll and drag streams into InputContinuousLane next.",
+            "currentState": "continuous",
+            "transition": { "from": "sync", "to": "continuous", "label": "bit 2 (0b0000010) -> CONTINUOUS (Scroll/Drag)" },
+            "tone": "data"
+          },
+          {
+            "at": "say7",
+            "caption": "Place interruptible heavy UI updates into dedicated TransitionLane slots.",
+            "currentState": "transition",
+            "transition": { "from": "default", "to": "transition", "label": "bit 8 (0b0001000) -> TRANSITION (Interruptible)" },
+            "tone": "data"
+          },
+          {
+            "at": "say8",
+            "caption": "Defer low-priority background telemetry politely into IdleLane.",
+            "currentState": "idle",
+            "transition": { "from": "transition", "to": "idle", "label": "bit 64 (0b1000000) -> IDLE (Background)" },
+            "tone": "idle"
           }
         ]
       }
     },
     {
-      "partTitle": "Bitwise Math in the Reconciler: Least-Significant Bit Extraction (lanes & -lanes)",
-      "codeHash": "6c2e4184c002d8235f6cf06f3658072550a19b85b0749decdcf78d8187893e07",
+      "partIndex": 2,
+      "partTitle": "Two's Complement Magic (lanes & -lanes) & Building isolateHighestPriorityLane()",
+      "codeHash": "3220704317a32545de654a1a07148b809499d92afb46ede972203a194e3384ea",
       "spec": {
         "template": "flow",
-        "title": "Least Significant Bit Extraction",
+        "title": "Two's Complement Isolation: lanes -> isolateHighestPriorityLane -> order",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "pendingLanes"
-          },
-          {
-            "id": "n2",
-            "label": "getHighestPriorityLane"
-          },
-          {
-            "id": "n3",
-            "label": "activeRenderLane"
-          },
-          {
-            "id": "n4",
-            "label": "LaneA"
-          }
+          { "id": "lanes", "label": "lanes", "tappable": true },
+          { "id": "isolate", "label": "isolateHighestPriorityLane", "tappable": true },
+          { "id": "order", "label": "order", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Reconciler isolates single highest priority lane without running loops.",
-            "values": {
-              "n1": {
-                "text": "pendingLanes"
-              },
-              "n2": {
-                "text": "getHighestPriorityLane"
-              },
-              "n3": {
-                "text": "activeRenderLane"
-              },
-              "n4": {
-                "text": "LaneA"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "Two complement negation isolates lowest set bit in single instruction.",
-            "values": {
-              "n1": {
-                "text": "pendingLanes"
-              },
-              "n2": {
-                "text": "getHighestPriorityLane"
-              },
-              "n3": {
-                "text": "activeRenderLane"
-              },
-              "n4": {
-                "text": "LaneA"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
             "at": "say4",
-            "caption": "Bitwise union merges arriving updates while subtraction clears lanes.",
+            "caption": "Start with a pending bitmask holding multiple active lanes simultaneously.",
             "values": {
-              "n1": {
-                "text": "pendingLanes"
-              },
-              "n2": {
-                "text": "getHighestPriorityLane"
-              },
-              "n3": {
-                "text": "activeRenderLane"
-              },
-              "n4": {
-                "text": "LaneA"
-              }
+              "lanes": { "out": 1 },
+              "isolate": { "text": "isolateHighestPriorityLane" },
+              "order": { "text": "order" }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "lanes": "data", "isolate": "idle", "order": "idle" },
+            "arrows": [["lanes", "isolate"]]
           },
           {
-            "at": "say6",
-            "caption": "Digital logic preserves lowest bit while inversion resets trailing ones.",
+            "at": "say7",
+            "caption": "Compute bitwise AND with negated lanes to extract the rightmost bit.",
             "values": {
-              "n1": {
-                "text": "pendingLanes"
-              },
-              "n2": {
-                "text": "getHighestPriorityLane"
-              },
-              "n3": {
-                "text": "activeRenderLane"
-              },
-              "n4": {
-                "text": "LaneA"
-              }
+              "lanes": { "out": 2 },
+              "isolate": { "out": 5 },
+              "order": { "text": "order" }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "lanes": "ok", "isolate": "ok", "order": "idle" },
+            "arrows": [["lanes", "isolate"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Handle empty NoLanes cleanly by returning zero without extra branches.",
+            "values": {
+              "lanes": { "out": 4 },
+              "isolate": { "out": 6 },
+              "order": { "text": "order" }
             },
-            "arrows": [
-              [
-                "n1",
-                "n4"
-              ]
-            ]
+            "tones": { "lanes": "idle", "isolate": "ok", "order": "data" },
+            "arrows": [["isolate", "order"]]
+          },
+          {
+            "at": "say17",
+            "caption": "Drain every pending lane bit strictly in highest-to-lowest priority order.",
+            "values": {
+              "lanes": { "out": 3 },
+              "isolate": { "out": 5 },
+              "order": { "out": 7 }
+            },
+            "tones": { "lanes": "ok", "isolate": "ok", "order": "ok" },
+            "arrows": [["lanes", "isolate"], ["isolate", "order"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Least Significant Bit Extraction",
+        "title": "Two's Complement Isolation: lanes -> isolateHighestPriorityLane -> order",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "pendingLanes"
-          },
-          {
-            "id": "n2",
-            "label": "getHighestPriorityLane"
-          },
-          {
-            "id": "n3",
-            "label": "activeRenderLane"
-          },
-          {
-            "id": "n4",
-            "label": "LaneA"
-          }
+          { "id": "lanes", "label": "lanes", "tappable": true },
+          { "id": "isolate", "label": "isolateHighestPriorityLane", "tappable": true },
+          { "id": "order", "label": "order", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Reconciler isolates single highest priority lane without running loops.",
+            "at": "say4",
+            "caption": "Start with a pending bitmask holding multiple active lanes simultaneously.",
             "values": {
-              "n1": {
-                "text": "pendingLanes"
-              },
-              "n2": {
-                "text": "getHighestPriorityLane"
-              },
-              "n3": {
-                "text": "activeRenderLane"
-              },
-              "n4": {
-                "text": "LaneA"
-              }
+              "lanes": "mask=12 (0b1100) -> highest=4 (0b100)",
+              "isolate": "lanes & -lanes",
+              "order": "pending drain"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "lanes": "data", "isolate": "idle", "order": "idle" },
+            "arrows": [["lanes", "isolate"]]
           },
           {
-            "at": "say2",
-            "caption": "Two complement negation isolates lowest set bit in single instruction.",
+            "at": "say7",
+            "caption": "Compute bitwise AND with negated lanes to extract the rightmost bit.",
             "values": {
-              "n1": {
-                "text": "pendingLanes"
-              },
-              "n2": {
-                "text": "getHighestPriorityLane"
-              },
-              "n3": {
-                "text": "activeRenderLane"
-              },
-              "n4": {
-                "text": "LaneA"
-              }
+              "lanes": "mask=5 (0b101) -> highest=1 (0b1)",
+              "isolate": "mask=88 (0b1011000) -> highest=8 (0b1000)",
+              "order": "constant O(1) bit extraction"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "lanes": "ok", "isolate": "ok", "order": "idle" },
+            "arrows": [["lanes", "isolate"]]
           },
+          {
+            "at": "say14",
+            "caption": "Handle empty NoLanes cleanly by returning zero without extra branches.",
+            "values": {
+              "lanes": "mask=0 (0b0) -> highest=0 (0b0)",
+              "isolate": "mask=192 (0b11000000) -> highest=64 (0b1000000)",
+              "order": "graceful zero exit"
+            },
+            "tones": { "lanes": "idle", "isolate": "ok", "order": "data" },
+            "arrows": [["isolate", "order"]]
+          },
+          {
+            "at": "say17",
+            "caption": "Drain every pending lane bit strictly in highest-to-lowest priority order.",
+            "values": {
+              "lanes": "mask=16 (0b10000) -> highest=16 (0b10000)",
+              "isolate": "mask=88 (0b1011000) -> highest=8 (0b1000)",
+              "order": "drain order -> [4, 8, 32]"
+            },
+            "tones": { "lanes": "ok", "isolate": "ok", "order": "ok" },
+            "arrows": [["lanes", "isolate"], ["isolate", "order"]]
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 3,
+      "partTitle": "Preventing Priority Starvation: Deadlines & Synchronous Escalation",
+      "codeHash": "154d8046b277669d4ffe17cb94a2d661737c45575a19609736c243b712fc251c",
+      "spec": {
+        "template": "states",
+        "title": "Starvation Escalation Lifecycle: Pending -> Waiting -> Expired -> Cleared",
+        "states": [
+          { "id": "pending", "label": "pendingLanes" },
+          { "id": "waiting", "label": "deadlines" },
+          { "id": "expired", "label": "expiredLanes" },
+          { "id": "cleared", "label": "complete" }
+        ],
+        "steps": [
           {
             "at": "say4",
-            "caption": "Bitwise union merges arriving updates while subtraction clears lanes.",
-            "values": {
-              "n1": {
-                "text": "pendingLanes"
-              },
-              "n2": {
-                "text": "getHighestPriorityLane"
-              },
-              "n3": {
-                "text": "activeRenderLane"
-              },
-              "n4": {
-                "text": "LaneA"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "caption": "Assign an expiration deadline the first time each pending lane enqueues.",
+            "currentState": "pending",
+            "transition": { "from": "pending", "to": "waiting", "label": { "out": 1 } },
+            "tone": "data"
           },
           {
             "at": "say6",
-            "caption": "Digital logic preserves lowest bit while inversion resets trailing ones.",
-            "values": {
-              "n1": {
-                "text": "pendingLanes"
-              },
-              "n2": {
-                "text": "getHighestPriorityLane"
-              },
-              "n3": {
-                "text": "activeRenderLane"
-              },
-              "n4": {
-                "text": "LaneA"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Lane Starvation and Priority Escalation: Expiration Timestamps and Sync Promotion",
-      "codeHash": "56738d13fdd276664e23a52445f9ed52d5ef1a40e3fb0a4a6ad2cf2ca3284668",
-      "spec": {
-        "template": "states",
-        "title": "Priority Starvation Escalation",
-        "states": [
-          {
-            "id": "s1",
-            "label": "pendingLanes"
+            "caption": "Promote starved transition lanes into expiredLanes once deadlines pass.",
+            "currentState": "expired",
+            "transition": { "from": "waiting", "to": "expired", "label": { "out": 2 } },
+            "tone": "error"
           },
           {
-            "id": "s2",
-            "label": "expirationTimes"
+            "at": "say7",
+            "caption": "Preempt fresh continuous events immediately whenever expiredLanes is active.",
+            "currentState": "expired",
+            "transition": { "from": "expired", "to": "expired", "label": { "out": 2 } },
+            "tone": "ok"
           },
           {
-            "id": "s3",
-            "label": "expiredLanes"
-          },
-          {
-            "id": "s4",
-            "label": "ContinuousLane"
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Continuous user interactions introduce severe risks of priority starvation.",
-            "values": {
-              "s1": {
-                "text": "pendingLanes"
-              },
-              "s2": {
-                "text": "expirationTimes"
-              },
-              "s3": {
-                "text": "expiredLanes"
-              },
-              "s4": {
-                "text": "ContinuousLane"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Scheduler assigns expiration timestamps to calculate deadline windows.",
-            "values": {
-              "s1": {
-                "text": "pendingLanes"
-              },
-              "s2": {
-                "text": "expirationTimes"
-              },
-              "s3": {
-                "text": "expiredLanes"
-              },
-              "s4": {
-                "text": "ContinuousLane"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "ok",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Surpassed timestamps promote starved lanes into expired bitmasks.",
-            "values": {
-              "s1": {
-                "text": "pendingLanes"
-              },
-              "s2": {
-                "text": "expirationTimes"
-              },
-              "s3": {
-                "text": "expiredLanes"
-              },
-              "s4": {
-                "text": "ContinuousLane"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "ok",
-              "s3": "error",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Starved tasks escalate to synchronous execution without yielding.",
-            "values": {
-              "s1": {
-                "text": "pendingLanes"
-              },
-              "s2": {
-                "text": "expirationTimes"
-              },
-              "s3": {
-                "text": "expiredLanes"
-              },
-              "s4": {
-                "text": "ContinuousLane"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "at": "say8",
+            "caption": "Clear completed bits cleanly so the next continuous scroll resumes.",
+            "currentState": "cleared",
+            "transition": { "from": "expired", "to": "cleared", "label": { "out": 3 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Priority Starvation Escalation",
+        "title": "Starvation Escalation Lifecycle: Pending -> Waiting -> Expired -> Cleared",
         "states": [
-          {
-            "id": "s1",
-            "label": "pendingLanes"
-          },
-          {
-            "id": "s2",
-            "label": "expirationTimes"
-          },
-          {
-            "id": "s3",
-            "label": "expiredLanes"
-          },
-          {
-            "id": "s4",
-            "label": "ContinuousLane"
-          }
+          { "id": "pending", "label": "pendingLanes" },
+          { "id": "waiting", "label": "deadlines" },
+          { "id": "expired", "label": "expiredLanes" },
+          { "id": "cleared", "label": "complete" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Continuous user interactions introduce severe risks of priority starvation.",
-            "values": {
-              "s1": {
-                "text": "pendingLanes"
-              },
-              "s2": {
-                "text": "expirationTimes"
-              },
-              "s3": {
-                "text": "expiredLanes"
-              },
-              "s4": {
-                "text": "ContinuousLane"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Scheduler assigns expiration timestamps to calculate deadline windows.",
-            "values": {
-              "s1": {
-                "text": "pendingLanes"
-              },
-              "s2": {
-                "text": "expirationTimes"
-              },
-              "s3": {
-                "text": "expiredLanes"
-              },
-              "s4": {
-                "text": "ContinuousLane"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "ok",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Surpassed timestamps promote starved lanes into expired bitmasks.",
-            "values": {
-              "s1": {
-                "text": "pendingLanes"
-              },
-              "s2": {
-                "text": "expirationTimes"
-              },
-              "s3": {
-                "text": "expiredLanes"
-              },
-              "s4": {
-                "text": "ContinuousLane"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "ok",
-              "s3": "error",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Starved tasks escalate to synchronous execution without yielding.",
-            "values": {
-              "s1": {
-                "text": "pendingLanes"
-              },
-              "s2": {
-                "text": "expirationTimes"
-              },
-              "s3": {
-                "text": "expiredLanes"
-              },
-              "s4": {
-                "text": "ContinuousLane"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "caption": "Assign an expiration deadline the first time each pending lane enqueues.",
+            "currentState": "pending",
+            "transition": { "from": "pending", "to": "waiting", "label": "t=400ms -> lane=2, escalated=false" },
+            "tone": "data"
+          },
+          {
+            "at": "say6",
+            "caption": "Promote starved transition lanes into expiredLanes once deadlines pass.",
+            "currentState": "expired",
+            "transition": { "from": "waiting", "to": "expired", "label": "t=1100ms -> lane=8, escalated=true" },
+            "tone": "error"
+          },
+          {
+            "at": "say7",
+            "caption": "Preempt fresh continuous events immediately whenever expiredLanes is active.",
+            "currentState": "expired",
+            "transition": { "from": "expired", "to": "expired", "label": "t=1100ms -> lane=8, escalated=true" },
+            "tone": "ok"
+          },
+          {
+            "at": "say8",
+            "caption": "Clear completed bits cleanly so the next continuous scroll resumes.",
+            "currentState": "cleared",
+            "transition": { "from": "expired", "to": "cleared", "label": "t=1100ms after Transition done -> next lane=2" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
-      "partTitle": "Building a Production 31-Bit Bitmask Lane Scheduler in Pure JavaScript",
-      "codeHash": "e758ad37826445e2200aa2a09a8807a543e5e1bdc6adf4ceff25666e5c3c3aa9",
+      "partIndex": 4,
+      "partTitle": "PinIT's End-to-End Bitmask Lane Scheduler",
+      "codeHash": "1f2bbc7b73ca6b05f66ed6b9ec8d362995d7e887bb93eb3db96af5c627a89a8d",
       "spec": {
-        "template": "boxes",
-        "title": "Lane Scheduler Work Loop",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "SyncLane"
-          },
-          {
-            "id": "b2",
-            "label": "DefaultLane"
-          },
-          {
-            "id": "b3",
-            "label": "TransitionLane"
-          },
-          {
-            "id": "b4",
-            "label": "IdleLane"
-          }
-        ],
+        "template": "compare",
+        "title": "Scalar Priority List vs. PinIT Bitmask Lane Scheduler",
+        "leftLabel": "Sorted Array Queue",
+        "rightLabel": "PinITLaneScheduler",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Scheduler synthesizes bitwise definitions into cohesive engine.",
-            "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "DefaultLane"
-              },
-              "b3": {
-                "text": "TransitionLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "at": "say7",
+            "caption": "Merge four PinIT jobs into one bitmask and verify Sync membership.",
+            "left": { "code": "tasks.push(...); tasks.sort(...)", "result": { "text": "IndexAnalytics" }, "tone": "error", "checks": ["Scans array linearly"] },
+            "right": { "code": "hasLane(pendingLanes, SYNC)", "result": { "out": 1 }, "tone": "ok", "checks": ["Instant O(1) check"] }
           },
           {
-            "at": "say2",
-            "caption": "Fiber root tracks pending updates and expired starvation lanes.",
-            "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "DefaultLane"
-              },
-              "b3": {
-                "text": "TransitionLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "at": "say8",
+            "caption": "Run EchoSearchKeystroke first by isolating the lowest Sync bit immediately.",
+            "left": { "code": "tasks.shift() after sort", "result": { "text": "Filter10kGrid" }, "tone": "error", "checks": ["Re-sorts tasks"] },
+            "right": { "code": "isolateHighestPriorityLane(0b11101)", "result": { "out": 2 }, "tone": "ok", "checks": ["Bitwise Sync first"] }
           },
           {
-            "at": "say3",
-            "caption": "Scheduler flushes highest priority lanes and clears active bits.",
-            "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "DefaultLane"
-              },
-              "b3": {
-                "text": "TransitionLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "at": "say10",
+            "caption": "Drain FetchJobDetails and Filter10kGrid next in exact bit priority order.",
+            "left": { "code": "Array splice per job", "result": { "text": "Filter10kGrid" }, "tone": "idle", "checks": ["Extra allocations"] },
+            "right": { "code": "scheduler.flushNext()", "result": { "out": 3 }, "tone": "ok", "checks": ["Strict lane order"] }
           },
           {
-            "at": "say4",
-            "caption": "Integer registers maintain bare metal speed without allocations.",
-            "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "DefaultLane"
-              },
-              "b3": {
-                "text": "TransitionLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "at": "say14",
+            "caption": "Clear the final IndexAnalytics bit idempotently until pendingLanes reaches zero.",
+            "left": { "code": "pendingLanes = pendingLanes - lane", "result": { "text": "pendingLanes" }, "tone": "idle", "checks": ["Unsafe subtraction"] },
+            "right": { "code": "pendingLanes & ~nextLane", "result": { "out": 5 }, "tone": "ok", "checks": ["Clean zero bitmask"] }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Lane Scheduler Work Loop",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "SyncLane"
-          },
-          {
-            "id": "b2",
-            "label": "DefaultLane"
-          },
-          {
-            "id": "b3",
-            "label": "TransitionLane"
-          },
-          {
-            "id": "b4",
-            "label": "IdleLane"
-          }
-        ],
+        "template": "compare",
+        "title": "Scalar Priority List vs. PinIT Bitmask Lane Scheduler",
+        "leftLabel": "Sorted Array Queue",
+        "rightLabel": "PinITLaneScheduler",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Scheduler synthesizes bitwise definitions into cohesive engine.",
-            "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "DefaultLane"
-              },
-              "b3": {
-                "text": "TransitionLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "at": "say7",
+            "caption": "Merge four PinIT jobs into one bitmask and verify Sync membership.",
+            "left": { "code": "tasks.push(...); tasks.sort(...)", "result": "O(n log n) queue scan", "tone": "error", "checks": ["Scans array linearly"] },
+            "right": { "code": "hasLane(pendingLanes, SYNC)", "result": "has Sync=true, has Continuous=false, mask=0b11101", "tone": "ok", "checks": ["Instant O(1) check"] }
           },
           {
-            "at": "say2",
-            "caption": "Fiber root tracks pending updates and expired starvation lanes.",
-            "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "DefaultLane"
-              },
-              "b3": {
-                "text": "TransitionLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "at": "say8",
+            "caption": "Run EchoSearchKeystroke first by isolating the lowest Sync bit immediately.",
+            "left": { "code": "tasks.shift() after sort", "result": "Allocates comparator closures", "tone": "error", "checks": ["Re-sorts tasks"] },
+            "right": { "code": "isolateHighestPriorityLane(0b11101)", "result": "run lane 1 -> EchoSearchKeystroke (left=0b11100)", "tone": "ok", "checks": ["Bitwise Sync first"] }
           },
           {
-            "at": "say3",
-            "caption": "Scheduler flushes highest priority lanes and clears active bits.",
-            "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "DefaultLane"
-              },
-              "b3": {
-                "text": "TransitionLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "at": "say10",
+            "caption": "Drain FetchJobDetails and Filter10kGrid next in exact bit priority order.",
+            "left": { "code": "Array splice per job", "result": "Shifts remaining items", "tone": "idle", "checks": ["Extra allocations"] },
+            "right": { "code": "scheduler.flushNext()", "result": "run lane 4 -> FetchJobDetails (left=0b11000)", "tone": "ok", "checks": ["Strict lane order"] }
           },
           {
-            "at": "say4",
-            "caption": "Integer registers maintain bare metal speed without allocations.",
-            "values": {
-              "b1": {
-                "text": "SyncLane"
-              },
-              "b2": {
-                "text": "DefaultLane"
-              },
-              "b3": {
-                "text": "TransitionLane"
-              },
-              "b4": {
-                "text": "IdleLane"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "at": "say14",
+            "caption": "Clear the final IndexAnalytics bit idempotently until pendingLanes reaches zero.",
+            "left": { "code": "pendingLanes = pendingLanes - lane", "result": "Borrows on double clear", "tone": "idle", "checks": ["Unsafe subtraction"] },
+            "right": { "code": "pendingLanes & ~nextLane", "result": "run lane 16 -> IndexAnalytics (left=0b00000)", "tone": "ok", "checks": ["Clean zero bitmask"] }
           }
         ]
       }

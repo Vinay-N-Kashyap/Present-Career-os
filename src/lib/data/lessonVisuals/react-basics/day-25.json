@@ -2,1305 +2,596 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 25,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Limitations of useState for Relational Domains: Tangled State, Impossible States & FSMs",
-      "codeHash": "ed64f89ef1175749b4b593c4e014b03b7172990cc3cb81789c1e84e41d62b660",
+      "partIndex": 0,
+      "partTitle": "Why Multiple useState Flags Break Down (and How One status Fixes It)",
+      "codeHash": "abb151ca62155e328e029b3fcf2c77286dc19c36c316da8786e6956f27055705",
       "spec": {
-        "template": "states",
-        "title": "Finite State Machine Query Transitions",
-        "states": [
-          {
-            "id": "s1",
-            "label": "Idle",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "Loading",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Success",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "Error",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Tangled Boolean Flags vs One Explicit status State String",
+        "leftLabel": "3 Independent Booleans",
+        "rightLabel": "One Explicit status + nextStatus()",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Initial state machine rests in idle query state.",
-            "values": {
-              "s1": {
-                "text": "Idle"
-              },
-              "s2": {
-                "text": "Loading"
-              },
-              "s3": {
-                "text": "Success"
-              },
-              "s4": {
-                "text": "Error"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Dispatching fetch moves machine to loading state.",
-            "values": {
-              "s1": {
-                "text": "Idle"
-              },
-              "s2": {
-                "text": "Loading"
-              },
-              "s3": {
-                "text": "Success"
-              },
-              "s4": {
-                "text": "Error"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Successful network response resolves to success state.",
-            "values": {
-              "s1": {
-                "text": "Idle"
-              },
-              "s2": {
-                "text": "Loading"
-              },
-              "s3": {
-                "text": "Success"
-              },
-              "s4": {
-                "text": "Error"
-              }
+            "caption": "Separate boolean flags can drift into impossible loading and error states.",
+            "left": {
+              "code": "isLoading: true && isError: true",
+              "result": { "text": "impossible" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "ok",
-              "s4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "status: 'loading' (only 1 stage)",
+              "result": { "text": "loading" },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Failed request transitions machine into error state.",
-            "values": {
-              "s1": {
-                "text": "Idle"
-              },
-              "s2": {
-                "text": "Loading"
-              },
-              "s3": {
-                "text": "Success"
-              },
-              "s4": {
-                "text": "Error"
-              }
+            "at": "say5",
+            "caption": "Replace tangled booleans with one status string holding a single stage.",
+            "left": {
+              "code": "8 combinations for 4 real UI stages",
+              "result": { "text": "booleans" },
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "error"
+            "right": {
+              "code": "type Status = 'idle'|'loading'|'success'|'error'",
+              "result": { "var": "nextStatus", "line": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Ignore stray reject events once a request already finished in success.",
+            "left": {
+              "code": "setIsError(true) overwrites finished UI",
+              "result": { "text": "stray" },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "nextStatus('success', 'REJECT')",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Trace valid fetch and resolve moves plus an ignored stray reject event.",
+            "left": {
+              "code": "nextStatus('idle', 'FETCH')",
+              "result": { "out": 1 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "nextStatus('loading', 'RESOLVE')",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Finite State Machine Query Transitions",
-        "states": [
-          {
-            "id": "s1",
-            "label": "Idle",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "Loading",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Success",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "Error",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Tangled Boolean Flags vs One Explicit status State String",
+        "leftLabel": "3 Independent Booleans",
+        "rightLabel": "One Explicit status + nextStatus()",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Initial state machine rests in idle query state.",
-            "values": {
-              "s1": {
-                "text": "Idle"
-              },
-              "s2": {
-                "text": "Loading"
-              },
-              "s3": {
-                "text": "Success"
-              },
-              "s4": {
-                "text": "Error"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Dispatching fetch moves machine to loading state.",
-            "values": {
-              "s1": {
-                "text": "Idle"
-              },
-              "s2": {
-                "text": "Loading"
-              },
-              "s3": {
-                "text": "Success"
-              },
-              "s4": {
-                "text": "Error"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Successful network response resolves to success state.",
-            "values": {
-              "s1": {
-                "text": "Idle"
-              },
-              "s2": {
-                "text": "Loading"
-              },
-              "s3": {
-                "text": "Success"
-              },
-              "s4": {
-                "text": "Error"
-              }
+            "caption": "Separate boolean flags can drift into impossible loading and error states.",
+            "left": {
+              "code": "isLoading: true && isError: true",
+              "result": "Spinner renders right on top of error banner!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "ok",
-              "s4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "status: 'loading' (only 1 stage)",
+              "result": "Impossible states cannot exist by design",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Failed request transitions machine into error state.",
-            "values": {
-              "s1": {
-                "text": "Idle"
-              },
-              "s2": {
-                "text": "Loading"
-              },
-              "s3": {
-                "text": "Success"
-              },
-              "s4": {
-                "text": "Error"
-              }
+            "at": "say5",
+            "caption": "Replace tangled booleans with one status string holding a single stage.",
+            "left": {
+              "code": "8 combinations for 4 real UI stages",
+              "result": "Forgetting 1 setFalse call corrupts UI",
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "error"
+            "right": {
+              "code": "type Status = 'idle'|'loading'|'success'|'error'",
+              "result": "Pure nextStatus(current, event) enforces legal moves",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Ignore stray reject events once a request already finished in success.",
+            "left": {
+              "code": "setIsError(true) overwrites finished UI",
+              "result": "Late error ruins already-loaded screen",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "nextStatus('success', 'REJECT')",
+              "result": "success + REJECT (ignored) -> success",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Trace valid fetch and resolve moves plus an ignored stray reject event.",
+            "left": {
+              "code": "nextStatus('idle', 'FETCH')",
+              "result": "idle + FETCH -> loading",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "nextStatus('loading', 'RESOLVE')",
+              "result": "loading + RESOLVE -> success",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "useReducer Internals & Reducer Purity: Action Contracts, Immutability & Lazy init",
-      "codeHash": "48cdf4b505a91af24cfca9b3c82ba0335107cb609cb4d5e337fb4dafda538c57",
+      "partIndex": 1,
+      "partTitle": "Meet useReducer: Pure Reducers, Actions & inventoryReducer(stock, action)",
+      "codeHash": "7c66d7aca4cc8022216dea852e9a5ba2c680c143c1fec0aad6f07d45b9788e64",
       "spec": {
-        "template": "boxes",
-        "title": "useReducer Internals & Reducer Purity",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "useReducer",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "dispatch",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "immutable",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "pure",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "useReducer Pipeline: dispatch(action) -> inventoryReducer(stock, action) -> nextStock",
+        "nodes": [
+          { "id": "stock", "label": "stock", "tappable": true },
+          { "id": "action", "label": "action", "tappable": true },
+          { "id": "inventoryReducer", "label": "inventoryReducer", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Hook useReducer manages complex transition domains.",
+            "at": "say2",
+            "caption": "Call useReducer to pair your current stock with a dispatch function.",
             "values": {
-              "b1": {
-                "text": "useReducer"
-              },
-              "b2": {
-                "text": "dispatch"
-              },
-              "b3": {
-                "text": "immutable"
-              },
-              "b4": {
-                "text": "pure"
-              }
+              "stock": { "text": "100" },
+              "action": { "text": "RESERVE" },
+              "inventoryReducer": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "stock": "data", "action": "data", "inventoryReducer": "ok" },
+            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
           },
+          {
+            "at": "say8",
+            "caption": "Use greater or equal so reserving the exact remaining stock reaches zero.",
+            "values": {
+              "stock": { "text": "30" },
+              "action": { "text": "quantity" },
+              "inventoryReducer": { "out": 2 }
+            },
+            "tones": { "stock": "ok", "action": "ok", "inventoryReducer": "ok" },
+            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Always return current stock unchanged when receiving an unknown action.",
+            "values": {
+              "stock": { "text": "40" },
+              "action": { "text": "UNKNOWN" },
+              "inventoryReducer": { "out": 5 }
+            },
+            "tones": { "stock": "data", "action": "error", "inventoryReducer": "ok" },
+            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+          },
+          {
+            "at": "say13",
+            "caption": "Trace reserve, exact boundary, over-reserve guard, restock, and unknown.",
+            "values": {
+              "stock": { "out": 3 },
+              "action": { "out": 4 },
+              "inventoryReducer": { "out": 5 }
+            },
+            "tones": { "stock": "error", "action": "ok", "inventoryReducer": "ok" },
+            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+          }
+        ]
+      },
+      "filled": {
+        "template": "flow",
+        "title": "useReducer Pipeline: dispatch(action) -> inventoryReducer(stock, action) -> nextStock",
+        "nodes": [
+          { "id": "stock", "label": "stock", "tappable": true },
+          { "id": "action", "label": "action", "tappable": true },
+          { "id": "inventoryReducer", "label": "inventoryReducer", "tappable": true }
+        ],
+        "steps": [
           {
             "at": "say2",
-            "caption": "Dispatch emits typed action objects into reducer queue.",
+            "caption": "Call useReducer to pair your current stock with a dispatch function.",
             "values": {
-              "b1": {
-                "text": "useReducer"
-              },
-              "b2": {
-                "text": "dispatch"
-              },
-              "b3": {
-                "text": "immutable"
-              },
-              "b4": {
-                "text": "pure"
-              }
+              "stock": "Scalar number: 100",
+              "action": "{ type: 'RESERVE', quantity: 30 }",
+              "inventoryReducer": "reserve 30 of 100 -> 70"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "stock": "data", "action": "data", "inventoryReducer": "ok" },
+            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
           },
+          {
+            "at": "say8",
+            "caption": "Use greater or equal so reserving the exact remaining stock reaches zero.",
+            "values": {
+              "stock": "stock = 30",
+              "action": "quantity = 30 (30 >= 30 is true!)",
+              "inventoryReducer": "exact boundary 30 of 30 -> 0"
+            },
+            "tones": { "stock": "ok", "action": "ok", "inventoryReducer": "ok" },
+            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Always return current stock unchanged when receiving an unknown action.",
+            "values": {
+              "stock": "stock = 40",
+              "action": "{ type: 'UNKNOWN', quantity: 5 }",
+              "inventoryReducer": "unknown action on 40 -> 40"
+            },
+            "tones": { "stock": "data", "action": "error", "inventoryReducer": "ok" },
+            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+          },
+          {
+            "at": "say13",
+            "caption": "Trace reserve, exact boundary, over-reserve guard, restock, and unknown.",
+            "values": {
+              "stock": "over-reserve 50 of 20 -> 20 (blocked!)",
+              "action": "restock 50 + 25 -> 75",
+              "inventoryReducer": "unknown action on 40 -> 40"
+            },
+            "tones": { "stock": "error", "action": "ok", "inventoryReducer": "ok" },
+            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 2,
+      "partTitle": "Object Reducers, Immutability & Building calculateDiscountedTotal()",
+      "codeHash": "ef5db27dee286d79b3d7a968e0338987ba9ab820fe0d5e4a4a8502e1920c53de",
+      "spec": {
+        "template": "boxes",
+        "title": "Derived Currency Math with calculateDiscountedTotal(items, discountRate)",
+        "boxes": [
+          { "id": "items", "label": "items", "tappable": true },
+          { "id": "discountRate", "label": "discountRate", "tappable": true },
+          { "id": "calculateDiscountedTotal", "label": "calculateDiscountedTotal", "tappable": true }
+        ],
+        "steps": [
           {
             "at": "say3",
-            "caption": "Pure reducer returns completely fresh immutable state.",
+            "caption": "Return a fresh spread copy instead of mutating state arrays in place.",
             "values": {
-              "b1": {
-                "text": "useReducer"
-              },
-              "b2": {
-                "text": "dispatch"
-              },
-              "b3": {
-                "text": "immutable"
-              },
-              "b4": {
-                "text": "pure"
-              }
+              "items": { "var": "bundle", "line": 7 },
+              "discountRate": { "text": "0.20" },
+              "calculateDiscountedTotal": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "items": "data", "discountRate": "data", "calculateDiscountedTotal": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Immutable state discipline eliminates side effect races.",
+            "at": "say6",
+            "caption": "Keep items and discountRate in state and derive totals cleanly on demand.",
             "values": {
-              "b1": {
-                "text": "useReducer"
-              },
-              "b2": {
-                "text": "dispatch"
-              },
-              "b3": {
-                "text": "immutable"
-              },
-              "b4": {
-                "text": "pure"
-              }
+              "items": { "var": "subtotal", "line": 2 },
+              "discountRate": { "text": "0.0" },
+              "calculateDiscountedTotal": { "out": 2 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "items": "ok", "discountRate": "data", "calculateDiscountedTotal": "ok" }
+          },
+          {
+            "at": "say12",
+            "caption": "Round currency with toFixed and wrap in Number to return a numeric value.",
+            "values": {
+              "items": { "var": "promo", "line": 8 },
+              "discountRate": { "text": "0.15" },
+              "calculateDiscountedTotal": { "out": 3 }
             },
-            "arrows": []
+            "tones": { "items": "data", "discountRate": "ok", "calculateDiscountedTotal": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Verify normal discounts, rounded decimal math, and empty cart totals.",
+            "values": {
+              "items": { "out": 1 },
+              "discountRate": { "out": 3 },
+              "calculateDiscountedTotal": { "out": 4 }
+            },
+            "tones": { "items": "ok", "discountRate": "ok", "calculateDiscountedTotal": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "useReducer Internals & Reducer Purity",
+        "title": "Derived Currency Math with calculateDiscountedTotal(items, discountRate)",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "useReducer",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "dispatch",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "immutable",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "pure",
-            "tappable": false
-          }
+          { "id": "items", "label": "items", "tappable": true },
+          { "id": "discountRate", "label": "discountRate", "tappable": true },
+          { "id": "calculateDiscountedTotal", "label": "calculateDiscountedTotal", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Hook useReducer manages complex transition domains.",
-            "values": {
-              "b1": {
-                "text": "useReducer"
-              },
-              "b2": {
-                "text": "dispatch"
-              },
-              "b3": {
-                "text": "immutable"
-              },
-              "b4": {
-                "text": "pure"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Dispatch emits typed action objects into reducer queue.",
-            "values": {
-              "b1": {
-                "text": "useReducer"
-              },
-              "b2": {
-                "text": "dispatch"
-              },
-              "b3": {
-                "text": "immutable"
-              },
-              "b4": {
-                "text": "pure"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Pure reducer returns completely fresh immutable state.",
+            "caption": "Return a fresh spread copy instead of mutating state arrays in place.",
             "values": {
-              "b1": {
-                "text": "useReducer"
-              },
-              "b2": {
-                "text": "dispatch"
-              },
-              "b3": {
-                "text": "immutable"
-              },
-              "b4": {
-                "text": "pure"
-              }
+              "items": "[{ price: 100, qty: 2 }, { price: 50, qty: 1 }] (subtotal 250)",
+              "discountRate": "0.20 (20% off)",
+              "calculateDiscountedTotal": "20% off 250 -> 200"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "items": "data", "discountRate": "data", "calculateDiscountedTotal": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Immutable state discipline eliminates side effect races.",
+            "at": "say6",
+            "caption": "Keep items and discountRate in state and derive totals cleanly on demand.",
             "values": {
-              "b1": {
-                "text": "useReducer"
-              },
-              "b2": {
-                "text": "dispatch"
-              },
-              "b3": {
-                "text": "immutable"
-              },
-              "b4": {
-                "text": "pure"
-              }
+              "items": "subtotal = items.reduce((acc, i) => acc + i.price * i.qty, 0)",
+              "discountRate": "0.0 (full price)",
+              "calculateDiscountedTotal": "0% off 250 -> 250"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "items": "ok", "discountRate": "data", "calculateDiscountedTotal": "ok" }
+          },
+          {
+            "at": "say12",
+            "caption": "Round currency with toFixed and wrap in Number to return a numeric value.",
+            "values": {
+              "items": "[{ sku: 'C', price: 19.99, qty: 3 }] (subtotal 59.97)",
+              "discountRate": "0.15 -> raw 50.9744999...",
+              "calculateDiscountedTotal": "15% off 59.97 -> 50.97 (Number!)"
             },
-            "arrows": []
+            "tones": { "items": "data", "discountRate": "ok", "calculateDiscountedTotal": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Verify normal discounts, rounded decimal math, and empty cart totals.",
+            "values": {
+              "items": "20% off 250 -> 200",
+              "discountRate": "15% off 59.97 -> 50.97",
+              "calculateDiscountedTotal": "empty cart -> 0"
+            },
+            "tones": { "items": "ok", "discountRate": "ok", "calculateDiscountedTotal": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "useReducer with Context API: The Scalable Enterprise Store Pattern",
-      "codeHash": "30f326e859e3d87ff261efd740c5809593639c5982588712c8b45d4b553f0745",
+      "partIndex": 3,
+      "partTitle": "Sharing useReducer Across Your App: Split State & Dispatch Contexts",
+      "codeHash": "83680b1c7a94863cea28486b2658574e41fd5e4ab3acaf4ca5eb75e035ab2e64",
       "spec": {
         "template": "flow",
-        "title": "Split Context Store & Dispatch Decoupling",
+        "title": "Split Context Store: CartProvider -> StateContext (Updates) + DispatchContext (Stable)",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "State",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Dispatch",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "consumer",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Provider",
-            "tappable": false
-          }
+          { "id": "CartProvider", "label": "CartProvider", "tappable": true },
+          { "id": "CartStateContext", "label": "CartStateContext", "tappable": true },
+          { "id": "CartDispatchContext", "label": "CartDispatchContext", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Enterprise patterns split volatile state from dispatch.",
-            "values": {
-              "n1": {
-                "text": "State"
-              },
-              "n2": {
-                "text": "Dispatch"
-              },
-              "n3": {
-                "text": "consumer"
-              },
-              "n4": {
-                "text": "Provider"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Stable dispatch reference guarantees zero button renders.",
-            "values": {
-              "n1": {
-                "text": "State"
-              },
-              "n2": {
-                "text": "Dispatch"
-              },
-              "n3": {
-                "text": "consumer"
-              },
-              "n4": {
-                "text": "Provider"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "State consumer components subscribe to state context.",
-            "values": {
-              "n1": {
-                "text": "State"
-              },
-              "n2": {
-                "text": "Dispatch"
-              },
-              "n3": {
-                "text": "consumer"
-              },
-              "n4": {
-                "text": "Provider"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Clean provider hierarchy eliminates redundant render work.",
+            "caption": "Putting state and dispatch in one Context re-renders buttons needlessly.",
             "values": {
-              "n1": {
-                "text": "State"
-              },
-              "n2": {
-                "text": "Dispatch"
-              },
-              "n3": {
-                "text": "consumer"
-              },
-              "n4": {
-                "text": "Provider"
-              }
+              "CartProvider": { "text": "state" },
+              "CartStateContext": { "text": "dispatch" },
+              "CartDispatchContext": { "text": "Object.is" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "CartProvider": "error", "CartStateContext": "error", "CartDispatchContext": "error" },
+            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+          },
+          {
+            "at": "say8",
+            "caption": "React guarantees useReducer dispatch keeps the exact same reference.",
+            "values": {
+              "CartProvider": { "var": "savedDispatch", "line": 21 },
+              "CartStateContext": { "out": 2 },
+              "CartDispatchContext": { "out": 1 }
             },
-            "arrows": []
+            "tones": { "CartProvider": "ok", "CartStateContext": "data", "CartDispatchContext": "ok" },
+            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+          },
+          {
+            "at": "say9",
+            "caption": "CartBadge updates while dispatch-only buttons skip wasted re-renders.",
+            "values": {
+              "CartProvider": { "out": 2 },
+              "CartStateContext": { "out": 3 },
+              "CartDispatchContext": { "out": 4 }
+            },
+            "tones": { "CartProvider": "ok", "CartStateContext": "data", "CartDispatchContext": "ok" },
+            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Confirm identical dispatch identity and zero extra button renders.",
+            "values": {
+              "CartProvider": { "out": 1 },
+              "CartStateContext": { "out": 3 },
+              "CartDispatchContext": { "out": 4 }
+            },
+            "tones": { "CartProvider": "ok", "CartStateContext": "ok", "CartDispatchContext": "ok" },
+            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Split Context Store & Dispatch Decoupling",
+        "title": "Split Context Store: CartProvider -> StateContext (Updates) + DispatchContext (Stable)",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "State",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Dispatch",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "consumer",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Provider",
-            "tappable": false
-          }
+          { "id": "CartProvider", "label": "CartProvider", "tappable": true },
+          { "id": "CartStateContext", "label": "CartStateContext", "tappable": true },
+          { "id": "CartDispatchContext", "label": "CartDispatchContext", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Enterprise patterns split volatile state from dispatch.",
-            "values": {
-              "n1": {
-                "text": "State"
-              },
-              "n2": {
-                "text": "Dispatch"
-              },
-              "n3": {
-                "text": "consumer"
-              },
-              "n4": {
-                "text": "Provider"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Stable dispatch reference guarantees zero button renders.",
-            "values": {
-              "n1": {
-                "text": "State"
-              },
-              "n2": {
-                "text": "Dispatch"
-              },
-              "n3": {
-                "text": "consumer"
-              },
-              "n4": {
-                "text": "Provider"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "State consumer components subscribe to state context.",
-            "values": {
-              "n1": {
-                "text": "State"
-              },
-              "n2": {
-                "text": "Dispatch"
-              },
-              "n3": {
-                "text": "consumer"
-              },
-              "n4": {
-                "text": "Provider"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Clean provider hierarchy eliminates redundant render work.",
+            "caption": "Putting state and dispatch in one Context re-renders buttons needlessly.",
             "values": {
-              "n1": {
-                "text": "State"
-              },
-              "n2": {
-                "text": "Dispatch"
-              },
-              "n3": {
-                "text": "consumer"
-              },
-              "n4": {
-                "text": "Provider"
-              }
+              "CartProvider": "Single value={{ state, dispatch }} allocates new object",
+              "CartStateContext": "Object.is returns false on every state update",
+              "CartDispatchContext": "Action buttons re-render unnecessarily!"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "CartProvider": "error", "CartStateContext": "error", "CartDispatchContext": "error" },
+            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+          },
+          {
+            "at": "say8",
+            "caption": "React guarantees useReducer dispatch keeps the exact same reference.",
+            "values": {
+              "CartProvider": "Splits state and dispatch into 2 Providers",
+              "CartStateContext": "state after 2 reserves: 80",
+              "CartDispatchContext": "dispatch ref identical: true"
             },
-            "arrows": []
+            "tones": { "CartProvider": "ok", "CartStateContext": "data", "CartDispatchContext": "ok" },
+            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+          },
+          {
+            "at": "say9",
+            "caption": "CartBadge updates while dispatch-only buttons skip wasted re-renders.",
+            "values": {
+              "CartProvider": "state after 2 reserves: 80",
+              "CartStateContext": "state badge renders: 2 (stays fresh!)",
+              "CartDispatchContext": "dispatch-only button renders: 0 (stays calm!)"
+            },
+            "tones": { "CartProvider": "ok", "CartStateContext": "data", "CartDispatchContext": "ok" },
+            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Confirm identical dispatch identity and zero extra button renders.",
+            "values": {
+              "CartProvider": "dispatch ref identical: true",
+              "CartStateContext": "state badge renders: 2",
+              "CartDispatchContext": "dispatch-only button renders: 0"
+            },
+            "tones": { "CartProvider": "ok", "CartStateContext": "ok", "CartDispatchContext": "ok" },
+            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Middleware Pipelines, Action Logging & Time-Travel Debugging Architecture",
-      "codeHash": "ddc415d4345ad90cff8ef2689d5219da98c7b759cb493afed22d78ee2a629747",
+      "partIndex": 4,
+      "partTitle": "Block 5 Capstone: Immutable PinIT Checkout Reducer & Rollback",
+      "codeHash": "cfb8ebd5f344e51287f4a65a6bc839e49ce376c11a8c22f33082fbec30e3240b",
       "spec": {
-        "template": "flow",
-        "title": "Middleware Pipelines & Telemetry Interception",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "action",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "middleware",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "reducer",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "telemetry",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Immutable Checkout Flow: ADD_ITEM -> CHECKOUT -> CANCEL_CHECKOUT Rollback",
+        "boxes": [
+          { "id": "initialState", "label": "initialState", "tappable": true },
+          { "id": "checkoutReducer", "label": "checkoutReducer", "tappable": true },
+          { "id": "s3", "label": "s3", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Components dispatch action objects into middleware chain.",
+            "at": "say9",
+            "caption": "Add items immutably with array spread when workshop seats remain.",
             "values": {
-              "n1": {
-                "text": "action"
-              },
-              "n2": {
-                "text": "middleware"
-              },
-              "n3": {
-                "text": "reducer"
-              },
-              "n4": {
-                "text": "telemetry"
-              }
+              "initialState": { "var": "initialState", "line": 19 },
+              "checkoutReducer": { "out": 1 },
+              "s3": { "text": "" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "initialState": "data", "checkoutReducer": "ok", "s3": "idle" }
           },
           {
-            "at": "say2",
-            "caption": "Pipeline executes telemetry logging and schema checks.",
+            "at": "say10",
+            "caption": "Transition cleanly from browsing into checked-out when order confirms.",
             "values": {
-              "n1": {
-                "text": "action"
-              },
-              "n2": {
-                "text": "middleware"
-              },
-              "n3": {
-                "text": "reducer"
-              },
-              "n4": {
-                "text": "telemetry"
-              }
+              "initialState": { "text": "browsing" },
+              "checkoutReducer": { "out": 2 },
+              "s3": { "text": "" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "initialState": "data", "checkoutReducer": "ok", "s3": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "Sanitized actions pass cleanly to the root reducer.",
+            "at": "say11",
+            "caption": "Roll back cancelled checkouts by restoring seats and clearing items.",
             "values": {
-              "n1": {
-                "text": "action"
-              },
-              "n2": {
-                "text": "middleware"
-              },
-              "n3": {
-                "text": "reducer"
-              },
-              "n4": {
-                "text": "telemetry"
-              }
+              "initialState": { "text": "seats" },
+              "checkoutReducer": { "out": 2 },
+              "s3": { "out": 3 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "initialState": "data", "checkoutReducer": "data", "s3": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Automated telemetry streams logs to remote dashboards.",
+            "at": "say14",
+            "caption": "Verify seats, totals, rollback status, and untouched initial state.",
             "values": {
-              "n1": {
-                "text": "action"
-              },
-              "n2": {
-                "text": "middleware"
-              },
-              "n3": {
-                "text": "reducer"
-              },
-              "n4": {
-                "text": "telemetry"
-              }
+              "initialState": { "out": 4 },
+              "checkoutReducer": { "out": 2 },
+              "s3": { "out": 3 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
+            "tones": { "initialState": "ok", "checkoutReducer": "ok", "s3": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Middleware Pipelines & Telemetry Interception",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "action",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "middleware",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "reducer",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "telemetry",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Immutable Checkout Flow: ADD_ITEM -> CHECKOUT -> CANCEL_CHECKOUT Rollback",
+        "boxes": [
+          { "id": "initialState", "label": "initialState", "tappable": true },
+          { "id": "checkoutReducer", "label": "checkoutReducer", "tappable": true },
+          { "id": "s3", "label": "s3", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Components dispatch action objects into middleware chain.",
+            "at": "say9",
+            "caption": "Add items immutably with array spread when workshop seats remain.",
             "values": {
-              "n1": {
-                "text": "action"
-              },
-              "n2": {
-                "text": "middleware"
-              },
-              "n3": {
-                "text": "reducer"
-              },
-              "n4": {
-                "text": "telemetry"
-              }
+              "initialState": "{ seats: 10, items: [], discountRate: 0.2 }",
+              "checkoutReducer": "after add: seats=9 total=160 status=browsing",
+              "s3": "(waiting for checkout / cancel)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "initialState": "data", "checkoutReducer": "ok", "s3": "idle" }
           },
           {
-            "at": "say2",
-            "caption": "Pipeline executes telemetry logging and schema checks.",
+            "at": "say10",
+            "caption": "Transition cleanly from browsing into checked-out when order confirms.",
             "values": {
-              "n1": {
-                "text": "action"
-              },
-              "n2": {
-                "text": "middleware"
-              },
-              "n3": {
-                "text": "reducer"
-              },
-              "n4": {
-                "text": "telemetry"
-              }
+              "initialState": "Original browsing state untouched",
+              "checkoutReducer": "after checkout: seats=9 total=160 status=checked-out",
+              "s3": "(order confirmed)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "initialState": "data", "checkoutReducer": "ok", "s3": "idle" }
           },
           {
-            "at": "say3",
-            "caption": "Sanitized actions pass cleanly to the root reducer.",
+            "at": "say11",
+            "caption": "Roll back cancelled checkouts by restoring seats and clearing items.",
             "values": {
-              "n1": {
-                "text": "action"
-              },
-              "n2": {
-                "text": "middleware"
-              },
-              "n3": {
-                "text": "reducer"
-              },
-              "n4": {
-                "text": "telemetry"
-              }
+              "initialState": "Seats restored cleanly (+1)",
+              "checkoutReducer": "after checkout: seats=9 total=160 status=checked-out",
+              "s3": "after cancel: seats=10 total=0 status=rolled-back"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "initialState": "data", "checkoutReducer": "data", "s3": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Automated telemetry streams logs to remote dashboards.",
+            "at": "say14",
+            "caption": "Verify seats, totals, rollback status, and untouched initial state.",
             "values": {
-              "n1": {
-                "text": "action"
-              },
-              "n2": {
-                "text": "middleware"
-              },
-              "n3": {
-                "text": "reducer"
-              },
-              "n4": {
-                "text": "telemetry"
-              }
+              "initialState": "initial state untouched: true",
+              "checkoutReducer": "after checkout: seats=9 total=160 status=checked-out",
+              "s3": "after cancel: seats=10 total=0 status=rolled-back"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Milestone 5 Capstone: Enterprise E-Commerce & Inventory State Engine",
-      "codeHash": "5ac505d22c382070781a557b0fe90aa37cb2b9143dc226b5d7933e85d2ca8505",
-      "spec": {
-        "template": "flow",
-        "title": "Milestone 5 Capstone: Commerce & Inventory Engine",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Cart",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "inventory",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "checkout",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "warehouse",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Engine tracks item quantities and applied discount codes.",
-            "values": {
-              "n1": {
-                "text": "Cart"
-              },
-              "n2": {
-                "text": "inventory"
-              },
-              "n3": {
-                "text": "checkout"
-              },
-              "n4": {
-                "text": "warehouse"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "State machine reserves inventory units across warehouse.",
-            "values": {
-              "n1": {
-                "text": "Cart"
-              },
-              "n2": {
-                "text": "inventory"
-              },
-              "n3": {
-                "text": "checkout"
-              },
-              "n4": {
-                "text": "warehouse"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Checkout pipeline coordinates payment gateway actions.",
-            "values": {
-              "n1": {
-                "text": "Cart"
-              },
-              "n2": {
-                "text": "inventory"
-              },
-              "n3": {
-                "text": "checkout"
-              },
-              "n4": {
-                "text": "warehouse"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Failed transactions trigger clean inventory rollback.",
-            "values": {
-              "n1": {
-                "text": "Cart"
-              },
-              "n2": {
-                "text": "inventory"
-              },
-              "n3": {
-                "text": "checkout"
-              },
-              "n4": {
-                "text": "warehouse"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
-            },
-            "arrows": []
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Milestone 5 Capstone: Commerce & Inventory Engine",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Cart",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "inventory",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "checkout",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "warehouse",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Engine tracks item quantities and applied discount codes.",
-            "values": {
-              "n1": {
-                "text": "Cart"
-              },
-              "n2": {
-                "text": "inventory"
-              },
-              "n3": {
-                "text": "checkout"
-              },
-              "n4": {
-                "text": "warehouse"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "State machine reserves inventory units across warehouse.",
-            "values": {
-              "n1": {
-                "text": "Cart"
-              },
-              "n2": {
-                "text": "inventory"
-              },
-              "n3": {
-                "text": "checkout"
-              },
-              "n4": {
-                "text": "warehouse"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Checkout pipeline coordinates payment gateway actions.",
-            "values": {
-              "n1": {
-                "text": "Cart"
-              },
-              "n2": {
-                "text": "inventory"
-              },
-              "n3": {
-                "text": "checkout"
-              },
-              "n4": {
-                "text": "warehouse"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Failed transactions trigger clean inventory rollback.",
-            "values": {
-              "n1": {
-                "text": "Cart"
-              },
-              "n2": {
-                "text": "inventory"
-              },
-              "n3": {
-                "text": "checkout"
-              },
-              "n4": {
-                "text": "warehouse"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
-            },
-            "arrows": []
+            "tones": { "initialState": "ok", "checkoutReducer": "ok", "s3": "ok" }
           }
         ]
       }

@@ -2,1305 +2,638 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 23,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "The Monolithic Bundle Crisis: Critical Rendering Path & Dynamic import() Specification",
-      "codeHash": "2f3b28b30abca8ae4754b47d199c264dd75334b6aa396ded65b7f1c753639f69",
+      "partIndex": 0,
+      "partTitle": "Why One Giant Bundle Slows First Load & Calculating calculateBundleReduction()",
+      "codeHash": "161f3a30985d95e59be8b389f2d15bef87c55dac32f71239e63d343e01e93f1a",
       "spec": {
-        "template": "flow",
-        "title": "Dynamic import() & Code Splitting Pipeline",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "monolithic",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "dynamic",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "chunk",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "asynchronous",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Monolithic main.js Bundle vs Code-Split Chunks",
+        "leftLabel": "One Monolithic Bundle (1,000 KB)",
+        "rightLabel": "Code-Split Chunks (300 KB Initial)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Monolithic client bundles delay initial application paint.",
-            "values": {
-              "n1": {
-                "text": "monolithic"
-              },
-              "n2": {
-                "text": "dynamic"
-              },
-              "n3": {
-                "text": "chunk"
-              },
-              "n4": {
-                "text": "asynchronous"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Dynamic import specification returns asynchronous promise.",
-            "values": {
-              "n1": {
-                "text": "monolithic"
-              },
-              "n2": {
-                "text": "dynamic"
-              },
-              "n3": {
-                "text": "chunk"
-              },
-              "n4": {
-                "text": "asynchronous"
-              }
+            "caption": "Bundlers pack every screen into one giant monolithic bundle by default.",
+            "left": {
+              "code": "main.js = Jobs + Charts + PDF",
+              "result": { "text": "monolithic" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Split Charts & PDF out of initial load",
+              "result": { "text": "bundle" },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say3",
-            "caption": "Bundlers extract modules into distinct chunk bundles.",
-            "values": {
-              "n1": {
-                "text": "monolithic"
-              },
-              "n2": {
-                "text": "dynamic"
-              },
-              "n3": {
-                "text": "chunk"
-              },
-              "n4": {
-                "text": "asynchronous"
-              }
+            "at": "say6",
+            "caption": "Code splitting breaks one bundle into smaller chunks loaded on demand.",
+            "left": {
+              "code": "Download 1,000 KB before seeing /jobs",
+              "result": { "text": "chunks" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "calculateBundleReduction(1000, 300)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Asynchronous loading optimizes network resource transfers.",
-            "values": {
-              "n1": {
-                "text": "monolithic"
-              },
-              "n2": {
-                "text": "dynamic"
-              },
-              "n3": {
-                "text": "chunk"
-              },
-              "n4": {
-                "text": "asynchronous"
-              }
+            "at": "say9",
+            "caption": "Guard zero monolithic size so division never produces broken math.",
+            "left": {
+              "code": "calculateBundleReduction(0, 100)",
+              "result": { "out": 4 },
+              "tone": "data",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "calculateBundleReduction(800, 800)",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Trace trustworthy percentages across splits and the zero-division guard.",
+            "left": {
+              "code": "calculateBundleReduction(1200, 400)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "calculateBundleReduction(1000, 300)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Dynamic import() & Code Splitting Pipeline",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "monolithic",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "dynamic",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "chunk",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "asynchronous",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Monolithic main.js Bundle vs Code-Split Chunks",
+        "leftLabel": "One Monolithic Bundle (1,000 KB)",
+        "rightLabel": "Code-Split Chunks (300 KB Initial)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Monolithic client bundles delay initial application paint.",
-            "values": {
-              "n1": {
-                "text": "monolithic"
-              },
-              "n2": {
-                "text": "dynamic"
-              },
-              "n3": {
-                "text": "chunk"
-              },
-              "n4": {
-                "text": "asynchronous"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Dynamic import specification returns asynchronous promise.",
-            "values": {
-              "n1": {
-                "text": "monolithic"
-              },
-              "n2": {
-                "text": "dynamic"
-              },
-              "n3": {
-                "text": "chunk"
-              },
-              "n4": {
-                "text": "asynchronous"
-              }
+            "caption": "Bundlers pack every screen into one giant monolithic bundle by default.",
+            "left": {
+              "code": "main.js = Jobs + Charts + PDF",
+              "result": "Visitors download unused screens upfront",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Split Charts & PDF out of initial load",
+              "result": "Only core landing code downloads first",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say3",
-            "caption": "Bundlers extract modules into distinct chunk bundles.",
-            "values": {
-              "n1": {
-                "text": "monolithic"
-              },
-              "n2": {
-                "text": "dynamic"
-              },
-              "n3": {
-                "text": "chunk"
-              },
-              "n4": {
-                "text": "asynchronous"
-              }
+            "at": "say6",
+            "caption": "Code splitting breaks one bundle into smaller chunks loaded on demand.",
+            "left": {
+              "code": "Download 1,000 KB before seeing /jobs",
+              "result": "Slow first paint on mobile connections",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "calculateBundleReduction(1000, 300)",
+              "result": "1000 -> 300 KB saves: 70%",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Asynchronous loading optimizes network resource transfers.",
-            "values": {
-              "n1": {
-                "text": "monolithic"
-              },
-              "n2": {
-                "text": "dynamic"
-              },
-              "n3": {
-                "text": "chunk"
-              },
-              "n4": {
-                "text": "asynchronous"
-              }
+            "at": "say9",
+            "caption": "Guard zero monolithic size so division never produces broken math.",
+            "left": {
+              "code": "calculateBundleReduction(0, 100)",
+              "result": "0 -> 100 KB safe guard: 0%",
+              "tone": "data",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "calculateBundleReduction(800, 800)",
+              "result": "800 -> 800 KB saves: 0%",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Trace trustworthy percentages across splits and the zero-division guard.",
+            "left": {
+              "code": "calculateBundleReduction(1200, 400)",
+              "result": "1200 -> 400 KB saves: 67%",
+              "tone": "ok",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "calculateBundleReduction(1000, 300)",
+              "result": "1000 -> 300 KB saves: 70%",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "React.lazy State Machine & Suspense Boundaries: Declarative Asynchronous Module Resolution",
-      "codeHash": "8e22458649194a28cb166ab1c9c005e825db3c3e273716311af07513e75f30c5",
-      "spec": {
-        "template": "states",
-        "title": "React.lazy State Machine & Suspense Resolution",
-        "states": [
-          {
-            "id": "s1",
-            "label": "Uninitialized",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "Pending",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Resolved",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "Rejected",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Component initiates in uninitialized wrapper state.",
-            "values": {
-              "s1": {
-                "text": "Uninitialized"
-              },
-              "s2": {
-                "text": "Pending"
-              },
-              "s3": {
-                "text": "Resolved"
-              },
-              "s4": {
-                "text": "Rejected"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Module request dispatches while pending promise resolves.",
-            "values": {
-              "s1": {
-                "text": "Uninitialized"
-              },
-              "s2": {
-                "text": "Pending"
-              },
-              "s3": {
-                "text": "Resolved"
-              },
-              "s4": {
-                "text": "Rejected"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Resolved component renders smoothly inside suspense tree.",
-            "values": {
-              "s1": {
-                "text": "Uninitialized"
-              },
-              "s2": {
-                "text": "Pending"
-              },
-              "s3": {
-                "text": "Resolved"
-              },
-              "s4": {
-                "text": "Rejected"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "ok",
-              "s4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Network failures transition state machine to rejected.",
-            "values": {
-              "s1": {
-                "text": "Uninitialized"
-              },
-              "s2": {
-                "text": "Pending"
-              },
-              "s3": {
-                "text": "Resolved"
-              },
-              "s4": {
-                "text": "Rejected"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "error"
-            },
-            "arrows": []
-          }
-        ]
-      },
-      "filled": {
-        "template": "states",
-        "title": "React.lazy State Machine & Suspense Resolution",
-        "states": [
-          {
-            "id": "s1",
-            "label": "Uninitialized",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "Pending",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Resolved",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "Rejected",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Component initiates in uninitialized wrapper state.",
-            "values": {
-              "s1": {
-                "text": "Uninitialized"
-              },
-              "s2": {
-                "text": "Pending"
-              },
-              "s3": {
-                "text": "Resolved"
-              },
-              "s4": {
-                "text": "Rejected"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Module request dispatches while pending promise resolves.",
-            "values": {
-              "s1": {
-                "text": "Uninitialized"
-              },
-              "s2": {
-                "text": "Pending"
-              },
-              "s3": {
-                "text": "Resolved"
-              },
-              "s4": {
-                "text": "Rejected"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Resolved component renders smoothly inside suspense tree.",
-            "values": {
-              "s1": {
-                "text": "Uninitialized"
-              },
-              "s2": {
-                "text": "Pending"
-              },
-              "s3": {
-                "text": "Resolved"
-              },
-              "s4": {
-                "text": "Rejected"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "ok",
-              "s4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Network failures transition state machine to rejected.",
-            "values": {
-              "s1": {
-                "text": "Uninitialized"
-              },
-              "s2": {
-                "text": "Pending"
-              },
-              "s3": {
-                "text": "Resolved"
-              },
-              "s4": {
-                "text": "Rejected"
-              }
-            },
-            "tones": {
-              "s1": "idle",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "error"
-            },
-            "arrows": []
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Route-Based Splitting & Predictive Prefetching: link rel=modulepreload & Viewport Intersection",
-      "codeHash": "2aa786a6d80dded903e5a5d3cfa88b7d9af26342adb0515f777657c43a1df22d",
+      "partIndex": 1,
+      "partTitle": "Downloading Code On Demand with Dynamic import()",
+      "codeHash": "0de65d94775eee6e3d5db0cd55095aec41eb242ab20fa36dcd4325ea9e3b1e86",
       "spec": {
         "template": "flow",
-        "title": "Route-Based Splitting & Predictive Prefetching",
+        "title": "Dynamic import() Lifecycle: Click -> Download Once -> Module Cache Hit",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "route",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "prefetch",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "network",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "navigation",
-            "tappable": false
-          }
+          { "id": "chunks", "label": "chunks", "tappable": true },
+          { "id": "createChunkLoader", "label": "createChunkLoader", "tappable": true },
+          { "id": "loader", "label": "loader", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Architects partition bundles along distinct route paths.",
-            "values": {
-              "n1": {
-                "text": "route"
-              },
-              "n2": {
-                "text": "prefetch"
-              },
-              "n3": {
-                "text": "network"
-              },
-              "n4": {
-                "text": "navigation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Predictive prefetch fetches modules before navigation.",
-            "values": {
-              "n1": {
-                "text": "route"
-              },
-              "n2": {
-                "text": "prefetch"
-              },
-              "n3": {
-                "text": "network"
-              },
-              "n4": {
-                "text": "navigation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Network heuristics initiate prefetching ahead of time.",
+            "caption": "Dynamic import downloads a heavy feature file only when users click it.",
             "values": {
-              "n1": {
-                "text": "route"
-              },
-              "n2": {
-                "text": "prefetch"
-              },
-              "n3": {
-                "text": "network"
-              },
-              "n4": {
-                "text": "navigation"
-              }
+              "chunks": { "text": "pdf-export" },
+              "createChunkLoader": { "var": "createChunkLoader", "line": 1 },
+              "loader": { "text": "" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "chunks": "data", "createChunkLoader": "data", "loader": "idle" },
+            "arrows": [["chunks", "createChunkLoader"]]
           },
           {
-            "at": "say4",
-            "caption": "Declarative hints eliminate latency during navigation.",
+            "at": "say6",
+            "caption": "Dynamic import returns a Promise resolving to the loaded module exports.",
             "values": {
-              "n1": {
-                "text": "route"
-              },
-              "n2": {
-                "text": "prefetch"
-              },
-              "n3": {
-                "text": "network"
-              },
-              "n4": {
-                "text": "navigation"
-              }
+              "chunks": { "text": "450" },
+              "createChunkLoader": { "var": "cache", "line": 2 },
+              "loader": { "out": 1 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "chunks": "data", "createChunkLoader": "ok", "loader": "ok" },
+            "arrows": [["chunks", "createChunkLoader"], ["createChunkLoader", "loader"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Module caches remember downloaded chunks so repeat clicks reuse instantly.",
+            "values": {
+              "chunks": { "text": "CACHED" },
+              "createChunkLoader": { "out": 2 },
+              "loader": { "out": 3 }
             },
-            "arrows": []
+            "tones": { "chunks": "ok", "createChunkLoader": "ok", "loader": "ok" },
+            "arrows": [["createChunkLoader", "loader"]]
+          },
+          {
+            "at": "say11",
+            "caption": "First export click downloads once while second click hits module cache.",
+            "values": {
+              "chunks": { "out": 1 },
+              "createChunkLoader": { "out": 2 },
+              "loader": { "out": 3 }
+            },
+            "tones": { "chunks": "data", "createChunkLoader": "ok", "loader": "ok" },
+            "arrows": [["chunks", "createChunkLoader"], ["createChunkLoader", "loader"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Route-Based Splitting & Predictive Prefetching",
+        "title": "Dynamic import() Lifecycle: Click -> Download Once -> Module Cache Hit",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "route",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "prefetch",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "network",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "navigation",
-            "tappable": false
-          }
+          { "id": "chunks", "label": "chunks", "tappable": true },
+          { "id": "createChunkLoader", "label": "createChunkLoader", "tappable": true },
+          { "id": "loader", "label": "loader", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Architects partition bundles along distinct route paths.",
-            "values": {
-              "n1": {
-                "text": "route"
-              },
-              "n2": {
-                "text": "prefetch"
-              },
-              "n3": {
-                "text": "network"
-              },
-              "n4": {
-                "text": "navigation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Predictive prefetch fetches modules before navigation.",
-            "values": {
-              "n1": {
-                "text": "route"
-              },
-              "n2": {
-                "text": "prefetch"
-              },
-              "n3": {
-                "text": "network"
-              },
-              "n4": {
-                "text": "navigation"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Network heuristics initiate prefetching ahead of time.",
+            "caption": "Dynamic import downloads a heavy feature file only when users click it.",
             "values": {
-              "n1": {
-                "text": "route"
-              },
-              "n2": {
-                "text": "prefetch"
-              },
-              "n3": {
-                "text": "network"
-              },
-              "n4": {
-                "text": "navigation"
-              }
+              "chunks": "{ 'pdf-export': 450 KB, 'charts': 320 KB }",
+              "createChunkLoader": "Separates chunks on server until needed",
+              "loader": "(0 KB downloaded before click)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "chunks": "data", "createChunkLoader": "data", "loader": "idle" },
+            "arrows": [["chunks", "createChunkLoader"]]
           },
           {
-            "at": "say4",
-            "caption": "Declarative hints eliminate latency during navigation.",
+            "at": "say6",
+            "caption": "Dynamic import returns a Promise resolving to the loaded module exports.",
             "values": {
-              "n1": {
-                "text": "route"
-              },
-              "n2": {
-                "text": "prefetch"
-              },
-              "n3": {
-                "text": "network"
-              },
-              "n4": {
-                "text": "navigation"
-              }
+              "chunks": "pdf-export.chunk.js (450 KB)",
+              "createChunkLoader": "Adds 'pdf-export' into session cache Set",
+              "loader": "first export click: DOWNLOADED (450 KB)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "chunks": "data", "createChunkLoader": "ok", "loader": "ok" },
+            "arrows": [["chunks", "createChunkLoader"], ["createChunkLoader", "loader"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Module caches remember downloaded chunks so repeat clicks reuse instantly.",
+            "values": {
+              "chunks": "Cache hit skips network completely",
+              "createChunkLoader": "second export click: CACHED (0 KB)",
+              "loader": "total downloaded KB: 450"
             },
-            "arrows": []
+            "tones": { "chunks": "ok", "createChunkLoader": "ok", "loader": "ok" },
+            "arrows": [["createChunkLoader", "loader"]]
+          },
+          {
+            "at": "say11",
+            "caption": "First export click downloads once while second click hits module cache.",
+            "values": {
+              "chunks": "first export click: DOWNLOADED (450 KB)",
+              "createChunkLoader": "second export click: CACHED (0 KB)",
+              "loader": "total downloaded KB: 450"
+            },
+            "tones": { "chunks": "data", "createChunkLoader": "ok", "loader": "ok" },
+            "arrows": [["chunks", "createChunkLoader"], ["createChunkLoader", "loader"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Tree-Shaking & Dead Code Elimination: ESM Static Analysis, sideEffects: false & Barrel Mitigation",
-      "codeHash": "6fc15d6355c9211e6a70f4ea586516b6e21ce021de523cd776750cd45bfe1b37",
+      "partIndex": 2,
+      "partTitle": "Lazy-Loading React Components with React.lazy & <Suspense>",
+      "codeHash": "3069b675307fcade98ea23d96072a2e40f4cf228312236c47ba46d74470ef4de",
       "spec": {
         "template": "boxes",
-        "title": "Tree-Shaking & Dead Code Elimination Mechanics",
+        "title": "React.lazy + <Suspense> States: Idle -> Loading Fallback -> Ready",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "shaking",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "sideEffects",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "barrel",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "elimination",
-            "tappable": false
-          }
+          { "id": "renderLazyBoundary", "label": "renderLazyBoundary", "tappable": true },
+          { "id": "AnalyticsPanel", "label": "AnalyticsPanel", "tappable": true },
+          { "id": "Suspense", "label": "Suspense", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Static import syntax allows bundlers to detect unused code.",
-            "values": {
-              "b1": {
-                "text": "shaking"
-              },
-              "b2": {
-                "text": "sideEffects"
-              },
-              "b3": {
-                "text": "barrel"
-              },
-              "b4": {
-                "text": "elimination"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Configuring sideEffects flag allows safe pruning.",
-            "values": {
-              "b1": {
-                "text": "shaking"
-              },
-              "b2": {
-                "text": "sideEffects"
-              },
-              "b3": {
-                "text": "barrel"
-              },
-              "b4": {
-                "text": "elimination"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Shared barrel files prevent fine-grained module pruning.",
+            "caption": "Declare React.lazy at file top level outside any component body.",
             "values": {
-              "b1": {
-                "text": "shaking"
-              },
-              "b2": {
-                "text": "sideEffects"
-              },
-              "b3": {
-                "text": "barrel"
-              },
-              "b4": {
-                "text": "elimination"
-              }
+              "renderLazyBoundary": { "var": "renderLazyBoundary", "line": 1 },
+              "AnalyticsPanel": { "text": "AnalyticsPanel" },
+              "Suspense": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "ok", "Suspense": "idle" }
           },
           {
-            "at": "say4",
-            "caption": "Dead code elimination purges unreferenced module exports.",
+            "at": "say6",
+            "caption": "Suspense pauses pending lazy components and displays your fallback UI.",
             "values": {
-              "b1": {
-                "text": "shaking"
-              },
-              "b2": {
-                "text": "sideEffects"
-              },
-              "b3": {
-                "text": "barrel"
-              },
-              "b4": {
-                "text": "elimination"
-              }
+              "renderLazyBoundary": { "out": 2 },
+              "AnalyticsPanel": { "text": "loading" },
+              "Suspense": { "text": "Loading analytics..." }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "data", "Suspense": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Calling lazy inside render creates a new component and wipes state.",
+            "values": {
+              "renderLazyBoundary": { "text": "idle" },
+              "AnalyticsPanel": { "text": "lazy" },
+              "Suspense": { "out": 2 }
             },
-            "arrows": []
+            "tones": { "renderLazyBoundary": "error", "AnalyticsPanel": "error", "Suspense": "idle" }
+          },
+          {
+            "at": "say12",
+            "caption": "Trace idle, loading fallback, and ready chart states cleanly.",
+            "values": {
+              "renderLazyBoundary": { "out": 1 },
+              "AnalyticsPanel": { "out": 3 },
+              "Suspense": { "out": 2 }
+            },
+            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "ok", "Suspense": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Tree-Shaking & Dead Code Elimination Mechanics",
+        "title": "React.lazy + <Suspense> States: Idle -> Loading Fallback -> Ready",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "shaking",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "sideEffects",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "barrel",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "elimination",
-            "tappable": false
-          }
+          { "id": "renderLazyBoundary", "label": "renderLazyBoundary", "tappable": true },
+          { "id": "AnalyticsPanel", "label": "AnalyticsPanel", "tappable": true },
+          { "id": "Suspense", "label": "Suspense", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Static import syntax allows bundlers to detect unused code.",
-            "values": {
-              "b1": {
-                "text": "shaking"
-              },
-              "b2": {
-                "text": "sideEffects"
-              },
-              "b3": {
-                "text": "barrel"
-              },
-              "b4": {
-                "text": "elimination"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Configuring sideEffects flag allows safe pruning.",
-            "values": {
-              "b1": {
-                "text": "shaking"
-              },
-              "b2": {
-                "text": "sideEffects"
-              },
-              "b3": {
-                "text": "barrel"
-              },
-              "b4": {
-                "text": "elimination"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Shared barrel files prevent fine-grained module pruning.",
+            "caption": "Declare React.lazy at file top level outside any component body.",
             "values": {
-              "b1": {
-                "text": "shaking"
-              },
-              "b2": {
-                "text": "sideEffects"
-              },
-              "b3": {
-                "text": "barrel"
-              },
-              "b4": {
-                "text": "elimination"
-              }
+              "renderLazyBoundary": "Models idle / loading / ready states",
+              "AnalyticsPanel": "const AnalyticsPanel = lazy(() => import(...))",
+              "Suspense": "idle -> Not opened yet (0 KB downloaded)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "ok", "Suspense": "idle" }
           },
           {
-            "at": "say4",
-            "caption": "Dead code elimination purges unreferenced module exports.",
+            "at": "say6",
+            "caption": "Suspense pauses pending lazy components and displays your fallback UI.",
             "values": {
-              "b1": {
-                "text": "shaking"
-              },
-              "b2": {
-                "text": "sideEffects"
-              },
-              "b3": {
-                "text": "barrel"
-              },
-              "b4": {
-                "text": "elimination"
-              }
+              "renderLazyBoundary": "loading -> Loading analytics...",
+              "AnalyticsPanel": "Chunk downloading asynchronously",
+              "Suspense": "Shows fallback placeholder smoothly"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "data", "Suspense": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Calling lazy inside render creates a new component and wipes state.",
+            "values": {
+              "renderLazyBoundary": "Anti-pattern: calling lazy() inside render()",
+              "AnalyticsPanel": "Remounts & resets state every parent render",
+              "Suspense": "Flashes fallback spinner repeatedly!"
             },
-            "arrows": []
+            "tones": { "renderLazyBoundary": "error", "AnalyticsPanel": "error", "Suspense": "idle" }
+          },
+          {
+            "at": "say12",
+            "caption": "Trace idle, loading fallback, and ready chart states cleanly.",
+            "values": {
+              "renderLazyBoundary": "idle -> Not opened yet",
+              "AnalyticsPanel": "ready -> Analytics Chart (12 jobs)",
+              "Suspense": "loading -> Loading analytics..."
+            },
+            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "ok", "Suspense": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Enterprise Asset Delivery & Production Bundle Auditing: CI Budgets, Content Hashing & Brotli",
-      "codeHash": "aec95c1fe0dfe1af5498c1d522a8eacdf8c04b646b445fc330a1171f0ff4664a",
+      "partIndex": 3,
+      "partTitle": "Route-Based Code Splitting, Hover Prefetching & planSplitPayload()",
+      "codeHash": "2f443310c949cc41b0c1803e97560c0f97aa9db95f2360efd9f947de33880b0d",
       "spec": {
         "template": "flow",
-        "title": "Production Asset Delivery & Immutable Caching",
+        "title": "planSplitPayload(chunks, activeRoute): Initial vs Active vs Deferred KB",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "delivery",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "immutable",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "compression",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "budget",
-            "tappable": false
-          }
+          { "id": "chunks", "label": "chunks", "tappable": true },
+          { "id": "planSplitPayload", "label": "planSplitPayload", "tappable": true },
+          { "id": "activeRoute", "label": "activeRoute", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Asset delivery pipeline ensures fast global distribution.",
-            "values": {
-              "n1": {
-                "text": "delivery"
-              },
-              "n2": {
-                "text": "immutable"
-              },
-              "n3": {
-                "text": "compression"
-              },
-              "n4": {
-                "text": "budget"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Content hashes enable immutable caching on edge servers.",
+            "caption": "Route splitting keeps unvisited pages out of the initial load.",
             "values": {
-              "n1": {
-                "text": "delivery"
-              },
-              "n2": {
-                "text": "immutable"
-              },
-              "n3": {
-                "text": "compression"
-              },
-              "n4": {
-                "text": "budget"
-              }
+              "chunks": { "var": "chunks", "line": 17 },
+              "planSplitPayload": { "var": "planSplitPayload", "line": 1 },
+              "activeRoute": { "text": "/jobs" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "chunks": "data", "planSplitPayload": "data", "activeRoute": "data" },
+            "arrows": [["chunks", "planSplitPayload"], ["activeRoute", "planSplitPayload"]]
           },
           {
-            "at": "say3",
-            "caption": "Modern Brotli compression shrinks chunk transfer sizes.",
+            "at": "say6",
+            "caption": "Eager core chunks always download immediately inside initialKb.",
             "values": {
-              "n1": {
-                "text": "delivery"
-              },
-              "n2": {
-                "text": "immutable"
-              },
-              "n3": {
-                "text": "compression"
-              },
-              "n4": {
-                "text": "budget"
-              }
+              "chunks": { "text": "eager" },
+              "planSplitPayload": { "var": "initialKb", "line": 2 },
+              "activeRoute": { "text": "main" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "data" },
+            "arrows": [["chunks", "planSplitPayload"]]
           },
           {
-            "at": "say4",
-            "caption": "Automated CI budget alerts catch unexpected bundle spikes.",
+            "at": "say10",
+            "caption": "Visiting jobs defers heavy analytics and resume chunks off initial load.",
             "values": {
-              "n1": {
-                "text": "delivery"
-              },
-              "n2": {
-                "text": "immutable"
-              },
-              "n3": {
-                "text": "compression"
-              },
-              "n4": {
-                "text": "budget"
-              }
+              "chunks": { "out": 1 },
+              "planSplitPayload": { "out": 2 },
+              "activeRoute": { "out": 3 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "data" },
+            "arrows": [["chunks", "planSplitPayload"], ["activeRoute", "planSplitPayload"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Hover prefetching starts downloading the next route before click ends.",
+            "values": {
+              "chunks": { "text": "analytics" },
+              "planSplitPayload": { "out": 2 },
+              "activeRoute": { "text": "/analytics" }
             },
-            "arrows": []
+            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "ok" },
+            "arrows": [["activeRoute", "planSplitPayload"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Production Asset Delivery & Immutable Caching",
+        "title": "planSplitPayload(chunks, activeRoute): Initial vs Active vs Deferred KB",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "delivery",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "immutable",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "compression",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "budget",
-            "tappable": false
-          }
+          { "id": "chunks", "label": "chunks", "tappable": true },
+          { "id": "planSplitPayload", "label": "planSplitPayload", "tappable": true },
+          { "id": "activeRoute", "label": "activeRoute", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Asset delivery pipeline ensures fast global distribution.",
+            "at": "say2",
+            "caption": "Route splitting keeps unvisited pages out of the initial load.",
             "values": {
-              "n1": {
-                "text": "delivery"
-              },
-              "n2": {
-                "text": "immutable"
-              },
-              "n3": {
-                "text": "compression"
-              },
-              "n4": {
-                "text": "budget"
-              }
+              "chunks": "main (180), jobs (90), analytics (320), resume (240)",
+              "planSplitPayload": "Classifies each chunk into 3 KB buckets",
+              "activeRoute": "User lands on '/jobs'"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "chunks": "data", "planSplitPayload": "data", "activeRoute": "data" },
+            "arrows": [["chunks", "planSplitPayload"], ["activeRoute", "planSplitPayload"]]
           },
           {
-            "at": "say2",
-            "caption": "Content hashes enable immutable caching on edge servers.",
+            "at": "say6",
+            "caption": "Eager core chunks always download immediately inside initialKb.",
             "values": {
-              "n1": {
-                "text": "delivery"
-              },
-              "n2": {
-                "text": "immutable"
-              },
-              "n3": {
-                "text": "compression"
-              },
-              "n4": {
-                "text": "budget"
-              }
+              "chunks": "eager: true -> always loaded first",
+              "planSplitPayload": "initialKb = 180 KB (app shell)",
+              "activeRoute": "main.js loads on every route"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
+            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "data" },
+            "arrows": [["chunks", "planSplitPayload"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Visiting jobs defers heavy analytics and resume chunks off initial load.",
+            "values": {
+              "chunks": "/jobs -> initial=180 active=90 deferred=560",
+              "planSplitPayload": "/analytics -> initial=180 active=320 deferred=330",
+              "activeRoute": "/unknown -> initial=180 active=0 deferred=650"
             },
-            "arrows": []
+            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "data" },
+            "arrows": [["chunks", "planSplitPayload"], ["activeRoute", "planSplitPayload"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Hover prefetching starts downloading the next route before click ends.",
+            "values": {
+              "chunks": "onMouseEnter pre-warms analytics chunk",
+              "planSplitPayload": "/analytics -> initial=180 active=320 deferred=330",
+              "activeRoute": "Navigating to '/analytics' feels instant!"
+            },
+            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "ok" },
+            "arrows": [["activeRoute", "planSplitPayload"]]
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Keeping Chunks Lean: Named Imports, Tree-Shaking & Size Budgets",
+      "codeHash": "d223e56c555cdb11727bfaf16da6f8ecfb2b4a0a793dfa2f8c160ac9b6f0f154",
+      "spec": {
+        "template": "compare",
+        "title": "Bloated Wildcard Imports vs Lean Tree-Shaken Bundle Budgets",
+        "leftLabel": "Bloated Eager Import (340 KB)",
+        "rightLabel": "Lean Named Imports (220 KB)",
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Tree-shaking deletes unused exports so dead code never ships to phones.",
+            "left": {
+              "code": "Ship 1,500 unused icons in main.js",
+              "result": { "text": "dead" },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Vite strips unused ES Module exports",
+              "result": { "text": "tree-shaking" },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say3",
-            "caption": "Modern Brotli compression shrinks chunk transfer sizes.",
-            "values": {
-              "n1": {
-                "text": "delivery"
-              },
-              "n2": {
-                "text": "immutable"
-              },
-              "n3": {
-                "text": "compression"
-              },
-              "n4": {
-                "text": "budget"
-              }
+            "caption": "Use targeted named imports to bundle only the icons your page uses.",
+            "left": {
+              "code": "import * as AllIcons from 'icon-lib'",
+              "result": { "text": "icons" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "import { Search, Bookmark } from './icons'",
+              "result": { "var": "leanBuild", "line": 9 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Automated CI budget alerts catch unexpected bundle spikes.",
-            "values": {
-              "n1": {
-                "text": "delivery"
-              },
-              "n2": {
-                "text": "immutable"
-              },
-              "n3": {
-                "text": "compression"
-              },
-              "n4": {
-                "text": "budget"
-              }
+            "at": "say5",
+            "caption": "Avoid wildcard namespace imports that pull unused library code along.",
+            "left": {
+              "code": "bloatedBuild adds 120 KB eager chart",
+              "result": { "var": "bloatedBuild", "line": 15 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "Keep analytics eager: false (lazy)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Bundle budgets pass lean builds and flag oversized eager imports.",
+            "left": {
+              "code": "checkBundleBudget(bloatedBuild, 250)",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "checkBundleBudget(leanBuild, 250)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "compare",
+        "title": "Bloated Wildcard Imports vs Lean Tree-Shaken Bundle Budgets",
+        "leftLabel": "Bloated Eager Import (340 KB)",
+        "rightLabel": "Lean Named Imports (220 KB)",
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Tree-shaking deletes unused exports so dead code never ships to phones.",
+            "left": {
+              "code": "Ship 1,500 unused icons in main.js",
+              "result": "Wastes bandwidth on dead code",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Vite strips unused ES Module exports",
+              "result": "Only imported functions stay in production chunks",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say3",
+            "caption": "Use targeted named imports to bundle only the icons your page uses.",
+            "left": {
+              "code": "import * as AllIcons from 'icon-lib'",
+              "result": "Defeats static tree-shaking analysis",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "import { Search, Bookmark } from './icons'",
+              "result": "Eager total stays lean at 220 KB",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Avoid wildcard namespace imports that pull unused library code along.",
+            "left": {
+              "code": "bloatedBuild adds 120 KB eager chart",
+              "result": "Pushes initial load to 340 KB (> 250 KB limit)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Keep analytics eager: false (lazy)",
+              "result": "lean build (220 KB): PASS (30 KB spare)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Bundle budgets pass lean builds and flag oversized eager imports.",
+            "left": {
+              "code": "checkBundleBudget(bloatedBuild, 250)",
+              "result": "bloated build (340 KB): OVER BUDGET (+90 KB)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "checkBundleBudget(leanBuild, 250)",
+              "result": "lean build (220 KB): PASS (30 KB spare)",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }

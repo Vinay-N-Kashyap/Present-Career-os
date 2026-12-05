@@ -6,1378 +6,596 @@
   "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "The Network Request Lifecycle: DNS Recursive Resolution, Anycast Routing & Latency Budgets",
-      "codeHash": "c2de618b2c9951730c7b2fc7ed84362b826ec0043379800c73948fe989741bd7",
+      "partIndex": 0,
+      "partTitle": "From Web Address to Server: How URLs and DNS Work",
+      "codeHash": "89b62249b37df7f07001c9a7cb1c0a50b9c744b7170b19fd95e5d9dce9a9d874",
       "spec": {
         "template": "flow",
-        "title": "DNS Resolution, Anycast, and Zone-Apex Records",
+        "title": "From Domain Name to Server IP",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Browser Client",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "OS DNS Cache",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Recursive Resolver",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "DNS Hierarchy",
-            "tappable": false
-          }
+          { "id": "n1", "label": "Browser", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "Cache", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "DNS", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "Server", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "check note" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "lookup" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "connect" }
         ],
         "steps": [
           {
             "at": "say1",
-            "caption": "The browser checks its local DNS cache first.",
+            "caption": "Your browser starts the journey when you type a domain.",
+            "highlights": ["n1"],
             "values": {
-              "n1": {
-                "text": "browser"
-              },
-              "n2": {
-                "text": "local DNS cache"
-              },
-              "n3": {
-                "text": "recursive resolver"
-              },
-              "n4": {
-                "text": "root server"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "On a miss, the resolver follows referrals through the DNS hierarchy.",
-            "values": {
-              "n1": {
-                "text": "browser"
-              },
-              "n2": {
-                "text": "local DNS cache"
-              },
-              "n3": {
-                "text": "recursive resolver"
-              },
-              "n4": {
-                "text": "top-level-domain (TLD) servers"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Anycast routing does not guarantee the physically nearest site.",
-            "values": {
-              "n1": {
-                "text": "browser"
-              },
-              "n2": {
-                "text": "local DNS cache"
-              },
-              "n3": {
-                "text": "recursive resolver"
-              },
-              "n4": {
-                "text": "Anycast"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n1": { "text": "pinit.in" }
+            }
           },
           {
             "at": "say4",
-            "caption": "A zone apex needs SOA and NS; a standard CNAME cannot coexist.",
+            "caption": "Your computer checks its local cache before sending lookups.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "n1": {
-                "text": "standard CNAME"
-              },
-              "n2": {
-                "text": "zone apex"
-              },
-              "n3": {
-                "text": "ALIAS- or ANAME-style flattening"
-              },
-              "n4": {
-                "text": "Start of Authority (SOA)"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "error"
-            },
-            "arrows": []
+              "n2": { "text": "Cache" }
+            }
+          },
+          {
+            "at": "example",
+            "caption": "If missing from contacts, public DNS finds the phone number.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
+            "values": {
+              "n3": { "text": "198.51.100.42" }
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Change domain to watch how the URL and lookup step change.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n1": { "text": "jobs.dev" },
+              "n4": { "text": "Ask DNS server" }
+            }
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "DNS Resolution, Anycast, and Zone-Apex Records",
+        "title": "From Domain Name to Server IP",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Browser Client",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "OS DNS Cache",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Recursive Resolver",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "DNS Hierarchy",
-            "tappable": false
-          }
+          { "id": "n1", "label": "Browser", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "Cache", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "DNS", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "Server", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "check note" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "lookup" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "connect" }
         ],
         "steps": [
           {
             "at": "say1",
-            "caption": "The browser checks its local DNS cache first.",
+            "caption": "Your browser starts the journey when you type a domain.",
+            "highlights": ["n1"],
             "values": {
-              "n1": {
-                "text": "browser"
-              },
-              "n2": {
-                "text": "local DNS cache"
-              },
-              "n3": {
-                "text": "recursive resolver"
-              },
-              "n4": {
-                "text": "root server"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "On a miss, the resolver follows referrals through the DNS hierarchy.",
-            "values": {
-              "n1": {
-                "text": "browser"
-              },
-              "n2": {
-                "text": "local DNS cache"
-              },
-              "n3": {
-                "text": "recursive resolver"
-              },
-              "n4": {
-                "text": "top-level-domain (TLD) servers"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Anycast routing does not guarantee the physically nearest site.",
-            "values": {
-              "n1": {
-                "text": "browser"
-              },
-              "n2": {
-                "text": "local DNS cache"
-              },
-              "n3": {
-                "text": "recursive resolver"
-              },
-              "n4": {
-                "text": "Anycast"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n1": "pinit.in"
+            }
           },
           {
             "at": "say4",
-            "caption": "A zone apex needs SOA and NS; a standard CNAME cannot coexist.",
+            "caption": "Your computer checks its local cache before sending lookups.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "n1": {
-                "text": "standard CNAME"
-              },
-              "n2": {
-                "text": "zone apex"
-              },
-              "n3": {
-                "text": "ALIAS- or ANAME-style flattening"
-              },
-              "n4": {
-                "text": "Start of Authority (SOA)"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "error"
-            },
-            "arrows": []
+              "n1": "pinit.in",
+              "n2": "Cache HIT (45s TTL)"
+            }
+          },
+          {
+            "at": "example",
+            "caption": "If missing from contacts, public DNS finds the phone number.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
+            "values": {
+              "n2": "TTL check",
+              "n3": "198.51.100.42"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Change domain to watch how the URL and lookup step change.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n1": "https://jobs.dev",
+              "n3": "Ask DNS server",
+              "n4": "IP ready"
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "From TCP and TLS Setup to HTTP/1.1, HTTP/2, and HTTP/3",
-      "codeHash": "484612927eedb88b40b4e1233ebef01aa31d13c509b56484bc0b3f68a542cf42",
+      "partIndex": 1,
+      "partTitle": "Client-Server Conversations: HTTP Requests, Responses, and Status Codes",
+      "codeHash": "efbbdb2a0a6ba7704de0fa83f6473ff8e4ef2aa76f8397b769254f400b449bc9",
       "spec": {
         "template": "flow",
-        "title": "From TCP and TLS Setup to HTTP/1.1, HTTP/2, and HTTP/3",
+        "title": "Client Request to Server Response",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Client",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "TCP Connection",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "TLS Session",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "HTTP Streams",
-            "tappable": false
-          }
+          { "id": "n1", "label": "Client", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "HTTPS", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "Server", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "Response", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "Request" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "encrypted" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "reply" }
         ],
         "steps": [
           {
             "at": "say1",
-            "caption": "SYN, SYN-ACK, and ACK complete the TCP handshake.",
+            "caption": "Your client browser opens a conversation with the remote server.",
+            "highlights": ["n1"],
             "values": {
-              "n1": {
-                "text": "client"
-              },
-              "n2": {
-                "text": "SYN"
-              },
-              "n3": {
-                "text": "SYN-ACK"
-              },
-              "n4": {
-                "text": "ACK"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+              "n1": { "text": "GET" }
+            }
           },
           {
             "at": "say2",
-            "caption": "A full TLS handshake usually takes one round trip.",
+            "caption": "HTTPS seals every private message inside a safe encrypted tunnel.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "n1": {
-                "text": "client"
-              },
-              "n2": {
-                "text": "TCP"
-              },
-              "n3": {
-                "text": "TLS 1.3"
-              },
-              "n4": {
-                "text": "0-RTT early data"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Modern HTTP multiplexes streams over TCP, so packet loss delays them all.",
-            "values": {
-              "n1": {
-                "text": "client"
-              },
-              "n2": {
-                "text": "TCP"
-              },
-              "n3": {
-                "text": "HTTP/2"
-              },
-              "n4": {
-                "text": "ordered delivery"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "error"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n2": { "text": "HTTPS" }
+            }
           },
           {
             "at": "say4",
-            "caption": "QUIC orders data within streams, but a lost packet can affect several.",
+            "caption": "The server answers your request with a clear status code.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
             "values": {
-              "n1": {
-                "text": "client"
-              },
-              "n2": {
-                "text": "UDP"
-              },
-              "n3": {
-                "text": "QUIC streams"
-              },
-              "n4": {
-                "text": "congestion control"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n3": { "text": "statusCode" }
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Change statusCode and path to inspect a missing Response.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n4": { "text": "<h1>Job Tracker</h1>" }
+            }
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "From TCP and TLS Setup to HTTP/1.1, HTTP/2, and HTTP/3",
+        "title": "Client Request to Server Response",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Client",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "TCP Connection",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "TLS Session",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "HTTP Streams",
-            "tappable": false
-          }
+          { "id": "n1", "label": "Client", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "HTTPS", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "Server", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "Response", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "Request" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "encrypted" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "reply" }
         ],
         "steps": [
           {
             "at": "say1",
-            "caption": "SYN, SYN-ACK, and ACK complete the TCP handshake.",
+            "caption": "Your client browser opens a conversation with the remote server.",
+            "highlights": ["n1"],
             "values": {
-              "n1": {
-                "text": "client"
-              },
-              "n2": {
-                "text": "SYN"
-              },
-              "n3": {
-                "text": "SYN-ACK"
-              },
-              "n4": {
-                "text": "ACK"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+              "n1": "GET /jobs"
+            }
           },
           {
             "at": "say2",
-            "caption": "A full TLS handshake usually takes one round trip.",
+            "caption": "HTTPS seals every private message inside a safe encrypted tunnel.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "n1": {
-                "text": "client"
-              },
-              "n2": {
-                "text": "TCP"
-              },
-              "n3": {
-                "text": "TLS 1.3"
-              },
-              "n4": {
-                "text": "0-RTT early data"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Modern HTTP multiplexes streams over TCP, so packet loss delays them all.",
-            "values": {
-              "n1": {
-                "text": "client"
-              },
-              "n2": {
-                "text": "TCP"
-              },
-              "n3": {
-                "text": "HTTP/2"
-              },
-              "n4": {
-                "text": "ordered delivery"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "error"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n1": "GET /jobs",
+              "n2": "Encrypted tunnel"
+            }
           },
           {
             "at": "say4",
-            "caption": "QUIC orders data within streams, but a lost packet can affect several.",
+            "caption": "The server answers your request with a clear status code.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
             "values": {
-              "n1": {
-                "text": "client"
-              },
-              "n2": {
-                "text": "UDP"
-              },
-              "n3": {
-                "text": "QUIC streams"
-              },
-              "n4": {
-                "text": "congestion control"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n3": "200 OK"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Change statusCode and path to inspect a missing Response.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n3": "200 OK / 404",
+              "n4": "<h1>Job Tracker</h1>"
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "The Browser Rendering Engine: HTML Tokenization, DOM Tree Construction & The CSSOM Tree",
-      "codeHash": "6abd53e1f2fd8f13cf2a8bc98e6fdefe060b82903af31e66bc094f7bda254bbb",
+      "partIndex": 2,
+      "partTitle": "Inside the Response: How HTML Builds the DOM and CSS Builds the CSSOM",
+      "codeHash": "6c81c5520e33d800dcd063d4bbf70332bea25993b9500b67c94f1c3a689a606c",
       "spec": {
         "template": "boxes",
-        "title": "From HTML Bytes to the Render Tree",
+        "title": "DOM + CSSOM -> Render Tree",
+        "layout": "row",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "HTML Response Bytes",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Tokenizer Tokens",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "DOM Tree",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "CSSOM and Render Tree",
-            "tappable": false
-          }
+          { "id": "dom", "label": "DOM", "accent": "sky", "tappable": true },
+          { "id": "cssom", "label": "CSSOM", "accent": "emerald", "tappable": true },
+          { "id": "hidden", "label": "Script", "accent": "amber", "tappable": true },
+          { "id": "render", "label": "Render Tree", "accent": "violet", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "The tokenizer emits tags, attributes, and text as tokens.",
-            "values": {
-              "b1": {
-                "text": "HTML response bytes"
-              },
-              "b2": {
-                "text": "tokenizer"
-              },
-              "b3": {
-                "text": "Document Object Model (DOM) tree"
-              },
-              "b4": {
-                "text": "CSS Object Model (CSSOM)"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Synchronous scripts can pause HTML parsing.",
+            "caption": "HTML tags build a living branch tree called the DOM.",
+            "highlights": ["dom"],
+            "activeBox": "dom",
+            "tones": { "dom": "data" },
             "values": {
-              "b1": {
-                "text": "HTML response bytes"
-              },
-              "b2": {
-                "text": "synchronous script tag"
-              },
-              "b3": {
-                "text": "DOM construction"
-              },
-              "b4": {
-                "text": "speculative pre-parser"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "error",
-              "b4": "ok"
+              "dom": { "text": "<h1>Job Tracker</h1>" }
             }
           },
           {
             "at": "say3",
-            "caption": "Applicable stylesheets can delay the first paint.",
+            "caption": "Linked CSS stylesheets build a matching style tree called CSSOM.",
+            "highlights": ["dom", "cssom"],
+            "activeBox": "cssom",
+            "tones": { "dom": "data", "cssom": "ok" },
             "values": {
-              "b1": {
-                "text": "stylesheet bytes"
-              },
-              "b2": {
-                "text": "CSS Object Model (CSSOM)"
-              },
-              "b3": {
-                "text": "initial view"
-              },
-              "b4": {
-                "text": "first paint"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "ok"
+              "cssom": { "text": "CSSOM" }
             }
           },
           {
-            "at": "say4",
-            "caption": "The render tree omits display:none and nonvisual tags.",
+            "at": "say5",
+            "caption": "Hidden script tags stay inside the DOM and skip the Render Tree.",
+            "highlights": ["hidden", "render"],
+            "activeBox": "render",
+            "tones": { "hidden": "error", "render": "ok" },
             "values": {
-              "b1": {
-                "text": "DOM"
-              },
-              "b2": {
-                "text": "CSSOM"
-              },
-              "b3": {
-                "text": "Render Tree"
-              },
-              "b4": {
-                "text": "pseudo-elements"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "data"
+              "hidden": { "text": "scriptVisible" },
+              "render": { "text": "Render Tree" }
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Change titleText to Open Roles and check how headingTag prints cleanly.",
+            "highlights": ["dom", "render"],
+            "activeBox": "render",
+            "tones": { "dom": "data", "render": "ok" },
+            "values": {
+              "dom": { "text": "Open Roles" },
+              "render": { "text": "headingTag" }
             }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "From HTML Bytes to the Render Tree",
+        "title": "DOM + CSSOM -> Render Tree",
+        "layout": "row",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "HTML Response Bytes",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Tokenizer Tokens",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "DOM Tree",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "CSSOM and Render Tree",
-            "tappable": false
-          }
+          { "id": "dom", "label": "DOM", "accent": "sky", "tappable": true },
+          { "id": "cssom", "label": "CSSOM", "accent": "emerald", "tappable": true },
+          { "id": "hidden", "label": "Script", "accent": "amber", "tappable": true },
+          { "id": "render", "label": "Render Tree", "accent": "violet", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "The tokenizer emits tags, attributes, and text as tokens.",
-            "values": {
-              "b1": {
-                "text": "HTML response bytes"
-              },
-              "b2": {
-                "text": "tokenizer"
-              },
-              "b3": {
-                "text": "Document Object Model (DOM) tree"
-              },
-              "b4": {
-                "text": "CSS Object Model (CSSOM)"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Synchronous scripts can pause HTML parsing.",
+            "caption": "HTML tags build a living branch tree called the DOM.",
+            "highlights": ["dom"],
+            "activeBox": "dom",
+            "tones": { "dom": "data" },
             "values": {
-              "b1": {
-                "text": "HTML response bytes"
-              },
-              "b2": {
-                "text": "synchronous script tag"
-              },
-              "b3": {
-                "text": "DOM construction"
-              },
-              "b4": {
-                "text": "speculative pre-parser"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "error",
-              "b4": "ok"
+              "dom": "<h1>Job Tracker</h1>"
             }
           },
           {
             "at": "say3",
-            "caption": "Applicable stylesheets can delay the first paint.",
+            "caption": "Linked CSS stylesheets build a matching style tree called CSSOM.",
+            "highlights": ["dom", "cssom"],
+            "activeBox": "cssom",
+            "tones": { "dom": "data", "cssom": "ok" },
             "values": {
-              "b1": {
-                "text": "stylesheet bytes"
-              },
-              "b2": {
-                "text": "CSS Object Model (CSSOM)"
-              },
-              "b3": {
-                "text": "initial view"
-              },
-              "b4": {
-                "text": "first paint"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "ok"
+              "dom": "<h1> + <script>",
+              "cssom": "Colors & Fonts"
             }
           },
           {
-            "at": "say4",
-            "caption": "The render tree omits display:none and nonvisual tags.",
+            "at": "say5",
+            "caption": "Hidden script tags stay inside the DOM and skip the Render Tree.",
+            "highlights": ["hidden", "render"],
+            "activeBox": "render",
+            "tones": { "hidden": "error", "render": "ok" },
             "values": {
-              "b1": {
-                "text": "DOM"
-              },
-              "b2": {
-                "text": "CSSOM"
-              },
-              "b3": {
-                "text": "Render Tree"
-              },
-              "b4": {
-                "text": "pseudo-elements"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "data"
+              "hidden": "Script: skipped",
+              "render": "Visible Header (1)"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Change titleText to Open Roles and check how headingTag prints cleanly.",
+            "highlights": ["dom", "render"],
+            "activeBox": "render",
+            "tones": { "dom": "data", "render": "ok" },
+            "values": {
+              "dom": "Open Roles",
+              "render": "<h1>Open Roles</h1>"
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Browser Rendering: Layout, Paint, Compositing, and Forced Layout",
-      "codeHash": "7e292912cfc85bb6f945daa735d1071ac098798cb597038c4fe6cdd9432bee21",
+      "partIndex": 3,
+      "partTitle": "Drawing Pixels on Screen: Layout, Paint, and Compositing",
+      "codeHash": "bbf5cac4f417064d0b54aff17784d7c0dfaf67a8b6324178c615b46a6e023fc6",
       "spec": {
         "template": "flow",
-        "title": "Layout, Paint, Compositing, and Forced Layout",
+        "title": "From Visible Tree to Glowing Pixels",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Layout Work",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Painted Layers",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Compositor",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "JavaScript Geometry Read",
-            "tappable": false
-          }
+          { "id": "n1", "label": "Render Tree", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "Layout", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "Paint", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "Compositing", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "measure" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "color" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "stack layers" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Layout calculates positions and dimensions for rendered elements.",
-            "values": {
-              "n1": {
-                "text": "render tree"
-              },
-              "n2": {
-                "text": "Layout"
-              },
-              "n3": {
-                "text": "Paint"
-              },
-              "n4": {
-                "text": "compositing"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
             "at": "say2",
-            "caption": "Paint records drawing work for text, images, backgrounds, and borders.",
+            "caption": "Layout computes exact card sizes and screen coordinates.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "n1": {
-                "text": "Layout"
-              },
-              "n2": {
-                "text": "Paint"
-              },
-              "n3": {
-                "text": "Stacking contexts"
-              },
-              "n4": {
-                "text": "layers"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+              "n2": { "text": "Layout" }
+            }
           },
           {
             "at": "say3",
-            "caption": "Transform and opacity may be eligible for compositing.",
+            "caption": "Paint fills borders, shadows, colors, and crisp letters inside boxes.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
             "values": {
-              "n1": {
-                "text": "layout geometry"
-              },
-              "n2": {
-                "text": "Paint"
-              },
-              "n3": {
-                "text": "transform"
-              },
-              "n4": {
-                "text": "compositing"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+              "n3": { "text": "Paint" }
+            }
           },
           {
             "at": "say4",
-            "caption": "A geometry read after a write may force synchronous layout.",
+            "caption": "Compositing merges separate layers onto the display without redrawing.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
             "values": {
-              "n1": {
-                "text": "layout-affecting style"
-              },
-              "n2": {
-                "text": "pending style"
-              },
-              "n3": {
-                "text": "geometry"
-              },
-              "n4": {
-                "text": "element.getBoundingClientRect()"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "error"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n1"
-              ]
-            ]
+              "n4": { "text": "Composite ready" }
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Smooth transforms fade or slide on layers and skip repeating Layout.",
+            "highlights": ["n4"],
+            "values": {
+              "n2": { "text": "cardWidth" },
+              "n3": { "text": "Paint" },
+              "n4": { "text": "transform" }
+            }
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Layout, Paint, Compositing, and Forced Layout",
+        "title": "From Visible Tree to Glowing Pixels",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Layout Work",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Painted Layers",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Compositor",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "JavaScript Geometry Read",
-            "tappable": false
-          }
+          { "id": "n1", "label": "Render Tree", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "Layout", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "Paint", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "Compositing", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "measure" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "color" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "stack layers" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Layout calculates positions and dimensions for rendered elements.",
-            "values": {
-              "n1": {
-                "text": "render tree"
-              },
-              "n2": {
-                "text": "Layout"
-              },
-              "n3": {
-                "text": "Paint"
-              },
-              "n4": {
-                "text": "compositing"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
             "at": "say2",
-            "caption": "Paint records drawing work for text, images, backgrounds, and borders.",
+            "caption": "Layout computes exact card sizes and screen coordinates.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "n1": {
-                "text": "Layout"
-              },
-              "n2": {
-                "text": "Paint"
-              },
-              "n3": {
-                "text": "Stacking contexts"
-              },
-              "n4": {
-                "text": "layers"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+              "n1": "Visible card",
+              "n2": "Width: 300 -> 340px"
+            }
           },
           {
             "at": "say3",
-            "caption": "Transform and opacity may be eligible for compositing.",
+            "caption": "Paint fills borders, shadows, colors, and crisp letters inside boxes.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
             "values": {
-              "n1": {
-                "text": "layout geometry"
-              },
-              "n2": {
-                "text": "Paint"
-              },
-              "n3": {
-                "text": "transform"
-              },
-              "n4": {
-                "text": "compositing"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+              "n2": "Boxes sized",
+              "n3": "Paint box at 340px"
+            }
           },
           {
             "at": "say4",
-            "caption": "A geometry read after a write may force synchronous layout.",
+            "caption": "Compositing merges separate layers onto the display without redrawing.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
             "values": {
-              "n1": {
-                "text": "layout-affecting style"
-              },
-              "n2": {
-                "text": "pending style"
-              },
-              "n3": {
-                "text": "geometry"
-              },
-              "n4": {
-                "text": "element.getBoundingClientRect()"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "error"
-            },
-            "arrows": [
-              [
-                "n4",
-                "n1"
-              ]
-            ]
+              "n3": "Pixels colored",
+              "n4": "Composite ready"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Smooth transforms fade or slide on layers and skip repeating Layout.",
+            "highlights": ["n4"],
+            "values": {
+              "n2": "Size stable",
+              "n3": "No repaint needed",
+              "n4": "transform & opacity"
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "From Imperative DOM Mutation to Declarative Component Architecture: The Architectural Rationale for React",
-      "codeHash": "cb91c1cee9487b86d578b98cc3efddb21be3d774348891f8eaaa347524dcffad",
+      "partIndex": 4,
+      "partTitle": "From Manual Updates to React Thinking — and Your First JavaScript Functions",
+      "codeHash": "a5a40aa5fa5c81a49b0cff2c05be103aefc1692ee431504944cdf877e328e758",
       "spec": {
         "template": "compare",
-        "title": "Imperative DOM Updates and Declarative React UI",
-        "leftLabel": "Imperative DOM",
-        "rightLabel": "Declarative React",
+        "title": "Manual DOM Edits vs Function Recipe",
+        "leftLabel": "Manual Edits",
+        "rightLabel": "UI = f(Data)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Imperative cart updates require several manual DOM mutations.",
-            "left": {
-              "code": "Find badge; update text; add item; attach handler.",
-              "result": {
-                "text": "Manual DOM changes",
-                "tone": "data"
-              }
-            },
-            "right": {
-              "code": "Describe the cart UI from current state.",
-              "result": {
-                "text": "Component description",
-                "tone": "ok"
-              }
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Missed manual updates can leave data and interface inconsistent.",
+            "caption": "Manual code must update every badge and banner one line at a time.",
             "left": {
-              "code": "Update state and DOM separately.",
-              "result": {
-                "text": "Possible UI drift",
-                "tone": "error"
-              }
+              "code": "countText = '3'; cardList.append(row);",
+              "result": { "text": "manual" },
+              "tone": "error"
             },
             "right": {
-              "code": "Keep UI as a projection of props and state.",
-              "result": {
-                "text": "Explicit state projection",
-                "tone": "ok"
-              }
+              "code": "function renderApp(jobs) { ... }",
+              "result": { "text": "React" },
+              "tone": "data"
             }
           },
           {
             "at": "say3",
-            "caption": "Declarative components describe UI from current state.",
+            "caption": "React updates the screen cleanly whenever your underlying data moves.",
             "left": {
-              "code": "Specify each DOM mutation.",
-              "result": {
-                "text": "Mutation sequence",
-                "tone": "data"
-              }
+              "code": "// Forgot to update empty banner!",
+              "result": { "text": "DOM" },
+              "tone": "error"
             },
             "right": {
-              "code": "UI = f(State)",
-              "result": {
-                "text": "Desired UI description",
-                "tone": "ok"
-              }
+              "code": "UI = f(Data)",
+              "result": { "text": "UI = f(Data)" },
+              "tone": "ok"
             }
           },
           {
-            "at": "say4",
-            "caption": "The renderer determines whether components target web or native views.",
+            "at": "say5",
+            "caption": "Calling your recipe builds wrapped heading strings cleanly every time.",
             "left": {
-              "code": "Use browser DOM host elements.",
-              "result": {
-                "text": "Web renderer",
-                "tone": "data"
-              }
+              "code": "'<h1>Job Tracker</h1>' // hand-typed",
+              "result": { "text": "Job Tracker" },
+              "tone": "idle"
             },
             "right": {
-              "code": "Use the host components of the chosen renderer.",
-              "result": {
-                "text": "Renderer-specific views",
-                "tone": "ok"
-              }
+              "code": "function makeHeading(text) {\n  return '<h1>' + text + '</h1>';\n}",
+              "result": { "text": "return '<h1>' + text + '</h1>';" },
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Call buildSiteUrl and makeHeading for Saved Jobs to log results.",
+            "left": {
+              "code": "function bad(d) { console.log(d); }",
+              "result": { "text": "console.log" },
+              "tone": "error"
+            },
+            "right": {
+              "code": "buildSiteUrl('example.com');\nmakeHeading('Saved Jobs');",
+              "result": { "text": "buildSiteUrl" },
+              "tone": "ok"
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Imperative DOM Updates and Declarative React UI",
-        "leftLabel": "Imperative DOM",
-        "rightLabel": "Declarative React",
+        "title": "Manual DOM Edits vs Function Recipe",
+        "leftLabel": "Manual Edits",
+        "rightLabel": "UI = f(Data)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Imperative cart updates require several manual DOM mutations.",
-            "left": {
-              "code": "Find badge; update text; add item; attach handler.",
-              "result": {
-                "text": "Manual DOM changes",
-                "tone": "data"
-              }
-            },
-            "right": {
-              "code": "Describe the cart UI from current state.",
-              "result": {
-                "text": "Component description",
-                "tone": "ok"
-              }
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Missed manual updates can leave data and interface inconsistent.",
+            "caption": "Manual code must update every badge and banner one line at a time.",
             "left": {
-              "code": "Update state and DOM separately.",
-              "result": {
-                "text": "Possible UI drift",
-                "tone": "error"
-              }
+              "code": "countText = '3'; cardList.append(row);",
+              "result": "Easy to forget one DOM step",
+              "tone": "error"
             },
             "right": {
-              "code": "Keep UI as a projection of props and state.",
-              "result": {
-                "text": "Explicit state projection",
-                "tone": "ok"
-              }
+              "code": "function renderApp(jobs) { ... }",
+              "result": "Describe screen once from data",
+              "tone": "data"
             }
           },
           {
             "at": "say3",
-            "caption": "Declarative components describe UI from current state.",
+            "caption": "React updates the screen cleanly whenever your underlying data moves.",
             "left": {
-              "code": "Specify each DOM mutation.",
-              "result": {
-                "text": "Mutation sequence",
-                "tone": "data"
-              }
+              "code": "// Forgot to update empty banner!",
+              "result": "Badge says 2 while list shows 3",
+              "tone": "error"
             },
             "right": {
-              "code": "UI = f(State)",
-              "result": {
-                "text": "Desired UI description",
-                "tone": "ok"
-              }
+              "code": "UI = f(Data)",
+              "result": "Screen stays synced automatically",
+              "tone": "ok"
             }
           },
           {
-            "at": "say4",
-            "caption": "The renderer determines whether components target web or native views.",
+            "at": "say5",
+            "caption": "Calling your recipe builds wrapped heading strings cleanly every time.",
             "left": {
-              "code": "Use browser DOM host elements.",
-              "result": {
-                "text": "Web renderer",
-                "tone": "data"
-              }
+              "code": "'<h1>Job Tracker</h1>' // hand-typed",
+              "result": "Duplicated tag strings",
+              "tone": "idle"
             },
             "right": {
-              "code": "Use the host components of the chosen renderer.",
-              "result": {
-                "text": "Renderer-specific views",
-                "tone": "ok"
-              }
+              "code": "function makeHeading(text) {\n  return '<h1>' + text + '</h1>';\n}",
+              "result": "'<h1>Job Tracker</h1>'",
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Call buildSiteUrl and makeHeading for Saved Jobs to log results.",
+            "left": {
+              "code": "function bad(d) { console.log(d); }",
+              "result": "Hands back undefined",
+              "tone": "error"
+            },
+            "right": {
+              "code": "buildSiteUrl('example.com');\nmakeHeading('Saved Jobs');",
+              "result": "'https://example.com' | '<h1>Saved Jobs</h1>'",
+              "tone": "ok"
             }
           }
         ]

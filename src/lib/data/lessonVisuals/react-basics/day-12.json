@@ -2,1389 +2,642 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 12,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Hook Memory Layout & Fiber Linked List Mechanics: How useState Stores State in the Heap",
-      "codeHash": "de2c8443da6f3dbcc09c788d17c1f07f037faa0c1900e59468b9765fead948b6",
+      "partIndex": 0,
+      "partTitle": "Why Local Variables Reset and How useState Remembers",
+      "codeHash": "5fba2304c5ed3f609f3d1a0dc6c385edf26d1576b505713d747332786d47d848",
       "spec": {
-        "template": "boxes",
-        "title": "Fiber Hook Singly Linked List Traversal",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "state",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "memoizedState",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "mountState",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Resetting Local Variable vs Persistent useState Memory",
+        "leftLabel": "Plain Local Variable (let count = 0)",
+        "rightLabel": "React State Slot (useState(0))",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Interactive applications manage state that triggers visual updates on screen.",
-            "values": {
-              "b1": {
-                "text": "state"
-              },
-              "b2": {
-                "text": "Fiber"
-              },
-              "b3": {
-                "text": "memoizedState"
-              },
-              "b4": {
-                "text": "mountState"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Fiber nodes maintain state directly inside the memoizedState heap field.",
-            "values": {
-              "b1": {
-                "text": "state"
-              },
-              "b2": {
-                "text": "Fiber"
-              },
-              "b3": {
-                "text": "memoizedState"
-              },
-              "b4": {
-                "text": "mountState"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Initial mount phases invoke dispatcher functions to allocate hook cells.",
-            "values": {
-              "b1": {
-                "text": "state"
-              },
-              "b2": {
-                "text": "Fiber"
-              },
-              "b3": {
-                "text": "memoizedState"
-              },
-              "b4": {
-                "text": "mountState"
-              }
+            "caption": "Show local variable resetting straight back on every render pass.",
+            "left": {
+              "code": "let count = 0; count = count + 1;",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
+            "right": {
+              "code": "const [rounds, setRounds] = useState(0);",
+              "result": { "out": 3 },
+              "tone": "data",
+              "checks": []
             }
           },
           {
             "at": "say4",
-            "caption": "Dual buffering strategies maintain current and work in progress fibers.",
-            "values": {
-              "b1": {
-                "text": "state"
-              },
-              "b2": {
-                "text": "Fiber"
-              },
-              "b3": {
-                "text": "memoizedState"
-              },
-              "b4": {
-                "text": "mountState"
-              }
+            "caption": "Allocate persistent state slot and setter with React hook.",
+            "left": {
+              "code": "brokenLocalCounter()",
+              "result": { "var": "count", "line": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "useState(0) -> [count, setCount]",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Remember stored count safely outside function body cleanly.",
+            "left": {
+              "code": "let remembered = initialValue;",
+              "result": { "var": "remembered", "line": 8 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "setCount(getCount() + 1);",
+              "result": { "out": 5 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Schedule fresh render where updated state appears on screen.",
+            "left": {
+              "code": "No re-render scheduled",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "setRounds(1) schedules fresh render",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Fiber Hook Singly Linked List Traversal",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "state",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Fiber",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "memoizedState",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "mountState",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Resetting Local Variable vs Persistent useState Memory",
+        "leftLabel": "Plain Local Variable (let count = 0)",
+        "rightLabel": "React State Slot (useState(0))",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Interactive applications manage state that triggers visual updates on screen.",
-            "values": {
-              "b1": {
-                "text": "state"
-              },
-              "b2": {
-                "text": "Fiber"
-              },
-              "b3": {
-                "text": "memoizedState"
-              },
-              "b4": {
-                "text": "mountState"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Fiber nodes maintain state directly inside the memoizedState heap field.",
-            "values": {
-              "b1": {
-                "text": "state"
-              },
-              "b2": {
-                "text": "Fiber"
-              },
-              "b3": {
-                "text": "memoizedState"
-              },
-              "b4": {
-                "text": "mountState"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Initial mount phases invoke dispatcher functions to allocate hook cells.",
-            "values": {
-              "b1": {
-                "text": "state"
-              },
-              "b2": {
-                "text": "Fiber"
-              },
-              "b3": {
-                "text": "memoizedState"
-              },
-              "b4": {
-                "text": "mountState"
-              }
+            "caption": "Show local variable resetting straight back on every render pass.",
+            "left": {
+              "code": "let count = 0; count = count + 1;",
+              "result": "Resets back to 0 -> stuck printing 1 forever",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
+            "right": {
+              "code": "const [rounds, setRounds] = useState(0);",
+              "result": "Initial: 0 stored safely on React slot",
+              "tone": "data",
+              "checks": []
             }
           },
           {
             "at": "say4",
-            "caption": "Dual buffering strategies maintain current and work in progress fibers.",
-            "values": {
-              "b1": {
-                "text": "state"
-              },
-              "b2": {
-                "text": "Fiber"
-              },
-              "b3": {
-                "text": "memoizedState"
-              },
-              "b4": {
-                "text": "mountState"
-              }
+            "caption": "Allocate persistent state slot and setter with React hook.",
+            "left": {
+              "code": "brokenLocalCounter()",
+              "result": "Local variable forgotten once function returns",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "useState(0) -> [count, setCount]",
+              "result": "First click: 1 (persists and triggers render)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Remember stored count safely outside function body cleanly.",
+            "left": {
+              "code": "let remembered = initialValue;",
+              "result": "Memory lives outside render call frame",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "setCount(getCount() + 1);",
+              "result": "Second click: 2 (builds on remembered 1)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Schedule fresh render where updated state appears on screen.",
+            "left": {
+              "code": "No re-render scheduled",
+              "result": "Screen stays frozen at stale UI",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "setRounds(1) schedules fresh render",
+              "result": "React calls component again with rounds = 1",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Asynchronous Batching & Dispatch Update Queues: Direct vs Functional State Updates",
-      "codeHash": "1417276dd2652536ce34126cd20bc71007765752f56d847cbbca42e00c5320b7",
+      "partIndex": 1,
+      "partTitle": "Updating State Safely with Previous Value (prev => ...)",
+      "codeHash": "53037e7259f7f3a71810ce43ea941dd834a2835261ecf0ad6c17b3511b991148",
       "spec": {
-        "template": "flow",
-        "title": "Asynchronous State Dispatch FIFO Update Queue",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "useState",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "stale closure",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "update queue",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "circular",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Render Snapshot vs Functional Updater (prev => ...) Queue",
+        "boxes": [
+          { "id": "snapshot", "label": "snapshot", "tappable": true },
+          { "id": "pending", "label": "pending", "tappable": true },
+          { "id": "nextCount", "label": "nextCount", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "State setters schedule updates asynchronously without immediate rerenders.",
-            "values": {
-              "n1": {
-                "text": "useState"
-              },
-              "n2": {
-                "text": "stale closure"
-              },
-              "n3": {
-                "text": "update queue"
-              },
-              "n4": {
-                "text": "circular"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Reading updated state immediately encounters previous closed scope values.",
+            "caption": "Freeze render snapshot value so repeating writes compute identical target.",
             "values": {
-              "n1": {
-                "text": "useState"
-              },
-              "n2": {
-                "text": "stale closure"
-              },
-              "n3": {
-                "text": "update queue"
-              },
-              "n4": {
-                "text": "circular"
-              }
+              "snapshot": { "var": "snapshot", "line": 2 },
+              "pending": { "var": "pending", "line": 3 },
+              "nextCount": { "text": "snapshot" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Multiple state updates within one event handler capture closed values.",
-            "values": {
-              "n1": {
-                "text": "useState"
-              },
-              "n2": {
-                "text": "stale closure"
-              },
-              "n3": {
-                "text": "update queue"
-              },
-              "n4": {
-                "text": "circular"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "snapshot": "data", "pending": "idle", "nextCount": "idle" }
           },
           {
             "at": "say4",
-            "caption": "Update queues track pending actions in circular singly linked lists.",
+            "caption": "Chain functional updater cleanly onto latest previous total.",
             "values": {
-              "n1": {
-                "text": "useState"
-              },
-              "n2": {
-                "text": "stale closure"
-              },
-              "n3": {
-                "text": "update queue"
-              },
-              "n4": {
-                "text": "circular"
-              }
+              "snapshot": { "out": 1 },
+              "pending": { "out": 2 },
+              "nextCount": { "var": "nextCount", "line": 10 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "snapshot": "error", "pending": "ok", "nextCount": "data" }
+          },
+          {
+            "at": "say7",
+            "caption": "Compare two snapshot additions against sequential callback updater mode.",
+            "values": {
+              "snapshot": { "out": 1 },
+              "pending": { "out": 2 },
+              "nextCount": { "out": 3 }
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "snapshot": "error", "pending": "ok", "nextCount": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Enforce zero floor clamp on minus and fallback on unknown actions.",
+            "values": {
+              "snapshot": { "text": "minus" },
+              "pending": { "out": 4 },
+              "nextCount": { "out": 5 }
+            },
+            "tones": { "snapshot": "data", "pending": "ok", "nextCount": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Asynchronous State Dispatch FIFO Update Queue",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "useState",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "stale closure",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "update queue",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "circular",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Render Snapshot vs Functional Updater (prev => ...) Queue",
+        "boxes": [
+          { "id": "snapshot", "label": "snapshot", "tappable": true },
+          { "id": "pending", "label": "pending", "tappable": true },
+          { "id": "nextCount", "label": "nextCount", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "State setters schedule updates asynchronously without immediate rerenders.",
-            "values": {
-              "n1": {
-                "text": "useState"
-              },
-              "n2": {
-                "text": "stale closure"
-              },
-              "n3": {
-                "text": "update queue"
-              },
-              "n4": {
-                "text": "circular"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Reading updated state immediately encounters previous closed scope values.",
+            "caption": "Freeze render snapshot value so repeating writes compute identical target.",
             "values": {
-              "n1": {
-                "text": "useState"
-              },
-              "n2": {
-                "text": "stale closure"
-              },
-              "n3": {
-                "text": "update queue"
-              },
-              "n4": {
-                "text": "circular"
-              }
+              "snapshot": "count stays frozen at 2 in this render",
+              "pending": "awaiting next setter callback",
+              "nextCount": "2 + 1 runs twice -> lands at 3"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Multiple state updates within one event handler capture closed values.",
-            "values": {
-              "n1": {
-                "text": "useState"
-              },
-              "n2": {
-                "text": "stale closure"
-              },
-              "n3": {
-                "text": "update queue"
-              },
-              "n4": {
-                "text": "circular"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "snapshot": "data", "pending": "idle", "nextCount": "idle" }
           },
           {
             "at": "say4",
-            "caption": "Update queues track pending actions in circular singly linked lists.",
+            "caption": "Chain functional updater cleanly onto latest previous total.",
             "values": {
-              "n1": {
-                "text": "useState"
-              },
-              "n2": {
-                "text": "stale closure"
-              },
-              "n3": {
-                "text": "update queue"
-              },
-              "n4": {
-                "text": "circular"
-              }
+              "snapshot": "Two snapshot updates: 3",
+              "pending": "Two prev=> updates: 4 (2 -> 3 -> 4)",
+              "nextCount": "function nextCount(count, action)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "data",
-              "n4": "ok"
+            "tones": { "snapshot": "error", "pending": "ok", "nextCount": "data" }
+          },
+          {
+            "at": "say7",
+            "caption": "Compare two snapshot additions against sequential callback updater mode.",
+            "values": {
+              "snapshot": "Fixed value ignores intermediate step",
+              "pending": "Updater passes newest pending value forward",
+              "nextCount": "nextCount(2, 'plus') === 3"
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "snapshot": "error", "pending": "ok", "nextCount": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "Enforce zero floor clamp on minus and fallback on unknown actions.",
+            "values": {
+              "snapshot": "Math.max(0, count - 1) stops at zero",
+              "pending": "minus (0 floor): 0",
+              "nextCount": "unknown (5): 5 (returns count unchanged)"
+            },
+            "tones": { "snapshot": "data", "pending": "ok", "nextCount": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Automatic Batching in React 18 Concurrent Mode vs Microtask & Promise Flushes",
-      "codeHash": "7ebeedeb7b35f5e7d8471a72f5d179c70951aba5b09a665e262e9d65556903b9",
+      "partIndex": 2,
+      "partTitle": "Toggling Saved Bookmarks & Switching Active Filter Tabs",
+      "codeHash": "aad54a99e859013cd20fb7b1eb4046ab30b9276124e8327e99bbeff220206443",
       "spec": {
-        "template": "boxes",
-        "title": "Automatic Batching across Asynchronous Boundaries",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Synthetic Event Handlers",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Event Loop",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Automatic Batching",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Concurrent Mode",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Boolean Drawer Toggle & Object.is Tab Bailout States",
+        "states": [
+          { "id": "hidden", "label": "Notes Hidden" },
+          { "id": "shown", "label": "Notes Visible" },
+          { "id": "tabAll", "label": "Tab: all" },
+          { "id": "tabInterview", "label": "Tab: interview" },
+          { "id": "skipped", "label": "Same Tab Skip" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Minimizing browser rendering overhead remains a primary engineering goal.",
-            "values": {
-              "b1": {
-                "text": "Synthetic Event Handlers"
-              },
-              "b2": {
-                "text": "Event Loop"
-              },
-              "b3": {
-                "text": "Automatic Batching"
-              },
-              "b4": {
-                "text": "Concurrent Mode"
-              }
+            "at": "say3",
+            "caption": "Flip boolean notes flag cleanly between true and false.",
+            "currentState": "shown",
+            "transition": {
+              "from": "hidden",
+              "to": "shown",
+              "label": { "var": "showNotes", "line": 12 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tone": "ok"
           },
           {
-            "at": "say2",
-            "caption": "Synthetic event handlers bundled state mutations in single passes.",
-            "values": {
-              "b1": {
-                "text": "Synthetic Event Handlers"
-              },
-              "b2": {
-                "text": "Event Loop"
-              },
-              "b3": {
-                "text": "Automatic Batching"
-              },
-              "b4": {
-                "text": "Concurrent Mode"
-              }
+            "at": "say5",
+            "caption": "Skip unnecessary render work when next tab matches identically.",
+            "currentState": "skipped",
+            "transition": {
+              "from": "tabInterview",
+              "to": "skipped",
+              "label": { "out": 4 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tone": "data"
           },
+          {
+            "at": "say7",
+            "caption": "Toggle drawer visibility from hidden false up to visible true.",
+            "currentState": "hidden",
+            "transition": {
+              "from": "shown",
+              "to": "hidden",
+              "label": { "out": 2 }
+            },
+            "tone": "idle"
+          },
+          {
+            "at": "say11",
+            "caption": "Compute visible filtered rows during render without duplicate state.",
+            "currentState": "tabInterview",
+            "transition": {
+              "from": "tabAll",
+              "to": "tabInterview",
+              "label": { "out": 3 }
+            },
+            "tone": "ok"
+          }
+        ]
+      },
+      "filled": {
+        "template": "states",
+        "title": "Boolean Drawer Toggle & Object.is Tab Bailout States",
+        "states": [
+          { "id": "hidden", "label": "Notes Hidden" },
+          { "id": "shown", "label": "Notes Visible" },
+          { "id": "tabAll", "label": "Tab: all" },
+          { "id": "tabInterview", "label": "Tab: interview" },
+          { "id": "skipped", "label": "Same Tab Skip" }
+        ],
+        "steps": [
           {
             "at": "say3",
-            "caption": "Event loop execution processes synchronous call stacks before task queues.",
-            "values": {
-              "b1": {
-                "text": "Synthetic Event Handlers"
-              },
-              "b2": {
-                "text": "Event Loop"
-              },
-              "b3": {
-                "text": "Automatic Batching"
-              },
-              "b4": {
-                "text": "Concurrent Mode"
-              }
+            "caption": "Flip boolean notes flag cleanly between true and false.",
+            "currentState": "shown",
+            "transition": {
+              "from": "hidden",
+              "to": "shown",
+              "label": "setShowNotes(prev => !prev) flips false -> true"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
+            "tone": "ok"
+          },
+          {
+            "at": "say5",
+            "caption": "Skip unnecessary render work when next tab matches identically.",
+            "currentState": "skipped",
+            "transition": {
+              "from": "tabInterview",
+              "to": "skipped",
+              "label": "Object.is('interview', 'interview') -> skip render"
+            },
+            "tone": "data"
+          },
+          {
+            "at": "say7",
+            "caption": "Toggle drawer visibility from hidden false up to visible true.",
+            "currentState": "hidden",
+            "transition": {
+              "from": "shown",
+              "to": "hidden",
+              "label": "Hide panel: false (toggles cleanly back)"
+            },
+            "tone": "idle"
+          },
+          {
+            "at": "say11",
+            "caption": "Compute visible filtered rows during render without duplicate state.",
+            "currentState": "tabInterview",
+            "transition": {
+              "from": "tabAll",
+              "to": "tabInterview",
+              "label": "Derive visibleJobs from activeTab during render"
+            },
+            "tone": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 3,
+      "partTitle": "Updating Objects & Arrays in State Without Mutating",
+      "codeHash": "526a6505823b8383a7d9af1c153b0345850addabd84444ecee797ae95a8cbded",
+      "spec": {
+        "template": "compare",
+        "title": "Mutating Same Box Reference vs Fresh Immutable Copy",
+        "leftLabel": "Direct Mutation (Same Memory Box)",
+        "rightLabel": "Spread Copy (Fresh Object / Array)",
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Compare box memory reference instead of mutated inner sticky note.",
+            "left": {
+              "code": "job.saved = true; setJob(job);",
+              "result": { "text": "Object.is" },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "setJob({ ...job, saved: !job.saved });",
+              "result": { "var": "updated1", "line": 6 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say4",
-            "caption": "Automatic batching unifies state updates across all execution contexts.",
-            "values": {
-              "b1": {
-                "text": "Synthetic Event Handlers"
-              },
-              "b2": {
-                "text": "Event Loop"
-              },
-              "b3": {
-                "text": "Automatic Batching"
-              },
-              "b4": {
-                "text": "Concurrent Mode"
-              }
+            "caption": "Copy object properties with spread before flipping saved status.",
+            "left": {
+              "code": "jobs.push(newJob); setJobs(jobs);",
+              "result": { "text": "mutating" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "[...jobsList, newJob]",
+              "result": { "var": "nextList", "line": 11 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Preserve untouched fields while returning brand-new saved object.",
+            "left": {
+              "code": "Mutating job1 in place",
+              "result": { "out": 1 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "return { ...job, saved: !job.saved };",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Create fresh array copy instead of mutating original jobs list.",
+            "left": {
+              "code": "Same length on old list",
+              "result": { "out": 3 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "nextList !== jobsList",
+              "result": { "out": 4 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Automatic Batching across Asynchronous Boundaries",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Synthetic Event Handlers",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Event Loop",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Automatic Batching",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Concurrent Mode",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Mutating Same Box Reference vs Fresh Immutable Copy",
+        "leftLabel": "Direct Mutation (Same Memory Box)",
+        "rightLabel": "Spread Copy (Fresh Object / Array)",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Minimizing browser rendering overhead remains a primary engineering goal.",
-            "values": {
-              "b1": {
-                "text": "Synthetic Event Handlers"
-              },
-              "b2": {
-                "text": "Event Loop"
-              },
-              "b3": {
-                "text": "Automatic Batching"
-              },
-              "b4": {
-                "text": "Concurrent Mode"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Synthetic event handlers bundled state mutations in single passes.",
-            "values": {
-              "b1": {
-                "text": "Synthetic Event Handlers"
-              },
-              "b2": {
-                "text": "Event Loop"
-              },
-              "b3": {
-                "text": "Automatic Batching"
-              },
-              "b4": {
-                "text": "Concurrent Mode"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Event loop execution processes synchronous call stacks before task queues.",
-            "values": {
-              "b1": {
-                "text": "Synthetic Event Handlers"
-              },
-              "b2": {
-                "text": "Event Loop"
-              },
-              "b3": {
-                "text": "Automatic Batching"
-              },
-              "b4": {
-                "text": "Concurrent Mode"
-              }
+            "caption": "Compare box memory reference instead of mutated inner sticky note.",
+            "left": {
+              "code": "job.saved = true; setJob(job);",
+              "result": "Object.is(job, job) is true -> React skips render!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
+            "right": {
+              "code": "setJob({ ...job, saved: !job.saved });",
+              "result": "New box reference triggers immediate UI redraw",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say4",
-            "caption": "Automatic batching unifies state updates across all execution contexts.",
-            "values": {
-              "b1": {
-                "text": "Synthetic Event Handlers"
-              },
-              "b2": {
-                "text": "Event Loop"
-              },
-              "b3": {
-                "text": "Automatic Batching"
-              },
-              "b4": {
-                "text": "Concurrent Mode"
-              }
+            "caption": "Copy object properties with spread before flipping saved status.",
+            "left": {
+              "code": "jobs.push(newJob); setJobs(jobs);",
+              "result": "Direct array mutation leaves ref unchanged",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "[...jobsList, newJob]",
+              "result": "Builds fresh array preserving old list untouched",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Preserve untouched fields while returning brand-new saved object.",
+            "left": {
+              "code": "Mutating job1 in place",
+              "result": "Original untouched: false vs New saved flag: true",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "return { ...job, saved: !job.saved };",
+              "result": "Created fresh object ref? true | Kept title? true",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Create fresh array copy instead of mutating original jobs list.",
+            "left": {
+              "code": "Same length on old list",
+              "result": "Array lengths -> old: 1 | new: 2",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "nextList !== jobsList",
+              "result": "Created fresh array ref? true",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Object Reference Equality (Object.is) & The Mutation Bailout Trap",
-      "codeHash": "f43897861d2c4858b891edda5d55696f90f6025b5e4844c92285b9cb6457da97",
+      "partIndex": 4,
+      "partTitle": "Lazy State Initializers & PinIT Job Tracker Toolbar",
+      "codeHash": "66e861f339714d9ebd2a02ad858c78e64f2da8b2d2f101dc1f7118322059b717",
       "spec": {
         "template": "flow",
-        "title": "Object Reference Equality vs Immutability Bailout",
+        "title": "Eager Call Every Render vs Lazy Initializer Once on Mount",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Object.is",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "reference",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "State Tearing",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Concurrent React",
-            "tappable": false
-          }
+          { "id": "buildRuns", "label": "buildRuns", "tappable": true },
+          { "id": "eager", "label": "eager", "tappable": true },
+          { "id": "lazy", "label": "lazy", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Enterprise domains store composite state entities inside component memory.",
-            "values": {
-              "n1": {
-                "text": "Object.is"
-              },
-              "n2": {
-                "text": "reference"
-              },
-              "n3": {
-                "text": "State Tearing"
-              },
-              "n4": {
-                "text": "Concurrent React"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Dispatch pipelines evaluate object reference equality before rerendering.",
+            "caption": "Evaluate eager setup call on every render even when ignored.",
             "values": {
-              "n1": {
-                "text": "Object.is"
-              },
-              "n2": {
-                "text": "reference"
-              },
-              "n3": {
-                "text": "State Tearing"
-              },
-              "n4": {
-                "text": "Concurrent React"
-              }
+              "buildRuns": { "text": "render" },
+              "eager": { "var": "eager", "line": 19 },
+              "lazy": { "text": "" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Mutating object properties directly shares identical memory pointers.",
-            "values": {
-              "n1": {
-                "text": "Object.is"
-              },
-              "n2": {
-                "text": "reference"
-              },
-              "n3": {
-                "text": "State Tearing"
-              },
-              "n4": {
-                "text": "Concurrent React"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "buildRuns": "data", "eager": "error", "lazy": "idle" },
+            "arrows": [["buildRuns", "eager"]]
           },
           {
             "at": "say4",
-            "caption": "Direct in place mutations cause catastrophic tearing across render trees.",
+            "caption": "Pass arrow recipe function so React executes setup only once.",
             "values": {
-              "n1": {
-                "text": "Object.is"
-              },
-              "n2": {
-                "text": "reference"
-              },
-              "n3": {
-                "text": "State Tearing"
-              },
-              "n4": {
-                "text": "Concurrent React"
-              }
+              "buildRuns": { "text": "function" },
+              "eager": { "text": "eager" },
+              "lazy": { "var": "lazy", "line": 20 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "error",
-              "n4": "ok"
+            "tones": { "buildRuns": "data", "eager": "idle", "lazy": "ok" },
+            "arrows": [["buildRuns", "lazy"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Compare repeated eager initializer work against single lazy mount.",
+            "values": {
+              "buildRuns": { "text": "setup" },
+              "eager": { "out": 1 },
+              "lazy": { "out": 2 }
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "buildRuns": "data", "eager": "error", "lazy": "ok" },
+            "arrows": [["buildRuns", "eager"], ["buildRuns", "lazy"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Combine lazy jobs state, tab filter, and saved toggle toolbar.",
+            "values": {
+              "buildRuns": { "text": "TrackerToolbar" },
+              "eager": { "out": 2 },
+              "lazy": { "out": 3 }
+            },
+            "tones": { "buildRuns": "ok", "eager": "ok", "lazy": "ok" },
+            "arrows": [["buildRuns", "lazy"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Object Reference Equality vs Immutability Bailout",
+        "title": "Eager Call Every Render vs Lazy Initializer Once on Mount",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Object.is",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "reference",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "State Tearing",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Concurrent React",
-            "tappable": false
-          }
+          { "id": "buildRuns", "label": "buildRuns", "tappable": true },
+          { "id": "eager", "label": "eager", "tappable": true },
+          { "id": "lazy", "label": "lazy", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Enterprise domains store composite state entities inside component memory.",
-            "values": {
-              "n1": {
-                "text": "Object.is"
-              },
-              "n2": {
-                "text": "reference"
-              },
-              "n3": {
-                "text": "State Tearing"
-              },
-              "n4": {
-                "text": "Concurrent React"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Dispatch pipelines evaluate object reference equality before rerendering.",
+            "caption": "Evaluate eager setup call on every render even when ignored.",
             "values": {
-              "n1": {
-                "text": "Object.is"
-              },
-              "n2": {
-                "text": "reference"
-              },
-              "n3": {
-                "text": "State Tearing"
-              },
-              "n4": {
-                "text": "Concurrent React"
-              }
+              "buildRuns": "Parentheses () invoke helper every render",
+              "eager": "useState(buildStarter()) discards value on renders 2, 3",
+              "lazy": "(waiting)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Mutating object properties directly shares identical memory pointers.",
-            "values": {
-              "n1": {
-                "text": "Object.is"
-              },
-              "n2": {
-                "text": "reference"
-              },
-              "n3": {
-                "text": "State Tearing"
-              },
-              "n4": {
-                "text": "Concurrent React"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "buildRuns": "data", "eager": "error", "lazy": "idle" },
+            "arrows": [["buildRuns", "eager"]]
           },
           {
             "at": "say4",
-            "caption": "Direct in place mutations cause catastrophic tearing across render trees.",
+            "caption": "Pass arrow recipe function so React executes setup only once.",
             "values": {
-              "n1": {
-                "text": "Object.is"
-              },
-              "n2": {
-                "text": "reference"
-              },
-              "n3": {
-                "text": "State Tearing"
-              },
-              "n4": {
-                "text": "Concurrent React"
-              }
+              "buildRuns": "Pass function reference () => buildStarter()",
+              "eager": "Re-runs on every state click",
+              "lazy": "Runs strictly once on initial mount"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "error",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Lazy State Initialization: Eliminating Expensive Recomputation on Re-renders",
-      "codeHash": "fe0e1ad050ca84ae1905af5c72a46ed338ce455f6504cd89685b9ae4907bfacf",
-      "spec": {
-        "template": "boxes",
-        "title": "Lazy Initializer Mount Execution Strategy",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Lazy Initial State",
-            "tappable": false
+            "tones": { "buildRuns": "data", "eager": "idle", "lazy": "ok" },
+            "arrows": [["buildRuns", "lazy"]]
           },
           {
-            "id": "b2",
-            "label": "computation",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "call-by-value",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "localStorage",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Initial state computation requires significant resources on client devices.",
+            "at": "say7",
+            "caption": "Compare repeated eager initializer work against single lazy mount.",
             "values": {
-              "b1": {
-                "text": "Lazy Initial State"
-              },
-              "b2": {
-                "text": "computation"
-              },
-              "b3": {
-                "text": "call-by-value"
-              },
-              "b4": {
-                "text": "localStorage"
-              }
+              "buildRuns": "Measured over 3 simulated renders",
+              "eager": "Eager initializer calls across 3 renders: 3",
+              "lazy": "Lazy initializer calls across 3 renders: 1"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "buildRuns": "data", "eager": "error", "lazy": "ok" },
+            "arrows": [["buildRuns", "eager"], ["buildRuns", "lazy"]]
           },
           {
-            "at": "say2",
-            "caption": "Call by value evaluation semantics execute direct expressions repeatedly.",
+            "at": "say8",
+            "caption": "Combine lazy jobs state, tab filter, and saved toggle toolbar.",
             "values": {
-              "b1": {
-                "text": "Lazy Initial State"
-              },
-              "b2": {
-                "text": "computation"
-              },
-              "b3": {
-                "text": "call-by-value"
-              },
-              "b4": {
-                "text": "localStorage"
-              }
+              "buildRuns": "TrackerToolbar pairs jobs + activeTab + savedOnly",
+              "eager": "buildRuns stays 1 across all clicks",
+              "lazy": "Starter jobs stored safely: 2"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Lazy initial state computation eliminates redundant execution overhead.",
-            "values": {
-              "b1": {
-                "text": "Lazy Initial State"
-              },
-              "b2": {
-                "text": "computation"
-              },
-              "b3": {
-                "text": "call-by-value"
-              },
-              "b4": {
-                "text": "localStorage"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Reading browser storage APIs benefits directly from lazy initialization.",
-            "values": {
-              "b1": {
-                "text": "Lazy Initial State"
-              },
-              "b2": {
-                "text": "computation"
-              },
-              "b3": {
-                "text": "call-by-value"
-              },
-              "b4": {
-                "text": "localStorage"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "ok"
-            }
-          }
-        ]
-      },
-      "filled": {
-        "template": "boxes",
-        "title": "Lazy Initializer Mount Execution Strategy",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Lazy Initial State",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "computation",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "call-by-value",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "localStorage",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Initial state computation requires significant resources on client devices.",
-            "values": {
-              "b1": {
-                "text": "Lazy Initial State"
-              },
-              "b2": {
-                "text": "computation"
-              },
-              "b3": {
-                "text": "call-by-value"
-              },
-              "b4": {
-                "text": "localStorage"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Call by value evaluation semantics execute direct expressions repeatedly.",
-            "values": {
-              "b1": {
-                "text": "Lazy Initial State"
-              },
-              "b2": {
-                "text": "computation"
-              },
-              "b3": {
-                "text": "call-by-value"
-              },
-              "b4": {
-                "text": "localStorage"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Lazy initial state computation eliminates redundant execution overhead.",
-            "values": {
-              "b1": {
-                "text": "Lazy Initial State"
-              },
-              "b2": {
-                "text": "computation"
-              },
-              "b3": {
-                "text": "call-by-value"
-              },
-              "b4": {
-                "text": "localStorage"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Reading browser storage APIs benefits directly from lazy initialization.",
-            "values": {
-              "b1": {
-                "text": "Lazy Initial State"
-              },
-              "b2": {
-                "text": "computation"
-              },
-              "b3": {
-                "text": "call-by-value"
-              },
-              "b4": {
-                "text": "localStorage"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "ok"
-            }
+            "tones": { "buildRuns": "ok", "eager": "ok", "lazy": "ok" },
+            "arrows": [["buildRuns", "lazy"]]
           }
         ]
       }

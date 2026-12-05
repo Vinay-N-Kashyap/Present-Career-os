@@ -2,1389 +2,606 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 13,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Event Delegation Architecture & The Root Mount Container: React 16 (document) vs React 17+ (rootNode)",
-      "codeHash": "c70911bc7bc27930e82b81285461ac76f3dcf16ffb042a84570dc4c035c8674f",
+      "partIndex": 0,
+      "partTitle": "React Event Props (onClick) & Passing Function References",
+      "codeHash": "736101ab09361c197c554daedde4d7966cff07b192e6368abbbc225eee1fbf3a",
       "spec": {
-        "template": "flow",
-        "title": "Centralized Root Container Event Delegation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Event Delegation",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "document",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "rootNode",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "centralized",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Immediate Call onClick={handleSave()} vs Reference onClick={handleSave}",
+        "leftLabel": "Immediate Call: handleSave()",
+        "rightLabel": "Waiting Reference: handleSave",
         "steps": [
-          {
-            "at": "say1",
-            "caption": "Event handling in graphical interfaces presents major challenges.",
-            "values": {
-              "n1": {
-                "text": "Event Delegation"
-              },
-              "n2": {
-                "text": "document"
-              },
-              "n3": {
-                "text": "rootNode"
-              },
-              "n4": {
-                "text": "centralized"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Event delegation attaches single centralized listeners to parent elements.",
-            "values": {
-              "n1": {
-                "text": "Event Delegation"
-              },
-              "n2": {
-                "text": "document"
-              },
-              "n3": {
-                "text": "rootNode"
-              },
-              "n4": {
-                "text": "centralized"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
           {
             "at": "say3",
-            "caption": "Legacy frameworks attached centralized event listeners to the document.",
-            "values": {
-              "n1": {
-                "text": "Event Delegation"
-              },
-              "n2": {
-                "text": "document"
-              },
-              "n3": {
-                "text": "rootNode"
-              },
-              "n4": {
-                "text": "centralized"
-              }
+            "caption": "Replace lowercase string attributes with camelCase function props.",
+            "left": {
+              "code": "onclick=\"handleSave()\"",
+              "result": { "text": "string" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Modern architectures delegate events directly to the root DOM container.",
-            "values": {
-              "n1": {
-                "text": "Event Delegation"
-              },
-              "n2": {
-                "text": "document"
-              },
-              "n3": {
-                "text": "rootNode"
-              },
-              "n4": {
-                "text": "centralized"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Centralized Root Container Event Delegation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Event Delegation",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "document",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "rootNode",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "centralized",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Event handling in graphical interfaces presents major challenges.",
-            "values": {
-              "n1": {
-                "text": "Event Delegation"
-              },
-              "n2": {
-                "text": "document"
-              },
-              "n3": {
-                "text": "rootNode"
-              },
-              "n4": {
-                "text": "centralized"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Event delegation attaches single centralized listeners to parent elements.",
-            "values": {
-              "n1": {
-                "text": "Event Delegation"
-              },
-              "n2": {
-                "text": "document"
-              },
-              "n3": {
-                "text": "rootNode"
-              },
-              "n4": {
-                "text": "centralized"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Legacy frameworks attached centralized event listeners to the document.",
-            "values": {
-              "n1": {
-                "text": "Event Delegation"
-              },
-              "n2": {
-                "text": "document"
-              },
-              "n3": {
-                "text": "rootNode"
-              },
-              "n4": {
-                "text": "centralized"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Modern architectures delegate events directly to the root DOM container.",
-            "values": {
-              "n1": {
-                "text": "Event Delegation"
-              },
-              "n2": {
-                "text": "document"
-              },
-              "n3": {
-                "text": "rootNode"
-              },
-              "n4": {
-                "text": "centralized"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "The SyntheticEvent Wrapper & The Demise of Event Pooling: Memory Recycling vs Modern V8 Optimization",
-      "codeHash": "f2f194b043594470209cfc21948277e0f2b5d06c84fa16d60a9490bf8f7c7452",
-      "spec": {
-        "template": "boxes",
-        "title": "Legacy Event Pooling vs Modern Immutable Allocation",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "SyntheticEvent",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Event Pooling",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "wrapper",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "dispatched",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Early browser platforms handled DOM events with sharp differences.",
-            "values": {
-              "b1": {
-                "text": "SyntheticEvent"
-              },
-              "b2": {
-                "text": "Event Pooling"
-              },
-              "b3": {
-                "text": "wrapper"
-              },
-              "b4": {
-                "text": "dispatched"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
+            "right": {
+              "code": "onClick={handleSave}",
+              "result": { "var": "handleSave", "line": 1 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say2",
-            "caption": "SyntheticEvent wrappers normalize event properties across modern browsers.",
-            "values": {
-              "b1": {
-                "text": "SyntheticEvent"
-              },
-              "b2": {
-                "text": "Event Pooling"
-              },
-              "b3": {
-                "text": "wrapper"
-              },
-              "b4": {
-                "text": "dispatched"
-              }
+            "at": "say5",
+            "caption": "Avoid invoking handleSave right away during JSX render evaluation.",
+            "left": {
+              "code": "<button onClick={handleSave()}>",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
+            "right": {
+              "code": "<button onClick={handleSave}>",
+              "result": { "var": "simulateRender", "line": 5 },
+              "tone": "data",
+              "checks": []
             }
           },
           {
-            "at": "say3",
-            "caption": "Allocating wrapper objects created significant overhead in legacy engines.",
-            "values": {
-              "b1": {
-                "text": "SyntheticEvent"
-              },
-              "b2": {
-                "text": "Event Pooling"
-              },
-              "b3": {
-                "text": "wrapper"
-              },
-              "b4": {
-                "text": "dispatched"
-              }
+            "at": "say8",
+            "caption": "Pass callable function reference so React waits until user clicks.",
+            "left": {
+              "code": "typeof propValue === 'string'",
+              "result": { "text": "undefined" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "error",
-              "b4": "idle"
+            "right": {
+              "code": "typeof propValue === 'function'",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Event pooling recycled shared wrapper instances across dispatched events.",
-            "values": {
-              "b1": {
-                "text": "SyntheticEvent"
-              },
-              "b2": {
-                "text": "Event Pooling"
-              },
-              "b3": {
-                "text": "wrapper"
-              },
-              "b4": {
-                "text": "dispatched"
-              }
+            "at": "say10",
+            "caption": "Compare premature render string against deferred handleSave click.",
+            "left": {
+              "code": "simulateRender(handleSave(), ...)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "simulateRender(handleSave, ...)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Legacy Event Pooling vs Modern Immutable Allocation",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "SyntheticEvent",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Event Pooling",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "wrapper",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "dispatched",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Immediate Call onClick={handleSave()} vs Reference onClick={handleSave}",
+        "leftLabel": "Immediate Call: handleSave()",
+        "rightLabel": "Waiting Reference: handleSave",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Early browser platforms handled DOM events with sharp differences.",
-            "values": {
-              "b1": {
-                "text": "SyntheticEvent"
-              },
-              "b2": {
-                "text": "Event Pooling"
-              },
-              "b3": {
-                "text": "wrapper"
-              },
-              "b4": {
-                "text": "dispatched"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "SyntheticEvent wrappers normalize event properties across modern browsers.",
-            "values": {
-              "b1": {
-                "text": "SyntheticEvent"
-              },
-              "b2": {
-                "text": "Event Pooling"
-              },
-              "b3": {
-                "text": "wrapper"
-              },
-              "b4": {
-                "text": "dispatched"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Allocating wrapper objects created significant overhead in legacy engines.",
-            "values": {
-              "b1": {
-                "text": "SyntheticEvent"
-              },
-              "b2": {
-                "text": "Event Pooling"
-              },
-              "b3": {
-                "text": "wrapper"
-              },
-              "b4": {
-                "text": "dispatched"
-              }
+            "caption": "Replace lowercase string attributes with camelCase function props.",
+            "left": {
+              "code": "onclick=\"handleSave()\"",
+              "result": "HTML string attribute ignored by React JSX",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "error",
-              "b4": "idle"
+            "right": {
+              "code": "onClick={handleSave}",
+              "result": "Real JS function attached via camelCase prop",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say4",
-            "caption": "Event pooling recycled shared wrapper instances across dispatched events.",
-            "values": {
-              "b1": {
-                "text": "SyntheticEvent"
-              },
-              "b2": {
-                "text": "Event Pooling"
-              },
-              "b3": {
-                "text": "wrapper"
-              },
-              "b4": {
-                "text": "dispatched"
-              }
+            "at": "say5",
+            "caption": "Avoid invoking handleSave right away during JSX render evaluation.",
+            "left": {
+              "code": "<button onClick={handleSave()}>",
+              "result": "Runs during render -> passes return string instead!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "data",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "<button onClick={handleSave}>",
+              "result": "Stores function pointer safely until click time",
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Pass callable function reference so React waits until user clicks.",
+            "left": {
+              "code": "typeof propValue === 'string'",
+              "result": "Clicking later does nothing (not a function)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "typeof propValue === 'function'",
+              "result": "Right: handleSave -> waited for click -> Saved job",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Compare premature render string against deferred handleSave click.",
+            "left": {
+              "code": "simulateRender(handleSave(), ...)",
+              "result": "Wrong: handleSave() -> ran during render!",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "simulateRender(handleSave, ...)",
+              "result": "Right: handleSave -> waited for click -> Saved job to PinIT",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Propagation Mechanics: React Bubble vs Native Capture & stopPropagation Boundaries",
-      "codeHash": "4ca6b49f41eaf825183c6afc2108eccaf266a234664e302be0f7a50fff59b74e",
-      "spec": {
-        "template": "boxes",
-        "title": "Propagation Phases and Stop Propagation Boundary",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "propagation",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "stopPropagation",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "capture",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "bubble",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Event propagation navigates dual layer pipelines across component trees.",
-            "values": {
-              "b1": {
-                "text": "propagation"
-              },
-              "b2": {
-                "text": "stopPropagation"
-              },
-              "b3": {
-                "text": "capture"
-              },
-              "b4": {
-                "text": "bubble"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Native browser events bubble through target nodes to reach the root.",
-            "values": {
-              "b1": {
-                "text": "propagation"
-              },
-              "b2": {
-                "text": "stopPropagation"
-              },
-              "b3": {
-                "text": "capture"
-              },
-              "b4": {
-                "text": "bubble"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Deterministic execution sequences trigger native capture listeners first.",
-            "values": {
-              "b1": {
-                "text": "propagation"
-              },
-              "b2": {
-                "text": "stopPropagation"
-              },
-              "b3": {
-                "text": "capture"
-              },
-              "b4": {
-                "text": "bubble"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Invoking stopPropagation halts synthetic bubbling along the virtual tree.",
-            "values": {
-              "b1": {
-                "text": "propagation"
-              },
-              "b2": {
-                "text": "stopPropagation"
-              },
-              "b3": {
-                "text": "capture"
-              },
-              "b4": {
-                "text": "bubble"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
-          }
-        ]
-      },
-      "filled": {
-        "template": "boxes",
-        "title": "Propagation Phases and Stop Propagation Boundary",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "propagation",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "stopPropagation",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "capture",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "bubble",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Event propagation navigates dual layer pipelines across component trees.",
-            "values": {
-              "b1": {
-                "text": "propagation"
-              },
-              "b2": {
-                "text": "stopPropagation"
-              },
-              "b3": {
-                "text": "capture"
-              },
-              "b4": {
-                "text": "bubble"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Native browser events bubble through target nodes to reach the root.",
-            "values": {
-              "b1": {
-                "text": "propagation"
-              },
-              "b2": {
-                "text": "stopPropagation"
-              },
-              "b3": {
-                "text": "capture"
-              },
-              "b4": {
-                "text": "bubble"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Deterministic execution sequences trigger native capture listeners first.",
-            "values": {
-              "b1": {
-                "text": "propagation"
-              },
-              "b2": {
-                "text": "stopPropagation"
-              },
-              "b3": {
-                "text": "capture"
-              },
-              "b4": {
-                "text": "bubble"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Invoking stopPropagation halts synthetic bubbling along the virtual tree.",
-            "values": {
-              "b1": {
-                "text": "propagation"
-              },
-              "b2": {
-                "text": "stopPropagation"
-              },
-              "b3": {
-                "text": "capture"
-              },
-              "b4": {
-                "text": "bubble"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "High-Frequency Streaming Events & Passive Event Listeners: scroll, touchmove & wheel Off the Main Thread",
-      "codeHash": "8f78bf2749874153822b3abf2e56c6a2af8ca64194a05aef428d9e13de59f664",
+      "partIndex": 1,
+      "partTitle": "Passing Arguments to Handlers & Reading the Event Object (e)",
+      "codeHash": "3bffd147df3aef29c176fbe4610ea23cce53e602aa7d67af91614c1c1c6a07d4",
       "spec": {
         "template": "flow",
-        "title": "Hardware Accelerated Passive Scroll Pipeline",
+        "title": "Arrow Wrapper Capturing job.id & Forwarding Event Object",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "touchmove",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "wheel",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "compositor",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "passive",
-            "tappable": false
-          }
+          { "id": "jobs", "label": "jobs", "tappable": true },
+          { "id": "handlers", "label": "handlers", "tappable": true },
+          { "id": "selectJob", "label": "selectJob", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Synthetic dispatch handles discrete interactions such as button clicks.",
-            "values": {
-              "n1": {
-                "text": "touchmove"
-              },
-              "n2": {
-                "text": "wheel"
-              },
-              "n3": {
-                "text": "compositor"
-              },
-              "n4": {
-                "text": "passive"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Browser engines divide rendering workloads across distinct threads.",
-            "values": {
-              "n1": {
-                "text": "touchmove"
-              },
-              "n2": {
-                "text": "wheel"
-              },
-              "n3": {
-                "text": "compositor"
-              },
-              "n4": {
-                "text": "passive"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
             "at": "say3",
-            "caption": "Non passive listeners force the compositor thread to wait for main loops.",
+            "caption": "Wrap custom arguments inside inline arrow function waiting for click.",
             "values": {
-              "n1": {
-                "text": "touchmove"
-              },
-              "n2": {
-                "text": "wheel"
-              },
-              "n3": {
-                "text": "compositor"
-              },
-              "n4": {
-                "text": "passive"
-              }
+              "jobs": { "var": "jobs", "line": 5 },
+              "handlers": { "text": "arrow" },
+              "selectJob": { "var": "selectJob", "line": 1 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "jobs": "data", "handlers": "data", "selectJob": "idle" },
+            "arrows": [["jobs", "handlers"]]
           },
           {
-            "at": "say4",
-            "caption": "Hardware touch coordinates stream directly to browser compositors.",
+            "at": "say5",
+            "caption": "Read normalized event properties like type and target across browsers.",
             "values": {
-              "n1": {
-                "text": "touchmove"
-              },
-              "n2": {
-                "text": "wheel"
-              },
-              "n3": {
-                "text": "compositor"
-              },
-              "n4": {
-                "text": "passive"
-              }
+              "jobs": { "text": "SyntheticEvent" },
+              "handlers": { "var": "handlers", "line": 10 },
+              "selectJob": { "text": "click" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "jobs": "data", "handlers": "ok", "selectJob": "data" },
+            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Map tracked jobs into separate arrow wrappers holding each identifier.",
+            "values": {
+              "jobs": { "text": "Frontend" },
+              "handlers": { "out": 3 },
+              "selectJob": { "out": 1 }
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "jobs": "data", "handlers": "ok", "selectJob": "ok" },
+            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Invoke each card wrapper cleanly without mixing job entries.",
+            "values": {
+              "jobs": { "text": "Backend" },
+              "handlers": { "out": 1 },
+              "selectJob": { "out": 2 }
+            },
+            "tones": { "jobs": "ok", "handlers": "ok", "selectJob": "ok" },
+            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Hardware Accelerated Passive Scroll Pipeline",
+        "title": "Arrow Wrapper Capturing job.id & Forwarding Event Object",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "touchmove",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "wheel",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "compositor",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "passive",
-            "tappable": false
-          }
+          { "id": "jobs", "label": "jobs", "tappable": true },
+          { "id": "handlers", "label": "handlers", "tappable": true },
+          { "id": "selectJob", "label": "selectJob", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Synthetic dispatch handles discrete interactions such as button clicks.",
-            "values": {
-              "n1": {
-                "text": "touchmove"
-              },
-              "n2": {
-                "text": "wheel"
-              },
-              "n3": {
-                "text": "compositor"
-              },
-              "n4": {
-                "text": "passive"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Browser engines divide rendering workloads across distinct threads.",
-            "values": {
-              "n1": {
-                "text": "touchmove"
-              },
-              "n2": {
-                "text": "wheel"
-              },
-              "n3": {
-                "text": "compositor"
-              },
-              "n4": {
-                "text": "passive"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
             "at": "say3",
-            "caption": "Non passive listeners force the compositor thread to wait for main loops.",
+            "caption": "Wrap custom arguments inside inline arrow function waiting for click.",
             "values": {
-              "n1": {
-                "text": "touchmove"
-              },
-              "n2": {
-                "text": "wheel"
-              },
-              "n3": {
-                "text": "compositor"
-              },
-              "n4": {
-                "text": "passive"
-              }
+              "jobs": "[{ id: 101, Frontend }, { id: 102, Backend }]",
+              "handlers": "() => onSelectJob(job.id) waits safely",
+              "selectJob": "(not called yet during render)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "error",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "jobs": "data", "handlers": "data", "selectJob": "idle" },
+            "arrows": [["jobs", "handlers"]]
           },
           {
-            "at": "say4",
-            "caption": "Hardware touch coordinates stream directly to browser compositors.",
+            "at": "say5",
+            "caption": "Read normalized event properties like type and target across browsers.",
             "values": {
-              "n1": {
-                "text": "touchmove"
-              },
-              "n2": {
-                "text": "wheel"
-              },
-              "n3": {
-                "text": "compositor"
-              },
-              "n4": {
-                "text": "passive"
-              }
+              "jobs": "SyntheticEvent passes e.type & e.currentTarget",
+              "handlers": "(e) => selectJob(job.id, e.type)",
+              "selectJob": "Receives exact job.id + 'click'"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "jobs": "data", "handlers": "ok", "selectJob": "data" },
+            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Map tracked jobs into separate arrow wrappers holding each identifier.",
+            "values": {
+              "jobs": "Card 1 -> id: 101 (Frontend)",
+              "handlers": "Handler count: 2 waiting closures built",
+              "selectJob": "Click card 1: Opened job #101 via click"
             },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "jobs": "data", "handlers": "ok", "selectJob": "ok" },
+            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Invoke each card wrapper cleanly without mixing job entries.",
+            "values": {
+              "jobs": "Card 2 -> id: 102 (Backend)",
+              "handlers": "Card 1 selects #101 independently",
+              "selectJob": "Click card 2: Opened job #102 via click"
+            },
+            "tones": { "jobs": "ok", "handlers": "ok", "selectJob": "ok" },
+            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Keyboard Accessibility Dispatch & Interactive Focus Pipelines: a11y, onKeyDown vs onKeyUp & Focus Traps",
-      "codeHash": "30b7e5adbab540a5d4697444005d4292ef8a3de849db314706b51c5d7ec790ae",
+      "partIndex": 2,
+      "partTitle": "Keyboard Events (onKeyDown), Enter Key Checks & Native Buttons",
+      "codeHash": "11f6d5a2d1e9d4998ffad430b2ef40b114909e4d06280260187db62e6bf11ad2",
       "spec": {
-        "template": "boxes",
-        "title": "Keyboard Accessibility Interaction Contract",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "accessibility",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "tabindex",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "keyboard",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "focus",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Keyboard Shortcut Routing via Strict event.key Checks",
+        "states": [
+          { "id": "typing", "label": "Typing Input" },
+          { "id": "enter", "label": "Submit Search" },
+          { "id": "escape", "label": "Clear Search" },
+          { "id": "ignored", "label": "Non-Enter Key" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Authoring guidelines recommend implementing roving tabindex patterns.",
-            "values": {
-              "b1": {
-                "text": "accessibility"
-              },
-              "b2": {
-                "text": "tabindex"
-              },
-              "b3": {
-                "text": "keyboard"
-              },
-              "b4": {
-                "text": "focus"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Digital accessibility standards require full keyboard navigation support.",
-            "values": {
-              "b1": {
-                "text": "accessibility"
-              },
-              "b2": {
-                "text": "tabindex"
-              },
-              "b3": {
-                "text": "keyboard"
-              },
-              "b4": {
-                "text": "focus"
-              }
+            "caption": "Listen for key presses cleanly via onKeyDown and event key string.",
+            "currentState": "typing",
+            "transition": {
+              "from": "typing",
+              "to": "enter",
+              "label": { "var": "isEnterKey", "line": 1 }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Keyboard users navigate focusable elements across the document flow.",
-            "values": {
-              "b1": {
-                "text": "accessibility"
-              },
-              "b2": {
-                "text": "tabindex"
-              },
-              "b3": {
-                "text": "keyboard"
-              },
-              "b4": {
-                "text": "focus"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Custom interactive widgets must implement complete accessibility contracts.",
-            "values": {
-              "b1": {
-                "text": "accessibility"
-              },
-              "b2": {
-                "text": "tabindex"
-              },
-              "b3": {
-                "text": "keyboard"
-              },
-              "b4": {
-                "text": "focus"
-              }
+            "caption": "Match exact capitalized Enter string across modern browsers.",
+            "currentState": "ignored",
+            "transition": {
+              "from": "typing",
+              "to": "ignored",
+              "label": { "out": 2 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tone": "error"
+          },
+          {
+            "at": "say7",
+            "caption": "Choose native button elements for automatic keyboard focus and activation.",
+            "currentState": "enter",
+            "transition": {
+              "from": "typing",
+              "to": "enter",
+              "label": { "out": 1 }
+            },
+            "tone": "ok"
+          },
+          {
+            "at": "say11",
+            "caption": "Route Enter and Escape keys cleanly into separate shortcut actions.",
+            "currentState": "escape",
+            "transition": {
+              "from": "typing",
+              "to": "escape",
+              "label": { "out": 5 }
+            },
+            "tone": "ok"
+          }
+        ]
+      },
+      "filled": {
+        "template": "states",
+        "title": "Keyboard Shortcut Routing via Strict event.key Checks",
+        "states": [
+          { "id": "typing", "label": "Typing Input" },
+          { "id": "enter", "label": "Submit Search" },
+          { "id": "escape", "label": "Clear Search" },
+          { "id": "ignored", "label": "Non-Enter Key" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Listen for key presses cleanly via onKeyDown and event key string.",
+            "currentState": "typing",
+            "transition": {
+              "from": "typing",
+              "to": "enter",
+              "label": "onKeyDown checks event.key === 'Enter'"
+            },
+            "tone": "data"
+          },
+          {
+            "at": "say4",
+            "caption": "Match exact capitalized Enter string across modern browsers.",
+            "currentState": "ignored",
+            "transition": {
+              "from": "typing",
+              "to": "ignored",
+              "label": "enter -> isEnterKey: false (case-sensitive)"
+            },
+            "tone": "error"
+          },
+          {
+            "at": "say7",
+            "caption": "Choose native button elements for automatic keyboard focus and activation.",
+            "currentState": "enter",
+            "transition": {
+              "from": "typing",
+              "to": "enter",
+              "label": "Enter -> isEnterKey: true (Submit search)"
+            },
+            "tone": "ok"
+          },
+          {
+            "at": "say11",
+            "caption": "Route Enter and Escape keys cleanly into separate shortcut actions.",
+            "currentState": "escape",
+            "transition": {
+              "from": "typing",
+              "to": "escape",
+              "label": "Action (Escape): Clear search cleanly"
+            },
+            "tone": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 3,
+      "partTitle": "Event Bubbling & Stopping Unwanted Clicks with e.stopPropagation()",
+      "codeHash": "f3504a5b1d3e98d1c2e603ae334252be0ccab8c83bf96a641dd483c0e6974422",
+      "spec": {
+        "template": "boxes",
+        "title": "Child Button Bubbling vs Isolated e.stopPropagation()",
+        "boxes": [
+          { "id": "stopped", "label": "stopped", "tappable": true },
+          { "id": "log", "label": "log", "tappable": true },
+          { "id": "simulateCardClick", "label": "simulateCardClick", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Watch inner click events bubble upward through ancestor elements.",
+            "values": {
+              "stopped": { "var": "stopped", "line": 3 },
+              "log": { "var": "log", "line": 2 },
+              "simulateCardClick": { "out": 1 }
+            },
+            "tones": { "stopped": "error", "log": "data", "simulateCardClick": "error" }
+          },
+          {
+            "at": "say6",
+            "caption": "Call stopPropagation inside child handler to isolate card click.",
+            "values": {
+              "stopped": { "text": "stopPropagation" },
+              "log": { "text": "Saved bookmark" },
+              "simulateCardClick": { "var": "simulateCardClick", "line": 1 }
+            },
+            "tones": { "stopped": "ok", "log": "ok", "simulateCardClick": "data" }
+          },
+          {
+            "at": "say7",
+            "caption": "Separate bubbling control cleanly from default browser behavior.",
+            "values": {
+              "stopped": { "text": "preventDefault" },
+              "log": { "text": "bubbling" },
+              "simulateCardClick": { "out": 2 }
+            },
+            "tones": { "stopped": "data", "log": "data", "simulateCardClick": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Compare double action bubble output against isolated bookmark save.",
+            "values": {
+              "stopped": { "out": 1 },
+              "log": { "out": 2 },
+              "simulateCardClick": { "out": 2 }
+            },
+            "tones": { "stopped": "error", "log": "ok", "simulateCardClick": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Keyboard Accessibility Interaction Contract",
+        "title": "Child Button Bubbling vs Isolated e.stopPropagation()",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "accessibility",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "tabindex",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "keyboard",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "focus",
-            "tappable": false
-          }
+          { "id": "stopped", "label": "stopped", "tappable": true },
+          { "id": "log", "label": "log", "tappable": true },
+          { "id": "simulateCardClick", "label": "simulateCardClick", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Authoring guidelines recommend implementing roving tabindex patterns.",
+            "at": "say3",
+            "caption": "Watch inner click events bubble upward through ancestor elements.",
             "values": {
-              "b1": {
-                "text": "accessibility"
-              },
-              "b2": {
-                "text": "tabindex"
-              },
-              "b3": {
-                "text": "keyboard"
-              },
-              "b4": {
-                "text": "focus"
-              }
+              "stopped": "stopped = false (bubbles to parent <article>)",
+              "log": "['Saved bookmark', 'Opened job details']",
+              "simulateCardClick": "Accidental double fire on outer card!"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "stopped": "error", "log": "data", "simulateCardClick": "error" }
           },
           {
-            "at": "say2",
-            "caption": "Digital accessibility standards require full keyboard navigation support.",
+            "at": "say6",
+            "caption": "Call stopPropagation inside child handler to isolate card click.",
             "values": {
-              "b1": {
-                "text": "accessibility"
-              },
-              "b2": {
-                "text": "tabindex"
-              },
-              "b3": {
-                "text": "keyboard"
-              },
-              "b4": {
-                "text": "focus"
-              }
+              "stopped": "e.stopPropagation() flips stopped = true",
+              "log": "['Saved bookmark'] only",
+              "simulateCardClick": "Parent card onClick skipped cleanly"
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "stopped": "ok", "log": "ok", "simulateCardClick": "data" }
           },
+          {
+            "at": "say7",
+            "caption": "Separate bubbling control cleanly from default browser behavior.",
+            "values": {
+              "stopped": "stopPropagation = stops parent handlers",
+              "log": "preventDefault = stops browser page reload",
+              "simulateCardClick": "Two distinct tools for two distinct jobs"
+            },
+            "tones": { "stopped": "data", "log": "data", "simulateCardClick": "ok" }
+          },
+          {
+            "at": "say10",
+            "caption": "Compare double action bubble output against isolated bookmark save.",
+            "values": {
+              "stopped": "Without: Saved bookmark -> Opened job details",
+              "log": "With: Saved bookmark",
+              "simulateCardClick": "Nested Save button stays 100% isolated"
+            },
+            "tones": { "stopped": "error", "log": "ok", "simulateCardClick": "ok" }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Connecting Click Handlers to Immutable State Updates (clickLike)",
+      "codeHash": "627438dc7a6e7fc6fe6e5d5bf21eca9466b22e77c35b51ca11739474d50829f8",
+      "spec": {
+        "template": "flow",
+        "title": "Immutable clickLike Copy Pipeline on Button Click",
+        "nodes": [
+          { "id": "post1", "label": "post1", "tappable": true },
+          { "id": "liked1", "label": "liked1", "tappable": true },
+          { "id": "unliked1", "label": "unliked1", "tappable": true }
+        ],
+        "steps": [
           {
             "at": "say3",
-            "caption": "Keyboard users navigate focusable elements across the document flow.",
+            "caption": "Avoid mutating post object in place so React detects changes.",
             "values": {
-              "b1": {
-                "text": "accessibility"
-              },
-              "b2": {
-                "text": "tabindex"
-              },
-              "b3": {
-                "text": "keyboard"
-              },
-              "b4": {
-                "text": "focus"
-              }
+              "post1": { "var": "post1", "line": 7 },
+              "liked1": { "text": "Object.is" },
+              "unliked1": { "text": "" }
             },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tones": { "post1": "data", "liked1": "data", "unliked1": "idle" },
+            "arrows": [["post1", "liked1"]]
           },
           {
-            "at": "say4",
-            "caption": "Custom interactive widgets must implement complete accessibility contracts.",
+            "at": "say5",
+            "caption": "Spread existing fields first to preserve title on fresh object.",
             "values": {
-              "b1": {
-                "text": "accessibility"
-              },
-              "b2": {
-                "text": "tabindex"
-              },
-              "b3": {
-                "text": "keyboard"
-              },
-              "b4": {
-                "text": "focus"
-              }
+              "post1": { "text": "Frontend Tips" },
+              "liked1": { "var": "liked1", "line": 8 },
+              "unliked1": { "out": 4 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "post1": "data", "liked1": "ok", "unliked1": "ok" },
+            "arrows": [["post1", "liked1"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Verify liked flag and original count stay clean after clicks.",
+            "values": {
+              "post1": { "out": 3 },
+              "liked1": { "out": 1 },
+              "unliked1": { "out": 2 }
+            },
+            "tones": { "post1": "ok", "liked1": "ok", "unliked1": "ok" },
+            "arrows": [["post1", "liked1"], ["liked1", "unliked1"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Wire pure clickLike helper directly into React state updater.",
+            "values": {
+              "post1": { "var": "clickLike", "line": 1 },
+              "liked1": { "out": 1 },
+              "unliked1": { "var": "unliked1", "line": 9 }
+            },
+            "tones": { "post1": "ok", "liked1": "ok", "unliked1": "ok" },
+            "arrows": [["post1", "liked1"], ["liked1", "unliked1"]]
+          }
+        ]
+      },
+      "filled": {
+        "template": "flow",
+        "title": "Immutable clickLike Copy Pipeline on Button Click",
+        "nodes": [
+          { "id": "post1", "label": "post1", "tappable": true },
+          { "id": "liked1", "label": "liked1", "tappable": true },
+          { "id": "unliked1", "label": "unliked1", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Avoid mutating post object in place so React detects changes.",
+            "values": {
+              "post1": "{ id: 1, title: 'Frontend Tips', liked: false, likes: 5 }",
+              "liked1": "New reference needed for React Object.is check",
+              "unliked1": "(awaiting second click)"
+            },
+            "tones": { "post1": "data", "liked1": "data", "unliked1": "idle" },
+            "arrows": [["post1", "liked1"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Spread existing fields first to preserve title on fresh object.",
+            "values": {
+              "post1": "...post keeps id: 1 & title: 'Frontend Tips'",
+              "liked1": "{ ...post1, liked: true, likes: 6 }",
+              "unliked1": "Kept title? true"
+            },
+            "tones": { "post1": "data", "liked1": "ok", "unliked1": "ok" },
+            "arrows": [["post1", "liked1"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Verify liked flag and original count stay clean after clicks.",
+            "values": {
+              "post1": "Fresh ref? true | Original intact? true (likes: 5)",
+              "liked1": "After like: true 6",
+              "unliked1": "After unlike: false 5"
+            },
+            "tones": { "post1": "ok", "liked1": "ok", "unliked1": "ok" },
+            "arrows": [["post1", "liked1"], ["liked1", "unliked1"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Wire pure clickLike helper directly into React state updater.",
+            "values": {
+              "post1": "setPost((prev) => clickLike(prev))",
+              "liked1": "Like click -> 6",
+              "unliked1": "Unlike click -> 5 (pure & testable)"
+            },
+            "tones": { "post1": "ok", "liked1": "ok", "unliked1": "ok" },
+            "arrows": [["post1", "liked1"], ["liked1", "unliked1"]]
           }
         ]
       }

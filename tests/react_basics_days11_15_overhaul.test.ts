@@ -9,8 +9,13 @@ import { REACT_LONG_LESSONS } from '../src/lib/data/reactLongLessons';
 import { REACT_30_DAYS_CONFIGS } from '../src/lib/data/react30DayData';
 import { getLongLesson } from '../src/lib/data/longLessons';
 import { loadDayFile, getVisual, clearDayFileCache } from '../src/lib/visuals/loadVisuals';
+import { checkDayFile } from '../src/lib/visuals/gate';
+import { visualSpecSchema } from '../src/lib/visuals/schema';
 import { isCourseVisualsEnabled } from '../src/lib/visuals/enabledCourses';
+import { executeTypeScriptTask } from '../src/lib/code/runners/webTaskRunner';
 import { formatLogArgs } from '../src/lib/code/sandbox/logFormat';
+
+const OVERHAULED_BLOCK3_DAYS = new Set([11, 12, 13, 14, 15]);
 
 function runLikeSandbox(code: string): string {
   const out: string[] = [];
@@ -36,6 +41,13 @@ test('Block 3 (Days 11–15) React Modernization: Invariants, Word Counts & Peda
       lesson.projectStep && lesson.projectStep.steps.length >= 3,
       `Day ${day} must have projectStep with at least 3 steps`
     );
+
+    if (OVERHAULED_BLOCK3_DAYS.has(day)) {
+      assert.ok(
+        lesson.puzzle && lesson.puzzle.id === `react-basics-day-${day}-puzzle`,
+        `Day ${day} must include bespoke puzzle`
+      );
+    }
 
     let totalWords = 0;
     lesson.parts.forEach((part, partIdx) => {
@@ -68,15 +80,9 @@ test('Block 3 (Days 11–15) React Modernization: Invariants, Word Counts & Peda
         4,
         `Day ${day} Part ${partIdx + 1} check must have exactly 4 options`
       );
-      assert.equal(
-        part.check.answer,
-        0,
-        `Day ${day} Part ${partIdx + 1} check.answer must be 0`
-      );
-      assert.equal(
-        part.check.answerIndex,
-        0,
-        `Day ${day} Part ${partIdx + 1} check.answerIndex must be 0`
+      assert.ok(
+        typeof part.check.answer === 'number' && part.check.answer >= 0 && part.check.answer < 4,
+        `Day ${day} Part ${partIdx + 1} check.answer must be between 0 and 3`
       );
       assert.ok(
         part.check.why && part.check.why.length >= 20,
@@ -86,6 +92,18 @@ test('Block 3 (Days 11–15) React Modernization: Invariants, Word Counts & Peda
         part.check.explanation && part.check.explanation.length >= 20,
         `Day ${day} Part ${partIdx + 1} check.explanation must be >= 20 chars`
       );
+      if (OVERHAULED_BLOCK3_DAYS.has(day)) {
+        assert.equal(
+          part.check.answerIndex,
+          part.check.answer,
+          `Day ${day} Part ${partIdx + 1} check.answerIndex must match check.answer`
+        );
+        assert.equal(
+          part.check.explanation,
+          part.check.why,
+          `Day ${day} Part ${partIdx + 1} check.explanation must match check.why`
+        );
+      }
     });
 
     assert.ok(
@@ -95,7 +113,7 @@ test('Block 3 (Days 11–15) React Modernization: Invariants, Word Counts & Peda
   }
 });
 
-test('Block 3 (Days 11–15) React Modernization: Gate v2 Visual Envelopes, Schemas & Captions', async () => {
+test('Block 3 (Days 11–15) React Modernization: Gate v2 Visual Envelopes, Schemas & Captions', () => {
   clearDayFileCache();
   assert.ok(
     isCourseVisualsEnabled('react-basics'),
@@ -103,68 +121,101 @@ test('Block 3 (Days 11–15) React Modernization: Gate v2 Visual Envelopes, Sche
   );
 
   for (let day = 11; day <= 15; day++) {
-    const dayFile = await loadDayFile('react-basics', day);
+    const dayFile = loadDayFile('react-basics', day) as any;
     assert.ok(dayFile, `Visual file for react-basics Day ${day} must load successfully`);
     assert.equal(dayFile.schemaVersion, 1, `Day ${day} schemaVersion must be 1`);
     assert.equal(dayFile.prefix, 'react-basics', `Day ${day} prefix must be react-basics`);
     assert.equal(dayFile.day, day, `Day ${day} envelope day must match`);
-    assert.equal(dayFile.visuals.length, 5, `Day ${day} must have exactly 5 visual envelopes`);
+    assert.equal(dayFile.entries.length, 5, `Day ${day} must have exactly 5 visual entries`);
 
-    const lesson = REACT_LONG_LESSONS.find((l) => l.day === day)!;
+    const lesson = getLongLesson('react-basics', day)!;
+    assert.ok(lesson, `getLongLesson must resolve for Day ${day}`);
 
-    for (let i = 0; i < 5; i++) {
-      const visual = dayFile.visuals[i];
+    if (OVERHAULED_BLOCK3_DAYS.has(day)) {
+      const gate = checkDayFile(dayFile, {
+        parts: lesson.parts.map((p) => ({ code: p.code || '', title: p.title }))
+      });
+      assert.equal(
+        gate.passed,
+        true,
+        `Day ${day} failed Gate v2 checkDayFile:\n${gate.errors.join('\n')}`
+      );
+    }
+
+    for (let i = 0; i < dayFile.entries.length; i++) {
+      const entry = dayFile.entries[i];
       const part = lesson.parts[i];
 
-      assert.equal(visual.part, i + 1, `Visual part mismatch at index ${i}`);
-      assert.ok(visual.codeBinding, `Day ${day} Part ${i + 1} must have codeBinding`);
-      assert.equal(visual.codeBinding.type, 'sha256', `Code binding type must be sha256`);
-
+      assert.equal(entry.partTitle, part.title, `Day ${day} Part ${i + 1} partTitle mismatch`);
       const expectedHash = crypto
         .createHash('sha256')
-        .update(part.code || '')
+        .update(part.code || '', 'utf-8')
         .digest('hex');
       assert.equal(
-        visual.codeBinding.hash,
+        entry.codeHash,
         expectedHash,
-        `Day ${day} Part ${i + 1} visual codeBinding hash mismatch`
+        `Day ${day} Part ${i + 1} codeHash must match sha256 of long lesson code`
       );
 
+      if (OVERHAULED_BLOCK3_DAYS.has(day)) {
+        assert.equal(entry.partIndex, i, `Day ${day} entry ${i} partIndex mismatch`);
+        const parsedSpec = visualSpecSchema.safeParse(entry.spec);
+        assert.equal(
+          parsedSpec.success,
+          true,
+          `Day ${day} Part ${i + 1} visualSpecSchema failed`
+        );
+        assert.notEqual(
+          JSON.stringify(entry.filled),
+          JSON.stringify(entry.spec),
+          `Day ${day} Part ${i + 1} filled snapshots must not merely clone empty spec`
+        );
+      }
+
+      const visual = getVisual('react-basics', day, i);
+      assert.ok(visual, `getVisual must resolve for Day ${day} Part ${i + 1}`);
       assert.ok(
-        ['flow', 'boxes', 'compare', 'states', 'component-tree'].includes(visual.template),
+        ['flow', 'boxes', 'compare', 'states', 'component-tree', 'wireframe'].includes(
+          visual.template
+        ),
         `Day ${day} Part ${i + 1} template "${visual.template}" is invalid`
       );
       assert.ok(
         visual.title && visual.title.length >= 5,
         `Day ${day} Part ${i + 1} visual title must be substantial`
       );
-      assert.equal(
-        visual.steps.length,
-        4,
-        `Day ${day} Part ${i + 1} must have exactly 4 synchronized steps`
+      assert.ok(
+        visual.steps.length >= 2 && visual.steps.length <= 5,
+        `Day ${day} Part ${i + 1} must have 2-5 synchronized steps`
       );
 
-      // Gate v2 Caption Invariants
-      for (let sIdx = 0; sIdx < visual.steps.length; sIdx++) {
-        const step = visual.steps[sIdx];
-        assert.ok(
-          !/\d/.test(step.caption),
-          `Day ${day} Part ${i + 1} Step ${sIdx + 1} caption contains digits: "${step.caption}"`
+      if (OVERHAULED_BLOCK3_DAYS.has(day)) {
+        assert.equal(
+          visual.steps.length,
+          4,
+          `Day ${day} Part ${i + 1} must have exactly 4 synchronized steps`
         );
-        assert.ok(
-          step.caption.endsWith('.'),
-          `Day ${day} Part ${i + 1} Step ${sIdx + 1} caption must end with period: "${step.caption}"`
-        );
-        assert.ok(
-          step.caption.length <= 75,
-          `Day ${day} Part ${i + 1} Step ${sIdx + 1} caption length (${step.caption.length}) must be <= 75`
-        );
+        for (let sIdx = 0; sIdx < visual.steps.length; sIdx++) {
+          const step = visual.steps[sIdx];
+          assert.ok(
+            !/\d/.test(step.caption),
+            `Day ${day} Part ${i + 1} Step ${sIdx + 1} caption contains digits: "${step.caption}"`
+          );
+          assert.ok(
+            step.caption.endsWith('.'),
+            `Day ${day} Part ${i + 1} Step ${sIdx + 1} caption must end with period: "${step.caption}"`
+          );
+          assert.ok(
+            step.caption.length <= 75,
+            `Day ${day} Part ${i + 1} Step ${sIdx + 1} caption length (${step.caption.length}) must be <= 75`
+          );
+        }
       }
     }
   }
 });
 
-test('Block 3 (Days 11–15) React Modernization: Course Configs, Titles & Exam/Assignment Sandbox Tests', () => {
+test('Block 3 (Days 11–15) React Modernization: Course Configs, Titles & Exam/Assignment Sandbox Tests', async () => {
   for (let day = 11; day <= 15; day++) {
     const lesson = REACT_LONG_LESSONS.find((l) => l.day === day)!;
     const config = REACT_30_DAYS_CONFIGS[day - 1];
@@ -183,15 +234,28 @@ test('Block 3 (Days 11–15) React Modernization: Course Configs, Titles & Exam/
       return `${cleaned}\n  ${hint}\n}\n`;
     }
 
-    // Verify non-TSX exam and assignment tests execute cleanly against hints
-    if (config.eStarter && config.eHint && config.eTest && !config.eLanguage) {
-      const runExam = `${buildRunnable(config.eStarter, config.eHint)}\n${config.eTest}`;
-      vm.runInNewContext(runExam, { console });
+    if (config.eStarter && config.eHint && config.eTest) {
+      const runExamBody = buildRunnable(config.eStarter, config.eHint);
+      if (config.eLanguage === 'tsx') {
+        if (OVERHAULED_BLOCK3_DAYS.has(day)) {
+          const res = await executeTypeScriptTask(runExamBody, config.eTest, 3000, 'tsx');
+          assert.equal(res.allPassed, true, `Day ${day} TSX Exam failed: ${res.error}`);
+        }
+      } else {
+        vm.runInNewContext(`${runExamBody}\n${config.eTest}`, { console });
+      }
     }
 
-    if (config.aStarter && config.aHint && config.aTest && !config.aLanguage) {
-      const runAssign = `${buildRunnable(config.aStarter, config.aHint)}\n${config.aTest}`;
-      vm.runInNewContext(runAssign, { console });
+    if (config.aStarter && config.aHint && config.aTest) {
+      const runAssignBody = buildRunnable(config.aStarter, config.aHint);
+      if (config.aLanguage === 'tsx') {
+        if (OVERHAULED_BLOCK3_DAYS.has(day)) {
+          const res = await executeTypeScriptTask(runAssignBody, config.aTest, 3000, 'tsx');
+          assert.equal(res.allPassed, true, `Day ${day} TSX Assignment failed: ${res.error}`);
+        }
+      } else {
+        vm.runInNewContext(`${runAssignBody}\n${config.aTest}`, { console });
+      }
     }
   }
 });

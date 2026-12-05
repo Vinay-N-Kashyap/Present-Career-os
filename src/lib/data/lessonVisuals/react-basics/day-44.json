@@ -1,633 +1,485 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 44,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "The Evolution of React Mutations: From Imperative Fetch Handlers and Redux Thunks to Declarative Server Actions",
-      "codeHash": "368623c8d9dd2824a022758dbedc17d0f787ec8a8b8eda342cd2cb91e74ef7d0",
+      "partTitle": "From Manual REST Boilerplate to 'use server' RPC Server Actions",
+      "codeHash": "03b76d8cdefedc99e027b2c4e4e6800b2e62273c2f77e925d91aa2321d08c433",
       "spec": {
         "template": "compare",
-        "title": "Mutation Architecture Comparison",
-        "left": {
-          "title": "Classical REST",
-          "subtitle": "REST API",
-          "items": [
-            {
-              "label": "Manual Handlers",
-              "text": "fetch",
-              "tone": "error"
-            },
-            {
-              "label": "Boilerplate Lines",
-              "text": "boilerplate",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Server Actions",
-          "subtitle": "Server Action RPC",
-          "items": [
-            {
-              "label": "Built-In RPC",
-              "text": "RPC",
-              "tone": "ok"
-            },
-            {
-              "label": "Type Safety",
-              "text": "typeSafety",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Manual REST Mutation Wiring vs. Declarative Server Action RPC",
+        "leftLabel": "Manual REST Fetch",
+        "rightLabel": "Server Action RPC",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Legacy mutations required repetitive chains of boilerplate code."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Developers manually extracted field values and serialized JSON."
+            "caption": "Avoid duplicating route files and manual fetch parsing for every mutation.",
+            "left": { "code": "/api/jobs/upvote route + fetch", "result": { "out": 1 }, "tone": "error", "checks": ["Two separate files"] },
+            "right": { "code": "'use server' action function", "result": { "out": 2 }, "tone": "ok", "checks": ["Typed direct import"] }
           },
           {
-            "at": "say8",
-            "highlight": [
-              "right"
-            ],
-            "caption": "A single round trip executes the mutation and streams wire trees."
+            "at": "say5",
+            "caption": "Collapse client boilerplate and double network round-trips into one call.",
+            "left": { "code": "POST mutation + GET refetch", "result": { "out": 1 }, "tone": "error", "checks": ["Two round-trips"] },
+            "right": { "code": "Single Action ID RPC response", "result": { "out": 2 }, "tone": "ok", "checks": ["One round-trip"] }
+          },
+          {
+            "at": "say6",
+            "caption": "Enforce server authentication and input validation inside every action.",
+            "left": { "code": "Auth check in REST route", "result": { "text": "MANUAL_REST" }, "tone": "data", "checks": ["Mandatory security"] },
+            "right": { "code": "Auth + validation in action", "result": { "text": "SERVER_ACTION" }, "tone": "ok", "checks": ["Safe POST endpoint"] }
+          },
+          {
+            "at": "say10",
+            "caption": "Stream updated Server Component trees back inside the same action reply.",
+            "left": { "code": "Manual client cache refetch", "result": { "out": 1 }, "tone": "error", "checks": ["Extra boilerplate"] },
+            "right": { "code": "Unified mutation + UI refresh", "result": { "out": 2 }, "tone": "ok", "checks": ["Zero fetch glue"] }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Mutation Architecture Comparison",
-        "left": {
-          "title": "Classical REST",
-          "subtitle": "REST API",
-          "items": [
-            {
-              "label": "Manual Handlers",
-              "text": "fetch",
-              "tone": "error"
-            },
-            {
-              "label": "Boilerplate Lines",
-              "text": "boilerplate",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Server Actions",
-          "subtitle": "Server Action RPC",
-          "items": [
-            {
-              "label": "Built-In RPC",
-              "text": "RPC",
-              "tone": "ok"
-            },
-            {
-              "label": "Type Safety",
-              "text": "typeSafety",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Manual REST Mutation Wiring vs. Declarative Server Action RPC",
+        "leftLabel": "Manual REST Fetch",
+        "rightLabel": "Server Action RPC",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Legacy mutations required repetitive chains of boilerplate code."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Developers manually extracted field values and serialized JSON."
+            "caption": "Avoid duplicating route files and manual fetch parsing for every mutation.",
+            "left": { "code": "/api/jobs/upvote route + fetch", "result": "MANUAL_REST -> lines=38, roundTrips=2", "tone": "error", "checks": ["Two separate files"] },
+            "right": { "code": "'use server' action function", "result": "SERVER_ACTION -> lines=9, roundTrips=1, linesSaved=29", "tone": "ok", "checks": ["Typed direct import"] }
           },
           {
-            "at": "say8",
-            "highlight": [
-              "right"
-            ],
-            "caption": "A single round trip executes the mutation and streams wire trees."
+            "at": "say5",
+            "caption": "Collapse client boilerplate and double network round-trips into one call.",
+            "left": { "code": "POST mutation + GET refetch", "result": "38 lines of manual client glue", "tone": "error", "checks": ["Two round-trips"] },
+            "right": { "code": "Single Action ID RPC response", "result": "29 lines saved, 1 clean round-trip", "tone": "ok", "checks": ["One round-trip"] }
+          },
+          {
+            "at": "say6",
+            "caption": "Enforce server authentication and input validation inside every action.",
+            "left": { "code": "Auth check in REST route", "result": "Validates session & payload", "tone": "data", "checks": ["Mandatory security"] },
+            "right": { "code": "Auth + validation in action", "result": "Validates session & FormData on server", "tone": "ok", "checks": ["Safe POST endpoint"] }
+          },
+          {
+            "at": "say10",
+            "caption": "Stream updated Server Component trees back inside the same action reply.",
+            "left": { "code": "Manual client cache refetch", "result": "MANUAL_REST -> lines=38, roundTrips=2", "tone": "error", "checks": ["Extra boilerplate"] },
+            "right": { "code": "Unified mutation + UI refresh", "result": "SERVER_ACTION -> lines=9, roundTrips=1, linesSaved=29", "tone": "ok", "checks": ["Zero fetch glue"] }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Progressive Enhancement & Native HTML Form Submissions: Zero-JS Form POST Fallbacks, FormData Parsing, and Automatic JSON RPC Upgrades",
-      "codeHash": "7d00429cdfa31b1756ebdb096c5dff53ea9b614610fb570c033a26e40e83efea",
+      "partTitle": "Progressive Enhancement with Native <form action={fn}> & FormData",
+      "codeHash": "dd8310098aa598bc8f1d377965d7613b98e5de17b77ea5634137ec2fb979aec1",
       "spec": {
         "template": "boxes",
-        "title": "Progressive Enhancement Modes",
+        "title": "Progressive Form Actions: Native POST Before JS -> Enhanced RPC After",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "HTML Form",
-            "desc": "form",
-            "tone": "idle"
-          },
-          {
-            "id": "b2",
-            "title": "HTTP POST",
-            "desc": "POST",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Client RPC",
-            "desc": "RPC",
-            "tone": "ok"
-          },
-          {
-            "id": "b4",
-            "title": "Native FormData",
-            "desc": "FormData",
-            "tone": "ok"
-          }
+          { "id": "fields", "label": "fields", "tappable": true },
+          { "id": "preJs", "label": "preJs", "tappable": true },
+          { "id": "postJs", "label": "postJs", "tappable": true }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "Browsers fall back to standard HTTP POST form submissions."
+            "caption": "Submit named FormData natively over HTTP POST before JS hydrates.",
+            "values": {
+              "fields": { "text": "NATIVE_POST" },
+              "preJs": { "out": 1 },
+              "postJs": { "text": "ENHANCED_RPC" }
+            },
+            "tones": { "fields": "data", "preJs": "ok", "postJs": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "b2",
-              "b4"
-            ],
-            "caption": "Servers execute actions on Node runtimes without client scripts."
+            "caption": "Upgrade seamlessly to non-blocking RPC transitions once React hydrates.",
+            "values": {
+              "fields": { "text": "ENHANCED_RPC" },
+              "preJs": { "out": 1 },
+              "postJs": { "out": 2 }
+            },
+            "tones": { "fields": "ok", "preJs": "ok", "postJs": "ok" }
           },
           {
-            "at": "say7",
-            "highlight": [
-              "b3"
-            ],
-            "caption": "React intercepts form submissions and packages asynchronous RPC calls."
+            "at": "say5",
+            "caption": "Read named input fields cleanly from FormData without extra state hooks.",
+            "values": {
+              "fields": { "text": "company" },
+              "preJs": { "out": 1 },
+              "postJs": { "out": 2 }
+            },
+            "tones": { "fields": "ok", "preJs": "ok", "postJs": "ok" }
+          },
+          {
+            "at": "say12",
+            "caption": "Validate required fields once on the server to protect both paths.",
+            "values": {
+              "fields": { "text": "invalid" },
+              "preJs": { "out": 1 },
+              "postJs": { "out": 3 }
+            },
+            "tones": { "fields": "error", "preJs": "ok", "postJs": "error" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Progressive Enhancement Modes",
+        "title": "Progressive Form Actions: Native POST Before JS -> Enhanced RPC After",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "HTML Form",
-            "desc": "form",
-            "tone": "idle"
-          },
-          {
-            "id": "b2",
-            "title": "HTTP POST",
-            "desc": "POST",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Client RPC",
-            "desc": "RPC",
-            "tone": "ok"
-          },
-          {
-            "id": "b4",
-            "title": "Native FormData",
-            "desc": "FormData",
-            "tone": "ok"
-          }
+          { "id": "fields", "label": "fields", "tappable": true },
+          { "id": "preJs", "label": "preJs", "tappable": true },
+          { "id": "postJs", "label": "postJs", "tappable": true }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "Browsers fall back to standard HTTP POST form submissions."
+            "caption": "Submit named FormData natively over HTTP POST before JS hydrates.",
+            "values": {
+              "fields": "company=Stripe&role=Frontend+Engineer",
+              "preJs": "Pre-Hydration -> ok=true, transport=NATIVE_POST, saved=\"Stripe - Frontend Engineer\"",
+              "postJs": "awaiting hydration"
+            },
+            "tones": { "fields": "data", "preJs": "ok", "postJs": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "b2",
-              "b4"
-            ],
-            "caption": "Servers execute actions on Node runtimes without client scripts."
+            "caption": "Upgrade seamlessly to non-blocking RPC transitions once React hydrates.",
+            "values": {
+              "fields": "company=Vercel&role=Staff+React",
+              "preJs": "Native fallback always ready",
+              "postJs": "Post-Hydration -> ok=true, transport=ENHANCED_RPC, saved=\"Vercel - Staff React\""
+            },
+            "tones": { "fields": "ok", "preJs": "ok", "postJs": "ok" }
           },
           {
-            "at": "say7",
-            "highlight": [
-              "b3"
-            ],
-            "caption": "React intercepts form submissions and packages asynchronous RPC calls."
+            "at": "say5",
+            "caption": "Read named input fields cleanly from FormData without extra state hooks.",
+            "values": {
+              "fields": "fields.get('company') + fields.get('role')",
+              "preJs": "Stripe - Frontend Engineer",
+              "postJs": "Vercel - Staff React"
+            },
+            "tones": { "fields": "ok", "preJs": "ok", "postJs": "ok" }
+          },
+          {
+            "at": "say12",
+            "caption": "Validate required fields once on the server to protect both paths.",
+            "values": {
+              "fields": "company=Stripe&role= (empty role!)",
+              "preJs": "Same server guard protects both",
+              "postJs": "Validation fail -> ok=false, error=\"Missing required fields\""
+            },
+            "tones": { "fields": "error", "preJs": "ok", "postJs": "error" }
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "The useActionState & useFormStatus Hook Architecture: Managing Mutative Pending States, Form Submission Metadata, and Action Result Payloads",
-      "codeHash": "64bfdc94f5ecf31b871eeb425e775e97f520ac71dd567c29886433798cd580db",
+      "partTitle": "Managing Action Lifecycle with useActionState & useFormStatus",
+      "codeHash": "ccb6bd7e0b86e7b3123a04aa61621f002cb395fdc0fd144675c3f7b7c658e7c3",
       "spec": {
         "template": "states",
-        "title": "useActionState Reactive Lifecycle",
+        "title": "useActionState Sequential Queue: Idle -> Queued -> Settling -> Idle",
         "states": [
-          {
-            "id": "s1",
-            "title": "Initial State",
-            "desc": "initialState",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Pending State",
-            "desc": "isPending",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Form Action",
-            "desc": "formAction",
-            "tone": "ok"
-          },
-          {
-            "id": "s4",
-            "title": "Committed State",
-            "desc": "ACTION_COMMITTED",
-            "tone": "ok"
-          }
+          { "id": "idle", "label": "Idle" },
+          { "id": "queued", "label": "Queued" },
+          { "id": "settling", "label": "Settling" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "s1",
-              "s2"
-            ],
-            "caption": "React flips the pending transition state during form submission."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "s2",
-              "s3"
-            ],
-            "caption": "Server results assign directly to state, triggering a clean render."
+            "at": "say4",
+            "caption": "Enqueue rapid action dispatches sequentially so every update runs in order.",
+            "currentState": "queued",
+            "transition": { "from": "idle", "to": "queued", "label": { "out": 1 } },
+            "tone": "data"
           },
           {
             "at": "say6",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "Any child component reads pending status via implicit context."
+            "caption": "Read ancestor form status inside a child button to disable double clicks.",
+            "currentState": "queued",
+            "transition": { "from": "queued", "to": "queued", "label": { "out": 2 } },
+            "tone": "data"
+          },
+          {
+            "at": "say9",
+            "caption": "Pass the first settled result cleanly as previous state into the next.",
+            "currentState": "settling",
+            "transition": { "from": "queued", "to": "settling", "label": { "out": 3 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say12",
+            "caption": "Flip pending back to false once the final queued dispatch finishes.",
+            "currentState": "idle",
+            "transition": { "from": "settling", "to": "idle", "label": { "out": 4 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "useActionState Reactive Lifecycle",
+        "title": "useActionState Sequential Queue: Idle -> Queued -> Settling -> Idle",
         "states": [
-          {
-            "id": "s1",
-            "title": "Initial State",
-            "desc": "initialState",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Pending State",
-            "desc": "isPending",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Form Action",
-            "desc": "formAction",
-            "tone": "ok"
-          },
-          {
-            "id": "s4",
-            "title": "Committed State",
-            "desc": "ACTION_COMMITTED",
-            "tone": "ok"
-          }
+          { "id": "idle", "label": "Idle" },
+          { "id": "queued", "label": "Queued" },
+          { "id": "settling", "label": "Settling" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "s1",
-              "s2"
-            ],
-            "caption": "React flips the pending transition state during form submission."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "s2",
-              "s3"
-            ],
-            "caption": "Server results assign directly to state, triggering a clean render."
+            "at": "say4",
+            "caption": "Enqueue rapid action dispatches sequentially so every update runs in order.",
+            "currentState": "queued",
+            "transition": { "from": "idle", "to": "queued", "label": "QUEUED payload=\"Prep system design\" | isPending=true, queueLen=1" },
+            "tone": "data"
           },
           {
             "at": "say6",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "Any child component reads pending status via implicit context."
+            "caption": "Read ancestor form status inside a child button to disable double clicks.",
+            "currentState": "queued",
+            "transition": { "from": "queued", "to": "queued", "label": "QUEUED payload=\"Follow up recruiter\" | isPending=true, queueLen=2" },
+            "tone": "data"
+          },
+          {
+            "at": "say9",
+            "caption": "Pass the first settled result cleanly as previous state into the next.",
+            "currentState": "settling",
+            "transition": { "from": "queued", "to": "settling", "label": "SETTLED -> count=1, msg=\"Saved: Prep system design\", isPending=true" },
+            "tone": "ok"
+          },
+          {
+            "at": "say12",
+            "caption": "Flip pending back to false once the final queued dispatch finishes.",
+            "currentState": "idle",
+            "transition": { "from": "settling", "to": "idle", "label": "SETTLED -> count=2, msg=\"Saved: Follow up recruiter\", isPending=false" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Optimistic UI Updates with useOptimistic: Immediate Client State Projection, Rollback Safeguards, and Server-Driven Path Revalidation",
-      "codeHash": "c02073c116434f95672d1ad6bd4d3b6df82e8a160684ed5fb89c5fc845e2df68",
+      "partTitle": "Instant Optimistic Projections & Building applyOptimisticDelta(currentCount, delta)",
+      "codeHash": "cfbe44af63bc74af1e3459d336330ecb9242369e32aac80353c7d8225c645bb9",
       "spec": {
         "template": "boxes",
-        "title": "Optimistic UI State Controls",
+        "title": "Clamped Optimistic Counter: applyOptimisticDelta(currentCount, delta)",
         "boxes": [
-          {
-            "id": "bx1",
-            "title": "Server Stock",
-            "desc": "serverStock",
-            "tone": "idle"
-          },
-          {
-            "id": "bx2",
-            "title": "Optimistic Stock",
-            "desc": "optimisticStock",
-            "tone": "ok"
-          },
-          {
-            "id": "bx3",
-            "title": "Rollback Guard",
-            "desc": "SERVER_REJECT_ROLLBACK",
-            "tone": "error"
-          },
-          {
-            "id": "bx4",
-            "title": "Cache Revalidation",
-            "desc": "revalidatePath",
-            "tone": "ok"
-          }
+          { "id": "curr", "label": "currentCount", "tappable": true },
+          { "id": "delta", "label": "delta", "tappable": true },
+          { "id": "next", "label": "applyOptimisticDelta", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "bx1",
-              "bx2"
-            ],
-            "caption": "React projects the expected future state before network transmission."
+            "at": "say10",
+            "caption": "Project positive counter increments immediately before the server replies.",
+            "values": {
+              "curr": { "out": 1 },
+              "delta": { "text": "delta" },
+              "next": { "out": 1 }
+            },
+            "tones": { "curr": "ok", "delta": "data", "next": "ok" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "bx2",
-              "bx3"
-            ],
-            "caption": "React discards optimistic projections and rolls back automatically."
+            "at": "say11",
+            "caption": "Clamp negative underflows safely at zero so counters never go negative.",
+            "values": {
+              "curr": { "out": 2 },
+              "delta": { "text": "delta" },
+              "next": { "out": 2 }
+            },
+            "tones": { "curr": "data", "delta": "error", "next": "ok" }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "bx4"
-            ],
-            "caption": "Server revalidation purges caches and streams updated wire trees."
+            "at": "say12",
+            "caption": "Preserve positive results cleanly when applying partial negative deltas.",
+            "values": {
+              "curr": { "out": 3 },
+              "delta": { "text": "delta" },
+              "next": { "out": 3 }
+            },
+            "tones": { "curr": "ok", "delta": "data", "next": "ok" }
+          },
+          {
+            "at": "say15",
+            "caption": "Handle zero deltas and starting-at-zero counts cleanly without bugs.",
+            "values": {
+              "curr": { "out": 4 },
+              "delta": { "out": 6 },
+              "next": { "out": 7 }
+            },
+            "tones": { "curr": "ok", "delta": "ok", "next": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Optimistic UI State Controls",
+        "title": "Clamped Optimistic Counter: applyOptimisticDelta(currentCount, delta)",
         "boxes": [
-          {
-            "id": "bx1",
-            "title": "Server Stock",
-            "desc": "serverStock",
-            "tone": "idle"
-          },
-          {
-            "id": "bx2",
-            "title": "Optimistic Stock",
-            "desc": "optimisticStock",
-            "tone": "ok"
-          },
-          {
-            "id": "bx3",
-            "title": "Rollback Guard",
-            "desc": "SERVER_REJECT_ROLLBACK",
-            "tone": "error"
-          },
-          {
-            "id": "bx4",
-            "title": "Cache Revalidation",
-            "desc": "revalidatePath",
-            "tone": "ok"
-          }
+          { "id": "curr", "label": "currentCount", "tappable": true },
+          { "id": "delta", "label": "delta", "tappable": true },
+          { "id": "next", "label": "applyOptimisticDelta", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "bx1",
-              "bx2"
-            ],
-            "caption": "React projects the expected future state before network transmission."
+            "at": "say10",
+            "caption": "Project positive counter increments immediately before the server replies.",
+            "values": {
+              "curr": "5",
+              "delta": "+2",
+              "next": "(5, 2) -> 7"
+            },
+            "tones": { "curr": "ok", "delta": "data", "next": "ok" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "bx2",
-              "bx3"
-            ],
-            "caption": "React discards optimistic projections and rolls back automatically."
+            "at": "say11",
+            "caption": "Clamp negative underflows safely at zero so counters never go negative.",
+            "values": {
+              "curr": "2",
+              "delta": "-5 (underflow!)",
+              "next": "(2, -5) -> 0 (clamped at 0)"
+            },
+            "tones": { "curr": "data", "delta": "error", "next": "ok" }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "bx4"
-            ],
-            "caption": "Server revalidation purges caches and streams updated wire trees."
+            "at": "say12",
+            "caption": "Preserve positive results cleanly when applying partial negative deltas.",
+            "values": {
+              "curr": "10",
+              "delta": "-3",
+              "next": "(10, -3) -> 7 (not 0!)"
+            },
+            "tones": { "curr": "ok", "delta": "data", "next": "ok" }
+          },
+          {
+            "at": "say15",
+            "caption": "Handle zero deltas and starting-at-zero counts cleanly without bugs.",
+            "values": {
+              "curr": "(4, 0) -> 4",
+              "delta": "(0, 3) -> 3",
+              "next": "(0, -1) -> 0"
+            },
+            "tones": { "curr": "ok", "delta": "ok", "next": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "End-to-End Server Action RPC & Optimistic Reconciliation Simulator: Building an RPC Form Dispatcher with Async Action Handlers, Optimistic UI State, and Rollback Mechanics",
-      "codeHash": "1e4f1089f541b5790bb1a14dd17f545f9bb4a0443bc04a0ee523317aac5ee030",
+      "partTitle": "Authoritative Rollback, Cache Revalidation & Building auditActionRollback()",
+      "codeHash": "a2b41264d5e2528f095ada019136c0ffa18f1646cf23e22beaf5c8f56d6ff53f",
       "spec": {
         "template": "flow",
-        "title": "Server Action RPC Pipeline",
+        "title": "Action Resolution Flow: applyOptimisticDelta -> Server -> auditActionRollback",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "clientSubmit",
-            "desc": "clientSubmit",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "serverAddToCart",
-            "desc": "serverAddToCart",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "remainingInventory",
-            "desc": "remainingInventory",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "clientLog",
-            "desc": "clientLog",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "serverAddToCart"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "remainingInventory"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "clientLog"
-          }
+          { "id": "proj", "label": "applyOptimisticDelta", "tappable": true },
+          { "id": "server", "label": "serverSuccess", "tappable": true },
+          { "id": "rollback", "label": "auditActionRollback", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "n1"
-            ],
-            "caption": "The pipeline integrates dispatching, optimistic states, and rollbacks."
+            "at": "say2",
+            "caption": "Commit the optimistic projection cleanly whenever the server succeeds.",
+            "values": {
+              "proj": { "text": "projectedAdd" },
+              "server": { "text": "true" },
+              "rollback": { "out": 1 }
+            },
+            "tones": { "proj": "data", "server": "ok", "rollback": "ok" },
+            "arrows": [["proj", "server"], ["server", "rollback"]]
           },
           {
             "at": "say3",
-            "highlight": [
-              "n1",
-              "n2"
-            ],
-            "caption": "The authoritative database decrements stock in transactions."
+            "caption": "Revert immediately to authoritative server state when a mutation fails.",
+            "values": {
+              "proj": { "text": "projectedAdd" },
+              "server": { "text": "false" },
+              "rollback": { "out": 2 }
+            },
+            "tones": { "proj": "data", "server": "error", "rollback": "ok" },
+            "arrows": [["proj", "server"], ["server", "rollback"]]
           },
           {
-            "at": "say5",
-            "highlight": [
-              "n2",
-              "n3",
-              "n4"
-            ],
-            "caption": "The rollback guard intercepts server action rejections smoothly."
+            "at": "say7",
+            "caption": "Preserve valid falsy zero values on success using an explicit ternary.",
+            "values": {
+              "proj": { "text": "projectedEmpty" },
+              "server": { "text": "true" },
+              "rollback": { "out": 3 }
+            },
+            "tones": { "proj": "ok", "server": "ok", "rollback": "ok" },
+            "arrows": [["server", "rollback"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Resolve both decrement confirmations and failure rollbacks accurately.",
+            "values": {
+              "proj": { "out": 4 },
+              "server": { "out": 5 },
+              "rollback": { "out": 3 }
+            },
+            "tones": { "proj": "ok", "server": "error", "rollback": "ok" },
+            "arrows": [["proj", "server"], ["server", "rollback"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Server Action RPC Pipeline",
+        "title": "Action Resolution Flow: applyOptimisticDelta -> Server -> auditActionRollback",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "clientSubmit",
-            "desc": "clientSubmit",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "serverAddToCart",
-            "desc": "serverAddToCart",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "remainingInventory",
-            "desc": "remainingInventory",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "clientLog",
-            "desc": "clientLog",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "serverAddToCart"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "remainingInventory"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "clientLog"
-          }
+          { "id": "proj", "label": "applyOptimisticDelta", "tappable": true },
+          { "id": "server", "label": "serverSuccess", "tappable": true },
+          { "id": "rollback", "label": "auditActionRollback", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "n1"
-            ],
-            "caption": "The pipeline integrates dispatching, optimistic states, and rollbacks."
+            "at": "say2",
+            "caption": "Commit the optimistic projection cleanly whenever the server succeeds.",
+            "values": {
+              "proj": "projectedAdd = 10",
+              "server": "serverSuccess = true",
+              "rollback": "Success (true, 10, 5) -> 10"
+            },
+            "tones": { "proj": "data", "server": "ok", "rollback": "ok" },
+            "arrows": [["proj", "server"], ["server", "rollback"]]
           },
           {
             "at": "say3",
-            "highlight": [
-              "n1",
-              "n2"
-            ],
-            "caption": "The authoritative database decrements stock in transactions."
+            "caption": "Revert immediately to authoritative server state when a mutation fails.",
+            "values": {
+              "proj": "projectedAdd = 10 (unconfirmed)",
+              "server": "serverSuccess = false",
+              "rollback": "Rollback (false, 10, 5) -> 5"
+            },
+            "tones": { "proj": "data", "server": "error", "rollback": "ok" },
+            "arrows": [["proj", "server"], ["server", "rollback"]]
           },
           {
-            "at": "say5",
-            "highlight": [
-              "n2",
-              "n3",
-              "n4"
-            ],
-            "caption": "The rollback guard intercepts server action rejections smoothly."
+            "at": "say7",
+            "caption": "Preserve valid falsy zero values on success using an explicit ternary.",
+            "values": {
+              "proj": "projectedEmpty = 0 (last seat booked!)",
+              "server": "serverSuccess = true",
+              "rollback": "Falsy zero success (true, 0, 5) -> 0"
+            },
+            "tones": { "proj": "ok", "server": "ok", "rollback": "ok" },
+            "arrows": [["server", "rollback"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Resolve both decrement confirmations and failure rollbacks accurately.",
+            "values": {
+              "proj": "Decrement success (true, 3, 8) -> 3",
+              "server": "Decrement rollback (false, 3, 8) -> 8",
+              "rollback": "Explicit ternary handles all types cleanly"
+            },
+            "tones": { "proj": "ok", "server": "error", "rollback": "ok" },
+            "arrows": [["proj", "server"], ["server", "rollback"]]
           }
         ]
       }

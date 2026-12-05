@@ -2,1305 +2,604 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 18,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "The Browser Render Pipeline & Asynchronous Paint: Layout Shift Mechanics",
-      "codeHash": "c116e023f901de78966963dd8e046f10221d905b72a8bb02ba96316ba24f0165",
+      "partIndex": 0,
+      "partTitle": "Styling in JSX: className vs class & External CSS Stylesheets",
+      "codeHash": "6660777c3a1e71cd1d0fa87014fc638f92bc5b717e636de314e95c01b96bddc7",
       "spec": {
-        "template": "flow",
-        "title": "Browser Render Pipeline & Asynchronous Layout Shifts",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "pipeline",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "paint",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "browser",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "flicker",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "HTML class & Missing Space vs Clean JSX className Pairing",
+        "leftLabel": "HTML class / Missing Space Bug",
+        "rightLabel": "JSX className Base + Modifier",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Engineers master low-level rendering mechanics.",
-            "values": {
-              "n1": {
-                "text": "pipeline"
-              },
-              "n2": {
-                "text": "paint"
-              },
-              "n3": {
-                "text": "browser"
-              },
-              "n4": {
-                "text": "flicker"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Browser traverses render tree during layout phase.",
-            "values": {
-              "n1": {
-                "text": "pipeline"
-              },
-              "n2": {
-                "text": "paint"
-              },
-              "n3": {
-                "text": "browser"
-              },
-              "n4": {
-                "text": "flicker"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Fiber reconciler computes virtual tree in memory.",
-            "values": {
-              "n1": {
-                "text": "pipeline"
-              },
-              "n2": {
-                "text": "paint"
-              },
-              "n3": {
-                "text": "browser"
-              },
-              "n4": {
-                "text": "flicker"
-              }
+            "caption": "Use camelCase className in JSX because class is reserved in JavaScript.",
+            "left": {
+              "code": "<span class=\"badge\">Offer</span>",
+              "result": { "text": "warning" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "<span className=\"badge\">Offer</span>",
+              "result": { "var": "baseClass", "line": 2 },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Asynchronous passive effects execute after commit.",
-            "values": {
-              "n1": {
-                "text": "pipeline"
-              },
-              "n2": {
-                "text": "paint"
-              },
-              "n3": {
-                "text": "browser"
-              },
-              "n4": {
-                "text": "flicker"
-              }
+            "at": "say5",
+            "caption": "Combine shared base class with tone modifier separated by one space.",
+            "left": {
+              "code": "Duplicate padding in every badge rule",
+              "result": { "text": "modifier" },
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
+            "right": {
+              "code": "className={`job-badge ${toneClass}`}",
+              "result": { "var": "toneClass", "line": 3 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Keep space gap between joined class names so CSS rules apply.",
+            "left": {
+              "code": "baseClass + toneClass // no space!",
+              "result": { "text": "job-badgebadge-offer" },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "baseClass + ' ' + toneClass",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Verify offer and applied badges output clean spaced class attributes.",
+            "left": {
+              "code": "renderJobBadge('applied')",
+              "result": { "out": 2 },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "renderJobBadge('offer')",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Browser Render Pipeline & Asynchronous Layout Shifts",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "pipeline",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "paint",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "browser",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "flicker",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "HTML class & Missing Space vs Clean JSX className Pairing",
+        "leftLabel": "HTML class / Missing Space Bug",
+        "rightLabel": "JSX className Base + Modifier",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Engineers master low-level rendering mechanics.",
-            "values": {
-              "n1": {
-                "text": "pipeline"
-              },
-              "n2": {
-                "text": "paint"
-              },
-              "n3": {
-                "text": "browser"
-              },
-              "n4": {
-                "text": "flicker"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Browser traverses render tree during layout phase.",
-            "values": {
-              "n1": {
-                "text": "pipeline"
-              },
-              "n2": {
-                "text": "paint"
-              },
-              "n3": {
-                "text": "browser"
-              },
-              "n4": {
-                "text": "flicker"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Fiber reconciler computes virtual tree in memory.",
-            "values": {
-              "n1": {
-                "text": "pipeline"
-              },
-              "n2": {
-                "text": "paint"
-              },
-              "n3": {
-                "text": "browser"
-              },
-              "n4": {
-                "text": "flicker"
-              }
+            "caption": "Use camelCase className in JSX because class is reserved in JavaScript.",
+            "left": {
+              "code": "<span class=\"badge\">Offer</span>",
+              "result": "Triggers React console warning in JSX",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "<span className=\"badge\">Offer</span>",
+              "result": "Compiles cleanly to DOM class attribute",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Asynchronous passive effects execute after commit.",
-            "values": {
-              "n1": {
-                "text": "pipeline"
-              },
-              "n2": {
-                "text": "paint"
-              },
-              "n3": {
-                "text": "browser"
-              },
-              "n4": {
-                "text": "flicker"
-              }
+            "at": "say5",
+            "caption": "Combine shared base class with tone modifier separated by one space.",
+            "left": {
+              "code": "Duplicate padding in every badge rule",
+              "result": "Harder to update shared badge sizing",
+              "tone": "idle",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
+            "right": {
+              "code": "className={`job-badge ${toneClass}`}",
+              "result": "Base .job-badge + modifier .badge-offer",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Keep space gap between joined class names so CSS rules apply.",
+            "left": {
+              "code": "baseClass + toneClass // no space!",
+              "result": "Glues into nonexistent 'job-badgebadge-offer'",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "baseClass + ' ' + toneClass",
+              "result": "<span class=\"job-badge badge-offer\">offer</span>",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Verify offer and applied badges output clean spaced class attributes.",
+            "left": {
+              "code": "renderJobBadge('applied')",
+              "result": "<span class=\"job-badge badge-default\">applied</span>",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "renderJobBadge('offer')",
+              "result": "<span class=\"job-badge badge-offer\">offer</span>",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "useLayoutEffect Internals: Synchronous Pre-Paint Execution & Main Thread Blocking",
-      "codeHash": "61949ad9dcabb65dbb1df7661e04b84d21c4962bda740490fa64fe289e650072",
+      "partIndex": 1,
+      "partTitle": "Dynamic Conditional Classes & Building classNames(...names)",
+      "codeHash": "42988b3d548ffbfff9ca43f6cdccff45d0ad4ff1193e09cb8172f05a6fefbdc4",
       "spec": {
-        "template": "boxes",
-        "title": "useLayoutEffect Synchronous Execution & Paint Blocking",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "useLayoutEffect",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "commit",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "synchronous",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "DOM",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "classNames(...names) Pipeline: Rest Args -> .filter(Boolean) -> .join(' ')",
+        "nodes": [
+          { "id": "names", "label": "names", "tappable": true },
+          { "id": "Boolean", "label": "Boolean", "tappable": true },
+          { "id": "classNames", "label": "classNames", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Hook eliminates visual flicker and layout shifts.",
-            "values": {
-              "b1": {
-                "text": "useLayoutEffect"
-              },
-              "b2": {
-                "text": "commit"
-              },
-              "b3": {
-                "text": "synchronous"
-              },
-              "b4": {
-                "text": "DOM"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Fiber reconciler traces synchronous commit call stack.",
-            "values": {
-              "b1": {
-                "text": "useLayoutEffect"
-              },
-              "b2": {
-                "text": "commit"
-              },
-              "b3": {
-                "text": "synchronous"
-              },
-              "b4": {
-                "text": "DOM"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Layout effects execute immediately after mutations.",
-            "values": {
-              "b1": {
-                "text": "useLayoutEffect"
-              },
-              "b2": {
-                "text": "commit"
-              },
-              "b3": {
-                "text": "synchronous"
-              },
-              "b4": {
-                "text": "DOM"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Browser engine runs layout and paint exactly once.",
+            "caption": "Collect arbitrary class arguments into an array using rest parameters.",
             "values": {
-              "b1": {
-                "text": "useLayoutEffect"
-              },
-              "b2": {
-                "text": "commit"
-              },
-              "b3": {
-                "text": "synchronous"
-              },
-              "b4": {
-                "text": "DOM"
-              }
+              "names": { "text": "...names" },
+              "Boolean": { "text": "" },
+              "classNames": { "var": "classNames", "line": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "names": "data", "Boolean": "idle", "classNames": "data" },
+            "arrows": [["names", "Boolean"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Filter out empty strings, false, null, and undefined cleanly via Boolean.",
+            "values": {
+              "names": { "text": "false" },
+              "Boolean": { "text": "Boolean" },
+              "classNames": { "out": 2 }
             },
-            "arrows": []
+            "tones": { "names": "data", "Boolean": "ok", "classNames": "ok" },
+            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Join surviving class names together with one clean single space.",
+            "values": {
+              "names": { "text": "active" },
+              "Boolean": { "out": 1 },
+              "classNames": { "out": 3 }
+            },
+            "tones": { "names": "ok", "Boolean": "ok", "classNames": "ok" },
+            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Confirm empty gaps, falsy flags, toggles, and blank inputs output cleanly.",
+            "values": {
+              "names": { "out": 1 },
+              "Boolean": { "out": 3 },
+              "classNames": { "out": 4 }
+            },
+            "tones": { "names": "ok", "Boolean": "ok", "classNames": "ok" },
+            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "useLayoutEffect Synchronous Execution & Paint Blocking",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "useLayoutEffect",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "commit",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "synchronous",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "DOM",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "classNames(...names) Pipeline: Rest Args -> .filter(Boolean) -> .join(' ')",
+        "nodes": [
+          { "id": "names", "label": "names", "tappable": true },
+          { "id": "Boolean", "label": "Boolean", "tappable": true },
+          { "id": "classNames", "label": "classNames", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Hook eliminates visual flicker and layout shifts.",
-            "values": {
-              "b1": {
-                "text": "useLayoutEffect"
-              },
-              "b2": {
-                "text": "commit"
-              },
-              "b3": {
-                "text": "synchronous"
-              },
-              "b4": {
-                "text": "DOM"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Fiber reconciler traces synchronous commit call stack.",
-            "values": {
-              "b1": {
-                "text": "useLayoutEffect"
-              },
-              "b2": {
-                "text": "commit"
-              },
-              "b3": {
-                "text": "synchronous"
-              },
-              "b4": {
-                "text": "DOM"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Layout effects execute immediately after mutations.",
-            "values": {
-              "b1": {
-                "text": "useLayoutEffect"
-              },
-              "b2": {
-                "text": "commit"
-              },
-              "b3": {
-                "text": "synchronous"
-              },
-              "b4": {
-                "text": "DOM"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Browser engine runs layout and paint exactly once.",
+            "caption": "Collect arbitrary class arguments into an array using rest parameters.",
             "values": {
-              "b1": {
-                "text": "useLayoutEffect"
-              },
-              "b2": {
-                "text": "commit"
-              },
-              "b3": {
-                "text": "synchronous"
-              },
-              "b4": {
-                "text": "DOM"
-              }
+              "names": "['card', '', false, null, 'active']",
+              "Boolean": "(waiting to filter falsy values)",
+              "classNames": "function classNames(...names)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "names": "data", "Boolean": "idle", "classNames": "data" },
+            "arrows": [["names", "Boolean"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Filter out empty strings, false, null, and undefined cleanly via Boolean.",
+            "values": {
+              "names": "['card', false, null, undefined]",
+              "Boolean": "Strips '', false, null, undefined cleanly",
+              "classNames": "Falsy flags: \"card\""
             },
-            "arrows": []
+            "tones": { "names": "data", "Boolean": "ok", "classNames": "ok" },
+            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Join surviving class names together with one clean single space.",
+            "values": {
+              "names": "['btn', 'btn-primary', false, 'btn-lg']",
+              "Boolean": "Empty gap -> \"card active\"",
+              "classNames": "Multi toggle: \"btn btn-primary btn-lg\""
+            },
+            "tones": { "names": "ok", "Boolean": "ok", "classNames": "ok" },
+            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Confirm empty gaps, falsy flags, toggles, and blank inputs output cleanly.",
+            "values": {
+              "names": "Empty gap: \"card active\"",
+              "Boolean": "Multi toggle: \"btn btn-primary btn-lg\"",
+              "classNames": "All falsy: \"\" (zero stray spaces!)"
+            },
+            "tones": { "names": "ok", "Boolean": "ok", "classNames": "ok" },
+            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Forced Synchronous Layouts & Layout Thrashing: Separating Reads from Writes",
-      "codeHash": "9086aede2530c1bbaffe07bfef2c3c9bc8c5a983c28849983632cb941533efb3",
-      "spec": {
-        "template": "flow",
-        "title": "Layout Thrashing & Read-Write Interleaving Hazard",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "thrashing",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "forced",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "geometry",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "batching",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Manipulating geometry triggers severe performance hazards.",
-            "values": {
-              "n1": {
-                "text": "thrashing"
-              },
-              "n2": {
-                "text": "forced"
-              },
-              "n3": {
-                "text": "geometry"
-              },
-              "n4": {
-                "text": "batching"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Browser engines batch style modifications lazily.",
-            "values": {
-              "n1": {
-                "text": "thrashing"
-              },
-              "n2": {
-                "text": "forced"
-              },
-              "n3": {
-                "text": "geometry"
-              },
-              "n4": {
-                "text": "batching"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Interleaving reads and writes destroys batching optimization.",
-            "values": {
-              "n1": {
-                "text": "thrashing"
-              },
-              "n2": {
-                "text": "forced"
-              },
-              "n3": {
-                "text": "geometry"
-              },
-              "n4": {
-                "text": "batching"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "error",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Synchronous recomputation freezes the single frame.",
-            "values": {
-              "n1": {
-                "text": "thrashing"
-              },
-              "n2": {
-                "text": "forced"
-              },
-              "n3": {
-                "text": "geometry"
-              },
-              "n4": {
-                "text": "batching"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
-            },
-            "arrows": []
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Layout Thrashing & Read-Write Interleaving Hazard",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "thrashing",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "forced",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "geometry",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "batching",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Manipulating geometry triggers severe performance hazards.",
-            "values": {
-              "n1": {
-                "text": "thrashing"
-              },
-              "n2": {
-                "text": "forced"
-              },
-              "n3": {
-                "text": "geometry"
-              },
-              "n4": {
-                "text": "batching"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Browser engines batch style modifications lazily.",
-            "values": {
-              "n1": {
-                "text": "thrashing"
-              },
-              "n2": {
-                "text": "forced"
-              },
-              "n3": {
-                "text": "geometry"
-              },
-              "n4": {
-                "text": "batching"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Interleaving reads and writes destroys batching optimization.",
-            "values": {
-              "n1": {
-                "text": "thrashing"
-              },
-              "n2": {
-                "text": "forced"
-              },
-              "n3": {
-                "text": "geometry"
-              },
-              "n4": {
-                "text": "batching"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "error",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Synchronous recomputation freezes the single frame.",
-            "values": {
-              "n1": {
-                "text": "thrashing"
-              },
-              "n2": {
-                "text": "forced"
-              },
-              "n3": {
-                "text": "geometry"
-              },
-              "n4": {
-                "text": "batching"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "error"
-            },
-            "arrows": []
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "SSR Hydration Hazards & The Isomorphic Layout Effect Pattern",
-      "codeHash": "26218dc82aeaff3dac811671cbd353b60f93f614e706d7e7c0f6cb1036ed1b92",
+      "partIndex": 2,
+      "partTitle": "Inline style={{ ... }} Objects & When to Prefer CSS Classes",
+      "codeHash": "fd404492a8fd8d6d887852e590fa5af570500bc2f7542d987a9c7e6b9161cc0b",
       "spec": {
         "template": "boxes",
-        "title": "SSR Hydration Warnings & Isomorphic Layout Pattern",
+        "title": "Dynamic React style={{ ... }} Objects with camelCase Keys",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "SSR",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "hydration",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "isomorphic",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "warning",
-            "tappable": false
-          }
+          { "id": "buildProgressBarStyle", "label": "buildProgressBarStyle", "tappable": true },
+          { "id": "half", "label": "half", "tappable": true },
+          { "id": "done", "label": "done", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Modern web architecture shifts toward universal rendering.",
-            "values": {
-              "b1": {
-                "text": "SSR"
-              },
-              "b2": {
-                "text": "hydration"
-              },
-              "b3": {
-                "text": "isomorphic"
-              },
-              "b4": {
-                "text": "warning"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "React emits warnings for server architectural divergence.",
-            "values": {
-              "b1": {
-                "text": "SSR"
-              },
-              "b2": {
-                "text": "hydration"
-              },
-              "b3": {
-                "text": "isomorphic"
-              },
-              "b4": {
-                "text": "warning"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Servers possess no layout or paint phases during execution.",
+            "caption": "Nest JavaScript object literal inside JSX curly braces for inline styles.",
             "values": {
-              "b1": {
-                "text": "SSR"
-              },
-              "b2": {
-                "text": "hydration"
-              },
-              "b3": {
-                "text": "isomorphic"
-              },
-              "b4": {
-                "text": "warning"
-              }
+              "buildProgressBarStyle": { "var": "buildProgressBarStyle", "line": 1 },
+              "half": { "text": "" },
+              "done": { "text": "" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "buildProgressBarStyle": "data", "half": "idle", "done": "idle" }
           },
           {
             "at": "say4",
-            "caption": "Isomorphic layout effects navigate server-client dichotomy.",
+            "caption": "Convert hyphenated CSS properties into camelCase JavaScript style keys.",
             "values": {
-              "b1": {
-                "text": "SSR"
-              },
-              "b2": {
-                "text": "hydration"
-              },
-              "b3": {
-                "text": "isomorphic"
-              },
-              "b4": {
-                "text": "warning"
-              }
+              "buildProgressBarStyle": { "text": "backgroundColor" },
+              "half": { "var": "half", "line": 9 },
+              "done": { "text": "borderRadius" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "buildProgressBarStyle": "data", "half": "ok", "done": "data" }
+          },
+          {
+            "at": "say7",
+            "caption": "Keep reusable layout in CSS classes and dynamic math in style objects.",
+            "values": {
+              "buildProgressBarStyle": { "text": "width" },
+              "half": { "out": 1 },
+              "done": { "var": "done", "line": 10 }
             },
-            "arrows": []
+            "tones": { "buildProgressBarStyle": "ok", "half": "ok", "done": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Verify in progress blue bar and completed emerald bar style values.",
+            "values": {
+              "buildProgressBarStyle": { "text": "50%" },
+              "half": { "out": 1 },
+              "done": { "out": 2 }
+            },
+            "tones": { "buildProgressBarStyle": "ok", "half": "ok", "done": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "SSR Hydration Warnings & Isomorphic Layout Pattern",
+        "title": "Dynamic React style={{ ... }} Objects with camelCase Keys",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "SSR",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "hydration",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "isomorphic",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "warning",
-            "tappable": false
-          }
+          { "id": "buildProgressBarStyle", "label": "buildProgressBarStyle", "tappable": true },
+          { "id": "half", "label": "half", "tappable": true },
+          { "id": "done", "label": "done", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Modern web architecture shifts toward universal rendering.",
-            "values": {
-              "b1": {
-                "text": "SSR"
-              },
-              "b2": {
-                "text": "hydration"
-              },
-              "b3": {
-                "text": "isomorphic"
-              },
-              "b4": {
-                "text": "warning"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "React emits warnings for server architectural divergence.",
-            "values": {
-              "b1": {
-                "text": "SSR"
-              },
-              "b2": {
-                "text": "hydration"
-              },
-              "b3": {
-                "text": "isomorphic"
-              },
-              "b4": {
-                "text": "warning"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Servers possess no layout or paint phases during execution.",
+            "caption": "Nest JavaScript object literal inside JSX curly braces for inline styles.",
             "values": {
-              "b1": {
-                "text": "SSR"
-              },
-              "b2": {
-                "text": "hydration"
-              },
-              "b3": {
-                "text": "isomorphic"
-              },
-              "b4": {
-                "text": "warning"
-              }
+              "buildProgressBarStyle": "Outer {} = JSX expression, Inner {} = JS object",
+              "half": "(waiting for 50% calculation)",
+              "done": "(waiting for 100% calculation)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "buildProgressBarStyle": "data", "half": "idle", "done": "idle" }
           },
           {
             "at": "say4",
-            "caption": "Isomorphic layout effects navigate server-client dichotomy.",
+            "caption": "Convert hyphenated CSS properties into camelCase JavaScript style keys.",
             "values": {
-              "b1": {
-                "text": "SSR"
-              },
-              "b2": {
-                "text": "hydration"
-              },
-              "b3": {
-                "text": "isomorphic"
-              },
-              "b4": {
-                "text": "warning"
-              }
+              "buildProgressBarStyle": "background-color -> backgroundColor",
+              "half": "{ width: '50%', backgroundColor: '#3b82f6' }",
+              "done": "borderRadius: 8 -> auto '8px'"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "buildProgressBarStyle": "data", "half": "ok", "done": "data" }
+          },
+          {
+            "at": "say7",
+            "caption": "Keep reusable layout in CSS classes and dynamic math in style objects.",
+            "values": {
+              "buildProgressBarStyle": "Track uses className; fill uses dynamic width",
+              "half": "50% bar: 50% #3b82f6 8px",
+              "done": "100% bar switches fill to #10b981"
             },
-            "arrows": []
+            "tones": { "buildProgressBarStyle": "ok", "half": "ok", "done": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Verify in progress blue bar and completed emerald bar style values.",
+            "values": {
+              "buildProgressBarStyle": "Dynamic '%' strings + auto px radius",
+              "half": "50% bar: 50% #3b82f6 8px",
+              "done": "100% bar: 100% #10b981 8px"
+            },
+            "tones": { "buildProgressBarStyle": "ok", "half": "ok", "done": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Capstone: Building an Enterprise Viewport Collision & Tooltip Placement Engine",
-      "codeHash": "d07dd961ee6499b4ee6da5b1ee25e39a54f86f0a6d6259994b5769521ded62df",
+      "partIndex": 3,
+      "partTitle": "Responsive Layouts, Mobile-First Breakpoints & columnsFor(width)",
+      "codeHash": "2f142087b83a4cb27bbb2421432a6e31fa74c9ea9f0418a680e8860063764820",
       "spec": {
-        "template": "flow",
-        "title": "Viewport Collision Detection & GPU Compositor Positioning",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "tooltip",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "positioning",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "collision",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "viewport",
-            "tappable": false
-          }
+        "template": "states",
+        "title": "Mobile-First Breakpoint Tiers (< 600 -> 1, < 1000 -> 2, 1000+ -> 3)",
+        "states": [
+          { "id": "phone", "label": "Phone (< 600px -> 1 col)" },
+          { "id": "tablet", "label": "Tablet (600-999px -> 2 cols)" },
+          { "id": "desktop", "label": "Desktop (1000px+ -> 3 cols)" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Consolidated understanding of synchronous measurement.",
-            "values": {
-              "n1": {
-                "text": "tooltip"
-              },
-              "n2": {
-                "text": "positioning"
-              },
-              "n3": {
-                "text": "collision"
-              },
-              "n4": {
-                "text": "viewport"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Positioning engine solves viewport collision detection.",
-            "values": {
-              "n1": {
-                "text": "tooltip"
-              },
-              "n2": {
-                "text": "positioning"
-              },
-              "n3": {
-                "text": "collision"
-              },
-              "n4": {
-                "text": "viewport"
-              }
+            "caption": "Scale mobile first from single column phones to wide desktop grids.",
+            "currentState": "phone",
+            "transition": {
+              "from": "phone",
+              "to": "tablet",
+              "label": { "var": "columnsFor", "line": 1 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Engine evaluates boundary collisions against window viewport.",
-            "values": {
-              "n1": {
-                "text": "tooltip"
-              },
-              "n2": {
-                "text": "positioning"
-              },
-              "n3": {
-                "text": "collision"
-              },
-              "n4": {
-                "text": "viewport"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Horizontal axis evaluation clamps tooltip within viewport.",
+            "caption": "Check smallest phone threshold first before checking tablet widths.",
+            "currentState": "phone",
+            "transition": {
+              "from": "phone",
+              "to": "tablet",
+              "label": { "out": 2 }
+            },
+            "tone": "ok"
+          },
+          {
+            "at": "say6",
+            "caption": "Use strict less than so exact breakpoints step cleanly upward.",
+            "currentState": "tablet",
+            "transition": {
+              "from": "phone",
+              "to": "tablet",
+              "label": { "out": 3 }
+            },
+            "tone": "ok"
+          },
+          {
+            "at": "say9",
+            "caption": "Trace console output lines across mobile, tablet, and desktop widths.",
+            "currentState": "desktop",
+            "transition": {
+              "from": "tablet",
+              "to": "desktop",
+              "label": { "out": 6 }
+            },
+            "tone": "ok"
+          }
+        ]
+      },
+      "filled": {
+        "template": "states",
+        "title": "Mobile-First Breakpoint Tiers (< 600 -> 1, < 1000 -> 2, 1000+ -> 3)",
+        "states": [
+          { "id": "phone", "label": "Phone (< 600px -> 1 col)" },
+          { "id": "tablet", "label": "Tablet (600-999px -> 2 cols)" },
+          { "id": "desktop", "label": "Desktop (1000px+ -> 3 cols)" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Scale mobile first from single column phones to wide desktop grids.",
+            "currentState": "phone",
+            "transition": {
+              "from": "phone",
+              "to": "tablet",
+              "label": "Start with 1-column mobile stack, expand upward"
+            },
+            "tone": "data"
+          },
+          {
+            "at": "say4",
+            "caption": "Check smallest phone threshold first before checking tablet widths.",
+            "currentState": "phone",
+            "transition": {
+              "from": "phone",
+              "to": "tablet",
+              "label": "375px & 599px -> 1 col(s) (strict < 600)"
+            },
+            "tone": "ok"
+          },
+          {
+            "at": "say6",
+            "caption": "Use strict less than so exact breakpoints step cleanly upward.",
+            "currentState": "tablet",
+            "transition": {
+              "from": "phone",
+              "to": "tablet",
+              "label": "600px, 800px, 999px -> 2 col(s) (strict < 1000)"
+            },
+            "tone": "ok"
+          },
+          {
+            "at": "say9",
+            "caption": "Trace console output lines across mobile, tablet, and desktop widths.",
+            "currentState": "desktop",
+            "transition": {
+              "from": "tablet",
+              "to": "desktop",
+              "label": "1000px & 1366px -> 3 col(s)"
+            },
+            "tone": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Putting It Together: Styled Responsive PinIT Job Grid & Scoped CSS",
+      "codeHash": "6e5b66aba927e3e18a195aa5930779a04fcc4738cf45e5c5d0ff6818a0ffd356",
+      "spec": {
+        "template": "flow",
+        "title": "PinIT Responsive Styled Grid: columnsFor + classNames + Scoped CSS",
+        "nodes": [
+          { "id": "columnsFor", "label": "columnsFor", "tappable": true },
+          { "id": "classNames", "label": "classNames", "tappable": true },
+          { "id": "describeGridCard", "label": "describeGridCard", "tappable": true }
+        ],
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Prevent CSS collisions cleanly using scoped prefixes or CSS Modules.",
             "values": {
-              "n1": {
-                "text": "tooltip"
-              },
-              "n2": {
-                "text": "positioning"
-              },
-              "n3": {
-                "text": "collision"
-              },
-              "n4": {
-                "text": "viewport"
-              }
+              "columnsFor": { "var": "columnsFor", "line": 2 },
+              "classNames": { "var": "classNames", "line": 1 },
+              "describeGridCard": { "text": "Modules" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "columnsFor": "data", "classNames": "data", "describeGridCard": "idle" },
+            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Combine columnsFor breakpoints and classNames inside describeGridCard.",
+            "values": {
+              "columnsFor": { "text": "cols" },
+              "classNames": { "text": "job-card" },
+              "describeGridCard": { "var": "describeGridCard", "line": 8 }
             },
-            "arrows": []
+            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "data" },
+            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Verify narrow phone default card renders single column base class.",
+            "values": {
+              "columnsFor": { "text": "375" },
+              "classNames": { "text": "applied" },
+              "describeGridCard": { "out": 1 }
+            },
+            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "ok" },
+            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Verify tablet and desktop offer cards attach selected and highlight.",
+            "values": {
+              "columnsFor": { "out": 2 },
+              "classNames": { "text": "highlight" },
+              "describeGridCard": { "out": 3 }
+            },
+            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "ok" },
+            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Viewport Collision Detection & GPU Compositor Positioning",
+        "title": "PinIT Responsive Styled Grid: columnsFor + classNames + Scoped CSS",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "tooltip",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "positioning",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "collision",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "viewport",
-            "tappable": false
-          }
+          { "id": "columnsFor", "label": "columnsFor", "tappable": true },
+          { "id": "classNames", "label": "classNames", "tappable": true },
+          { "id": "describeGridCard", "label": "describeGridCard", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Consolidated understanding of synchronous measurement.",
-            "values": {
-              "n1": {
-                "text": "tooltip"
-              },
-              "n2": {
-                "text": "positioning"
-              },
-              "n3": {
-                "text": "collision"
-              },
-              "n4": {
-                "text": "viewport"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Positioning engine solves viewport collision detection.",
-            "values": {
-              "n1": {
-                "text": "tooltip"
-              },
-              "n2": {
-                "text": "positioning"
-              },
-              "n3": {
-                "text": "collision"
-              },
-              "n4": {
-                "text": "viewport"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Engine evaluates boundary collisions against window viewport.",
+            "caption": "Prevent CSS collisions cleanly using scoped prefixes or CSS Modules.",
             "values": {
-              "n1": {
-                "text": "tooltip"
-              },
-              "n2": {
-                "text": "positioning"
-              },
-              "n3": {
-                "text": "collision"
-              },
-              "n4": {
-                "text": "viewport"
-              }
+              "columnsFor": "Mobile-first breakpoint helper",
+              "classNames": "Truthy class joiner",
+              "describeGridCard": "JobCard.module.css scopes class names uniquely"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "columnsFor": "data", "classNames": "data", "describeGridCard": "idle" },
+            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
           },
           {
-            "at": "say4",
-            "caption": "Horizontal axis evaluation clamps tooltip within viewport.",
+            "at": "say6",
+            "caption": "Combine columnsFor breakpoints and classNames inside describeGridCard.",
             "values": {
-              "n1": {
-                "text": "tooltip"
-              },
-              "n2": {
-                "text": "positioning"
-              },
-              "n3": {
-                "text": "collision"
-              },
-              "n4": {
-                "text": "viewport"
-              }
+              "columnsFor": "cols = 1 | 2 | 3",
+              "classNames": "job-card + selected + highlight",
+              "describeGridCard": "Computes live grid columns + active card class"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "data" },
+            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Verify narrow phone default card renders single column base class.",
+            "values": {
+              "columnsFor": "375px -> 1 col",
+              "classNames": "default applied -> 'job-card' only",
+              "describeGridCard": "Phone default: 1 cols | class=\"job-card\""
             },
-            "arrows": []
+            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "ok" },
+            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Verify tablet and desktop offer cards attach selected and highlight.",
+            "values": {
+              "columnsFor": "Tablet 800px -> 2 cols | Desktop 1280px -> 3 cols",
+              "classNames": "Offer adds 'highlight' cleanly",
+              "describeGridCard": "Desktop offer: 3 cols | class=\"job-card selected highlight\""
+            },
+            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "ok" },
+            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
           }
         ]
       }

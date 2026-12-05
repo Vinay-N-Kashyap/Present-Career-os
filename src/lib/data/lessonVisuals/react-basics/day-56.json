@@ -1,779 +1,603 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 56,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "Case Study Blueprint: High-Frequency Trading Desk Topology & Zero-Allocation Pipelines",
-      "codeHash": "6f6cdd2617f2e997340226837fb75b89a1fb8534a3b2b8e84f7fccdf72e9c0fd",
+      "partTitle": "Trading Desk Topology: WebSocket Ingestion, Web Workers & Honest Browser Limits",
+      "codeHash": "7db719410316150ca0ccdb95088bdd24cb347edbe4b503e2ccd5006ae7071dec",
       "spec": {
-        "template": "flow",
-        "title": "Zero-Allocation Telemetry Pipeline Architecture",
-        "nodes": [
-          {
-            "id": "feed",
-            "label": "Market Feed",
-            "text": "WebSocket Ticks",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "pool",
-            "label": "Memory Pool",
-            "text": "TypedArray Pool",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "store",
-            "label": "External Store",
-            "text": "useSyncExternalStore",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "ui",
-            "label": "Trading UI",
-            "text": "Atomic Blotter",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "feed",
-            "to": "pool",
-            "label": "Zero Alloc"
-          },
-          {
-            "from": "pool",
-            "to": "store",
-            "label": "Sync Snapshot"
-          },
-          {
-            "from": "store",
-            "to": "ui",
-            "label": "Render"
-          }
-        ],
+        "template": "compare",
+        "title": "Coalesced Worker Batch vs Frame Overload",
+        "leftLabel": "Coalesced Batch",
+        "rightLabel": "Overloaded Burst",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "feed"
-            ],
-            "caption": "Market telemetry arrives at high rates over multiplexed websockets."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "feed",
-              "pool"
-            ],
-            "caption": "Passing high rate updates directly into component state causes freezes."
+            "caption": "Browsers ingest market data over WebSockets rather than raw UDP sockets.",
+            "left": {
+              "code": "WebSocket + Web Worker",
+              "result": { "text": "WebSockets" },
+              "tone": "ok",
+              "checks": ["Valid browser API"]
+            },
+            "right": {
+              "code": "Raw UDP Socket",
+              "result": { "text": "UDP" },
+              "tone": "error",
+              "checks": ["Unavailable in browser"]
+            }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "pool",
-              "store"
-            ],
-            "caption": "Zero allocation telemetry pipelines bypass react state during ingestion."
+            "at": "say5",
+            "caption": "Shared memory requires cross-origin headers rather than postMessage transfers.",
+            "left": {
+              "code": "COOP + COEP SharedArrayBuffer",
+              "result": { "text": "SharedArrayBuffer" },
+              "tone": "ok",
+              "checks": ["Shared safely"]
+            },
+            "right": {
+              "code": "postMessage(sab, [sab])",
+              "result": { "text": "DataCloneError" },
+              "tone": "error",
+              "checks": ["Cannot transfer"]
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Frame work grows linearly with ticks per batch and parsing cost.",
+            "left": {
+              "code": "auditFramePipeline(400, 12, 8.0)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Within frame budget"]
+            },
+            "right": {
+              "code": "auditFramePipeline(900, 12, 8.0)",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["Throttle required"]
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Healthy worker batches leave generous headroom while bursts trigger throttling.",
+            "left": {
+              "code": "NormalOpen (4.8ms <= 8ms)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["PASS_60FPS"]
+            },
+            "right": {
+              "code": "MacroSpike (10.8ms > 8ms)",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["THROTTLE_REQUIRED"]
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Zero-Allocation Telemetry Pipeline Architecture",
-        "nodes": [
-          {
-            "id": "feed",
-            "label": "Market Feed",
-            "text": "WebSocket Ticks",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "pool",
-            "label": "Memory Pool",
-            "text": "TypedArray Pool",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "store",
-            "label": "External Store",
-            "text": "useSyncExternalStore",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "ui",
-            "label": "Trading UI",
-            "text": "Atomic Blotter",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "feed",
-            "to": "pool",
-            "label": "Zero Alloc"
-          },
-          {
-            "from": "pool",
-            "to": "store",
-            "label": "Sync Snapshot"
-          },
-          {
-            "from": "store",
-            "to": "ui",
-            "label": "Render"
-          }
-        ],
+        "template": "compare",
+        "title": "Coalesced Worker Batch vs Frame Overload",
+        "leftLabel": "Coalesced Batch",
+        "rightLabel": "Overloaded Burst",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "feed"
-            ],
-            "caption": "Market telemetry arrives at high rates over multiplexed websockets."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "feed",
-              "pool"
-            ],
-            "caption": "Passing high rate updates directly into component state causes freezes."
+            "caption": "Browsers ingest market data over WebSockets rather than raw UDP sockets.",
+            "left": {
+              "code": "WebSocket + Web Worker",
+              "result": "WebSockets",
+              "tone": "ok",
+              "checks": ["Valid browser API"]
+            },
+            "right": {
+              "code": "Raw UDP Socket",
+              "result": "UDP",
+              "tone": "error",
+              "checks": ["Unavailable in browser"]
+            }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "pool",
-              "store"
-            ],
-            "caption": "Zero allocation telemetry pipelines bypass react state during ingestion."
+            "at": "say5",
+            "caption": "Shared memory requires cross-origin headers rather than postMessage transfers.",
+            "left": {
+              "code": "COOP + COEP SharedArrayBuffer",
+              "result": "SharedArrayBuffer",
+              "tone": "ok",
+              "checks": ["Shared safely"]
+            },
+            "right": {
+              "code": "postMessage(sab, [sab])",
+              "result": "DataCloneError",
+              "tone": "error",
+              "checks": ["Cannot transfer"]
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Frame work grows linearly with ticks per batch and parsing cost.",
+            "left": {
+              "code": "auditFramePipeline(400, 12, 8.0)",
+              "result": "NormalOpen -> work=4.8ms | headroom=11.87ms | status=PASS_60FPS",
+              "tone": "ok",
+              "checks": ["Within frame budget"]
+            },
+            "right": {
+              "code": "auditFramePipeline(900, 12, 8.0)",
+              "result": "MacroSpike -> work=10.8ms | headroom=5.87ms | status=THROTTLE_REQUIRED",
+              "tone": "error",
+              "checks": ["Throttle required"]
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Healthy worker batches leave generous headroom while bursts trigger throttling.",
+            "left": {
+              "code": "NormalOpen (4.8ms <= 8ms)",
+              "result": "NormalOpen -> work=4.8ms | headroom=11.87ms | status=PASS_60FPS",
+              "tone": "ok",
+              "checks": ["PASS_60FPS"]
+            },
+            "right": {
+              "code": "MacroSpike (10.8ms > 8ms)",
+              "result": "MacroSpike -> work=10.8ms | headroom=5.87ms | status=THROTTLE_REQUIRED",
+              "tone": "error",
+              "checks": ["THROTTLE_REQUIRED"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Zero-Allocation Circular Ring Buffers & Tear-Free useSyncExternalStore Subscriptions",
-      "codeHash": "fd6277fb753f347fee95af3696de6d0fc73ea60b8b074f0ecfc489c523b9fb41",
+      "partTitle": "Circular Ring Buffers, Building getRingBufferIndex() & useSyncExternalStore",
+      "codeHash": "8eaf019fdf397aa8e4f313095d45127b46b4edf37309feb109203582b92e28d3",
       "spec": {
         "template": "flow",
-        "title": "Circular Ring Buffer & Snapshot Synchronization",
+        "title": "Ring Buffer Modulo & Snapshot Flow",
         "nodes": [
-          {
-            "id": "quote",
-            "label": "Incoming Quote",
-            "text": "Float64 Tick",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "ring",
-            "label": "Ring Buffer",
-            "text": "Contiguous Memory",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sync",
-            "label": "Snapshot Read",
-            "text": "getSnapshot",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "blotter",
-            "label": "Blotter View",
-            "text": "Synchronous Paint",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "quote",
-            "to": "ring",
-            "label": "Overwrite In-Place"
-          },
-          {
-            "from": "ring",
-            "to": "sync",
-            "label": "Read Snapshot"
-          },
-          {
-            "from": "sync",
-            "to": "blotter",
-            "label": "Tear-Free Paint"
-          }
+          { "id": "cursor", "label": "cursor", "tappable": true },
+          { "id": "modulo", "label": "capacity", "tappable": true },
+          { "id": "slots", "label": "slots", "tappable": true },
+          { "id": "snap", "label": "cachedSnapshot", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "quote",
-              "ring"
-            ],
-            "caption": "Pre-allocated typed arrays overwrite contiguous memory in place."
+            "at": "say5",
+            "caption": "Modulo mapping wraps unbounded sequence cursors into fixed slot bounds.",
+            "values": {
+              "cursor": { "text": "cursor" },
+              "modulo": { "text": "cursor % capacity" },
+              "slots": { "text": "Float64Array" },
+              "snap": { "text": "cachedSnapshot" }
+            },
+            "tones": { "cursor": "data", "modulo": "ok", "slots": "idle", "snap": "idle" },
+            "arrows": [["cursor", "modulo"]]
           },
           {
-            "at": "say3",
-            "highlight": [
-              "ring",
-              "sync"
-            ],
-            "caption": "The external store validates snapshots before committing render passes."
+            "at": "say6",
+            "caption": "General modulo works cleanly even when capacity is not a power of two.",
+            "values": {
+              "cursor": { "text": "cursor" },
+              "modulo": { "out": 1 },
+              "slots": { "text": "Float64Array" },
+              "snap": { "text": "cachedSnapshot" }
+            },
+            "tones": { "cursor": "ok", "modulo": "ok", "slots": "data", "snap": "idle" },
+            "arrows": [["modulo", "slots"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "sync",
-              "blotter"
-            ],
-            "caption": "Tear-free rendering ensures traders never observe fragmented quotes."
+            "at": "say8",
+            "caption": "Returning a cached snapshot object prevents infinite React render loops.",
+            "values": {
+              "cursor": { "text": "cursor" },
+              "modulo": { "out": 1 },
+              "slots": { "text": "Float64Array" },
+              "snap": { "out": 2 }
+            },
+            "tones": { "cursor": "ok", "modulo": "ok", "slots": "ok", "snap": "ok" },
+            "arrows": [["slots", "snap"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Writing past buffer capacity overwrites old slots in place cleanly.",
+            "values": {
+              "cursor": { "text": "cursor" },
+              "modulo": { "out": 1 },
+              "slots": { "out": 2 },
+              "snap": { "out": 2 }
+            },
+            "tones": { "cursor": "ok", "modulo": "ok", "slots": "ok", "snap": "ok" },
+            "arrows": [["slots", "snap"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Circular Ring Buffer & Snapshot Synchronization",
+        "title": "Ring Buffer Modulo & Snapshot Flow",
         "nodes": [
-          {
-            "id": "quote",
-            "label": "Incoming Quote",
-            "text": "Float64 Tick",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "ring",
-            "label": "Ring Buffer",
-            "text": "Contiguous Memory",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sync",
-            "label": "Snapshot Read",
-            "text": "getSnapshot",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "blotter",
-            "label": "Blotter View",
-            "text": "Synchronous Paint",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "quote",
-            "to": "ring",
-            "label": "Overwrite In-Place"
-          },
-          {
-            "from": "ring",
-            "to": "sync",
-            "label": "Read Snapshot"
-          },
-          {
-            "from": "sync",
-            "to": "blotter",
-            "label": "Tear-Free Paint"
-          }
+          { "id": "cursor", "label": "cursor", "tappable": true },
+          { "id": "modulo", "label": "capacity", "tappable": true },
+          { "id": "slots", "label": "slots", "tappable": true },
+          { "id": "snap", "label": "cachedSnapshot", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "quote",
-              "ring"
-            ],
-            "caption": "Pre-allocated typed arrays overwrite contiguous memory in place."
+            "at": "say5",
+            "caption": "Modulo mapping wraps unbounded sequence cursors into fixed slot bounds.",
+            "values": {
+              "cursor": "cursor",
+              "modulo": "cursor % capacity",
+              "slots": "Float64Array",
+              "snap": "cachedSnapshot"
+            },
+            "tones": { "cursor": "data", "modulo": "ok", "slots": "idle", "snap": "idle" },
+            "arrows": [["cursor", "modulo"]]
           },
           {
-            "at": "say3",
-            "highlight": [
-              "ring",
-              "sync"
-            ],
-            "caption": "The external store validates snapshots before committing render passes."
+            "at": "say6",
+            "caption": "General modulo works cleanly even when capacity is not a power of two.",
+            "values": {
+              "cursor": "cursor",
+              "modulo": "IndexCheck -> 0=0 | 1025=1 | nonPow2=3",
+              "slots": "Float64Array",
+              "snap": "cachedSnapshot"
+            },
+            "tones": { "cursor": "ok", "modulo": "ok", "slots": "data", "snap": "idle" },
+            "arrows": [["modulo", "slots"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "sync",
-              "blotter"
-            ],
-            "caption": "Tear-free rendering ensures traders never observe fragmented quotes."
+            "at": "say8",
+            "caption": "Returning a cached snapshot object prevents infinite React render loops.",
+            "values": {
+              "cursor": "cursor",
+              "modulo": "IndexCheck -> 0=0 | 1025=1 | nonPow2=3",
+              "slots": "Float64Array",
+              "snap": "RingState -> latest=106 | lastSlot=1 | slots=[105,106,103,104] | sameRef=true"
+            },
+            "tones": { "cursor": "ok", "modulo": "ok", "slots": "ok", "snap": "ok" },
+            "arrows": [["slots", "snap"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Writing past buffer capacity overwrites old slots in place cleanly.",
+            "values": {
+              "cursor": "cursor",
+              "modulo": "IndexCheck -> 0=0 | 1025=1 | nonPow2=3",
+              "slots": "RingState -> latest=106 | lastSlot=1 | slots=[105,106,103,104] | sameRef=true",
+              "snap": "RingState -> latest=106 | lastSlot=1 | slots=[105,106,103,104] | sameRef=true"
+            },
+            "tones": { "cursor": "ok", "modulo": "ok", "slots": "ok", "snap": "ok" },
+            "arrows": [["slots", "snap"]]
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Pre-Trade Margin & Price Collar Risk Governor Statechart",
-      "codeHash": "79bc75089d259f316a28f3da7e3607699ea69919420aee6778e141d579f2f5f5",
+      "partTitle": "Order Book Spreads, calculateOrderBookSpread() & UX Fat-Finger Guardrails",
+      "codeHash": "8eaf47126c73ef735ae129eb6342b98bc02d5f60aafcba5f0e901077d82f8220",
       "spec": {
         "template": "states",
-        "title": "Pre-Trade Risk Governor Validation Statechart",
+        "title": "Order Book Quote & UX Guard States",
         "states": [
-          {
-            "id": "idle",
-            "label": "Order Idle",
-            "text": "Ready For Entry",
-            "tone": "data"
-          },
-          {
-            "id": "notional",
-            "label": "Check Notional",
-            "text": "Gross Dollar Cap",
-            "tone": "ok"
-          },
-          {
-            "id": "collar",
-            "label": "Check Collar",
-            "text": "Price Deviation Cap",
-            "tone": "ok"
-          },
-          {
-            "id": "dispatch",
-            "label": "Dispatch Order",
-            "text": "Sent To Gateway",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "idle",
-            "to": "notional",
-            "label": "Submit Click"
-          },
-          {
-            "from": "notional",
-            "to": "collar",
-            "label": "Notional Ok"
-          },
-          {
-            "from": "collar",
-            "to": "dispatch",
-            "label": "Collar Ok"
-          }
+          { "id": "normal", "label": "Liquid Spread" },
+          { "id": "crossed", "label": "Locked / Crossed" },
+          { "id": "blocked", "label": "UX Guard Blocked" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "idle",
-              "notional"
-            ],
-            "caption": "Outbound orders must pass through strict client-side risk governors."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "notional"
-            ],
-            "caption": "Maximum notional checks verify total dollar amounts before execution."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "collar",
-              "dispatch"
-            ],
-            "caption": "Price collars protect against executing off-market trades in flash drops."
+            "caption": "Rounding to four decimals removes binary floating-point subtraction drift.",
+            "currentState": "normal",
+            "transition": { "from": "normal", "to": "normal", "label": { "out": 1 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say5",
+            "caption": "Both locked and inverted quotes flag crossed status immediately.",
+            "currentState": "crossed",
+            "transition": { "from": "normal", "to": "crossed", "label": { "text": "bestBid >= bestAsk" } },
+            "tone": "error"
+          },
+          {
+            "at": "say6",
+            "caption": "Client fat-finger guards block double clicks while servers enforce compliance.",
+            "currentState": "blocked",
+            "transition": { "from": "normal", "to": "blocked", "label": { "text": "DUPLICATE_LOCKED" } },
+            "tone": "error"
+          },
+          {
+            "at": "say8",
+            "caption": "The simulator validates spread precision, duplicate locks, and notional caps.",
+            "currentState": "blocked",
+            "transition": { "from": "crossed", "to": "blocked", "label": { "out": 2 } },
+            "tone": "data"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Pre-Trade Risk Governor Validation Statechart",
+        "title": "Order Book Quote & UX Guard States",
         "states": [
-          {
-            "id": "idle",
-            "label": "Order Idle",
-            "text": "Ready For Entry",
-            "tone": "data"
-          },
-          {
-            "id": "notional",
-            "label": "Check Notional",
-            "text": "Gross Dollar Cap",
-            "tone": "ok"
-          },
-          {
-            "id": "collar",
-            "label": "Check Collar",
-            "text": "Price Deviation Cap",
-            "tone": "ok"
-          },
-          {
-            "id": "dispatch",
-            "label": "Dispatch Order",
-            "text": "Sent To Gateway",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "idle",
-            "to": "notional",
-            "label": "Submit Click"
-          },
-          {
-            "from": "notional",
-            "to": "collar",
-            "label": "Notional Ok"
-          },
-          {
-            "from": "collar",
-            "to": "dispatch",
-            "label": "Collar Ok"
-          }
+          { "id": "normal", "label": "Liquid Spread" },
+          { "id": "crossed", "label": "Locked / Crossed" },
+          { "id": "blocked", "label": "UX Guard Blocked" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "idle",
-              "notional"
-            ],
-            "caption": "Outbound orders must pass through strict client-side risk governors."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "notional"
-            ],
-            "caption": "Maximum notional checks verify total dollar amounts before execution."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "collar",
-              "dispatch"
-            ],
-            "caption": "Price collars protect against executing off-market trades in flash drops."
+            "caption": "Rounding to four decimals removes binary floating-point subtraction drift.",
+            "currentState": "normal",
+            "transition": { "from": "normal", "to": "normal", "label": "Spreads -> norm=0.1(false) | lock=0(true) | cross=-0.2(true)" },
+            "tone": "ok"
+          },
+          {
+            "at": "say5",
+            "caption": "Both locked and inverted quotes flag crossed status immediately.",
+            "currentState": "crossed",
+            "transition": { "from": "normal", "to": "crossed", "label": "bestBid >= bestAsk" },
+            "tone": "error"
+          },
+          {
+            "at": "say6",
+            "caption": "Client fat-finger guards block double clicks while servers enforce compliance.",
+            "currentState": "blocked",
+            "transition": { "from": "normal", "to": "blocked", "label": "DUPLICATE_LOCKED" },
+            "tone": "error"
+          },
+          {
+            "at": "say8",
+            "caption": "The simulator validates spread precision, duplicate locks, and notional caps.",
+            "currentState": "blocked",
+            "transition": { "from": "crossed", "to": "blocked", "label": "UxGuard -> o1=SENT_TO_SERVER_GATEWAY | o2=DUPLICATE_LOCKED | o3=NOTIONAL_CAP" },
+            "tone": "data"
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Federated Remote Sandboxing & Fault-Tolerant Failure Isolation",
-      "codeHash": "d005ac3bd32fa34661097328514da8072fadedf6453f33628647a2ed950832c4",
+      "partTitle": "Federated Desk Isolation: React Error Boundaries vs Cross-Origin Isolation",
+      "codeHash": "83694cbcfca72a2a81ee4ed41b80337f07cf7ce60836888291f43a58b0153a37",
       "spec": {
-        "template": "flow",
-        "title": "Federated Remote Sandbox & Fault Isolation",
-        "nodes": [
-          {
-            "id": "shell",
-            "label": "Host Shell",
-            "text": "Core Trading Desk",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sandbox",
-            "label": "Remote Sandbox",
-            "text": "Error Boundary",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "remote",
-            "label": "Analytics Remote",
-            "text": "Quantitative Module",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "fallback",
-            "label": "Fallback Widget",
-            "text": "Safe Placeholder",
-            "tone": "error",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "shell",
-            "to": "sandbox",
-            "label": "Mount Widget"
-          },
-          {
-            "from": "sandbox",
-            "to": "remote",
-            "label": "Execute Remote"
-          },
-          {
-            "from": "sandbox",
-            "to": "fallback",
-            "label": "Trap Error"
-          }
+        "template": "boxes",
+        "title": "Trading Desk Isolation Matrix",
+        "boxes": [
+          { "id": "entry", "label": "OrderEntry", "tappable": true },
+          { "id": "analytics", "label": "AnalyticsRemote", "tappable": true },
+          { "id": "css", "label": "ShadowDom", "tappable": true },
+          { "id": "cpu", "label": "InfiniteLoop", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "shell",
-              "sandbox"
-            ],
-            "caption": "The lightweight host shell manages layout grids and risk governors."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "remote",
-              "fallback"
-            ],
-            "caption": "Uncaught exceptions in analytics widgets must not unmount root views."
+            "caption": "Error boundaries catch child render throws without crashing healthy panes.",
+            "values": {
+              "entry": { "text": "HEALTHY" },
+              "analytics": { "text": "FALLBACK_ISOLATED" },
+              "css": { "text": "ShadowDom" },
+              "cpu": { "text": "CrossOriginIframe_Or_Worker" }
+            },
+            "tones": { "entry": "ok", "analytics": "error", "css": "idle", "cpu": "idle" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "sandbox",
-              "fallback"
-            ],
-            "caption": "Resilient remote sandboxes intercept failures and render fallbacks."
+            "at": "say5",
+            "caption": "Same-origin remotes share one heap and Shadow DOM isolates styles only.",
+            "values": {
+              "entry": { "text": "HEALTHY" },
+              "analytics": { "text": "FALLBACK_ISOLATED" },
+              "css": { "text": "CssLeak" },
+              "cpu": { "text": "InfiniteLoop" }
+            },
+            "tones": { "entry": "ok", "analytics": "idle", "css": "data", "cpu": "error" }
+          },
+          {
+            "at": "say6",
+            "caption": "Cross-origin iframes and workers enable true process and memory termination.",
+            "values": {
+              "entry": { "text": "HEALTHY" },
+              "analytics": { "text": "FALLBACK_ISOLATED" },
+              "css": { "text": "ShadowDom" },
+              "cpu": { "text": "CrossOriginIframe_Or_Worker" }
+            },
+            "tones": { "entry": "ok", "analytics": "idle", "css": "ok", "cpu": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "The simulator isolates failing panes while mapping accurate browser boundaries.",
+            "values": {
+              "entry": { "out": 1 },
+              "analytics": { "out": 1 },
+              "css": { "out": 2 },
+              "cpu": { "out": 2 }
+            },
+            "tones": { "entry": "ok", "analytics": "error", "css": "ok", "cpu": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Federated Remote Sandbox & Fault Isolation",
-        "nodes": [
-          {
-            "id": "shell",
-            "label": "Host Shell",
-            "text": "Core Trading Desk",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sandbox",
-            "label": "Remote Sandbox",
-            "text": "Error Boundary",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "remote",
-            "label": "Analytics Remote",
-            "text": "Quantitative Module",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "fallback",
-            "label": "Fallback Widget",
-            "text": "Safe Placeholder",
-            "tone": "error",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "shell",
-            "to": "sandbox",
-            "label": "Mount Widget"
-          },
-          {
-            "from": "sandbox",
-            "to": "remote",
-            "label": "Execute Remote"
-          },
-          {
-            "from": "sandbox",
-            "to": "fallback",
-            "label": "Trap Error"
-          }
+        "template": "boxes",
+        "title": "Trading Desk Isolation Matrix",
+        "boxes": [
+          { "id": "entry", "label": "OrderEntry", "tappable": true },
+          { "id": "analytics", "label": "AnalyticsRemote", "tappable": true },
+          { "id": "css", "label": "ShadowDom", "tappable": true },
+          { "id": "cpu", "label": "InfiniteLoop", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "shell",
-              "sandbox"
-            ],
-            "caption": "The lightweight host shell manages layout grids and risk governors."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "remote",
-              "fallback"
-            ],
-            "caption": "Uncaught exceptions in analytics widgets must not unmount root views."
+            "caption": "Error boundaries catch child render throws without crashing healthy panes.",
+            "values": {
+              "entry": "HEALTHY",
+              "analytics": "FALLBACK_ISOLATED",
+              "css": "ShadowDom",
+              "cpu": "CrossOriginIframe_Or_Worker"
+            },
+            "tones": { "entry": "ok", "analytics": "error", "css": "idle", "cpu": "idle" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "sandbox",
-              "fallback"
-            ],
-            "caption": "Resilient remote sandboxes intercept failures and render fallbacks."
+            "at": "say5",
+            "caption": "Same-origin remotes share one heap and Shadow DOM isolates styles only.",
+            "values": {
+              "entry": "HEALTHY",
+              "analytics": "FALLBACK_ISOLATED",
+              "css": "CssLeak",
+              "cpu": "InfiniteLoop"
+            },
+            "tones": { "entry": "ok", "analytics": "idle", "css": "data", "cpu": "error" }
+          },
+          {
+            "at": "say6",
+            "caption": "Cross-origin iframes and workers enable true process and memory termination.",
+            "values": {
+              "entry": "HEALTHY",
+              "analytics": "FALLBACK_ISOLATED",
+              "css": "ShadowDom",
+              "cpu": "CrossOriginIframe_Or_Worker"
+            },
+            "tones": { "entry": "ok", "analytics": "idle", "css": "ok", "cpu": "ok" }
+          },
+          {
+            "at": "say8",
+            "caption": "The simulator isolates failing panes while mapping accurate browser boundaries.",
+            "values": {
+              "entry": "Panes -> OrderEntry:HEALTHY | AnalyticsRemote:FALLBACK_ISOLATED",
+              "analytics": "Panes -> OrderEntry:HEALTHY | AnalyticsRemote:FALLBACK_ISOLATED",
+              "css": "Boundaries -> RenderThrow=ErrorBoundary | CssLeak=ShadowDom | InfiniteLoop=CrossOriginIframe_Or_Worker",
+              "cpu": "Boundaries -> RenderThrow=ErrorBoundary | CssLeak=ShadowDom | InfiniteLoop=CrossOriginIframe_Or_Worker"
+            },
+            "tones": { "entry": "ok", "analytics": "error", "css": "ok", "cpu": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Production Forensic Teardown: Knight Capital Disaster & Grade A+ Certification",
-      "codeHash": "8055187d23609a76aa9445086b103029d265b2720ae7e5c8e2e604f186569930",
+      "partTitle": "Forensic Teardown: Knight Capital (2012), SEC Rule 15c3-5 & Desk Readiness",
+      "codeHash": "55c0fef824c44e6c29a681bf1628f5a56f113ce73835c6cdc46004740922603d",
       "spec": {
-        "template": "states",
-        "title": "Institutional Trading Desk Forensic Certification States",
-        "states": [
-          {
-            "id": "tearing",
-            "label": "Zero Tearing",
-            "text": "State Consistency Check",
-            "tone": "ok"
-          },
-          {
-            "id": "gc",
-            "label": "GC Pause Cap",
-            "text": "P99 Under Two Ms",
-            "tone": "ok"
-          },
-          {
-            "id": "risk",
-            "label": "Risk Governor",
-            "text": "Sub Fifteen Us Check",
-            "tone": "ok"
-          },
-          {
-            "id": "grade",
-            "label": "Grade Certified",
-            "text": "Institutional Grade A+",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "tearing",
-            "to": "gc",
-            "label": "Passed"
-          },
-          {
-            "from": "gc",
-            "to": "risk",
-            "label": "Passed"
-          },
-          {
-            "from": "risk",
-            "to": "grade",
-            "label": "All Passed"
-          }
+        "template": "flow",
+        "title": "Deployment Parity & Desk Release Gate",
+        "nodes": [
+          { "id": "slot", "label": "slot", "tappable": true },
+          { "id": "spread", "label": "spread", "tappable": true },
+          { "id": "parity", "label": "deployAligned", "tappable": true },
+          { "id": "gate", "label": "certified", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "tearing",
-              "gc"
-            ],
-            "caption": "Historical software disasters highlight the need for automated audits."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "risk",
-              "grade"
-            ],
-            "caption": "Continuous forensic suites programmatically verify non-negotiable targets."
+            "caption": "Missed deployment on one server revived dormant router code in production.",
+            "values": {
+              "slot": { "text": "getRingBufferIndex" },
+              "spread": { "text": "calculateOrderBookSpread" },
+              "parity": { "text": "BLOCKED_DEPLOY_DRIFT" },
+              "gate": { "text": "GRADE A+ TRADING DESK" }
+            },
+            "tones": { "slot": "idle", "spread": "idle", "parity": "error", "gate": "idle" },
+            "arrows": [["parity", "gate"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "tearing",
-              "grade"
-            ],
-            "caption": "Pre-commit validation guarantees zero state tearing across concurrent views."
+            "at": "say6",
+            "caption": "Automated rollouts verify deployment parity and remove dead feature flags.",
+            "values": {
+              "slot": { "text": "getRingBufferIndex" },
+              "spread": { "text": "calculateOrderBookSpread" },
+              "parity": { "text": "deployedServers === cfg.totalServers" },
+              "gate": { "text": "GRADE A+ TRADING DESK" }
+            },
+            "tones": { "slot": "data", "spread": "data", "parity": "ok", "gate": "idle" },
+            "arrows": [["spread", "parity"]]
+          },
+          {
+            "at": "say10",
+            "caption": "The end-to-end audit checks deployment parity and frame budget cleanly.",
+            "values": {
+              "slot": { "text": "slot" },
+              "spread": { "text": "spread" },
+              "parity": { "out": 1 },
+              "gate": { "out": 2 }
+            },
+            "tones": { "slot": "ok", "spread": "ok", "parity": "ok", "gate": "error" },
+            "arrows": [["parity", "gate"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Passing builds certify cleanly while drifted crossed books block release.",
+            "values": {
+              "slot": { "out": 1 },
+              "spread": { "out": 1 },
+              "parity": { "out": 1 },
+              "gate": { "out": 2 }
+            },
+            "tones": { "slot": "ok", "spread": "ok", "parity": "ok", "gate": "error" },
+            "arrows": [["parity", "gate"]]
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Institutional Trading Desk Forensic Certification States",
-        "states": [
-          {
-            "id": "tearing",
-            "label": "Zero Tearing",
-            "text": "State Consistency Check",
-            "tone": "ok"
-          },
-          {
-            "id": "gc",
-            "label": "GC Pause Cap",
-            "text": "P99 Under Two Ms",
-            "tone": "ok"
-          },
-          {
-            "id": "risk",
-            "label": "Risk Governor",
-            "text": "Sub Fifteen Us Check",
-            "tone": "ok"
-          },
-          {
-            "id": "grade",
-            "label": "Grade Certified",
-            "text": "Institutional Grade A+",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "tearing",
-            "to": "gc",
-            "label": "Passed"
-          },
-          {
-            "from": "gc",
-            "to": "risk",
-            "label": "Passed"
-          },
-          {
-            "from": "risk",
-            "to": "grade",
-            "label": "All Passed"
-          }
+        "template": "flow",
+        "title": "Deployment Parity & Desk Release Gate",
+        "nodes": [
+          { "id": "slot", "label": "slot", "tappable": true },
+          { "id": "spread", "label": "spread", "tappable": true },
+          { "id": "parity", "label": "deployAligned", "tappable": true },
+          { "id": "gate", "label": "certified", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "tearing",
-              "gc"
-            ],
-            "caption": "Historical software disasters highlight the need for automated audits."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "risk",
-              "grade"
-            ],
-            "caption": "Continuous forensic suites programmatically verify non-negotiable targets."
+            "caption": "Missed deployment on one server revived dormant router code in production.",
+            "values": {
+              "slot": "getRingBufferIndex",
+              "spread": "calculateOrderBookSpread",
+              "parity": "BLOCKED_DEPLOY_DRIFT",
+              "gate": "GRADE A+ TRADING DESK"
+            },
+            "tones": { "slot": "idle", "spread": "idle", "parity": "error", "gate": "idle" },
+            "arrows": [["parity", "gate"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "tearing",
-              "grade"
-            ],
-            "caption": "Pre-commit validation guarantees zero state tearing across concurrent views."
+            "at": "say6",
+            "caption": "Automated rollouts verify deployment parity and remove dead feature flags.",
+            "values": {
+              "slot": "getRingBufferIndex",
+              "spread": "calculateOrderBookSpread",
+              "parity": "deployedServers === cfg.totalServers",
+              "gate": "GRADE A+ TRADING DESK"
+            },
+            "tones": { "slot": "data", "spread": "data", "parity": "ok", "gate": "idle" },
+            "arrows": [["spread", "parity"]]
+          },
+          {
+            "at": "say10",
+            "caption": "The end-to-end audit checks deployment parity and frame budget cleanly.",
+            "values": {
+              "slot": "slot",
+              "spread": "spread",
+              "parity": "HealthyBuild -> GRADE A+ TRADING DESK | slot=3 | spread=0.05",
+              "gate": "DriftBuild   -> BLOCKED_DEPLOY_DRIFT | slot=1 | spread=-0.2"
+            },
+            "tones": { "slot": "ok", "spread": "ok", "parity": "ok", "gate": "error" },
+            "arrows": [["parity", "gate"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Passing builds certify cleanly while drifted crossed books block release.",
+            "values": {
+              "slot": "HealthyBuild -> GRADE A+ TRADING DESK | slot=3 | spread=0.05",
+              "spread": "HealthyBuild -> GRADE A+ TRADING DESK | slot=3 | spread=0.05",
+              "parity": "HealthyBuild -> GRADE A+ TRADING DESK | slot=3 | spread=0.05",
+              "gate": "DriftBuild   -> BLOCKED_DEPLOY_DRIFT | slot=1 | spread=-0.2"
+            },
+            "tones": { "slot": "ok", "spread": "ok", "parity": "ok", "gate": "error" },
+            "arrows": [["parity", "gate"]]
           }
         ]
       }

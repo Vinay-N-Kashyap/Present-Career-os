@@ -2,1217 +2,596 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 27,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Stateless vs Stateful Authentication: JWT Cryptographic Signatures vs Opaque Sessions",
-      "codeHash": "384f9f7b5644791f1fcff2086446126cd4c001a00f225a624869b99e8a17d2c6",
+      "partIndex": 0,
+      "partTitle": "How Login Works: Sessions, JWT Structure & isTokenExpired()",
+      "codeHash": "cd02b46497a163cca3e8b1bbc3a47905ce945336bbbb9c595d65ea712d4f22e7",
       "spec": {
         "template": "boxes",
-        "title": "JSON Web Token Cryptographic Anatomy",
+        "title": "JWT Structure & Strict Boundary Check with isTokenExpired()",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Header",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Payload",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Signature",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "stateless",
-            "tappable": false
-          }
+          { "id": "mockToken", "label": "mockToken", "tappable": true },
+          { "id": "payload", "label": "payload", "tappable": true },
+          { "id": "isTokenExpired", "label": "isTokenExpired", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Header specifies algorithm and token format type.",
+            "at": "say6",
+            "caption": "Split header, payload, and signature parts cleanly from the token string.",
             "values": {
-              "b1": {
-                "text": "Header"
-              },
-              "b2": {
-                "text": "Payload"
-              },
-              "b3": {
-                "text": "Signature"
-              },
-              "b4": {
-                "text": "stateless"
-              }
+              "mockToken": { "var": "mockToken", "line": 10 },
+              "payload": { "var": "payload", "line": 11 },
+              "isTokenExpired": { "out": 4 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "mockToken": "data", "payload": "data", "isTokenExpired": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Payload carries user claims and expiration timestamp.",
+            "at": "say9",
+            "caption": "Compare expEpoch against currentEpoch to test whether a token is active.",
             "values": {
-              "b1": {
-                "text": "Header"
-              },
-              "b2": {
-                "text": "Payload"
-              },
-              "b3": {
-                "text": "Signature"
-              },
-              "b4": {
-                "text": "stateless"
-              }
+              "mockToken": { "text": "expEpoch" },
+              "payload": { "text": "200" },
+              "isTokenExpired": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "mockToken": "data", "payload": "ok", "isTokenExpired": "ok" }
           },
           {
-            "at": "say3",
-            "caption": "Cryptographic signature prevents unauthorized tampering.",
+            "at": "say10",
+            "caption": "Equal timestamps at the exact boundary immediately mark the token expired.",
             "values": {
-              "b1": {
-                "text": "Header"
-              },
-              "b2": {
-                "text": "Payload"
-              },
-              "b3": {
-                "text": "Signature"
-              },
-              "b4": {
-                "text": "stateless"
-              }
+              "mockToken": { "text": "<=" },
+              "payload": { "text": "150" },
+              "isTokenExpired": { "out": 2 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "mockToken": "error", "payload": "error", "isTokenExpired": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Stateless tokens eliminate database session lookups.",
+            "at": "say12",
+            "caption": "Trace active, exact boundary, and past checks cleanly without Node Buffer.",
             "values": {
-              "b1": {
-                "text": "Header"
-              },
-              "b2": {
-                "text": "Payload"
-              },
-              "b3": {
-                "text": "Signature"
-              },
-              "b4": {
-                "text": "stateless"
-              }
+              "mockToken": { "out": 1 },
+              "payload": { "out": 2 },
+              "isTokenExpired": { "out": 3 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
-            },
-            "arrows": []
+            "tones": { "mockToken": "ok", "payload": "error", "isTokenExpired": "error" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "JSON Web Token Cryptographic Anatomy",
+        "title": "JWT Structure & Strict Boundary Check with isTokenExpired()",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Header",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Payload",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Signature",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "stateless",
-            "tappable": false
-          }
+          { "id": "mockToken", "label": "mockToken", "tappable": true },
+          { "id": "payload", "label": "payload", "tappable": true },
+          { "id": "isTokenExpired", "label": "isTokenExpired", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Header specifies algorithm and token format type.",
+            "at": "say6",
+            "caption": "Split header, payload, and signature parts cleanly from the token string.",
             "values": {
-              "b1": {
-                "text": "Header"
-              },
-              "b2": {
-                "text": "Payload"
-              },
-              "b3": {
-                "text": "Signature"
-              },
-              "b4": {
-                "text": "stateless"
-              }
+              "mockToken": "header.payload.signature (3 dot-separated parts)",
+              "payload": "{ sub: 'maya', role: 'candidate', exp: 200 }",
+              "isTokenExpired": "payload subject: maya | role: candidate"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "mockToken": "data", "payload": "data", "isTokenExpired": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Payload carries user claims and expiration timestamp.",
+            "at": "say9",
+            "caption": "Compare expEpoch against currentEpoch to test whether a token is active.",
             "values": {
-              "b1": {
-                "text": "Header"
-              },
-              "b2": {
-                "text": "Payload"
-              },
-              "b3": {
-                "text": "Signature"
-              },
-              "b4": {
-                "text": "stateless"
-              }
+              "mockToken": "expEpoch <= currentEpoch check",
+              "payload": "exp = 200 vs now = 150",
+              "isTokenExpired": "active (exp=200, now=150) expired? false"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "mockToken": "data", "payload": "ok", "isTokenExpired": "ok" }
           },
           {
-            "at": "say3",
-            "caption": "Cryptographic signature prevents unauthorized tampering.",
+            "at": "say10",
+            "caption": "Equal timestamps at the exact boundary immediately mark the token expired.",
             "values": {
-              "b1": {
-                "text": "Header"
-              },
-              "b2": {
-                "text": "Payload"
-              },
-              "b3": {
-                "text": "Signature"
-              },
-              "b4": {
-                "text": "stateless"
-              }
+              "mockToken": "Use <= (not <) at expiration second",
+              "payload": "exp = 150 vs now = 150",
+              "isTokenExpired": "exact boundary (exp=150, now=150) expired? true"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "mockToken": "error", "payload": "error", "isTokenExpired": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Stateless tokens eliminate database session lookups.",
+            "at": "say12",
+            "caption": "Trace active, exact boundary, and past checks cleanly without Node Buffer.",
             "values": {
-              "b1": {
-                "text": "Header"
-              },
-              "b2": {
-                "text": "Payload"
-              },
-              "b3": {
-                "text": "Signature"
-              },
-              "b4": {
-                "text": "stateless"
-              }
+              "mockToken": "active (exp=200, now=150) expired? false",
+              "payload": "exact boundary (exp=150, now=150) expired? true",
+              "isTokenExpired": "past (exp=100, now=150) expired? true"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
-            },
-            "arrows": []
+            "tones": { "mockToken": "ok", "payload": "error", "isTokenExpired": "error" }
           }
         ]
       }
     },
     {
-      "partTitle": "The Dual-Token Lifecycle: Short-Lived Access Tokens, Refresh Tokens & Rotation",
-      "codeHash": "c4a775f5e60e27f3124e7907485387ceb3b65d7a9ee41f5d3f0d0db6c63c4bd9",
+      "partIndex": 1,
+      "partTitle": "Staying Signed In Smoothly: Short-Lived Access Tokens & Refresh Rotation",
+      "codeHash": "a6e83ac3726a309b4202d9334e971bd6917814351e991fa2d0f56a4db362e265",
       "spec": {
-        "template": "boxes",
-        "title": "Dual Token Rotation Lifecycle",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "rotation",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "BroadcastChannel",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "refresh",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "threat",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "Refresh Token Rotation & Replay Revocation Flow",
+        "nodes": [
+          { "id": "session", "label": "session", "tappable": true },
+          { "id": "activeToken", "label": "activeToken", "tappable": true },
+          { "id": "usedTokens", "label": "usedTokens", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Preemptive background refresh prevents request failures.",
-            "values": {
-              "b1": {
-                "text": "rotation"
-              },
-              "b2": {
-                "text": "BroadcastChannel"
-              },
-              "b3": {
-                "text": "refresh"
-              },
-              "b4": {
-                "text": "threat"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Leader tab broadcasts rotated access token to siblings.",
+            "caption": "Pair a short-lived Access Token with a longer-lived Refresh Token safely.",
             "values": {
-              "b1": {
-                "text": "rotation"
-              },
-              "b2": {
-                "text": "BroadcastChannel"
-              },
-              "b3": {
-                "text": "refresh"
-              },
-              "b4": {
-                "text": "threat"
-              }
+              "session": { "var": "session", "line": 22 },
+              "activeToken": { "var": "activeToken", "line": 2 },
+              "usedTokens": { "var": "usedTokens", "line": 3 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "session": "ok", "activeToken": "data", "usedTokens": "idle" },
+            "arrows": [["session", "activeToken"]]
           },
           {
-            "at": "say3",
-            "caption": "Long lived refresh token resides securely on client.",
+            "at": "say9",
+            "caption": "Mark each rotated refresh token as used before issuing the next version.",
             "values": {
-              "b1": {
-                "text": "rotation"
-              },
-              "b2": {
-                "text": "BroadcastChannel"
-              },
-              "b3": {
-                "text": "refresh"
-              },
-              "b4": {
-                "text": "threat"
-              }
+              "session": { "out": 1 },
+              "activeToken": { "text": "rt-v2" },
+              "usedTokens": { "text": "rt-v1" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "session": "ok", "activeToken": "ok", "usedTokens": "data" },
+            "arrows": [["session", "usedTokens"], ["session", "activeToken"]]
           },
           {
-            "at": "say4",
-            "caption": "Token family reuse detection neutralizes token threat.",
+            "at": "say11",
+            "caption": "Presenting an already-used refresh token revokes the entire user session.",
             "values": {
-              "b1": {
-                "text": "rotation"
-              },
-              "b2": {
-                "text": "BroadcastChannel"
-              },
-              "b3": {
-                "text": "refresh"
-              },
-              "b4": {
-                "text": "threat"
-              }
+              "session": { "out": 2 },
+              "activeToken": { "text": "REVOKED_REPLAY_DETECTED" },
+              "usedTokens": { "out": 3 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "error"
+            "tones": { "session": "error", "activeToken": "error", "usedTokens": "error" },
+            "arrows": [["usedTokens", "session"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Trace rotation issuing the next token and replay shutting down the session.",
+            "values": {
+              "session": { "out": 1 },
+              "activeToken": { "out": 2 },
+              "usedTokens": { "out": 3 }
             },
-            "arrows": []
+            "tones": { "session": "ok", "activeToken": "error", "usedTokens": "error" },
+            "arrows": [["session", "activeToken"], ["activeToken", "usedTokens"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Dual Token Rotation Lifecycle",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "rotation",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "BroadcastChannel",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "refresh",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "threat",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "Refresh Token Rotation & Replay Revocation Flow",
+        "nodes": [
+          { "id": "session", "label": "session", "tappable": true },
+          { "id": "activeToken", "label": "activeToken", "tappable": true },
+          { "id": "usedTokens", "label": "usedTokens", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Preemptive background refresh prevents request failures.",
-            "values": {
-              "b1": {
-                "text": "rotation"
-              },
-              "b2": {
-                "text": "BroadcastChannel"
-              },
-              "b3": {
-                "text": "refresh"
-              },
-              "b4": {
-                "text": "threat"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Leader tab broadcasts rotated access token to siblings.",
+            "caption": "Pair a short-lived Access Token with a longer-lived Refresh Token safely.",
             "values": {
-              "b1": {
-                "text": "rotation"
-              },
-              "b2": {
-                "text": "BroadcastChannel"
-              },
-              "b3": {
-                "text": "refresh"
-              },
-              "b4": {
-                "text": "threat"
-              }
+              "session": "Session active (short access + refresh)",
+              "activeToken": "rt-v1 (current valid refresh token)",
+              "usedTokens": "Set {} (no tokens spent yet)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "session": "ok", "activeToken": "data", "usedTokens": "idle" },
+            "arrows": [["session", "activeToken"]]
           },
           {
-            "at": "say3",
-            "caption": "Long lived refresh token resides securely on client.",
+            "at": "say9",
+            "caption": "Mark each rotated refresh token as used before issuing the next version.",
             "values": {
-              "b1": {
-                "text": "rotation"
-              },
-              "b2": {
-                "text": "BroadcastChannel"
-              },
-              "b3": {
-                "text": "refresh"
-              },
-              "b4": {
-                "text": "threat"
-              }
+              "session": "rotate rt-v1 -> ISSUED rt-v2",
+              "activeToken": "rt-v2 (fresh rotated token)",
+              "usedTokens": "Set { 'rt-v1' } (marked spent)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "session": "ok", "activeToken": "ok", "usedTokens": "data" },
+            "arrows": [["session", "usedTokens"], ["session", "activeToken"]]
           },
           {
-            "at": "say4",
-            "caption": "Token family reuse detection neutralizes token threat.",
+            "at": "say11",
+            "caption": "Presenting an already-used refresh token revokes the entire user session.",
             "values": {
-              "b1": {
-                "text": "rotation"
-              },
-              "b2": {
-                "text": "BroadcastChannel"
-              },
-              "b3": {
-                "text": "refresh"
-              },
-              "b4": {
-                "text": "threat"
-              }
+              "session": "replay old rt-v1 -> REVOKED_REPLAY_DETECTED",
+              "activeToken": "Session killed immediately on reuse!",
+              "usedTokens": "session active after replay? false"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "error"
+            "tones": { "session": "error", "activeToken": "error", "usedTokens": "error" },
+            "arrows": [["usedTokens", "session"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Trace rotation issuing the next token and replay shutting down the session.",
+            "values": {
+              "session": "rotate rt-v1 -> ISSUED rt-v2",
+              "activeToken": "replay old rt-v1 -> REVOKED_REPLAY_DETECTED",
+              "usedTokens": "session active after replay? false"
             },
-            "arrows": []
+            "tones": { "session": "ok", "activeToken": "error", "usedTokens": "error" },
+            "arrows": [["session", "activeToken"], ["activeToken", "usedTokens"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Security Vectors: Cross-Site Scripting (XSS), CSRF Tokens & HttpOnly Cookies",
-      "codeHash": "658a060324e24f02b03240c1131902aac37c05363795b1f981a9c62015301e04",
+      "partIndex": 2,
+      "partTitle": "Protecting Tokens & Forms: XSS, HttpOnly Cookies & verifyCsrfToken()",
+      "codeHash": "fc80cf0391bd1651488c984e713d19ac1c0b35f22cc18ae7e13763d4dc16896c",
       "spec": {
         "template": "compare",
-        "title": "XSS and CSRF Defense Architecture",
-        "left": {
-          "id": "c1",
-          "label": "localStorage",
-          "tappable": false
-        },
-        "right": {
-          "id": "c2",
-          "label": "HttpOnly",
-          "tappable": false
-        },
+        "title": "Unsafe localStorage Tokens vs HttpOnly Cookies + verifyCsrfToken()",
+        "leftLabel": "Vulnerable Pattern",
+        "rightLabel": "HttpOnly + Double-Submit CSRF",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Script access in localStorage enables token exfiltration.",
-            "values": {
-              "c1": {
-                "text": "localStorage"
-              },
-              "c2": {
-                "text": "HttpOnly"
-              }
-            },
-            "tones": {
-              "c1": "error",
-              "c2": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "HttpOnly cookies block client JavaScript access completely.",
-            "values": {
-              "c1": {
-                "text": "localStorage"
-              },
-              "c2": {
-                "text": "HttpOnly"
-              }
-            },
-            "tones": {
-              "c1": "idle",
-              "c2": "ok"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "SameSite strict cookies eliminate cross site forgery.",
-            "values": {
-              "c1": {
-                "text": "localStorage"
-              },
-              "c2": {
-                "text": "HttpOnly"
-              }
-            },
-            "tones": {
-              "c1": "idle",
-              "c2": "ok"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Defense in depth combines CSP headers and sanitization.",
-            "values": {
-              "c1": {
-                "text": "localStorage"
-              },
-              "c2": {
-                "text": "HttpOnly"
-              }
+            "caption": "HttpOnly hides auth cookies from JavaScript so scripts cannot steal them.",
+            "left": {
+              "code": "localStorage.getItem('token')",
+              "result": { "text": "localStorage" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "c1": "idle",
-              "c2": "ok"
+            "right": {
+              "code": "Set-Cookie: HttpOnly; Secure; SameSite=Lax",
+              "result": { "text": "HttpOnly" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Allow safe read-only GET, HEAD, and OPTIONS methods without CSRF tokens.",
+            "left": {
+              "code": "Blocking safe GET requests needlessly",
+              "result": { "text": "GET" },
+              "tone": "idle",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "verifyCsrfToken(null, null, 'GET')",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Reject missing or empty cookieToken and headerToken values on writes.",
+            "left": {
+              "code": "verifyCsrfToken('', '', 'DELETE')",
+              "result": { "out": 5 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "if (!cookieToken || !headerToken) return false;",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say14",
+            "caption": "Trace verifyCsrfToken passing safe calls and matching mutative tokens.",
+            "left": {
+              "code": "verifyCsrfToken('abc', 'xyz', 'POST')",
+              "result": { "out": 4 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "verifyCsrfToken('tok-99', 'tok-99', 'POST')",
+              "result": { "out": 6 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "XSS and CSRF Defense Architecture",
-        "left": {
-          "id": "c1",
-          "label": "localStorage",
-          "tappable": false
-        },
-        "right": {
-          "id": "c2",
-          "label": "HttpOnly",
-          "tappable": false
-        },
+        "title": "Unsafe localStorage Tokens vs HttpOnly Cookies + verifyCsrfToken()",
+        "leftLabel": "Vulnerable Pattern",
+        "rightLabel": "HttpOnly + Double-Submit CSRF",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Script access in localStorage enables token exfiltration.",
-            "values": {
-              "c1": {
-                "text": "localStorage"
-              },
-              "c2": {
-                "text": "HttpOnly"
-              }
-            },
-            "tones": {
-              "c1": "error",
-              "c2": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "HttpOnly cookies block client JavaScript access completely.",
-            "values": {
-              "c1": {
-                "text": "localStorage"
-              },
-              "c2": {
-                "text": "HttpOnly"
-              }
-            },
-            "tones": {
-              "c1": "idle",
-              "c2": "ok"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "SameSite strict cookies eliminate cross site forgery.",
-            "values": {
-              "c1": {
-                "text": "localStorage"
-              },
-              "c2": {
-                "text": "HttpOnly"
-              }
-            },
-            "tones": {
-              "c1": "idle",
-              "c2": "ok"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Defense in depth combines CSP headers and sanitization.",
-            "values": {
-              "c1": {
-                "text": "localStorage"
-              },
-              "c2": {
-                "text": "HttpOnly"
-              }
+            "caption": "HttpOnly hides auth cookies from JavaScript so scripts cannot steal them.",
+            "left": {
+              "code": "localStorage.getItem('token')",
+              "result": "Any injected XSS script reads and mails token!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "c1": "idle",
-              "c2": "ok"
+            "right": {
+              "code": "Set-Cookie: HttpOnly; Secure; SameSite=Lax",
+              "result": "Hidden from document.cookie — safe from XSS theft",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Allow safe read-only GET, HEAD, and OPTIONS methods without CSRF tokens.",
+            "left": {
+              "code": "Blocking safe GET requests needlessly",
+              "result": "Read-only GET/HEAD/OPTIONS never mutate server state",
+              "tone": "idle",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "verifyCsrfToken(null, null, 'GET')",
+              "result": "GET (null, null) -> true",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Reject missing or empty cookieToken and headerToken values on writes.",
+            "left": {
+              "code": "verifyCsrfToken('', '', 'DELETE')",
+              "result": "DELETE empty strings -> false (blocks '' === '' bypass)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "if (!cookieToken || !headerToken) return false;",
+              "result": "POST missing header -> false",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say14",
+            "caption": "Trace verifyCsrfToken passing safe calls and matching mutative tokens.",
+            "left": {
+              "code": "verifyCsrfToken('abc', 'xyz', 'POST')",
+              "result": "POST mismatch -> false (forged request blocked)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "verifyCsrfToken('tok-99', 'tok-99', 'POST')",
+              "result": "POST matching tok-99 -> true (verified write!)",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "OAuth2 Authorization Code Flow with PKCE & Enterprise Identity Providers",
-      "codeHash": "1e2a4b9b986245deece663f188e7e4290cdf7be8e79ef50d258498f634869ce9",
+      "partIndex": 3,
+      "partTitle": "Sign in with Google: OAuth 2.0 & PKCE Made Simple",
+      "codeHash": "5ed64132ee04fcc4fc2da9bbd0a6ada33323a195a0a598f8ffe0953d6603a852",
       "spec": {
         "template": "flow",
-        "title": "OAuth Authorization Flow with PKCE",
+        "title": "OAuth 2.0 + PKCE Secret-Free Browser Login Flow",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "verifier",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "challenge",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "authorization",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "exchange",
-            "tappable": false
-          }
+          { "id": "verifier", "label": "verifier", "tappable": true },
+          { "id": "storedChallenge", "label": "storedChallenge", "tappable": true },
+          { "id": "verifyPkceExchange", "label": "verifyPkceExchange", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Client generates cryptographic code verifier secret.",
+            "at": "say6",
+            "caption": "Generate a fresh secret code_verifier and derive its one-way challenge.",
             "values": {
-              "n1": {
-                "text": "verifier"
-              },
-              "n2": {
-                "text": "challenge"
-              },
-              "n3": {
-                "text": "authorization"
-              },
-              "n4": {
-                "text": "exchange"
-              }
+              "verifier": { "var": "verifier", "line": 9 },
+              "storedChallenge": { "var": "storedChallenge", "line": 10 },
+              "verifyPkceExchange": { "out": 1 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "verifier": "data", "storedChallenge": "ok", "verifyPkceExchange": "data" },
+            "arrows": [["verifier", "storedChallenge"]]
           },
           {
-            "at": "say2",
-            "caption": "Browser transmits hashed code challenge to provider.",
+            "at": "say7",
+            "caption": "Redirect the user to Google sending only the scrambled code_challenge.",
             "values": {
-              "n1": {
-                "text": "verifier"
-              },
-              "n2": {
-                "text": "challenge"
-              },
-              "n3": {
-                "text": "authorization"
-              },
-              "n4": {
-                "text": "exchange"
-              }
+              "verifier": { "text": "pinit-42" },
+              "storedChallenge": { "out": 1 },
+              "verifyPkceExchange": { "text": "code_challenge" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "verifier": "idle", "storedChallenge": "ok", "verifyPkceExchange": "data" },
+            "arrows": [["storedChallenge", "verifyPkceExchange"]]
           },
           {
-            "at": "say3",
-            "caption": "Identity provider returns authorization code redirect.",
+            "at": "say9",
+            "caption": "Redeem the one-time code together with the original secret code_verifier.",
             "values": {
-              "n1": {
-                "text": "verifier"
-              },
-              "n2": {
-                "text": "challenge"
-              },
-              "n3": {
-                "text": "authorization"
-              },
-              "n4": {
-                "text": "exchange"
-              }
+              "verifier": { "var": "verifier", "line": 9 },
+              "storedChallenge": { "var": "storedChallenge", "line": 10 },
+              "verifyPkceExchange": { "out": 2 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "verifier": "ok", "storedChallenge": "ok", "verifyPkceExchange": "ok" },
+            "arrows": [["verifier", "verifyPkceExchange"], ["storedChallenge", "verifyPkceExchange"]]
           },
           {
-            "at": "say4",
-            "caption": "Client verifies secret code to exchange token payload.",
+            "at": "say12",
+            "caption": "Approve a matching verifier and block any attacker with a wrong verifier.",
             "values": {
-              "n1": {
-                "text": "verifier"
-              },
-              "n2": {
-                "text": "challenge"
-              },
-              "n3": {
-                "text": "authorization"
-              },
-              "n4": {
-                "text": "exchange"
-              }
+              "verifier": { "out": 2 },
+              "storedChallenge": { "text": "stolen-guess" },
+              "verifyPkceExchange": { "out": 3 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
+            "tones": { "verifier": "ok", "storedChallenge": "error", "verifyPkceExchange": "error" },
+            "arrows": [["storedChallenge", "verifyPkceExchange"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "OAuth Authorization Flow with PKCE",
+        "title": "OAuth 2.0 + PKCE Secret-Free Browser Login Flow",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "verifier",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "challenge",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "authorization",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "exchange",
-            "tappable": false
-          }
+          { "id": "verifier", "label": "verifier", "tappable": true },
+          { "id": "storedChallenge", "label": "storedChallenge", "tappable": true },
+          { "id": "verifyPkceExchange", "label": "verifyPkceExchange", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Client generates cryptographic code verifier secret.",
+            "at": "say6",
+            "caption": "Generate a fresh secret code_verifier and derive its one-way challenge.",
             "values": {
-              "n1": {
-                "text": "verifier"
-              },
-              "n2": {
-                "text": "challenge"
-              },
-              "n3": {
-                "text": "authorization"
-              },
-              "n4": {
-                "text": "exchange"
-              }
+              "verifier": "'pinit-42' (kept secret inside browser memory)",
+              "storedChallenge": "ch_24-tinip (one-way scrambled fingerprint)",
+              "verifyPkceExchange": "challenge created: ch_24-tinip"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "verifier": "data", "storedChallenge": "ok", "verifyPkceExchange": "data" },
+            "arrows": [["verifier", "storedChallenge"]]
           },
           {
-            "at": "say2",
-            "caption": "Browser transmits hashed code challenge to provider.",
+            "at": "say7",
+            "caption": "Redirect the user to Google sending only the scrambled code_challenge.",
             "values": {
-              "n1": {
-                "text": "verifier"
-              },
-              "n2": {
-                "text": "challenge"
-              },
-              "n3": {
-                "text": "authorization"
-              },
-              "n4": {
-                "text": "exchange"
-              }
+              "verifier": "Never sent during redirect!",
+              "storedChallenge": "challenge created: ch_24-tinip",
+              "verifyPkceExchange": "Google remembers storedChallenge for callback"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "verifier": "idle", "storedChallenge": "ok", "verifyPkceExchange": "data" },
+            "arrows": [["storedChallenge", "verifyPkceExchange"]]
           },
           {
-            "at": "say3",
-            "caption": "Identity provider returns authorization code redirect.",
+            "at": "say9",
+            "caption": "Redeem the one-time code together with the original secret code_verifier.",
             "values": {
-              "n1": {
-                "text": "verifier"
-              },
-              "n2": {
-                "text": "challenge"
-              },
-              "n3": {
-                "text": "authorization"
-              },
-              "n4": {
-                "text": "exchange"
-              }
+              "verifier": "'pinit-42' submitted with one-time ?code=",
+              "storedChallenge": "Re-computed challenge matches ch_24-tinip!",
+              "verifyPkceExchange": "matching verifier -> EXCHANGE_OK"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "verifier": "ok", "storedChallenge": "ok", "verifyPkceExchange": "ok" },
+            "arrows": [["verifier", "verifyPkceExchange"], ["storedChallenge", "verifyPkceExchange"]]
           },
           {
-            "at": "say4",
-            "caption": "Client verifies secret code to exchange token payload.",
+            "at": "say12",
+            "caption": "Approve a matching verifier and block any attacker with a wrong verifier.",
             "values": {
-              "n1": {
-                "text": "verifier"
-              },
-              "n2": {
-                "text": "challenge"
-              },
-              "n3": {
-                "text": "authorization"
-              },
-              "n4": {
-                "text": "exchange"
-              }
+              "verifier": "matching verifier -> EXCHANGE_OK",
+              "storedChallenge": "Attacker guesses 'stolen-guess'",
+              "verifyPkceExchange": "wrong verifier -> EXCHANGE_DENIED"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
+            "tones": { "verifier": "ok", "storedChallenge": "error", "verifyPkceExchange": "error" },
+            "arrows": [["storedChallenge", "verifyPkceExchange"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Declarative Route Protection: Auth Context, Navigation Interceptors & RBAC",
-      "codeHash": "99ae494ff4853b952d7a570ec72e2bd8e8f8903f9175cb7a505d09793c2ec27f",
+      "partIndex": 4,
+      "partTitle": "Locking Private Pages in React: AuthContext & <ProtectedRoute>",
+      "codeHash": "42a239e41ac1136baf5d529387c266deb090cce66157015ec58230636442f175",
       "spec": {
-        "template": "flow",
-        "title": "Declarative Route Guard Architecture",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Hydration",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "policies",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "flashing",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "middleware",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "ProtectedRoute Decision Funnel: Loading, Guest, Role & Allow",
+        "boxes": [
+          { "id": "authStatus", "label": "authStatus", "tappable": true },
+          { "id": "userRole", "label": "userRole", "tappable": true },
+          { "id": "checkRouteAccess", "label": "checkRouteAccess", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Session Hydration bridges edge runtime and client state.",
+            "at": "say6",
+            "caption": "Wait calmly with a loading skeleton while the session check finishes.",
             "values": {
-              "n1": {
-                "text": "Hydration"
-              },
-              "n2": {
-                "text": "policies"
-              },
-              "n3": {
-                "text": "flashing"
-              },
-              "n4": {
-                "text": "middleware"
-              }
+              "authStatus": { "text": "loading" },
+              "userRole": { "text": "null" },
+              "checkRouteAccess": { "out": 1 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "authStatus": "data", "userRole": "idle", "checkRouteAccess": "data" }
           },
           {
-            "at": "say2",
-            "caption": "Contextual policies evaluate fine grained permissions.",
+            "at": "say7",
+            "caption": "Redirect signed-out guests to login while preserving their returnTo path.",
             "values": {
-              "n1": {
-                "text": "Hydration"
-              },
-              "n2": {
-                "text": "policies"
-              },
-              "n3": {
-                "text": "flashing"
-              },
-              "n4": {
-                "text": "middleware"
-              }
+              "authStatus": { "text": "guest" },
+              "userRole": { "text": "/dashboard" },
+              "checkRouteAccess": { "out": 2 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "authStatus": "error", "userRole": "data", "checkRouteAccess": "error" }
           },
           {
-            "at": "say3",
-            "caption": "Page useEffect guards trigger severe visual flashing.",
+            "at": "say8",
+            "caption": "Show a clean forbidden notice when a signed-in user lacks requiredRole.",
             "values": {
-              "n1": {
-                "text": "Hydration"
-              },
-              "n2": {
-                "text": "policies"
-              },
-              "n3": {
-                "text": "flashing"
-              },
-              "n4": {
-                "text": "middleware"
-              }
+              "authStatus": { "text": "authenticated" },
+              "userRole": { "text": "candidate" },
+              "checkRouteAccess": { "out": 3 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "error",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "authStatus": "ok", "userRole": "error", "checkRouteAccess": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Edge middleware validates session before page rendering.",
+            "at": "say11",
+            "caption": "Trace loading, guest redirect, forbidden role, and allowed route access.",
             "values": {
-              "n1": {
-                "text": "Hydration"
-              },
-              "n2": {
-                "text": "policies"
-              },
-              "n3": {
-                "text": "flashing"
-              },
-              "n4": {
-                "text": "middleware"
-              }
+              "authStatus": { "text": "authenticated" },
+              "userRole": { "text": "candidate" },
+              "checkRouteAccess": { "out": 4 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
+            "tones": { "authStatus": "ok", "userRole": "ok", "checkRouteAccess": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Declarative Route Guard Architecture",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Hydration",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "policies",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "flashing",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "middleware",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "ProtectedRoute Decision Funnel: Loading, Guest, Role & Allow",
+        "boxes": [
+          { "id": "authStatus", "label": "authStatus", "tappable": true },
+          { "id": "userRole", "label": "userRole", "tappable": true },
+          { "id": "checkRouteAccess", "label": "checkRouteAccess", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Session Hydration bridges edge runtime and client state.",
+            "at": "say6",
+            "caption": "Wait calmly with a loading skeleton while the session check finishes.",
             "values": {
-              "n1": {
-                "text": "Hydration"
-              },
-              "n2": {
-                "text": "policies"
-              },
-              "n3": {
-                "text": "flashing"
-              },
-              "n4": {
-                "text": "middleware"
-              }
+              "authStatus": "'loading' (checking /api/auth/me)",
+              "userRole": "null (waiting before redirecting)",
+              "checkRouteAccess": "loading -> SHOW_SPINNER"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "authStatus": "data", "userRole": "idle", "checkRouteAccess": "data" }
           },
           {
-            "at": "say2",
-            "caption": "Contextual policies evaluate fine grained permissions.",
+            "at": "say7",
+            "caption": "Redirect signed-out guests to login while preserving their returnTo path.",
             "values": {
-              "n1": {
-                "text": "Hydration"
-              },
-              "n2": {
-                "text": "policies"
-              },
-              "n3": {
-                "text": "flashing"
-              },
-              "n4": {
-                "text": "middleware"
-              }
+              "authStatus": "'guest' (not authenticated)",
+              "userRole": "Target path: /dashboard",
+              "checkRouteAccess": "guest on /dashboard -> REDIRECT:/login?returnTo=/dashboard"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "authStatus": "error", "userRole": "data", "checkRouteAccess": "error" }
           },
           {
-            "at": "say3",
-            "caption": "Page useEffect guards trigger severe visual flashing.",
+            "at": "say8",
+            "caption": "Show a clean forbidden notice when a signed-in user lacks requiredRole.",
             "values": {
-              "n1": {
-                "text": "Hydration"
-              },
-              "n2": {
-                "text": "policies"
-              },
-              "n3": {
-                "text": "flashing"
-              },
-              "n4": {
-                "text": "middleware"
-              }
+              "authStatus": "'authenticated' (valid session)",
+              "userRole": "'candidate' !== requiredRole 'admin'",
+              "checkRouteAccess": "candidate on /admin -> FORBIDDEN_403"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "error",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "authStatus": "ok", "userRole": "error", "checkRouteAccess": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Edge middleware validates session before page rendering.",
+            "at": "say11",
+            "caption": "Trace loading, guest redirect, forbidden role, and allowed route access.",
             "values": {
-              "n1": {
-                "text": "Hydration"
-              },
-              "n2": {
-                "text": "policies"
-              },
-              "n3": {
-                "text": "flashing"
-              },
-              "n4": {
-                "text": "middleware"
-              }
+              "authStatus": "'authenticated' (valid session)",
+              "userRole": "'candidate' matches /dashboard",
+              "checkRouteAccess": "candidate on /dashboard -> ALLOW"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
+            "tones": { "authStatus": "ok", "userRole": "ok", "checkRouteAccess": "ok" }
           }
         ]
       }

@@ -6,1323 +6,550 @@
   "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "Array Memory Topologies in V8: Contiguous Packed Smi/Double Elements vs Holey Dictionary Mode",
-      "codeHash": "a80b7e185984e01c38be19d78e4c5b64bc442e9a44359a1936e9d7472c0583dc",
+      "partIndex": 0,
+      "partTitle": "Arrays as Ordered Lists: Creating Lists and Zero-Based Indexing",
+      "codeHash": "8e65eb284292a4488344fbc0d00d737966e7ed44278d3babd3d97407ce0be76c",
       "spec": {
         "template": "boxes",
-        "title": "V8 ElementsKind Transitions and Array Memory Layouts",
+        "title": "Ordered Array Slots (Zero-Based)",
+        "layout": "row",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Packed Elements",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Holey Elements",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "PACKED_SMI_ELEMENTS",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Array",
-            "tappable": false
-          }
+          { "id": "s0", "label": "TCS", "accent": "sky", "tappable": true },
+          { "id": "s1", "label": "Infosys", "accent": "emerald", "tappable": true },
+          { "id": "s2", "label": "Wipro", "accent": "violet", "tappable": true },
+          { "id": "s5", "label": "companies", "accent": "amber", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Packed elements store contiguous values across every sequential index.",
-            "values": {
-              "b1": {
-                "text": "Packed Elements"
-              },
-              "b2": {
-                "text": "Holey Elements"
-              },
-              "b3": {
-                "text": "PACKED_SMI_ELEMENTS"
-              },
-              "b4": {
-                "text": "Array"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Contiguous smi elements run at raw machine speed in flat memory buffers.",
+            "caption": "Array slot numbers start counting at zero instead of one.",
+            "highlights": ["s0", "s1"],
+            "activeBox": "s0",
+            "tones": { "s0": "ok", "s1": "data" },
             "values": {
-              "b1": {
-                "text": "Packed Elements"
-              },
-              "b2": {
-                "text": "Holey Elements"
-              },
-              "b3": {
-                "text": "PACKED_SMI_ELEMENTS"
-              },
-              "b4": {
-                "text": "Array"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
+              "s0": { "text": "TCS" },
+              "s1": { "text": "Infosys" }
             }
           },
           {
             "at": "say4",
-            "caption": "Holey elements force the engine to check prototype chains on misses.",
+            "caption": "Checking a slot beyond the last company returns undefined safely.",
+            "highlights": ["s5"],
+            "activeBox": "s5",
+            "tones": { "s5": "error" },
             "values": {
-              "b1": {
-                "text": "Packed Elements"
-              },
-              "b2": {
-                "text": "Holey Elements"
-              },
-              "b3": {
-                "text": "PACKED_SMI_ELEMENTS"
-              },
-              "b4": {
-                "text": "Array"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
+              "s5": { "text": "undefined" }
             }
           },
           {
-            "at": "say6",
-            "caption": "Preallocating bounds maintains peak optimization across hardware loops.",
+            "at": "say5",
+            "caption": "Square bracket assignment swaps the middle slot cleanly for Zoho.",
+            "highlights": ["s1"],
+            "activeBox": "s1",
+            "tones": { "s1": "ok" },
             "values": {
-              "b1": {
-                "text": "Packed Elements"
-              },
-              "b2": {
-                "text": "Holey Elements"
-              },
-              "b3": {
-                "text": "PACKED_SMI_ELEMENTS"
-              },
-              "b4": {
-                "text": "Array"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "ok"
+              "s1": { "text": "Zoho" }
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Update the final slot cleanly and verify all company names print.",
+            "highlights": ["s2"],
+            "activeBox": "s2",
+            "tones": { "s2": "ok" },
+            "values": {
+              "s2": { "text": "HCL" }
             }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "V8 ElementsKind Transitions and Array Memory Layouts",
+        "title": "Ordered Array Slots (Zero-Based)",
+        "layout": "row",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Packed Elements",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Holey Elements",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "PACKED_SMI_ELEMENTS",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Array",
-            "tappable": false
-          }
+          { "id": "s0", "label": "TCS", "accent": "sky", "tappable": true },
+          { "id": "s1", "label": "Infosys", "accent": "emerald", "tappable": true },
+          { "id": "s2", "label": "Wipro", "accent": "violet", "tappable": true },
+          { "id": "s5", "label": "companies", "accent": "amber", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Packed elements store contiguous values across every sequential index.",
-            "values": {
-              "b1": {
-                "text": "Packed Elements"
-              },
-              "b2": {
-                "text": "Holey Elements"
-              },
-              "b3": {
-                "text": "PACKED_SMI_ELEMENTS"
-              },
-              "b4": {
-                "text": "Array"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Contiguous smi elements run at raw machine speed in flat memory buffers.",
+            "caption": "Array slot numbers start counting at zero instead of one.",
+            "highlights": ["s0", "s1"],
+            "activeBox": "s0",
+            "tones": { "s0": "ok", "s1": "data" },
             "values": {
-              "b1": {
-                "text": "Packed Elements"
-              },
-              "b2": {
-                "text": "Holey Elements"
-              },
-              "b3": {
-                "text": "PACKED_SMI_ELEMENTS"
-              },
-              "b4": {
-                "text": "Array"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
+              "s0": "index 0: 'TCS'",
+              "s1": "index 1: 'Infosys'",
+              "s2": "index 2: 'Wipro'"
             }
           },
           {
             "at": "say4",
-            "caption": "Holey elements force the engine to check prototype chains on misses.",
+            "caption": "Checking a slot beyond the last company returns undefined safely.",
+            "highlights": ["s5"],
+            "activeBox": "s5",
+            "tones": { "s5": "error" },
             "values": {
-              "b1": {
-                "text": "Packed Elements"
-              },
-              "b2": {
-                "text": "Holey Elements"
-              },
-              "b3": {
-                "text": "PACKED_SMI_ELEMENTS"
-              },
-              "b4": {
-                "text": "Array"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "error",
-              "b3": "idle",
-              "b4": "idle"
+              "s5": "companies[5] -> undefined"
             }
           },
           {
-            "at": "say6",
-            "caption": "Preallocating bounds maintains peak optimization across hardware loops.",
+            "at": "say5",
+            "caption": "Square bracket assignment swaps the middle slot cleanly for Zoho.",
+            "highlights": ["s1"],
+            "activeBox": "s1",
+            "tones": { "s1": "ok" },
             "values": {
-              "b1": {
-                "text": "Packed Elements"
-              },
-              "b2": {
-                "text": "Holey Elements"
-              },
-              "b3": {
-                "text": "PACKED_SMI_ELEMENTS"
-              },
-              "b4": {
-                "text": "Array"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "ok"
+              "s1": "index 1: 'Zoho'"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Update the final slot cleanly and verify all company names print.",
+            "highlights": ["s2"],
+            "activeBox": "s2",
+            "tones": { "s2": "ok" },
+            "values": {
+              "s0": "'TCS'",
+              "s1": "'Zoho'",
+              "s2": "'HCL'"
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Structural Sharing & Shallow Copying: The Spread Operator vs Deep Structural Mutation",
-      "codeHash": "c479fee709a345481f160b02a63d7aae600d6f2f52ee1a148e8c02bb0a2ce9d7",
-      "spec": {
-        "template": "boxes",
-        "title": "Structural Sharing and Shallow vs Deep Copy Topologies",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Structural Sharing",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "spread operator",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "immutability",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "state trees",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Declarative architectures mandate immutability when data updates.",
-            "values": {
-              "b1": {
-                "text": "Structural Sharing"
-              },
-              "b2": {
-                "text": "spread operator"
-              },
-              "b3": {
-                "text": "immutability"
-              },
-              "b4": {
-                "text": "state trees"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "The spread operator copies root keys while sharing nested addresses.",
-            "values": {
-              "b1": {
-                "text": "Structural Sharing"
-              },
-              "b2": {
-                "text": "spread operator"
-              },
-              "b3": {
-                "text": "immutability"
-              },
-              "b4": {
-                "text": "state trees"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Structural sharing preserves unchanged references across state trees.",
-            "values": {
-              "b1": {
-                "text": "Structural Sharing"
-              },
-              "b2": {
-                "text": "spread operator"
-              },
-              "b3": {
-                "text": "immutability"
-              },
-              "b4": {
-                "text": "state trees"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "data"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Recursive copy procedures isolate nested mutations safely.",
-            "values": {
-              "b1": {
-                "text": "Structural Sharing"
-              },
-              "b2": {
-                "text": "spread operator"
-              },
-              "b3": {
-                "text": "immutability"
-              },
-              "b4": {
-                "text": "state trees"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
-          }
-        ]
-      },
-      "filled": {
-        "template": "boxes",
-        "title": "Structural Sharing and Shallow vs Deep Copy Topologies",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Structural Sharing",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "spread operator",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "immutability",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "state trees",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Declarative architectures mandate immutability when data updates.",
-            "values": {
-              "b1": {
-                "text": "Structural Sharing"
-              },
-              "b2": {
-                "text": "spread operator"
-              },
-              "b3": {
-                "text": "immutability"
-              },
-              "b4": {
-                "text": "state trees"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "The spread operator copies root keys while sharing nested addresses.",
-            "values": {
-              "b1": {
-                "text": "Structural Sharing"
-              },
-              "b2": {
-                "text": "spread operator"
-              },
-              "b3": {
-                "text": "immutability"
-              },
-              "b4": {
-                "text": "state trees"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Structural sharing preserves unchanged references across state trees.",
-            "values": {
-              "b1": {
-                "text": "Structural Sharing"
-              },
-              "b2": {
-                "text": "spread operator"
-              },
-              "b3": {
-                "text": "immutability"
-              },
-              "b4": {
-                "text": "state trees"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "data"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Recursive copy procedures isolate nested mutations safely.",
-            "values": {
-              "b1": {
-                "text": "Structural Sharing"
-              },
-              "b2": {
-                "text": "spread operator"
-              },
-              "b3": {
-                "text": "immutability"
-              },
-              "b4": {
-                "text": "state trees"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Object Topologies & Hidden Classes: Optimizing V8 Shape Transitions and Monomorphic Inline Caching",
-      "codeHash": "8a5ab97fd20151e20c0254b03f2dcfc0fbeb0d49015fd02f4e7fc006c85cbff4",
+      "partIndex": 1,
+      "partTitle": "Array Length, Last Item (length - 1), and Returning Clean Sub-Lists",
+      "codeHash": "602f727ba01ae55d1978f926a41587da16d2f91bddda2caf4b9ea0f08e029c55",
       "spec": {
         "template": "flow",
-        "title": "Hidden Classes, Shapes, and Inline Caching Transitions",
+        "title": "Length Math & First-and-Last Output",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Shape",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Hidden Classes",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Inline Caching",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Monomorphic",
-            "tappable": false
-          }
+          { "id": "n1", "label": "stages", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "push", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "length", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "firstAndLast", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "add item" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "count total" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "index [0] & last" }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "The engine assigns an internal shape pointer when creating objects.",
+            "caption": "Every array tracks how many items sit inside via its length.",
+            "highlights": ["n1", "n3"],
             "values": {
-              "n1": {
-                "text": "Shape"
-              },
-              "n2": {
-                "text": "Hidden Classes"
-              },
-              "n3": {
-                "text": "Inline Caching"
-              },
-              "n4": {
-                "text": "Monomorphic"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Divergent property assignment orders generate distinct shape paths.",
-            "values": {
-              "n1": {
-                "text": "Shape"
-              },
-              "n2": {
-                "text": "Hidden Classes"
-              },
-              "n3": {
-                "text": "Inline Caching"
-              },
-              "n4": {
-                "text": "Monomorphic"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+              "n1": { "text": "stages" },
+              "n3": { "text": "length" }
+            }
           },
           {
             "at": "say4",
-            "caption": "Hidden classes enable inline caching for high speed property lookups.",
+            "caption": "Subtracting one from length always points to the exact last item.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
             "values": {
-              "n1": {
-                "text": "Shape"
-              },
-              "n2": {
-                "text": "Hidden Classes"
-              },
-              "n3": {
-                "text": "Inline Caching"
-              },
-              "n4": {
-                "text": "Monomorphic"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+              "n4": { "text": "firstAndLast" }
+            }
           },
           {
-            "at": "say6",
-            "caption": "Consistent initialization preserves monomorphic inline caches cleanly.",
+            "at": "say5",
+            "caption": "Calling push appends Offer neatly onto the end of your stages list.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "n1": {
-                "text": "Shape"
-              },
-              "n2": {
-                "text": "Hidden Classes"
-              },
-              "n3": {
-                "text": "Inline Caching"
-              },
-              "n4": {
-                "text": "Monomorphic"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n2": { "text": "Offer" }
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Building a fresh two-item array leaves your caller list completely safe.",
+            "highlights": ["n4"],
+            "values": {
+              "n4": { "text": "firstAndLast" }
+            }
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Hidden Classes, Shapes, and Inline Caching Transitions",
+        "title": "Length Math & First-and-Last Output",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Shape",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Hidden Classes",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Inline Caching",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Monomorphic",
-            "tappable": false
-          }
+          { "id": "n1", "label": "stages", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "push", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "length", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "firstAndLast", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "add item" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "count total" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "index [0] & last" }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "The engine assigns an internal shape pointer when creating objects.",
+            "caption": "Every array tracks how many items sit inside via its length.",
+            "highlights": ["n1", "n3"],
             "values": {
-              "n1": {
-                "text": "Shape"
-              },
-              "n2": {
-                "text": "Hidden Classes"
-              },
-              "n3": {
-                "text": "Inline Caching"
-              },
-              "n4": {
-                "text": "Monomorphic"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Divergent property assignment orders generate distinct shape paths.",
-            "values": {
-              "n1": {
-                "text": "Shape"
-              },
-              "n2": {
-                "text": "Hidden Classes"
-              },
-              "n3": {
-                "text": "Inline Caching"
-              },
-              "n4": {
-                "text": "Monomorphic"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Hidden classes enable inline caching for high speed property lookups.",
-            "values": {
-              "n1": {
-                "text": "Shape"
-              },
-              "n2": {
-                "text": "Hidden Classes"
-              },
-              "n3": {
-                "text": "Inline Caching"
-              },
-              "n4": {
-                "text": "Monomorphic"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say6",
-            "caption": "Consistent initialization preserves monomorphic inline caches cleanly.",
-            "values": {
-              "n1": {
-                "text": "Shape"
-              },
-              "n2": {
-                "text": "Hidden Classes"
-              },
-              "n3": {
-                "text": "Inline Caching"
-              },
-              "n4": {
-                "text": "Monomorphic"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Relational State Normalization: Designing Entity Dictionaries (ById) vs Nested Hierarchical Trees",
-      "codeHash": "41441f424d278a9bfa9a78c87ab76845d462b19157c055b9ba4f28106c978a02",
-      "spec": {
-        "template": "boxes",
-        "title": "Relational Entity Normalization and Dictionary Lookup Indexes",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Database Normalization",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "byId",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "allIds",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "normalized",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Nested structures duplicate entities causing synchronization drift.",
-            "values": {
-              "b1": {
-                "text": "Database Normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "normalized"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "error"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Database normalization organizes client records into flat tables.",
-            "values": {
-              "b1": {
-                "text": "Database Normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "normalized"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "data"
+              "n1": "['Saved', 'Applied', 'Interview']",
+              "n3": "length = 3"
             }
           },
           {
             "at": "say4",
-            "caption": "Normalized state indexes records in byId lookup dictionaries.",
+            "caption": "Subtracting one from length always points to the exact last item.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
             "values": {
-              "b1": {
-                "text": "Database Normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "normalized"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "ok"
+              "n3": "length - 1 = 2",
+              "n4": "stages[2] = 'Interview'"
             }
           },
           {
-            "at": "say6",
-            "caption": "Normalized stores allow surgical UI updates during reconciliation.",
+            "at": "say5",
+            "caption": "Calling push appends Offer neatly onto the end of your stages list.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "b1": {
-                "text": "Database Normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "normalized"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
-          }
-        ]
-      },
-      "filled": {
-        "template": "boxes",
-        "title": "Relational Entity Normalization and Dictionary Lookup Indexes",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "Database Normalization",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "byId",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "allIds",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "normalized",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Nested structures duplicate entities causing synchronization drift.",
-            "values": {
-              "b1": {
-                "text": "Database Normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "normalized"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "error"
+              "n2": "stages.push('Offer')",
+              "n3": "length = 4"
             }
           },
           {
-            "at": "say3",
-            "caption": "Database normalization organizes client records into flat tables.",
+            "at": "say8",
+            "caption": "Building a fresh two-item array leaves your caller list completely safe.",
+            "highlights": ["n4"],
             "values": {
-              "b1": {
-                "text": "Database Normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "normalized"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "data"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Normalized state indexes records in byId lookup dictionaries.",
-            "values": {
-              "b1": {
-                "text": "Database Normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "normalized"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "data",
-              "b4": "ok"
-            }
-          },
-          {
-            "at": "say6",
-            "caption": "Normalized stores allow surgical UI updates during reconciliation.",
-            "values": {
-              "b1": {
-                "text": "Database Normalization"
-              },
-              "b2": {
-                "text": "byId"
-              },
-              "b3": {
-                "text": "allIds"
-              },
-              "b4": {
-                "text": "normalized"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
+              "n4": "['Saved', 'Offer']"
             }
           }
         ]
       }
     },
     {
-      "partTitle": "Object Immutability Protocols: Deep Freezing, Defensive Cloning & Architectural State Boundaries",
-      "codeHash": "de02b2f1176197309c20f01908f6ae713b9daa6d9c0b3967216c89022c905335",
+      "partIndex": 2,
+      "partTitle": "Objects as Structured Job Cards: Keys, Dot vs Bracket Lookup, and Shorthand",
+      "codeHash": "996b9b361b78f41168dadd987e85ddf434e0befd81838d304f8aca5cde4349dc",
       "spec": {
-        "template": "states",
-        "title": "Immutability Protocols, Deep Freezing, and Proxy Drafts",
-        "states": [
-          {
-            "id": "s1",
-            "label": "Object.freeze",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "deep freezing",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Copy-on-Write",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "Immer",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Job Card Object & Key Lookup",
+        "layout": "grid",
+        "boxes": [
+          { "id": "title", "label": "title", "accent": "sky", "tappable": true },
+          { "id": "company", "label": "company", "accent": "emerald", "tappable": true },
+          { "id": "status", "label": "status", "accent": "violet", "tappable": true },
+          { "id": "missing", "label": "notes", "accent": "amber", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Native object freeze marks top level attributes as non writable.",
+            "caption": "Objects pair clear named keys with each property value inside braces.",
+            "highlights": ["title", "company", "status"],
+            "activeBox": "title",
+            "tones": { "title": "data", "company": "data", "status": "ok" },
             "values": {
-              "s1": {
-                "text": "Object.freeze"
-              },
-              "s2": {
-                "text": "deep freezing"
-              },
-              "s3": {
-                "text": "Copy-on-Write"
-              },
-              "s4": {
-                "text": "Immer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
+              "title": { "text": "Developer" },
+              "company": { "text": "TCS" },
+              "status": { "text": "applied" }
             }
           },
           {
             "at": "say3",
-            "caption": "Shallow freezing leaves nested child objects completely mutable.",
+            "caption": "Use dot lookup for static keys and brackets when a key sits in code.",
+            "highlights": ["company"],
+            "activeBox": "company",
+            "tones": { "company": "ok" },
             "values": {
-              "s1": {
-                "text": "Object.freeze"
-              },
-              "s2": {
-                "text": "deep freezing"
-              },
-              "s3": {
-                "text": "Copy-on-Write"
-              },
-              "s4": {
-                "text": "Immer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "error",
-              "s3": "idle",
-              "s4": "idle"
+              "company": { "text": "bracket notation" }
             }
           },
           {
-            "at": "say5",
-            "caption": "Recursive deep freezing enforces absolute structural immutability.",
+            "at": "say4",
+            "caption": "Reading a missing property key evaluates calmly to undefined.",
+            "highlights": ["missing"],
+            "activeBox": "missing",
+            "tones": { "missing": "error" },
             "values": {
-              "s1": {
-                "text": "Object.freeze"
-              },
-              "s2": {
-                "text": "deep freezing"
-              },
-              "s3": {
-                "text": "Copy-on-Write"
-              },
-              "s4": {
-                "text": "Immer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
+              "missing": { "text": "undefined" }
             }
           },
           {
-            "at": "say7",
-            "caption": "Immer implements copy on write proxies for elegant state drafts.",
+            "at": "tryIt",
+            "caption": "Test Infosys and verify variable bracket reads switch cleanly.",
+            "highlights": ["title", "company"],
+            "activeBox": "company",
+            "tones": { "title": "ok", "company": "ok" },
             "values": {
-              "s1": {
-                "text": "Object.freeze"
-              },
-              "s2": {
-                "text": "deep freezing"
-              },
-              "s3": {
-                "text": "Copy-on-Write"
-              },
-              "s4": {
-                "text": "Immer"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
+              "title": { "text": "Designer" },
+              "company": { "text": "Infosys" }
             }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Immutability Protocols, Deep Freezing, and Proxy Drafts",
-        "states": [
-          {
-            "id": "s1",
-            "label": "Object.freeze",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "deep freezing",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Copy-on-Write",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "Immer",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "Job Card Object & Key Lookup",
+        "layout": "grid",
+        "boxes": [
+          { "id": "title", "label": "title", "accent": "sky", "tappable": true },
+          { "id": "company", "label": "company", "accent": "emerald", "tappable": true },
+          { "id": "status", "label": "status", "accent": "violet", "tappable": true },
+          { "id": "missing", "label": "notes", "accent": "amber", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Native object freeze marks top level attributes as non writable.",
+            "caption": "Objects pair clear named keys with each property value inside braces.",
+            "highlights": ["title", "company", "status"],
+            "activeBox": "title",
+            "tones": { "title": "data", "company": "data", "status": "ok" },
             "values": {
-              "s1": {
-                "text": "Object.freeze"
-              },
-              "s2": {
-                "text": "deep freezing"
-              },
-              "s3": {
-                "text": "Copy-on-Write"
-              },
-              "s4": {
-                "text": "Immer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
+              "title": "'Developer'",
+              "company": "'TCS'",
+              "status": "'applied'"
             }
           },
           {
             "at": "say3",
-            "caption": "Shallow freezing leaves nested child objects completely mutable.",
+            "caption": "Use dot lookup for static keys and brackets when a key sits in code.",
+            "highlights": ["company"],
+            "activeBox": "company",
+            "tones": { "company": "ok" },
             "values": {
-              "s1": {
-                "text": "Object.freeze"
-              },
-              "s2": {
-                "text": "deep freezing"
-              },
-              "s3": {
-                "text": "Copy-on-Write"
-              },
-              "s4": {
-                "text": "Immer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "error",
-              "s3": "idle",
-              "s4": "idle"
+              "title": "jobCard.title -> 'Developer'",
+              "company": "jobCard[fieldToRead] -> 'TCS'"
             }
+          },
+          {
+            "at": "say4",
+            "caption": "Reading a missing property key evaluates calmly to undefined.",
+            "highlights": ["missing"],
+            "activeBox": "missing",
+            "tones": { "missing": "error" },
+            "values": {
+              "missing": "jobCard.notes -> undefined"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Test Infosys and verify variable bracket reads switch cleanly.",
+            "highlights": ["title", "company"],
+            "activeBox": "company",
+            "tones": { "title": "ok", "company": "ok" },
+            "values": {
+              "title": "'Designer'",
+              "company": "'Infosys'",
+              "status": "'applied'"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 3,
+      "partTitle": "Safe Copy Updates and Combining Arrays of Objects",
+      "codeHash": "596dd33c1b32664fbbd068efbf90c1b770cf36bcccad14b1a834f3c39e005b89",
+      "spec": {
+        "template": "flow",
+        "title": "Array of Job Card Objects",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "n1", "label": "firstJob", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "updatedFirst", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "jobs", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "Wipro", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "spread copy" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "pack array" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "read last" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Each array slot holds one complete job card object cleanly.",
+            "highlights": ["n1", "n3"],
+            "values": {
+              "n1": { "text": "firstJob" },
+              "n3": { "text": "jobs" }
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Spread copies only the updated card while older items keep working.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
+            "values": {
+              "n2": { "text": "updatedFirst" }
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Check Array.isArray to distinguish real lists from plain objects.",
+            "highlights": ["n3"],
+            "activeArrow": ["n2", "n3"],
+            "values": {
+              "n3": { "text": "Array.isArray(jobs)" }
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Verify nextJobs grows without changing original jobs length cleanly.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n3": { "text": "nextJobs" },
+              "n4": { "text": "Wipro" }
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "flow",
+        "title": "Array of Job Card Objects",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "n1", "label": "firstJob", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "updatedFirst", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "jobs", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "Wipro", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "spread copy" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "pack array" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "read last" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Each array slot holds one complete job card object cleanly.",
+            "highlights": ["n1", "n3"],
+            "values": {
+              "n1": "{ title: 'Developer', status: 'applied' }",
+              "n3": "[card0, card1, card2]"
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Spread copies only the updated card while older items keep working.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
+            "values": {
+              "n1": "stays 'applied'",
+              "n2": "fresh copy -> 'interview'"
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Check Array.isArray to distinguish real lists from plain objects.",
+            "highlights": ["n3"],
+            "activeArrow": ["n2", "n3"],
+            "values": {
+              "n3": "Array.isArray(jobs): true (3 items)"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Verify nextJobs grows without changing original jobs length cleanly.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n3": "jobs: 3 | nextJobs: 4",
+              "n4": "jobs[2].company -> 'Wipro'"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Putting Arrays and Objects to Work: Clean Job Tracker Helpers",
+      "codeHash": "46cc1bd1d7497a4117bc63ab823c418eda7755cd4388faf1178bf5fa7da3c87f",
+      "spec": {
+        "template": "states",
+        "title": "Edge Cases & Defensive Helper Checks",
+        "states": [
+          { "id": "empty", "label": "Empty Guard", "summary": "Returns clean empty array", "tone": "error" },
+          { "id": "single", "label": "Single Item", "summary": "Both ends match item zero", "tone": "data" },
+          { "id": "many", "label": "Full List", "summary": "First and length minus one", "tone": "ok" },
+          { "id": "promoted", "label": "Fresh Card", "summary": "Old card keeps applied", "tone": "ok" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "One solitary item points both first and last slots to itself.",
+            "currentState": "single",
+            "tone": "data",
+            "transition": { "from": "many", "to": "single", "label": "safeEnds(['PinIT'])" }
+          },
+          {
+            "at": "say3",
+            "caption": "An empty list guard exits early so undefined slots stay out.",
+            "currentState": "empty",
+            "tone": "error",
+            "transition": { "from": "single", "to": "empty", "label": "if (list.length === 0)" }
           },
           {
             "at": "say5",
-            "caption": "Recursive deep freezing enforces absolute structural immutability.",
-            "values": {
-              "s1": {
-                "text": "Object.freeze"
-              },
-              "s2": {
-                "text": "deep freezing"
-              },
-              "s3": {
-                "text": "Copy-on-Write"
-              },
-              "s4": {
-                "text": "Immer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
+            "caption": "Returning a fresh list keeps caller data safe from changes.",
+            "currentState": "many",
+            "tone": "ok",
+            "transition": { "from": "empty", "to": "many", "label": "fresh array copy" }
           },
           {
-            "at": "say7",
-            "caption": "Immer implements copy on write proxies for elegant state drafts.",
-            "values": {
-              "s1": {
-                "text": "Object.freeze"
-              },
-              "s2": {
-                "text": "deep freezing"
-              },
-              "s3": {
-                "text": "Copy-on-Write"
-              },
-              "s4": {
-                "text": "Immer"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "at": "tryIt",
+            "caption": "Verify sampleCard status remains applied after promoting a copy.",
+            "currentState": "promoted",
+            "tone": "ok",
+            "transition": { "from": "many", "to": "promoted", "label": "promoteJob(sampleCard, 'rejected')" }
+          }
+        ]
+      },
+      "filled": {
+        "template": "states",
+        "title": "Edge Cases & Defensive Helper Checks",
+        "states": [
+          { "id": "empty", "label": "Empty Guard", "summary": "safeEnds([]) -> [] (length 0)", "tone": "error" },
+          { "id": "single", "label": "Single Item", "summary": "safeEnds(['PinIT']) -> ['PinIT', 'PinIT']", "tone": "data" },
+          { "id": "many", "label": "Full List", "summary": "Returns [list[0], list[length - 1]]", "tone": "ok" },
+          { "id": "promoted", "label": "Fresh Card", "summary": "sampleCard.status stays 'applied'", "tone": "ok" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "One solitary item points both first and last slots to itself.",
+            "currentState": "single",
+            "tone": "data",
+            "transition": { "from": "many", "to": "single", "label": "slot 0 === slot (1 - 1) -> 'PinIT'" }
+          },
+          {
+            "at": "say3",
+            "caption": "An empty list guard exits early so undefined slots stay out.",
+            "currentState": "empty",
+            "tone": "error",
+            "transition": { "from": "single", "to": "empty", "label": "list.length === 0 -> return []" }
+          },
+          {
+            "at": "say5",
+            "caption": "Returning a fresh list keeps caller data safe from changes.",
+            "currentState": "many",
+            "tone": "ok",
+            "transition": { "from": "empty", "to": "many", "label": "No .pop() on caller array" }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Verify sampleCard status remains applied after promoting a copy.",
+            "currentState": "promoted",
+            "tone": "ok",
+            "transition": { "from": "many", "to": "promoted", "label": "promoted: 'rejected' | sampleCard: 'applied'" }
           }
         ]
       }

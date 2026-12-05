@@ -2,1305 +2,638 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 22,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "React Reconciliation Bailout Mechanics: When Does React Skip Rendering?",
-      "codeHash": "e9eba033b9d9b3a1334f0c7b39df6a874c623ae3a67698b3a1536d5edf11d90d",
+      "partIndex": 0,
+      "partTitle": "Why React Components Re-Render (and When It Actually Matters)",
+      "codeHash": "7628c701019bd0032ff741871cb3a825fa4662276df4f7ebc0b5126b0dacc3b4",
       "spec": {
-        "template": "flow",
-        "title": "Fiber Reconciliation Bailout Check",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "reconciler",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "bailout",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "beginWork",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "memoizedProps",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Default Parent Cascade vs Selective Child Isolation",
+        "leftLabel": "Unoptimized Parent Cascade",
+        "rightLabel": "Smart State Placement / Memo",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Fiber reconciler traverses the tree during beginWork.",
-            "values": {
-              "n1": {
-                "text": "reconciler"
-              },
-              "n2": {
-                "text": "bailout"
-              },
-              "n3": {
-                "text": "beginWork"
-              },
-              "n4": {
-                "text": "memoizedProps"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Pending update lanes immediately disqualify bailout.",
-            "values": {
-              "n1": {
-                "text": "reconciler"
-              },
-              "n2": {
-                "text": "bailout"
-              },
-              "n3": {
-                "text": "beginWork"
-              },
-              "n4": {
-                "text": "memoizedProps"
-              }
+            "caption": "Parent state updates re-run all child component functions by default.",
+            "left": {
+              "code": "renderJobBoard(1, jobs)",
+              "result": { "var": "renderJobBoard", "line": 8 },
+              "tone": "data",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Small screens (<20 cards) stay fast already",
+              "result": { "text": "default" },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say3",
-            "caption": "Strict pointer equality compares pending and memoizedProps.",
-            "values": {
-              "n1": {
-                "text": "reconciler"
-              },
-              "n2": {
-                "text": "bailout"
-              },
-              "n3": {
-                "text": "beginWork"
-              },
-              "n4": {
-                "text": "memoizedProps"
-              }
+            "at": "say6",
+            "caption": "Extra child re-runs with identical props are called wasted renders.",
+            "left": {
+              "code": "500 JobCards re-run on banner click",
+              "result": { "text": "wasted" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Skip cards whose props stayed identical",
+              "result": { "text": "identical" },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Clean bailout returns memoized child pointer instantly.",
-            "values": {
-              "n1": {
-                "text": "reconciler"
-              },
-              "n2": {
-                "text": "bailout"
-              },
-              "n3": {
-                "text": "beginWork"
-              },
-              "n4": {
-                "text": "memoizedProps"
-              }
+            "at": "say10",
+            "caption": "Unrelated banner clicks re-run unchanged JobCard rows by default.",
+            "left": {
+              "code": "counts.card1 after 2 banner clicks",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "counts.JobBoard after 2 banner clicks",
+              "result": { "out": 1 },
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say14",
+            "caption": "Move fast-changing state into a small child to isolate re-renders.",
+            "left": {
+              "code": "bannerClicks inside JobBoard parent",
+              "result": { "out": 3 },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "Isolate inside <BannerCounter /> child",
+              "result": { "text": "isolate" },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Fiber Reconciliation Bailout Check",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "reconciler",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "bailout",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "beginWork",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "memoizedProps",
-            "tappable": false
-          }
-        ],
+        "template": "compare",
+        "title": "Default Parent Cascade vs Selective Child Isolation",
+        "leftLabel": "Unoptimized Parent Cascade",
+        "rightLabel": "Smart State Placement / Memo",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Fiber reconciler traverses the tree during beginWork.",
-            "values": {
-              "n1": {
-                "text": "reconciler"
-              },
-              "n2": {
-                "text": "bailout"
-              },
-              "n3": {
-                "text": "beginWork"
-              },
-              "n4": {
-                "text": "memoizedProps"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "Pending update lanes immediately disqualify bailout.",
-            "values": {
-              "n1": {
-                "text": "reconciler"
-              },
-              "n2": {
-                "text": "bailout"
-              },
-              "n3": {
-                "text": "beginWork"
-              },
-              "n4": {
-                "text": "memoizedProps"
-              }
+            "caption": "Parent state updates re-run all child component functions by default.",
+            "left": {
+              "code": "renderJobBoard(1, jobs)",
+              "result": "Calls renderJobCard for every child in list",
+              "tone": "data",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Small screens (<20 cards) stay fast already",
+              "result": "React DOM diff keeps small lists effortless",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say3",
-            "caption": "Strict pointer equality compares pending and memoizedProps.",
-            "values": {
-              "n1": {
-                "text": "reconciler"
-              },
-              "n2": {
-                "text": "bailout"
-              },
-              "n3": {
-                "text": "beginWork"
-              },
-              "n4": {
-                "text": "memoizedProps"
-              }
+            "at": "say6",
+            "caption": "Extra child re-runs with identical props are called wasted renders.",
+            "left": {
+              "code": "500 JobCards re-run on banner click",
+              "result": "Wasted CPU work when card props did not change",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "right": {
+              "code": "Skip cards whose props stayed identical",
+              "result": "Reuse previous JSX output cleanly",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
-            "at": "say4",
-            "caption": "Clean bailout returns memoized child pointer instantly.",
-            "values": {
-              "n1": {
-                "text": "reconciler"
-              },
-              "n2": {
-                "text": "bailout"
-              },
-              "n3": {
-                "text": "beginWork"
-              },
-              "n4": {
-                "text": "memoizedProps"
-              }
+            "at": "say10",
+            "caption": "Unrelated banner clicks re-run unchanged JobCard rows by default.",
+            "left": {
+              "code": "counts.card1 after 2 banner clicks",
+              "result": "Unchanged card1 renders: 3",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "right": {
+              "code": "counts.JobBoard after 2 banner clicks",
+              "result": "JobBoard renders: 3",
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say14",
+            "caption": "Move fast-changing state into a small child to isolate re-renders.",
+            "left": {
+              "code": "bannerClicks inside JobBoard parent",
+              "result": "Unchanged card2 renders: 3",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "Isolate inside <BannerCounter /> child",
+              "result": "Sibling JobCards stay untouched automatically",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "React.memo & Higher-Order Component Memoization: Shallow Comparison & arePropsEqual",
-      "codeHash": "cea3f51140b3dab95e8b181f754a618ad4639b9fbd4707e3ee32ec4c9d4e3b72",
+      "partIndex": 1,
+      "partTitle": "Skipping Unchanged Cards with React.memo, shallowEqualProps() & customArePropsEqual()",
+      "codeHash": "130e1e8f71d1b3417fe0706a5d2c9338764ee553d00e02eab255dc73071081b5",
       "spec": {
-        "template": "boxes",
-        "title": "React.memo & Shallow Equality Validation",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "React.memo",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "shallowEqual",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Object.is",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "arePropsEqual",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "React.memo Bailout Engine: shallowEqualProps & customArePropsEqual",
+        "nodes": [
+          { "id": "shallowEqualProps", "label": "shallowEqualProps", "tappable": true },
+          { "id": "customArePropsEqual", "label": "customArePropsEqual", "tappable": true },
+          { "id": "JobCard", "label": "JobCard", "tappable": true }
         ],
         "steps": [
           {
             "at": "say1",
-            "caption": "React.memo intercepts default render behavior cleanly.",
+            "caption": "React.memo compares previous and next props to skip unchanged cards.",
             "values": {
-              "b1": {
-                "text": "React.memo"
-              },
-              "b2": {
-                "text": "shallowEqual"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "arePropsEqual"
-              }
+              "shallowEqualProps": { "var": "shallowEqualProps", "line": 1 },
+              "customArePropsEqual": { "text": "" },
+              "JobCard": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "shallowEqualProps": "data", "customArePropsEqual": "idle", "JobCard": "ok" },
+            "arrows": [["shallowEqualProps", "JobCard"]]
           },
           {
-            "at": "say2",
-            "caption": "Algorithm evaluates shallowEqual over all prop keys.",
+            "at": "say6",
+            "caption": "Verify own keys and Object.is values one level deep for shallow checks.",
             "values": {
-              "b1": {
-                "text": "React.memo"
-              },
-              "b2": {
-                "text": "shallowEqual"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "arePropsEqual"
-              }
+              "shallowEqualProps": { "out": 3 },
+              "customArePropsEqual": { "text": "Object.is" },
+              "JobCard": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "shallowEqualProps": "ok", "customArePropsEqual": "data", "JobCard": "ok" },
+            "arrows": [["shallowEqualProps", "JobCard"]]
           },
           {
-            "at": "say3",
-            "caption": "Inline literals fail Object.is shallow equality checks.",
+            "at": "say7",
+            "caption": "Fresh nested objects fail shallow equality because references differ.",
             "values": {
-              "b1": {
-                "text": "React.memo"
-              },
-              "b2": {
-                "text": "shallowEqual"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "arePropsEqual"
-              }
+              "shallowEqualProps": { "out": 2 },
+              "customArePropsEqual": { "text": "shallow" },
+              "JobCard": { "text": "false" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "shallowEqualProps": "error", "customArePropsEqual": "data", "JobCard": "error" },
+            "arrows": [["shallowEqualProps", "JobCard"]]
           },
           {
-            "at": "say4",
-            "caption": "Custom arePropsEqual functions guard complex payloads.",
+            "at": "say11",
+            "caption": "Check both id and version in custom comparators while ignoring meta.",
             "values": {
-              "b1": {
-                "text": "React.memo"
-              },
-              "b2": {
-                "text": "shallowEqual"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "arePropsEqual"
-              }
+              "shallowEqualProps": { "out": 4 },
+              "customArePropsEqual": { "var": "customArePropsEqual", "line": 13 },
+              "JobCard": { "out": 5 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
-            },
-            "arrows": []
+            "tones": { "shallowEqualProps": "ok", "customArePropsEqual": "ok", "JobCard": "error" },
+            "arrows": [["customArePropsEqual", "JobCard"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "React.memo & Shallow Equality Validation",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "React.memo",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "shallowEqual",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "Object.is",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "arePropsEqual",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "React.memo Bailout Engine: shallowEqualProps & customArePropsEqual",
+        "nodes": [
+          { "id": "shallowEqualProps", "label": "shallowEqualProps", "tappable": true },
+          { "id": "customArePropsEqual", "label": "customArePropsEqual", "tappable": true },
+          { "id": "JobCard", "label": "JobCard", "tappable": true }
         ],
         "steps": [
           {
             "at": "say1",
-            "caption": "React.memo intercepts default render behavior cleanly.",
+            "caption": "React.memo compares previous and next props to skip unchanged cards.",
             "values": {
-              "b1": {
-                "text": "React.memo"
-              },
-              "b2": {
-                "text": "shallowEqual"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "arePropsEqual"
-              }
+              "shallowEqualProps": "Checks top-level keys with Object.is",
+              "customArePropsEqual": "(optional custom domain check)",
+              "JobCard": "equal primitives: true -> SKIP render"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "shallowEqualProps": "data", "customArePropsEqual": "idle", "JobCard": "ok" },
+            "arrows": [["shallowEqualProps", "JobCard"]]
           },
           {
-            "at": "say2",
-            "caption": "Algorithm evaluates shallowEqual over all prop keys.",
+            "at": "say6",
+            "caption": "Verify own keys and Object.is values one level deep for shallow checks.",
             "values": {
-              "b1": {
-                "text": "React.memo"
-              },
-              "b2": {
-                "text": "shallowEqual"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "arePropsEqual"
-              }
+              "shallowEqualProps": "NaN match: true (Object.is handles NaN)",
+              "customArePropsEqual": "hasOwnProperty catches key-name mismatches",
+              "JobCard": "equal primitives: true"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "shallowEqualProps": "ok", "customArePropsEqual": "data", "JobCard": "ok" },
+            "arrows": [["shallowEqualProps", "JobCard"]]
           },
           {
-            "at": "say3",
-            "caption": "Inline literals fail Object.is shallow equality checks.",
+            "at": "say7",
+            "caption": "Fresh nested objects fail shallow equality because references differ.",
             "values": {
-              "b1": {
-                "text": "React.memo"
-              },
-              "b2": {
-                "text": "shallowEqual"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "arePropsEqual"
-              }
+              "shallowEqualProps": "nested fresh obj: false",
+              "customArePropsEqual": "Shallow checks only 1 level deep",
+              "JobCard": "Re-renders when a fresh nested object is passed"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "error",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "shallowEqualProps": "error", "customArePropsEqual": "data", "JobCard": "error" },
+            "arrows": [["shallowEqualProps", "JobCard"]]
           },
           {
-            "at": "say4",
-            "caption": "Custom arePropsEqual functions guard complex payloads.",
+            "at": "say11",
+            "caption": "Check both id and version in custom comparators while ignoring meta.",
             "values": {
-              "b1": {
-                "text": "React.memo"
-              },
-              "b2": {
-                "text": "shallowEqual"
-              },
-              "b3": {
-                "text": "Object.is"
-              },
-              "b4": {
-                "text": "arePropsEqual"
-              }
+              "shallowEqualProps": "custom same id+ver: true (ignores meta)",
+              "customArePropsEqual": "prev.id === next.id && prev.version === next.version",
+              "JobCard": "custom diff id: false -> RE-RENDER"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
-            },
-            "arrows": []
+            "tones": { "shallowEqualProps": "ok", "customArePropsEqual": "ok", "JobCard": "error" },
+            "arrows": [["customArePropsEqual", "JobCard"]]
           }
         ]
       }
     },
     {
-      "partTitle": "useMemo Architecture: Computational Economics & Referential Identity Stabilization",
-      "codeHash": "d89f5703a7fac4011b54f751087be9f3bcf8c9d6d9aece0a14b35a2c5f383259",
-      "spec": {
-        "template": "flow",
-        "title": "useMemo Computational Economics & Cache Invalidation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "useMemo",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "referential",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "computation",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "dependencies",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Hook caches result across subsequent render passes.",
-            "values": {
-              "n1": {
-                "text": "useMemo"
-              },
-              "n2": {
-                "text": "referential"
-              },
-              "n3": {
-                "text": "computation"
-              },
-              "n4": {
-                "text": "dependencies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Engineers evaluate computational costs against overhead.",
-            "values": {
-              "n1": {
-                "text": "useMemo"
-              },
-              "n2": {
-                "text": "referential"
-              },
-              "n3": {
-                "text": "computation"
-              },
-              "n4": {
-                "text": "dependencies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Stable referential identity prevents downstream re-renders.",
-            "values": {
-              "n1": {
-                "text": "useMemo"
-              },
-              "n2": {
-                "text": "referential"
-              },
-              "n3": {
-                "text": "computation"
-              },
-              "n4": {
-                "text": "dependencies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Strict dependency arrays dictate cache invalidation timing.",
-            "values": {
-              "n1": {
-                "text": "useMemo"
-              },
-              "n2": {
-                "text": "referential"
-              },
-              "n3": {
-                "text": "computation"
-              },
-              "n4": {
-                "text": "dependencies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "useMemo Computational Economics & Cache Invalidation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "useMemo",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "referential",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "computation",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "dependencies",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Hook caches result across subsequent render passes.",
-            "values": {
-              "n1": {
-                "text": "useMemo"
-              },
-              "n2": {
-                "text": "referential"
-              },
-              "n3": {
-                "text": "computation"
-              },
-              "n4": {
-                "text": "dependencies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Engineers evaluate computational costs against overhead.",
-            "values": {
-              "n1": {
-                "text": "useMemo"
-              },
-              "n2": {
-                "text": "referential"
-              },
-              "n3": {
-                "text": "computation"
-              },
-              "n4": {
-                "text": "dependencies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Stable referential identity prevents downstream re-renders.",
-            "values": {
-              "n1": {
-                "text": "useMemo"
-              },
-              "n2": {
-                "text": "referential"
-              },
-              "n3": {
-                "text": "computation"
-              },
-              "n4": {
-                "text": "dependencies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say4",
-            "caption": "Strict dependency arrays dictate cache invalidation timing.",
-            "values": {
-              "n1": {
-                "text": "useMemo"
-              },
-              "n2": {
-                "text": "referential"
-              },
-              "n3": {
-                "text": "computation"
-              },
-              "n4": {
-                "text": "dependencies"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "useCallback Mechanics: Function Identity Preservation & Dependency Invalidation Cascades",
-      "codeHash": "6118ab71fcf6e16de20b01eb12b451149d83d6e88b07b21d40c62f0917c51c68",
+      "partIndex": 2,
+      "partTitle": "Remembering Expensive Calculations with useMemo",
+      "codeHash": "be7fb5569a834933b3139a1d35ab75a221e100e43bc2f31c637314c106dd7f94",
       "spec": {
         "template": "boxes",
-        "title": "useCallback Mechanics & Function Identity Stabilization",
+        "title": "useMemo Dependency Cache: Cache HIT on Theme Flip vs MISS on Query Change",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "useCallback",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "reference",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "dependency",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "identity",
-            "tappable": false
-          }
+          { "id": "jobs", "label": "jobs", "tappable": true },
+          { "id": "createMemoCache", "label": "createMemoCache", "tappable": true },
+          { "id": "memoSearch", "label": "memoSearch", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Unmemoized inline callbacks produce fresh references.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "reference"
-              },
-              "b3": {
-                "text": "dependency"
-              },
-              "b4": {
-                "text": "identity"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Hook preserves function reference across render cycles.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "reference"
-              },
-              "b3": {
-                "text": "dependency"
-              },
-              "b4": {
-                "text": "identity"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Functional state updates eliminate unstable dependencies.",
+            "caption": "Unrelated theme flips needlessly filter large lists without caching.",
             "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "reference"
-              },
-              "b3": {
-                "text": "dependency"
-              },
-              "b4": {
-                "text": "identity"
-              }
+              "jobs": { "var": "jobs", "line": 16 },
+              "createMemoCache": { "var": "createMemoCache", "line": 1 },
+              "memoSearch": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "jobs": "data", "createMemoCache": "data", "memoSearch": "data" }
           },
           {
-            "at": "say4",
-            "caption": "Exhaustive dependency arrays prevent dangerous stale closures.",
+            "at": "say5",
+            "caption": "useMemo caches a calculation until its dependency array values change.",
             "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "reference"
-              },
-              "b3": {
-                "text": "dependency"
-              },
-              "b4": {
-                "text": "identity"
-              }
+              "jobs": { "text": "react" },
+              "createMemoCache": { "text": "Object.is" },
+              "memoSearch": { "out": 2 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "jobs": "ok", "createMemoCache": "ok", "memoSearch": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Skip useMemo for tiny fast calculations to avoid extra memory cost.",
+            "values": {
+              "jobs": { "text": "jobs" },
+              "createMemoCache": { "text": "deps" },
+              "memoSearch": { "out": 2 }
             },
-            "arrows": []
+            "tones": { "jobs": "data", "createMemoCache": "data", "memoSearch": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Unrelated renders hit the memo cache while query changes recompute.",
+            "values": {
+              "jobs": { "out": 1 },
+              "createMemoCache": { "out": 2 },
+              "memoSearch": { "out": 3 }
+            },
+            "tones": { "jobs": "data", "createMemoCache": "ok", "memoSearch": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "useCallback Mechanics & Function Identity Stabilization",
+        "title": "useMemo Dependency Cache: Cache HIT on Theme Flip vs MISS on Query Change",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "useCallback",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "reference",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "dependency",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "identity",
-            "tappable": false
-          }
+          { "id": "jobs", "label": "jobs", "tappable": true },
+          { "id": "createMemoCache", "label": "createMemoCache", "tappable": true },
+          { "id": "memoSearch", "label": "memoSearch", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Unmemoized inline callbacks produce fresh references.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "reference"
-              },
-              "b3": {
-                "text": "dependency"
-              },
-              "b4": {
-                "text": "identity"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Hook preserves function reference across render cycles.",
-            "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "reference"
-              },
-              "b3": {
-                "text": "dependency"
-              },
-              "b4": {
-                "text": "identity"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Functional state updates eliminate unstable dependencies.",
+            "caption": "Unrelated theme flips needlessly filter large lists without caching.",
             "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "reference"
-              },
-              "b3": {
-                "text": "dependency"
-              },
-              "b4": {
-                "text": "identity"
-              }
+              "jobs": "['React Dev', 'UI Engineer', 'React Native']",
+              "createMemoCache": "Stores prevDeps & cachedValue",
+              "memoSearch": "render 1 (mount): hits=false runs=1 matches=2"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "jobs": "data", "createMemoCache": "data", "memoSearch": "data" }
           },
           {
-            "at": "say4",
-            "caption": "Exhaustive dependency arrays prevent dangerous stale closures.",
+            "at": "say5",
+            "caption": "useMemo caches a calculation until its dependency array values change.",
             "values": {
-              "b1": {
-                "text": "useCallback"
-              },
-              "b2": {
-                "text": "reference"
-              },
-              "b3": {
-                "text": "dependency"
-              },
-              "b4": {
-                "text": "identity"
-              }
+              "jobs": "Deps [jobs, 'react'] unchanged on theme flip",
+              "createMemoCache": "Object.is matches every dep slot",
+              "memoSearch": "render 2 (theme flip): hits=true runs=1 matches=2"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "ok"
+            "tones": { "jobs": "ok", "createMemoCache": "ok", "memoSearch": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Skip useMemo for tiny fast calculations to avoid extra memory cost.",
+            "values": {
+              "jobs": "Use for 500-item filtering/sorting or stable refs",
+              "createMemoCache": "Dep checks still cost memory & CPU",
+              "memoSearch": "Cache HIT keeps array reference identical"
             },
-            "arrows": []
+            "tones": { "jobs": "data", "createMemoCache": "data", "memoSearch": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Unrelated renders hit the memo cache while query changes recompute.",
+            "values": {
+              "jobs": "Mount: runs=1 (2 matches)",
+              "createMemoCache": "Theme flip: CACHE HIT (runs stays 1)",
+              "memoSearch": "render 3 (query=ui): hits=false runs=2 matches=1"
+            },
+            "tones": { "jobs": "data", "createMemoCache": "ok", "memoSearch": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Profiling & Measuring Performance: React DevTools Profiler, Flame Charts & React 19 Compiler",
-      "codeHash": "1e8f59a60a7bb466229fe21d4969a17bdbc2bd5cf2fc3d87eeb5cbb5f181fe1a",
+      "partIndex": 3,
+      "partTitle": "Keeping Callback Props Stable with useCallback",
+      "codeHash": "edcdd0fbd29e8f15cf0eb3800820b67b0dc017ea36a74bc4b151a559d5b1fd5c",
+      "spec": {
+        "template": "compare",
+        "title": "Inline Arrow Handler vs useCallback Reference Identity",
+        "leftLabel": "Inline onSave={() => ...}",
+        "rightLabel": "useCallback(handleSave, [])",
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Inline arrow handlers create a fresh function reference every render.",
+            "left": {
+              "code": "onSave={() => handleSave(job.id)}",
+              "result": { "var": "inlinePrev", "line": 9 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "const stableSave = useCallback(...)",
+              "result": { "var": "stableSave", "line": 7 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "useCallback returns the same function reference across stable renders.",
+            "left": {
+              "code": "Object.is(inlinePrev.onSave, inlineNext.onSave)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Object.is(stablePrev.onSave, stableNext.onSave)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Functional state updaters keep callback dependency arrays clean.",
+            "left": {
+              "code": "Reads outer savedIds -> deps [savedIds]",
+              "result": { "text": "savedIds" },
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "setSavedIds((prev) => [...prev, id])",
+              "result": { "text": "prev" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Inline handlers break memoization while cached callbacks skip renders.",
+            "left": {
+              "code": "shallowEqualProps(inlinePrev, inlineNext)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "shallowEqualProps(stablePrev, stableNext)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "compare",
+        "title": "Inline Arrow Handler vs useCallback Reference Identity",
+        "leftLabel": "Inline onSave={() => ...}",
+        "rightLabel": "useCallback(handleSave, [])",
+        "steps": [
+          {
+            "at": "say3",
+            "caption": "Inline arrow handlers create a fresh function reference every render.",
+            "left": {
+              "code": "onSave={() => handleSave(job.id)}",
+              "result": "New function object allocated on every render",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "const stableSave = useCallback(...)",
+              "result": "Returns identical function pointer across renders",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "useCallback returns the same function reference across stable renders.",
+            "left": {
+              "code": "Object.is(inlinePrev.onSave, inlineNext.onSave)",
+              "result": "inline handler skips render: false",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Object.is(stablePrev.onSave, stableNext.onSave)",
+              "result": "useCallback handler skips render: true",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Functional state updaters keep callback dependency arrays clean.",
+            "left": {
+              "code": "Reads outer savedIds -> deps [savedIds]",
+              "result": "New callback every time any job is saved",
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "setSavedIds((prev) => [...prev, id])",
+              "result": "Empty deps [] keeps callback permanent",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Inline handlers break memoization while cached callbacks skip renders.",
+            "left": {
+              "code": "shallowEqualProps(inlinePrev, inlineNext)",
+              "result": "inline handler skips render: false (RE-RENDERS)",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "shallowEqualProps(stablePrev, stableNext)",
+              "result": "useCallback handler skips render: true (SKIPPED)",
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Measure First, Optimize Second: React DevTools Profiler & Performance Checklist",
+      "codeHash": "9b44abd59e49c07c7970649cf2096472a50223c84991c732ebb75d486760e931",
       "spec": {
         "template": "flow",
-        "title": "React DevTools Profiler & Flamegraph Analysis",
+        "title": "React DevTools Profiler Workflow: Record -> Inspect Gray Bars -> Verify",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Profiler",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Flamegraph",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "telemetry",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Compiler",
-            "tappable": false
-          }
+          { "id": "trace", "label": "trace", "tappable": true },
+          { "id": "summarizeProfileRun", "label": "summarizeProfileRun", "tappable": true },
+          { "id": "summary", "label": "summary", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Teams profile interactions using empirical telemetry.",
-            "values": {
-              "n1": {
-                "text": "Profiler"
-              },
-              "n2": {
-                "text": "Flamegraph"
-              },
-              "n3": {
-                "text": "telemetry"
-              },
-              "n4": {
-                "text": "Compiler"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Flamegraph chart visualizes component render durations.",
-            "values": {
-              "n1": {
-                "text": "Profiler"
-              },
-              "n2": {
-                "text": "Flamegraph"
-              },
-              "n3": {
-                "text": "telemetry"
-              },
-              "n4": {
-                "text": "Compiler"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Telemetry records actual duration across committed subtrees.",
+            "caption": "Record real clicks in React DevTools Profiler before optimizing code.",
             "values": {
-              "n1": {
-                "text": "Profiler"
-              },
-              "n2": {
-                "text": "Flamegraph"
-              },
-              "n3": {
-                "text": "telemetry"
-              },
-              "n4": {
-                "text": "Compiler"
-              }
+              "trace": { "var": "trace", "line": 16 },
+              "summarizeProfileRun": { "var": "summarizeProfileRun", "line": 1 },
+              "summary": { "text": "" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "trace": "data", "summarizeProfileRun": "data", "summary": "idle" },
+            "arrows": [["trace", "summarizeProfileRun"]]
           },
           {
-            "at": "say4",
-            "caption": "Modern React Compiler injects automated memoization.",
+            "at": "say5",
+            "caption": "Colored Profiler bars rendered while gray bars cleanly skipped work.",
             "values": {
-              "n1": {
-                "text": "Profiler"
-              },
-              "n2": {
-                "text": "Flamegraph"
-              },
-              "n3": {
-                "text": "telemetry"
-              },
-              "n4": {
-                "text": "Compiler"
-              }
+              "trace": { "text": "Header" },
+              "summarizeProfileRun": { "out": 1 },
+              "summary": { "out": 2 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "trace": "data", "summarizeProfileRun": "ok", "summary": "ok" },
+            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Apply React.memo, useMemo, and useCallback surgically after measuring.",
+            "values": {
+              "trace": { "text": "JobCard" },
+              "summarizeProfileRun": { "out": 2 },
+              "summary": { "out": 3 }
             },
-            "arrows": []
+            "tones": { "trace": "ok", "summarizeProfileRun": "ok", "summary": "ok" },
+            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Verify rendered components, gray skipped bars, and low total time.",
+            "values": {
+              "trace": { "out": 1 },
+              "summarizeProfileRun": { "out": 2 },
+              "summary": { "out": 3 }
+            },
+            "tones": { "trace": "ok", "summarizeProfileRun": "ok", "summary": "ok" },
+            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "React DevTools Profiler & Flamegraph Analysis",
+        "title": "React DevTools Profiler Workflow: Record -> Inspect Gray Bars -> Verify",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Profiler",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Flamegraph",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "telemetry",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Compiler",
-            "tappable": false
-          }
+          { "id": "trace", "label": "trace", "tappable": true },
+          { "id": "summarizeProfileRun", "label": "summarizeProfileRun", "tappable": true },
+          { "id": "summary", "label": "summary", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Teams profile interactions using empirical telemetry.",
-            "values": {
-              "n1": {
-                "text": "Profiler"
-              },
-              "n2": {
-                "text": "Flamegraph"
-              },
-              "n3": {
-                "text": "telemetry"
-              },
-              "n4": {
-                "text": "Compiler"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Flamegraph chart visualizes component render durations.",
-            "values": {
-              "n1": {
-                "text": "Profiler"
-              },
-              "n2": {
-                "text": "Flamegraph"
-              },
-              "n3": {
-                "text": "telemetry"
-              },
-              "n4": {
-                "text": "Compiler"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Telemetry records actual duration across committed subtrees.",
+            "caption": "Record real clicks in React DevTools Profiler before optimizing code.",
             "values": {
-              "n1": {
-                "text": "Profiler"
-              },
-              "n2": {
-                "text": "Flamegraph"
-              },
-              "n3": {
-                "text": "telemetry"
-              },
-              "n4": {
-                "text": "Compiler"
-              }
+              "trace": "5 components captured during Dark Mode click",
+              "summarizeProfileRun": "Counts rendered vs skipped & totals ms",
+              "summary": "(measuring...)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "trace": "data", "summarizeProfileRun": "data", "summary": "idle" },
+            "arrows": [["trace", "summarizeProfileRun"]]
           },
           {
-            "at": "say4",
-            "caption": "Modern React Compiler injects automated memoization.",
+            "at": "say5",
+            "caption": "Colored Profiler bars rendered while gray bars cleanly skipped work.",
             "values": {
-              "n1": {
-                "text": "Profiler"
-              },
-              "n2": {
-                "text": "Flamegraph"
-              },
-              "n3": {
-                "text": "telemetry"
-              },
-              "n4": {
-                "text": "Compiler"
-              }
+              "trace": "Header (0.6ms) + JobBoard (1.8ms) colored",
+              "summarizeProfileRun": "rendered components: 2",
+              "summary": "skipped gray bars: 3 (JobCard #1, #2, #3)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
+            "tones": { "trace": "data", "summarizeProfileRun": "ok", "summary": "ok" },
+            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Apply React.memo, useMemo, and useCallback surgically after measuring.",
+            "values": {
+              "trace": "Memoized JobCards stay gray (0ms spent)",
+              "summarizeProfileRun": "skipped gray bars: 3",
+              "summary": "total render ms: 2.4"
             },
-            "arrows": []
+            "tones": { "trace": "ok", "summarizeProfileRun": "ok", "summary": "ok" },
+            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Verify rendered components, gray skipped bars, and low total time.",
+            "values": {
+              "trace": "rendered components: 2",
+              "summarizeProfileRun": "skipped gray bars: 3",
+              "summary": "total render ms: 2.4"
+            },
+            "tones": { "trace": "ok", "summarizeProfileRun": "ok", "summary": "ok" },
+            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
           }
         ]
       }

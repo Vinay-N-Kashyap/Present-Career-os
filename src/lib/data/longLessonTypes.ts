@@ -43,6 +43,32 @@ export interface LongLessonPart {
   checks?: LongLessonCheck[];
 }
 
+export interface LongLessonPuzzleBlock {
+  id: string;
+  label: string;
+  subtext?: string;
+  color: 'emerald' | 'cyan' | 'amber' | 'purple' | 'rose' | 'indigo' | 'blue';
+  category?: 'init' | 'logic' | 'condition' | 'transform' | 'output' | 'decoy' | 'debit' | 'credit' | 'audit' | 'security';
+  badge?: string;
+  codeSnippet?: string;
+  analogy?: string;
+  explanation?: string;
+}
+
+export interface LongLessonPuzzle {
+  id: string;
+  title: string;
+  missionPrompt: string;
+  type: 'code-reorder' | 'pipeline-router' | 'ledger-balancer' | 'architecture-flow' | 'decision-tree' | 'state-switcher';
+  domain: string;
+  blocks: LongLessonPuzzleBlock[];
+  correctOrder: string[];
+  decoyBlockIds?: string[];
+  hint: string;
+  successExplanation: string;
+  projectConnection?: string;
+}
+
 export interface LongLesson {
   id?: string;
   course?: string;
@@ -66,6 +92,7 @@ export interface LongLesson {
   /** Today's step of the month project. */
   projectStep?: { title?: string; steps?: string[]; tasks?: string[]; goal?: string; description?: string; deliverable?: string; [key: string]: any };
   assignment?: { title?: string; steps?: string[]; tasks?: string[]; goal?: string; description?: string; deliverable?: string; [key: string]: any };
+  puzzle?: LongLessonPuzzle;
   visualBinding?: {
     schemaVersion?: number;
     type?: string;

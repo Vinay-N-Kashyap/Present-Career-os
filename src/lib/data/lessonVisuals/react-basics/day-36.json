@@ -2,1273 +2,566 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 36,
-  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
-  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "Anatomy of the 16.6ms Frame: V-Sync, Browser Rendering Pipelines & Main Thread Monopolization",
-      "codeHash": "050076cc28027fbdd372fe772cc4859fffafd974b67df6e8b4bab1a0fe5c0506",
+      "partIndex": 0,
+      "partTitle": "Anatomy of a 16.66ms Frame & Building auditFrameBudget(durationMs)",
+      "codeHash": "5f7236cd895119d3011758015734f2f562358359e12654249528b2eb1415b87b",
       "spec": {
         "template": "boxes",
-        "title": "Anatomy of the Frame Budget: V-Sync and Headroom",
+        "title": "60 FPS Frame Budget & Headroom Calculation with auditFrameBudget()",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "TARGET_FPS"
-          },
-          {
-            "id": "b2",
-            "label": "FRAME_BUDGET_MS"
-          },
-          {
-            "id": "b3",
-            "label": "evaluateFramePerformance"
-          },
-          {
-            "id": "b4",
-            "label": "droppedFrames"
-          }
+          { "id": "durationMs", "label": "durationMs", "tappable": true },
+          { "id": "isJank", "label": "isJank", "tappable": true },
+          { "id": "headroom", "label": "headroom", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Monitor updates physical pixels during hardware refresh intervals.",
+            "at": "say8",
+            "caption": "Short slices leave generous headroom for layout, painting, and clicks.",
             "values": {
-              "b1": {
-                "text": "TARGET_FPS"
-              },
-              "b2": {
-                "text": "FRAME_BUDGET_MS"
-              },
-              "b3": {
-                "text": "evaluateFramePerformance"
-              },
-              "b4": {
-                "text": "droppedFrames"
-              }
+              "durationMs": { "text": "5" },
+              "isJank": { "text": "false" },
+              "headroom": { "out": 2 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "durationMs": "ok", "isJank": "ok", "headroom": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Synchronous calculations monopolize thread causing stuttering scroll.",
+            "at": "say12",
+            "caption": "Flag jank strictly above the deadline while keeping exact budget safe.",
             "values": {
-              "b1": {
-                "text": "TARGET_FPS"
-              },
-              "b2": {
-                "text": "FRAME_BUDGET_MS"
-              },
-              "b3": {
-                "text": "evaluateFramePerformance"
-              },
-              "b4": {
-                "text": "droppedFrames"
-              }
+              "durationMs": { "text": "16.66" },
+              "isJank": { "out": 4 },
+              "headroom": { "out": 5 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "error"
-            }
+            "tones": { "durationMs": "data", "isJank": "ok", "headroom": "error" }
           },
           {
-            "at": "say3",
-            "caption": "Sequential phases require style recalculation and rasterization.",
+            "at": "say13",
+            "caption": "Round floating-point subtraction cleanly to a number and clamp at zero.",
             "values": {
-              "b1": {
-                "text": "TARGET_FPS"
-              },
-              "b2": {
-                "text": "FRAME_BUDGET_MS"
-              },
-              "b3": {
-                "text": "evaluateFramePerformance"
-              },
-              "b4": {
-                "text": "droppedFrames"
-              }
+              "durationMs": { "text": "10.1" },
+              "isJank": { "out": 3 },
+              "headroom": { "out": 6 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "durationMs": "data", "isJank": "ok", "headroom": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Profiling tools highlight tasks exceeding execution budgets as warnings.",
+            "at": "say14",
+            "caption": "Verify zero, short, float, boundary, and over-budget frame audits.",
             "values": {
-              "b1": {
-                "text": "TARGET_FPS"
-              },
-              "b2": {
-                "text": "FRAME_BUDGET_MS"
-              },
-              "b3": {
-                "text": "evaluateFramePerformance"
-              },
-              "b4": {
-                "text": "droppedFrames"
-              }
+              "durationMs": { "out": 1 },
+              "isJank": { "out": 3 },
+              "headroom": { "out": 6 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "durationMs": "ok", "isJank": "ok", "headroom": "error" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Anatomy of the Frame Budget: V-Sync and Headroom",
+        "title": "60 FPS Frame Budget & Headroom Calculation with auditFrameBudget()",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "TARGET_FPS"
-          },
-          {
-            "id": "b2",
-            "label": "FRAME_BUDGET_MS"
-          },
-          {
-            "id": "b3",
-            "label": "evaluateFramePerformance"
-          },
-          {
-            "id": "b4",
-            "label": "droppedFrames"
-          }
+          { "id": "durationMs", "label": "durationMs", "tappable": true },
+          { "id": "isJank", "label": "isJank", "tappable": true },
+          { "id": "headroom", "label": "headroom", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Monitor updates physical pixels during hardware refresh intervals.",
+            "at": "say8",
+            "caption": "Short slices leave generous headroom for layout, painting, and clicks.",
             "values": {
-              "b1": {
-                "text": "TARGET_FPS"
-              },
-              "b2": {
-                "text": "FRAME_BUDGET_MS"
-              },
-              "b3": {
-                "text": "evaluateFramePerformance"
-              },
-              "b4": {
-                "text": "droppedFrames"
-              }
+              "durationMs": "5.0ms cooperative React slice",
+              "isJank": "false (comfortably inside 16.66ms!)",
+              "headroom": "5ms -> isJank=false, headroom=11.66ms"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "durationMs": "ok", "isJank": "ok", "headroom": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Synchronous calculations monopolize thread causing stuttering scroll.",
+            "at": "say12",
+            "caption": "Flag jank strictly above the deadline while keeping exact budget safe.",
             "values": {
-              "b1": {
-                "text": "TARGET_FPS"
-              },
-              "b2": {
-                "text": "FRAME_BUDGET_MS"
-              },
-              "b3": {
-                "text": "evaluateFramePerformance"
-              },
-              "b4": {
-                "text": "droppedFrames"
-              }
+              "durationMs": "16.66ms (exact line) vs 16.67ms (over)",
+              "isJank": "16.66ms -> isJank=false, headroom=0ms",
+              "headroom": "16.67ms -> isJank=true, headroom=0ms"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "error"
-            }
+            "tones": { "durationMs": "data", "isJank": "ok", "headroom": "error" }
           },
           {
-            "at": "say3",
-            "caption": "Sequential phases require style recalculation and rasterization.",
+            "at": "say13",
+            "caption": "Round floating-point subtraction cleanly to a number and clamp at zero.",
             "values": {
-              "b1": {
-                "text": "TARGET_FPS"
-              },
-              "b2": {
-                "text": "FRAME_BUDGET_MS"
-              },
-              "b3": {
-                "text": "evaluateFramePerformance"
-              },
-              "b4": {
-                "text": "droppedFrames"
-              }
+              "durationMs": "10.1ms (tricky IEEE 754 float)",
+              "isJank": "10.1ms -> isJank=false, headroom=6.56ms",
+              "headroom": "20ms -> isJank=true, headroom=0ms"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "durationMs": "data", "isJank": "ok", "headroom": "error" }
           },
+          {
+            "at": "say14",
+            "caption": "Verify zero, short, float, boundary, and over-budget frame audits.",
+            "values": {
+              "durationMs": "0ms -> isJank=false, headroom=16.66ms",
+              "isJank": "10.1ms -> isJank=false, headroom=6.56ms",
+              "headroom": "20ms -> isJank=true, headroom=0ms"
+            },
+            "tones": { "durationMs": "ok", "isJank": "ok", "headroom": "error" }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 1,
+      "partTitle": "Why Nested setTimeout 4ms Clamping & Microtasks Break Smooth Slicing",
+      "codeHash": "a35e25f67ce2b1505a8b9a1aa5e2af4b029f300b07eddd32a9d311a6f59bab8b",
+      "spec": {
+        "template": "compare",
+        "title": "Nested setTimeout 4ms Clamping vs Unclamped Real Work Time",
+        "leftLabel": "Nested setTimeout (Clamped)",
+        "rightLabel": "Pure Work Without Clamp",
+        "steps": [
           {
             "at": "say4",
-            "caption": "Profiling tools highlight tasks exceeding execution budgets as warnings.",
-            "values": {
-              "b1": {
-                "text": "TARGET_FPS"
-              },
-              "b2": {
-                "text": "FRAME_BUDGET_MS"
-              },
-              "b3": {
-                "text": "evaluateFramePerformance"
-              },
-              "b4": {
-                "text": "droppedFrames"
-              }
+            "caption": "Draining the entire microtask queue before painting starves visual frames.",
+            "left": {
+              "code": "Promise.resolve().then(nextSlice) loops",
+              "result": { "text": "microtask" },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
+            "right": {
+              "code": "Macro-tasks allow browser paint between slices",
+              "result": { "text": "macro" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "First five slices incur zero clamp overhead before throttling starts.",
+            "left": {
+              "code": "nestingLevel <= 5 -> 0ms forced delay",
+              "result": { "text": "0ms" },
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "5 slices x 2ms = 10ms pure work",
+              "result": { "var": "r20", "line": 17 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Remaining nested slices suffer mandatory clamping waste on every step.",
+            "left": {
+              "code": "Slices 6..20 (15 slices x 4ms = 60ms waste!)",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Zero-clamp macro-task keeps pure 40ms runtime",
+              "result": { "text": "40ms" },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Compare wasted clamp overhead across twenty and fifty nested slices.",
+            "left": {
+              "code": "50 slices -> 45 clamped x 4ms = 180ms waste",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Unclamped macro-tasks finish 50 slices in 100ms",
+              "result": { "var": "r50", "line": 18 },
+              "tone": "ok",
+              "checks": []
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "compare",
+        "title": "Nested setTimeout 4ms Clamping vs Unclamped Real Work Time",
+        "leftLabel": "Nested setTimeout (Clamped)",
+        "rightLabel": "Pure Work Without Clamp",
+        "steps": [
+          {
+            "at": "say4",
+            "caption": "Draining the entire microtask queue before painting starves visual frames.",
+            "left": {
+              "code": "Promise.resolve().then(nextSlice) loops",
+              "result": "Browser never gets a turn to paint until 100% done!",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Macro-tasks allow browser paint between slices",
+              "result": "Clean V-Sync paints & clicks between work slices",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "First five slices incur zero clamp overhead before throttling starts.",
+            "left": {
+              "code": "nestingLevel <= 5 -> 0ms forced delay",
+              "result": "Slices 1..5 run unclamped at 0ms extra wait",
+              "tone": "data",
+              "checks": []
+            },
+            "right": {
+              "code": "5 slices x 2ms = 10ms pure work",
+              "result": "Real work stays compact and predictable",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Remaining nested slices suffer mandatory clamping waste on every step.",
+            "left": {
+              "code": "Slices 6..20 (15 slices x 4ms = 60ms waste!)",
+              "result": "20 slices -> work=40ms, clamped=15 (slices 6..20), clamp=60ms, waste=60%",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Zero-clamp macro-task keeps pure 40ms runtime",
+              "result": "0ms timer clamp -> 40ms total (0% idle waste!)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Compare wasted clamp overhead across twenty and fifty nested slices.",
+            "left": {
+              "code": "50 slices -> 45 clamped x 4ms = 180ms waste",
+              "result": "50 slices -> work=100ms, clamped=45 (slices 6..50), clamp=180ms, total=280ms",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "Unclamped macro-tasks finish 50 slices in 100ms",
+              "result": "Saves 180ms of dead wait across 50 slices!",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
       }
     },
     {
-      "partTitle": "The setTimeout Clamping Hazard: Why Browsers Enforce 4ms Minimums on Nested Timers",
-      "codeHash": "af405f6e0b723d53835928f9d85e832efdaa492c43bfcae78cd64e97f9d56765",
-      "spec": {
-        "template": "states",
-        "title": "HTML5 Timer Clamping Simulation",
-        "states": [
-          {
-            "id": "s1",
-            "label": "simulateTimerSlicing"
-          },
-          {
-            "id": "s2",
-            "label": "clampDelay"
-          },
-          {
-            "id": "s3",
-            "label": "activeExecutionTime"
-          },
-          {
-            "id": "s4",
-            "label": "idleClampTime"
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Cooperative time slicing introduces hidden timer clamping traps.",
-            "values": {
-              "s1": {
-                "text": "simulateTimerSlicing"
-              },
-              "s2": {
-                "text": "clampDelay"
-              },
-              "s3": {
-                "text": "activeExecutionTime"
-              },
-              "s4": {
-                "text": "idleClampTime"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Standard specification enforces mandatory minimum delay on nested timers.",
-            "values": {
-              "s1": {
-                "text": "simulateTimerSlicing"
-              },
-              "s2": {
-                "text": "clampDelay"
-              },
-              "s3": {
-                "text": "activeExecutionTime"
-              },
-              "s4": {
-                "text": "idleClampTime"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "error",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Scheduler limitations prolong background calculations across frames.",
-            "values": {
-              "s1": {
-                "text": "simulateTimerSlicing"
-              },
-              "s2": {
-                "text": "clampDelay"
-              },
-              "s3": {
-                "text": "activeExecutionTime"
-              },
-              "s4": {
-                "text": "idleClampTime"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "error",
-              "s3": "data",
-              "s4": "error"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Browser constraints create impedance mismatches for modern frameworks.",
-            "values": {
-              "s1": {
-                "text": "simulateTimerSlicing"
-              },
-              "s2": {
-                "text": "clampDelay"
-              },
-              "s3": {
-                "text": "activeExecutionTime"
-              },
-              "s4": {
-                "text": "idleClampTime"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "error",
-              "s3": "ok",
-              "s4": "error"
-            }
-          }
-        ]
-      },
-      "filled": {
-        "template": "states",
-        "title": "HTML5 Timer Clamping Simulation",
-        "states": [
-          {
-            "id": "s1",
-            "label": "simulateTimerSlicing"
-          },
-          {
-            "id": "s2",
-            "label": "clampDelay"
-          },
-          {
-            "id": "s3",
-            "label": "activeExecutionTime"
-          },
-          {
-            "id": "s4",
-            "label": "idleClampTime"
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Cooperative time slicing introduces hidden timer clamping traps.",
-            "values": {
-              "s1": {
-                "text": "simulateTimerSlicing"
-              },
-              "s2": {
-                "text": "clampDelay"
-              },
-              "s3": {
-                "text": "activeExecutionTime"
-              },
-              "s4": {
-                "text": "idleClampTime"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Standard specification enforces mandatory minimum delay on nested timers.",
-            "values": {
-              "s1": {
-                "text": "simulateTimerSlicing"
-              },
-              "s2": {
-                "text": "clampDelay"
-              },
-              "s3": {
-                "text": "activeExecutionTime"
-              },
-              "s4": {
-                "text": "idleClampTime"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "error",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Scheduler limitations prolong background calculations across frames.",
-            "values": {
-              "s1": {
-                "text": "simulateTimerSlicing"
-              },
-              "s2": {
-                "text": "clampDelay"
-              },
-              "s3": {
-                "text": "activeExecutionTime"
-              },
-              "s4": {
-                "text": "idleClampTime"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "error",
-              "s3": "data",
-              "s4": "error"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Browser constraints create impedance mismatches for modern frameworks.",
-            "values": {
-              "s1": {
-                "text": "simulateTimerSlicing"
-              },
-              "s2": {
-                "text": "clampDelay"
-              },
-              "s3": {
-                "text": "activeExecutionTime"
-              },
-              "s4": {
-                "text": "idleClampTime"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "error",
-              "s3": "ok",
-              "s4": "error"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Architecture of React's Scheduler: Leveraging MessageChannel for Zero-Latency Macro-Tasks",
-      "codeHash": "f38061759f2142ea7aff5887a7e7b5c0215bd1dda0c72dd8530afb13c31b44a0",
+      "partIndex": 2,
+      "partTitle": "Zero-Delay Macro-Tasks with MessageChannel (port1 & port2)",
+      "codeHash": "bfdef7fa5f00b693b68f9f41e3d9ff40ec6348afb8a89abe9a9480af86db8735",
       "spec": {
         "template": "flow",
-        "title": "MessageChannel Scheduler Engine Architecture",
+        "title": "MessageChannel Macro-Task Flow: port2 -> macroQueue -> port1",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "taskQueue"
-          },
-          {
-            "id": "n2",
-            "label": "schedule"
-          },
-          {
-            "id": "n3",
-            "label": "flushWork"
-          },
-          {
-            "id": "n4",
-            "label": "yieldCount"
-          }
+          { "id": "port2", "label": "port2", "tappable": true },
+          { "id": "macroQueue", "label": "macroQueue", "tappable": true },
+          { "id": "port1", "label": "port1", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Scheduler leverages message channel for zero latency yielding.",
-            "values": {
-              "n1": {
-                "text": "taskQueue"
-              },
-              "n2": {
-                "text": "schedule"
-              },
-              "n3": {
-                "text": "flushWork"
-              },
-              "n4": {
-                "text": "yieldCount"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "Message channel triggers priority macrotask without timer delay.",
-            "values": {
-              "n1": {
-                "text": "taskQueue"
-              },
-              "n2": {
-                "text": "schedule"
-              },
-              "n3": {
-                "text": "flushWork"
-              },
-              "n4": {
-                "text": "yieldCount"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Reconciler coordinates with message channel for non blocking slices.",
-            "values": {
-              "n1": {
-                "text": "taskQueue"
-              },
-              "n2": {
-                "text": "schedule"
-              },
-              "n3": {
-                "text": "flushWork"
-              },
-              "n4": {
-                "text": "yieldCount"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          },
-          {
             "at": "say4",
-            "caption": "Distinction ensures layout reflow occurs between macrotask slices.",
+            "caption": "Attach the slice runner callback directly onto port one onmessage.",
             "values": {
-              "n1": {
-                "text": "taskQueue"
-              },
-              "n2": {
-                "text": "schedule"
-              },
-              "n3": {
-                "text": "flushWork"
-              },
-              "n4": {
-                "text": "yieldCount"
-              }
+              "port2": { "text": "postMessage" },
+              "macroQueue": { "out": 1 },
+              "port1": { "out": 2 }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "port2": "data", "macroQueue": "data", "port1": "ok" },
+            "arrows": [["port2", "macroQueue"], ["macroQueue", "port1"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Post a message on port two and yield control once the slice fills.",
+            "values": {
+              "port2": { "out": 2 },
+              "macroQueue": { "out": 3 },
+              "port1": { "text": "onmessage" }
             },
-            "arrows": [
-              [
-                "n4",
-                "n1"
-              ]
-            ]
+            "tones": { "port2": "ok", "macroQueue": "ok", "port1": "data" },
+            "arrows": [["port2", "macroQueue"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Browser paint and urgent user input run cleanly between macro-tasks.",
+            "values": {
+              "port2": { "text": "yield" },
+              "macroQueue": { "out": 3 },
+              "port1": { "out": 4 }
+            },
+            "tones": { "port2": "idle", "macroQueue": "ok", "port1": "ok" },
+            "arrows": [["macroQueue", "port1"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Resume queued work deterministically with zero timer clamping waste.",
+            "values": {
+              "port2": { "out": 3 },
+              "macroQueue": { "out": 5 },
+              "port1": { "out": 6 }
+            },
+            "tones": { "port2": "ok", "macroQueue": "ok", "port1": "ok" },
+            "arrows": [["port2", "macroQueue"], ["macroQueue", "port1"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "MessageChannel Scheduler Engine Architecture",
+        "title": "MessageChannel Macro-Task Flow: port2 -> macroQueue -> port1",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "taskQueue"
-          },
-          {
-            "id": "n2",
-            "label": "schedule"
-          },
-          {
-            "id": "n3",
-            "label": "flushWork"
-          },
-          {
-            "id": "n4",
-            "label": "yieldCount"
-          }
+          { "id": "port2", "label": "port2", "tappable": true },
+          { "id": "macroQueue", "label": "macroQueue", "tappable": true },
+          { "id": "port1", "label": "port1", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Scheduler leverages message channel for zero latency yielding.",
-            "values": {
-              "n1": {
-                "text": "taskQueue"
-              },
-              "n2": {
-                "text": "schedule"
-              },
-              "n3": {
-                "text": "flushWork"
-              },
-              "n4": {
-                "text": "yieldCount"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say2",
-            "caption": "Message channel triggers priority macrotask without timer delay.",
-            "values": {
-              "n1": {
-                "text": "taskQueue"
-              },
-              "n2": {
-                "text": "schedule"
-              },
-              "n3": {
-                "text": "flushWork"
-              },
-              "n4": {
-                "text": "yieldCount"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Reconciler coordinates with message channel for non blocking slices.",
-            "values": {
-              "n1": {
-                "text": "taskQueue"
-              },
-              "n2": {
-                "text": "schedule"
-              },
-              "n3": {
-                "text": "flushWork"
-              },
-              "n4": {
-                "text": "yieldCount"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
-          },
-          {
             "at": "say4",
-            "caption": "Distinction ensures layout reflow occurs between macrotask slices.",
+            "caption": "Attach the slice runner callback directly onto port one onmessage.",
             "values": {
-              "n1": {
-                "text": "taskQueue"
-              },
-              "n2": {
-                "text": "schedule"
-              },
-              "n3": {
-                "text": "flushWork"
-              },
-              "n4": {
-                "text": "yieldCount"
-              }
+              "port2": "port2.postMessage(null) kicks off Slice #1",
+              "macroQueue": "ran FilterRowsA (3ms, sliceSpent=3ms)",
+              "port1": "ran FilterRowsB (3ms, sliceSpent=6ms)"
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
+            "tones": { "port2": "data", "macroQueue": "data", "port1": "ok" },
+            "arrows": [["port2", "macroQueue"], ["macroQueue", "port1"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Post a message on port two and yield control once the slice fills.",
+            "values": {
+              "port2": "Slice reached 6ms (>= 5ms) -> postMessage!",
+              "macroQueue": "[Browser Paint #1] input & V-Sync served between macro-tasks",
+              "port1": "Waiting for next macro-task turn"
             },
-            "arrows": [
-              [
-                "n4",
-                "n1"
-              ]
-            ]
+            "tones": { "port2": "ok", "macroQueue": "ok", "port1": "data" },
+            "arrows": [["port2", "macroQueue"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Browser paint and urgent user input run cleanly between macro-tasks.",
+            "values": {
+              "port2": "0ms timer clamp overhead!",
+              "macroQueue": "[Browser Paint #1] input & V-Sync served between macro-tasks",
+              "port1": "ran UpdateStats (2ms, sliceSpent=2ms)"
+            },
+            "tones": { "port2": "idle", "macroQueue": "ok", "port1": "ok" },
+            "arrows": [["macroQueue", "port1"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Resume queued work deterministically with zero timer clamping waste.",
+            "values": {
+              "port2": "[Browser Paint #1] input & V-Sync served between macro-tasks",
+              "macroQueue": "ran HighlightMatches (4ms, sliceSpent=6ms)",
+              "port1": "summary -> yields=1, paints=1"
+            },
+            "tones": { "port2": "ok", "macroQueue": "ok", "port1": "ok" },
+            "arrows": [["port2", "macroQueue"], ["macroQueue", "port1"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Cooperative Multitasking and the shouldYield() Heuristic: 5ms Time-Slicing Windows",
-      "codeHash": "7b2f74b609229e5480bfcadd98c51f5439b732a2d42005d6b0785771507120ae",
+      "partIndex": 3,
+      "partTitle": "Cooperative 5ms Slices & Building shouldYieldSlice()",
+      "codeHash": "6d08b64df21a706a78cb57a95ed0450ab6a51d7992b25ec84001a2ec8f2b72bd",
       "spec": {
         "template": "boxes",
-        "title": "Cooperative Work Loop and shouldYield Heuristic",
+        "title": "Cooperative Slice Yield Guard with shouldYieldSlice()",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "shouldYield"
-          },
-          {
-            "id": "b2",
-            "label": "sliceStartTime"
-          },
-          {
-            "id": "b3",
-            "label": "YIELD_INTERVAL_MS"
-          },
-          {
-            "id": "b4",
-            "label": "slicesCount"
-          }
+          { "id": "startTimeMs", "label": "startTimeMs", "tappable": true },
+          { "id": "sliceLimitMs", "label": "sliceLimitMs", "tappable": true },
+          { "id": "shouldYieldSlice", "label": "shouldYieldSlice", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Scheduler decision engine avoids fragile dynamic timestamp estimates.",
+            "at": "say9",
+            "caption": "Keep running Fiber units whenever elapsed time remains below the limit.",
             "values": {
-              "b1": {
-                "text": "shouldYield"
-              },
-              "b2": {
-                "text": "sliceStartTime"
-              },
-              "b3": {
-                "text": "YIELD_INTERVAL_MS"
-              },
-              "b4": {
-                "text": "slicesCount"
-              }
+              "startTimeMs": { "text": "100" },
+              "sliceLimitMs": { "text": "5" },
+              "shouldYieldSlice": { "out": 1 }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "startTimeMs": "data", "sliceLimitMs": "data", "shouldYieldSlice": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Work loop evaluates shouldYield after reconciling each fiber node.",
+            "at": "say10",
+            "caption": "Yield immediately the exact millisecond elapsed time reaches the limit.",
             "values": {
-              "b1": {
-                "text": "shouldYield"
-              },
-              "b2": {
-                "text": "sliceStartTime"
-              },
-              "b3": {
-                "text": "YIELD_INTERVAL_MS"
-              },
-              "b4": {
-                "text": "slicesCount"
-              }
+              "startTimeMs": { "text": "100" },
+              "sliceLimitMs": { "text": "5" },
+              "shouldYieldSlice": { "out": 2 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "startTimeMs": "data", "sliceLimitMs": "error", "shouldYieldSlice": "error" }
           },
           {
-            "at": "say3",
-            "caption": "Fiber reconciler pauses tree traversal and preserves pointer position.",
+            "at": "say12",
+            "caption": "Subtract startTimeMs dynamically so any start and custom limit work.",
             "values": {
-              "b1": {
-                "text": "shouldYield"
-              },
-              "b2": {
-                "text": "sliceStartTime"
-              },
-              "b3": {
-                "text": "YIELD_INTERVAL_MS"
-              },
-              "b4": {
-                "text": "slicesCount"
-              }
+              "startTimeMs": { "out": 3 },
+              "sliceLimitMs": { "text": "8" },
+              "shouldYieldSlice": { "out": 4 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "startTimeMs": "ok", "sliceLimitMs": "data", "shouldYieldSlice": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Yield threshold leaves generous headroom for browser compositing.",
+            "at": "say15",
+            "caption": "Split six deterministic fibers cleanly across two cooperative slices.",
             "values": {
-              "b1": {
-                "text": "shouldYield"
-              },
-              "b2": {
-                "text": "sliceStartTime"
-              },
-              "b3": {
-                "text": "YIELD_INTERVAL_MS"
-              },
-              "b4": {
-                "text": "slicesCount"
-              }
+              "startTimeMs": { "out": 5 },
+              "sliceLimitMs": { "text": "5" },
+              "shouldYieldSlice": { "out": 6 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "startTimeMs": "ok", "sliceLimitMs": "ok", "shouldYieldSlice": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Cooperative Work Loop and shouldYield Heuristic",
+        "title": "Cooperative Slice Yield Guard with shouldYieldSlice()",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "shouldYield"
-          },
-          {
-            "id": "b2",
-            "label": "sliceStartTime"
-          },
-          {
-            "id": "b3",
-            "label": "YIELD_INTERVAL_MS"
-          },
-          {
-            "id": "b4",
-            "label": "slicesCount"
-          }
+          { "id": "startTimeMs", "label": "startTimeMs", "tappable": true },
+          { "id": "sliceLimitMs", "label": "sliceLimitMs", "tappable": true },
+          { "id": "shouldYieldSlice", "label": "shouldYieldSlice", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Scheduler decision engine avoids fragile dynamic timestamp estimates.",
+            "at": "say9",
+            "caption": "Keep running Fiber units whenever elapsed time remains below the limit.",
             "values": {
-              "b1": {
-                "text": "shouldYield"
-              },
-              "b2": {
-                "text": "sliceStartTime"
-              },
-              "b3": {
-                "text": "YIELD_INTERVAL_MS"
-              },
-              "b4": {
-                "text": "slicesCount"
-              }
+              "startTimeMs": "start=100, current=104 (elapsed=4ms)",
+              "sliceLimitMs": "5ms cooperative budget",
+              "shouldYieldSlice": "100..104 limit 5 -> false"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "startTimeMs": "data", "sliceLimitMs": "data", "shouldYieldSlice": "ok" }
           },
           {
-            "at": "say2",
-            "caption": "Work loop evaluates shouldYield after reconciling each fiber node.",
+            "at": "say10",
+            "caption": "Yield immediately the exact millisecond elapsed time reaches the limit.",
             "values": {
-              "b1": {
-                "text": "shouldYield"
-              },
-              "b2": {
-                "text": "sliceStartTime"
-              },
-              "b3": {
-                "text": "YIELD_INTERVAL_MS"
-              },
-              "b4": {
-                "text": "slicesCount"
-              }
+              "startTimeMs": "start=100, current=105 (elapsed=5ms)",
+              "sliceLimitMs": "5 >= 5 hits inclusive boundary!",
+              "shouldYieldSlice": "100..105 limit 5 -> true"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "tones": { "startTimeMs": "data", "sliceLimitMs": "error", "shouldYieldSlice": "error" }
           },
           {
-            "at": "say3",
-            "caption": "Fiber reconciler pauses tree traversal and preserves pointer position.",
+            "at": "say12",
+            "caption": "Subtract startTimeMs dynamically so any start and custom limit work.",
             "values": {
-              "b1": {
-                "text": "shouldYield"
-              },
-              "b2": {
-                "text": "sliceStartTime"
-              },
-              "b3": {
-                "text": "YIELD_INTERVAL_MS"
-              },
-              "b4": {
-                "text": "slicesCount"
-              }
+              "startTimeMs": "500..507 limit 8 -> false",
+              "sliceLimitMs": "Custom limit=8 works cleanly",
+              "shouldYieldSlice": "500..508 limit 8 -> true"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "data",
-              "b4": "idle"
-            }
+            "tones": { "startTimeMs": "ok", "sliceLimitMs": "data", "shouldYieldSlice": "error" }
           },
           {
-            "at": "say4",
-            "caption": "Yield threshold leaves generous headroom for browser compositing.",
+            "at": "say15",
+            "caption": "Split six deterministic fibers cleanly across two cooperative slices.",
             "values": {
-              "b1": {
-                "text": "shouldYield"
-              },
-              "b2": {
-                "text": "sliceStartTime"
-              },
-              "b3": {
-                "text": "YIELD_INTERVAL_MS"
-              },
-              "b4": {
-                "text": "slicesCount"
-              }
+              "startTimeMs": "Slice #1 -> Header, Search, Row1 (elapsed=6ms)",
+              "sliceLimitMs": "Yields deterministically without Date.now()",
+              "shouldYieldSlice": "Slice #2 -> Row2, Row3, Footer (elapsed=6ms)"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "startTimeMs": "ok", "sliceLimitMs": "ok", "shouldYieldSlice": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "Building a Production MessageChannel Cooperative Task Scheduler in JavaScript",
-      "codeHash": "6ec90faf6a25b2b11c4506ebf3a9aebecce10ba0f3f332febf6a443f6d73e8ce",
+      "partIndex": 4,
+      "partTitle": "PinIT's End-to-End Cooperative Task Scheduler",
+      "codeHash": "68b5ecf22e2fef1eeaa0f8cd7e74d15ba091fbe711374feb0ece60b10e780faf",
       "spec": {
         "template": "states",
-        "title": "Production Task Scheduler Execution Engine",
+        "title": "PinIT Cooperative Scheduler Lifecycle: IDLE -> RUNNING -> YIELDED -> COMPLETED",
         "states": [
-          {
-            "id": "s1",
-            "label": "ProductionTaskScheduler"
-          },
-          {
-            "id": "s2",
-            "label": "postTask"
-          },
-          {
-            "id": "s3",
-            "label": "workLoop"
-          },
-          {
-            "id": "s4",
-            "label": "virtualClock"
-          }
+          { "id": "IDLE", "label": "IDLE" },
+          { "id": "RUNNING_SLICE", "label": "RUNNING_SLICE" },
+          { "id": "YIELDED_PAINT", "label": "YIELDED_PAINT" },
+          { "id": "COMPLETED", "label": "COMPLETED" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Integrated task scheduler coordinates cooperative execution in browser.",
-            "values": {
-              "s1": {
-                "text": "ProductionTaskScheduler"
-              },
-              "s2": {
-                "text": "postTask"
-              },
-              "s3": {
-                "text": "workLoop"
-              },
-              "s4": {
-                "text": "virtualClock"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Operational requirements demand deterministic loop measuring elapsed time.",
-            "values": {
-              "s1": {
-                "text": "ProductionTaskScheduler"
-              },
-              "s2": {
-                "text": "postTask"
-              },
-              "s3": {
-                "text": "workLoop"
-              },
-              "s4": {
-                "text": "virtualClock"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Virtual clock model aggregates task duration weights across slices.",
-            "values": {
-              "s1": {
-                "text": "ProductionTaskScheduler"
-              },
-              "s2": {
-                "text": "postTask"
-              },
-              "s3": {
-                "text": "workLoop"
-              },
-              "s4": {
-                "text": "virtualClock"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "data",
-              "s4": "ok"
-            }
+            "caption": "Start the first cooperative slice from IDLE and pull queued tasks.",
+            "currentState": "RUNNING_SLICE",
+            "transition": { "from": "IDLE", "to": "RUNNING_SLICE", "label": { "text": "ParseSearchIndex" } },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Routing long computations through cooperative scheduler avoids freeze.",
-            "values": {
-              "s1": {
-                "text": "ProductionTaskScheduler"
-              },
-              "s2": {
-                "text": "postTask"
-              },
-              "s3": {
-                "text": "workLoop"
-              },
-              "s4": {
-                "text": "virtualClock"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "caption": "Stop pulling tasks as soon as shouldYieldSlice flips true for the slice.",
+            "currentState": "RUNNING_SLICE",
+            "transition": { "from": "RUNNING_SLICE", "to": "YIELDED_PAINT", "label": { "out": 1 } },
+            "tone": "data"
+          },
+          {
+            "at": "say5",
+            "caption": "Yield to browser paint and post a macro-task continuation cleanly.",
+            "currentState": "YIELDED_PAINT",
+            "transition": { "from": "YIELDED_PAINT", "to": "RUNNING_SLICE", "label": { "out": 2 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say6",
+            "caption": "Enter COMPLETED with zero janky frames once every queued task drains.",
+            "currentState": "COMPLETED",
+            "transition": { "from": "RUNNING_SLICE", "to": "COMPLETED", "label": { "out": 3 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Production Task Scheduler Execution Engine",
+        "title": "PinIT Cooperative Scheduler Lifecycle: IDLE -> RUNNING -> YIELDED -> COMPLETED",
         "states": [
-          {
-            "id": "s1",
-            "label": "ProductionTaskScheduler"
-          },
-          {
-            "id": "s2",
-            "label": "postTask"
-          },
-          {
-            "id": "s3",
-            "label": "workLoop"
-          },
-          {
-            "id": "s4",
-            "label": "virtualClock"
-          }
+          { "id": "IDLE", "label": "IDLE" },
+          { "id": "RUNNING_SLICE", "label": "RUNNING_SLICE" },
+          { "id": "YIELDED_PAINT", "label": "YIELDED_PAINT" },
+          { "id": "COMPLETED", "label": "COMPLETED" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Integrated task scheduler coordinates cooperative execution in browser.",
-            "values": {
-              "s1": {
-                "text": "ProductionTaskScheduler"
-              },
-              "s2": {
-                "text": "postTask"
-              },
-              "s3": {
-                "text": "workLoop"
-              },
-              "s4": {
-                "text": "virtualClock"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "Operational requirements demand deterministic loop measuring elapsed time.",
-            "values": {
-              "s1": {
-                "text": "ProductionTaskScheduler"
-              },
-              "s2": {
-                "text": "postTask"
-              },
-              "s3": {
-                "text": "workLoop"
-              },
-              "s4": {
-                "text": "virtualClock"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Virtual clock model aggregates task duration weights across slices.",
-            "values": {
-              "s1": {
-                "text": "ProductionTaskScheduler"
-              },
-              "s2": {
-                "text": "postTask"
-              },
-              "s3": {
-                "text": "workLoop"
-              },
-              "s4": {
-                "text": "virtualClock"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "data",
-              "s4": "ok"
-            }
+            "caption": "Start the first cooperative slice from IDLE and pull queued tasks.",
+            "currentState": "RUNNING_SLICE",
+            "transition": { "from": "IDLE", "to": "RUNNING_SLICE", "label": "Starts Slice #1 with ParseSearchIndex (2ms)" },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Routing long computations through cooperative scheduler avoids freeze.",
-            "values": {
-              "s1": {
-                "text": "ProductionTaskScheduler"
-              },
-              "s2": {
-                "text": "postTask"
-              },
-              "s3": {
-                "text": "workLoop"
-              },
-              "s4": {
-                "text": "virtualClock"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "caption": "Stop pulling tasks as soon as shouldYieldSlice flips true for the slice.",
+            "currentState": "RUNNING_SLICE",
+            "transition": { "from": "RUNNING_SLICE", "to": "YIELDED_PAINT", "label": "Slice #1: [ParseSearchIndex, Filter10kJobs] elapsed=6ms | isJank=false, headroom=10.66ms" },
+            "tone": "data"
+          },
+          {
+            "at": "say5",
+            "caption": "Yield to browser paint and post a macro-task continuation cleanly.",
+            "currentState": "YIELDED_PAINT",
+            "transition": { "from": "YIELDED_PAINT", "to": "RUNNING_SLICE", "label": "Slice #2: [ComputeSalaryFacets, PaintGridViewport] elapsed=6ms | isJank=false, headroom=10.66ms" },
+            "tone": "ok"
+          },
+          {
+            "at": "say6",
+            "caption": "Enter COMPLETED with zero janky frames once every queued task drains.",
+            "currentState": "COMPLETED",
+            "transition": { "from": "RUNNING_SLICE", "to": "COMPLETED", "label": "COMPLETED in 2 slices | jankFrames=0" },
+            "tone": "ok"
           }
         ]
       }

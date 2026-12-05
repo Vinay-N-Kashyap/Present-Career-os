@@ -6,1423 +6,564 @@
   "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "The V8 Execution Context Lifecycle: Creation Phase, Hoisting, Variable Environments & Call Stack Management",
-      "codeHash": "d0f25c07f725a68c357f6f2c804915ddb4c7ac0c87e68d39726c9f6eb421bca4",
+      "partIndex": 0,
+      "partTitle": "Functions as Reusable Recipes: Inputs, Return Values, and Local Scope",
+      "codeHash": "e52ce97216adeef13ee35b5601b761b108601d4e41587a661902dea86209e89a",
       "spec": {
         "template": "flow",
-        "title": "Execution Context Creation and Temporal Dead Zone",
+        "title": "Function Inputs, Local Scope & Return",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Execution Context",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Creation Phase",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Temporal Dead Zone",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Call Stack",
-            "tappable": false
-          }
+          { "id": "n1", "label": "arguments", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "parameters", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "local scope", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "return", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "pass into" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "run helper" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "send back" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Every script line executes inside an active execution context.",
-            "values": {
-              "n1": {
-                "text": "Execution Context"
-              },
-              "n2": {
-                "text": "Creation Phase"
-              },
-              "n3": {
-                "text": "Temporal Dead Zone"
-              },
-              "n4": {
-                "text": "Call Stack"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "The engine instantiates contexts through a distinct creation phase.",
+            "caption": "Every recipe accepts inputs in parentheses and returns a clean answer.",
+            "highlights": ["n2"],
             "values": {
-              "n1": {
-                "text": "Execution Context"
-              },
-              "n2": {
-                "text": "Creation Phase"
-              },
-              "n3": {
-                "text": "Temporal Dead Zone"
-              },
-              "n4": {
-                "text": "Call Stack"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+              "n2": { "text": "formatJobSummary" }
+            }
           },
           {
             "at": "say3",
-            "caption": "Execution proceeds sequentially after the creation phase concludes.",
+            "caption": "Passing fresh arguments fills the recipe blanks for each call cleanly.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "n1": {
-                "text": "Execution Context"
-              },
-              "n2": {
-                "text": "Creation Phase"
-              },
-              "n3": {
-                "text": "Temporal Dead Zone"
-              },
-              "n4": {
-                "text": "Call Stack"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+              "n1": { "text": "Frontend Developer" },
+              "n2": { "text": "salary" }
+            }
           },
           {
-            "at": "say4",
-            "caption": "Operating system ceilings limit execution frames on the call stack.",
+            "at": "say6",
+            "caption": "Temporary variables stay private inside their own local scope.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
             "values": {
-              "n1": {
-                "text": "Execution Context"
-              },
-              "n2": {
-                "text": "Creation Phase"
-              },
-              "n3": {
-                "text": "Temporal Dead Zone"
-              },
-              "n4": {
-                "text": "Call Stack"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n3": { "text": "local scope" }
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "The return keyword exits cleanly and hands the finished string outward.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n4": { "text": "buildSalaryTag" }
+            }
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Execution Context Creation and Temporal Dead Zone",
+        "title": "Function Inputs, Local Scope & Return",
+        "direction": "horizontal",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Execution Context",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Creation Phase",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Temporal Dead Zone",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Call Stack",
-            "tappable": false
-          }
+          { "id": "n1", "label": "arguments", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "parameters", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "local scope", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "return", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "pass into" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "run helper" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "send back" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Every script line executes inside an active execution context.",
-            "values": {
-              "n1": {
-                "text": "Execution Context"
-              },
-              "n2": {
-                "text": "Creation Phase"
-              },
-              "n3": {
-                "text": "Temporal Dead Zone"
-              },
-              "n4": {
-                "text": "Call Stack"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say2",
-            "caption": "The engine instantiates contexts through a distinct creation phase.",
+            "caption": "Every recipe accepts inputs in parentheses and returns a clean answer.",
+            "highlights": ["n2"],
             "values": {
-              "n1": {
-                "text": "Execution Context"
-              },
-              "n2": {
-                "text": "Creation Phase"
-              },
-              "n3": {
-                "text": "Temporal Dead Zone"
-              },
-              "n4": {
-                "text": "Call Stack"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+              "n2": "(title, salary)"
+            }
           },
           {
             "at": "say3",
-            "caption": "Execution proceeds sequentially after the creation phase concludes.",
+            "caption": "Passing fresh arguments fills the recipe blanks for each call cleanly.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "n1": {
-                "text": "Execution Context"
-              },
-              "n2": {
-                "text": "Creation Phase"
-              },
-              "n3": {
-                "text": "Temporal Dead Zone"
-              },
-              "n4": {
-                "text": "Call Stack"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "data",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+              "n1": "'Frontend Developer', 550000",
+              "n2": "title + salary"
+            }
           },
           {
-            "at": "say4",
-            "caption": "Operating system ceilings limit execution frames on the call stack.",
+            "at": "say6",
+            "caption": "Temporary variables stay private inside their own local scope.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
             "values": {
-              "n1": {
-                "text": "Execution Context"
-              },
-              "n2": {
-                "text": "Creation Phase"
-              },
-              "n3": {
-                "text": "Temporal Dead Zone"
-              },
-              "n4": {
-                "text": "Call Stack"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ],
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+              "n3": "salaryText = 'Rs 550000'"
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "The return keyword exits cleanly and hands the finished string outward.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n3": "Helper done",
+              "n4": "'Frontend Developer -> Rs 550000'"
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "Lexical Scoping & Closures: Retaining Outer Scope References Across Asynchronous Stack Lifecycles",
-      "codeHash": "fd7ffa720a1eb96420fe5b51bf5fc06ea1213a1eb65d4e2e50785195fa67c709",
+      "partIndex": 1,
+      "partTitle": "Making Decisions with if, else, and else if Boundaries",
+      "codeHash": "d99d28715931d1c4aec646102362beff78d4a7d90228b2ab10da224b9fc48dc3",
       "spec": {
         "template": "boxes",
-        "title": "Lexical Scope Chains and Closure Heap Migration",
+        "title": "Decision Branches: if / else if / else",
+        "layout": "row",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Lexical Scoping",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Closure",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "stack frame",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Heap Context",
-            "tappable": false
-          }
+          { "id": "b1", "label": "score", "accent": "sky", "tappable": true },
+          { "id": "b2", "label": "Pass", "accent": "emerald", "tappable": true },
+          { "id": "b3", "label": "Fail", "accent": "amber", "tappable": true },
+          { "id": "b4", "label": "rateOffer", "accent": "violet", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Lexical scoping resolves variable names through parent text scopes.",
-            "values": {
-              "b1": {
-                "text": "Lexical Scoping"
-              },
-              "b2": {
-                "text": "Closure"
-              },
-              "b3": {
-                "text": "stack frame"
-              },
-              "b4": {
-                "text": "Heap Context"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "A closure retains outer variables across asynchronous lifecycles.",
+            "caption": "An if branch runs when the question in parentheses is true.",
+            "highlights": ["b1", "b2"],
+            "activeBox": "b2",
+            "tones": { "b1": "data", "b2": "ok" },
             "values": {
-              "b1": {
-                "text": "Lexical Scoping"
-              },
-              "b2": {
-                "text": "Closure"
-              },
-              "b3": {
-                "text": "stack frame"
-              },
-              "b4": {
-                "text": "Heap Context"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
+              "b1": { "text": "score" },
+              "b2": { "text": "Pass" }
             }
           },
           {
             "at": "say3",
-            "caption": "Encapsulation protects private state from unauthorized modification.",
+            "caption": "Testing boundary values confirms score below threshold returns fail.",
+            "highlights": ["b1", "b3"],
+            "activeBox": "b3",
+            "tones": { "b1": "data", "b3": "error" },
             "values": {
-              "b1": {
-                "text": "Lexical Scoping"
-              },
-              "b2": {
-                "text": "Closure"
-              },
-              "b3": {
-                "text": "stack frame"
-              },
-              "b4": {
-                "text": "Heap Context"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
+              "b3": { "text": "Fail" }
             }
           },
           {
-            "at": "say4",
-            "caption": "Unreleased closures risk accidental memory leaks during execution.",
+            "at": "say5",
+            "caption": "Order chained checks from highest tier downward so top matches win.",
+            "highlights": ["b4"],
+            "activeBox": "b4",
+            "tones": { "b4": "ok" },
             "values": {
-              "b1": {
-                "text": "Lexical Scoping"
-              },
-              "b2": {
-                "text": "Closure"
-              },
-              "b3": {
-                "text": "stack frame"
-              },
-              "b4": {
-                "text": "Heap Context"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
+              "b4": { "text": "Target Match" }
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Test higher values to confirm both functions take their top branch.",
+            "highlights": ["b2", "b4"],
+            "activeBox": "b4",
+            "tones": { "b2": "ok", "b4": "ok" },
+            "values": {
+              "b2": { "text": "Pass" },
+              "b4": { "text": "Great Offer" }
             }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Lexical Scope Chains and Closure Heap Migration",
+        "title": "Decision Branches: if / else if / else",
+        "layout": "row",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "Lexical Scoping",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "Closure",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "stack frame",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "Heap Context",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Lexical scoping resolves variable names through parent text scopes.",
-            "values": {
-              "b1": {
-                "text": "Lexical Scoping"
-              },
-              "b2": {
-                "text": "Closure"
-              },
-              "b3": {
-                "text": "stack frame"
-              },
-              "b4": {
-                "text": "Heap Context"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say2",
-            "caption": "A closure retains outer variables across asynchronous lifecycles.",
-            "values": {
-              "b1": {
-                "text": "Lexical Scoping"
-              },
-              "b2": {
-                "text": "Closure"
-              },
-              "b3": {
-                "text": "stack frame"
-              },
-              "b4": {
-                "text": "Heap Context"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Encapsulation protects private state from unauthorized modification.",
-            "values": {
-              "b1": {
-                "text": "Lexical Scoping"
-              },
-              "b2": {
-                "text": "Closure"
-              },
-              "b3": {
-                "text": "stack frame"
-              },
-              "b4": {
-                "text": "Heap Context"
-              }
-            },
-            "tones": {
-              "b1": "data",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Unreleased closures risk accidental memory leaks during execution.",
-            "values": {
-              "b1": {
-                "text": "Lexical Scoping"
-              },
-              "b2": {
-                "text": "Closure"
-              },
-              "b3": {
-                "text": "stack frame"
-              },
-              "b4": {
-                "text": "Heap Context"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Pure Functions, Deterministic Computation & Eliminating Unintended Side Effects in UI Systems",
-      "codeHash": "89fbe99eaa458c1ca3cf7fdb4e1624c44beff81e54ecae144c637d036e1cb557",
-      "spec": {
-        "template": "flow",
-        "title": "Pure Function Execution and Side-Effect Isolation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Pure Functions",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Deterministic",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Side Effects",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Referential Transparency",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Pure functions compute results with zero external state changes.",
-            "values": {
-              "n1": {
-                "text": "Pure Functions"
-              },
-              "n2": {
-                "text": "deterministic"
-              },
-              "n3": {
-                "text": "Side Effects"
-              },
-              "n4": {
-                "text": "Referential Transparency"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Deterministic functions produce identical outputs for given inputs.",
-            "values": {
-              "n1": {
-                "text": "Pure Functions"
-              },
-              "n2": {
-                "text": "deterministic"
-              },
-              "n3": {
-                "text": "Side Effects"
-              },
-              "n4": {
-                "text": "Referential Transparency"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Referential transparency allows replacing calls with returned values.",
-            "values": {
-              "n1": {
-                "text": "Pure Functions"
-              },
-              "n2": {
-                "text": "deterministic"
-              },
-              "n3": {
-                "text": "Side Effects"
-              },
-              "n4": {
-                "text": "Referential Transparency"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n4"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Isolating side effects protects application components from defects.",
-            "values": {
-              "n1": {
-                "text": "Pure Functions"
-              },
-              "n2": {
-                "text": "deterministic"
-              },
-              "n3": {
-                "text": "Side Effects"
-              },
-              "n4": {
-                "text": "Referential Transparency"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "error",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Pure Function Execution and Side-Effect Isolation",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Pure Functions",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Deterministic",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Side Effects",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Referential Transparency",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say1",
-            "caption": "Pure functions compute results with zero external state changes.",
-            "values": {
-              "n1": {
-                "text": "Pure Functions"
-              },
-              "n2": {
-                "text": "deterministic"
-              },
-              "n3": {
-                "text": "Side Effects"
-              },
-              "n4": {
-                "text": "Referential Transparency"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Deterministic functions produce identical outputs for given inputs.",
-            "values": {
-              "n1": {
-                "text": "Pure Functions"
-              },
-              "n2": {
-                "text": "deterministic"
-              },
-              "n3": {
-                "text": "Side Effects"
-              },
-              "n4": {
-                "text": "Referential Transparency"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say3",
-            "caption": "Referential transparency allows replacing calls with returned values.",
-            "values": {
-              "n1": {
-                "text": "Pure Functions"
-              },
-              "n2": {
-                "text": "deterministic"
-              },
-              "n3": {
-                "text": "Side Effects"
-              },
-              "n4": {
-                "text": "Referential Transparency"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n4"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Isolating side effects protects application components from defects.",
-            "values": {
-              "n1": {
-                "text": "Pure Functions"
-              },
-              "n2": {
-                "text": "deterministic"
-              },
-              "n3": {
-                "text": "Side Effects"
-              },
-              "n4": {
-                "text": "Referential Transparency"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "error",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n2",
-                "n3"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Higher-Order Functions, Function Composition Pipelines & Currying in Modern JavaScript",
-      "codeHash": "feaaa4b81ffacae3a0954ee3d3761c28c3bb8e1be29976934ed49c978504a926",
-      "spec": {
-        "template": "flow",
-        "title": "Higher-Order Function Currying and Composed Pipelines",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Higher-Order Function",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Currying",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Function Composition",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "HOCs",
-            "tappable": false
-          }
+          { "id": "b1", "label": "score", "accent": "sky", "tappable": true },
+          { "id": "b2", "label": "Pass", "accent": "emerald", "tappable": true },
+          { "id": "b3", "label": "Fail", "accent": "amber", "tappable": true },
+          { "id": "b4", "label": "rateOffer", "accent": "violet", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Higher order functions accept or return secondary function values.",
+            "caption": "An if branch runs when the question in parentheses is true.",
+            "highlights": ["b1", "b2"],
+            "activeBox": "b2",
+            "tones": { "b1": "data", "b2": "ok" },
             "values": {
-              "n1": {
-                "text": "Higher-Order Function"
-              },
-              "n2": {
-                "text": "Currying"
-              },
-              "n3": {
-                "text": "Function Composition"
-              },
-              "n4": {
-                "text": "HOCs"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+              "b1": "score = 40 (>= 40 is true)",
+              "b2": "'Pass'"
+            }
           },
           {
             "at": "say3",
-            "caption": "Enhanced component functions demonstrate the classic pattern in react.",
+            "caption": "Testing boundary values confirms score below threshold returns fail.",
+            "highlights": ["b1", "b3"],
+            "activeBox": "b3",
+            "tones": { "b1": "data", "b3": "error" },
             "values": {
-              "n1": {
-                "text": "Higher-Order Function"
-              },
-              "n2": {
-                "text": "Currying"
-              },
-              "n3": {
-                "text": "Function Composition"
-              },
-              "n4": {
-                "text": "HOCs"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n4"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Currying translates multiple argument evaluations into unary sequences.",
-            "values": {
-              "n1": {
-                "text": "Higher-Order Function"
-              },
-              "n2": {
-                "text": "Currying"
-              },
-              "n3": {
-                "text": "Function Composition"
-              },
-              "n4": {
-                "text": "HOCs"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+              "b1": "score = 39 (>= 40 is false)",
+              "b3": "'Fail'"
+            }
           },
           {
             "at": "say5",
-            "caption": "Function composition chains pure transforms together in linear order.",
+            "caption": "Order chained checks from highest tier downward so top matches win.",
+            "highlights": ["b4"],
+            "activeBox": "b4",
+            "tones": { "b4": "ok" },
             "values": {
-              "n1": {
-                "text": "Higher-Order Function"
-              },
-              "n2": {
-                "text": "Currying"
-              },
-              "n3": {
-                "text": "Function Composition"
-              },
-              "n4": {
-                "text": "HOCs"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n1",
-                "n3"
-              ]
-            ]
-          }
-        ]
-      },
-      "filled": {
-        "template": "flow",
-        "title": "Higher-Order Function Currying and Composed Pipelines",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "Higher-Order Function",
-            "tappable": false
+              "b4": "600000 -> 'Target Match'"
+            }
           },
           {
-            "id": "n2",
-            "label": "Currying",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Function Composition",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "HOCs",
-            "tappable": false
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Higher order functions accept or return secondary function values.",
+            "at": "tryIt",
+            "caption": "Test higher values to confirm both functions take their top branch.",
+            "highlights": ["b2", "b4"],
+            "activeBox": "b4",
+            "tones": { "b2": "ok", "b4": "ok" },
             "values": {
-              "n1": {
-                "text": "Higher-Order Function"
-              },
-              "n2": {
-                "text": "Currying"
-              },
-              "n3": {
-                "text": "Function Composition"
-              },
-              "n4": {
-                "text": "HOCs"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Enhanced component functions demonstrate the classic pattern in react.",
-            "values": {
-              "n1": {
-                "text": "Higher-Order Function"
-              },
-              "n2": {
-                "text": "Currying"
-              },
-              "n3": {
-                "text": "Function Composition"
-              },
-              "n4": {
-                "text": "HOCs"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "data"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n4"
-              ]
-            ]
-          },
-          {
-            "at": "say4",
-            "caption": "Currying translates multiple argument evaluations into unary sequences.",
-            "values": {
-              "n1": {
-                "text": "Higher-Order Function"
-              },
-              "n2": {
-                "text": "Currying"
-              },
-              "n3": {
-                "text": "Function Composition"
-              },
-              "n4": {
-                "text": "HOCs"
-              }
-            },
-            "tones": {
-              "n1": "data",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
-          },
-          {
-            "at": "say5",
-            "caption": "Function composition chains pure transforms together in linear order.",
-            "values": {
-              "n1": {
-                "text": "Higher-Order Function"
-              },
-              "n2": {
-                "text": "Currying"
-              },
-              "n3": {
-                "text": "Function Composition"
-              },
-              "n4": {
-                "text": "HOCs"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ],
-              [
-                "n1",
-                "n3"
-              ]
-            ]
+              "b2": "75 -> 'Pass'",
+              "b4": "750000 -> 'Great Offer'"
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "Declarative Control Flow: Guard Clauses, Pattern Matching & Finite State Machine Encodings",
-      "codeHash": "c9a63d068c15b317b3d68779fb5515e968a8e0c51e64ed3aa60c03caa6b3608c",
+      "partIndex": 2,
+      "partTitle": "Combining Conditions (&&, ||, !), Guard Returns, and the Ternary (? :)",
+      "codeHash": "8696914d0b17f3d45fb54f6dd269b9a7bec66317397faf8294a854238f84f15d",
       "spec": {
-        "template": "states",
-        "title": "Declarative Control Flow and Finite State Machine Transitions",
-        "states": [
-          {
-            "id": "s1",
-            "label": "Guard Clauses",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "Bouncer Pattern",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Finite State Machine",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "useReducer",
-            "tappable": false
-          }
+        "template": "flow",
+        "title": "Guard Checks -> Combined Rule -> Result",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "n1", "label": "role", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "guard", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "isRemote", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "badge", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "check !" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "check &&" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "ternary ? :" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Complex nested conditional branches increase cyclomatic complexity.",
-            "values": {
-              "s1": {
-                "text": "Guard Clauses"
-              },
-              "s2": {
-                "text": "Bouncer Pattern"
-              },
-              "s3": {
-                "text": "Finite State Machine"
-              },
-              "s4": {
-                "text": "useReducer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Guard clauses and the bouncer pattern eliminate nested logic blocks.",
+            "caption": "Logical AND stays false unless both salary and remote conditions hold.",
+            "highlights": ["n3"],
             "values": {
-              "s1": {
-                "text": "Guard Clauses"
-              },
-              "s2": {
-                "text": "Bouncer Pattern"
-              },
-              "s3": {
-                "text": "Finite State Machine"
-              },
-              "s4": {
-                "text": "useReducer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
+              "n3": { "text": "isRemote" }
             }
           },
           {
             "at": "say4",
-            "caption": "A finite state machine strictly limits valid application states.",
+            "caption": "Flip booleans with NOT to check missing or empty text safely.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
             "values": {
-              "s1": {
-                "text": "Guard Clauses"
-              },
-              "s2": {
-                "text": "Bouncer Pattern"
-              },
-              "s3": {
-                "text": "Finite State Machine"
-              },
-              "s4": {
-                "text": "useReducer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "data",
-              "s3": "data",
-              "s4": "idle"
+              "n1": { "text": "role" },
+              "n2": { "text": "Missing job role title" }
             }
           },
           {
             "at": "say6",
-            "caption": "React applications manage state transitions natively with reducers.",
+            "caption": "Missing roles return early so remaining code stays safe cleanly.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
             "values": {
-              "s1": {
-                "text": "Guard Clauses"
-              },
-              "s2": {
-                "text": "Bouncer Pattern"
-              },
-              "s3": {
-                "text": "Finite State Machine"
-              },
-              "s4": {
-                "text": "useReducer"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
+              "n2": { "text": "guard clauses" },
+              "n3": { "text": "isRemote" }
             }
+          },
+          {
+            "at": "say9",
+            "caption": "The ternary picks the matching badge label cleanly inside one line.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n4": { "text": "Top Remote Pick" }
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "flow",
+        "title": "Guard Checks -> Combined Rule -> Result",
+        "direction": "horizontal",
+        "nodes": [
+          { "id": "n1", "label": "role", "kind": "source", "tappable": true },
+          { "id": "n2", "label": "guard", "kind": "step", "tappable": true },
+          { "id": "n3", "label": "isRemote", "kind": "step", "tappable": true },
+          { "id": "n4", "label": "badge", "kind": "sink", "tappable": true }
+        ],
+        "arrows": [
+          { "id": "a1", "from": "n1", "to": "n2", "label": "check !" },
+          { "id": "a2", "from": "n2", "to": "n3", "label": "check &&" },
+          { "id": "a3", "from": "n3", "to": "n4", "label": "ternary ? :" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Logical AND stays false unless both salary and remote conditions hold.",
+            "highlights": ["n3"],
+            "values": {
+              "n3": "true && true"
+            }
+          },
+          {
+            "at": "say4",
+            "caption": "Flip booleans with NOT to check missing or empty text safely.",
+            "highlights": ["n1", "n2"],
+            "activeArrow": ["n1", "n2"],
+            "values": {
+              "n1": "'' (empty)",
+              "n2": "Missing job role title"
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Missing roles return early so remaining code stays safe cleanly.",
+            "highlights": ["n2", "n3"],
+            "activeArrow": ["n2", "n3"],
+            "values": {
+              "n2": "Valid role & pay >= 300k",
+              "n3": "650000 >= 500000 && true"
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "The ternary picks the matching badge label cleanly inside one line.",
+            "highlights": ["n3", "n4"],
+            "activeArrow": ["n3", "n4"],
+            "values": {
+              "n4": "React Dev -> Top Remote Pick"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 3,
+      "partTitle": "Modern Arrow Functions (=>) and Default Inputs",
+      "codeHash": "587a68463b7deddb860dfa246ee728a2b49177e263e626d28212f4b5d1aa2384",
+      "spec": {
+        "template": "compare",
+        "title": "Arrow Return vs Curly-Brace Trap",
+        "leftLabel": "Curly Braces",
+        "rightLabel": "Clean Arrow =>",
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Arrow syntax stores your function cleanly inside a const variable.",
+            "left": {
+              "code": "function fullName(first, last) {\n  return first + ' ' + last;\n}",
+              "result": { "text": "function" },
+              "tone": "idle"
+            },
+            "right": {
+              "code": "const fullName = (first, last) => {\n  return first + ' ' + last;\n};",
+              "result": { "text": "const fullName" },
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "say4",
+            "caption": "Single expressions without braces return their finished result cleanly.",
+            "left": {
+              "code": "(label, prefix) => {\n  return prefix + ': ' + label;\n}",
+              "result": { "text": "return" },
+              "tone": "data"
+            },
+            "right": {
+              "code": "const formatBadge = (label, prefix = 'Role') => prefix + ': ' + label;",
+              "result": { "text": "formatBadge" },
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Forgetting return inside curly braces silently sends undefined back.",
+            "left": {
+              "code": "const bad = (a, b) => {\n  a + ' ' + b;\n};",
+              "result": { "text": "undefined" },
+              "tone": "error"
+            },
+            "right": {
+              "code": "const good = (first, last) => {\n  return first + ' ' + last;\n};",
+              "result": { "text": "return first + ' ' + last;" },
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Add another candidate call and pass custom badge prefixes cleanly.",
+            "left": {
+              "code": "formatBadge('Frontend Dev')",
+              "result": { "text": "Role" },
+              "tone": "data"
+            },
+            "right": {
+              "code": "fullName('Meera', 'Nair')",
+              "result": { "text": "Meera" },
+              "tone": "ok"
+            }
+          }
+        ]
+      },
+      "filled": {
+        "template": "compare",
+        "title": "Arrow Return vs Curly-Brace Trap",
+        "leftLabel": "Curly Braces",
+        "rightLabel": "Clean Arrow =>",
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Arrow syntax stores your function cleanly inside a const variable.",
+            "left": {
+              "code": "function fullName(first, last) {\n  return first + ' ' + last;\n}",
+              "result": "Can be overwritten if reassigned",
+              "tone": "idle"
+            },
+            "right": {
+              "code": "const fullName = (first, last) => {\n  return first + ' ' + last;\n};",
+              "result": "Locked in const -> 'Asha Rao'",
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "say4",
+            "caption": "Single expressions without braces return their finished result cleanly.",
+            "left": {
+              "code": "(label, prefix) => {\n  return prefix + ': ' + label;\n}",
+              "result": "Block body requires return",
+              "tone": "data"
+            },
+            "right": {
+              "code": "const formatBadge = (label, prefix = 'Role') => prefix + ': ' + label;",
+              "result": "'Role: Frontend Dev' (implicit)",
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Forgetting return inside curly braces silently sends undefined back.",
+            "left": {
+              "code": "const bad = (a, b) => {\n  a + ' ' + b;\n};",
+              "result": "undefined (bug!)",
+              "tone": "error"
+            },
+            "right": {
+              "code": "const good = (first, last) => {\n  return first + ' ' + last;\n};",
+              "result": "'Ravi Kumar' (explicit return)",
+              "tone": "ok"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Add another candidate call and pass custom badge prefixes cleanly.",
+            "left": {
+              "code": "formatBadge('Frontend Dev')",
+              "result": "'Role: Frontend Dev' (default)",
+              "tone": "data"
+            },
+            "right": {
+              "code": "fullName('Meera', 'Nair')",
+              "result": "'Meera Nair'",
+              "tone": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 4,
+      "partTitle": "Writing Pure Helpers and Catching Common Decision Bugs",
+      "codeHash": "da821a8764b4e61c72c68cf0ccd8fef83b422f06c7b9ddea220a1a7521f9de0e",
+      "spec": {
+        "template": "states",
+        "title": "Safe Helper Check States",
+        "states": [
+          { "id": "input", "label": "Type Check", "summary": "Verify numbers cleanly", "tone": "data" },
+          { "id": "invalid", "label": "Type Guard", "summary": "Reject bad text safely", "tone": "error" },
+          { "id": "zero", "label": "Zero Safe", "summary": "Zero bonus valid", "tone": "ok" },
+          { "id": "pure", "label": "Pure Result", "summary": "Same inputs, same answer", "tone": "ok" }
+        ],
+        "steps": [
+          {
+            "at": "say2",
+            "caption": "Same parameter values give identical results without outside surprises.",
+            "currentState": "pure",
+            "tone": "ok",
+            "transition": { "from": "input", "to": "pure", "label": "calcCompensation" }
+          },
+          {
+            "at": "say4",
+            "caption": "Explicit type checks keep valid zero numbers working smoothly.",
+            "currentState": "zero",
+            "tone": "ok",
+            "transition": { "from": "input", "to": "zero", "label": "typeof bonus === 'number'" }
+          },
+          {
+            "at": "say6",
+            "caption": "Inspect incoming inputs first when output surprises you unexpectedly.",
+            "currentState": "invalid",
+            "tone": "error",
+            "transition": { "from": "input", "to": "invalid", "label": "Invalid salary input" }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Verify the typeof guard catches bad text instead of broken totals.",
+            "currentState": "invalid",
+            "tone": "error",
+            "transition": { "from": "zero", "to": "invalid", "label": "bad string caught" }
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Declarative Control Flow and Finite State Machine Transitions",
+        "title": "Safe Helper Check States",
         "states": [
-          {
-            "id": "s1",
-            "label": "Guard Clauses",
-            "tappable": false
-          },
-          {
-            "id": "s2",
-            "label": "Bouncer Pattern",
-            "tappable": false
-          },
-          {
-            "id": "s3",
-            "label": "Finite State Machine",
-            "tappable": false
-          },
-          {
-            "id": "s4",
-            "label": "useReducer",
-            "tappable": false
-          }
+          { "id": "input", "label": "Type Check", "summary": "typeof baseSalary === 'number'", "tone": "data" },
+          { "id": "invalid", "label": "Type Guard", "summary": "Returns 'Invalid salary input'", "tone": "error" },
+          { "id": "zero", "label": "Zero Safe", "summary": "bonus = 0 -> 'Core Band -> 450000'", "tone": "ok" },
+          { "id": "pure", "label": "Pure Result", "summary": "Repeat calls match: 'Senior Band -> 600000'", "tone": "ok" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Complex nested conditional branches increase cyclomatic complexity.",
-            "values": {
-              "s1": {
-                "text": "Guard Clauses"
-              },
-              "s2": {
-                "text": "Bouncer Pattern"
-              },
-              "s3": {
-                "text": "Finite State Machine"
-              },
-              "s4": {
-                "text": "useReducer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
             "at": "say2",
-            "caption": "Guard clauses and the bouncer pattern eliminate nested logic blocks.",
-            "values": {
-              "s1": {
-                "text": "Guard Clauses"
-              },
-              "s2": {
-                "text": "Bouncer Pattern"
-              },
-              "s3": {
-                "text": "Finite State Machine"
-              },
-              "s4": {
-                "text": "useReducer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
+            "caption": "Same parameter values give identical results without outside surprises.",
+            "currentState": "pure",
+            "tone": "ok",
+            "transition": { "from": "input", "to": "pure", "label": "(550000, 50000) -> Senior Band -> 600000" }
           },
           {
             "at": "say4",
-            "caption": "A finite state machine strictly limits valid application states.",
-            "values": {
-              "s1": {
-                "text": "Guard Clauses"
-              },
-              "s2": {
-                "text": "Bouncer Pattern"
-              },
-              "s3": {
-                "text": "Finite State Machine"
-              },
-              "s4": {
-                "text": "useReducer"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "data",
-              "s3": "data",
-              "s4": "idle"
-            }
+            "caption": "Explicit type checks keep valid zero numbers working smoothly.",
+            "currentState": "zero",
+            "tone": "ok",
+            "transition": { "from": "input", "to": "zero", "label": "(450000, 0) -> Core Band -> 450000" }
           },
           {
             "at": "say6",
-            "caption": "React applications manage state transitions natively with reducers.",
-            "values": {
-              "s1": {
-                "text": "Guard Clauses"
-              },
-              "s2": {
-                "text": "Bouncer Pattern"
-              },
-              "s3": {
-                "text": "Finite State Machine"
-              },
-              "s4": {
-                "text": "useReducer"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "caption": "Inspect incoming inputs first when output surprises you unexpectedly.",
+            "currentState": "invalid",
+            "tone": "error",
+            "transition": { "from": "input", "to": "invalid", "label": "Check typeof + return branches" }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Verify the typeof guard catches bad text instead of broken totals.",
+            "currentState": "invalid",
+            "tone": "error",
+            "transition": { "from": "zero", "to": "invalid", "label": "calcCompensation(600000, 'bad') -> guarded" }
           }
         ]
       }

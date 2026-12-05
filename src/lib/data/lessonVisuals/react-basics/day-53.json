@@ -1,693 +1,603 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 53,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "The Rendering Spectrum: Static Site Generation (SSG), SSR, ISR vs Partial Prerendering (PPR)",
-      "codeHash": "4a0468769bbd29fea04eed288cce58456373aae3ebb08533635271ff2ede4bae",
+      "partTitle": "The Rendering Spectrum: SSG, SSR, ISR vs Partial Prerendering (PPR)",
+      "codeHash": "38802f78fe4c2702a665fc728595862da5c5dde2d814b269b0fd2d660643d9fb",
       "spec": {
-        "template": "compare",
-        "title": "SSG vs Server-Side Rendering vs PPR",
-        "left": {
-          "title": "Historic Rendering",
-          "subtitle": "SSG and SSR",
-          "items": [
-            {
-              "label": "Static Generation",
-              "text": "Static Site Generation",
-              "tone": "data"
-            },
-            {
-              "label": "Server Dynamic",
-              "text": "Server-Side Rendering",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Partial Prerendering",
-          "subtitle": "Static and Dynamic",
-          "items": [
-            {
-              "label": "Static Shell",
-              "text": "static HTML shell",
-              "tone": "ok"
-            },
-            {
-              "label": "Dynamic Stream",
-              "text": "Partial Prerendering",
-              "tone": "ok"
-            }
-          ]
-        },
+        "template": "boxes",
+        "title": "Rendering Spectrum Comparison",
+        "boxes": [
+          { "id": "ssg", "label": "SSG", "tappable": true },
+          { "id": "ssr", "label": "SSR", "tappable": true },
+          { "id": "isr", "label": "ISR", "tappable": true },
+          { "id": "ppr", "label": "PPR", "tappable": true }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Frontend engineers historically balanced static generation against ssr."
+            "at": "say3",
+            "caption": "Static Site Generation caches HTML at the edge without per-user data.",
+            "values": {
+              "ssg": { "out": 1 },
+              "ssr": { "text": "SSR" },
+              "isr": { "text": "ISR" },
+              "ppr": { "text": "PPR" }
+            },
+            "tones": { "ssg": "ok", "ssr": "idle", "isr": "idle", "ppr": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Server rendering forces database lookups before emitting initial html."
+            "caption": "Blocking server rendering supports personalization at high latency cost.",
+            "values": {
+              "ssg": { "out": 1 },
+              "ssr": { "out": 2 },
+              "isr": { "text": "ISR" },
+              "ppr": { "text": "PPR" }
+            },
+            "tones": { "ssg": "idle", "ssr": "error", "isr": "idle", "ppr": "idle" }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Partial prerendering flushes static shells while streaming dynamic holes."
+            "at": "say5",
+            "caption": "Incremental regeneration refreshes whole pages without private badges.",
+            "values": {
+              "ssg": { "out": 1 },
+              "ssr": { "out": 2 },
+              "isr": { "out": 3 },
+              "ppr": { "text": "PPR" }
+            },
+            "tones": { "ssg": "idle", "ssr": "error", "isr": "data", "ppr": "idle" }
+          },
+          {
+            "at": "say7",
+            "caption": "Partial Prerendering combines an instant static shell with live holes.",
+            "values": {
+              "ssg": { "out": 1 },
+              "ssr": { "out": 2 },
+              "isr": { "out": 3 },
+              "ppr": { "out": 4 }
+            },
+            "tones": { "ssg": "idle", "ssr": "error", "isr": "data", "ppr": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "SSG vs Server-Side Rendering vs PPR",
-        "left": {
-          "title": "Historic Rendering",
-          "subtitle": "SSG and SSR",
-          "items": [
-            {
-              "label": "Static Generation",
-              "text": "Static Site Generation",
-              "tone": "data"
-            },
-            {
-              "label": "Server Dynamic",
-              "text": "Server-Side Rendering",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Partial Prerendering",
-          "subtitle": "Static and Dynamic",
-          "items": [
-            {
-              "label": "Static Shell",
-              "text": "static HTML shell",
-              "tone": "ok"
-            },
-            {
-              "label": "Dynamic Stream",
-              "text": "Partial Prerendering",
-              "tone": "ok"
-            }
-          ]
-        },
+        "template": "boxes",
+        "title": "Rendering Spectrum Comparison",
+        "boxes": [
+          { "id": "ssg", "label": "SSG", "tappable": true },
+          { "id": "ssr", "label": "SSR", "tappable": true },
+          { "id": "isr", "label": "ISR", "tappable": true },
+          { "id": "ppr", "label": "PPR", "tappable": true }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Frontend engineers historically balanced static generation against ssr."
+            "at": "say3",
+            "caption": "Static Site Generation caches HTML at the edge without per-user data.",
+            "values": {
+              "ssg": "SSG -> ttfb=12ms | total=12ms | personalized=false | serverWork=0%",
+              "ssr": "SSR",
+              "isr": "ISR",
+              "ppr": "PPR"
+            },
+            "tones": { "ssg": "ok", "ssr": "idle", "isr": "idle", "ppr": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Server rendering forces database lookups before emitting initial html."
+            "caption": "Blocking server rendering supports personalization at high latency cost.",
+            "values": {
+              "ssg": "SSG -> ttfb=12ms | total=12ms | personalized=false | serverWork=0%",
+              "ssr": "SSR -> ttfb=310ms | total=310ms | personalized=true | serverWork=100%",
+              "isr": "ISR",
+              "ppr": "PPR"
+            },
+            "tones": { "ssg": "idle", "ssr": "error", "isr": "idle", "ppr": "idle" }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Partial prerendering flushes static shells while streaming dynamic holes."
+            "at": "say5",
+            "caption": "Incremental regeneration refreshes whole pages without private badges.",
+            "values": {
+              "ssg": "SSG -> ttfb=12ms | total=12ms | personalized=false | serverWork=0%",
+              "ssr": "SSR -> ttfb=310ms | total=310ms | personalized=true | serverWork=100%",
+              "isr": "ISR -> ttfb=15ms | total=15ms | personalized=false | serverWork=0%",
+              "ppr": "PPR"
+            },
+            "tones": { "ssg": "idle", "ssr": "error", "isr": "data", "ppr": "idle" }
+          },
+          {
+            "at": "say7",
+            "caption": "Partial Prerendering combines an instant static shell with live holes.",
+            "values": {
+              "ssg": "SSG -> ttfb=12ms | total=12ms | personalized=false | serverWork=0%",
+              "ssr": "SSR -> ttfb=310ms | total=310ms | personalized=true | serverWork=100%",
+              "isr": "ISR -> ttfb=15ms | total=15ms | personalized=false | serverWork=0%",
+              "ppr": "PPR -> ttfb=12ms | total=88ms | personalized=true | serverWork=20%"
+            },
+            "tones": { "ssg": "idle", "ssr": "error", "isr": "data", "ppr": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Static Shell Generation & Dynamic Streaming Holes: The Postponed React Element Protocol",
-      "codeHash": "3e629a41a4fedec1803aa52b8a385d0f1f41feda2873ce06346711ee087ba87b",
+      "partTitle": "Static Shells, Dynamic Holes, Async Request APIs & $RC Streaming Swaps",
+      "codeHash": "c25f56186aa8053a95996843f6fc1dee6dc0ac32d30c1fd89a6c05e8a5472e9a",
       "spec": {
         "template": "flow",
-        "title": "Build-Time PPR Compilation Pipeline",
+        "title": "PPR Static Shell to $RC Swap Flow",
         "nodes": [
-          {
-            "id": "route",
-            "label": "Route Render",
-            "text": "next build",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "suspense",
-            "label": "Suspense Boundary",
-            "text": "Suspense",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "shell",
-            "label": "Static Shell",
-            "text": "static HTML shell",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "hole",
-            "label": "Dynamic Hole",
-            "text": "Dynamic Hole",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "route",
-            "to": "suspense",
-            "label": "Build Pass"
-          },
-          {
-            "from": "suspense",
-            "to": "shell",
-            "label": "Prerender Shell"
-          },
-          {
-            "from": "suspense",
-            "to": "hole",
-            "label": "Mark Hole"
-          }
+          { "id": "shell", "label": "Shell", "tappable": true },
+          { "id": "suspense", "label": "Suspense", "tappable": true },
+          { "id": "chunk", "label": "Chunk", "tappable": true },
+          { "id": "cls", "label": "CLS", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "route"
-            ],
-            "caption": "Next build executes server renderers to classify static and dynamic nodes."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "suspense"
-            ],
-            "caption": "Suspense boundaries detect dynamic functions during build time."
+            "caption": "Wrapping personalized panels in Suspense isolates dynamic holes cleanly.",
+            "values": {
+              "shell": { "text": "Static Shell" },
+              "suspense": { "text": "Dynamic Hole" },
+              "chunk": { "text": "S:0" },
+              "cls": { "text": "CLS = 0.000" }
+            },
+            "tones": { "shell": "data", "suspense": "ok", "chunk": "idle", "cls": "idle" },
+            "arrows": [["shell", "suspense"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "shell",
-              "hole"
-            ],
-            "caption": "The compiler emits a static shell with placeholders for dynamic holes."
+            "at": "say6",
+            "caption": "The browser receives the static layout and skeleton marker right away.",
+            "values": {
+              "shell": { "out": 1 },
+              "suspense": { "text": "B:0" },
+              "chunk": { "text": "S:0" },
+              "cls": { "text": "CLS = 0.000" }
+            },
+            "tones": { "shell": "ok", "suspense": "data", "chunk": "idle", "cls": "idle" },
+            "arrows": [["shell", "suspense"]]
+          },
+          {
+            "at": "say7",
+            "caption": "React streams the hidden resolved payload chunk once queries finish.",
+            "values": {
+              "shell": { "out": 1 },
+              "suspense": { "text": "B:0" },
+              "chunk": { "out": 2 },
+              "cls": { "text": "CLS = 0.000" }
+            },
+            "tones": { "shell": "ok", "suspense": "ok", "chunk": "ok", "cls": "idle" },
+            "arrows": [["suspense", "chunk"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Matching skeleton and card heights keeps layout shift strictly zero.",
+            "values": {
+              "shell": { "out": 1 },
+              "suspense": { "text": "B:0" },
+              "chunk": { "out": 2 },
+              "cls": { "out": 3 }
+            },
+            "tones": { "shell": "ok", "suspense": "ok", "chunk": "ok", "cls": "ok" },
+            "arrows": [["chunk", "cls"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Build-Time PPR Compilation Pipeline",
+        "title": "PPR Static Shell to $RC Swap Flow",
         "nodes": [
-          {
-            "id": "route",
-            "label": "Route Render",
-            "text": "next build",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "suspense",
-            "label": "Suspense Boundary",
-            "text": "Suspense",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "shell",
-            "label": "Static Shell",
-            "text": "static HTML shell",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "hole",
-            "label": "Dynamic Hole",
-            "text": "Dynamic Hole",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "route",
-            "to": "suspense",
-            "label": "Build Pass"
-          },
-          {
-            "from": "suspense",
-            "to": "shell",
-            "label": "Prerender Shell"
-          },
-          {
-            "from": "suspense",
-            "to": "hole",
-            "label": "Mark Hole"
-          }
+          { "id": "shell", "label": "Shell", "tappable": true },
+          { "id": "suspense", "label": "Suspense", "tappable": true },
+          { "id": "chunk", "label": "Chunk", "tappable": true },
+          { "id": "cls", "label": "CLS", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "route"
-            ],
-            "caption": "Next build executes server renderers to classify static and dynamic nodes."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "suspense"
-            ],
-            "caption": "Suspense boundaries detect dynamic functions during build time."
+            "caption": "Wrapping personalized panels in Suspense isolates dynamic holes cleanly.",
+            "values": {
+              "shell": "Static Shell",
+              "suspense": "Dynamic Hole",
+              "chunk": "S:0",
+              "cls": "CLS = 0.000"
+            },
+            "tones": { "shell": "data", "suspense": "ok", "chunk": "idle", "cls": "idle" },
+            "arrows": [["shell", "suspense"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "shell",
-              "hole"
-            ],
-            "caption": "The compiler emits a static shell with placeholders for dynamic holes."
+            "at": "say6",
+            "caption": "The browser receives the static layout and skeleton marker right away.",
+            "values": {
+              "shell": "Shell[0] -> <!--$?--><template id=\"B:0\"></template><div style=\"height:128px\">Loading Match...</div><!--/$-->",
+              "suspense": "B:0",
+              "chunk": "S:0",
+              "cls": "CLS = 0.000"
+            },
+            "tones": { "shell": "ok", "suspense": "data", "chunk": "idle", "cls": "idle" },
+            "arrows": [["shell", "suspense"]]
+          },
+          {
+            "at": "say7",
+            "caption": "React streams the hidden resolved payload chunk once queries finish.",
+            "values": {
+              "shell": "Shell[0] -> <!--$?--><template id=\"B:0\"></template><div style=\"height:128px\">Loading Match...</div><!--/$-->",
+              "suspense": "B:0",
+              "chunk": "Chunk[0] -> <div hidden id=\"S:0\"><span>94% Match</span></div><script>$RC(\"B:0\",\"S:0\")</script>",
+              "cls": "CLS = 0.000"
+            },
+            "tones": { "shell": "ok", "suspense": "ok", "chunk": "ok", "cls": "idle" },
+            "arrows": [["suspense", "chunk"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Matching skeleton and card heights keeps layout shift strictly zero.",
+            "values": {
+              "shell": "Shell[0] -> <!--$?--><template id=\"B:0\"></template><div style=\"height:128px\">Loading Match...</div><!--/$-->",
+              "suspense": "B:0",
+              "chunk": "Chunk[0] -> <div hidden id=\"S:0\"><span>94% Match</span></div><script>$RC(\"B:0\",\"S:0\")</script>",
+              "cls": "CLS Audit -> maxShiftPx=0 | clsZero=true"
+            },
+            "tones": { "shell": "ok", "suspense": "ok", "chunk": "ok", "cls": "ok" },
+            "arrows": [["chunk", "cls"]]
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "React Cache (cache()) & Request-Scoped Memoization Across Asynchronous Server Trees",
-      "codeHash": "56ed3a558233b6f174445acbb20b8812648dc5637788a615e03492ab85aad087",
+      "partTitle": "Request-Scoped Memoization with React.cache() & Isolation Boundaries",
+      "codeHash": "d1c5ae18c0ce23bfa34d68971f32d3441e49dfd2ce0646e9057c27b0c24a168c",
       "spec": {
-        "template": "flow",
-        "title": "Request-Scoped Memoization Pipeline",
-        "nodes": [
-          {
-            "id": "caller",
-            "label": "Component Consumers",
-            "text": "Server Component",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "cache",
-            "label": "React cache()",
-            "text": "React.cache()",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "db",
-            "label": "Database Origin",
-            "text": "Database",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "caller",
-            "to": "cache",
-            "label": "Fetch Request"
-          },
-          {
-            "from": "cache",
-            "to": "db",
-            "label": "Initial Query"
-          }
-        ],
+        "template": "compare",
+        "title": "Request-Scoped Cache Isolation",
+        "leftLabel": "Request One",
+        "rightLabel": "Request Two",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "caller"
-            ],
-            "caption": "Independent server components often require identical underlying data."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "caller",
-              "cache"
-            ],
-            "caption": "React cache provides request-scoped memoization for fetching functions."
+            "caption": "Module scope creates one shared memo table per server render.",
+            "left": {
+              "code": "const req1Get = bindGetCandidate(new Map());",
+              "result": { "text": "usr_maya" },
+              "tone": "data",
+              "checks": ["Module scope"]
+            },
+            "right": {
+              "code": "const req2Get = bindGetCandidate(new Map());",
+              "result": { "text": "Request 2" },
+              "tone": "idle",
+              "checks": ["Isolated map"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "cache"
-            ],
-            "caption": "React cache deduplicates identical queries within a single request."
+            "caption": "Primitive keys match via strict identity without reference misses.",
+            "left": {
+              "code": "Object.is(k, arg)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["2 cache hits"]
+            },
+            "right": {
+              "code": "new Map()",
+              "result": { "text": "Request 2" },
+              "tone": "idle",
+              "checks": ["Fresh scope"]
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Request isolation discards the memo table before the next user arrives.",
+            "left": {
+              "code": "req1Get('usr_maya')",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["queryNum=1"]
+            },
+            "right": {
+              "code": "req2Get('usr_maya')",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["Zero leakage"]
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Repeated calls reuse one query while a new request fetches fresh data.",
+            "left": {
+              "code": "c1, c2, c3 -> 1 DB hit",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Deduplicated"]
+            },
+            "right": {
+              "code": "c4 -> fresh DB hit",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["totalDbCalls=2"]
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Request-Scoped Memoization Pipeline",
-        "nodes": [
-          {
-            "id": "caller",
-            "label": "Component Consumers",
-            "text": "Server Component",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "cache",
-            "label": "React cache()",
-            "text": "React.cache()",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "db",
-            "label": "Database Origin",
-            "text": "Database",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "caller",
-            "to": "cache",
-            "label": "Fetch Request"
-          },
-          {
-            "from": "cache",
-            "to": "db",
-            "label": "Initial Query"
-          }
-        ],
+        "template": "compare",
+        "title": "Request-Scoped Cache Isolation",
+        "leftLabel": "Request One",
+        "rightLabel": "Request Two",
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "caller"
-            ],
-            "caption": "Independent server components often require identical underlying data."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "caller",
-              "cache"
-            ],
-            "caption": "React cache provides request-scoped memoization for fetching functions."
+            "caption": "Module scope creates one shared memo table per server render.",
+            "left": {
+              "code": "const req1Get = bindGetCandidate(new Map());",
+              "result": "usr_maya",
+              "tone": "data",
+              "checks": ["Module scope"]
+            },
+            "right": {
+              "code": "const req2Get = bindGetCandidate(new Map());",
+              "result": "Request 2",
+              "tone": "idle",
+              "checks": ["Isolated map"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "cache"
-            ],
-            "caption": "React cache deduplicates identical queries within a single request."
+            "caption": "Primitive keys match via strict identity without reference misses.",
+            "left": {
+              "code": "Object.is(k, arg)",
+              "result": "Req1 -> hits=false,true,true | queryNum=1",
+              "tone": "ok",
+              "checks": ["2 cache hits"]
+            },
+            "right": {
+              "code": "new Map()",
+              "result": "Request 2",
+              "tone": "idle",
+              "checks": ["Fresh scope"]
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Request isolation discards the memo table before the next user arrives.",
+            "left": {
+              "code": "req1Get('usr_maya')",
+              "result": "Req1 -> hits=false,true,true | queryNum=1",
+              "tone": "ok",
+              "checks": ["queryNum=1"]
+            },
+            "right": {
+              "code": "req2Get('usr_maya')",
+              "result": "Req2 -> hit=false | queryNum=2 | totalDbCalls=2",
+              "tone": "ok",
+              "checks": ["Zero leakage"]
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Repeated calls reuse one query while a new request fetches fresh data.",
+            "left": {
+              "code": "c1, c2, c3 -> 1 DB hit",
+              "result": "Req1 -> hits=false,true,true | queryNum=1",
+              "tone": "ok",
+              "checks": ["Deduplicated"]
+            },
+            "right": {
+              "code": "c4 -> fresh DB hit",
+              "result": "Req2 -> hit=false | queryNum=2 | totalDbCalls=2",
+              "tone": "ok",
+              "checks": ["totalDbCalls=2"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Next.js Unstable_cache & Incremental Tag Revalidation (revalidateTag) Mechanics",
-      "codeHash": "164f3f964f1e7907885537765d5dd280a456e362424679d878019438aef61bfe",
+      "partTitle": "Granular Tag Revalidation (revalidateTag) & Building filterCacheEntriesByTag()",
+      "codeHash": "67ff1d6c7fb729bbfe1df7a1c7b78a8c98089ee3db3e86e8afef582cc62cc015",
       "spec": {
-        "template": "states",
-        "title": "Cache Tag Revalidation Lifecycle",
-        "states": [
-          {
-            "id": "cached",
-            "label": "Persistent Cache",
-            "text": "unstable_cache",
-            "tone": "ok"
-          },
-          {
-            "id": "event",
-            "label": "Mutation Event",
-            "text": "revalidateTag",
-            "tone": "data"
-          },
-          {
-            "id": "fresh",
-            "label": "Revalidated Slice",
-            "text": "on-demand revalidation",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "cached",
-            "to": "event",
-            "label": "Price Update"
-          },
-          {
-            "from": "event",
-            "to": "fresh",
-            "label": "Purge Tag"
-          }
+        "template": "flow",
+        "title": "Surgical Tag Cache Purge Pipeline",
+        "nodes": [
+          { "id": "entries", "label": "entries", "tappable": true },
+          { "id": "tags", "label": "tags", "tappable": true },
+          { "id": "filter", "label": "filter", "tappable": true },
+          { "id": "store", "label": "store", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "cached"
-            ],
-            "caption": "Persistent caching stores data across multiple requests and users."
+            "at": "say2",
+            "caption": "Semantic tags mark related cache entries for surgical invalidation.",
+            "values": {
+              "entries": { "text": "catalog" },
+              "tags": { "text": "electronics" },
+              "filter": { "text": "filterCacheEntriesByTag" },
+              "store": { "text": "revalidateTag" }
+            },
+            "tones": { "entries": "data", "tags": "ok", "filter": "idle", "store": "idle" },
+            "arrows": [["entries", "tags"]]
           },
           {
-            "at": "say3",
-            "highlight": [
-              "event"
-            ],
-            "caption": "Cache tags enable on-demand invalidations for specific entity groups."
+            "at": "say6",
+            "caption": "Guarding untagged entries prevents crashes on missing tag arrays.",
+            "values": {
+              "entries": { "text": "p4" },
+              "tags": { "text": "Array.isArray(e.tags)" },
+              "filter": { "out": 1 },
+              "store": { "text": "revalidateTag" }
+            },
+            "tones": { "entries": "data", "tags": "ok", "filter": "data", "store": "idle" },
+            "arrows": [["tags", "filter"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "fresh"
-            ],
-            "caption": "Targeted tag revalidation purges affected items without clearing caches."
+            "at": "say7",
+            "caption": "Exact array lookup avoids accidental partial substring tag matches.",
+            "values": {
+              "entries": { "text": "catalog-v2" },
+              "tags": { "text": "e.tags.includes(targetTag)" },
+              "filter": { "out": 1 },
+              "store": { "text": "revalidateTag" }
+            },
+            "tones": { "entries": "idle", "tags": "ok", "filter": "ok", "store": "idle" },
+            "arrows": [["tags", "filter"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Purging a tag evicts matching entries while keeping unrelated keys warm.",
+            "values": {
+              "entries": { "text": "p1" },
+              "tags": { "text": "electronics" },
+              "filter": { "out": 1 },
+              "store": { "out": 2 }
+            },
+            "tones": { "entries": "idle", "tags": "ok", "filter": "ok", "store": "ok" },
+            "arrows": [["filter", "store"]]
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Cache Tag Revalidation Lifecycle",
-        "states": [
-          {
-            "id": "cached",
-            "label": "Persistent Cache",
-            "text": "unstable_cache",
-            "tone": "ok"
-          },
-          {
-            "id": "event",
-            "label": "Mutation Event",
-            "text": "revalidateTag",
-            "tone": "data"
-          },
-          {
-            "id": "fresh",
-            "label": "Revalidated Slice",
-            "text": "on-demand revalidation",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "cached",
-            "to": "event",
-            "label": "Price Update"
-          },
-          {
-            "from": "event",
-            "to": "fresh",
-            "label": "Purge Tag"
-          }
+        "template": "flow",
+        "title": "Surgical Tag Cache Purge Pipeline",
+        "nodes": [
+          { "id": "entries", "label": "entries", "tappable": true },
+          { "id": "tags", "label": "tags", "tappable": true },
+          { "id": "filter", "label": "filter", "tappable": true },
+          { "id": "store", "label": "store", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "cached"
-            ],
-            "caption": "Persistent caching stores data across multiple requests and users."
+            "at": "say2",
+            "caption": "Semantic tags mark related cache entries for surgical invalidation.",
+            "values": {
+              "entries": "catalog",
+              "tags": "electronics",
+              "filter": "filterCacheEntriesByTag",
+              "store": "revalidateTag"
+            },
+            "tones": { "entries": "data", "tags": "ok", "filter": "idle", "store": "idle" },
+            "arrows": [["entries", "tags"]]
           },
           {
-            "at": "say3",
-            "highlight": [
-              "event"
-            ],
-            "caption": "Cache tags enable on-demand invalidations for specific entity groups."
+            "at": "say6",
+            "caption": "Guarding untagged entries prevents crashes on missing tag arrays.",
+            "values": {
+              "entries": "p4",
+              "tags": "Array.isArray(e.tags)",
+              "filter": "Filter catalog -> [\"p1\",\"p2\"]",
+              "store": "revalidateTag"
+            },
+            "tones": { "entries": "data", "tags": "ok", "filter": "data", "store": "idle" },
+            "arrows": [["tags", "filter"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "fresh"
-            ],
-            "caption": "Targeted tag revalidation purges affected items without clearing caches."
+            "at": "say7",
+            "caption": "Exact array lookup avoids accidental partial substring tag matches.",
+            "values": {
+              "entries": "catalog-v2",
+              "tags": "e.tags.includes(targetTag)",
+              "filter": "Filter catalog -> [\"p1\",\"p2\"]",
+              "store": "revalidateTag"
+            },
+            "tones": { "entries": "idle", "tags": "ok", "filter": "ok", "store": "idle" },
+            "arrows": [["tags", "filter"]]
+          },
+          {
+            "at": "say11",
+            "caption": "Purging a tag evicts matching entries while keeping unrelated keys warm.",
+            "values": {
+              "entries": "p1",
+              "tags": "electronics",
+              "filter": "Filter catalog -> [\"p1\",\"p2\"]",
+              "store": "Purged -> [\"p1\"] | Remaining catalog -> [\"p2\"]"
+            },
+            "tones": { "entries": "idle", "tags": "ok", "filter": "ok", "store": "ok" },
+            "arrows": [["filter", "store"]]
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Production PPR Streaming Simulation & Benchmark: Sub-10ms TTFB with Zero Layout Shift",
-      "codeHash": "7a79d2989fe38369d5812500cf3a4f3883a28b34fa5a923c563630ad70add252",
+      "partTitle": "PPR Performance Budgeting & Building evaluatePprPerformance()",
+      "codeHash": "31c8e5dacb5bf31783f4e8180896e971ddac3f1373be09196009d07e566d6033",
       "spec": {
-        "template": "flow",
-        "title": "Production PPR Benchmark Pipeline",
-        "nodes": [
-          {
-            "id": "ttfb",
-            "label": "Shell TTFB",
-            "text": "Static Shell TTFB",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "stream",
-            "label": "Stream Duration",
-            "text": "Dynamic Hole Stream Duration",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "cls",
-            "label": "Zero CLS",
-            "text": "Cumulative Layout Shift (CLS)",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "result",
-            "label": "Audit Result",
-            "text": "GRADE A+ PRODUCTION READY",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "ttfb",
-            "to": "stream",
-            "label": "Static Flush"
-          },
-          {
-            "from": "stream",
-            "to": "cls",
-            "label": "Dynamic Holes"
-          },
-          {
-            "from": "cls",
-            "to": "result",
-            "label": "SLA Certified"
-          }
+        "template": "states",
+        "title": "PPR SLA Grading States",
+        "states": [
+          { "id": "optimal", "label": "Optimal A+" },
+          { "id": "split", "label": "Slow Hole" },
+          { "id": "needswork", "label": "Needs Work" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "ttfb"
-            ],
-            "caption": "The production benchmark verifies streaming hybrid rendering systems."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "ttfb",
-              "stream"
-            ],
-            "caption": "The test harness asserts non-negotiable performance criteria."
+            "at": "say3",
+            "caption": "Fast static shells immediately earn the top grade at the edge.",
+            "currentState": "optimal",
+            "transition": { "from": "optimal", "to": "optimal", "label": { "out": 1 } },
+            "tone": "ok"
           },
           {
             "at": "say4",
-            "highlight": [
-              "cls",
-              "result"
-            ],
-            "caption": "Zero layout shift ensures dynamic content resolves smoothly."
+            "caption": "Slow dynamic holes fail overall optimality despite fast initial bytes.",
+            "currentState": "split",
+            "transition": { "from": "optimal", "to": "split", "label": { "out": 3 } },
+            "tone": "data"
+          },
+          {
+            "at": "say6",
+            "caption": "Inclusive thresholds accept exact budget edges as fully optimal.",
+            "currentState": "optimal",
+            "transition": { "from": "split", "to": "optimal", "label": { "out": 2 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say7",
+            "caption": "Separating shell grade from stream optimality pinpoints regressions.",
+            "currentState": "needswork",
+            "transition": { "from": "split", "to": "needswork", "label": { "out": 4 } },
+            "tone": "error"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Production PPR Benchmark Pipeline",
-        "nodes": [
-          {
-            "id": "ttfb",
-            "label": "Shell TTFB",
-            "text": "Static Shell TTFB",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "stream",
-            "label": "Stream Duration",
-            "text": "Dynamic Hole Stream Duration",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "cls",
-            "label": "Zero CLS",
-            "text": "Cumulative Layout Shift (CLS)",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "result",
-            "label": "Audit Result",
-            "text": "GRADE A+ PRODUCTION READY",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "ttfb",
-            "to": "stream",
-            "label": "Static Flush"
-          },
-          {
-            "from": "stream",
-            "to": "cls",
-            "label": "Dynamic Holes"
-          },
-          {
-            "from": "cls",
-            "to": "result",
-            "label": "SLA Certified"
-          }
+        "template": "states",
+        "title": "PPR SLA Grading States",
+        "states": [
+          { "id": "optimal", "label": "Optimal A+" },
+          { "id": "split", "label": "Slow Hole" },
+          { "id": "needswork", "label": "Needs Work" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "ttfb"
-            ],
-            "caption": "The production benchmark verifies streaming hybrid rendering systems."
-          },
-          {
-            "at": "say2",
-            "highlight": [
-              "ttfb",
-              "stream"
-            ],
-            "caption": "The test harness asserts non-negotiable performance criteria."
+            "at": "say3",
+            "caption": "Fast static shells immediately earn the top grade at the edge.",
+            "currentState": "optimal",
+            "transition": { "from": "optimal", "to": "optimal", "label": "/jobs/react -> optimal=true | grade=A+" },
+            "tone": "ok"
           },
           {
             "at": "say4",
-            "highlight": [
-              "cls",
-              "result"
-            ],
-            "caption": "Zero layout shift ensures dynamic content resolves smoothly."
+            "caption": "Slow dynamic holes fail overall optimality despite fast initial bytes.",
+            "currentState": "split",
+            "transition": { "from": "optimal", "to": "split", "label": "/jobs/slow-hole -> optimal=false | grade=A+" },
+            "tone": "data"
+          },
+          {
+            "at": "say6",
+            "caption": "Inclusive thresholds accept exact budget edges as fully optimal.",
+            "currentState": "optimal",
+            "transition": { "from": "split", "to": "optimal", "label": "/jobs/boundary -> optimal=true | grade=A+" },
+            "tone": "ok"
+          },
+          {
+            "at": "say7",
+            "caption": "Separating shell grade from stream optimality pinpoints regressions.",
+            "currentState": "needswork",
+            "transition": { "from": "split", "to": "needswork", "label": "/jobs/no-suspense -> optimal=false | grade=NEEDS_WORK" },
+            "tone": "error"
           }
         ]
       }

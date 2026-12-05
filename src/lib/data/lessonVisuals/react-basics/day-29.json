@@ -2,1175 +2,596 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 29,
-  "promptSha": "manual-gate-v2-remediated",
-  "model": "manual-gate-v2",
   "entries": [
     {
-      "partTitle": "Relational Data Modeling: Entity Relations, Foreign Keys & B-Tree Indexing",
-      "codeHash": "703473d9e1c0f6a356044b59dab382f5800603aa695a7c59464942571b61c727",
+      "partIndex": 0,
+      "partTitle": "Organizing Data in Tables: Primary Keys, Foreign Keys & Indexes",
+      "codeHash": "64bb6e45f6d7ea80819b8f5cd0b416144ff111f9f98cb7c5432c8946d3c1fe45",
       "spec": {
         "template": "boxes",
-        "title": "Relational Schema and Composite Index Hierarchy",
+        "title": "Relational Tables: Primary Keys, Foreign Key Guards & User Index",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "users",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "jobs",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "indexes",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "buffer",
-            "tappable": false
-          }
+          { "id": "companies", "label": "companies", "tappable": true },
+          { "id": "db", "label": "db", "tappable": true },
+          { "id": "byUserIndex", "label": "byUserIndex", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Relational schema enforces foreign key integrity constraints.",
-            "values": {
-              "b1": {
-                "text": "users"
-              },
-              "b2": {
-                "text": "jobs"
-              },
-              "b3": {
-                "text": "indexes"
-              },
-              "b4": {
-                "text": "buffer"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Normalization eliminates data redundancy across related tables.",
-            "values": {
-              "b1": {
-                "text": "users"
-              },
-              "b2": {
-                "text": "jobs"
-              },
-              "b3": {
-                "text": "indexes"
-              },
-              "b4": {
-                "text": "buffer"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Composite indexes accelerate multi-column filter queries in RAM.",
+            "caption": "Assign every table row a unique Primary Key badge for reliable lookups.",
             "values": {
-              "b1": {
-                "text": "users"
-              },
-              "b2": {
-                "text": "jobs"
-              },
-              "b3": {
-                "text": "indexes"
-              },
-              "b4": {
-                "text": "buffer"
-              }
+              "companies": { "var": "companies", "line": 3 },
+              "db": { "var": "db", "line": 23 },
+              "byUserIndex": { "text": "u1" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "companies": "data", "db": "ok", "byUserIndex": "data" }
           },
           {
-            "at": "say4",
-            "caption": "Query profiling inspects buffer cache hits and scan paths.",
+            "at": "say5",
+            "caption": "Link each job row to one company record using a companyId Foreign Key.",
             "values": {
-              "b1": {
-                "text": "users"
-              },
-              "b2": {
-                "text": "jobs"
-              },
-              "b3": {
-                "text": "indexes"
-              },
-              "b4": {
-                "text": "buffer"
-              }
+              "companies": { "text": "c1" },
+              "db": { "out": 1 },
+              "byUserIndex": { "text": "j1" }
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "data"
+            "tones": { "companies": "ok", "db": "ok", "byUserIndex": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "PostgreSQL blocks orphan jobs pointing to a missing companyId record.",
+            "values": {
+              "companies": { "text": "c999" },
+              "db": { "out": 2 },
+              "byUserIndex": { "out": 3 }
             },
-            "arrows": []
+            "tones": { "companies": "error", "db": "error", "byUserIndex": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Query the byUser index map directly instead of scanning every job row.",
+            "values": {
+              "companies": { "out": 1 },
+              "db": { "out": 2 },
+              "byUserIndex": { "out": 3 }
+            },
+            "tones": { "companies": "ok", "db": "error", "byUserIndex": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Relational Schema and Composite Index Hierarchy",
+        "title": "Relational Tables: Primary Keys, Foreign Key Guards & User Index",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "users",
-            "tappable": false
-          },
-          {
-            "id": "b2",
-            "label": "jobs",
-            "tappable": false
-          },
-          {
-            "id": "b3",
-            "label": "indexes",
-            "tappable": false
-          },
-          {
-            "id": "b4",
-            "label": "buffer",
-            "tappable": false
-          }
+          { "id": "companies", "label": "companies", "tappable": true },
+          { "id": "db", "label": "db", "tappable": true },
+          { "id": "byUserIndex", "label": "byUserIndex", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Relational schema enforces foreign key integrity constraints.",
-            "values": {
-              "b1": {
-                "text": "users"
-              },
-              "b2": {
-                "text": "jobs"
-              },
-              "b3": {
-                "text": "indexes"
-              },
-              "b4": {
-                "text": "buffer"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Normalization eliminates data redundancy across related tables.",
-            "values": {
-              "b1": {
-                "text": "users"
-              },
-              "b2": {
-                "text": "jobs"
-              },
-              "b3": {
-                "text": "indexes"
-              },
-              "b4": {
-                "text": "buffer"
-              }
-            },
-            "tones": {
-              "b1": "idle",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Composite indexes accelerate multi-column filter queries in RAM.",
+            "caption": "Assign every table row a unique Primary Key badge for reliable lookups.",
             "values": {
-              "b1": {
-                "text": "users"
-              },
-              "b2": {
-                "text": "jobs"
-              },
-              "b3": {
-                "text": "indexes"
-              },
-              "b4": {
-                "text": "buffer"
-              }
+              "companies": "Map { 'c1' => { id: 'c1', name: 'Stripe' } }",
+              "db": "Relational store initialized with users & companies",
+              "byUserIndex": "Keyed by userId 'u1' (Maya)"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "ok",
-              "b4": "idle"
-            },
-            "arrows": []
+            "tones": { "companies": "data", "db": "ok", "byUserIndex": "data" }
           },
           {
-            "at": "say4",
-            "caption": "Query profiling inspects buffer cache hits and scan paths.",
+            "at": "say5",
+            "caption": "Link each job row to one company record using a companyId Foreign Key.",
             "values": {
-              "b1": {
-                "text": "users"
-              },
-              "b2": {
-                "text": "jobs"
-              },
-              "b3": {
-                "text": "indexes"
-              },
-              "b4": {
-                "text": "buffer"
-              }
+              "companies": "Primary Key 'c1' verified in companies table",
+              "db": "SAVED: React Engineer at Stripe",
+              "byUserIndex": "Indexed job 'j1' under user 'u1'"
             },
-            "tones": {
-              "b1": "idle",
-              "b2": "idle",
-              "b3": "idle",
-              "b4": "data"
+            "tones": { "companies": "ok", "db": "ok", "byUserIndex": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "PostgreSQL blocks orphan jobs pointing to a missing companyId record.",
+            "values": {
+              "companies": "'c999' does not exist in companies!",
+              "db": "REJECTED: unknown companyId c999",
+              "byUserIndex": "Maya indexed jobs -> 1 (clean!)"
             },
-            "arrows": []
+            "tones": { "companies": "error", "db": "error", "byUserIndex": "ok" }
+          },
+          {
+            "at": "say13",
+            "caption": "Query the byUser index map directly instead of scanning every job row.",
+            "values": {
+              "companies": "SAVED: React Engineer at Stripe",
+              "db": "REJECTED: unknown companyId c999",
+              "byUserIndex": "Maya indexed jobs -> 1"
+            },
+            "tones": { "companies": "ok", "db": "error", "byUserIndex": "ok" }
           }
         ]
       }
     },
     {
-      "partTitle": "ACID Transactions, Row Locking & PostgreSQL Isolation Levels",
-      "codeHash": "19776a2546c86032e6685db67f780a4692da3e7572b1e232786e6c199f0482ff",
+      "partIndex": 1,
+      "partTitle": "All-or-Nothing Saves: Database Transactions & Clean Rollbacks",
+      "codeHash": "6548d849498f6c1ba4efa0149e09358477db7873e787f6208570dfa56ecdf63b",
       "spec": {
         "template": "flow",
-        "title": "Transaction Boundary and Isolation Flow",
+        "title": "Atomic Job Offer Transaction: COMMIT vs Automatic ROLLBACK",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "transaction",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "locking",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "COMMITTED",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "ROLLED_BACK",
-            "tappable": false
-          }
+          { "id": "state", "label": "state", "tappable": true },
+          { "id": "acceptJobOffer", "label": "acceptJobOffer", "tappable": true },
+          { "id": "openSeats", "label": "openSeats", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Transaction boundary wraps multi-table operations atomically.",
-            "values": {
-              "n1": {
-                "text": "transaction"
-              },
-              "n2": {
-                "text": "locking"
-              },
-              "n3": {
-                "text": "COMMITTED"
-              },
-              "n4": {
-                "text": "ROLLED_BACK"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "PostgreSQL isolation levels prevent concurrent read anomalies.",
-            "values": {
-              "n1": {
-                "text": "transaction"
-              },
-              "n2": {
-                "text": "locking"
-              },
-              "n3": {
-                "text": "COMMITTED"
-              },
-              "n4": {
-                "text": "ROLLED_BACK"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Pessimistic row locking acquires exclusive record write locks.",
-            "values": {
-              "n1": {
-                "text": "transaction"
-              },
-              "n2": {
-                "text": "locking"
-              },
-              "n3": {
-                "text": "COMMITTED"
-              },
-              "n4": {
-                "text": "ROLLED_BACK"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Optimistic concurrency verifies version columns without locks.",
+            "caption": "Wrap related database writes inside one all-or-nothing transaction bundle.",
             "values": {
-              "n1": {
-                "text": "transaction"
-              },
-              "n2": {
-                "text": "locking"
-              },
-              "n3": {
-                "text": "COMMITTED"
-              },
-              "n4": {
-                "text": "ROLLED_BACK"
-              }
+              "state": { "var": "state", "line": 20 },
+              "acceptJobOffer": { "text": "OFFER" },
+              "openSeats": { "text": "1" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
+            "tones": { "state": "data", "acceptJobOffer": "data", "openSeats": "data" },
+            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Commit both the job offer stage and decremented openSeats together cleanly.",
+            "values": {
+              "state": { "text": "j1" },
+              "acceptJobOffer": { "out": 1 },
+              "openSeats": { "text": "0" }
             },
-            "arrows": []
+            "tones": { "state": "ok", "acceptJobOffer": "ok", "openSeats": "ok" },
+            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
+          },
+          {
+            "at": "say13",
+            "caption": "Roll back the job stage cleanly when no openSeats remain mid-transaction.",
+            "values": {
+              "state": { "text": "j2" },
+              "acceptJobOffer": { "out": 2 },
+              "openSeats": { "text": "0" }
+            },
+            "tones": { "state": "error", "acceptJobOffer": "error", "openSeats": "error" },
+            "arrows": [["openSeats", "acceptJobOffer"], ["acceptJobOffer", "state"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Confirm the failed transaction rolls back cleanly leaving INTERVIEWING.",
+            "values": {
+              "state": { "out": 1 },
+              "acceptJobOffer": { "out": 2 },
+              "openSeats": { "out": 3 }
+            },
+            "tones": { "state": "ok", "acceptJobOffer": "error", "openSeats": "ok" },
+            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Transaction Boundary and Isolation Flow",
+        "title": "Atomic Job Offer Transaction: COMMIT vs Automatic ROLLBACK",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "transaction",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "locking",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "COMMITTED",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "ROLLED_BACK",
-            "tappable": false
-          }
+          { "id": "state", "label": "state", "tappable": true },
+          { "id": "acceptJobOffer", "label": "acceptJobOffer", "tappable": true },
+          { "id": "openSeats", "label": "openSeats", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Transaction boundary wraps multi-table operations atomically.",
-            "values": {
-              "n1": {
-                "text": "transaction"
-              },
-              "n2": {
-                "text": "locking"
-              },
-              "n3": {
-                "text": "COMMITTED"
-              },
-              "n4": {
-                "text": "ROLLED_BACK"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "PostgreSQL isolation levels prevent concurrent read anomalies.",
-            "values": {
-              "n1": {
-                "text": "transaction"
-              },
-              "n2": {
-                "text": "locking"
-              },
-              "n3": {
-                "text": "COMMITTED"
-              },
-              "n4": {
-                "text": "ROLLED_BACK"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Pessimistic row locking acquires exclusive record write locks.",
-            "values": {
-              "n1": {
-                "text": "transaction"
-              },
-              "n2": {
-                "text": "locking"
-              },
-              "n3": {
-                "text": "COMMITTED"
-              },
-              "n4": {
-                "text": "ROLLED_BACK"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Optimistic concurrency verifies version columns without locks.",
+            "caption": "Wrap related database writes inside one all-or-nothing transaction bundle.",
             "values": {
-              "n1": {
-                "text": "transaction"
-              },
-              "n2": {
-                "text": "locking"
-              },
-              "n3": {
-                "text": "COMMITTED"
-              },
-              "n4": {
-                "text": "ROLLED_BACK"
-              }
+              "state": "j1 & j2 in INTERVIEWING; Stripe seats = 1",
+              "acceptJobOffer": "Snapshot before updating stage -> OFFER",
+              "openSeats": "1 seat available before first commit"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok",
-              "n4": "idle"
+            "tones": { "state": "data", "acceptJobOffer": "data", "openSeats": "data" },
+            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Commit both the job offer stage and decremented openSeats together cleanly.",
+            "values": {
+              "state": "j1 updated -> OFFER cleanly",
+              "acceptJobOffer": "COMMIT: j1 -> OFFER (seats left: 0)",
+              "openSeats": "Decremented atomically from 1 -> 0"
             },
-            "arrows": []
+            "tones": { "state": "ok", "acceptJobOffer": "ok", "openSeats": "ok" },
+            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
+          },
+          {
+            "at": "say13",
+            "caption": "Roll back the job stage cleanly when no openSeats remain mid-transaction.",
+            "values": {
+              "state": "j2 stage rewound back to INTERVIEWING",
+              "acceptJobOffer": "ROLLBACK: j2 stayed INTERVIEWING (No open seats left)",
+              "openSeats": "0 seats left — threw error before commit!"
+            },
+            "tones": { "state": "error", "acceptJobOffer": "error", "openSeats": "error" },
+            "arrows": [["openSeats", "acceptJobOffer"], ["acceptJobOffer", "state"]]
+          },
+          {
+            "at": "say14",
+            "caption": "Confirm the failed transaction rolls back cleanly leaving INTERVIEWING.",
+            "values": {
+              "state": "COMMIT: j1 -> OFFER (seats left: 0)",
+              "acceptJobOffer": "ROLLBACK: j2 stayed INTERVIEWING (No open seats left)",
+              "openSeats": "final j2 stage -> INTERVIEWING | seats -> 0"
+            },
+            "tones": { "state": "ok", "acceptJobOffer": "error", "openSeats": "ok" },
+            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
           }
         ]
       }
     },
     {
-      "partTitle": "ORM Abstractions: Prisma/Drizzle Type Safety & The N+1 Query Eliminator",
-      "codeHash": "d88713a5ae2b2eb0eb22bf4b5d671240b61dbcbd073b036b0feb9a40d036ec2a",
+      "partIndex": 2,
+      "partTitle": "Type-Safe ORMs & Fixing N+1 Queries with deduplicateBatchIds()",
+      "codeHash": "c004f758e079c7c7d677fc6b15088bd37f3b21b21b22269dece5f76e58cf1715",
       "spec": {
         "template": "compare",
-        "title": "Query Strategy Comparison",
-        "left": {
-          "id": "c1",
-          "label": "Prisma",
-          "tappable": false
-        },
-        "right": {
-          "id": "c2",
-          "label": "DataLoader",
-          "tappable": false
-        },
+        "title": "Slow N+1 Loop Queries vs Single Batched deduplicateBatchIds()",
+        "leftLabel": "N+1 Loop Queries",
+        "rightLabel": "Batched deduplicateBatchIds()",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Object relational mappers generate typed client definitions.",
-            "values": {
-              "c1": {
-                "text": "Prisma"
-              },
-              "c2": {
-                "text": "DataLoader"
-              }
-            },
-            "tones": {
-              "c1": "ok",
-              "c2": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Drizzle compiles directly to lightweight SQL on serverless edge.",
-            "values": {
-              "c1": {
-                "text": "Prisma"
-              },
-              "c2": {
-                "text": "DataLoader"
-              }
-            },
-            "tones": {
-              "c1": "data",
-              "c2": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Naive loops trigger separate database queries per item.",
-            "values": {
-              "c1": {
-                "text": "Prisma"
-              },
-              "c2": {
-                "text": "DataLoader"
-              }
-            },
-            "tones": {
-              "c1": "error",
-              "c2": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Batch loader combines foreign key requests into one query.",
-            "values": {
-              "c1": {
-                "text": "Prisma"
-              },
-              "c2": {
-                "text": "DataLoader"
-              }
+            "caption": "Firing one extra query inside a loop creates slow duplicate lookups.",
+            "left": {
+              "code": "for (const j of jobs) await findCompany(j.companyId);",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "c1": "idle",
-              "c2": "ok"
+            "right": {
+              "code": "Collect companyIds first before querying DB",
+              "result": { "var": "rawCompanyIds", "line": 5 },
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Collect unique sorted IDs with deduplicateBatchIds for one batched query.",
+            "left": {
+              "code": "Queries c1 and c2 twice separately",
+              "result": { "text": "c2" },
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "deduplicateBatchIds(['c2', 'c1', 'c2', 'c3', 'c1'])",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Return a brand-new alphabetically sorted array without mutating inputs.",
+            "left": {
+              "code": "Unsorted Set misses deterministic query cache",
+              "result": { "text": "Set" },
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "Array.from(new Set(ids)).sort()",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say14",
+            "caption": "Trace deduplicateBatchIds collapsing repeated IDs into one clean batch.",
+            "left": {
+              "code": "6 total round-trips for 5 jobs",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "1 jobs query + 1 WHERE id IN (...) batch",
+              "result": { "out": 3 },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Query Strategy Comparison",
-        "left": {
-          "id": "c1",
-          "label": "Prisma",
-          "tappable": false
-        },
-        "right": {
-          "id": "c2",
-          "label": "DataLoader",
-          "tappable": false
-        },
+        "title": "Slow N+1 Loop Queries vs Single Batched deduplicateBatchIds()",
+        "leftLabel": "N+1 Loop Queries",
+        "rightLabel": "Batched deduplicateBatchIds()",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Object relational mappers generate typed client definitions.",
-            "values": {
-              "c1": {
-                "text": "Prisma"
-              },
-              "c2": {
-                "text": "DataLoader"
-              }
-            },
-            "tones": {
-              "c1": "ok",
-              "c2": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "Drizzle compiles directly to lightweight SQL on serverless edge.",
-            "values": {
-              "c1": {
-                "text": "Prisma"
-              },
-              "c2": {
-                "text": "DataLoader"
-              }
-            },
-            "tones": {
-              "c1": "data",
-              "c2": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say3",
-            "caption": "Naive loops trigger separate database queries per item.",
-            "values": {
-              "c1": {
-                "text": "Prisma"
-              },
-              "c2": {
-                "text": "DataLoader"
-              }
-            },
-            "tones": {
-              "c1": "error",
-              "c2": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say4",
-            "caption": "Batch loader combines foreign key requests into one query.",
-            "values": {
-              "c1": {
-                "text": "Prisma"
-              },
-              "c2": {
-                "text": "DataLoader"
-              }
+            "caption": "Firing one extra query inside a loop creates slow duplicate lookups.",
+            "left": {
+              "code": "for (const j of jobs) await findCompany(j.companyId);",
+              "result": "N+1 queries avoided -> 6 reduced to 2",
+              "tone": "error",
+              "checks": []
             },
-            "tones": {
-              "c1": "idle",
-              "c2": "ok"
+            "right": {
+              "code": "Collect companyIds first before querying DB",
+              "result": "['c2', 'c1', 'c2', 'c3', 'c1'] ready to batch",
+              "tone": "data",
+              "checks": []
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Collect unique sorted IDs with deduplicateBatchIds for one batched query.",
+            "left": {
+              "code": "Queries c1 and c2 twice separately",
+              "result": "Wastes round-trips asking for repeated IDs",
+              "tone": "error",
+              "checks": []
             },
-            "arrows": []
+            "right": {
+              "code": "deduplicateBatchIds(['c2', 'c1', 'c2', 'c3', 'c1'])",
+              "result": "unique sorted batch -> c1, c2, c3",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Return a brand-new alphabetically sorted array without mutating inputs.",
+            "left": {
+              "code": "Unsorted Set misses deterministic query cache",
+              "result": "Order varies per request without .sort()",
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "Array.from(new Set(ids)).sort()",
+              "result": "unique sorted batch -> c1, c2, c3 (immutable!)",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say14",
+            "caption": "Trace deduplicateBatchIds collapsing repeated IDs into one clean batch.",
+            "left": {
+              "code": "6 total round-trips for 5 jobs",
+              "result": "N+1 queries avoided -> 6 reduced to 2",
+              "tone": "error",
+              "checks": []
+            },
+            "right": {
+              "code": "1 jobs query + 1 WHERE id IN (...) batch",
+              "result": "batched companies -> Stripe, Figma, Vercel",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
     },
     {
-      "partTitle": "Connection Pooling & Serverless Database Architecture: PgBouncer & Edge Proxies",
-      "codeHash": "1c8b6bdebf3c5f53cbc2738f93cecefae767c0ddcfcbd90ba6692dfc4363d13d",
+      "partIndex": 3,
+      "partTitle": "Sharing Database Connections Safely: Why Apps Use Connection Pools",
+      "codeHash": "ad62b70d0587b5fd3af2ecdf0ab35b8d8864d6d428bdbf380f17414caf9a8a1b",
       "spec": {
         "template": "flow",
-        "title": "Serverless Connection Pooling Pipeline",
+        "title": "Bounded Connection Pool: Acquire -> Query -> Release & Reuse",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "lambdas",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "PgBouncer",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "PostgreSQL",
-            "tappable": false
-          }
+          { "id": "pool", "label": "pool", "tappable": true },
+          { "id": "available", "label": "available", "tappable": true },
+          { "id": "inUse", "label": "inUse", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Serverless concurrency surges trigger connection exhaustion.",
-            "values": {
-              "n1": {
-                "text": "lambdas"
-              },
-              "n2": {
-                "text": "PgBouncer"
-              },
-              "n3": {
-                "text": "PostgreSQL"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "PgBouncer multiplexes thousands of lambdas into a small pool.",
-            "values": {
-              "n1": {
-                "text": "lambdas"
-              },
-              "n2": {
-                "text": "PgBouncer"
-              },
-              "n3": {
-                "text": "PostgreSQL"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Transaction pooling mode recycles database sockets upon commit.",
+            "caption": "Opening fresh connections per click quickly hits PostgreSQL client limits.",
             "values": {
-              "n1": {
-                "text": "lambdas"
-              },
-              "n2": {
-                "text": "PgBouncer"
-              },
-              "n3": {
-                "text": "PostgreSQL"
-              }
+              "pool": { "var": "pool", "line": 22 },
+              "available": { "text": "conn-1" },
+              "inUse": { "text": "0" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle"
-            },
-            "arrows": []
+            "tones": { "pool": "data", "available": "ok", "inUse": "idle" },
+            "arrows": [["pool", "available"]]
           },
           {
-            "at": "say4",
-            "caption": "Edge proxies route queries over secure websockets to storage.",
+            "at": "say7",
+            "caption": "Acquire an already-open warm connection from the pool without delay.",
             "values": {
-              "n1": {
-                "text": "lambdas"
-              },
-              "n2": {
-                "text": "PgBouncer"
-              },
-              "n3": {
-                "text": "PostgreSQL"
-              }
+              "pool": { "out": 1 },
+              "available": { "text": "0" },
+              "inUse": { "text": "conn-1" }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok"
+            "tones": { "pool": "ok", "available": "data", "inUse": "ok" },
+            "arrows": [["available", "inUse"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Release every borrowed connection back to the pool so others reuse it.",
+            "values": {
+              "pool": { "out": 3 },
+              "available": { "text": "conn-1" },
+              "inUse": { "out": 1 }
             },
-            "arrows": []
+            "tones": { "pool": "ok", "available": "ok", "inUse": "ok" },
+            "arrows": [["inUse", "available"], ["available", "pool"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Report pool busy safely when full instead of crashing PostgreSQL.",
+            "values": {
+              "pool": { "out": 2 },
+              "available": { "text": "0" },
+              "inUse": { "text": "2" }
+            },
+            "tones": { "pool": "error", "available": "idle", "inUse": "data" },
+            "arrows": [["pool", "inUse"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Serverless Connection Pooling Pipeline",
+        "title": "Bounded Connection Pool: Acquire -> Query -> Release & Reuse",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "lambdas",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "PgBouncer",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "PostgreSQL",
-            "tappable": false
-          }
+          { "id": "pool", "label": "pool", "tappable": true },
+          { "id": "available", "label": "available", "tappable": true },
+          { "id": "inUse", "label": "inUse", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Serverless concurrency surges trigger connection exhaustion.",
-            "values": {
-              "n1": {
-                "text": "lambdas"
-              },
-              "n2": {
-                "text": "PgBouncer"
-              },
-              "n3": {
-                "text": "PostgreSQL"
-              }
-            },
-            "tones": {
-              "n1": "error",
-              "n2": "idle",
-              "n3": "idle"
-            },
-            "arrows": []
-          },
-          {
-            "at": "say2",
-            "caption": "PgBouncer multiplexes thousands of lambdas into a small pool.",
-            "values": {
-              "n1": {
-                "text": "lambdas"
-              },
-              "n2": {
-                "text": "PgBouncer"
-              },
-              "n3": {
-                "text": "PostgreSQL"
-              }
-            },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle"
-            },
-            "arrows": []
-          },
-          {
             "at": "say3",
-            "caption": "Transaction pooling mode recycles database sockets upon commit.",
+            "caption": "Opening fresh connections per click quickly hits PostgreSQL client limits.",
             "values": {
-              "n1": {
-                "text": "lambdas"
-              },
-              "n2": {
-                "text": "PgBouncer"
-              },
-              "n3": {
-                "text": "PostgreSQL"
-              }
+              "pool": "Bounded pool created with maxSize = 2",
+              "available": "['conn-1', 'conn-2'] warm and ready",
+              "inUse": "Set {} (0 checked out)"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "data",
-              "n3": "idle"
-            },
-            "arrows": []
+            "tones": { "pool": "data", "available": "ok", "inUse": "idle" },
+            "arrows": [["pool", "available"]]
           },
           {
-            "at": "say4",
-            "caption": "Edge proxies route queries over secure websockets to storage.",
+            "at": "say7",
+            "caption": "Acquire an already-open warm connection from the pool without delay.",
             "values": {
-              "n1": {
-                "text": "lambdas"
-              },
-              "n2": {
-                "text": "PgBouncer"
-              },
-              "n3": {
-                "text": "PostgreSQL"
-              }
+              "pool": "req1 & req2 -> conn-1, conn-2 (inUse=2, available=0)",
+              "available": "0 idle left in queue",
+              "inUse": "Both warm connections serving fast queries"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "ok"
+            "tones": { "pool": "ok", "available": "data", "inUse": "ok" },
+            "arrows": [["available", "inUse"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Release every borrowed connection back to the pool so others reuse it.",
+            "values": {
+              "pool": "req3 after release -> conn-1 (inUse=2, available=0)",
+              "available": "conn-1 returned in finally and reused!",
+              "inUse": "3 requests served using only 2 connections"
             },
-            "arrows": []
+            "tones": { "pool": "ok", "available": "ok", "inUse": "ok" },
+            "arrows": [["inUse", "available"], ["available", "pool"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Report pool busy safely when full instead of crashing PostgreSQL.",
+            "values": {
+              "pool": "req3 while full -> POOL_BUSY",
+              "available": "0 free slots — polite wait instead of DB crash!",
+              "inUse": "2/2 max connections protected"
+            },
+            "tones": { "pool": "error", "available": "idle", "inUse": "data" },
+            "arrows": [["pool", "inUse"]]
           }
         ]
       }
     },
     {
-      "partTitle": "Next.js API Route Handlers: Zod Schema Validation & HTTP Error Envelopes",
-      "codeHash": "c30e33d54c56bc4ee82514cd40c0d061250a847503e592b5e5efb667a5c24878",
+      "partIndex": 4,
+      "partTitle": "Safe API Route Handlers & Building validateJobPayload()",
+      "codeHash": "70312911bc775715c4843f6c296d399d45441f39e5ebac3071e3819ed45efeb0",
       "spec": {
-        "template": "flow",
-        "title": "Next Route Handler Security Perimeter",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "request",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "safeParse",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "handler",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "envelope",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "API Route Front-Door Validator: validateJobPayload(payload)",
+        "boxes": [
+          { "id": "payload", "label": "payload", "tappable": true },
+          { "id": "errors", "label": "errors", "tappable": true },
+          { "id": "validateJobPayload", "label": "validateJobPayload", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Route perimeter authenticates caller identity and permissions.",
+            "at": "say6",
+            "caption": "Guard missing or null payloads safely so validation never throws errors.",
             "values": {
-              "n1": {
-                "text": "request"
-              },
-              "n2": {
-                "text": "safeParse"
-              },
-              "n3": {
-                "text": "handler"
-              },
-              "n4": {
-                "text": "envelope"
-              }
+              "payload": { "text": "null" },
+              "errors": { "text": "3" },
+              "validateJobPayload": { "out": 4 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "payload": "error", "errors": "error", "validateJobPayload": "error" }
           },
           {
-            "at": "say2",
-            "caption": "Zod safe parse protects database from malformed input payloads.",
+            "at": "say7",
+            "caption": "Trim whitespace from title so blank spaces cannot pass the length check.",
             "values": {
-              "n1": {
-                "text": "request"
-              },
-              "n2": {
-                "text": "safeParse"
-              },
-              "n3": {
-                "text": "handler"
-              },
-              "n4": {
-                "text": "envelope"
-              }
+              "payload": { "var": "ws", "line": 18 },
+              "errors": { "text": "1" },
+              "validateJobPayload": { "out": 3 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "payload": "error", "errors": "error", "validateJobPayload": "error" }
           },
           {
-            "at": "say3",
-            "caption": "Sanitized error envelope hides internal database stack traces.",
+            "at": "say9",
+            "caption": "Accept only the four uppercase stages and reject lowercase or unknown ones.",
             "values": {
-              "n1": {
-                "text": "request"
-              },
-              "n2": {
-                "text": "safeParse"
-              },
-              "n3": {
-                "text": "handler"
-              },
-              "n4": {
-                "text": "envelope"
-              }
+              "payload": { "var": "edge", "line": 17 },
+              "errors": { "text": "0" },
+              "validateJobPayload": { "out": 2 }
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
+            "tones": { "payload": "ok", "errors": "ok", "validateJobPayload": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Edge rate limiter rejects excessive traffic bursts with status.",
+            "at": "say11",
+            "caption": "Trace valid offers, boundary lengths, blank titles, and invalid payloads.",
             "values": {
-              "n1": {
-                "text": "request"
-              },
-              "n2": {
-                "text": "safeParse"
-              },
-              "n3": {
-                "text": "handler"
-              },
-              "n4": {
-                "text": "envelope"
-              }
+              "payload": { "out": 1 },
+              "errors": { "out": 3 },
+              "validateJobPayload": { "out": 4 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "payload": "ok", "errors": "error", "validateJobPayload": "error" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Next Route Handler Security Perimeter",
-        "nodes": [
-          {
-            "id": "n1",
-            "label": "request",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "safeParse",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "handler",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "envelope",
-            "tappable": false
-          }
+        "template": "boxes",
+        "title": "API Route Front-Door Validator: validateJobPayload(payload)",
+        "boxes": [
+          { "id": "payload", "label": "payload", "tappable": true },
+          { "id": "errors", "label": "errors", "tappable": true },
+          { "id": "validateJobPayload", "label": "validateJobPayload", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Route perimeter authenticates caller identity and permissions.",
+            "at": "say6",
+            "caption": "Guard missing or null payloads safely so validation never throws errors.",
             "values": {
-              "n1": {
-                "text": "request"
-              },
-              "n2": {
-                "text": "safeParse"
-              },
-              "n3": {
-                "text": "handler"
-              },
-              "n4": {
-                "text": "envelope"
-              }
+              "payload": "null / missing fields guarded with !payload",
+              "errors": "Collects all 3 field errors without crashing",
+              "validateJobPayload": "all invalid -> valid=false, errors=3"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "payload": "error", "errors": "error", "validateJobPayload": "error" }
           },
           {
-            "at": "say2",
-            "caption": "Zod safe parse protects database from malformed input payloads.",
+            "at": "say7",
+            "caption": "Trim whitespace from title so blank spaces cannot pass the length check.",
             "values": {
-              "n1": {
-                "text": "request"
-              },
-              "n2": {
-                "text": "safeParse"
-              },
-              "n3": {
-                "text": "handler"
-              },
-              "n4": {
-                "text": "envelope"
-              }
+              "payload": "{ title: '   ', company: 'Stripe', stage: 'INTERVIEWING' }",
+              "errors": "1 error: trimmed title length is 0 (< 3)",
+              "validateJobPayload": "blank title -> valid=false, errors=1"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "payload": "error", "errors": "error", "validateJobPayload": "error" }
           },
           {
-            "at": "say3",
-            "caption": "Sanitized error envelope hides internal database stack traces.",
+            "at": "say9",
+            "caption": "Accept only the four uppercase stages and reject lowercase or unknown ones.",
             "values": {
-              "n1": {
-                "text": "request"
-              },
-              "n2": {
-                "text": "safeParse"
-              },
-              "n3": {
-                "text": "handler"
-              },
-              "n4": {
-                "text": "envelope"
-              }
+              "payload": "{ title: 'SRE', company: 'AI', stage: 'APPLIED' }",
+              "errors": "0 errors — exact boundary lengths & stage pass!",
+              "validateJobPayload": "boundary ok -> valid=true, errors=0"
             },
-            "tones": {
-              "n1": "idle",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "ok"
-            },
-            "arrows": []
+            "tones": { "payload": "ok", "errors": "ok", "validateJobPayload": "ok" }
           },
           {
-            "at": "say4",
-            "caption": "Edge rate limiter rejects excessive traffic bursts with status.",
+            "at": "say11",
+            "caption": "Trace valid offers, boundary lengths, blank titles, and invalid payloads.",
             "values": {
-              "n1": {
-                "text": "request"
-              },
-              "n2": {
-                "text": "safeParse"
-              },
-              "n3": {
-                "text": "handler"
-              },
-              "n4": {
-                "text": "envelope"
-              }
+              "payload": "valid offer -> valid=true, errors=0",
+              "errors": "blank title -> valid=false, errors=1",
+              "validateJobPayload": "all invalid -> valid=false, errors=3"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": []
+            "tones": { "payload": "ok", "errors": "error", "validateJobPayload": "error" }
           }
         ]
       }

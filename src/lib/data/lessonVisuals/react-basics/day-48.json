@@ -1,633 +1,605 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 48,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "The Monolith-to-Micro-Frontend Paradigm: Independent Deployment Lifecycles, Team Ownership & Distributed Builds",
-      "codeHash": "751dabf3e6d550c941ad632feab93f228eb3382a3c2c5ac94d49902bf2b59125",
+      "partTitle": "Why Micro-Frontends Exist & Measuring Independent Payload Savings",
+      "codeHash": "2a00ca6a1ac965e3dcabaf81c7b06a2751de6eb4afb3dd3b307cde266fbe31b0",
       "spec": {
         "template": "compare",
-        "title": "Bundle Bloat vs Module Federation",
-        "left": {
-          "title": "Naive Micro-Frontend",
-          "subtitle": "Bundle Duplication",
-          "items": [
-            {
-              "label": "Duplicate React",
-              "text": "duplication",
-              "tone": "error"
-            },
-            {
-              "label": "Massive Payloads",
-              "text": "bloat",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Module Federation",
-          "subtitle": "Shared Runtime",
-          "items": [
-            {
-              "label": "Single React",
-              "text": "Module Federation",
-              "tone": "ok"
-            },
-            {
-              "label": "Dynamic Remotes",
-              "text": "remotes",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Frontend Monolith vs Federated Shell",
+        "leftLabel": "Monolith Bundle",
+        "rightLabel": "Federated Split",
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Monolithic architectures create deployment gridlock across squad teams."
+            "at": "say1",
+            "caption": "Monolith forces every squad into one giant release queue and bundle.",
+            "left": {
+              "code": "All 4 squads in one build",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": ["1140KB upfront download"]
+            },
+            "right": {
+              "code": "Host + Shared + Active Remote",
+              "result": { "text": "459 KB" },
+              "tone": "ok",
+              "checks": ["Independent squad deploys"]
+            }
+          },
+          {
+            "at": "say4",
+            "caption": "Monolith initial download ships billing and studio before anyone clicks.",
+            "left": {
+              "code": "240 + 135 + 84 + 310 + 371",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": ["Loads unused verticals"]
+            },
+            "right": {
+              "code": "Defer Billing & Studio tabs",
+              "result": { "text": "459 KB" },
+              "tone": "ok",
+              "checks": ["Loads active route only"]
+            }
           },
           {
             "at": "say5",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Naive micro-frontends suffer brutal runtime bundle payload duplication."
+            "caption": "Federated initial download keeps shell, shared runtime, and jobs lean.",
+            "left": {
+              "code": "Full monolith parse cost",
+              "result": { "out": 1 },
+              "tone": "error",
+              "checks": ["Slow initial landing"]
+            },
+            "right": {
+              "code": "auditMicroFrontendSplit(...)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["Saves 681KB upfront"]
+            }
           },
           {
             "at": "say6",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Module Federation shares vendor libraries dynamically in the browser."
+            "caption": "Exact initial savings deliver steep network byte reduction on landing.",
+            "left": {
+              "code": "Single release train",
+              "result": { "text": "1,140 KB" },
+              "tone": "error",
+              "checks": ["Coupled deployments"]
+            },
+            "right": {
+              "code": "Deferred remote chunks",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["59.7% fewer initial bytes"]
+            }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Bundle Bloat vs Module Federation",
-        "left": {
-          "title": "Naive Micro-Frontend",
-          "subtitle": "Bundle Duplication",
-          "items": [
-            {
-              "label": "Duplicate React",
-              "text": "duplication",
-              "tone": "error"
-            },
-            {
-              "label": "Massive Payloads",
-              "text": "bloat",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Module Federation",
-          "subtitle": "Shared Runtime",
-          "items": [
-            {
-              "label": "Single React",
-              "text": "Module Federation",
-              "tone": "ok"
-            },
-            {
-              "label": "Dynamic Remotes",
-              "text": "remotes",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Frontend Monolith vs Federated Shell",
+        "leftLabel": "Monolith Bundle",
+        "rightLabel": "Federated Split",
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Monolithic architectures create deployment gridlock across squad teams."
+            "at": "say1",
+            "caption": "Monolith forces every squad into one giant release queue and bundle.",
+            "left": {
+              "code": "All 4 squads in one build",
+              "result": "Monolith=1140KB | FederatedInitial=459KB",
+              "tone": "error",
+              "checks": ["1140KB upfront download"]
+            },
+            "right": {
+              "code": "Host + Shared + Active Remote",
+              "result": "459 KB active initial payload",
+              "tone": "ok",
+              "checks": ["Independent squad deploys"]
+            }
+          },
+          {
+            "at": "say4",
+            "caption": "Monolith initial download ships billing and studio before anyone clicks.",
+            "left": {
+              "code": "240 + 135 + 84 + 310 + 371",
+              "result": "Monolith=1140KB | FederatedInitial=459KB",
+              "tone": "error",
+              "checks": ["Loads unused verticals"]
+            },
+            "right": {
+              "code": "Defer Billing & Studio tabs",
+              "result": "459 KB (681 KB deferred)",
+              "tone": "ok",
+              "checks": ["Loads active route only"]
+            }
           },
           {
             "at": "say5",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Naive micro-frontends suffer brutal runtime bundle payload duplication."
+            "caption": "Federated initial download keeps shell, shared runtime, and jobs lean.",
+            "left": {
+              "code": "Full monolith parse cost",
+              "result": "Monolith=1140KB | FederatedInitial=459KB",
+              "tone": "error",
+              "checks": ["Slow initial landing"]
+            },
+            "right": {
+              "code": "auditMicroFrontendSplit(...)",
+              "result": "Saved=681KB | Reduction=59.7%",
+              "tone": "ok",
+              "checks": ["Saves 681KB upfront"]
+            }
           },
           {
             "at": "say6",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Module Federation shares vendor libraries dynamically in the browser."
+            "caption": "Exact initial savings deliver steep network byte reduction on landing.",
+            "left": {
+              "code": "Single release train",
+              "result": "1,140 KB monolith every deploy",
+              "tone": "error",
+              "checks": ["Coupled deployments"]
+            },
+            "right": {
+              "code": "Deferred remote chunks",
+              "result": "Saved=681KB | Reduction=59.7%",
+              "tone": "ok",
+              "checks": ["59.7% fewer initial bytes"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Module Federation Under the Hood: Container Hosts, Remotes, Shared Dependency Manifests & Chunk Resolution",
-      "codeHash": "070d552f3c9085d8e88963458a4d77ca17eaf2b1edbe36d3af784cb92c25d3b9",
+      "partTitle": "Webpack 5, Rspack & MF 2.0 Runtime Containers: init(sharedScope) & get(module)",
+      "codeHash": "0d7248bbbd33493bdaac1f39746ee00f538a8f044993d43837d7f7c50d901e2d",
       "spec": {
-        "template": "boxes",
-        "title": "Module Federation Architecture",
-        "boxes": [
-          {
-            "id": "b1",
-            "title": "Host Shell",
-            "desc": "host",
-            "tone": "idle"
-          },
-          {
-            "id": "b2",
-            "title": "Remote Manifest",
-            "desc": "remoteEntry",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Shared Scope",
-            "desc": "sharedScope",
-            "tone": "ok"
-          },
-          {
-            "id": "b4",
-            "title": "Container Init",
-            "desc": "init",
-            "tone": "ok"
-          }
+        "template": "flow",
+        "title": "Runtime Container Handshake",
+        "nodes": [
+          { "id": "entry", "label": "navRemote", "tappable": true },
+          { "id": "init", "label": "init", "tappable": true },
+          { "id": "scope", "label": "boundScope", "tappable": true },
+          { "id": "get", "label": "get", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "Remote containers expose tiny manifests detailing modules and versions."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "b3"
-            ],
-            "caption": "Hosts initialize shared scopes to broker dependencies across remotes."
+            "caption": "Container entry exposes named init and get hooks without global collisions.",
+            "values": {
+              "entry": { "text": "remoteEntry.js" },
+              "init": { "text": "sharedScope" },
+              "scope": { "text": "localReact" },
+              "get": { "out": 1 }
+            },
+            "tones": { "entry": "data", "init": "idle", "scope": "error", "get": "error" },
+            "arrows": [["entry", "init"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "b2",
-              "b4"
-            ],
-            "caption": "The runtime downloads remote chunks on demand and executes components."
+            "caption": "Host injects its shared scope registry before requesting remote components.",
+            "values": {
+              "entry": { "text": "navRemote" },
+              "init": { "text": "hostReact" },
+              "scope": { "text": "host-react-18.3.1" },
+              "get": { "text": "./Header" }
+            },
+            "tones": { "entry": "ok", "init": "data", "scope": "data", "get": "idle" },
+            "arrows": [["init", "scope"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Remote reads bound shared scope so exposed module reuses host React.",
+            "values": {
+              "entry": { "text": "navRemote" },
+              "init": { "text": "boundScope" },
+              "scope": { "text": "host-react-18.3.1" },
+              "get": { "out": 2 }
+            },
+            "tones": { "entry": "ok", "init": "ok", "scope": "ok", "get": "ok" },
+            "arrows": [["scope", "get"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Initialized container switches cleanly from fallback to reused host React.",
+            "values": {
+              "entry": { "text": "navRemote" },
+              "init": { "text": "init(sharedScope)" },
+              "scope": { "text": "reusedHost" },
+              "get": { "out": 2 }
+            },
+            "tones": { "entry": "ok", "init": "ok", "scope": "ok", "get": "ok" },
+            "arrows": [["entry", "init"], ["init", "scope"], ["scope", "get"]]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Module Federation Architecture",
-        "boxes": [
-          {
-            "id": "b1",
-            "title": "Host Shell",
-            "desc": "host",
-            "tone": "idle"
-          },
-          {
-            "id": "b2",
-            "title": "Remote Manifest",
-            "desc": "remoteEntry",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Shared Scope",
-            "desc": "sharedScope",
-            "tone": "ok"
-          },
-          {
-            "id": "b4",
-            "title": "Container Init",
-            "desc": "init",
-            "tone": "ok"
-          }
+        "template": "flow",
+        "title": "Runtime Container Handshake",
+        "nodes": [
+          { "id": "entry", "label": "navRemote", "tappable": true },
+          { "id": "init", "label": "init", "tappable": true },
+          { "id": "scope", "label": "boundScope", "tappable": true },
+          { "id": "get", "label": "get", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "Remote containers expose tiny manifests detailing modules and versions."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "b3"
-            ],
-            "caption": "Hosts initialize shared scopes to broker dependencies across remotes."
+            "caption": "Container entry exposes named init and get hooks without global collisions.",
+            "values": {
+              "entry": "window.navRemote / ESM",
+              "init": "Not called yet",
+              "scope": "boundScope = null",
+              "get": "Before init -> reactId=remote-fallback-18.2.0, reusedHost=false"
+            },
+            "tones": { "entry": "data", "init": "idle", "scope": "error", "get": "error" },
+            "arrows": [["entry", "init"]]
           },
           {
             "at": "say4",
-            "highlight": [
-              "b2",
-              "b4"
-            ],
-            "caption": "The runtime downloads remote chunks on demand and executes components."
+            "caption": "Host injects its shared scope registry before requesting remote components.",
+            "values": {
+              "entry": "navRemote ready",
+              "init": "init({ react: hostReact })",
+              "scope": "Bound to host-react-18.3.1",
+              "get": "Preparing ./Header"
+            },
+            "tones": { "entry": "ok", "init": "data", "scope": "data", "get": "idle" },
+            "arrows": [["init", "scope"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Remote reads bound shared scope so exposed module reuses host React.",
+            "values": {
+              "entry": "navRemote",
+              "init": "Shared scope injected",
+              "scope": "host-react-18.3.1",
+              "get": "After init -> reactId=host-react-18.3.1, reusedHost=true"
+            },
+            "tones": { "entry": "ok", "init": "ok", "scope": "ok", "get": "ok" },
+            "arrows": [["scope", "get"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Initialized container switches cleanly from fallback to reused host React.",
+            "values": {
+              "entry": "navRemote",
+              "init": "init(sharedScope) done",
+              "scope": "reusedHost=true",
+              "get": "After init -> reactId=host-react-18.3.1, reusedHost=true"
+            },
+            "tones": { "entry": "ok", "init": "ok", "scope": "ok", "get": "ok" },
+            "arrows": [["entry", "init"], ["init", "scope"], ["scope", "get"]]
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Singleton Negotiation & Version Mismatch Traps: Semantic Versioning Ranges (requiredVersion) and Eager Fallbacks",
-      "codeHash": "c72e1726a96d47b330c8cfbf0fc572253a5719a91a64ffcd64b0ec43d3796e4c",
+      "partTitle": "Shared Singletons, strictVersion, Eager Bootstrap & Building resolveSharedSingleton()",
+      "codeHash": "994ad7246200263a64cc1ab4b4f274021412fcf80b538d36260d55bf0aad837b",
       "spec": {
-        "template": "states",
-        "title": "Singleton Version Negotiation",
-        "states": [
-          {
-            "id": "s1",
-            "title": "Required Version",
-            "desc": "requiredVersion",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Singleton Rule",
-            "desc": "singleton",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Dispatcher Null",
-            "desc": "ReactCurrentDispatcher",
-            "tone": "error"
-          },
-          {
-            "id": "s4",
-            "title": "Negotiated Instance",
-            "desc": "version",
-            "tone": "ok"
-          }
+        "template": "boxes",
+        "title": "Shared React Singleton Negotiator",
+        "boxes": [
+          { "id": "v1", "label": "v1", "tappable": true },
+          { "id": "v2", "label": "v2", "tappable": true },
+          { "id": "chosen", "label": "chosen", "tappable": true },
+          { "id": "strict", "label": "strictVersion", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "s2",
-              "s3"
-            ],
-            "caption": "Multiple React instances corrupt hooks dispatchers, triggering crashes."
+            "at": "say3",
+            "caption": "Strict version throws a runtime error when negotiated singleton misses range.",
+            "values": {
+              "v1": { "text": "18.2.0" },
+              "v2": { "text": "18.1.0" },
+              "chosen": { "text": "18.2.0" },
+              "strict": { "out": 5 }
+            },
+            "tones": { "v1": "data", "v2": "data", "chosen": "data", "strict": "error" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "s1",
-              "s2"
-            ],
-            "caption": "Configuring singleton rules forces host and remotes to share runtimes."
+            "caption": "Async bootstrap lets containers negotiate singletons before eager execution.",
+            "values": {
+              "v1": { "text": "18.3.1" },
+              "v2": { "text": "18.2.0" },
+              "chosen": { "out": 1 },
+              "strict": { "text": "import('./bootstrap')" }
+            },
+            "tones": { "v1": "ok", "v2": "data", "chosen": "ok", "strict": "ok" }
           },
           {
-            "at": "say5",
-            "highlight": [
-              "s1",
-              "s4"
-            ],
-            "caption": "Semantic version validation emits warnings when ranges fail to match."
+            "at": "say10",
+            "caption": "Singleton negotiator picks higher version regardless of argument order.",
+            "values": {
+              "v1": { "text": "18.1.0" },
+              "v2": { "text": "18.2.0" },
+              "chosen": { "out": 2 },
+              "strict": { "text": "singleton: true" }
+            },
+            "tones": { "v1": "data", "v2": "ok", "chosen": "ok", "strict": "ok" }
+          },
+          {
+            "at": "say16",
+            "caption": "Major and patch negotiations select the highest compatible singleton cleanly.",
+            "values": {
+              "v1": { "text": "19.0.0" },
+              "v2": { "text": "18.9.9" },
+              "chosen": { "out": 3 },
+              "strict": { "out": 4 }
+            },
+            "tones": { "v1": "ok", "v2": "data", "chosen": "ok", "strict": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Singleton Version Negotiation",
-        "states": [
-          {
-            "id": "s1",
-            "title": "Required Version",
-            "desc": "requiredVersion",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Singleton Rule",
-            "desc": "singleton",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Dispatcher Null",
-            "desc": "ReactCurrentDispatcher",
-            "tone": "error"
-          },
-          {
-            "id": "s4",
-            "title": "Negotiated Instance",
-            "desc": "version",
-            "tone": "ok"
-          }
+        "template": "boxes",
+        "title": "Shared React Singleton Negotiator",
+        "boxes": [
+          { "id": "v1", "label": "v1", "tappable": true },
+          { "id": "v2", "label": "v2", "tappable": true },
+          { "id": "chosen", "label": "chosen", "tappable": true },
+          { "id": "strict", "label": "strictVersion", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "s2",
-              "s3"
-            ],
-            "caption": "Multiple React instances corrupt hooks dispatchers, triggering crashes."
+            "at": "say3",
+            "caption": "Strict version throws a runtime error when negotiated singleton misses range.",
+            "values": {
+              "v1": "'18.2.0'",
+              "v2": "'18.1.0'",
+              "chosen": "'18.2.0' vs ^18.3.0",
+              "strict": "strictVersion check (chosen=18.2.0 vs ^18.3.0) -> THROWS Unsatisfied version Error"
+            },
+            "tones": { "v1": "data", "v2": "data", "chosen": "data", "strict": "error" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "s1",
-              "s2"
-            ],
-            "caption": "Configuring singleton rules forces host and remotes to share runtimes."
+            "caption": "Async bootstrap lets containers negotiate singletons before eager execution.",
+            "values": {
+              "v1": "'18.3.1'",
+              "v2": "'18.2.0'",
+              "chosen": "18.3.1 vs 18.2.0 -> 18.3.1",
+              "strict": "import('./bootstrap') async entry"
+            },
+            "tones": { "v1": "ok", "v2": "data", "chosen": "ok", "strict": "ok" }
           },
           {
-            "at": "say5",
-            "highlight": [
-              "s1",
-              "s4"
-            ],
-            "caption": "Semantic version validation emits warnings when ranges fail to match."
+            "at": "say10",
+            "caption": "Singleton negotiator picks higher version regardless of argument order.",
+            "values": {
+              "v1": "'18.1.0'",
+              "v2": "'18.2.0'",
+              "chosen": "18.1.0 vs 18.2.0 -> 18.2.0",
+              "strict": "One shared dispatcher (singleton: true)"
+            },
+            "tones": { "v1": "data", "v2": "ok", "chosen": "ok", "strict": "ok" }
+          },
+          {
+            "at": "say16",
+            "caption": "Major and patch negotiations select the highest compatible singleton cleanly.",
+            "values": {
+              "v1": "'19.0.0'",
+              "v2": "'18.9.9'",
+              "chosen": "19.0.0 vs 18.9.9 -> 19.0.0",
+              "strict": "18.3.1 vs 18.3.9 -> 18.3.9"
+            },
+            "tones": { "v1": "ok", "v2": "data", "chosen": "ok", "strict": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Building a Resilient Remote Component Loader & Sandbox Container in Pure JavaScript",
-      "codeHash": "38a44139e40882be53379cdb33e1af8527e51c9b6bcc93bfbd6942580b81a23b",
+      "partTitle": "Fault Isolation, Deterministic Backoff & Building shouldAbortRemoteLoad()",
+      "codeHash": "57128541a00f232c43d7ad4d81f531a32623988efa9a31600cca6a49d5d96313",
       "spec": {
-        "template": "boxes",
-        "title": "Resilient Remote Loader",
-        "boxes": [
-          {
-            "id": "r1",
-            "title": "Dynamic Import",
-            "desc": "lazy",
-            "tone": "idle"
-          },
-          {
-            "id": "r2",
-            "title": "Retry Backoff",
-            "desc": "retries",
-            "tone": "data"
-          },
-          {
-            "id": "r3",
-            "title": "Timeout Guard",
-            "desc": "timeout",
-            "tone": "ok"
-          },
-          {
-            "id": "r4",
-            "title": "Error Boundary",
-            "desc": "ErrorBoundary",
-            "tone": "error"
-          }
+        "template": "states",
+        "title": "Timeout Guard & Fault Isolation",
+        "states": [
+          { "id": "fetching", "label": "Fetching Remote" },
+          { "id": "mounted", "label": "MOUNTED" },
+          { "id": "backoff", "label": "Backoff Retry" },
+          { "id": "fallback", "label": "FALLBACK_UI" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "r1",
-              "r4"
-            ],
-            "caption": "Network failures in naive loaders crash entire host applications."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "r2",
-              "r3"
-            ],
-            "caption": "Resilient loaders wrap imports with retry policies and timeout guards."
+            "caption": "Latency timeout guard monitors remote fetches against strict deadline budgets.",
+            "currentState": "fetching",
+            "transition": { "from": "fetching", "to": "fetching", "label": { "out": 1 } },
+            "tone": "data"
           },
           {
-            "at": "say8",
-            "highlight": [
-              "r4"
-            ],
-            "caption": "Dedicated error boundaries catch remote failures and show fallbacks."
+            "at": "say4",
+            "caption": "Deterministic exponential backoff spaces retries cleanly after transient spikes.",
+            "currentState": "backoff",
+            "transition": { "from": "fetching", "to": "backoff", "label": { "out": 2 } },
+            "tone": "data"
+          },
+          {
+            "at": "say12",
+            "caption": "Exact inclusive deadline stays within budget and mounts fast remotes smoothly.",
+            "currentState": "mounted",
+            "transition": { "from": "fetching", "to": "mounted", "label": { "out": 3 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say17",
+            "caption": "Exceeded timeout isolates slow billing cleanly into calm fallback banner.",
+            "currentState": "fallback",
+            "transition": { "from": "backoff", "to": "fallback", "label": { "out": 4 } },
+            "tone": "error"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Resilient Remote Loader",
-        "boxes": [
-          {
-            "id": "r1",
-            "title": "Dynamic Import",
-            "desc": "lazy",
-            "tone": "idle"
-          },
-          {
-            "id": "r2",
-            "title": "Retry Backoff",
-            "desc": "retries",
-            "tone": "data"
-          },
-          {
-            "id": "r3",
-            "title": "Timeout Guard",
-            "desc": "timeout",
-            "tone": "ok"
-          },
-          {
-            "id": "r4",
-            "title": "Error Boundary",
-            "desc": "ErrorBoundary",
-            "tone": "error"
-          }
+        "template": "states",
+        "title": "Timeout Guard & Fault Isolation",
+        "states": [
+          { "id": "fetching", "label": "Fetching Remote" },
+          { "id": "mounted", "label": "MOUNTED" },
+          { "id": "backoff", "label": "Backoff Retry" },
+          { "id": "fallback", "label": "FALLBACK_UI" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "r1",
-              "r4"
-            ],
-            "caption": "Network failures in naive loaders crash entire host applications."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "r2",
-              "r3"
-            ],
-            "caption": "Resilient loaders wrap imports with retry policies and timeout guards."
+            "caption": "Latency timeout guard monitors remote fetches against strict deadline budgets.",
+            "currentState": "fetching",
+            "transition": { "from": "fetching", "to": "fetching", "label": "Boundary (3000,3000) -> false | (3001,3000) -> true" },
+            "tone": "data"
           },
           {
-            "at": "say8",
-            "highlight": [
-              "r4"
-            ],
-            "caption": "Dedicated error boundaries catch remote failures and show fallbacks."
+            "at": "say4",
+            "caption": "Deterministic exponential backoff spaces retries cleanly after transient spikes.",
+            "currentState": "backoff",
+            "transition": { "from": "fetching", "to": "backoff", "label": "Fast budget (50,50) -> false | (51,50) -> true" },
+            "tone": "data"
+          },
+          {
+            "at": "say12",
+            "caption": "Exact inclusive deadline stays within budget and mounts fast remotes smoothly.",
+            "currentState": "mounted",
+            "transition": { "from": "fetching", "to": "mounted", "label": "JobsRemote -> MOUNTED (420ms)" },
+            "tone": "ok"
+          },
+          {
+            "at": "say17",
+            "caption": "Exceeded timeout isolates slow billing cleanly into calm fallback banner.",
+            "currentState": "fallback",
+            "transition": { "from": "backoff", "to": "fallback", "label": "BillingRemote -> FALLBACK_UI | backoffsMs=100,200" },
+            "tone": "error"
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "End-to-End Multi-App Micro-Frontend Simulation: Shell Host, Navigation Remote & Dynamic Cart Island Mounting",
-      "codeHash": "74a694a514080203d0fbac71cb233bafb0af7daa75fe20d10e0fc2e17e9d8f13",
+      "partTitle": "PinIT's End-to-End Federated Shell: Active Event Bus & Runtime Composition",
+      "codeHash": "e325329b0a5b003fa51820cb47f3bd86d416286a6a795d3afde4f9679d6b1e19",
       "spec": {
         "template": "flow",
-        "title": "Multi-App Micro-Frontend Simulation",
+        "title": "Federated Shell Event Bus Composition",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Host Shell",
-            "desc": "HostShell",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Navigation Remote",
-            "desc": "NavRemote",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Cart Remote",
-            "desc": "CartRemote",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Event Bus",
-            "desc": "EventBus",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "mountRemote"
-          },
-          {
-            "from": "n1",
-            "to": "n3",
-            "label": "mountRemote"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "dispatchGlobalEvent"
-          }
+          { "id": "react", "label": "sharedReact", "tappable": true },
+          { "id": "guard", "label": "mountRemote", "tappable": true },
+          { "id": "bus", "label": "dispatchGlobalEvent", "tappable": true },
+          { "id": "nav", "label": "navBadgeCount", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "n1"
-            ],
-            "caption": "The architecture unites host shells, navigation, and cart remotes."
+            "at": "say4",
+            "caption": "Host and remotes negotiate one shared React version before rendering.",
+            "values": {
+              "react": { "text": "18.3.1" },
+              "guard": { "text": "NavRemote" },
+              "bus": { "text": "onGlobalEvent" },
+              "nav": { "text": "navBadgeCount" }
+            },
+            "tones": { "react": "ok", "guard": "idle", "bus": "idle", "nav": "idle" },
+            "arrows": [["react", "guard"]]
           },
           {
-            "at": "say3",
-            "highlight": [
-              "n1",
-              "n2",
-              "n3"
-            ],
-            "caption": "The host bootstraps shared scopes and mounts remote micro-apps."
+            "at": "say5",
+            "caption": "Timeout guard mounts healthy nav remote while isolating slow billing cleanly.",
+            "values": {
+              "react": { "text": "18.3.1" },
+              "guard": { "out": 1 },
+              "bus": { "text": "onGlobalEvent" },
+              "nav": { "text": "0" }
+            },
+            "tones": { "react": "ok", "guard": "data", "bus": "idle", "nav": "idle" },
+            "arrows": [["guard", "bus"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Active event bus delivers saved jobs update with zero direct mutation.",
+            "values": {
+              "react": { "text": "18.3.1" },
+              "guard": { "text": "NavRemote" },
+              "bus": { "text": "SAVED_JOBS_UPDATED" },
+              "nav": { "out": 2 }
+            },
+            "tones": { "react": "ok", "guard": "ok", "bus": "data", "nav": "ok" },
+            "arrows": [["bus", "nav"]]
           },
           {
             "at": "say8",
-            "highlight": [
-              "n3",
-              "n4"
-            ],
-            "caption": "Decoupled domain events communicate state across remotes smoothly."
+            "caption": "Federated shell verifies singleton lock, timeout fallback, and cleanup.",
+            "values": {
+              "react": { "text": "18.3.1" },
+              "guard": { "out": 1 },
+              "bus": { "text": "unsubNav" },
+              "nav": { "out": 2 }
+            },
+            "tones": { "react": "ok", "guard": "ok", "bus": "ok", "nav": "ok" },
+            "arrows": [["react", "guard"], ["guard", "bus"], ["bus", "nav"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Multi-App Micro-Frontend Simulation",
+        "title": "Federated Shell Event Bus Composition",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "Host Shell",
-            "desc": "HostShell",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "Navigation Remote",
-            "desc": "NavRemote",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "Cart Remote",
-            "desc": "CartRemote",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "Event Bus",
-            "desc": "EventBus",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "mountRemote"
-          },
-          {
-            "from": "n1",
-            "to": "n3",
-            "label": "mountRemote"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "dispatchGlobalEvent"
-          }
+          { "id": "react", "label": "sharedReact", "tappable": true },
+          { "id": "guard", "label": "mountRemote", "tappable": true },
+          { "id": "bus", "label": "dispatchGlobalEvent", "tappable": true },
+          { "id": "nav", "label": "navBadgeCount", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "n1"
-            ],
-            "caption": "The architecture unites host shells, navigation, and cart remotes."
+            "at": "say4",
+            "caption": "Host and remotes negotiate one shared React version before rendering.",
+            "values": {
+              "react": "Negotiated '18.3.1'",
+              "guard": "Preparing mounts",
+              "bus": "Idle",
+              "nav": "Initial badge = 0"
+            },
+            "tones": { "react": "ok", "guard": "idle", "bus": "idle", "nav": "idle" },
+            "arrows": [["react", "guard"]]
           },
           {
-            "at": "say3",
-            "highlight": [
-              "n1",
-              "n2",
-              "n3"
-            ],
-            "caption": "The host bootstraps shared scopes and mounts remote micro-apps."
+            "at": "say5",
+            "caption": "Timeout guard mounts healthy nav remote while isolating slow billing cleanly.",
+            "values": {
+              "react": "SharedReact=18.3.1",
+              "guard": "SharedReact=18.3.1 | NavRemote:MOUNTED | BillingRemote:FALLBACK_UI",
+              "bus": "Nav subscribed",
+              "nav": "Badge = 0"
+            },
+            "tones": { "react": "ok", "guard": "data", "bus": "idle", "nav": "idle" },
+            "arrows": [["guard", "bus"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Active event bus delivers saved jobs update with zero direct mutation.",
+            "values": {
+              "react": "SharedReact=18.3.1",
+              "guard": "NavRemote:MOUNTED",
+              "bus": "dispatchGlobalEvent(itemCount: 2)",
+              "nav": "EventBus navBadgeCount=2 (unsub ignored 99 cleanly)"
+            },
+            "tones": { "react": "ok", "guard": "ok", "bus": "data", "nav": "ok" },
+            "arrows": [["bus", "nav"]]
           },
           {
             "at": "say8",
-            "highlight": [
-              "n3",
-              "n4"
-            ],
-            "caption": "Decoupled domain events communicate state across remotes smoothly."
+            "caption": "Federated shell verifies singleton lock, timeout fallback, and cleanup.",
+            "values": {
+              "react": "SharedReact=18.3.1",
+              "guard": "SharedReact=18.3.1 | NavRemote:MOUNTED | BillingRemote:FALLBACK_UI",
+              "bus": "unsubNav() detached cleanly",
+              "nav": "EventBus navBadgeCount=2 (unsub ignored 99 cleanly)"
+            },
+            "tones": { "react": "ok", "guard": "ok", "bus": "ok", "nav": "ok" },
+            "arrows": [["react", "guard"], ["guard", "bus"], ["bus", "nav"]]
           }
         ]
       }

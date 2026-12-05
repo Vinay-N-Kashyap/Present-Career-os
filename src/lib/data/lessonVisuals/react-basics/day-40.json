@@ -1,633 +1,487 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 40,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "Architectural Blueprint: 10,000-Node Visual Graph Data Structures & Rendering Topology",
-      "codeHash": "f4d1c96be578c0bbdbbc5cfa1a462661f911e2d299aa60e465b7594c5233c9e5",
+      "partTitle": "Architecting PinIT's 10,000-Node Career Graph Dataset (Flat Deterministic Records)",
+      "codeHash": "7b7edcfbfbb11f1e7845d1abcdf8c1e13b0528e50a6f856718adefd80b4e0a83",
       "spec": {
         "template": "boxes",
-        "title": "Four-Layer Graph Engine Topology",
+        "title": "PinIT Flat Career Graph Dataset: Uniform Deterministic Nodes",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Layer 1: Graph Data Store",
-            "desc": "Graph Data Store",
-            "tone": "data"
-          },
-          {
-            "id": "b2",
-            "title": "Layer 2: Priority Scheduler",
-            "desc": "Priority Scheduler",
-            "tone": "ok"
-          },
-          {
-            "id": "b3",
-            "title": "Layer 3: Cooperative Time-Slicer",
-            "desc": "Cooperative Time-Slicer",
-            "tone": "idle"
-          },
-          {
-            "id": "b4",
-            "title": "Layer 4: Viewport Spatial Partitioner",
-            "desc": "Viewport Spatial Partitioner",
-            "tone": "ok"
-          }
+          { "id": "graph", "label": "graph", "tappable": true },
+          { "id": "aiCount", "label": "aiCount", "tappable": true },
+          { "id": "bounds", "label": "maxX", "tappable": true }
         ],
         "steps": [
           {
             "at": "say4",
-            "highlight": [
-              "b1",
-              "b2",
-              "b3",
-              "b4"
-            ],
-            "caption": "The graph architecture decomposes workload across four decoupled layers."
+            "caption": "Store nodes in a flat indexed array for constant-time cursor slicing.",
+            "values": {
+              "graph": { "out": 1 },
+              "aiCount": { "text": "aiCount" },
+              "bounds": { "text": "maxX" }
+            },
+            "tones": { "graph": "ok", "aiCount": "idle", "bounds": "idle" }
+          },
+          {
+            "at": "say5",
+            "caption": "Keep identical keys across every node object for fast property lookups.",
+            "values": {
+              "graph": { "out": 2 },
+              "aiCount": { "out": 1 },
+              "bounds": { "text": "maxY" }
+            },
+            "tones": { "graph": "ok", "aiCount": "data", "bounds": "idle" }
           },
           {
             "at": "say6",
-            "highlight": [
-              "b1"
-            ],
-            "caption": "Contiguous memory layouts optimize hardware cache lines during traversal."
+            "caption": "Spread node coordinates deterministically across the virtual canvas.",
+            "values": {
+              "graph": { "out": 2 },
+              "aiCount": { "out": 1 },
+              "bounds": { "out": 3 }
+            },
+            "tones": { "graph": "ok", "aiCount": "ok", "bounds": "ok" }
           },
           {
-            "at": "say7",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "Compact node metadata layouts eliminate pauses from garbage collection."
+            "at": "say8",
+            "caption": "Verify exact deterministic totals across all five career categories cleanly.",
+            "values": {
+              "graph": { "out": 1 },
+              "aiCount": { "out": 2 },
+              "bounds": { "out": 3 }
+            },
+            "tones": { "graph": "ok", "aiCount": "ok", "bounds": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Four-Layer Graph Engine Topology",
+        "title": "PinIT Flat Career Graph Dataset: Uniform Deterministic Nodes",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Layer 1: Graph Data Store",
-            "desc": "Graph Data Store",
-            "tone": "data"
-          },
-          {
-            "id": "b2",
-            "title": "Layer 2: Priority Scheduler",
-            "desc": "Priority Scheduler",
-            "tone": "ok"
-          },
-          {
-            "id": "b3",
-            "title": "Layer 3: Cooperative Time-Slicer",
-            "desc": "Cooperative Time-Slicer",
-            "tone": "idle"
-          },
-          {
-            "id": "b4",
-            "title": "Layer 4: Viewport Spatial Partitioner",
-            "desc": "Viewport Spatial Partitioner",
-            "tone": "ok"
-          }
+          { "id": "graph", "label": "graph", "tappable": true },
+          { "id": "aiCount", "label": "aiCount", "tappable": true },
+          { "id": "bounds", "label": "maxX", "tappable": true }
         ],
         "steps": [
           {
             "at": "say4",
-            "highlight": [
-              "b1",
-              "b2",
-              "b3",
-              "b4"
-            ],
-            "caption": "The graph architecture decomposes workload across four decoupled layers."
+            "caption": "Store nodes in a flat indexed array for constant-time cursor slicing.",
+            "values": {
+              "graph": "totalNodes=10000, aiNodes=2000",
+              "aiCount": "indexed O(1) cursor slicing",
+              "bounds": "flat GraphNode[] array"
+            },
+            "tones": { "graph": "ok", "aiCount": "idle", "bounds": "idle" }
+          },
+          {
+            "at": "say5",
+            "caption": "Keep identical keys across every node object for fast property lookups.",
+            "values": {
+              "graph": "sample[0]=Frontend-Node-0 @ (0,0)",
+              "aiCount": "uniform keys: id, label, category, x, y",
+              "bounds": "consistent V8 hidden class"
+            },
+            "tones": { "graph": "ok", "aiCount": "data", "bounds": "idle" }
           },
           {
             "at": "say6",
-            "highlight": [
-              "b1"
-            ],
-            "caption": "Contiguous memory layouts optimize hardware cache lines during traversal."
+            "caption": "Spread node coordinates deterministically across the virtual canvas.",
+            "values": {
+              "graph": "sample[0]=Frontend-Node-0 @ (0,0)",
+              "aiCount": "5 categories x 2000 nodes",
+              "bounds": "bounds -> maxX=1999, maxY=1999"
+            },
+            "tones": { "graph": "ok", "aiCount": "ok", "bounds": "ok" }
           },
           {
-            "at": "say7",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "Compact node metadata layouts eliminate pauses from garbage collection."
+            "at": "say8",
+            "caption": "Verify exact deterministic totals across all five career categories cleanly.",
+            "values": {
+              "graph": "totalNodes=10000, aiNodes=2000",
+              "aiCount": "sample[0]=Frontend-Node-0 @ (0,0)",
+              "bounds": "bounds -> maxX=1999, maxY=1999"
+            },
+            "tones": { "graph": "ok", "aiCount": "ok", "bounds": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Dual-Priority Graph Filtering: Coupling Sync Keystrokes with Transition Slices",
-      "codeHash": "9f6312b823dc7d0ffe70e2b8a5bf412bd575fd85f79fb91c846fda08dbf353f5",
+      "partTitle": "Dual-Priority Graph Filter: Sync Input vs. Interruptible Transition Matching",
+      "codeHash": "ad33543cb3881153694a93c346ba329fc4a112ab6077ee9ad5a5c097450a412e",
       "spec": {
         "template": "compare",
-        "title": "Sync Keystrokes vs Transition Traversal",
-        "left": {
-          "title": "SyncLane Urgent Pass",
-          "subtitle": "SyncLane",
-          "items": [
-            {
-              "label": "Keystroke Echo",
-              "text": "SyncLane",
-              "tone": "ok"
-            },
-            {
-              "label": "Pending Flag",
-              "text": "isPending",
-              "tone": "idle"
-            }
-          ]
-        },
-        "right": {
-          "title": "TransitionLane Background Pass",
-          "subtitle": "TransitionLane",
-          "items": [
-            {
-              "label": "Graph Traversal",
-              "text": "TransitionLane",
-              "tone": "data"
-            },
-            {
-              "label": "Yield Channel",
-              "text": "MessageChannel",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Sync Blocking Filter vs. Dual-Priority Transition Filter",
+        "leftLabel": "Sync Blocking Filter",
+        "rightLabel": "Dual-Priority Transition",
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The search input commits instantly in synchronous priority lane."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "The heavy graph query queues into cooperative background transition lanes."
+            "caption": "Echo typed search input urgently on SyncLane with zero typing delay.",
+            "left": { "code": "nodes.filter(...) on SyncLane", "result": { "text": "inputQuery" }, "tone": "error", "checks": ["Stalls search box"] },
+            "right": { "code": "setInput(val) on SyncLane", "result": { "out": 1 }, "tone": "ok", "checks": ["Instant keystroke echo"] }
           },
           {
-            "at": "say8",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "Routing keystrokes through synchronous lanes guarantees fluid response."
+            "at": "say5",
+            "caption": "Keep existing nodes readable with gentle dimming while isPending stays true.",
+            "left": { "code": "Blank screen spinner", "result": { "text": "visibleNodes" }, "tone": "error", "checks": ["Jarring flash"] },
+            "right": { "code": "isPending=true, opacity=0.6", "result": { "out": 1 }, "tone": "data", "checks": ["Preserves live graph"] }
+          },
+          {
+            "at": "say6",
+            "caption": "Commit filtered category matches atomically once TransitionLane completes.",
+            "left": { "code": "40ms sync frame drop", "result": { "text": "committedQuery" }, "tone": "error", "checks": ["Dropped frames"] },
+            "right": { "code": "commitTransition() atomic swap", "result": { "out": 2 }, "tone": "ok", "checks": ["Clean atomic commit"] }
+          },
+          {
+            "at": "say10",
+            "caption": "Compare blocking latency against smooth transition keystroke echo.",
+            "left": { "code": "Coupled sync state", "result": { "out": 1 }, "tone": "error", "checks": ["Frozen cursor"] },
+            "right": { "code": "inputQuery + committedQuery", "result": { "out": 2 }, "tone": "ok", "checks": ["Smooth 60 FPS UX"] }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Sync Keystrokes vs Transition Traversal",
-        "left": {
-          "title": "SyncLane Urgent Pass",
-          "subtitle": "SyncLane",
-          "items": [
-            {
-              "label": "Keystroke Echo",
-              "text": "SyncLane",
-              "tone": "ok"
-            },
-            {
-              "label": "Pending Flag",
-              "text": "isPending",
-              "tone": "idle"
-            }
-          ]
-        },
-        "right": {
-          "title": "TransitionLane Background Pass",
-          "subtitle": "TransitionLane",
-          "items": [
-            {
-              "label": "Graph Traversal",
-              "text": "TransitionLane",
-              "tone": "data"
-            },
-            {
-              "label": "Yield Channel",
-              "text": "MessageChannel",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Sync Blocking Filter vs. Dual-Priority Transition Filter",
+        "leftLabel": "Sync Blocking Filter",
+        "rightLabel": "Dual-Priority Transition",
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The search input commits instantly in synchronous priority lane."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "The heavy graph query queues into cooperative background transition lanes."
+            "caption": "Echo typed search input urgently on SyncLane with zero typing delay.",
+            "left": { "code": "nodes.filter(...) on SyncLane", "result": "40ms main-thread block", "tone": "error", "checks": ["Stalls search box"] },
+            "right": { "code": "setInput(val) on SyncLane", "result": "SYNC input=\"AI\" | isPending=true, opacity=0.6, committedCount=10000", "tone": "ok", "checks": ["Instant keystroke echo"] }
           },
           {
-            "at": "say8",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "Routing keystrokes through synchronous lanes guarantees fluid response."
+            "at": "say5",
+            "caption": "Keep existing nodes readable with gentle dimming while isPending stays true.",
+            "left": { "code": "Blank screen spinner", "result": "Unmounts live graph", "tone": "error", "checks": ["Jarring flash"] },
+            "right": { "code": "isPending=true, opacity=0.6", "result": "committedCount=10000 stays visible while filtering", "tone": "data", "checks": ["Preserves live graph"] }
+          },
+          {
+            "at": "say6",
+            "caption": "Commit filtered category matches atomically once TransitionLane completes.",
+            "left": { "code": "40ms sync frame drop", "result": "2+ dropped frames per keystroke", "tone": "error", "checks": ["Dropped frames"] },
+            "right": { "code": "commitTransition() atomic swap", "result": "TRANSITION commit=\"AI\" | isPending=false, opacity=1, matched=2000", "tone": "ok", "checks": ["Clean atomic commit"] }
+          },
+          {
+            "at": "say10",
+            "caption": "Compare blocking latency against smooth transition keystroke echo.",
+            "left": { "code": "Coupled sync state", "result": "Typing waits behind 10,000 nodes", "tone": "error", "checks": ["Frozen cursor"] },
+            "right": { "code": "inputQuery + committedQuery", "result": "Instant echo + 2,000 atomic matches", "tone": "ok", "checks": ["Smooth 60 FPS UX"] }
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Cooperative Time-Slicing & In-Flight Preemption under Rapid Typing",
-      "codeHash": "3c142ec57a7aa4d8056a8a7158d1ad6a15ea105d108cba4b61b115df3523e56f",
+      "partTitle": "5ms Cooperative Time Slicing & Mid-Flight Preemption Across 10,000 Nodes",
+      "codeHash": "33f2392a01adf193ebde305f611b5b24a18bd6b9ac2dddd3da35acf1e407fde2",
       "spec": {
         "template": "states",
-        "title": "Preemption & Zero-Cost Task Cancellation",
+        "title": "Cooperative Graph Slicer Lifecycle: IDLE -> SLICING -> PREEMPTED -> COMMITTED",
         "states": [
-          {
-            "id": "s1",
-            "title": "Initial Query",
-            "desc": "active task",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Rapid Keystroke",
-            "desc": "SyncLane",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Preemption Abort",
-            "desc": "aborted",
-            "tone": "error"
-          },
-          {
-            "id": "s4",
-            "title": "Fresh Transition",
-            "desc": "transition",
-            "tone": "ok"
-          }
+          { "id": "idle", "label": "IDLE" },
+          { "id": "slicing", "label": "SLICING" },
+          { "id": "preempted", "label": "PREEMPTED" },
+          { "id": "committed", "label": "COMMITTED" }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "s1"
-            ],
-            "caption": "The engine implements in-flight preemption to handle rapid typing."
+            "caption": "Start slicing the first chunk and yield back to the browser macro-task queue.",
+            "currentState": "slicing",
+            "transition": { "from": "idle", "to": "slicing", "label": { "out": 1 } },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "highlight": [
-              "s2",
-              "s3"
-            ],
-            "caption": "Arrival of a new character immediately aborts the active transition."
+            "caption": "Preempt the outdated Front job mid-flight to skip thousands of wasted checks.",
+            "currentState": "preempted",
+            "transition": { "from": "slicing", "to": "preempted", "label": { "out": 1 } },
+            "tone": "error"
+          },
+          {
+            "at": "say5",
+            "caption": "Run clean cooperative slices for the latest query until every node completes.",
+            "currentState": "committed",
+            "transition": { "from": "slicing", "to": "committed", "label": { "out": 2 } },
+            "tone": "ok"
           },
           {
             "at": "say9",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "Aborting stale filters prevents garbage collection pauses completely."
+            "caption": "Yield between macro-task slices so browser paint and preemption stay responsive.",
+            "currentState": "committed",
+            "transition": { "from": "preempted", "to": "committed", "label": { "out": 2 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Preemption & Zero-Cost Task Cancellation",
+        "title": "Cooperative Graph Slicer Lifecycle: IDLE -> SLICING -> PREEMPTED -> COMMITTED",
         "states": [
-          {
-            "id": "s1",
-            "title": "Initial Query",
-            "desc": "active task",
-            "tone": "idle"
-          },
-          {
-            "id": "s2",
-            "title": "Rapid Keystroke",
-            "desc": "SyncLane",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Preemption Abort",
-            "desc": "aborted",
-            "tone": "error"
-          },
-          {
-            "id": "s4",
-            "title": "Fresh Transition",
-            "desc": "transition",
-            "tone": "ok"
-          }
+          { "id": "idle", "label": "IDLE" },
+          { "id": "slicing", "label": "SLICING" },
+          { "id": "preempted", "label": "PREEMPTED" },
+          { "id": "committed", "label": "COMMITTED" }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "s1"
-            ],
-            "caption": "The engine implements in-flight preemption to handle rapid typing."
+            "caption": "Start slicing the first chunk and yield back to the browser macro-task queue.",
+            "currentState": "slicing",
+            "transition": { "from": "idle", "to": "slicing", "label": "Slice #1: cursor=2000 -> yield macro-task" },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "highlight": [
-              "s2",
-              "s3"
-            ],
-            "caption": "Arrival of a new character immediately aborts the active transition."
+            "caption": "Preempt the outdated Front job mid-flight to skip thousands of wasted checks.",
+            "currentState": "preempted",
+            "transition": { "from": "slicing", "to": "preempted", "label": "PREEMPT \"Front\" at cursor=2000 (saved 8000 checks)" },
+            "tone": "error"
+          },
+          {
+            "at": "say5",
+            "caption": "Run clean cooperative slices for the latest query until every node completes.",
+            "currentState": "committed",
+            "transition": { "from": "slicing", "to": "committed", "label": "COMMIT \"AI\" -> matches=2000, slices=5, totalSaved=8000" },
+            "tone": "ok"
           },
           {
             "at": "say9",
-            "highlight": [
-              "s3",
-              "s4"
-            ],
-            "caption": "Aborting stale filters prevents garbage collection pauses completely."
+            "caption": "Yield between macro-task slices so browser paint and preemption stay responsive.",
+            "currentState": "committed",
+            "transition": { "from": "preempted", "to": "committed", "label": "5 calm 4ms macro-task slices -> 0 dropped frames" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Spatial Viewport Partitioning: Bounding-Box Culling & Clustering",
-      "codeHash": "f0e007b1ecb9bdd3b728a68b9246b2000ba8aa58313c97f76474b3e0b2ed79a2",
+      "partTitle": "Spatial Viewport Culling & Building isNodeInViewport(node, minX, minY, maxX, maxY)",
+      "codeHash": "5e405903bc392479763d09fa25709c3a3f83b61f42ba046b8581ecee2cc5df6a",
       "spec": {
         "template": "flow",
-        "title": "Spatial Viewport Bounding-Box Culling Pipeline",
+        "title": "Spatial Viewport Culling: aiNodes -> isNodeInViewport -> visible",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "viewport",
-            "desc": "Spatial Viewport Partitioning",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "camera",
-            "desc": "bounding box",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "culler",
-            "desc": "spatial containment",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "nodes",
-            "desc": "canvas renderer",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "viewport"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "cull"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "filter"
-          }
+          { "id": "aiNodes", "label": "aiNodes", "tappable": true },
+          { "id": "cull", "label": "isNodeInViewport", "tappable": true },
+          { "id": "visible", "label": "visible", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "n1"
-            ],
-            "caption": "Bounding box culling discards objects outside the active view frustum."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "n2",
-              "n3"
-            ],
-            "caption": "The spatial partitioner tests coordinates against viewport boundaries."
-          },
-          {
             "at": "say8",
-            "highlight": [
-              "n3",
-              "n4"
-            ],
-            "caption": "Culling offscreen elements reduces layout reflows and drawing calls."
+            "caption": "Include exact border and corner coordinates using inclusive range checks.",
+            "values": {
+              "aiNodes": { "text": "aiNodes" },
+              "cull": { "out": 1 },
+              "visible": { "text": "visible" }
+            },
+            "tones": { "aiNodes": "data", "cull": "ok", "visible": "ok" },
+            "arrows": [["aiNodes", "cull"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Reject nodes outside left or top bounds on panned non-zero cameras.",
+            "values": {
+              "aiNodes": { "text": "minX" },
+              "cull": { "out": 2 },
+              "visible": { "text": "culled" }
+            },
+            "tones": { "aiNodes": "data", "cull": "error", "visible": "idle" },
+            "arrows": [["aiNodes", "cull"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Cull off-screen matches cleanly to mount only visible nodes in the camera.",
+            "values": {
+              "aiNodes": { "text": "aiNodes" },
+              "cull": { "out": 3 },
+              "visible": { "out": 3 }
+            },
+            "tones": { "aiNodes": "data", "cull": "ok", "visible": "ok" },
+            "arrows": [["aiNodes", "cull"], ["cull", "visible"]]
+          },
+          {
+            "at": "say16",
+            "caption": "Recalculate visible nodes swiftly whenever the user pans the camera window.",
+            "values": {
+              "aiNodes": { "text": "cullForCamera" },
+              "cull": { "out": 4 },
+              "visible": { "out": 4 }
+            },
+            "tones": { "aiNodes": "ok", "cull": "ok", "visible": "ok" },
+            "arrows": [["aiNodes", "cull"], ["cull", "visible"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Spatial Viewport Bounding-Box Culling Pipeline",
+        "title": "Spatial Viewport Culling: aiNodes -> isNodeInViewport -> visible",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "viewport",
-            "desc": "Spatial Viewport Partitioning",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "camera",
-            "desc": "bounding box",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "culler",
-            "desc": "spatial containment",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "nodes",
-            "desc": "canvas renderer",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "viewport"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "cull"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "filter"
-          }
+          { "id": "aiNodes", "label": "aiNodes", "tappable": true },
+          { "id": "cull", "label": "isNodeInViewport", "tappable": true },
+          { "id": "visible", "label": "visible", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "n1"
-            ],
-            "caption": "Bounding box culling discards objects outside the active view frustum."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "n2",
-              "n3"
-            ],
-            "caption": "The spatial partitioner tests coordinates against viewport boundaries."
-          },
-          {
             "at": "say8",
-            "highlight": [
-              "n3",
-              "n4"
-            ],
-            "caption": "Culling offscreen elements reduces layout reflows and drawing calls."
+            "caption": "Include exact border and corner coordinates using inclusive range checks.",
+            "values": {
+              "aiNodes": "2,000 matched AI nodes",
+              "cull": "Edge (0,0) in (0,0,800,600) -> true",
+              "visible": "inclusive >= and <= bounds"
+            },
+            "tones": { "aiNodes": "data", "cull": "ok", "visible": "ok" },
+            "arrows": [["aiNodes", "cull"]]
+          },
+          {
+            "at": "say10",
+            "caption": "Reject nodes outside left or top bounds on panned non-zero cameras.",
+            "values": {
+              "aiNodes": "panned minX=600, minY=600",
+              "cull": "Left-out (550,700) in (600,600,1400,1200) -> false",
+              "visible": "culled cleanly before DOM mount"
+            },
+            "tones": { "aiNodes": "data", "cull": "error", "visible": "idle" },
+            "arrows": [["aiNodes", "cull"]]
+          },
+          {
+            "at": "say12",
+            "caption": "Cull off-screen matches cleanly to mount only visible nodes in the camera.",
+            "values": {
+              "aiNodes": "2,000 matched AI nodes",
+              "cull": "Cam1 (0..800, 0..600) -> 88.3% saved",
+              "visible": "Cam1 (0..800, 0..600) -> visible=235, culled=1765 (88.3% saved)"
+            },
+            "tones": { "aiNodes": "data", "cull": "ok", "visible": "ok" },
+            "arrows": [["aiNodes", "cull"], ["cull", "visible"]]
+          },
+          {
+            "at": "say16",
+            "caption": "Recalculate visible nodes swiftly whenever the user pans the camera window.",
+            "values": {
+              "aiNodes": "panned camera (600..1400, 600..1200)",
+              "cull": "Cam2 -> 88.0% culled",
+              "visible": "Cam2 (600..1400, 600..1200) -> visible=240, culled=1760 (88.0% saved)"
+            },
+            "tones": { "aiNodes": "ok", "cull": "ok", "visible": "ok" },
+            "arrows": [["aiNodes", "cull"], ["cull", "visible"]]
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "The Production 10,000-Node Visual Graph Filter Engine & Latency Audit",
-      "codeHash": "735c51202cbf79895dcf3cac236d28e8674ad760aae9db445e2be8b1c64add37",
+      "partTitle": "Milestone 7 Capstone Verification & Building verifyFrameCompliance(maxSliceMs, tbtMs)",
+      "codeHash": "00e19a7f82671d93f03ea5cf3c3447be1e29993389183f66b715ee4715344266",
       "spec": {
         "template": "boxes",
-        "title": "Production Capstone Engine Architecture",
+        "title": "Milestone 7 Compliance Gate: verifyFrameCompliance(maxSliceMs, tbtMs)",
         "boxes": [
-          {
-            "id": "c1",
-            "title": "Lane Classifier",
-            "desc": "Bitmask Lane Classifier",
-            "tone": "ok"
-          },
-          {
-            "id": "c2",
-            "title": "Cooperative Slicer",
-            "desc": "cooperative transition pass",
-            "tone": "data"
-          },
-          {
-            "id": "c3",
-            "title": "Spatial Partitioner",
-            "desc": "Spatial Viewport Partitioner",
-            "tone": "idle"
-          },
-          {
-            "id": "c4",
-            "title": "Frame Budget Audit",
-            "desc": "Total Blocking Time",
-            "tone": "ok"
-          }
+          { "id": "slice", "label": "maxSliceMs", "tappable": true },
+          { "id": "tbt", "label": "tbtMs", "tappable": true },
+          { "id": "verdict", "label": "verifyFrameCompliance", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "c1"
-            ],
-            "caption": "The classifier routes urgent keystrokes directly into synchronous lanes."
+            "at": "say10",
+            "caption": "Certify cooperative slices with zero blocking time as compliant pass.",
+            "values": {
+              "slice": { "out": 2 },
+              "tbt": { "text": "tbtMs" },
+              "verdict": { "out": 2 }
+            },
+            "tones": { "slice": "ok", "tbt": "ok", "verdict": "ok" }
           },
           {
-            "at": "say3",
-            "highlight": [
-              "c2",
-              "c3"
-            ],
-            "caption": "Cooperative transitions slice node filtering across microtask windows."
+            "at": "say11",
+            "caption": "Accept the exact inclusive frame deadline when blocking time stays zero.",
+            "values": {
+              "slice": { "out": 3 },
+              "tbt": { "text": "tbtMs" },
+              "verdict": { "out": 3 }
+            },
+            "tones": { "slice": "ok", "tbt": "ok", "verdict": "ok" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "c4"
-            ],
-            "caption": "Automated latency audits verify compliance with visual frame deadlines."
+            "at": "say13",
+            "caption": "Reject short slices immediately whenever non-zero blocking time occurs.",
+            "values": {
+              "slice": { "out": 4 },
+              "tbt": { "out": 5 },
+              "verdict": { "out": 5 }
+            },
+            "tones": { "slice": "error", "tbt": "error", "verdict": "error" }
+          },
+          {
+            "at": "say17",
+            "caption": "Unite spatial culling and compliance verification across every scenario.",
+            "values": {
+              "slice": { "out": 1 },
+              "tbt": { "out": 6 },
+              "verdict": { "out": 2 }
+            },
+            "tones": { "slice": "ok", "tbt": "error", "verdict": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Production Capstone Engine Architecture",
+        "title": "Milestone 7 Compliance Gate: verifyFrameCompliance(maxSliceMs, tbtMs)",
         "boxes": [
-          {
-            "id": "c1",
-            "title": "Lane Classifier",
-            "desc": "Bitmask Lane Classifier",
-            "tone": "ok"
-          },
-          {
-            "id": "c2",
-            "title": "Cooperative Slicer",
-            "desc": "cooperative transition pass",
-            "tone": "data"
-          },
-          {
-            "id": "c3",
-            "title": "Spatial Partitioner",
-            "desc": "Spatial Viewport Partitioner",
-            "tone": "idle"
-          },
-          {
-            "id": "c4",
-            "title": "Frame Budget Audit",
-            "desc": "Total Blocking Time",
-            "tone": "ok"
-          }
+          { "id": "slice", "label": "maxSliceMs", "tappable": true },
+          { "id": "tbt", "label": "tbtMs", "tappable": true },
+          { "id": "verdict", "label": "verifyFrameCompliance", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "c1"
-            ],
-            "caption": "The classifier routes urgent keystrokes directly into synchronous lanes."
+            "at": "say10",
+            "caption": "Certify cooperative slices with zero blocking time as compliant pass.",
+            "values": {
+              "slice": "4.0ms <= 16.66ms",
+              "tbt": "0ms === 0",
+              "verdict": "PinIT 4ms slices (4ms, tbt=0) -> 60 FPS PASS (compliant=true)"
+            },
+            "tones": { "slice": "ok", "tbt": "ok", "verdict": "ok" }
           },
           {
-            "at": "say3",
-            "highlight": [
-              "c2",
-              "c3"
-            ],
-            "caption": "Cooperative transitions slice node filtering across microtask windows."
+            "at": "say11",
+            "caption": "Accept the exact inclusive frame deadline when blocking time stays zero.",
+            "values": {
+              "slice": "16.66ms <= 16.66ms (inclusive edge)",
+              "tbt": "0ms === 0",
+              "verdict": "Exact 16.66ms edge (16.66ms, tbt=0) -> 60 FPS PASS (compliant=true)"
+            },
+            "tones": { "slice": "ok", "tbt": "ok", "verdict": "ok" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "c4"
-            ],
-            "caption": "Automated latency audits verify compliance with visual frame deadlines."
+            "at": "say13",
+            "caption": "Reject short slices immediately whenever non-zero blocking time occurs.",
+            "values": {
+              "slice": "Over 16.67ms edge -> JANK FAIL",
+              "tbt": "Short slice + TBT (10ms, tbt=2.5) -> JANK FAIL",
+              "verdict": "isCompliant=false, status='JANK FAIL'"
+            },
+            "tones": { "slice": "error", "tbt": "error", "verdict": "error" }
+          },
+          {
+            "at": "say17",
+            "caption": "Unite spatial culling and compliance verification across every scenario.",
+            "values": {
+              "slice": "Milestone 7 Graph -> matched=2000, visible=235, culled=1765",
+              "tbt": "Blocking 20ms run (20ms, tbt=3.34) -> JANK FAIL",
+              "verdict": "PinIT 4ms slices -> 60 FPS PASS (compliant=true)"
+            },
+            "tones": { "slice": "ok", "tbt": "error", "verdict": "ok" }
           }
         ]
       }

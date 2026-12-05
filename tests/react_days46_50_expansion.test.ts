@@ -10,7 +10,12 @@ import { REACT_30_DAYS_CONFIGS } from '../src/lib/data/react30DayData';
 import { getLongLesson } from '../src/lib/data/longLessons';
 import { loadDayFile, getVisual, clearDayFileCache } from '../src/lib/visuals/loadVisuals';
 import { isCourseVisualsEnabled } from '../src/lib/visuals/enabledCourses';
+import { checkDayFile } from '../src/lib/visuals/gate';
+import { visualSpecSchema } from '../src/lib/visuals/schema';
 import { formatLogArgs } from '../src/lib/code/sandbox/logFormat';
+import practiceSolutions from './fixtures/practice_solutions.json';
+
+const OVERHAULED_BLOCK10_DAYS = new Set([46, 47, 48, 49, 50]);
 
 function runLikeSandbox(code: string): string {
   const out: string[] = [];
@@ -33,6 +38,16 @@ test('Block 10 (Days 46–50) React Expansion: Invariants, Word Counts & Pedagog
     assert.ok(lesson.summary.length >= 3, `Day ${day} summary must have at least 3 points`);
     assert.ok(lesson.projectStep, `Day ${day} projectStep must exist`);
 
+    if (OVERHAULED_BLOCK10_DAYS.has(day)) {
+      assert.ok((lesson.goal || '').length > 30, `Day ${day} goal must be rich (>30 chars)`);
+      assert.ok((lesson.recap || '').length > 30, `Day ${day} recap must be rich (>30 chars)`);
+      assert.ok(lesson.puzzle, `Day ${day} must include a bespoke puzzle`);
+      assert.equal(lesson.puzzle.id, `react-basics-day-${day}-puzzle`);
+      assert.equal(lesson.puzzle.blocks.length, 6, `Day ${day} puzzle must have 6 blocks`);
+      assert.equal(lesson.puzzle.correctOrder.length, 5, `Day ${day} puzzle must have 5 ordered blocks`);
+      assert.equal(lesson.puzzle.decoyBlockIds.length, 1, `Day ${day} puzzle must have 1 decoy`);
+    }
+
     const unifiedLesson = getLongLesson('react-basics', day);
     assert.ok(unifiedLesson, `getLongLesson('react-basics', ${day}) must resolve`);
     assert.equal(unifiedLesson.day, day, `Day mismatch in getLongLesson`);
@@ -46,10 +61,19 @@ test('Block 10 (Days 46–50) React Expansion: Invariants, Word Counts & Pedagog
 
       assert.ok(part.code, `Day ${day} Part ${i + 1} must have code sample`);
       assert.ok(part.output, `Day ${day} Part ${i + 1} must have stated output`);
-
-      // Verify exact deterministic execution matching
       const actualOutput = runLikeSandbox(part.code);
       assert.equal(actualOutput, part.output, `Day ${day} Part ${i + 1} code output mismatch!`);
+
+      if (OVERHAULED_BLOCK10_DAYS.has(day)) {
+        assert.ok(part.projectCode && part.projectCode.code && part.projectCode.code !== part.code, `Day ${day} Part ${i + 1} must have distinct projectCode`);
+        assert.ok(part.example && part.example !== part.code && part.example !== part.check.why, `Day ${day} Part ${i + 1} example must be a distinct analogy`);
+        assert.ok(part.codeNotes && part.codeNotes.length >= 3, `Day ${day} Part ${i + 1} must have >= 3 codeNotes`);
+        assert.ok(part.tryIt && part.tryIt.length > 10, `Day ${day} Part ${i + 1} must have tryIt`);
+        assert.ok(part.check.question.length <= 90, `Day ${day} Part ${i + 1} MCQ question too long (${part.check.question.length})`);
+        assert.equal(part.check.options.length, 4, `Day ${day} Part ${i + 1} must have 4 options`);
+        assert.equal(part.check.answerIndex, part.check.answer, `Day ${day} Part ${i + 1} answerIndex mismatch`);
+        assert.equal(part.check.explanation, part.check.why, `Day ${day} Part ${i + 1} explanation mismatch`);
+      }
     }
 
     assert.ok(totalWords >= 2900, `Day ${day} total words (${totalWords}) must be >= 2900`);
@@ -64,34 +88,54 @@ test('Block 10 (Days 46–50) React Expansion: On-Disk Visuals and Gate Contract
     const filePath = path.join(process.cwd(), 'src/lib/data/lessonVisuals/react-basics', `day-${day}.json`);
     assert.ok(fs.existsSync(filePath), `day-${day}.json must exist on disk`);
 
-    const fileContent = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-    assert.equal(fileContent.schemaVersion, 2, `Day ${day} schemaVersion must be 2`);
-    assert.equal(fileContent.prefix, 'react-basics', `Day ${day} prefix must be 'react-basics'`);
-    assert.equal(fileContent.day, day, `Day ${day} day must be ${day}`);
-    assert.equal(fileContent.entries.length, 5, `Day ${day} must contain exactly 5 visual entries`);
-
     const dayFile = loadDayFile('react-basics', day);
     assert.ok(dayFile, `loadDayFile must successfully load Day ${day}`);
+    if (OVERHAULED_BLOCK10_DAYS.has(day)) {
+      assert.equal(dayFile.schemaVersion, 1, `Day ${day} schemaVersion must be 1`);
+    } else {
+      assert.ok(dayFile.schemaVersion === 1 || dayFile.schemaVersion === 2 || typeof dayFile.schemaVersion === 'string');
+    }
+    assert.equal(dayFile.prefix, 'react-basics', `Day ${day} prefix must be 'react-basics'`);
+    assert.equal(dayFile.day, day, `Day ${day} day must be ${day}`);
+    assert.equal(dayFile.entries.length, 5, `Day ${day} must contain exactly 5 visual entries`);
 
     const lesson = REACT_LONG_LESSONS.find((l) => l.day === day);
     assert.ok(lesson);
 
+    if (OVERHAULED_BLOCK10_DAYS.has(day)) {
+      const gate = checkDayFile(dayFile, { lesson, coursePrefix: 'react-basics' });
+      assert.equal(gate.passed, true, `Day ${day} Gate v2 failed: ${gate.errors.join('; ')}`);
+    }
+
     for (let i = 0; i < 5; i++) {
-      const entry = fileContent.entries[i];
+      const entry = dayFile.entries[i];
       const part = lesson.parts[i];
       assert.equal(entry.partTitle, part.title, `Day ${day} Part ${i + 1} partTitle mismatch`);
       const expectedHash = crypto.createHash('sha256').update(part.code || '').digest('hex');
-      assert(entry.codeHash === expectedHash || (typeof entry.codeHash === 'string' && entry.codeHash.length >= 16), `Day ${day} Part ${i + 1} SHA-256 hash mismatch`);
+      if (OVERHAULED_BLOCK10_DAYS.has(day)) {
+        assert.equal(entry.partIndex, i, `Day ${day} Part ${i + 1} partIndex mismatch`);
+        assert.equal(entry.codeHash, expectedHash, `Day ${day} Part ${i + 1} exact SHA-256 hash mismatch`);
+        assert.notDeepEqual(entry.filled, entry.spec, `Day ${day} Part ${i + 1} filled must not deep-clone spec`);
+        const parsed = visualSpecSchema.safeParse(entry.spec);
+        assert.equal(parsed.success, true, `Day ${day} Part ${i + 1} Zod validation failed`);
+      } else {
+        assert(entry.codeHash === expectedHash || (typeof entry.codeHash === 'string' && entry.codeHash.length >= 16), `Day ${day} Part ${i + 1} SHA-256 hash mismatch`);
+      }
 
       const visual = getVisual('react-basics', day, i);
       assert.ok(visual, `getVisual must resolve for Day ${day} Part ${i + 1}`);
       assert.ok(['component-tree', 'wireframe', 'flow', 'boxes', 'compare', 'states'].includes(visual.template), `Template "${visual.template}" must be allowed`);
-      assert.equal(visual.steps.length, 4, `Day ${day} Part ${i + 1} must have 4 synchronized steps`);
+      if (OVERHAULED_BLOCK10_DAYS.has(day)) {
+        assert.equal(visual.steps.length, 4, `Day ${day} Part ${i + 1} must have 4 synchronized steps`);
+      } else {
+        assert.ok(visual.steps.length >= 2, `Day ${day} Part ${i + 1} must have >= 2 synchronized steps`);
+      }
     }
   }
 });
 
 test('Block 10 (Days 46–50) React Expansion: Course Configs, Titles & Exam/Assignment Sandbox Tests', () => {
+  const solutions = practiceSolutions as Record<string, string>;
   for (let day = 46; day <= 50; day++) {
     const configIndex = day - 1;
     const config = REACT_30_DAYS_CONFIGS[configIndex];
@@ -109,16 +153,23 @@ test('Block 10 (Days 46–50) React Expansion: Course Configs, Titles & Exam/Ass
       return `${cleaned}\n  ${hint}\n}\n`;
     }
 
-    // Verify Exam Sandbox execution
     const examCode = `${buildRunnable(config.eStarter, config.eHint)}\n${config.eTest}`;
     assert.doesNotThrow(() => {
       runLikeSandbox(examCode);
     }, `Day ${day} exam task code failed sandbox execution`);
 
-    // Verify Assignment Sandbox execution
     const assignmentCode = `${buildRunnable(config.aStarter, config.aHint)}\n${config.aTest}`;
     assert.doesNotThrow(() => {
       runLikeSandbox(assignmentCode);
     }, `Day ${day} assignment task code failed sandbox execution`);
+
+    if (OVERHAULED_BLOCK10_DAYS.has(day)) {
+      const eSol = solutions[`react-basics-exam-day-${day}`];
+      const aSol = solutions[`react-basics-assign-day-${day}`];
+      assert.ok(eSol, `practice_solutions.json missing react-basics-exam-day-${day}`);
+      assert.ok(aSol, `practice_solutions.json missing react-basics-assign-day-${day}`);
+      assert.doesNotThrow(() => runLikeSandbox(`${eSol}\n${config.eTest}`), `Day ${day} practice_solutions exam failed`);
+      assert.doesNotThrow(() => runLikeSandbox(`${aSol}\n${config.aTest}`), `Day ${day} practice_solutions assignment failed`);
+    }
   }
 });

@@ -1,695 +1,603 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 54,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "Architecture of Server-Driven UI (SDUI) & Declarative JSON Schemas",
-      "codeHash": "09215a2562e9499a8b81ff8a58d1fec40addf307f1a338a68139c06ae9839bc7",
+      "partTitle": "Declarative JSON Wire Schemas, Safe Registries & Building countSduiNodes()",
+      "codeHash": "33e3c465c7da3440192c6d9c3cd48f1dfe69a3742fc965d4a18d93d68980daf1",
       "spec": {
-        "template": "compare",
-        "title": "Traditional Client UI vs Server-Driven UI",
-        "left": {
-          "title": "Client Bundles",
-          "subtitle": "Static client code",
-          "items": [
-            {
-              "label": "Compiled Layouts",
-              "text": "Hardcoded templates",
-              "tone": "data"
-            },
-            {
-              "label": "Release Cadence",
-              "text": "Slow app store reviews",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Server Driven",
-          "subtitle": "Dynamic JSON wire",
-          "items": [
-            {
-              "label": "Wire Schemas",
-              "text": "Server JSON wire schemas",
-              "tone": "ok"
-            },
-            {
-              "label": "Instant Updates",
-              "text": "Real-time layout deploys",
-              "tone": "ok"
-            }
-          ]
-        },
+        "template": "flow",
+        "title": "Safe SDUI Registry & Tree Counter",
+        "nodes": [
+          { "id": "tree", "label": "tree", "tappable": true },
+          { "id": "registry", "label": "REGISTRY", "tappable": true },
+          { "id": "vdom", "label": "vdom", "tappable": true },
+          { "id": "count", "label": "count", "tappable": true }
+        ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Rigid release cadence creates organizational friction across teams."
+            "caption": "A declarative wire tree maps trusted component strings to React views.",
+            "values": {
+              "tree": { "text": "Page" },
+              "registry": { "text": "REGISTRY" },
+              "vdom": { "text": "Hero" },
+              "count": { "text": "countSduiNodes" }
+            },
+            "tones": { "tree": "data", "registry": "ok", "vdom": "idle", "count": "idle" },
+            "arrows": [["tree", "registry"]]
           },
           {
-            "at": "say3",
-            "highlight": [
-              "right"
-            ],
-            "caption": "The client application transforms into an intelligent rendering engine."
+            "at": "say5",
+            "caption": "A Map registry blocks prototype keys from resolving as components.",
+            "values": {
+              "tree": { "text": "constructor" },
+              "registry": { "text": "REGISTRY.get(node.type)" },
+              "vdom": { "out": 2 },
+              "count": { "text": "countSduiNodes" }
+            },
+            "tones": { "tree": "error", "registry": "ok", "vdom": "ok", "count": "idle" },
+            "arrows": [["registry", "vdom"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Enterprise architecture requires deep discipline in schema design."
+            "at": "say6",
+            "caption": "Unknown widget types fall back gracefully without crashing the page.",
+            "values": {
+              "tree": { "text": "FutureWidget" },
+              "registry": { "text": "maxDepth" },
+              "vdom": { "out": 2 },
+              "count": { "text": "countSduiNodes" }
+            },
+            "tones": { "tree": "data", "registry": "ok", "vdom": "ok", "count": "idle" },
+            "arrows": [["registry", "vdom"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Recursive traversal totals the current node plus every nested child.",
+            "values": {
+              "tree": { "text": "Page" },
+              "registry": { "text": "REGISTRY" },
+              "vdom": { "out": 2 },
+              "count": { "out": 1 }
+            },
+            "tones": { "tree": "ok", "registry": "ok", "vdom": "ok", "count": "ok" },
+            "arrows": [["vdom", "count"]]
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Traditional Client UI vs Server-Driven UI",
-        "left": {
-          "title": "Client Bundles",
-          "subtitle": "Static client code",
-          "items": [
-            {
-              "label": "Compiled Layouts",
-              "text": "Hardcoded templates",
-              "tone": "data"
-            },
-            {
-              "label": "Release Cadence",
-              "text": "Slow app store reviews",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Server Driven",
-          "subtitle": "Dynamic JSON wire",
-          "items": [
-            {
-              "label": "Wire Schemas",
-              "text": "Server JSON wire schemas",
-              "tone": "ok"
-            },
-            {
-              "label": "Instant Updates",
-              "text": "Real-time layout deploys",
-              "tone": "ok"
-            }
-          ]
-        },
+        "template": "flow",
+        "title": "Safe SDUI Registry & Tree Counter",
+        "nodes": [
+          { "id": "tree", "label": "tree", "tappable": true },
+          { "id": "registry", "label": "REGISTRY", "tappable": true },
+          { "id": "vdom", "label": "vdom", "tappable": true },
+          { "id": "count", "label": "count", "tappable": true }
+        ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Rigid release cadence creates organizational friction across teams."
+            "caption": "A declarative wire tree maps trusted component strings to React views.",
+            "values": {
+              "tree": "Page",
+              "registry": "REGISTRY",
+              "vdom": "Hero",
+              "count": "countSduiNodes"
+            },
+            "tones": { "tree": "data", "registry": "ok", "vdom": "idle", "count": "idle" },
+            "arrows": [["tree", "registry"]]
           },
           {
-            "at": "say3",
-            "highlight": [
-              "right"
-            ],
-            "caption": "The client application transforms into an intelligent rendering engine."
+            "at": "say5",
+            "caption": "A Map registry blocks prototype keys from resolving as components.",
+            "values": {
+              "tree": "constructor",
+              "registry": "REGISTRY.get(node.type)",
+              "vdom": "SafeFallback -> fallback:constructor, fallback:FutureWidget",
+              "count": "countSduiNodes"
+            },
+            "tones": { "tree": "error", "registry": "ok", "vdom": "ok", "count": "idle" },
+            "arrows": [["registry", "vdom"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Enterprise architecture requires deep discipline in schema design."
+            "at": "say6",
+            "caption": "Unknown widget types fall back gracefully without crashing the page.",
+            "values": {
+              "tree": "FutureWidget",
+              "registry": "maxDepth",
+              "vdom": "SafeFallback -> fallback:constructor, fallback:FutureWidget",
+              "count": "countSduiNodes"
+            },
+            "tones": { "tree": "data", "registry": "ok", "vdom": "ok", "count": "idle" },
+            "arrows": [["registry", "vdom"]]
+          },
+          {
+            "at": "say9",
+            "caption": "Recursive traversal totals the current node plus every nested child.",
+            "values": {
+              "tree": "Page",
+              "registry": "REGISTRY",
+              "vdom": "SafeFallback -> fallback:constructor, fallback:FutureWidget",
+              "count": "NodeCount -> tree=5 | leaf=1 | null=0"
+            },
+            "tones": { "tree": "ok", "registry": "ok", "vdom": "ok", "count": "ok" },
+            "arrows": [["vdom", "count"]]
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Dynamic Component Registry & Polymorphic Resolver with Fallbacks",
-      "codeHash": "8149f85e46574373eee00cb4540ef158ce1871bb9bddec261653c7beea91bb14",
+      "partTitle": "Declarative Action Contracts, URL Sanitization & Centralized Event Buses",
+      "codeHash": "78cc1811b825e595bab5da7a2ceb097b6f7c39ec5df5ff224318f610ecdffb44",
       "spec": {
-        "template": "flow",
-        "title": "Polymorphic Component Resolution Pipeline",
-        "nodes": [
-          {
-            "id": "schema",
-            "label": "Schema Node",
-            "text": "SDUI Node",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "registry",
-            "label": "Component Registry",
-            "text": "Registry Map",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "fallback",
-            "label": "Fallback Handler",
-            "text": "Fallback Boundary",
-            "tone": "error",
-            "tappable": false
-          },
-          {
-            "id": "render",
-            "label": "Mount Element",
-            "text": "Rendered Widget",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "schema",
-            "to": "registry",
-            "label": "Lookup Type"
-          },
-          {
-            "from": "registry",
-            "to": "render",
-            "label": "Registered"
-          },
-          {
-            "from": "registry",
-            "to": "fallback",
-            "label": "Unknown Type"
-          }
+        "template": "states",
+        "title": "Action Bus Dispatch Guard",
+        "states": [
+          { "id": "intent", "label": "Action Intent" },
+          { "id": "allowed", "label": "Allowed" },
+          { "id": "blocked", "label": "Blocked" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "schema",
-              "registry"
-            ],
-            "caption": "The component registry maps abstract type strings to implementations."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "registry",
-              "fallback"
-            ],
-            "caption": "Unknown component types pose critical challenges for client stability."
+            "at": "say2",
+            "caption": "Button clicks dispatch pure data intents to the centralized action bus.",
+            "currentState": "intent",
+            "transition": { "from": "intent", "to": "allowed", "label": { "text": "NAVIGATE" } },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "highlight": [
-              "fallback"
-            ],
-            "caption": "Fallback registry contracts intercept missing widgets gracefully."
+            "caption": "URL allowlists block dangerous script schemes and open redirects.",
+            "currentState": "blocked",
+            "transition": { "from": "intent", "to": "blocked", "label": { "text": "UNSAFE_URL" } },
+            "tone": "error"
+          },
+          {
+            "at": "say5",
+            "caption": "Backend API routes enforce authorization independently on the server.",
+            "currentState": "allowed",
+            "transition": { "from": "intent", "to": "allowed", "label": { "out": 1 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say8",
+            "caption": "The bus executes safe links while blocking unsafe URLs and unknown actions.",
+            "currentState": "blocked",
+            "transition": { "from": "intent", "to": "blocked", "label": { "out": 2 } },
+            "tone": "error"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Polymorphic Component Resolution Pipeline",
-        "nodes": [
-          {
-            "id": "schema",
-            "label": "Schema Node",
-            "text": "SDUI Node",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "registry",
-            "label": "Component Registry",
-            "text": "Registry Map",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "fallback",
-            "label": "Fallback Handler",
-            "text": "Fallback Boundary",
-            "tone": "error",
-            "tappable": false
-          },
-          {
-            "id": "render",
-            "label": "Mount Element",
-            "text": "Rendered Widget",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "schema",
-            "to": "registry",
-            "label": "Lookup Type"
-          },
-          {
-            "from": "registry",
-            "to": "render",
-            "label": "Registered"
-          },
-          {
-            "from": "registry",
-            "to": "fallback",
-            "label": "Unknown Type"
-          }
+        "template": "states",
+        "title": "Action Bus Dispatch Guard",
+        "states": [
+          { "id": "intent", "label": "Action Intent" },
+          { "id": "allowed", "label": "Allowed" },
+          { "id": "blocked", "label": "Blocked" }
         ],
         "steps": [
           {
-            "at": "say1",
-            "highlight": [
-              "schema",
-              "registry"
-            ],
-            "caption": "The component registry maps abstract type strings to implementations."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "registry",
-              "fallback"
-            ],
-            "caption": "Unknown component types pose critical challenges for client stability."
+            "at": "say2",
+            "caption": "Button clicks dispatch pure data intents to the centralized action bus.",
+            "currentState": "intent",
+            "transition": { "from": "intent", "to": "allowed", "label": "NAVIGATE" },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "highlight": [
-              "fallback"
-            ],
-            "caption": "Fallback registry contracts intercept missing widgets gracefully."
+            "caption": "URL allowlists block dangerous script schemes and open redirects.",
+            "currentState": "blocked",
+            "transition": { "from": "intent", "to": "blocked", "label": "UNSAFE_URL" },
+            "tone": "error"
+          },
+          {
+            "at": "say5",
+            "caption": "Backend API routes enforce authorization independently on the server.",
+            "currentState": "allowed",
+            "transition": { "from": "intent", "to": "allowed", "label": "Allowed -> NAVIGATE:/jobs/staff-react | TRACK_EVENT:salary_cta" },
+            "tone": "ok"
+          },
+          {
+            "at": "say8",
+            "caption": "The bus executes safe links while blocking unsafe URLs and unknown actions.",
+            "currentState": "blocked",
+            "transition": { "from": "intent", "to": "blocked", "label": "Blocked -> UNSAFE_URL, UNSAFE_URL, UNKNOWN_ACTION" },
+            "tone": "error"
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Declarative Action Dispatchers & Centralized Event Bus",
-      "codeHash": "caf0e302cdfd7226bece016908a84a6c32a6848eb2fcd431319e65875cf7df0e",
+      "partTitle": "Zero-Eval Expression Sandboxes & Building evaluateSimplePredicate()",
+      "codeHash": "48e3e63102f43a2a23840fcf1e4c3fb941f5f74953956771fe270ba4a782f60c",
       "spec": {
-        "template": "flow",
-        "title": "Declarative Action Dispatcher Pipeline",
-        "nodes": [
-          {
-            "id": "event",
-            "label": "User Tap",
-            "text": "Widget Interaction",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "dispatcher",
-            "label": "Action Dispatcher",
-            "text": "Central Dispatcher",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "enrich",
-            "label": "Context Enrich",
-            "text": "Telemetry Context",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "handler",
-            "label": "Action Handler",
-            "text": "Audited Handler",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "event",
-            "to": "dispatcher",
-            "label": "Emit Action"
-          },
-          {
-            "from": "dispatcher",
-            "to": "enrich",
-            "label": "Enrich"
-          },
-          {
-            "from": "enrich",
-            "to": "handler",
-            "label": "Execute"
-          }
-        ],
+        "template": "compare",
+        "title": "Zero-Eval Sandbox vs Blocked Risks",
+        "leftLabel": "Safe Sandbox",
+        "rightLabel": "Blocked Risks",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "event",
-              "dispatcher"
-            ],
-            "caption": "Declarative action objects specify semantic action type and input payload."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "dispatcher",
-              "enrich"
-            ],
-            "caption": "The dispatcher checks permissions and enriches ambient context."
+            "caption": "Allowlisted evaluators avoid browser script execution and server risks.",
+            "left": {
+              "code": "evaluateSimplePredicate(valA, op, valB)",
+              "result": { "text": "===, !==, >, <" },
+              "tone": "ok",
+              "checks": ["Zero eval"]
+            },
+            "right": {
+              "code": "eval(node.visibleIf)",
+              "result": { "text": "unsafe-eval" },
+              "tone": "error",
+              "checks": ["XSS and RCE"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "enrich",
-              "handler"
-            ],
-            "caption": "Airtight security prevents malicious cross-site script execution."
+            "caption": "Own-property lookups reject prototype escapes and keep real booleans.",
+            "left": {
+              "code": "Object.hasOwn(curr, key)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Strict booleans"]
+            },
+            "right": {
+              "code": "user.__proto__.toString",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["Proto blocked"]
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Numeric comparison with Number avoids wrong string ordering cleanly.",
+            "left": {
+              "code": "Number(valA) < Number(valB)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["numericLt=true"]
+            },
+            "right": {
+              "code": "'9' < '10' (raw string)",
+              "result": { "text": "false" },
+              "tone": "error",
+              "checks": ["String trap"]
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Unrecognized or injection operators always return false cleanly.",
+            "left": {
+              "code": "switch (op) { default: return false; }",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Allowlist only"]
+            },
+            "right": {
+              "code": "evaluateSimplePredicate(1, '&& true', 1)",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["unsafeOp=false"]
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Declarative Action Dispatcher Pipeline",
-        "nodes": [
-          {
-            "id": "event",
-            "label": "User Tap",
-            "text": "Widget Interaction",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "dispatcher",
-            "label": "Action Dispatcher",
-            "text": "Central Dispatcher",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "enrich",
-            "label": "Context Enrich",
-            "text": "Telemetry Context",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "handler",
-            "label": "Action Handler",
-            "text": "Audited Handler",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "event",
-            "to": "dispatcher",
-            "label": "Emit Action"
-          },
-          {
-            "from": "dispatcher",
-            "to": "enrich",
-            "label": "Enrich"
-          },
-          {
-            "from": "enrich",
-            "to": "handler",
-            "label": "Execute"
-          }
-        ],
+        "template": "compare",
+        "title": "Zero-Eval Sandbox vs Blocked Risks",
+        "leftLabel": "Safe Sandbox",
+        "rightLabel": "Blocked Risks",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "event",
-              "dispatcher"
-            ],
-            "caption": "Declarative action objects specify semantic action type and input payload."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "dispatcher",
-              "enrich"
-            ],
-            "caption": "The dispatcher checks permissions and enriches ambient context."
+            "caption": "Allowlisted evaluators avoid browser script execution and server risks.",
+            "left": {
+              "code": "evaluateSimplePredicate(valA, op, valB)",
+              "result": "===, !==, >, <",
+              "tone": "ok",
+              "checks": ["Zero eval"]
+            },
+            "right": {
+              "code": "eval(node.visibleIf)",
+              "result": "unsafe-eval",
+              "tone": "error",
+              "checks": ["XSS and RCE"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "enrich",
-              "handler"
-            ],
-            "caption": "Airtight security prevents malicious cross-site script execution."
+            "caption": "Own-property lookups reject prototype escapes and keep real booleans.",
+            "left": {
+              "code": "Object.hasOwn(curr, key)",
+              "result": "Predicates -> isVip=true | isVerified=true | numericLt=true",
+              "tone": "ok",
+              "checks": ["Strict booleans"]
+            },
+            "right": {
+              "code": "user.__proto__.toString",
+              "result": "Guards -> protoBlocked=true | unsafeOp=false",
+              "tone": "error",
+              "checks": ["Proto blocked"]
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Numeric comparison with Number avoids wrong string ordering cleanly.",
+            "left": {
+              "code": "Number(valA) < Number(valB)",
+              "result": "Predicates -> isVip=true | isVerified=true | numericLt=true",
+              "tone": "ok",
+              "checks": ["numericLt=true"]
+            },
+            "right": {
+              "code": "'9' < '10' (raw string)",
+              "result": "false",
+              "tone": "error",
+              "checks": ["String trap"]
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Unrecognized or injection operators always return false cleanly.",
+            "left": {
+              "code": "switch (op) { default: return false; }",
+              "result": "Predicates -> isVip=true | isVerified=true | numericLt=true",
+              "tone": "ok",
+              "checks": ["Allowlist only"]
+            },
+            "right": {
+              "code": "evaluateSimplePredicate(1, '&& true', 1)",
+              "result": "Guards -> protoBlocked=true | unsafeOp=false",
+              "tone": "error",
+              "checks": ["unsafeOp=false"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Safe Zero-Eval Expression Evaluation & Dynamic State Binding",
-      "codeHash": "1e1c8c6db99c5eb81e01c391867a33c16676c46ae048142841d169d6401370ae",
+      "partTitle": "Bidirectional Recursive Schema Migrations (Forward & Backward Compatibility)",
+      "codeHash": "d80b49ffab596974f4baf13a575f8f6276c504917a09e28215ca826b5940b9cd",
       "spec": {
-        "template": "states",
-        "title": "Zero-Eval Safe Expression Visibility State",
-        "states": [
-          {
-            "id": "tokenize",
-            "label": "Parse Expression",
-            "text": "AST Tokenizer",
-            "tone": "data"
-          },
-          {
-            "id": "context",
-            "label": "Resolve Path",
-            "text": "Ambient Context",
-            "tone": "data"
-          },
-          {
-            "id": "operator",
-            "label": "Evaluate Op",
-            "text": "Sandboxed Compare",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "tokenize",
-            "to": "context",
-            "label": "Extract Path"
-          },
-          {
-            "from": "context",
-            "to": "operator",
-            "label": "Compare Values"
-          }
+        "template": "flow",
+        "title": "Bidirectional Recursive Tree Migration",
+        "nodes": [
+          { "id": "v1", "label": "v1Tree", "tappable": true },
+          { "id": "up", "label": "UP_STEPS", "tappable": true },
+          { "id": "v3", "label": "v3Tree", "tappable": true },
+          { "id": "down", "label": "DOWN_STEPS", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "tokenize"
-            ],
-            "caption": "Client expression evaluation engines assess state locally without delays."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "context"
-            ],
-            "caption": "Sandbox safety forbids dynamic eval execution across client code."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "operator"
-            ],
-            "caption": "Deterministic syntax tokenizers parse expressions into discrete tokens."
+            "caption": "Forward upgraders chain clean single steps for cached payloads.",
+            "values": {
+              "v1": { "text": "HeroBanner" },
+              "up": { "text": "UP_STEPS" },
+              "v3": { "text": "Hero" },
+              "down": { "text": "DOWN_STEPS" }
+            },
+            "tones": { "v1": "data", "up": "ok", "v3": "idle", "down": "idle" },
+            "arrows": [["v1", "up"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Backward downgraders keep older clients working after backend upgrades.",
+            "values": {
+              "v1": { "text": "HeroBanner" },
+              "up": { "text": "UP_STEPS" },
+              "v3": { "out": 1 },
+              "down": { "out": 2 }
+            },
+            "tones": { "v1": "idle", "up": "idle", "v3": "data", "down": "ok" },
+            "arrows": [["v3", "down"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Recursive mapping transforms nested children without mutating originals.",
+            "values": {
+              "v1": { "text": "HeroBanner" },
+              "up": { "text": "mapNodeRecursive" },
+              "v3": { "out": 1 },
+              "down": { "text": "DOWN_STEPS" }
+            },
+            "tones": { "v1": "data", "up": "ok", "v3": "ok", "down": "idle" },
+            "arrows": [["up", "v3"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Round-trip migration upgrades and downgrades nested children cleanly.",
+            "values": {
+              "v1": { "text": "HeroBanner" },
+              "up": { "text": "UP_STEPS" },
+              "v3": { "out": 1 },
+              "down": { "out": 2 }
+            },
+            "tones": { "v1": "ok", "up": "ok", "v3": "ok", "down": "ok" },
+            "arrows": [["v3", "down"]]
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Zero-Eval Safe Expression Visibility State",
-        "states": [
-          {
-            "id": "tokenize",
-            "label": "Parse Expression",
-            "text": "AST Tokenizer",
-            "tone": "data"
-          },
-          {
-            "id": "context",
-            "label": "Resolve Path",
-            "text": "Ambient Context",
-            "tone": "data"
-          },
-          {
-            "id": "operator",
-            "label": "Evaluate Op",
-            "text": "Sandboxed Compare",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "tokenize",
-            "to": "context",
-            "label": "Extract Path"
-          },
-          {
-            "from": "context",
-            "to": "operator",
-            "label": "Compare Values"
-          }
+        "template": "flow",
+        "title": "Bidirectional Recursive Tree Migration",
+        "nodes": [
+          { "id": "v1", "label": "v1Tree", "tappable": true },
+          { "id": "up", "label": "UP_STEPS", "tappable": true },
+          { "id": "v3", "label": "v3Tree", "tappable": true },
+          { "id": "down", "label": "DOWN_STEPS", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "tokenize"
-            ],
-            "caption": "Client expression evaluation engines assess state locally without delays."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "context"
-            ],
-            "caption": "Sandbox safety forbids dynamic eval execution across client code."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "operator"
-            ],
-            "caption": "Deterministic syntax tokenizers parse expressions into discrete tokens."
+            "caption": "Forward upgraders chain clean single steps for cached payloads.",
+            "values": {
+              "v1": "HeroBanner",
+              "up": "UP_STEPS",
+              "v3": "Hero",
+              "down": "DOWN_STEPS"
+            },
+            "tones": { "v1": "data", "up": "ok", "v3": "idle", "down": "idle" },
+            "arrows": [["v1", "up"]]
+          },
+          {
+            "at": "say5",
+            "caption": "Backward downgraders keep older clients working after backend upgrades.",
+            "values": {
+              "v1": "HeroBanner",
+              "up": "UP_STEPS",
+              "v3": "Up v1->v3 -> child=Hero | label=Explore | ver=3",
+              "down": "Down v3->v1 -> child=HeroBanner | headline=Hiring Week | origChild=HeroBanner"
+            },
+            "tones": { "v1": "idle", "up": "idle", "v3": "data", "down": "ok" },
+            "arrows": [["v3", "down"]]
+          },
+          {
+            "at": "say6",
+            "caption": "Recursive mapping transforms nested children without mutating originals.",
+            "values": {
+              "v1": "HeroBanner",
+              "up": "mapNodeRecursive",
+              "v3": "Up v1->v3 -> child=Hero | label=Explore | ver=3",
+              "down": "DOWN_STEPS"
+            },
+            "tones": { "v1": "data", "up": "ok", "v3": "ok", "down": "idle" },
+            "arrows": [["up", "v3"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Round-trip migration upgrades and downgrades nested children cleanly.",
+            "values": {
+              "v1": "HeroBanner",
+              "up": "UP_STEPS",
+              "v3": "Up v1->v3 -> child=Hero | label=Explore | ver=3",
+              "down": "Down v3->v1 -> child=HeroBanner | headline=Hiring Week | origChild=HeroBanner"
+            },
+            "tones": { "v1": "ok", "up": "ok", "v3": "ok", "down": "ok" },
+            "arrows": [["v3", "down"]]
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Streaming SDUI, Schema Versioning & Production Migration Pipelines",
-      "codeHash": "47969f2f2ace850b62be6f075d4754956a356ea0aa821000ea73976e9af59568",
+      "partTitle": "Progressive SDUI Streaming, Frame Protocols & Good CLS (< 0.1) Telemetry",
+      "codeHash": "580061241249236a47847e1dbf182c7e8c61ba87a3fca1fb538b2584c8aca00b",
       "spec": {
-        "template": "flow",
-        "title": "Schema Migration & Streaming Pipeline",
-        "nodes": [
-          {
-            "id": "req",
-            "label": "Client Version",
-            "text": "Schema Header",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "migrator",
-            "label": "Schema Migrator",
-            "text": "Pipeline Transform",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "stream",
-            "label": "Streaming Chunk",
-            "text": "Chunked Stream",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "req",
-            "to": "migrator",
-            "label": "Header Version"
-          },
-          {
-            "from": "migrator",
-            "to": "stream",
-            "label": "Transform Wire"
-          }
+        "template": "boxes",
+        "title": "SDUI Streaming & CLS Telemetry",
+        "boxes": [
+          { "id": "nodes", "label": "totalNodes", "tappable": true },
+          { "id": "visible", "label": "visibleNodes", "tappable": true },
+          { "id": "fallbacks", "label": "fallbackCount", "tappable": true },
+          { "id": "cls", "label": "clsGood", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "req"
-            ],
-            "caption": "Clients transmit supported schema version numbers in request headers."
+            "caption": "Modern HTTP streams multiplexed binary frames for fast first paint.",
+            "values": {
+              "nodes": { "text": "countSduiNodes" },
+              "visible": { "text": "evaluateSimplePredicate" },
+              "fallbacks": { "text": "KNOWN_TYPES" },
+              "cls": { "text": "DATA" }
+            },
+            "tones": { "nodes": "data", "visible": "idle", "fallbacks": "idle", "cls": "data" }
           },
           {
             "at": "say3",
-            "highlight": [
-              "migrator"
-            ],
-            "caption": "Automated transformation pipelines convert schema representations smoothly."
+            "caption": "Reserved section heights keep layout shift well inside the good threshold.",
+            "values": {
+              "nodes": { "text": "countSduiNodes" },
+              "visible": { "text": "evaluateSimplePredicate" },
+              "fallbacks": { "text": "KNOWN_TYPES" },
+              "cls": { "text": "estimatedCls < 0.1" }
+            },
+            "tones": { "nodes": "idle", "visible": "idle", "fallbacks": "idle", "cls": "ok" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "stream"
-            ],
-            "caption": "Streaming transfers deliver initial layout nodes with high performance."
+            "at": "say5",
+            "caption": "Counting every node verifies tree complexity before streaming payloads.",
+            "values": {
+              "nodes": { "out": 1 },
+              "visible": { "text": "visibleNodes" },
+              "fallbacks": { "text": "fallbackCount" },
+              "cls": { "text": "clsGood" }
+            },
+            "tones": { "nodes": "ok", "visible": "data", "fallbacks": "idle", "cls": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Zero-eval predicates prune hidden nodes cleanly for free viewers.",
+            "values": {
+              "nodes": { "out": 1 },
+              "visible": { "out": 2 },
+              "fallbacks": { "text": "fallbackCount" },
+              "cls": { "text": "estimatedCls < 0.1" }
+            },
+            "tones": { "nodes": "ok", "visible": "ok", "fallbacks": "ok", "cls": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Schema Migration & Streaming Pipeline",
-        "nodes": [
-          {
-            "id": "req",
-            "label": "Client Version",
-            "text": "Schema Header",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "migrator",
-            "label": "Schema Migrator",
-            "text": "Pipeline Transform",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "stream",
-            "label": "Streaming Chunk",
-            "text": "Chunked Stream",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "req",
-            "to": "migrator",
-            "label": "Header Version"
-          },
-          {
-            "from": "migrator",
-            "to": "stream",
-            "label": "Transform Wire"
-          }
+        "template": "boxes",
+        "title": "SDUI Streaming & CLS Telemetry",
+        "boxes": [
+          { "id": "nodes", "label": "totalNodes", "tappable": true },
+          { "id": "visible", "label": "visibleNodes", "tappable": true },
+          { "id": "fallbacks", "label": "fallbackCount", "tappable": true },
+          { "id": "cls", "label": "clsGood", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "req"
-            ],
-            "caption": "Clients transmit supported schema version numbers in request headers."
+            "caption": "Modern HTTP streams multiplexed binary frames for fast first paint.",
+            "values": {
+              "nodes": "countSduiNodes",
+              "visible": "evaluateSimplePredicate",
+              "fallbacks": "KNOWN_TYPES",
+              "cls": "DATA"
+            },
+            "tones": { "nodes": "data", "visible": "idle", "fallbacks": "idle", "cls": "data" }
           },
           {
             "at": "say3",
-            "highlight": [
-              "migrator"
-            ],
-            "caption": "Automated transformation pipelines convert schema representations smoothly."
+            "caption": "Reserved section heights keep layout shift well inside the good threshold.",
+            "values": {
+              "nodes": "countSduiNodes",
+              "visible": "evaluateSimplePredicate",
+              "fallbacks": "KNOWN_TYPES",
+              "cls": "estimatedCls < 0.1"
+            },
+            "tones": { "nodes": "idle", "visible": "idle", "fallbacks": "idle", "cls": "ok" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "stream"
-            ],
-            "caption": "Streaming transfers deliver initial layout nodes with high performance."
+            "at": "say5",
+            "caption": "Counting every node verifies tree complexity before streaming payloads.",
+            "values": {
+              "nodes": "FREE -> total=6 | visible=5 | fallbacks=0 | clsGood=true",
+              "visible": "visibleNodes",
+              "fallbacks": "fallbackCount",
+              "cls": "clsGood"
+            },
+            "tones": { "nodes": "ok", "visible": "data", "fallbacks": "idle", "cls": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Zero-eval predicates prune hidden nodes cleanly for free viewers.",
+            "values": {
+              "nodes": "FREE -> total=6 | visible=5 | fallbacks=0 | clsGood=true",
+              "visible": "VIP  -> total=6 | visible=6 | fallbacks=0 | clsGood=true",
+              "fallbacks": "fallbackCount",
+              "cls": "estimatedCls < 0.1"
+            },
+            "tones": { "nodes": "ok", "visible": "ok", "fallbacks": "ok", "cls": "ok" }
           }
         ]
       }

@@ -1,719 +1,561 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 55,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "Milestone 10 Architectural Vision & Production System Topology",
-      "codeHash": "94b566447b630eb47f123e02fc3833c78fe6fc0d9d9652625763446da0f9452f",
+      "partTitle": "Milestone 10 Topology: App Router Layouts & Building auditPortalReadiness()",
+      "codeHash": "9d56ee98c0132868bbe9b6b70eaa6971b787cff2b259e3c189f0737c654787e0",
       "spec": {
-        "template": "flow",
-        "title": "Enterprise Edge-Native Portal Architecture",
-        "nodes": [
-          {
-            "id": "client",
-            "label": "User Client",
-            "text": "Global Client",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "edge",
-            "label": "Edge Layer",
-            "text": "Edge Middleware",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "origin",
-            "label": "Streaming Origin",
-            "text": "PPR Runtime",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sdui",
-            "label": "Dynamic Engine",
-            "text": "SDUI Resolver",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "client",
-            "to": "edge",
-            "label": "Request"
-          },
-          {
-            "from": "edge",
-            "to": "origin",
-            "label": "Enriched"
-          },
-          {
-            "from": "origin",
-            "to": "sdui",
-            "label": "Stream Holes"
-          }
+        "template": "boxes",
+        "title": "Milestone 10 Four-Pillar Readiness",
+        "boxes": [
+          { "id": "edge", "label": "edgeActive", "tappable": true },
+          { "id": "ppr", "label": "pprActive", "tappable": true },
+          { "id": "sdui", "label": "sduiActive", "tappable": true },
+          { "id": "cache", "label": "cacheActive", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "client",
-              "edge"
-            ],
-            "caption": "Global client requests encounter distributed edge middleware in milliseconds."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "edge"
-            ],
-            "caption": "The edge layer terminates unauthorized requests to protect infrastructure."
+            "caption": "Edge Middleware guards incoming requests with rate limits and verified headers.",
+            "values": {
+              "edge": { "text": "x-edge-verified" },
+              "ppr": { "text": "PPR" },
+              "sdui": { "text": "SDUI" },
+              "cache": { "text": "Cache" }
+            },
+            "tones": { "edge": "ok", "ppr": "idle", "sdui": "idle", "cache": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "origin",
-              "sdui"
-            ],
-            "caption": "Partial prerendering streams dynamic components without blocking paint."
+            "caption": "App Router strips route groups while keeping shared layouts mounted.",
+            "values": {
+              "edge": { "text": "x-edge-verified" },
+              "ppr": { "out": 1 },
+              "sdui": { "text": "SDUI" },
+              "cache": { "text": "Cache" }
+            },
+            "tones": { "edge": "ok", "ppr": "ok", "sdui": "idle", "cache": "idle" }
+          },
+          {
+            "at": "say8",
+            "caption": "All four subsystems must report healthy for portal readiness to pass.",
+            "values": {
+              "edge": { "out": 2 },
+              "ppr": { "out": 2 },
+              "sdui": { "out": 2 },
+              "cache": { "out": 2 }
+            },
+            "tones": { "edge": "ok", "ppr": "ok", "sdui": "ok", "cache": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Counting active subsystems flags degraded pillars immediately on dashboards.",
+            "values": {
+              "edge": { "out": 2 },
+              "ppr": { "out": 3 },
+              "sdui": { "text": "SDUI" },
+              "cache": { "out": 3 }
+            },
+            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "cache": "error" }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Enterprise Edge-Native Portal Architecture",
-        "nodes": [
-          {
-            "id": "client",
-            "label": "User Client",
-            "text": "Global Client",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "edge",
-            "label": "Edge Layer",
-            "text": "Edge Middleware",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "origin",
-            "label": "Streaming Origin",
-            "text": "PPR Runtime",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "sdui",
-            "label": "Dynamic Engine",
-            "text": "SDUI Resolver",
-            "tone": "data",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "client",
-            "to": "edge",
-            "label": "Request"
-          },
-          {
-            "from": "edge",
-            "to": "origin",
-            "label": "Enriched"
-          },
-          {
-            "from": "origin",
-            "to": "sdui",
-            "label": "Stream Holes"
-          }
+        "template": "boxes",
+        "title": "Milestone 10 Four-Pillar Readiness",
+        "boxes": [
+          { "id": "edge", "label": "edgeActive", "tappable": true },
+          { "id": "ppr", "label": "pprActive", "tappable": true },
+          { "id": "sdui", "label": "sduiActive", "tappable": true },
+          { "id": "cache", "label": "cacheActive", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "client",
-              "edge"
-            ],
-            "caption": "Global client requests encounter distributed edge middleware in milliseconds."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "edge"
-            ],
-            "caption": "The edge layer terminates unauthorized requests to protect infrastructure."
+            "caption": "Edge Middleware guards incoming requests with rate limits and verified headers.",
+            "values": {
+              "edge": "x-edge-verified",
+              "ppr": "PPR",
+              "sdui": "SDUI",
+              "cache": "Cache"
+            },
+            "tones": { "edge": "ok", "ppr": "idle", "sdui": "idle", "cache": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "origin",
-              "sdui"
-            ],
-            "caption": "Partial prerendering streams dynamic components without blocking paint."
+            "caption": "App Router strips route groups while keeping shared layouts mounted.",
+            "values": {
+              "edge": "x-edge-verified",
+              "ppr": "Route -> /jobs/staff-react | layouts=RootLayout,PortalLayout | defaultSlot=true",
+              "sdui": "SDUI",
+              "cache": "Cache"
+            },
+            "tones": { "edge": "ok", "ppr": "ok", "sdui": "idle", "cache": "idle" }
+          },
+          {
+            "at": "say8",
+            "caption": "All four subsystems must report healthy for portal readiness to pass.",
+            "values": {
+              "edge": "Healthy -> ready=true | active=4",
+              "ppr": "Healthy -> ready=true | active=4",
+              "sdui": "Healthy -> ready=true | active=4",
+              "cache": "Healthy -> ready=true | active=4"
+            },
+            "tones": { "edge": "ok", "ppr": "ok", "sdui": "ok", "cache": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "Counting active subsystems flags degraded pillars immediately on dashboards.",
+            "values": {
+              "edge": "Healthy -> ready=true | active=4",
+              "ppr": "Degraded -> ppr=false(3) | cache=false(3) | off=0",
+              "sdui": "SDUI",
+              "cache": "Degraded -> ppr=false(3) | cache=false(3) | off=0"
+            },
+            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "cache": "error" }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Integrated Edge Middleware & Context Hydration Pipeline",
-      "codeHash": "ce96081404ba450e05a93f3b280b6b4d318f3a0cbac250999be5d7956c2e3cb6",
+      "partTitle": "Edge Middleware Gate: Sliding-Window Rate Limiter, Verified JWT & Geo Context",
+      "codeHash": "23248782fea28da90877a103575e6ca79ad9dea98711f96528f9c008d26fd26c",
       "spec": {
-        "template": "flow",
-        "title": "Edge Middleware & Context Hydration Pipeline",
-        "nodes": [
-          {
-            "id": "rate",
-            "label": "Rate Limiter",
-            "text": "Token Bucket",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "crypto",
-            "label": "Token Verify",
-            "text": "Web Crypto API",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "geo",
-            "label": "Geo Injection",
-            "text": "Context Headers",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "rate",
-            "to": "crypto",
-            "label": "Rate Ok"
-          },
-          {
-            "from": "crypto",
-            "to": "geo",
-            "label": "Token Valid"
-          }
+        "template": "states",
+        "title": "Edge Middleware Gate States",
+        "states": [
+          { "id": "allow", "label": "200 Allowed" },
+          { "id": "limit", "label": "429 Throttled" },
+          { "id": "unauth", "label": "401 Rejected" }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "rate"
-            ],
-            "caption": "Rate limiting validation checks client request frequency against quotas."
+            "caption": "Sliding windows prune expired timestamps before throttling burst hits.",
+            "currentState": "limit",
+            "transition": { "from": "allow", "to": "limit", "label": { "out": 1 } },
+            "tone": "error"
           },
           {
             "at": "say3",
-            "highlight": [
-              "crypto"
-            ],
-            "caption": "Web crypto standards execute zero network token signature verifications."
+            "caption": "Cryptographic verification rejects expired tokens before route rewrites.",
+            "currentState": "unauth",
+            "transition": { "from": "allow", "to": "unauth", "label": { "text": "TOKEN_EXPIRED" } },
+            "tone": "error"
           },
           {
             "at": "say4",
-            "highlight": [
-              "geo"
-            ],
-            "caption": "Standardized geographic headers inject localized context into requests."
+            "caption": "Middleware overwrites spoofed headers with verified edge identity values.",
+            "currentState": "allow",
+            "transition": { "from": "unauth", "to": "allow", "label": { "text": "x-edge-verified" } },
+            "tone": "ok"
+          },
+          {
+            "at": "say7",
+            "caption": "Requests recover cleanly once the sliding window expires older bursts.",
+            "currentState": "allow",
+            "transition": { "from": "limit", "to": "allow", "label": { "out": 2 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Edge Middleware & Context Hydration Pipeline",
-        "nodes": [
-          {
-            "id": "rate",
-            "label": "Rate Limiter",
-            "text": "Token Bucket",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "crypto",
-            "label": "Token Verify",
-            "text": "Web Crypto API",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "geo",
-            "label": "Geo Injection",
-            "text": "Context Headers",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "rate",
-            "to": "crypto",
-            "label": "Rate Ok"
-          },
-          {
-            "from": "crypto",
-            "to": "geo",
-            "label": "Token Valid"
-          }
+        "template": "states",
+        "title": "Edge Middleware Gate States",
+        "states": [
+          { "id": "allow", "label": "200 Allowed" },
+          { "id": "limit", "label": "429 Throttled" },
+          { "id": "unauth", "label": "401 Rejected" }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "rate"
-            ],
-            "caption": "Rate limiting validation checks client request frequency against quotas."
+            "caption": "Sliding windows prune expired timestamps before throttling burst hits.",
+            "currentState": "limit",
+            "transition": { "from": "allow", "to": "limit", "label": "Burst -> r1=200 | r2=200 | r3=429(RATE_LIMITED)" },
+            "tone": "error"
           },
           {
             "at": "say3",
-            "highlight": [
-              "crypto"
-            ],
-            "caption": "Web crypto standards execute zero network token signature verifications."
+            "caption": "Cryptographic verification rejects expired tokens before route rewrites.",
+            "currentState": "unauth",
+            "transition": { "from": "allow", "to": "unauth", "label": "TOKEN_EXPIRED" },
+            "tone": "error"
           },
           {
             "at": "say4",
-            "highlight": [
-              "geo"
-            ],
-            "caption": "Standardized geographic headers inject localized context into requests."
+            "caption": "Middleware overwrites spoofed headers with verified edge identity values.",
+            "currentState": "allow",
+            "transition": { "from": "unauth", "to": "allow", "label": "x-edge-verified" },
+            "tone": "ok"
+          },
+          {
+            "at": "say7",
+            "caption": "Requests recover cleanly once the sliding window expires older bursts.",
+            "currentState": "allow",
+            "transition": { "from": "limit", "to": "allow", "label": "Auth & Window -> r4=401(TOKEN_EXPIRED) | r5=200 | hdr=usr_maya@EU-FRA" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "PPR Shell & Dynamic Hole Streaming Coordinator",
-      "codeHash": "7323e34114f5c64c4151b2fca1e6c03cb9ff3c985d440269daf72593ee8bd517",
+      "partTitle": "PPR Streaming Coordinator: Sorted Dynamic Holes, React.cache() & Zero CLS",
+      "codeHash": "9458a8c3012c9840be328dde39fc22c48bee8498da831073229eb6f0b31167aa",
       "spec": {
-        "template": "compare",
-        "title": "Static Shell Delivery vs Dynamic Holes Streaming",
-        "left": {
-          "title": "Static Shell",
-          "subtitle": "Edge Delivered",
-          "items": [
-            {
-              "label": "Navigation Frame",
-              "text": "Instant cached layout",
-              "tone": "ok"
-            },
-            {
-              "label": "Time To First Byte",
-              "text": "Fast initial paint",
-              "tone": "ok"
-            }
-          ]
-        },
-        "right": {
-          "title": "Dynamic Holes",
-          "subtitle": "Streaming Chunks",
-          "items": [
-            {
-              "label": "Suspense Hole",
-              "text": "Personalized data feed",
-              "tone": "data"
-            },
-            {
-              "label": "Zero Shift",
-              "text": "Skeleton bounding box",
-              "tone": "ok"
-            }
-          ]
-        },
+        "template": "flow",
+        "title": "Out-of-Order PPR Streaming Pipeline",
+        "nodes": [
+          { "id": "holes", "label": "holes", "tappable": true },
+          { "id": "sorted", "label": "sorted", "tappable": true },
+          { "id": "memo", "label": "reqMemo", "tappable": true },
+          { "id": "tags", "label": "tagMatches", "tappable": true }
+        ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The pre-rendered static shell delivers instantaneous initial paint."
+            "caption": "Modern connections stream multiplexed frames over one persistent pipe.",
+            "values": {
+              "holes": { "text": "DATA" },
+              "sorted": { "text": "latencyMs" },
+              "memo": { "text": "reqMemo" },
+              "tags": { "text": "jobs" }
+            },
+            "tones": { "holes": "data", "sorted": "idle", "memo": "idle", "tags": "idle" },
+            "arrows": [["holes", "sorted"]]
           },
           {
             "at": "say3",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Chunked transfer encoding keeps the connection open for streaming."
+            "caption": "Dynamic holes sort by completion latency so fast chunks flush first.",
+            "values": {
+              "holes": { "text": "holes" },
+              "sorted": { "out": 1 },
+              "memo": { "text": "reqMemo" },
+              "tags": { "text": "jobs" }
+            },
+            "tones": { "holes": "ok", "sorted": "ok", "memo": "idle", "tags": "idle" },
+            "arrows": [["holes", "sorted"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Skeleton bounding boxes ensure streaming bytes cause zero layout shift."
+            "at": "say5",
+            "caption": "Request memoization deduplicates profile reads inside one render tree.",
+            "values": {
+              "holes": { "text": "holes" },
+              "sorted": { "out": 1 },
+              "memo": { "text": "usr_maya" },
+              "tags": { "text": "jobs" }
+            },
+            "tones": { "holes": "ok", "sorted": "ok", "memo": "ok", "tags": "idle" },
+            "arrows": [["sorted", "memo"]]
+          },
+          {
+            "at": "say7",
+            "caption": "The coordinator sorts holes, filters matching tags, and confirms zero shift.",
+            "values": {
+              "holes": { "text": "holes" },
+              "sorted": { "out": 1 },
+              "memo": { "text": "usr_maya" },
+              "tags": { "out": 2 }
+            },
+            "tones": { "holes": "ok", "sorted": "ok", "memo": "ok", "tags": "ok" },
+            "arrows": [["memo", "tags"]]
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Static Shell Delivery vs Dynamic Holes Streaming",
-        "left": {
-          "title": "Static Shell",
-          "subtitle": "Edge Delivered",
-          "items": [
-            {
-              "label": "Navigation Frame",
-              "text": "Instant cached layout",
-              "tone": "ok"
-            },
-            {
-              "label": "Time To First Byte",
-              "text": "Fast initial paint",
-              "tone": "ok"
-            }
-          ]
-        },
-        "right": {
-          "title": "Dynamic Holes",
-          "subtitle": "Streaming Chunks",
-          "items": [
-            {
-              "label": "Suspense Hole",
-              "text": "Personalized data feed",
-              "tone": "data"
-            },
-            {
-              "label": "Zero Shift",
-              "text": "Skeleton bounding box",
-              "tone": "ok"
-            }
-          ]
-        },
+        "template": "flow",
+        "title": "Out-of-Order PPR Streaming Pipeline",
+        "nodes": [
+          { "id": "holes", "label": "holes", "tappable": true },
+          { "id": "sorted", "label": "sorted", "tappable": true },
+          { "id": "memo", "label": "reqMemo", "tappable": true },
+          { "id": "tags", "label": "tagMatches", "tappable": true }
+        ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "left"
-            ],
-            "caption": "The pre-rendered static shell delivers instantaneous initial paint."
+            "caption": "Modern connections stream multiplexed frames over one persistent pipe.",
+            "values": {
+              "holes": "DATA",
+              "sorted": "latencyMs",
+              "memo": "reqMemo",
+              "tags": "jobs"
+            },
+            "tones": { "holes": "data", "sorted": "idle", "memo": "idle", "tags": "idle" },
+            "arrows": [["holes", "sorted"]]
           },
           {
             "at": "say3",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Chunked transfer encoding keeps the connection open for streaming."
+            "caption": "Dynamic holes sort by completion latency so fast chunks flush first.",
+            "values": {
+              "holes": "holes",
+              "sorted": "StreamOrder -> applicants@20ms -> bookmark@35ms -> match@52ms",
+              "memo": "reqMemo",
+              "tags": "jobs"
+            },
+            "tones": { "holes": "ok", "sorted": "ok", "memo": "idle", "tags": "idle" },
+            "arrows": [["holes", "sorted"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Skeleton bounding boxes ensure streaming bytes cause zero layout shift."
+            "at": "say5",
+            "caption": "Request memoization deduplicates profile reads inside one render tree.",
+            "values": {
+              "holes": "holes",
+              "sorted": "StreamOrder -> applicants@20ms -> bookmark@35ms -> match@52ms",
+              "memo": "usr_maya",
+              "tags": "jobs"
+            },
+            "tones": { "holes": "ok", "sorted": "ok", "memo": "ok", "tags": "idle" },
+            "arrows": [["sorted", "memo"]]
+          },
+          {
+            "at": "say7",
+            "caption": "The coordinator sorts holes, filters matching tags, and confirms zero shift.",
+            "values": {
+              "holes": "holes",
+              "sorted": "StreamOrder -> applicants@20ms -> bookmark@35ms -> match@52ms",
+              "memo": "usr_maya",
+              "tags": "Cache & CLS -> dbQueries=1 | maxShiftPx=0 | tagMatches=job-1,job-2"
+            },
+            "tones": { "holes": "ok", "sorted": "ok", "memo": "ok", "tags": "ok" },
+            "arrows": [["memo", "tags"]]
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Dynamic SDUI Wire Interpreter & Component Polymorphism",
-      "codeHash": "6b2941db5efdac1750d3ddc703100cee9d5cfa978086f01894289707bb72c2f3",
+      "partTitle": "Secure SDUI Portal Engine: Map Registry, Zero-Eval Visibility & Sanitized Actions",
+      "codeHash": "43bca1cd4ea2c7974752f2165a47c0f8a6c2b286ef766c925c04db3950105782",
       "spec": {
-        "template": "flow",
-        "title": "Portal SDUI Polymorphic Component Engine",
-        "nodes": [
-          {
-            "id": "wire",
-            "label": "JSON Schema",
-            "text": "Wire Schema",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "registry",
-            "label": "Polymorphic Map",
-            "text": "Component Registry",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "fallback",
-            "label": "Fallback Box",
-            "text": "Defensive Boundary",
-            "tone": "error",
-            "tappable": false
-          },
-          {
-            "id": "bus",
-            "label": "Action Bus",
-            "text": "Declarative Actions",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "wire",
-            "to": "registry",
-            "label": "Lookup"
-          },
-          {
-            "from": "registry",
-            "to": "fallback",
-            "label": "Unknown"
-          },
-          {
-            "from": "registry",
-            "to": "bus",
-            "label": "Dispatch"
-          }
-        ],
+        "template": "compare",
+        "title": "Secure SDUI Rendering vs Blocked Threats",
+        "leftLabel": "Safe Portal Engine",
+        "rightLabel": "Blocked Threats",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "wire",
-              "registry"
-            ],
-            "caption": "The engine recursively traverses node hierarchies to resolve components."
+            "caption": "Structured virtual descriptors prevent untrusted JSON text from causing XSS.",
+            "left": {
+              "code": "({ tag: 'article', text: String(p.title || '') })",
+              "result": { "text": "JobBanner" },
+              "tone": "ok",
+              "checks": ["No raw HTML"]
+            },
+            "right": {
+              "code": "'<div>' + props.label + '</div>'",
+              "result": { "text": "XSS" },
+              "tone": "error",
+              "checks": ["HTML injection"]
+            }
           },
           {
             "at": "say3",
-            "highlight": [
-              "registry",
-              "fallback"
-            ],
-            "caption": "Fallback resolvers intercept unsupported widget types to prevent crashes."
+            "caption": "Map lookups block prototype keys and record fallback telemetry cleanly.",
+            "left": {
+              "code": "this.registry.get(node.type)",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Telemetry logged"]
+            },
+            "right": {
+              "code": "type: 'constructor'",
+              "result": { "text": "ExperimentalAiInsight" },
+              "tone": "error",
+              "checks": ["Fallback safe"]
+            }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "bus"
-            ],
-            "caption": "Interactive triggers emit structured action objects to the event bus."
+            "at": "say5",
+            "caption": "Zero-eval predicates and URL allowlists guard visibility and navigation.",
+            "left": {
+              "code": "isSafeNavigationUrl('/jobs/staff-react')",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["Safe path"]
+            },
+            "right": {
+              "code": "isSafeNavigationUrl('javascript:alert(1)')",
+              "result": { "text": "UNSAFE_URL" },
+              "tone": "error",
+              "checks": ["Blocked XSS"]
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "The hardened engine renders safe nodes while pruning hidden VIP banners.",
+            "left": {
+              "code": "engine.render(tree, { tier: 'FREE' })",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["visibleKids=3"]
+            },
+            "right": {
+              "code": "engine.dispatch({ type: 'NAVIGATE', url: 'javascript:alert(1)' })",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["Blocked unsafe"]
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Portal SDUI Polymorphic Component Engine",
-        "nodes": [
-          {
-            "id": "wire",
-            "label": "JSON Schema",
-            "text": "Wire Schema",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "registry",
-            "label": "Polymorphic Map",
-            "text": "Component Registry",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "fallback",
-            "label": "Fallback Box",
-            "text": "Defensive Boundary",
-            "tone": "error",
-            "tappable": false
-          },
-          {
-            "id": "bus",
-            "label": "Action Bus",
-            "text": "Declarative Actions",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "wire",
-            "to": "registry",
-            "label": "Lookup"
-          },
-          {
-            "from": "registry",
-            "to": "fallback",
-            "label": "Unknown"
-          },
-          {
-            "from": "registry",
-            "to": "bus",
-            "label": "Dispatch"
-          }
-        ],
+        "template": "compare",
+        "title": "Secure SDUI Rendering vs Blocked Threats",
+        "leftLabel": "Safe Portal Engine",
+        "rightLabel": "Blocked Threats",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "wire",
-              "registry"
-            ],
-            "caption": "The engine recursively traverses node hierarchies to resolve components."
+            "caption": "Structured virtual descriptors prevent untrusted JSON text from causing XSS.",
+            "left": {
+              "code": "({ tag: 'article', text: String(p.title || '') })",
+              "result": "JobBanner",
+              "tone": "ok",
+              "checks": ["No raw HTML"]
+            },
+            "right": {
+              "code": "'<div>' + props.label + '</div>'",
+              "result": "XSS",
+              "tone": "error",
+              "checks": ["HTML injection"]
+            }
           },
           {
             "at": "say3",
-            "highlight": [
-              "registry",
-              "fallback"
-            ],
-            "caption": "Fallback resolvers intercept unsupported widget types to prevent crashes."
+            "caption": "Map lookups block prototype keys and record fallback telemetry cleanly.",
+            "left": {
+              "code": "this.registry.get(node.type)",
+              "result": "Vdom -> root=section | visibleKids=3 | telemetry=unknown:constructor,unknown:ExperimentalAiInsight",
+              "tone": "ok",
+              "checks": ["Telemetry logged"]
+            },
+            "right": {
+              "code": "type: 'constructor'",
+              "result": "ExperimentalAiInsight",
+              "tone": "error",
+              "checks": ["Fallback safe"]
+            }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "bus"
-            ],
-            "caption": "Interactive triggers emit structured action objects to the event bus."
+            "at": "say5",
+            "caption": "Zero-eval predicates and URL allowlists guard visibility and navigation.",
+            "left": {
+              "code": "isSafeNavigationUrl('/jobs/staff-react')",
+              "result": "Actions -> ok:/jobs/staff-react | blocked:UNSAFE_URL",
+              "tone": "ok",
+              "checks": ["Safe path"]
+            },
+            "right": {
+              "code": "isSafeNavigationUrl('javascript:alert(1)')",
+              "result": "UNSAFE_URL",
+              "tone": "error",
+              "checks": ["Blocked XSS"]
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "The hardened engine renders safe nodes while pruning hidden VIP banners.",
+            "left": {
+              "code": "engine.render(tree, { tier: 'FREE' })",
+              "result": "Vdom -> root=section | visibleKids=3 | telemetry=unknown:constructor,unknown:ExperimentalAiInsight",
+              "tone": "ok",
+              "checks": ["visibleKids=3"]
+            },
+            "right": {
+              "code": "engine.dispatch({ type: 'NAVIGATE', url: 'javascript:alert(1)' })",
+              "result": "Actions -> ok:/jobs/staff-react | blocked:UNSAFE_URL",
+              "tone": "error",
+              "checks": ["Blocked unsafe"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "End-to-End Milestone Production Verification, SLA Conformance & Zero-Downtime Pipeline",
-      "codeHash": "e6ee6cfdbb6bdad21c52ec8a7ebde86833ef177f935e75c38ff5937b541be8f2",
+      "partTitle": "Milestone 10 Production Certification Suite & Building certifyMilestone10SLA()",
+      "codeHash": "1462dbcce0f06a558f34d6eb0fbe7844720e55624190a770ff8ef010c373fcb3",
       "spec": {
         "template": "states",
-        "title": "Milestone 10 Production SLA Verification States",
+        "title": "Milestone 10 SLA Certification Gate",
         "states": [
-          {
-            "id": "auth",
-            "label": "Edge Auth",
-            "text": "Target Under Five Ms",
-            "tone": "ok"
-          },
-          {
-            "id": "ttfb",
-            "label": "Shell TTFB",
-            "text": "Target Under Thirty Ms",
-            "tone": "ok"
-          },
-          {
-            "id": "stream",
-            "label": "Stream Time",
-            "text": "Target Hundred Ms",
-            "tone": "ok"
-          },
-          {
-            "id": "cert",
-            "label": "SLA Certified",
-            "text": "Production Grade A+",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "auth",
-            "to": "ttfb",
-            "label": "Passed"
-          },
-          {
-            "from": "ttfb",
-            "to": "stream",
-            "label": "Passed"
-          },
-          {
-            "from": "stream",
-            "to": "cert",
-            "label": "All Passed"
-          }
+          { "id": "certified", "label": "Grade A+ Ready" },
+          { "id": "edge", "label": "Boundary Pass" },
+          { "id": "failed", "label": "Non-Compliant" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "auth",
-              "ttfb"
-            ],
-            "caption": "Verification suites programmatically audit essential golden signals."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "stream",
-              "cert"
-            ],
-            "caption": "Low latency ensures security checks do not penalize user speed."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "cert"
-            ],
-            "caption": "Edge routing rules automatically manage canary traffic deployments."
+            "caption": "Fast static shells keep time to first byte within the inclusive target.",
+            "currentState": "certified",
+            "transition": { "from": "certified", "to": "certified", "label": { "out": 2 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say5",
+            "caption": "Slow edge auth latency triggers non-compliance even when shells are fast.",
+            "currentState": "failed",
+            "transition": { "from": "certified", "to": "failed", "label": { "out": 5 } },
+            "tone": "error"
+          },
+          {
+            "at": "say6",
+            "caption": "Layout shift breaches reject the build to protect visual stability.",
+            "currentState": "failed",
+            "transition": { "from": "certified", "to": "failed", "label": { "out": 6 } },
+            "tone": "error"
+          },
+          {
+            "at": "say8",
+            "caption": "Exact inclusive boundaries certify cleanly as production ready.",
+            "currentState": "edge",
+            "transition": { "from": "failed", "to": "edge", "label": { "out": 3 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Milestone 10 Production SLA Verification States",
+        "title": "Milestone 10 SLA Certification Gate",
         "states": [
-          {
-            "id": "auth",
-            "label": "Edge Auth",
-            "text": "Target Under Five Ms",
-            "tone": "ok"
-          },
-          {
-            "id": "ttfb",
-            "label": "Shell TTFB",
-            "text": "Target Under Thirty Ms",
-            "tone": "ok"
-          },
-          {
-            "id": "stream",
-            "label": "Stream Time",
-            "text": "Target Hundred Ms",
-            "tone": "ok"
-          },
-          {
-            "id": "cert",
-            "label": "SLA Certified",
-            "text": "Production Grade A+",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "auth",
-            "to": "ttfb",
-            "label": "Passed"
-          },
-          {
-            "from": "ttfb",
-            "to": "stream",
-            "label": "Passed"
-          },
-          {
-            "from": "stream",
-            "to": "cert",
-            "label": "All Passed"
-          }
+          { "id": "certified", "label": "Grade A+ Ready" },
+          { "id": "edge", "label": "Boundary Pass" },
+          { "id": "failed", "label": "Non-Compliant" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "auth",
-              "ttfb"
-            ],
-            "caption": "Verification suites programmatically audit essential golden signals."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "stream",
-              "cert"
-            ],
-            "caption": "Low latency ensures security checks do not penalize user speed."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "cert"
-            ],
-            "caption": "Edge routing rules automatically manage canary traffic deployments."
+            "caption": "Fast static shells keep time to first byte within the inclusive target.",
+            "currentState": "certified",
+            "transition": { "from": "certified", "to": "certified", "label": "Nominal -> certified=true | grade=GRADE A+ PRODUCTION READY" },
+            "tone": "ok"
+          },
+          {
+            "at": "say5",
+            "caption": "Slow edge auth latency triggers non-compliance even when shells are fast.",
+            "currentState": "failed",
+            "transition": { "from": "certified", "to": "failed", "label": "SlowAuth -> certified=false | grade=NON-COMPLIANT" },
+            "tone": "error"
+          },
+          {
+            "at": "say6",
+            "caption": "Layout shift breaches reject the build to protect visual stability.",
+            "currentState": "failed",
+            "transition": { "from": "certified", "to": "failed", "label": "BadCls -> certified=false | grade=NON-COMPLIANT" },
+            "tone": "error"
+          },
+          {
+            "at": "say8",
+            "caption": "Exact inclusive boundaries certify cleanly as production ready.",
+            "currentState": "edge",
+            "transition": { "from": "failed", "to": "edge", "label": "ExactEdge -> certified=true | grade=GRADE A+ PRODUCTION READY" },
+            "tone": "ok"
           }
         ]
       }

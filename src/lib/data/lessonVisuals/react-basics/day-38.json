@@ -2,1273 +2,460 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 38,
-  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
-  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
-      "partTitle": "Urgent vs Non-Urgent Updates: The Anatomy of Main-Thread UI Freezes",
-      "codeHash": "5f69fe88ec45914af4d8fe0a980a3edcb9a3ecae526b5a2a2c19499b2a22edda",
+      "partIndex": 0,
+      "partTitle": "Urgent Input vs. Non-Urgent Transitions (SyncLane vs. TransitionLane)",
+      "codeHash": "6b662a2c8cc40bee40f04e98b4521354937f92286cf52be0834322f0db9cc2a2",
       "spec": {
-        "template": "boxes",
-        "title": "Urgent vs Non-Urgent Slicing",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "stateInput"
-          },
-          {
-            "id": "b2",
-            "label": "filteredCount"
-          },
-          {
-            "id": "b3",
-            "label": "droppedFrames"
-          },
-          {
-            "id": "b4",
-            "label": "sliceSize"
-          }
-        ],
+        "template": "compare",
+        "title": "Blocking setState vs. useTransition Split Updates",
+        "leftLabel": "Blocking Update",
+        "rightLabel": "useTransition Split",
         "steps": [
           {
-            "at": "say2",
-            "caption": "Synchronous updates execute in same block freezing the browser thread.",
-            "values": {
-              "b1": {
-                "text": "stateInput"
-              },
-              "b2": {
-                "text": "filteredCount"
-              },
-              "b3": {
-                "text": "droppedFrames"
-              },
-              "b4": {
-                "text": "sliceSize"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "error",
-              "b3": "error",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Direct physical manipulation demands immediate tactile user feedback.",
-            "values": {
-              "b1": {
-                "text": "stateInput"
-              },
-              "b2": {
-                "text": "filteredCount"
-              },
-              "b3": {
-                "text": "droppedFrames"
-              },
-              "b4": {
-                "text": "sliceSize"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "caption": "Route non-urgent filter state updates into interruptible TransitionLane slices.",
+            "left": { "code": "setFilteredQuery(val)", "result": { "text": "BLOCKING" }, "tone": "error", "checks": ["Locks main thread"] },
+            "right": { "code": "startTransition(() => setFilteredQuery(val))", "result": { "text": "TRANSITION" }, "tone": "ok", "checks": ["Interruptible slices"] }
           },
           {
-            "at": "say4",
-            "caption": "Debouncing delays heavy renders without solving main thread freezes.",
-            "values": {
-              "b1": {
-                "text": "stateInput"
-              },
-              "b2": {
-                "text": "filteredCount"
-              },
-              "b3": {
-                "text": "droppedFrames"
-              },
-              "b4": {
-                "text": "sliceSize"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "error",
-              "b3": "error",
-              "b4": "idle"
-            }
+            "at": "say6",
+            "caption": "Observe how blocking updates drop frames before echoing typed letters.",
+            "left": { "code": "simulateBlockingRender(100)", "result": { "out": 1 }, "tone": "error", "checks": ["Laggy typing"] },
+            "right": { "code": "setInputValue(val)", "result": { "text": "SyncLane" }, "tone": "ok", "checks": ["Instant keystroke"] }
           },
           {
-            "at": "say5",
-            "caption": "Transitions time slice computations keeping main thread responsive.",
-            "values": {
-              "b1": {
-                "text": "stateInput"
-              },
-              "b2": {
-                "text": "filteredCount"
-              },
-              "b3": {
-                "text": "droppedFrames"
-              },
-              "b4": {
-                "text": "sliceSize"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "at": "say7",
+            "caption": "Split urgent input echoes from heavy table renders to eliminate jank.",
+            "left": { "code": "droppedFrames = 6", "result": { "out": 1 }, "tone": "error", "checks": ["Six dropped frames"] },
+            "right": { "code": "simulateTransitionRender(2, 100, 5)", "result": { "out": 2 }, "tone": "ok", "checks": ["Zero dropped frames"] }
+          },
+          {
+            "at": "say12",
+            "caption": "Keep two separate state variables so typing stays responsive always.",
+            "left": { "code": "One shared inputValue", "result": { "out": 1 }, "tone": "error", "checks": ["Coupled states"] },
+            "right": { "code": "inputValue + filteredQuery", "result": { "out": 2 }, "tone": "ok", "checks": ["Independent lanes"] }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Urgent vs Non-Urgent Slicing",
-        "boxes": [
-          {
-            "id": "b1",
-            "label": "stateInput"
-          },
-          {
-            "id": "b2",
-            "label": "filteredCount"
-          },
-          {
-            "id": "b3",
-            "label": "droppedFrames"
-          },
-          {
-            "id": "b4",
-            "label": "sliceSize"
-          }
-        ],
+        "template": "compare",
+        "title": "Blocking setState vs. useTransition Split Updates",
+        "leftLabel": "Blocking Update",
+        "rightLabel": "useTransition Split",
         "steps": [
           {
-            "at": "say2",
-            "caption": "Synchronous updates execute in same block freezing the browser thread.",
-            "values": {
-              "b1": {
-                "text": "stateInput"
-              },
-              "b2": {
-                "text": "filteredCount"
-              },
-              "b3": {
-                "text": "droppedFrames"
-              },
-              "b4": {
-                "text": "sliceSize"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "error",
-              "b3": "error",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Direct physical manipulation demands immediate tactile user feedback.",
-            "values": {
-              "b1": {
-                "text": "stateInput"
-              },
-              "b2": {
-                "text": "filteredCount"
-              },
-              "b3": {
-                "text": "droppedFrames"
-              },
-              "b4": {
-                "text": "sliceSize"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
+            "caption": "Route non-urgent filter state updates into interruptible TransitionLane slices.",
+            "left": { "code": "setFilteredQuery(val)", "result": "Synchronous 100ms freeze", "tone": "error", "checks": ["Locks main thread"] },
+            "right": { "code": "startTransition(() => setFilteredQuery(val))", "result": "Scheduled on TransitionLane", "tone": "ok", "checks": ["Interruptible slices"] }
           },
           {
-            "at": "say4",
-            "caption": "Debouncing delays heavy renders without solving main thread freezes.",
-            "values": {
-              "b1": {
-                "text": "stateInput"
-              },
-              "b2": {
-                "text": "filteredCount"
-              },
-              "b3": {
-                "text": "droppedFrames"
-              },
-              "b4": {
-                "text": "sliceSize"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "error",
-              "b3": "error",
-              "b4": "idle"
-            }
+            "at": "say6",
+            "caption": "Observe how blocking updates drop frames before echoing typed letters.",
+            "left": { "code": "simulateBlockingRender(100)", "result": "BLOCKING -> inputLatency=100ms, droppedFrames=6", "tone": "error", "checks": ["Laggy typing"] },
+            "right": { "code": "setInputValue(val)", "result": "SyncLane (~2ms echo)", "tone": "ok", "checks": ["Instant keystroke"] }
           },
           {
-            "at": "say5",
-            "caption": "Transitions time slice computations keeping main thread responsive.",
-            "values": {
-              "b1": {
-                "text": "stateInput"
-              },
-              "b2": {
-                "text": "filteredCount"
-              },
-              "b3": {
-                "text": "droppedFrames"
-              },
-              "b4": {
-                "text": "sliceSize"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "at": "say7",
+            "caption": "Split urgent input echoes from heavy table renders to eliminate jank.",
+            "left": { "code": "droppedFrames = 6", "result": "BLOCKING -> inputLatency=100ms, droppedFrames=6", "tone": "error", "checks": ["Six dropped frames"] },
+            "right": { "code": "simulateTransitionRender(2, 100, 5)", "result": "TRANSITION -> inputLatency=2ms, slices=20, droppedFrames=0", "tone": "ok", "checks": ["Zero dropped frames"] }
+          },
+          {
+            "at": "say12",
+            "caption": "Keep two separate state variables so typing stays responsive always.",
+            "left": { "code": "One shared inputValue", "result": "BLOCKING -> inputLatency=100ms, droppedFrames=6", "tone": "error", "checks": ["Coupled states"] },
+            "right": { "code": "inputValue + filteredQuery", "result": "TRANSITION -> inputLatency=2ms, slices=20, droppedFrames=0", "tone": "ok", "checks": ["Independent lanes"] }
           }
         ]
       }
     },
     {
-      "partTitle": "The isPending State Machine: Optimistic Indicators and Visual Continuity",
-      "codeHash": "29cc94c78324dcfb110e395c652ec15b9ec052116b16d2cf3f7bf0af9728426b",
+      "partIndex": 1,
+      "partTitle": "Optimistic Visual Feedback with isPending & Building getOptimisticStyle()",
+      "codeHash": "0dd4c3fe7c47220019fe8774914560546ec1a6d91202b6d97223e13550f4c813",
       "spec": {
         "template": "states",
-        "title": "Optimistic State Machine",
+        "title": "Optimistic Transition Feedback: IDLE -> PENDING -> SYNCED",
         "states": [
-          {
-            "id": "s1",
-            "label": "isPending"
-          },
-          {
-            "id": "s2",
-            "label": "currentData"
-          },
-          {
-            "id": "s3",
-            "label": "pendingData"
-          },
-          {
-            "id": "s4",
-            "label": "visualStyle"
-          }
+          { "id": "idle", "label": "IDLE" },
+          { "id": "pending", "label": "PENDING" },
+          { "id": "synced", "label": "SYNCED" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Flag toggles synchronously to true before background rendering.",
-            "values": {
-              "s1": {
-                "text": "isPending"
-              },
-              "s2": {
-                "text": "currentData"
-              },
-              "s3": {
-                "text": "pendingData"
-              },
-              "s4": {
-                "text": "visualStyle"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Synchronous toggle enables immediate optimistic visual confirmation.",
-            "values": {
-              "s1": {
-                "text": "isPending"
-              },
-              "s2": {
-                "text": "currentData"
-              },
-              "s3": {
-                "text": "pendingData"
-              },
-              "s4": {
-                "text": "visualStyle"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "data",
-              "s4": "ok"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Existing screen remains readable eliminating jarring layout shifts.",
-            "values": {
-              "s1": {
-                "text": "isPending"
-              },
-              "s2": {
-                "text": "currentData"
-              },
-              "s3": {
-                "text": "pendingData"
-              },
-              "s4": {
-                "text": "visualStyle"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "data",
-              "s4": "ok"
-            }
+            "caption": "Flip isPending true urgently so users receive calm progress feedback.",
+            "currentState": "pending",
+            "transition": { "from": "idle", "to": "pending", "label": { "out": 2 } },
+            "tone": "data"
           },
           {
             "at": "say5",
-            "caption": "Concurrent reconciler preserves visual continuity on suspension.",
-            "values": {
-              "s1": {
-                "text": "isPending"
-              },
-              "s2": {
-                "text": "currentData"
-              },
-              "s3": {
-                "text": "pendingData"
-              },
-              "s4": {
-                "text": "visualStyle"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "caption": "Reset isPending back to false atomically once the transition commits.",
+            "currentState": "synced",
+            "transition": { "from": "pending", "to": "synced", "label": { "out": 3 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say9",
+            "caption": "Return dimmed opacity and progress cursor whenever isPending is true.",
+            "currentState": "pending",
+            "transition": { "from": "idle", "to": "pending", "label": { "out": 2 } },
+            "tone": "data"
+          },
+          {
+            "at": "say10",
+            "caption": "Restore full opacity and default cursor cleanly when isPending is false.",
+            "currentState": "idle",
+            "transition": { "from": "synced", "to": "idle", "label": { "out": 1 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Optimistic State Machine",
+        "title": "Optimistic Transition Feedback: IDLE -> PENDING -> SYNCED",
         "states": [
-          {
-            "id": "s1",
-            "label": "isPending"
-          },
-          {
-            "id": "s2",
-            "label": "currentData"
-          },
-          {
-            "id": "s3",
-            "label": "pendingData"
-          },
-          {
-            "id": "s4",
-            "label": "visualStyle"
-          }
+          { "id": "idle", "label": "IDLE" },
+          { "id": "pending", "label": "PENDING" },
+          { "id": "synced", "label": "SYNCED" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Flag toggles synchronously to true before background rendering.",
-            "values": {
-              "s1": {
-                "text": "isPending"
-              },
-              "s2": {
-                "text": "currentData"
-              },
-              "s3": {
-                "text": "pendingData"
-              },
-              "s4": {
-                "text": "visualStyle"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Synchronous toggle enables immediate optimistic visual confirmation.",
-            "values": {
-              "s1": {
-                "text": "isPending"
-              },
-              "s2": {
-                "text": "currentData"
-              },
-              "s3": {
-                "text": "pendingData"
-              },
-              "s4": {
-                "text": "visualStyle"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "data",
-              "s3": "data",
-              "s4": "ok"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Existing screen remains readable eliminating jarring layout shifts.",
-            "values": {
-              "s1": {
-                "text": "isPending"
-              },
-              "s2": {
-                "text": "currentData"
-              },
-              "s3": {
-                "text": "pendingData"
-              },
-              "s4": {
-                "text": "visualStyle"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "data",
-              "s4": "ok"
-            }
+            "caption": "Flip isPending true urgently so users receive calm progress feedback.",
+            "currentState": "pending",
+            "transition": { "from": "idle", "to": "pending", "label": "PENDING -> opacity=0.6, cursor=progress, isUpdating=true" },
+            "tone": "data"
           },
           {
             "at": "say5",
-            "caption": "Concurrent reconciler preserves visual continuity on suspension.",
-            "values": {
-              "s1": {
-                "text": "isPending"
-              },
-              "s2": {
-                "text": "currentData"
-              },
-              "s3": {
-                "text": "pendingData"
-              },
-              "s4": {
-                "text": "visualStyle"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "caption": "Reset isPending back to false atomically once the transition commits.",
+            "currentState": "synced",
+            "transition": { "from": "pending", "to": "synced", "label": "SYNCED -> opacity=1, cursor=default, isUpdating=false, freshObj=true" },
+            "tone": "ok"
+          },
+          {
+            "at": "say9",
+            "caption": "Return dimmed opacity and progress cursor whenever isPending is true.",
+            "currentState": "pending",
+            "transition": { "from": "idle", "to": "pending", "label": "PENDING -> opacity=0.6, cursor=progress, isUpdating=true" },
+            "tone": "data"
+          },
+          {
+            "at": "say10",
+            "caption": "Restore full opacity and default cursor cleanly when isPending is false.",
+            "currentState": "idle",
+            "transition": { "from": "synced", "to": "idle", "label": "IDLE -> opacity=1, cursor=default, isUpdating=false" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
-      "partTitle": "Interruptible Rendering in Action: Preempting Background Transitions with Keystrokes",
-      "codeHash": "a1de8a27e6cb9344e187d3aaf3dfa2e57167a8edacb306dd179ef99e80768bbb",
+      "partIndex": 2,
+      "partTitle": "Mid-Flight Preemption Under Rapid Typing & Building auditPreemption()",
+      "codeHash": "06fc1f0d7724ed06d5b50efd261ce6949f1b7a269a50246995164d365cc7caf6",
       "spec": {
         "template": "flow",
-        "title": "Interruptible Reconciler Flow",
+        "title": "Preemption Flow: activeTask -> auditPreemption -> savedUnits",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "activeTask"
-          },
-          {
-            "id": "n2",
-            "label": "processSlice"
-          },
-          {
-            "id": "n3",
-            "label": "handleUrgentInput"
-          },
-          {
-            "id": "n4",
-            "label": "discardedWorkCount"
-          }
+          { "id": "activeTask", "label": "activeTask", "tappable": true },
+          { "id": "guard", "label": "auditPreemption", "tappable": true },
+          { "id": "saved", "label": "savedUnits", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "User typing starts heavy background filtering across macro tasks.",
+            "at": "say10",
+            "caption": "Abort an older query mid-flight whenever a different urgent query arrives.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "processSlice"
-              },
-              "n3": {
-                "text": "handleUrgentInput"
-              },
-              "n4": {
-                "text": "discardedWorkCount"
-              }
+              "activeTask": { "text": "activeTask" },
+              "guard": { "out": 1 },
+              "saved": { "out": 2 }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "activeTask": "data", "guard": "ok", "saved": "ok" },
+            "arrows": [["activeTask", "guard"], ["guard", "saved"]]
           },
           {
-            "at": "say3",
-            "caption": "Urgent keystroke arrives while background render is in progress.",
+            "at": "say12",
+            "caption": "Keep running calmly without aborting when the incoming query matches.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "processSlice"
-              },
-              "n3": {
-                "text": "handleUrgentInput"
-              },
-              "n4": {
-                "text": "discardedWorkCount"
-              }
+              "activeTask": { "text": "incomingUrgentQuery" },
+              "guard": { "out": 3 },
+              "saved": { "text": "shouldAbort" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "activeTask": "ok", "guard": "ok", "saved": "idle" },
+            "arrows": [["activeTask", "guard"]]
           },
           {
-            "at": "say4",
-            "caption": "Reconciler discards stale in progress tree to service keystroke.",
+            "at": "say13",
+            "caption": "Return false with zero saved units cleanly when activeTask is null.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "processSlice"
-              },
-              "n3": {
-                "text": "handleUrgentInput"
-              },
-              "n4": {
-                "text": "discardedWorkCount"
-              }
+              "activeTask": { "text": "null" },
+              "guard": { "out": 4 },
+              "saved": { "text": "savedUnits" }
             },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "error",
-              "n4": "error"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "activeTask": "idle", "guard": "ok", "saved": "idle" },
+            "arrows": [["guard", "saved"]]
           },
           {
-            "at": "say5",
-            "caption": "Mathematical lane priorities guarantee zero typing lag for users.",
+            "at": "say14",
+            "caption": "Handle already-finished tasks gracefully with zero remaining saved units.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "processSlice"
-              },
-              "n3": {
-                "text": "handleUrgentInput"
-              },
-              "n4": {
-                "text": "discardedWorkCount"
-              }
+              "activeTask": { "text": "activeTask" },
+              "guard": { "out": 5 },
+              "saved": { "out": 5 }
             },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n4"
-              ]
-            ]
+            "tones": { "activeTask": "data", "guard": "ok", "saved": "ok" },
+            "arrows": [["activeTask", "guard"], ["guard", "saved"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Interruptible Reconciler Flow",
+        "title": "Preemption Flow: activeTask -> auditPreemption -> savedUnits",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "activeTask"
-          },
-          {
-            "id": "n2",
-            "label": "processSlice"
-          },
-          {
-            "id": "n3",
-            "label": "handleUrgentInput"
-          },
-          {
-            "id": "n4",
-            "label": "discardedWorkCount"
-          }
+          { "id": "activeTask", "label": "activeTask", "tappable": true },
+          { "id": "guard", "label": "auditPreemption", "tappable": true },
+          { "id": "saved", "label": "savedUnits", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "User typing starts heavy background filtering across macro tasks.",
+            "at": "say10",
+            "caption": "Abort an older query mid-flight whenever a different urgent query arrives.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "processSlice"
-              },
-              "n3": {
-                "text": "handleUrgentInput"
-              },
-              "n4": {
-                "text": "discardedWorkCount"
-              }
+              "activeTask": "{ query: 'A', total: 100, done: 30 }",
+              "guard": "A->AB: abort=true, saved=70",
+              "saved": "React->ReactJS: abort=true, saved=200"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "idle",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n2"
-              ]
-            ]
+            "tones": { "activeTask": "data", "guard": "ok", "saved": "ok" },
+            "arrows": [["activeTask", "guard"], ["guard", "saved"]]
           },
           {
-            "at": "say3",
-            "caption": "Urgent keystroke arrives while background render is in progress.",
+            "at": "say12",
+            "caption": "Keep running calmly without aborting when the incoming query matches.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "processSlice"
-              },
-              "n3": {
-                "text": "handleUrgentInput"
-              },
-              "n4": {
-                "text": "discardedWorkCount"
-              }
+              "activeTask": "{ query: 'AB', total: 100, done: 40 } vs 'AB'",
+              "guard": "same query AB: abort=false, saved=0",
+              "saved": "shouldAbort=false (keeps progress!)"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "idle",
-              "n4": "idle"
-            },
-            "arrows": [
-              [
-                "n2",
-                "n3"
-              ]
-            ]
+            "tones": { "activeTask": "ok", "guard": "ok", "saved": "idle" },
+            "arrows": [["activeTask", "guard"]]
           },
           {
-            "at": "say4",
-            "caption": "Reconciler discards stale in progress tree to service keystroke.",
+            "at": "say13",
+            "caption": "Return false with zero saved units cleanly when activeTask is null.",
             "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "processSlice"
-              },
-              "n3": {
-                "text": "handleUrgentInput"
-              },
-              "n4": {
-                "text": "discardedWorkCount"
-              }
+              "activeTask": "null (no active task)",
+              "guard": "null task: abort=false, saved=0",
+              "saved": "savedUnits=0"
             },
-            "tones": {
-              "n1": "data",
-              "n2": "ok",
-              "n3": "error",
-              "n4": "error"
-            },
-            "arrows": [
-              [
-                "n3",
-                "n4"
-              ]
-            ]
+            "tones": { "activeTask": "idle", "guard": "ok", "saved": "idle" },
+            "arrows": [["guard", "saved"]]
           },
+          {
+            "at": "say14",
+            "caption": "Handle already-finished tasks gracefully with zero remaining saved units.",
+            "values": {
+              "activeTask": "{ query: 'X', total: 80, done: 80 } vs 'XY'",
+              "guard": "done===total: abort=true, saved=0",
+              "saved": "done===total: abort=true, saved=0"
+            },
+            "tones": { "activeTask": "data", "guard": "ok", "saved": "ok" },
+            "arrows": [["activeTask", "guard"], ["guard", "saved"]]
+          }
+        ]
+      }
+    },
+    {
+      "partIndex": 3,
+      "partTitle": "Multi-Tab Switching, Atomic Commits & Preventing Visual Tearing",
+      "codeHash": "620f72b2a90e9cf0bb593062602a862757112d9173935d6b6335728522fefb13",
+      "spec": {
+        "template": "states",
+        "title": "Backstage Tab Transition: All Jobs -> Preempted Analytics -> Interview Prep",
+        "states": [
+          { "id": "allJobs", "label": "All Jobs" },
+          { "id": "analytics", "label": "Salary Analytics" },
+          { "id": "prep", "label": "Interview Prep" }
+        ],
+        "steps": [
           {
             "at": "say5",
-            "caption": "Mathematical lane priorities guarantee zero typing lag for users.",
-            "values": {
-              "n1": {
-                "text": "activeTask"
-              },
-              "n2": {
-                "text": "processSlice"
-              },
-              "n3": {
-                "text": "handleUrgentInput"
-              },
-              "n4": {
-                "text": "discardedWorkCount"
-              }
-            },
-            "tones": {
-              "n1": "ok",
-              "n2": "ok",
-              "n3": "ok",
-              "n4": "ok"
-            },
-            "arrows": [
-              [
-                "n1",
-                "n4"
-              ]
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "partTitle": "Concurrent State Batching and Multi-Transition Coordination",
-      "codeHash": "542b19e41117b228caee309a959a710dfcd182a8886b1f21259662a9b2ef6b20",
-      "spec": {
-        "template": "states",
-        "title": "Multi Transition Batching",
-        "states": [
-          {
-            "id": "s1",
-            "label": "activeTransitions"
+            "caption": "Keep All Jobs visible while rendering Salary Analytics quietly off-screen.",
+            "currentState": "allJobs",
+            "transition": { "from": "allJobs", "to": "analytics", "label": { "out": 1 } },
+            "tone": "data"
           },
           {
-            "id": "s2",
-            "label": "transitionCounter"
+            "at": "say6",
+            "caption": "Discard half-built Salary Analytics backstage when Interview Prep is clicked.",
+            "currentState": "analytics",
+            "transition": { "from": "analytics", "to": "prep", "label": { "out": 2 } },
+            "tone": "error"
           },
           {
-            "id": "s3",
-            "label": "appState"
+            "at": "say7",
+            "caption": "Avoid partial DOM mutations until Interview Prep finishes every slice cleanly.",
+            "currentState": "allJobs",
+            "transition": { "from": "allJobs", "to": "prep", "label": { "out": 3 } },
+            "tone": "data"
           },
           {
-            "id": "s4",
-            "label": "processTransition"
-          }
-        ],
-        "steps": [
-          {
-            "at": "say2",
-            "caption": "Multi lane architecture tracks concurrent in flight transitions.",
-            "values": {
-              "s1": {
-                "text": "activeTransitions"
-              },
-              "s2": {
-                "text": "transitionCounter"
-              },
-              "s3": {
-                "text": "appState"
-              },
-              "s4": {
-                "text": "processTransition"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Automatic batching unifies multiple mutations into atomic commit.",
-            "values": {
-              "s1": {
-                "text": "activeTransitions"
-              },
-              "s2": {
-                "text": "transitionCounter"
-              },
-              "s3": {
-                "text": "appState"
-              },
-              "s4": {
-                "text": "processTransition"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "ok",
-              "s3": "idle",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Sequence identifiers prevent stale responses overwriting state.",
-            "values": {
-              "s1": {
-                "text": "activeTransitions"
-              },
-              "s2": {
-                "text": "transitionCounter"
-              },
-              "s3": {
-                "text": "appState"
-              },
-              "s4": {
-                "text": "processTransition"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "data",
-              "s4": "idle"
-            }
-          },
-          {
-            "at": "say8",
-            "caption": "Reconciler prevents state tearing through atomic DOM mutations.",
-            "values": {
-              "s1": {
-                "text": "activeTransitions"
-              },
-              "s2": {
-                "text": "transitionCounter"
-              },
-              "s3": {
-                "text": "appState"
-              },
-              "s4": {
-                "text": "processTransition"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "at": "say9",
+            "caption": "Swap committedTab atomically to Interview Prep with zero visual tearing.",
+            "currentState": "prep",
+            "transition": { "from": "allJobs", "to": "prep", "label": { "out": 4 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Multi Transition Batching",
+        "title": "Backstage Tab Transition: All Jobs -> Preempted Analytics -> Interview Prep",
         "states": [
-          {
-            "id": "s1",
-            "label": "activeTransitions"
-          },
-          {
-            "id": "s2",
-            "label": "transitionCounter"
-          },
-          {
-            "id": "s3",
-            "label": "appState"
-          },
-          {
-            "id": "s4",
-            "label": "processTransition"
-          }
+          { "id": "allJobs", "label": "All Jobs" },
+          { "id": "analytics", "label": "Salary Analytics" },
+          { "id": "prep", "label": "Interview Prep" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Multi lane architecture tracks concurrent in flight transitions.",
-            "values": {
-              "s1": {
-                "text": "activeTransitions"
-              },
-              "s2": {
-                "text": "transitionCounter"
-              },
-              "s3": {
-                "text": "appState"
-              },
-              "s4": {
-                "text": "processTransition"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "idle",
-              "s3": "idle",
-              "s4": "idle"
-            }
+            "at": "say5",
+            "caption": "Keep All Jobs visible while rendering Salary Analytics quietly off-screen.",
+            "currentState": "allJobs",
+            "transition": { "from": "allJobs", "to": "analytics", "label": "PENDING -> visible=\"All Jobs\", preparing=\"Salary Analytics\"" },
+            "tone": "data"
           },
           {
-            "at": "say3",
-            "caption": "Automatic batching unifies multiple mutations into atomic commit.",
-            "values": {
-              "s1": {
-                "text": "activeTransitions"
-              },
-              "s2": {
-                "text": "transitionCounter"
-              },
-              "s3": {
-                "text": "appState"
-              },
-              "s4": {
-                "text": "processTransition"
-              }
-            },
-            "tones": {
-              "s1": "data",
-              "s2": "ok",
-              "s3": "idle",
-              "s4": "idle"
-            }
+            "at": "say6",
+            "caption": "Discard half-built Salary Analytics backstage when Interview Prep is clicked.",
+            "currentState": "analytics",
+            "transition": { "from": "analytics", "to": "prep", "label": "ABORT backstage tab \"Salary Analytics\" at step 1/4" },
+            "tone": "error"
           },
           {
-            "at": "say4",
-            "caption": "Sequence identifiers prevent stale responses overwriting state.",
-            "values": {
-              "s1": {
-                "text": "activeTransitions"
-              },
-              "s2": {
-                "text": "transitionCounter"
-              },
-              "s3": {
-                "text": "appState"
-              },
-              "s4": {
-                "text": "processTransition"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "data",
-              "s4": "idle"
-            }
+            "at": "say7",
+            "caption": "Avoid partial DOM mutations until Interview Prep finishes every slice cleanly.",
+            "currentState": "allJobs",
+            "transition": { "from": "allJobs", "to": "prep", "label": "PENDING -> visible=\"All Jobs\", preparing=\"Interview Prep\"" },
+            "tone": "data"
           },
           {
-            "at": "say8",
-            "caption": "Reconciler prevents state tearing through atomic DOM mutations.",
-            "values": {
-              "s1": {
-                "text": "activeTransitions"
-              },
-              "s2": {
-                "text": "transitionCounter"
-              },
-              "s3": {
-                "text": "appState"
-              },
-              "s4": {
-                "text": "processTransition"
-              }
-            },
-            "tones": {
-              "s1": "ok",
-              "s2": "ok",
-              "s3": "ok",
-              "s4": "ok"
-            }
+            "at": "say9",
+            "caption": "Swap committedTab atomically to Interview Prep with zero visual tearing.",
+            "currentState": "prep",
+            "transition": { "from": "allJobs", "to": "prep", "label": "ATOMIC COMMIT -> visible=\"Interview Prep\", isPending=false" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
-      "partTitle": "Building a Production-Grade Transition Engine in Pure JavaScript",
-      "codeHash": "7d10d01176848db8b75bce9b4a40c11f1a842722eedd5f50d905510268823240",
+      "partIndex": 4,
+      "partTitle": "Production useTransition Rules & PinIT's Complete Transition Coordinator",
+      "codeHash": "a0d912d7439a6c234e160379fe8fe20338b3b6e9cb4809ec7343293184ef1485",
       "spec": {
         "template": "boxes",
-        "title": "Transition Engine Architecture",
+        "title": "PinIT Transition Coordinator: Urgent Input, Optimistic Style & Preemption",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "urgentValue"
-          },
-          {
-            "id": "b2",
-            "label": "transitionValue"
-          },
-          {
-            "id": "b3",
-            "label": "inFlightTransition"
-          },
-          {
-            "id": "b4",
-            "label": "processSlice"
-          }
+          { "id": "urgentQuery", "label": "urgentQuery", "tappable": true },
+          { "id": "style", "label": "getOptimisticStyle", "tappable": true },
+          { "id": "preempt", "label": "auditPreemption", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Dual queue architecture manages urgent and background workloads.",
-            "values": {
-              "b1": {
-                "text": "urgentValue"
-              },
-              "b2": {
-                "text": "transitionValue"
-              },
-              "b3": {
-                "text": "inFlightTransition"
-              },
-              "b4": {
-                "text": "processSlice"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Time sliced processing pauses background work when inputs arrive.",
+            "caption": "Keep controlled input typing synchronous so characters never lag or jump.",
             "values": {
-              "b1": {
-                "text": "urgentValue"
-              },
-              "b2": {
-                "text": "transitionValue"
-              },
-              "b3": {
-                "text": "inFlightTransition"
-              },
-              "b4": {
-                "text": "processSlice"
-              }
+              "urgentQuery": { "out": 1 },
+              "style": { "text": "getOptimisticStyle" },
+              "preempt": { "text": "auditPreemption" }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tones": { "urgentQuery": "ok", "style": "data", "preempt": "idle" }
           },
           {
-            "at": "say4",
-            "caption": "Concurrent execution delivers smooth sixty frame responsiveness.",
+            "at": "say9",
+            "caption": "Run auditPreemption inside PinITTransitionCoordinator on new typing.",
             "values": {
-              "b1": {
-                "text": "urgentValue"
-              },
-              "b2": {
-                "text": "transitionValue"
-              },
-              "b3": {
-                "text": "inFlightTransition"
-              },
-              "b4": {
-                "text": "processSlice"
-              }
+              "urgentQuery": { "out": 3 },
+              "style": { "out": 3 },
+              "preempt": { "out": 2 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tones": { "urgentQuery": "ok", "style": "data", "preempt": "ok" }
           },
           {
-            "at": "say6",
-            "caption": "Developers combine transitions with web workers for heavy math.",
+            "at": "say11",
+            "caption": "Restore full opacity and default cursor once the latest query commits.",
             "values": {
-              "b1": {
-                "text": "urgentValue"
-              },
-              "b2": {
-                "text": "transitionValue"
-              },
-              "b3": {
-                "text": "inFlightTransition"
-              },
-              "b4": {
-                "text": "processSlice"
-              }
+              "urgentQuery": { "text": "committedQuery" },
+              "style": { "out": 4 },
+              "preempt": { "out": 2 }
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "urgentQuery": "ok", "style": "ok", "preempt": "ok" }
+          },
+          {
+            "at": "say14",
+            "caption": "Unite getOptimisticStyle and auditPreemption cleanly in PinIT.",
+            "values": {
+              "urgentQuery": { "out": 1 },
+              "style": { "out": 4 },
+              "preempt": { "out": 2 }
+            },
+            "tones": { "urgentQuery": "ok", "style": "ok", "preempt": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Transition Engine Architecture",
+        "title": "PinIT Transition Coordinator: Urgent Input, Optimistic Style & Preemption",
         "boxes": [
-          {
-            "id": "b1",
-            "label": "urgentValue"
-          },
-          {
-            "id": "b2",
-            "label": "transitionValue"
-          },
-          {
-            "id": "b3",
-            "label": "inFlightTransition"
-          },
-          {
-            "id": "b4",
-            "label": "processSlice"
-          }
+          { "id": "urgentQuery", "label": "urgentQuery", "tappable": true },
+          { "id": "style", "label": "getOptimisticStyle", "tappable": true },
+          { "id": "preempt", "label": "auditPreemption", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Dual queue architecture manages urgent and background workloads.",
-            "values": {
-              "b1": {
-                "text": "urgentValue"
-              },
-              "b2": {
-                "text": "transitionValue"
-              },
-              "b3": {
-                "text": "inFlightTransition"
-              },
-              "b4": {
-                "text": "processSlice"
-              }
-            },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "idle",
-              "b4": "idle"
-            }
-          },
-          {
             "at": "say3",
-            "caption": "Time sliced processing pauses background work when inputs arrive.",
+            "caption": "Keep controlled input typing synchronous so characters never lag or jump.",
             "values": {
-              "b1": {
-                "text": "urgentValue"
-              },
-              "b2": {
-                "text": "transitionValue"
-              },
-              "b3": {
-                "text": "inFlightTransition"
-              },
-              "b4": {
-                "text": "processSlice"
-              }
+              "urgentQuery": "TYPED \"R\" | opacity=0.6, cursor=progress",
+              "style": "opacity: 0.6, cursor: 'progress'",
+              "preempt": "first search (no prior task)"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "data",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tones": { "urgentQuery": "ok", "style": "data", "preempt": "idle" }
           },
           {
-            "at": "say4",
-            "caption": "Concurrent execution delivers smooth sixty frame responsiveness.",
+            "at": "say9",
+            "caption": "Run auditPreemption inside PinITTransitionCoordinator on new typing.",
             "values": {
-              "b1": {
-                "text": "urgentValue"
-              },
-              "b2": {
-                "text": "transitionValue"
-              },
-              "b3": {
-                "text": "inFlightTransition"
-              },
-              "b4": {
-                "text": "processSlice"
-              }
+              "urgentQuery": "TYPED \"Re\" | opacity=0.6, cursor=progress",
+              "style": "opacity: 0.6, cursor: 'progress'",
+              "preempt": "PREEMPT \"R\" -> saved 70 units"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "idle"
-            }
+            "tones": { "urgentQuery": "ok", "style": "data", "preempt": "ok" }
           },
           {
-            "at": "say6",
-            "caption": "Developers combine transitions with web workers for heavy math.",
+            "at": "say11",
+            "caption": "Restore full opacity and default cursor once the latest query commits.",
             "values": {
-              "b1": {
-                "text": "urgentValue"
-              },
-              "b2": {
-                "text": "transitionValue"
-              },
-              "b3": {
-                "text": "inFlightTransition"
-              },
-              "b4": {
-                "text": "processSlice"
-              }
+              "urgentQuery": "committedQuery=\"Re\"",
+              "style": "COMMIT \"Re\" | opacity=1, cursor=default, isUpdating=false",
+              "preempt": "PREEMPT \"R\" -> saved 70 units"
             },
-            "tones": {
-              "b1": "ok",
-              "b2": "ok",
-              "b3": "ok",
-              "b4": "ok"
-            }
+            "tones": { "urgentQuery": "ok", "style": "ok", "preempt": "ok" }
+          },
+          {
+            "at": "say14",
+            "caption": "Unite getOptimisticStyle and auditPreemption cleanly in PinIT.",
+            "values": {
+              "urgentQuery": "TYPED \"R\" | opacity=0.6, cursor=progress",
+              "style": "COMMIT \"Re\" | opacity=1, cursor=default, isUpdating=false",
+              "preempt": "PREEMPT \"R\" -> saved 70 units"
+            },
+            "tones": { "urgentQuery": "ok", "style": "ok", "preempt": "ok" }
           }
         ]
       }

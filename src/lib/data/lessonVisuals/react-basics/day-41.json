@@ -1,627 +1,487 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 41,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "The Server-Client Dichotomy: Why Client-Side Bundles Exploded and the Architectural Evolution of React Server Components",
-      "codeHash": "be6e703ba4681684ebc950fad8abce1262c0dd45896b0d08b6fed387f12bac6d",
+      "partTitle": "The Client Bundle Bottleneck, Zero-Bundle RSCs & Building calculateBundleSavings()",
+      "codeHash": "a90b4a95645c75541acf3b7db5e1d9a1b700c3ab5b87cbc083a14f8df5e59247",
       "spec": {
         "template": "compare",
-        "title": "Traditional SSR vs React Server Components",
-        "left": {
-          "title": "Traditional SSR",
-          "subtitle": "Traditional-SSR",
-          "items": [
-            {
-              "label": "Client Code",
-              "text": "Traditional-SSR",
-              "tone": "error"
-            },
-            {
-              "label": "Hydration Tax",
-              "text": "hydrationCostMs",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Server Components",
-          "subtitle": "React-Server-Components",
-          "items": [
-            {
-              "label": "Server Code",
-              "text": "React-Server-Components",
-              "tone": "ok"
-            },
-            {
-              "label": "Zero Bundle",
-              "text": "clientBundleKb",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Traditional Client Bundle vs. Zero-Bundle React Server Components",
+        "leftLabel": "Traditional Client Bundle",
+        "rightLabel": "RSC Server Split",
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Classical rendering requires shipping entire component code for hydration."
+            "at": "say2",
+            "caption": "Avoid shipping heavy formatting libraries to browsers for read-only views.",
+            "left": { "code": "All libraries shipped to client", "result": { "text": "traditionalKb" }, "tone": "error", "checks": ["Bloats phone download"] },
+            "right": { "code": "Keep parsers strictly on server", "result": { "text": "serverOnlyKb" }, "tone": "ok", "checks": ["Zero parser bytes"] }
           },
           {
-            "at": "say5",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Server components partition code to eliminate client bundle overhead."
+            "at": "say11",
+            "caption": "Calculate exact bundle savings and numeric percentage cleanly for PinIT.",
+            "left": { "code": "1000KB client JS download", "result": { "text": "traditionalKb" }, "tone": "error", "checks": ["Slow initial parse"] },
+            "right": { "code": "calculateBundleSavings(1000, 700)", "result": { "out": 1 }, "tone": "ok", "checks": ["Seventy percent cut"] }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "Direct access to backend resources avoids extra network request hops."
+            "at": "say12",
+            "caption": "Round fractional savings ratios cleanly to one decimal as a number.",
+            "left": { "code": "String from .toFixed(1)", "result": { "text": "percentage" }, "tone": "error", "checks": ["Fails strict === check"] },
+            "right": { "code": "+((server / total) * 100).toFixed(1)", "result": { "out": 2 }, "tone": "ok", "checks": ["Exact numeric value"] }
+          },
+          {
+            "at": "say15",
+            "caption": "Eliminate client JavaScript completely on pure static Server Component pages.",
+            "left": { "code": "400KB unnecessary JS", "result": { "out": 4 }, "tone": "idle", "checks": ["Pure client tool baseline"] },
+            "right": { "code": "calculateBundleSavings(400, 400)", "result": { "out": 5 }, "tone": "ok", "checks": ["Full server offload"] }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Traditional SSR vs React Server Components",
-        "left": {
-          "title": "Traditional SSR",
-          "subtitle": "Traditional-SSR",
-          "items": [
-            {
-              "label": "Client Code",
-              "text": "Traditional-SSR",
-              "tone": "error"
-            },
-            {
-              "label": "Hydration Tax",
-              "text": "hydrationCostMs",
-              "tone": "error"
-            }
-          ]
-        },
-        "right": {
-          "title": "Server Components",
-          "subtitle": "React-Server-Components",
-          "items": [
-            {
-              "label": "Server Code",
-              "text": "React-Server-Components",
-              "tone": "ok"
-            },
-            {
-              "label": "Zero Bundle",
-              "text": "clientBundleKb",
-              "tone": "ok"
-            }
-          ]
-        },
+        "title": "Traditional Client Bundle vs. Zero-Bundle React Server Components",
+        "leftLabel": "Traditional Client Bundle",
+        "rightLabel": "RSC Server Split",
         "steps": [
           {
-            "at": "say3",
-            "highlight": [
-              "left"
-            ],
-            "caption": "Classical rendering requires shipping entire component code for hydration."
+            "at": "say2",
+            "caption": "Avoid shipping heavy formatting libraries to browsers for read-only views.",
+            "left": { "code": "All libraries shipped to client", "result": "1,000 KB total browser JS", "tone": "error", "checks": ["Bloats phone download"] },
+            "right": { "code": "Keep parsers strictly on server", "result": "700 KB stays strictly on server", "tone": "ok", "checks": ["Zero parser bytes"] }
           },
           {
-            "at": "say5",
-            "highlight": [
-              "right"
-            ],
-            "caption": "Server components partition code to eliminate client bundle overhead."
+            "at": "say11",
+            "caption": "Calculate exact bundle savings and numeric percentage cleanly for PinIT.",
+            "left": { "code": "1000KB client JS download", "result": "Ships Markdown + highlighter JS", "tone": "error", "checks": ["Slow initial parse"] },
+            "right": { "code": "calculateBundleSavings(1000, 700)", "result": "PinIT Job Page (700/1000KB) -> savedKb=700, percentage=70% (number)", "tone": "ok", "checks": ["Seventy percent cut"] }
           },
           {
-            "at": "say6",
-            "highlight": [
-              "left",
-              "right"
-            ],
-            "caption": "Direct access to backend resources avoids extra network request hops."
+            "at": "say12",
+            "caption": "Round fractional savings ratios cleanly to one decimal as a number.",
+            "left": { "code": "String from .toFixed(1)", "result": "'33.3' (wrong string type!)", "tone": "error", "checks": ["Fails strict === check"] },
+            "right": { "code": "+((server / total) * 100).toFixed(1)", "result": "Fractional Split (100/300KB) -> savedKb=100, percentage=33.3% (number)", "tone": "ok", "checks": ["Exact numeric value"] }
+          },
+          {
+            "at": "say15",
+            "caption": "Eliminate client JavaScript completely on pure static Server Component pages.",
+            "left": { "code": "400KB unnecessary JS", "result": "Pure Client Tool (0/500KB) -> savedKb=0, percentage=0% (number)", "tone": "idle", "checks": ["Pure client tool baseline"] },
+            "right": { "code": "calculateBundleSavings(400, 400)", "result": "Static Guide (400/400KB) -> savedKb=400, percentage=100% (number)", "tone": "ok", "checks": ["Full server offload"] }
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "The \"use client\" Boundary: Directive Semantics, Island Leaves vs Server Roots & Serialization Invariants",
-      "codeHash": "6778a36d21b737ef663a7406829ff479901a6e8dbb08746a5c22d51f320b7bd0",
+      "partTitle": "The 'use client' Module Boundary & Building isSerializableRSCProp(value)",
+      "codeHash": "4629aeb474bf17772b9c8c7e4688937f8ffd9f79ef577df77ce58231a5805b84",
       "spec": {
         "template": "boxes",
-        "title": "Component Boundary & Slot Composition",
+        "title": "Server-to-Client Boundary Guard: isSerializableRSCProp(value)",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Root Server Component",
-            "desc": "orchestration root",
-            "tone": "ok"
-          },
-          {
-            "id": "b2",
-            "title": "Boundary Pragma",
-            "desc": "use client",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Interactive Island",
-            "desc": "client island",
-            "tone": "idle"
-          },
-          {
-            "id": "b4",
-            "title": "Slot Composition",
-            "desc": "element slot",
-            "tone": "ok"
-          }
+          { "id": "value", "label": "value", "tappable": true },
+          { "id": "guard", "label": "isSerializableRSCProp", "tappable": true },
+          { "id": "verdict", "label": "typeof", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "The boundary directive declares an entry into the client module graph."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "b2",
-              "b3"
-            ],
-            "caption": "All props passing across the boundary must remain strictly serializable."
+            "caption": "Allow primitive strings, numbers, booleans, null, and undefined across HTTP.",
+            "values": {
+              "value": { "out": 1 },
+              "guard": { "out": 2 },
+              "verdict": { "out": 3 }
+            },
+            "tones": { "value": "ok", "guard": "ok", "verdict": "ok" }
           },
           {
-            "at": "say7",
-            "highlight": [
-              "b3",
-              "b4"
-            ],
-            "caption": "Passing server elements as children preserves zero bundle dependencies."
+            "at": "say11",
+            "caption": "Verify every allowed primitive type returns true cleanly across the boundary.",
+            "values": {
+              "value": { "out": 4 },
+              "guard": { "out": 5 },
+              "verdict": { "out": 6 }
+            },
+            "tones": { "value": "ok", "guard": "ok", "verdict": "ok" }
+          },
+          {
+            "at": "say12",
+            "caption": "Reject live function closures and symbols immediately at the client boundary.",
+            "values": {
+              "value": { "out": 7 },
+              "guard": { "out": 8 },
+              "verdict": { "text": "false" }
+            },
+            "tones": { "value": "error", "guard": "error", "verdict": "error" }
+          },
+          {
+            "at": "say15",
+            "caption": "Block non-primitive class instances using an explicit positive allowlist.",
+            "values": {
+              "value": { "out": 9 },
+              "guard": { "out": 9 },
+              "verdict": { "text": "false" }
+            },
+            "tones": { "value": "error", "guard": "error", "verdict": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Component Boundary & Slot Composition",
+        "title": "Server-to-Client Boundary Guard: isSerializableRSCProp(value)",
         "boxes": [
-          {
-            "id": "b1",
-            "title": "Root Server Component",
-            "desc": "orchestration root",
-            "tone": "ok"
-          },
-          {
-            "id": "b2",
-            "title": "Boundary Pragma",
-            "desc": "use client",
-            "tone": "data"
-          },
-          {
-            "id": "b3",
-            "title": "Interactive Island",
-            "desc": "client island",
-            "tone": "idle"
-          },
-          {
-            "id": "b4",
-            "title": "Slot Composition",
-            "desc": "element slot",
-            "tone": "ok"
-          }
+          { "id": "value", "label": "value", "tappable": true },
+          { "id": "guard", "label": "isSerializableRSCProp", "tappable": true },
+          { "id": "verdict", "label": "typeof", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "b1",
-              "b2"
-            ],
-            "caption": "The boundary directive declares an entry into the client module graph."
-          },
-          {
             "at": "say4",
-            "highlight": [
-              "b2",
-              "b3"
-            ],
-            "caption": "All props passing across the boundary must remain strictly serializable."
+            "caption": "Allow primitive strings, numbers, booleans, null, and undefined across HTTP.",
+            "values": {
+              "value": "string \"hello\" -> true",
+              "guard": "number 42 -> true",
+              "verdict": "boolean true -> true"
+            },
+            "tones": { "value": "ok", "guard": "ok", "verdict": "ok" }
           },
           {
-            "at": "say7",
-            "highlight": [
-              "b3",
-              "b4"
-            ],
-            "caption": "Passing server elements as children preserves zero bundle dependencies."
+            "at": "say11",
+            "caption": "Verify every allowed primitive type returns true cleanly across the boundary.",
+            "values": {
+              "value": "boolean false -> true",
+              "guard": "null -> true",
+              "verdict": "undefined -> true"
+            },
+            "tones": { "value": "ok", "guard": "ok", "verdict": "ok" }
+          },
+          {
+            "at": "say12",
+            "caption": "Reject live function closures and symbols immediately at the client boundary.",
+            "values": {
+              "value": "function () => {} -> false",
+              "guard": "Symbol(\"react\") -> false",
+              "verdict": "Blocked before wire serialization"
+            },
+            "tones": { "value": "error", "guard": "error", "verdict": "error" }
+          },
+          {
+            "at": "say15",
+            "caption": "Block non-primitive class instances using an explicit positive allowlist.",
+            "values": {
+              "value": "new Map() -> false",
+              "guard": "Positive allowlist rejects non-primitives",
+              "verdict": "Strict false returned"
+            },
+            "tones": { "value": "error", "guard": "error", "verdict": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Zero-Bundle-Size Heavy Dependencies: Offloading Complex Libraries Completely to the Server Runtime",
-      "codeHash": "c72c0e2087d9f42fa1efd16aab7391cda30f774f3465958edeaf2ebdb68b86c4",
+      "partTitle": "Zero-Bundle-Size Dependencies: Server-Only Markdown & Syntax Highlighting",
+      "codeHash": "9b90a44acdf955c1d2590fa70f9dd03454aa1575b69dec1971f51878e073c8f0",
       "spec": {
         "template": "flow",
-        "title": "Server-Side Dependency Offloading Pipeline",
+        "title": "Zero-Bundle Pipeline: rawMarkdown -> renderMarkdownOnServer -> elements",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "rawMarkdown",
-            "desc": "Node.js",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "tokens",
-            "desc": "Server Component",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "vdomTree",
-            "desc": "virtual DOM elements",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "ServerSideMarkdownRenderer",
-            "desc": "wire stream",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "lines"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "tokens"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "content"
-          }
+          { "id": "md", "label": "rawMarkdown", "tappable": true },
+          { "id": "server", "label": "renderMarkdownOnServer", "tappable": true },
+          { "id": "elements", "label": "elements", "tappable": true }
         ],
         "steps": [
           {
             "at": "say4",
-            "highlight": [
-              "n1",
-              "n2"
-            ],
-            "caption": "Heavy parser libraries execute exclusively inside backend server runtimes."
+            "caption": "Fetch job documents directly on the server without exposing secrets.",
+            "values": {
+              "md": { "text": "jobDoc" },
+              "server": { "text": "serverLibrariesKb" },
+              "elements": { "text": "elements" }
+            },
+            "tones": { "md": "data", "server": "idle", "elements": "idle" },
+            "arrows": [["md", "server"]]
           },
           {
             "at": "say5",
-            "highlight": [
-              "n3"
-            ],
-            "caption": "The browser receives only serialized virtual elements without parser code."
+            "caption": "Execute heavy Markdown libraries strictly inside the fast server runtime.",
+            "values": {
+              "md": { "text": "rawMarkdown" },
+              "server": { "out": 1 },
+              "elements": { "out": 2 }
+            },
+            "tones": { "md": "ok", "server": "ok", "elements": "data" },
+            "arrows": [["md", "server"], ["server", "elements"]]
           },
           {
-            "at": "say7",
-            "highlight": [
-              "n4"
-            ],
-            "caption": "Server execution enables high performance edge caching for static content."
+            "at": "say6",
+            "caption": "Stream lightweight structured elements while shipping zero parser JavaScript.",
+            "values": {
+              "md": { "text": "clientParserBundleKb" },
+              "server": { "out": 1 },
+              "elements": { "out": 3 }
+            },
+            "tones": { "md": "ok", "server": "ok", "elements": "ok" },
+            "arrows": [["server", "elements"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Trace deterministic renderMarkdownOnServer with zero client bundle weight.",
+            "values": {
+              "md": { "out": 1 },
+              "server": { "out": 4 },
+              "elements": { "out": 5 }
+            },
+            "tones": { "md": "ok", "server": "ok", "elements": "ok" },
+            "arrows": [["md", "server"], ["server", "elements"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Server-Side Dependency Offloading Pipeline",
+        "title": "Zero-Bundle Pipeline: rawMarkdown -> renderMarkdownOnServer -> elements",
         "nodes": [
-          {
-            "id": "n1",
-            "label": "rawMarkdown",
-            "desc": "Node.js",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "n2",
-            "label": "tokens",
-            "desc": "Server Component",
-            "tone": "idle",
-            "tappable": false
-          },
-          {
-            "id": "n3",
-            "label": "vdomTree",
-            "desc": "virtual DOM elements",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "n4",
-            "label": "ServerSideMarkdownRenderer",
-            "desc": "wire stream",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "label": "lines"
-          },
-          {
-            "from": "n2",
-            "to": "n3",
-            "label": "tokens"
-          },
-          {
-            "from": "n3",
-            "to": "n4",
-            "label": "content"
-          }
+          { "id": "md", "label": "rawMarkdown", "tappable": true },
+          { "id": "server", "label": "renderMarkdownOnServer", "tappable": true },
+          { "id": "elements", "label": "elements", "tappable": true }
         ],
         "steps": [
           {
             "at": "say4",
-            "highlight": [
-              "n1",
-              "n2"
-            ],
-            "caption": "Heavy parser libraries execute exclusively inside backend server runtimes."
+            "caption": "Fetch job documents directly on the server without exposing secrets.",
+            "values": {
+              "md": "# Staff Frontend Engineer + bullets",
+              "server": "700 KB server-only libraries ready",
+              "elements": "awaiting parse"
+            },
+            "tones": { "md": "data", "server": "idle", "elements": "idle" },
+            "arrows": [["md", "server"]]
           },
           {
             "at": "say5",
-            "highlight": [
-              "n3"
-            ],
-            "caption": "The browser receives only serialized virtual elements without parser code."
+            "caption": "Execute heavy Markdown libraries strictly inside the fast server runtime.",
+            "values": {
+              "md": "4 Markdown lines parsed",
+              "server": "elements=4, serverLibs=700KB, clientParserBundle=0KB",
+              "elements": "<h1>Staff Frontend Engineer</h1>"
+            },
+            "tones": { "md": "ok", "server": "ok", "elements": "data" },
+            "arrows": [["md", "server"], ["server", "elements"]]
           },
           {
-            "at": "say7",
-            "highlight": [
-              "n4"
-            ],
-            "caption": "Server execution enables high performance edge caching for static content."
+            "at": "say6",
+            "caption": "Stream lightweight structured elements while shipping zero parser JavaScript.",
+            "values": {
+              "md": "0 KB parser code downloaded",
+              "server": "elements=4, serverLibs=700KB, clientParserBundle=0KB",
+              "elements": "<p>Build PinIT Career OS.</p>"
+            },
+            "tones": { "md": "ok", "server": "ok", "elements": "ok" },
+            "arrows": [["server", "elements"]]
+          },
+          {
+            "at": "say8",
+            "caption": "Trace deterministic renderMarkdownOnServer with zero client bundle weight.",
+            "values": {
+              "md": "elements=4, serverLibs=700KB, clientParserBundle=0KB",
+              "server": "<li>React Server Components</li>",
+              "elements": "<li>TypeScript Architecture</li>"
+            },
+            "tones": { "md": "ok", "server": "ok", "elements": "ok" },
+            "arrows": [["md", "server"], ["server", "elements"]]
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Deep Dive into the RSC Wire Stream Format: Line-by-Line Tokenized Serialization & Reference Resolution",
-      "codeHash": "32041a437505122cc052904a897f3a7e9cbbacf82d8ce6074aa14d4e1e38968b",
+      "partTitle": "Decoding the React Flight (RSC) Wire Format Line by Line",
+      "codeHash": "5574ad9f07a76b4051676b147be5acd4a95b28f610615c594182f9af393ec74b",
       "spec": {
         "template": "states",
-        "title": "RSC Wire Stream Protocol Tags",
+        "title": "React Flight Decoder Lifecycle: Receiving -> Module -> Tree -> Resolved",
         "states": [
-          {
-            "id": "s1",
-            "title": "Module Tag M",
-            "desc": "Client Module Reference",
-            "tone": "ok"
-          },
-          {
-            "id": "s2",
-            "title": "Element Tag J",
-            "desc": "Virtual DOM Element Tree",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Suspense Tag S",
-            "desc": "Suspense boundary slot",
-            "tone": "idle"
-          },
-          {
-            "id": "s4",
-            "title": "Head Tag H",
-            "desc": "document head elements",
-            "tone": "ok"
-          }
+          { "id": "receiving", "label": "Receiving" },
+          { "id": "module", "label": "Module Line" },
+          { "id": "tree", "label": "Tree Line" },
+          { "id": "resolved", "label": "Resolved" }
         ],
         "steps": [
           {
             "at": "say4",
-            "highlight": [
-              "s1"
-            ],
-            "caption": "The control tag declares client component module bundle paths."
+            "caption": "Register Client Component chunk metadata from each Flight import line.",
+            "currentState": "module",
+            "transition": { "from": "receiving", "to": "module", "label": { "out": 1 } },
+            "tone": "data"
           },
           {
             "at": "say5",
-            "highlight": [
-              "s2"
-            ],
-            "caption": "Virtual element tree chunks embed references to interactive islands."
+            "caption": "Decode compact serialized React element tuples referencing lazy client chunks.",
+            "currentState": "tree",
+            "transition": { "from": "module", "to": "tree", "label": { "out": 2 } },
+            "tone": "data"
           },
           {
-            "at": "say9",
-            "highlight": [
-              "s1",
-              "s2"
-            ],
-            "caption": "Progressive stream parsing loads client chunks concurrently over network."
+            "at": "say6",
+            "caption": "Preserve live client state by reconciling structured tuples instead of raw HTML.",
+            "currentState": "tree",
+            "transition": { "from": "tree", "to": "resolved", "label": { "out": 3 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say11",
+            "caption": "Resolve BookmarkButton with exact serialized props and zero undefined values.",
+            "currentState": "resolved",
+            "transition": { "from": "tree", "to": "resolved", "label": { "out": 3 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "RSC Wire Stream Protocol Tags",
+        "title": "React Flight Decoder Lifecycle: Receiving -> Module -> Tree -> Resolved",
         "states": [
-          {
-            "id": "s1",
-            "title": "Module Tag M",
-            "desc": "Client Module Reference",
-            "tone": "ok"
-          },
-          {
-            "id": "s2",
-            "title": "Element Tag J",
-            "desc": "Virtual DOM Element Tree",
-            "tone": "data"
-          },
-          {
-            "id": "s3",
-            "title": "Suspense Tag S",
-            "desc": "Suspense boundary slot",
-            "tone": "idle"
-          },
-          {
-            "id": "s4",
-            "title": "Head Tag H",
-            "desc": "document head elements",
-            "tone": "ok"
-          }
+          { "id": "receiving", "label": "Receiving" },
+          { "id": "module", "label": "Module Line" },
+          { "id": "tree", "label": "Tree Line" },
+          { "id": "resolved", "label": "Resolved" }
         ],
         "steps": [
           {
             "at": "say4",
-            "highlight": [
-              "s1"
-            ],
-            "caption": "The control tag declares client component module bundle paths."
+            "caption": "Register Client Component chunk metadata from each Flight import line.",
+            "currentState": "module",
+            "transition": { "from": "receiving", "to": "module", "label": "MODULE #1 -> BookmarkButton (bookmark.js)" },
+            "tone": "data"
           },
           {
             "at": "say5",
-            "highlight": [
-              "s2"
-            ],
-            "caption": "Virtual element tree chunks embed references to interactive islands."
+            "caption": "Decode compact serialized React element tuples referencing lazy client chunks.",
+            "currentState": "tree",
+            "transition": { "from": "module", "to": "tree", "label": "TREE #0 -> root=article, children=2" },
+            "tone": "data"
           },
           {
-            "at": "say9",
-            "highlight": [
-              "s1",
-              "s2"
-            ],
-            "caption": "Progressive stream parsing loads client chunks concurrently over network."
+            "at": "say6",
+            "caption": "Preserve live client state by reconciling structured tuples instead of raw HTML.",
+            "currentState": "tree",
+            "transition": { "from": "tree", "to": "resolved", "label": "Structured Fiber merge preserves inputs" },
+            "tone": "ok"
+          },
+          {
+            "at": "say11",
+            "caption": "Resolve BookmarkButton with exact serialized props and zero undefined values.",
+            "currentState": "resolved",
+            "transition": { "from": "tree", "to": "resolved", "label": "RESOLVED -> <BookmarkButton jobId=\"job-42\" saved=false />" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Complete RSC Runtime Simulator: Virtual Server Tree Serialization & Client-Side Fiber Reconstruction",
-      "codeHash": "3fc0ef9a8c2dece4fd67b46a9bec0c4a64e7616dfe4c7bb29d6cce7796618a58",
+      "partTitle": "PinIT's End-to-End RSC Runtime: Validating Props, Streaming Flight & Mounting Islands",
+      "codeHash": "b0c832a8f562760d45bd46aff3a88eccfb05a1ddfd09b32b3bb80b0d1c899647",
       "spec": {
         "template": "boxes",
-        "title": "End-to-End RSC Runtime Architecture",
+        "title": "PinIT End-to-End RSC Runtime: Savings, Flight Stream & Client Island",
         "boxes": [
-          {
-            "id": "c1",
-            "title": "Component Registry",
-            "desc": "Client Component Registry",
-            "tone": "ok"
-          },
-          {
-            "id": "c2",
-            "title": "Server Tree Renderer",
-            "desc": "Server Tree Renderer",
-            "tone": "data"
-          },
-          {
-            "id": "c3",
-            "title": "Wire Stream Channel",
-            "desc": "stream",
-            "tone": "idle"
-          },
-          {
-            "id": "c4",
-            "title": "Client Hydration Engine",
-            "desc": "Client Deserializer",
-            "tone": "ok"
-          }
+          { "id": "savings", "label": "savings", "tappable": true },
+          { "id": "stream", "label": "stream", "tappable": true },
+          { "id": "island", "label": "hydrateFromFlight", "tappable": true }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "c1"
-            ],
-            "caption": "The registry tracks client component paths and generates module references."
+            "caption": "Audit server-only savings proving heavy libraries never leave the server.",
+            "values": {
+              "savings": { "out": 1 },
+              "stream": { "text": "stream" },
+              "island": { "text": "hydrateFromFlight" }
+            },
+            "tones": { "savings": "ok", "stream": "idle", "island": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "c2",
-              "c3"
-            ],
-            "caption": "Recursive server rendering serializes element trees into wire lines."
+            "caption": "Validate every client island prop strictly before emitting Flight lines.",
+            "values": {
+              "savings": { "out": 1 },
+              "stream": { "out": 2 },
+              "island": { "text": "isSerializableRSCProp" }
+            },
+            "tones": { "savings": "ok", "stream": "data", "island": "data" }
           },
           {
             "at": "say5",
-            "highlight": [
-              "c4"
-            ],
-            "caption": "The client engine deserializes elements and binds interactive handlers."
+            "caption": "Keep plain primitive props intact cleanly without dropping any keys.",
+            "values": {
+              "savings": { "out": 1 },
+              "stream": { "out": 2 },
+              "island": { "out": 3 }
+            },
+            "tones": { "savings": "ok", "stream": "ok", "island": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Resolve the client module map and mount BookmarkButton with intact props.",
+            "values": {
+              "savings": { "out": 1 },
+              "stream": { "out": 2 },
+              "island": { "out": 3 }
+            },
+            "tones": { "savings": "ok", "stream": "ok", "island": "ok" }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "End-to-End RSC Runtime Architecture",
+        "title": "PinIT End-to-End RSC Runtime: Savings, Flight Stream & Client Island",
         "boxes": [
-          {
-            "id": "c1",
-            "title": "Component Registry",
-            "desc": "Client Component Registry",
-            "tone": "ok"
-          },
-          {
-            "id": "c2",
-            "title": "Server Tree Renderer",
-            "desc": "Server Tree Renderer",
-            "tone": "data"
-          },
-          {
-            "id": "c3",
-            "title": "Wire Stream Channel",
-            "desc": "stream",
-            "tone": "idle"
-          },
-          {
-            "id": "c4",
-            "title": "Client Hydration Engine",
-            "desc": "Client Deserializer",
-            "tone": "ok"
-          }
+          { "id": "savings", "label": "savings", "tappable": true },
+          { "id": "stream", "label": "stream", "tappable": true },
+          { "id": "island", "label": "hydrateFromFlight", "tappable": true }
         ],
         "steps": [
           {
             "at": "say3",
-            "highlight": [
-              "c1"
-            ],
-            "caption": "The registry tracks client component paths and generates module references."
+            "caption": "Audit server-only savings proving heavy libraries never leave the server.",
+            "values": {
+              "savings": "Bundle Savings -> savedKb=700KB (70%)",
+              "stream": "preparing Flight lines",
+              "island": "awaiting stream"
+            },
+            "tones": { "savings": "ok", "stream": "idle", "island": "idle" }
           },
           {
             "at": "say4",
-            "highlight": [
-              "c2",
-              "c3"
-            ],
-            "caption": "Recursive server rendering serializes element trees into wire lines."
+            "caption": "Validate every client island prop strictly before emitting Flight lines.",
+            "values": {
+              "savings": "Bundle Savings -> savedKb=700KB (70%)",
+              "stream": "Flight Lines -> 2",
+              "island": "all primitive props validated"
+            },
+            "tones": { "savings": "ok", "stream": "data", "island": "data" }
           },
           {
             "at": "say5",
-            "highlight": [
-              "c4"
-            ],
-            "caption": "The client engine deserializes elements and binds interactive handlers."
+            "caption": "Keep plain primitive props intact cleanly without dropping any keys.",
+            "values": {
+              "savings": "Bundle Savings -> savedKb=700KB (70%)",
+              "stream": "1:I + 0:[...] emitted cleanly",
+              "island": "Client Island: Bookmark \"Staff Frontend Engineer\" (185k, saved=false)"
+            },
+            "tones": { "savings": "ok", "stream": "ok", "island": "ok" }
+          },
+          {
+            "at": "say6",
+            "caption": "Resolve the client module map and mount BookmarkButton with intact props.",
+            "values": {
+              "savings": "700KB saved (70%)",
+              "stream": "modules.get('1') -> ./BookmarkButton.tsx",
+              "island": "Client Island: Bookmark \"Staff Frontend Engineer\" (185k, saved=false)"
+            },
+            "tones": { "savings": "ok", "stream": "ok", "island": "ok" }
           }
         ]
       }

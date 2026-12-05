@@ -1,781 +1,603 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 58,
   "entries": [
     {
       "partIndex": 0,
-      "partTitle": "Case Study Blueprint: The Recursive Polymorphic Block-Tree Document Model",
-      "codeHash": "f8f6d4c458fc8042cf9163e20244a2ab3c86bdb4d6e94c371dafd03334ca7b28",
+      "partTitle": "Normalized RecordMap Block Trees & Building findChildBlocks()",
+      "codeHash": "88536ca38aab5f55d633aad77a529797ceca96755487bd16344354ed49aec2d5",
       "spec": {
         "template": "flow",
-        "title": "Recursive Polymorphic Block-Tree Document Model",
+        "title": "Normalized RecordMap Child Resolution",
         "nodes": [
-          {
-            "id": "page",
-            "label": "Page Block",
-            "text": "Root Container",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "columns",
-            "label": "Column List",
-            "text": "Layout Wrapper",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "col1",
-            "label": "Left Column",
-            "text": "First Column",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "col2",
-            "label": "Right Column",
-            "text": "Second Column",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "page",
-            "to": "columns",
-            "label": "Contains"
-          },
-          {
-            "from": "columns",
-            "to": "col1",
-            "label": "Child Col"
-          },
-          {
-            "from": "columns",
-            "to": "col2",
-            "label": "Child Col"
-          }
+          { "id": "map", "label": "recordMap", "tappable": true },
+          { "id": "parent", "label": "parent", "tappable": true },
+          { "id": "content", "label": "content", "tappable": true },
+          { "id": "kids", "label": "kids", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "page",
-              "columns"
-            ],
-            "caption": "Collaborative workspaces represent documents as recursive block trees."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "columns",
-              "col1",
-              "col2"
-            ],
-            "caption": "Every block contains explicit type properties and ordered child pointers."
+            "caption": "Normalized dictionaries store flat blocks while parents hold child lists.",
+            "values": {
+              "map": { "text": "docMap" },
+              "parent": { "text": "p1" },
+              "content": { "text": "c1" },
+              "kids": { "text": "findChildBlocks" }
+            },
+            "tones": { "map": "data", "parent": "ok", "content": "idle", "kids": "idle" },
+            "arrows": [["map", "parent"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "col1",
-              "col2"
-            ],
-            "caption": "Distributed edits synchronize atomic block mutations across users."
+            "at": "say6",
+            "caption": "Missing parents and leaf blocks without content return empty lists safely.",
+            "values": {
+              "map": { "text": "docMap" },
+              "parent": { "text": "leaf" },
+              "content": { "text": "Array.isArray(parent.content)" },
+              "kids": { "out": 2 }
+            },
+            "tones": { "map": "ok", "parent": "data", "content": "ok", "kids": "idle" },
+            "arrows": [["parent", "content"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Filtering dangling child identifiers prevents crashes during concurrent deletes.",
+            "values": {
+              "map": { "text": "docMap" },
+              "parent": { "text": "p1" },
+              "content": { "text": "ghost" },
+              "kids": { "out": 1 }
+            },
+            "tones": { "map": "ok", "parent": "ok", "content": "error", "kids": "ok" },
+            "arrows": [["content", "kids"]]
+          },
+          {
+            "at": "say10",
+            "caption": "The resolver preserves child order across multiple maps without mutation.",
+            "values": {
+              "map": { "text": "ws2" },
+              "parent": { "text": "root" },
+              "content": { "out": 1 },
+              "kids": { "out": 2 }
+            },
+            "tones": { "map": "ok", "parent": "ok", "content": "ok", "kids": "ok" },
+            "arrows": [["content", "kids"]]
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Recursive Polymorphic Block-Tree Document Model",
+        "title": "Normalized RecordMap Child Resolution",
         "nodes": [
-          {
-            "id": "page",
-            "label": "Page Block",
-            "text": "Root Container",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "columns",
-            "label": "Column List",
-            "text": "Layout Wrapper",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "col1",
-            "label": "Left Column",
-            "text": "First Column",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "col2",
-            "label": "Right Column",
-            "text": "Second Column",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "page",
-            "to": "columns",
-            "label": "Contains"
-          },
-          {
-            "from": "columns",
-            "to": "col1",
-            "label": "Child Col"
-          },
-          {
-            "from": "columns",
-            "to": "col2",
-            "label": "Child Col"
-          }
+          { "id": "map", "label": "recordMap", "tappable": true },
+          { "id": "parent", "label": "parent", "tappable": true },
+          { "id": "content", "label": "content", "tappable": true },
+          { "id": "kids", "label": "kids", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "page",
-              "columns"
-            ],
-            "caption": "Collaborative workspaces represent documents as recursive block trees."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "columns",
-              "col1",
-              "col2"
-            ],
-            "caption": "Every block contains explicit type properties and ordered child pointers."
+            "caption": "Normalized dictionaries store flat blocks while parents hold child lists.",
+            "values": {
+              "map": "docMap",
+              "parent": "p1",
+              "content": "c1",
+              "kids": "findChildBlocks"
+            },
+            "tones": { "map": "data", "parent": "ok", "content": "idle", "kids": "idle" },
+            "arrows": [["map", "parent"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "col1",
-              "col2"
-            ],
-            "caption": "Distributed edits synchronize atomic block mutations across users."
+            "at": "say6",
+            "caption": "Missing parents and leaf blocks without content return empty lists safely.",
+            "values": {
+              "map": "docMap",
+              "parent": "leaf",
+              "content": "Array.isArray(parent.content)",
+              "kids": "Edges -> missing=0 | leaf=0 | empty=0 | multi=3"
+            },
+            "tones": { "map": "ok", "parent": "data", "content": "ok", "kids": "idle" },
+            "arrows": [["parent", "content"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Filtering dangling child identifiers prevents crashes during concurrent deletes.",
+            "values": {
+              "map": "docMap",
+              "parent": "p1",
+              "content": "ghost",
+              "kids": "Kids -> c1:text, c2:image"
+            },
+            "tones": { "map": "ok", "parent": "ok", "content": "error", "kids": "ok" },
+            "arrows": [["content", "kids"]]
+          },
+          {
+            "at": "say10",
+            "caption": "The resolver preserves child order across multiple maps without mutation.",
+            "values": {
+              "map": "ws2",
+              "parent": "root",
+              "content": "Kids -> c1:text, c2:image",
+              "kids": "Edges -> missing=0 | leaf=0 | empty=0 | multi=3"
+            },
+            "tones": { "map": "ok", "parent": "ok", "content": "ok", "kids": "ok" },
+            "arrows": [["content", "kids"]]
           }
         ]
       }
     },
     {
       "partIndex": 1,
-      "partTitle": "Polymorphic Block Component Registry with Defensive Fallback Handling",
-      "codeHash": "3fa1cf60ef7bce4b7bc45bf2a3aff4cd10148e4477bfcf05d5bef8d6d7f35e52",
+      "partTitle": "Safe Polymorphic Block Registry: Zero-XSS Virtual Nodes, Lazy Chunks & Telemetry",
+      "codeHash": "50caa1d15cd9e69b7c722fe49b30d742133fddb3b255321f2df6a74e5e9a5f68",
       "spec": {
-        "template": "flow",
-        "title": "Polymorphic Block Component Registry & Fallbacks",
-        "nodes": [
-          {
-            "id": "schema",
-            "label": "JSON Block",
-            "text": "Wire Schema Node",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "registry",
-            "label": "Block Registry",
-            "text": "Component Map",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "fallback",
-            "label": "Fallback Box",
-            "text": "Resilient Boundary",
-            "tone": "error",
-            "tappable": false
-          },
-          {
-            "id": "react",
-            "label": "React Node",
-            "text": "Mounted Component",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "schema",
-            "to": "registry",
-            "label": "Lookup"
-          },
-          {
-            "from": "registry",
-            "to": "react",
-            "label": "Known Type"
-          },
-          {
-            "from": "registry",
-            "to": "fallback",
-            "label": "Unknown Type"
-          }
-        ],
+        "template": "compare",
+        "title": "Zero-XSS Registry vs Raw HTML Injection",
+        "leftLabel": "Safe Block Registry",
+        "rightLabel": "Unsafe Raw HTML",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "schema",
-              "registry"
-            ],
-            "caption": "The component registry maps block type strings to functional components."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "registry",
-              "fallback"
-            ],
-            "caption": "Unsupported block types must not trigger unhandled runtime crashes."
+            "caption": "Structured virtual descriptors clamp heading tags and prevent script XSS.",
+            "left": {
+              "code": "({ tag: 'h' + lvl, text: String(p.text || '') })",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Allowlisted tags"]
+            },
+            "right": {
+              "code": "`<h${p.level}>${p.text}</h${p.level}>`",
+              "result": { "text": "XSS" },
+              "tone": "error",
+              "checks": ["Tag injection"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "fallback",
-              "react"
-            ],
-            "caption": "Fallback boundaries intercept unknown blocks and render safe placeholders."
+            "caption": "Prototype-safe registries catch unknown widgets and log diagnostic telemetry.",
+            "left": {
+              "code": "this.blocks.get(block.type)",
+              "result": { "out": 2 },
+              "tone": "ok",
+              "checks": ["Telemetry logged"]
+            },
+            "right": {
+              "code": "type: 'constructor'",
+              "result": { "text": "ExperimentalAiGraphBlock" },
+              "tone": "error",
+              "checks": ["Fallback isolated"]
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Untrusted heading levels clamp cleanly while logging unknown block codes.",
+            "left": {
+              "code": "reg.renderFromMap(map, 'doc1')",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["headingTag=h2"]
+            },
+            "right": {
+              "code": "level: '1><img'",
+              "result": { "out": 2 },
+              "tone": "error",
+              "checks": ["Injection blocked"]
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Every block renders cleanly with zero crashes and recorded observability.",
+            "left": {
+              "code": "SafeBlockRegistry",
+              "result": { "out": 1 },
+              "tone": "ok",
+              "checks": ["Zero XSS"]
+            },
+            "right": {
+              "code": "reg.telemetryLog",
+              "result": { "out": 2 },
+              "tone": "data",
+              "checks": ["2 logged unknowns"]
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Polymorphic Block Component Registry & Fallbacks",
-        "nodes": [
-          {
-            "id": "schema",
-            "label": "JSON Block",
-            "text": "Wire Schema Node",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "registry",
-            "label": "Block Registry",
-            "text": "Component Map",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "fallback",
-            "label": "Fallback Box",
-            "text": "Resilient Boundary",
-            "tone": "error",
-            "tappable": false
-          },
-          {
-            "id": "react",
-            "label": "React Node",
-            "text": "Mounted Component",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "schema",
-            "to": "registry",
-            "label": "Lookup"
-          },
-          {
-            "from": "registry",
-            "to": "react",
-            "label": "Known Type"
-          },
-          {
-            "from": "registry",
-            "to": "fallback",
-            "label": "Unknown Type"
-          }
-        ],
+        "template": "compare",
+        "title": "Zero-XSS Registry vs Raw HTML Injection",
+        "leftLabel": "Safe Block Registry",
+        "rightLabel": "Unsafe Raw HTML",
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "schema",
-              "registry"
-            ],
-            "caption": "The component registry maps block type strings to functional components."
-          },
-          {
-            "at": "say3",
-            "highlight": [
-              "registry",
-              "fallback"
-            ],
-            "caption": "Unsupported block types must not trigger unhandled runtime crashes."
+            "caption": "Structured virtual descriptors clamp heading tags and prevent script XSS.",
+            "left": {
+              "code": "({ tag: 'h' + lvl, text: String(p.text || '') })",
+              "result": "Vdom -> tag=article | kids=4 | headingTag=h2",
+              "tone": "ok",
+              "checks": ["Allowlisted tags"]
+            },
+            "right": {
+              "code": "`<h${p.level}>${p.text}</h${p.level}>`",
+              "result": "XSS",
+              "tone": "error",
+              "checks": ["Tag injection"]
+            }
           },
           {
             "at": "say4",
-            "highlight": [
-              "fallback",
-              "react"
-            ],
-            "caption": "Fallback boundaries intercept unknown blocks and render safe placeholders."
+            "caption": "Prototype-safe registries catch unknown widgets and log diagnostic telemetry.",
+            "left": {
+              "code": "this.blocks.get(block.type)",
+              "result": "Telemetry -> unknown:ExperimentalAiGraphBlock,unknown:constructor",
+              "tone": "ok",
+              "checks": ["Telemetry logged"]
+            },
+            "right": {
+              "code": "type: 'constructor'",
+              "result": "ExperimentalAiGraphBlock",
+              "tone": "error",
+              "checks": ["Fallback isolated"]
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Untrusted heading levels clamp cleanly while logging unknown block codes.",
+            "left": {
+              "code": "reg.renderFromMap(map, 'doc1')",
+              "result": "Vdom -> tag=article | kids=4 | headingTag=h2",
+              "tone": "ok",
+              "checks": ["headingTag=h2"]
+            },
+            "right": {
+              "code": "level: '1><img'",
+              "result": "Telemetry -> unknown:ExperimentalAiGraphBlock,unknown:constructor",
+              "tone": "error",
+              "checks": ["Injection blocked"]
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Every block renders cleanly with zero crashes and recorded observability.",
+            "left": {
+              "code": "SafeBlockRegistry",
+              "result": "Vdom -> tag=article | kids=4 | headingTag=h2",
+              "tone": "ok",
+              "checks": ["Zero XSS"]
+            },
+            "right": {
+              "code": "reg.telemetryLog",
+              "result": "Telemetry -> unknown:ExperimentalAiGraphBlock,unknown:constructor",
+              "tone": "data",
+              "checks": ["2 logged unknowns"]
+            }
           }
         ]
       }
     },
     {
       "partIndex": 2,
-      "partTitle": "Optimistic Offline Mutations & Vector Clock Synchronization",
-      "codeHash": "e9d87db7197bac20b85b3138fd94d0a7b8488bd631ac453ff756bde68fed5e6b",
+      "partTitle": "Offline Optimistic Sync, TRUE Vector Clocks & Honest CRDT Convergence",
+      "codeHash": "635178467bff0793504804f26418f65f1d84ffa3e551cc893137ab814c45210d",
       "spec": {
-        "template": "flow",
-        "title": "Optimistic Offline Mutation & Vector Clock Sync",
-        "nodes": [
-          {
-            "id": "ui",
-            "label": "User Edit",
-            "text": "Optimistic UI",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "queue",
-            "label": "Mutation Queue",
-            "text": "IndexedDB Queue",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "vector",
-            "label": "Vector Clock",
-            "text": "Causal Ordering",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "server",
-            "label": "Sync Gateway",
-            "text": "WebSocket CRDT",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "ui",
-            "to": "queue",
-            "label": "Sub-1ms Queue"
-          },
-          {
-            "from": "queue",
-            "to": "vector",
-            "label": "Increment"
-          },
-          {
-            "from": "vector",
-            "to": "server",
-            "label": "Flush Reconnect"
-          }
+        "template": "states",
+        "title": "Vector Clock Causality & Merge States",
+        "states": [
+          { "id": "synced", "label": "Synced Base" },
+          { "id": "concurrent", "label": "Concurrent Branch" },
+          { "id": "merged", "label": "Merged Causal" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "ui"
-            ],
-            "caption": "Optimistic execution updates in-memory client state in under one ms."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "queue",
-              "vector"
-            ],
-            "caption": "Mutation records are persisted into durable indexed database storage."
+            "caption": "Each replica increments only its own entry inside the vector clock map.",
+            "currentState": "synced",
+            "transition": { "from": "synced", "to": "concurrent", "label": { "text": "tickClock" } },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "highlight": [
-              "vector",
-              "server"
-            ],
-            "caption": "Vector clocks guarantee causal ordering across distributed collaborators."
+            "caption": "Comparing branched replica clocks detects concurrent offline edits accurately.",
+            "currentState": "concurrent",
+            "transition": { "from": "synced", "to": "concurrent", "label": { "out": 1 } },
+            "tone": "error"
+          },
+          {
+            "at": "say8",
+            "caption": "Element-wise maximum merging advances the combined clock past both branches.",
+            "currentState": "merged",
+            "transition": { "from": "concurrent", "to": "merged", "label": { "out": 2 } },
+            "tone": "ok"
+          },
+          {
+            "at": "say10",
+            "caption": "The merged clock dominates both offline edits cleanly after reconnection.",
+            "currentState": "merged",
+            "transition": { "from": "concurrent", "to": "merged", "label": { "out": 2 } },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Optimistic Offline Mutation & Vector Clock Sync",
-        "nodes": [
-          {
-            "id": "ui",
-            "label": "User Edit",
-            "text": "Optimistic UI",
-            "tone": "data",
-            "tappable": false
-          },
-          {
-            "id": "queue",
-            "label": "Mutation Queue",
-            "text": "IndexedDB Queue",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "vector",
-            "label": "Vector Clock",
-            "text": "Causal Ordering",
-            "tone": "ok",
-            "tappable": false
-          },
-          {
-            "id": "server",
-            "label": "Sync Gateway",
-            "text": "WebSocket CRDT",
-            "tone": "ok",
-            "tappable": false
-          }
-        ],
-        "edges": [
-          {
-            "from": "ui",
-            "to": "queue",
-            "label": "Sub-1ms Queue"
-          },
-          {
-            "from": "queue",
-            "to": "vector",
-            "label": "Increment"
-          },
-          {
-            "from": "vector",
-            "to": "server",
-            "label": "Flush Reconnect"
-          }
+        "template": "states",
+        "title": "Vector Clock Causality & Merge States",
+        "states": [
+          { "id": "synced", "label": "Synced Base" },
+          { "id": "concurrent", "label": "Concurrent Branch" },
+          { "id": "merged", "label": "Merged Causal" }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "ui"
-            ],
-            "caption": "Optimistic execution updates in-memory client state in under one ms."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "queue",
-              "vector"
-            ],
-            "caption": "Mutation records are persisted into durable indexed database storage."
+            "caption": "Each replica increments only its own entry inside the vector clock map.",
+            "currentState": "synced",
+            "transition": { "from": "synced", "to": "concurrent", "label": "tickClock" },
+            "tone": "data"
           },
           {
             "at": "say4",
-            "highlight": [
-              "vector",
-              "server"
-            ],
-            "caption": "Vector clocks guarantee causal ordering across distributed collaborators."
+            "caption": "Comparing branched replica clocks detects concurrent offline edits accurately.",
+            "currentState": "concurrent",
+            "transition": { "from": "synced", "to": "concurrent", "label": "BeforeMerge -> relation=CONCURRENT" },
+            "tone": "error"
+          },
+          {
+            "at": "say8",
+            "caption": "Element-wise maximum merging advances the combined clock past both branches.",
+            "currentState": "merged",
+            "transition": { "from": "concurrent", "to": "merged", "label": "AfterMerge  -> clock={\"maya\":2,\"leo\":2} | vsMaya=AFTER | vsLeo=AFTER" },
+            "tone": "ok"
+          },
+          {
+            "at": "say10",
+            "caption": "The merged clock dominates both offline edits cleanly after reconnection.",
+            "currentState": "merged",
+            "transition": { "from": "concurrent", "to": "merged", "label": "AfterMerge  -> clock={\"maya\":2,\"leo\":2} | vsMaya=AFTER | vsLeo=AFTER" },
+            "tone": "ok"
           }
         ]
       }
     },
     {
       "partIndex": 3,
-      "partTitle": "Safe Zero-Eval Block Formula Engine & DAG Dependency Resolution",
-      "codeHash": "20aeae60f5d329249d409b25af7949e68950d7fdaaabea2a6076065456270460",
+      "partTitle": "Cycle-Safe Memoized DAG Formula Engine & Building isAcyclicDependency()",
+      "codeHash": "5f2242a324da6cb98183a4dbfb8cf4a8b7edf2130d70de134e115021eba5c238",
       "spec": {
-        "template": "states",
-        "title": "Zero-Eval Safe Formula Engine Dependency DAG",
-        "states": [
-          {
-            "id": "subtotal",
-            "label": "Base Value",
-            "text": "Numeric Literal",
-            "tone": "data"
-          },
-          {
-            "id": "tax",
-            "label": "Formula Node",
-            "text": "Tax Rate Multiply",
-            "tone": "ok"
-          },
-          {
-            "id": "grand",
-            "label": "Total Formula",
-            "text": "Sum Derived Value",
-            "tone": "ok"
-          },
-          {
-            "id": "memo",
-            "label": "Cached Memo",
-            "text": "Sub-Microsecond Read",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "subtotal",
-            "to": "tax",
-            "label": "Dependent"
-          },
-          {
-            "from": "tax",
-            "to": "grand",
-            "label": "Dependent"
-          },
-          {
-            "from": "grand",
-            "to": "memo",
-            "label": "Cache Result"
-          }
+        "template": "boxes",
+        "title": "DAG Cycle Detector & Memoized AST",
+        "boxes": [
+          { "id": "seen", "label": "seen", "tappable": true },
+          { "id": "acyclic", "label": "isAcyclicDependency", "tappable": true },
+          { "id": "memo", "label": "memo", "tappable": true },
+          { "id": "hits", "label": "cacheHits", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "subtotal"
-            ],
-            "caption": "Dynamic user formulas must maintain sandbox safety without eval."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "tax",
-              "grand"
-            ],
-            "caption": "Sandboxed formula engines resolve dependency chains declaratively."
+            "caption": "Checking multi-node paths catches loops that simple pairwise checks miss.",
+            "values": {
+              "seen": { "text": "seen" },
+              "acyclic": { "text": "isAcyclicDependency" },
+              "memo": { "text": "memo" },
+              "hits": { "text": "cacheHits" }
+            },
+            "tones": { "seen": "data", "acyclic": "ok", "memo": "idle", "hits": "idle" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "grand",
-              "memo"
-            ],
-            "caption": "Cycle detection breaks recursive loops and emits diagnostic warnings."
+            "at": "say5",
+            "caption": "Walking edges with a visited set detects cycles immediately and returns false.",
+            "values": {
+              "seen": { "text": "seen.has(curr)" },
+              "acyclic": { "out": 1 },
+              "memo": { "text": "memo" },
+              "hits": { "text": "cacheHits" }
+            },
+            "tones": { "seen": "ok", "acyclic": "ok", "memo": "idle", "hits": "idle" }
+          },
+          {
+            "at": "say7",
+            "caption": "Pure AST evaluation avoids eval and caches shared sub-formulas cleanly.",
+            "values": {
+              "seen": { "text": "seen.has(curr)" },
+              "acyclic": { "out": 1 },
+              "memo": { "text": "subtotal" },
+              "hits": { "out": 2 }
+            },
+            "tones": { "seen": "ok", "acyclic": "ok", "memo": "ok", "hits": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "The formula engine rejects cyclic graphs while serving cached subtotal results.",
+            "values": {
+              "seen": { "text": "seen" },
+              "acyclic": { "out": 1 },
+              "memo": { "text": "grandTotal" },
+              "hits": { "out": 2 }
+            },
+            "tones": { "seen": "ok", "acyclic": "ok", "memo": "ok", "hits": "ok" }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Zero-Eval Safe Formula Engine Dependency DAG",
-        "states": [
-          {
-            "id": "subtotal",
-            "label": "Base Value",
-            "text": "Numeric Literal",
-            "tone": "data"
-          },
-          {
-            "id": "tax",
-            "label": "Formula Node",
-            "text": "Tax Rate Multiply",
-            "tone": "ok"
-          },
-          {
-            "id": "grand",
-            "label": "Total Formula",
-            "text": "Sum Derived Value",
-            "tone": "ok"
-          },
-          {
-            "id": "memo",
-            "label": "Cached Memo",
-            "text": "Sub-Microsecond Read",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "subtotal",
-            "to": "tax",
-            "label": "Dependent"
-          },
-          {
-            "from": "tax",
-            "to": "grand",
-            "label": "Dependent"
-          },
-          {
-            "from": "grand",
-            "to": "memo",
-            "label": "Cache Result"
-          }
+        "template": "boxes",
+        "title": "DAG Cycle Detector & Memoized AST",
+        "boxes": [
+          { "id": "seen", "label": "seen", "tappable": true },
+          { "id": "acyclic", "label": "isAcyclicDependency", "tappable": true },
+          { "id": "memo", "label": "memo", "tappable": true },
+          { "id": "hits", "label": "cacheHits", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "highlight": [
-              "subtotal"
-            ],
-            "caption": "Dynamic user formulas must maintain sandbox safety without eval."
-          },
-          {
             "at": "say3",
-            "highlight": [
-              "tax",
-              "grand"
-            ],
-            "caption": "Sandboxed formula engines resolve dependency chains declaratively."
+            "caption": "Checking multi-node paths catches loops that simple pairwise checks miss.",
+            "values": {
+              "seen": "seen",
+              "acyclic": "isAcyclicDependency",
+              "memo": "memo",
+              "hits": "cacheHits"
+            },
+            "tones": { "seen": "data", "acyclic": "ok", "memo": "idle", "hits": "idle" }
           },
           {
-            "at": "say4",
-            "highlight": [
-              "grand",
-              "memo"
-            ],
-            "caption": "Cycle detection breaks recursive loops and emits diagnostic warnings."
+            "at": "say5",
+            "caption": "Walking edges with a visited set detects cycles immediately and returns false.",
+            "values": {
+              "seen": "seen.has(curr)",
+              "acyclic": "Cycles -> self=false | two=false | three=false | dag=true",
+              "memo": "memo",
+              "hits": "cacheHits"
+            },
+            "tones": { "seen": "ok", "acyclic": "ok", "memo": "idle", "hits": "idle" }
+          },
+          {
+            "at": "say7",
+            "caption": "Pure AST evaluation avoids eval and caches shared sub-formulas cleanly.",
+            "values": {
+              "seen": "seen.has(curr)",
+              "acyclic": "Cycles -> self=false | two=false | three=false | dag=true",
+              "memo": "subtotal",
+              "hits": "Formula -> subtotal=120 | grandTotal=132 | cacheHits=2"
+            },
+            "tones": { "seen": "ok", "acyclic": "ok", "memo": "ok", "hits": "ok" }
+          },
+          {
+            "at": "say9",
+            "caption": "The formula engine rejects cyclic graphs while serving cached subtotal results.",
+            "values": {
+              "seen": "seen",
+              "acyclic": "Cycles -> self=false | two=false | three=false | dag=true",
+              "memo": "grandTotal",
+              "hits": "Formula -> subtotal=120 | grandTotal=132 | cacheHits=2"
+            },
+            "tones": { "seen": "ok", "acyclic": "ok", "memo": "ok", "hits": "ok" }
           }
         ]
       }
     },
     {
       "partIndex": 4,
-      "partTitle": "Multi-Tenant Schema Evolution & Grade A+ Collaborative Production Certification",
-      "codeHash": "94b0ca0dd982bb70d7c65d64d09c7a3ca456d3e5c575a77d68039e24d729d6f7",
+      "partTitle": "Zero-Downtime Lazy Schema Migrations & Workspace Readiness Gate",
+      "codeHash": "a0dede94764ada675cb3cd2da13c3038e61e90fa985eaa970234d5be4cb9dc43",
       "spec": {
-        "template": "states",
-        "title": "Multi-Tenant Lazy Schema Migration States",
-        "states": [
-          {
-            "id": "legacy",
-            "label": "Version One",
-            "text": "Legacy Document",
-            "tone": "data"
-          },
-          {
-            "id": "transform",
-            "label": "Lazy Migrator",
-            "text": "Forward Transformer",
-            "tone": "ok"
-          },
-          {
-            "id": "shadow",
-            "label": "Shadow Validate",
-            "text": "Target Zod Schema",
-            "tone": "ok"
-          },
-          {
-            "id": "modern",
-            "label": "Version Three",
-            "text": "Persisted Write-Back",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "legacy",
-            "to": "transform",
-            "label": "Read Fetch"
-          },
-          {
-            "from": "transform",
-            "to": "shadow",
-            "label": "Validate"
-          },
-          {
-            "from": "shadow",
-            "to": "modern",
-            "label": "Save Write"
-          }
+        "template": "flow",
+        "title": "Lazy Schema Migration & Release Gate",
+        "nodes": [
+          { "id": "v1", "label": "v1Doc", "tappable": true },
+          { "id": "mig", "label": "migrated", "tappable": true },
+          { "id": "acyc", "label": "acyclic", "tappable": true },
+          { "id": "gate", "label": "status", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "legacy",
-              "transform"
-            ],
-            "caption": "Lazy schema migrations transform documents forward dynamically on read."
+            "caption": "Lazy read-time migrations upgrade legacy documents in memory without downtime.",
+            "values": {
+              "v1": { "text": "v1Doc" },
+              "mig": { "text": "lazyMigrateRecordMap" },
+              "acyc": { "text": "isAcyclicDependency" },
+              "gate": { "text": "GRADE A+ WORKSPACE" }
+            },
+            "tones": { "v1": "data", "mig": "ok", "acyc": "idle", "gate": "idle" },
+            "arrows": [["v1", "mig"]]
           },
           {
             "at": "say3",
-            "highlight": [
-              "transform",
-              "shadow"
-            ],
-            "caption": "Automated certification suites audit four critical workflow standards."
+            "caption": "Infrastructure signals pair with document invariants inside the release gate.",
+            "values": {
+              "v1": { "text": "v1Doc" },
+              "mig": { "out": 1 },
+              "acyc": { "text": "isAcyclicDependency" },
+              "gate": { "text": "GRADE A+ WORKSPACE" }
+            },
+            "tones": { "v1": "ok", "mig": "ok", "acyc": "data", "gate": "idle" },
+            "arrows": [["mig", "acyc"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "shadow",
-              "modern"
-            ],
-            "caption": "Grade certified engines guarantee high availability across workspaces."
+            "at": "say5",
+            "caption": "The suite migrates blocks immutably and tests both healthy and cyclic builds.",
+            "values": {
+              "v1": { "text": "v1Doc" },
+              "mig": { "out": 1 },
+              "acyc": { "text": "acyclic" },
+              "gate": { "out": 2 }
+            },
+            "tones": { "v1": "ok", "mig": "ok", "acyc": "ok", "gate": "ok" },
+            "arrows": [["acyc", "gate"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Lazy in-memory upgrades preserve the original snapshot while catching cycles.",
+            "values": {
+              "v1": { "text": "v1Doc" },
+              "mig": { "out": 1 },
+              "acyc": { "out": 2 },
+              "gate": { "out": 2 }
+            },
+            "tones": { "v1": "ok", "mig": "ok", "acyc": "error", "gate": "ok" },
+            "arrows": [["acyc", "gate"]]
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Multi-Tenant Lazy Schema Migration States",
-        "states": [
-          {
-            "id": "legacy",
-            "label": "Version One",
-            "text": "Legacy Document",
-            "tone": "data"
-          },
-          {
-            "id": "transform",
-            "label": "Lazy Migrator",
-            "text": "Forward Transformer",
-            "tone": "ok"
-          },
-          {
-            "id": "shadow",
-            "label": "Shadow Validate",
-            "text": "Target Zod Schema",
-            "tone": "ok"
-          },
-          {
-            "id": "modern",
-            "label": "Version Three",
-            "text": "Persisted Write-Back",
-            "tone": "ok"
-          }
-        ],
-        "transitions": [
-          {
-            "from": "legacy",
-            "to": "transform",
-            "label": "Read Fetch"
-          },
-          {
-            "from": "transform",
-            "to": "shadow",
-            "label": "Validate"
-          },
-          {
-            "from": "shadow",
-            "to": "modern",
-            "label": "Save Write"
-          }
+        "template": "flow",
+        "title": "Lazy Schema Migration & Release Gate",
+        "nodes": [
+          { "id": "v1", "label": "v1Doc", "tappable": true },
+          { "id": "mig", "label": "migrated", "tappable": true },
+          { "id": "acyc", "label": "acyclic", "tappable": true },
+          { "id": "gate", "label": "status", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "highlight": [
-              "legacy",
-              "transform"
-            ],
-            "caption": "Lazy schema migrations transform documents forward dynamically on read."
+            "caption": "Lazy read-time migrations upgrade legacy documents in memory without downtime.",
+            "values": {
+              "v1": "v1Doc",
+              "mig": "lazyMigrateRecordMap",
+              "acyc": "isAcyclicDependency",
+              "gate": "GRADE A+ WORKSPACE"
+            },
+            "tones": { "v1": "data", "mig": "ok", "acyc": "idle", "gate": "idle" },
+            "arrows": [["v1", "mig"]]
           },
           {
             "at": "say3",
-            "highlight": [
-              "transform",
-              "shadow"
-            ],
-            "caption": "Automated certification suites audit four critical workflow standards."
+            "caption": "Infrastructure signals pair with document invariants inside the release gate.",
+            "values": {
+              "v1": "v1Doc",
+              "mig": "Migrated -> ver=3 | childTitle=Q4 Plan | origVer=1",
+              "acyc": "isAcyclicDependency",
+              "gate": "GRADE A+ WORKSPACE"
+            },
+            "tones": { "v1": "ok", "mig": "ok", "acyc": "data", "gate": "idle" },
+            "arrows": [["mig", "acyc"]]
           },
           {
-            "at": "say4",
-            "highlight": [
-              "shadow",
-              "modern"
-            ],
-            "caption": "Grade certified engines guarantee high availability across workspaces."
+            "at": "say5",
+            "caption": "The suite migrates blocks immutably and tests both healthy and cyclic builds.",
+            "values": {
+              "v1": "v1Doc",
+              "mig": "Migrated -> ver=3 | childTitle=Q4 Plan | origVer=1",
+              "acyc": "acyclic",
+              "gate": "Audits   -> ok=GRADE A+ WORKSPACE(kids=2) | bad=BLOCKED_CYCLE(acyclic=false)"
+            },
+            "tones": { "v1": "ok", "mig": "ok", "acyc": "ok", "gate": "ok" },
+            "arrows": [["acyc", "gate"]]
+          },
+          {
+            "at": "say7",
+            "caption": "Lazy in-memory upgrades preserve the original snapshot while catching cycles.",
+            "values": {
+              "v1": "v1Doc",
+              "mig": "Migrated -> ver=3 | childTitle=Q4 Plan | origVer=1",
+              "acyc": "Audits   -> ok=GRADE A+ WORKSPACE(kids=2) | bad=BLOCKED_CYCLE(acyclic=false)",
+              "gate": "Audits   -> ok=GRADE A+ WORKSPACE(kids=2) | bad=BLOCKED_CYCLE(acyclic=false)"
+            },
+            "tones": { "v1": "ok", "mig": "ok", "acyc": "error", "gate": "ok" },
+            "arrows": [["acyc", "gate"]]
           }
         ]
       }
