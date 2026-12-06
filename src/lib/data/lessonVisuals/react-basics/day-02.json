@@ -10,110 +10,314 @@
       "partTitle": "Variables as Labelled Storage Boxes: const vs let and Clean Naming",
       "codeHash": "e38f7bd41465c9a5d77ac93dbdaac821147a8c31a38953103805f8289ff68e12",
       "spec": {
-        "template": "boxes",
-        "title": "const Locked Box vs let Reusable Tag",
-        "layout": "grid",
-        "boxes": [
-          { "id": "b1", "label": "const", "accent": "sky", "tappable": true },
-          { "id": "b2", "label": "roleTitle", "accent": "violet", "tappable": true },
-          { "id": "b3", "label": "let", "accent": "emerald", "tappable": true },
-          { "id": "b4", "label": "interviewRound", "accent": "amber", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Storage Lockers: const Sealed vs let Reusable",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "s1",
+            "label": "const",
+            "role": "Sealed label",
+            "tappable": true
+          },
+          {
+            "id": "s2",
+            "label": "let",
+            "role": "Reusable tag",
+            "tappable": true
+          },
+          {
+            "id": "s3",
+            "label": "Round",
+            "role": "Counter slot",
+            "tappable": true
+          },
+          {
+            "id": "s4",
+            "label": "role",
+            "role": "camelCase",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Use const to lock a fixed label onto one value.",
-            "highlights": ["b1"],
-            "activeBox": "b1",
-            "tones": { "b1": "ok" },
+            "caption": "Use const when a storage label stays locked onto one fixed value.",
+            "activeId": "s1",
+            "callout": "Locked: PinIT Labs",
+            "calloutTargetId": "s1",
+            "statusBadge": {
+              "out": 1
+            },
+            "tone": "ok",
             "values": {
-              "b1": { "text": "PinIT Labs" }
+              "s1": {
+                "var": "companyName",
+                "line": 2
+              },
+              "s4": {
+                "var": "roleTitle",
+                "line": 3
+              }
+            },
+            "tones": {
+              "s1": "ok",
+              "s2": "idle",
+              "s3": "idle",
+              "s4": "data"
             }
           },
           {
             "at": "say3",
-            "caption": "Use let when a status or counter needs updates later.",
-            "highlights": ["b3", "b4"],
-            "activeBox": "b3",
-            "tones": { "b3": "data", "b4": "data" },
+            "caption": "Use let when status or round counters need updates over time.",
+            "activeId": "s2",
+            "activeIds": [
+              "s2",
+              "s3"
+            ],
+            "callout": {
+              "out": 2
+            },
+            "calloutTargetId": "s2",
+            "statusBadge": {
+              "var": "jobStatus",
+              "line": 4
+            },
+            "tone": "data",
             "values": {
-              "b3": { "text": "Saved" }
+              "s1": {
+                "var": "companyName",
+                "line": 2
+              },
+              "s2": {
+                "var": "jobStatus",
+                "line": 4
+              },
+              "s3": {
+                "var": "interviewRound",
+                "line": 5
+              },
+              "s4": {
+                "var": "roleTitle",
+                "line": 3
+              }
+            },
+            "tones": {
+              "s1": "ok",
+              "s2": "data",
+              "s3": "data",
+              "s4": "idle"
             }
           },
           {
-            "at": "say5",
-            "caption": "Clear camelCase variable names keep your boxes readable and distinct.",
-            "highlights": ["b2"],
-            "activeBox": "b2",
-            "tones": { "b2": "ok" },
+            "at": "example",
+            "caption": "A dry-erase tag lets you wipe the old status and write a fresh step.",
+            "activeId": "s2",
+            "activeIds": [
+              "s2",
+              "s3"
+            ],
+            "callout": {
+              "var": "jobStatus",
+              "line": 10
+            },
+            "calloutTargetId": "s2",
+            "statusBadge": {
+              "out": 3
+            },
+            "tone": "ok",
             "values": {
-              "b2": { "text": "Frontend Developer" }
+              "s1": {
+                "var": "companyName",
+                "line": 2
+              },
+              "s2": {
+                "var": "jobStatus",
+                "line": 10
+              },
+              "s3": {
+                "var": "interviewRound",
+                "line": 11
+              },
+              "s4": {
+                "var": "roleTitle",
+                "line": 3
+              }
+            },
+            "tones": {
+              "s1": "ok",
+              "s2": "ok",
+              "s3": "ok",
+              "s4": "idle"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Update jobStatus to Interviewing and inspect the updated output.",
-            "highlights": ["b3", "b4"],
-            "activeBox": "b4",
-            "tones": { "b3": "ok", "b4": "ok" },
+            "caption": "Update the status and increment the round to inspect live output.",
+            "activeId": "s3",
+            "activeIds": [
+              "s2",
+              "s3"
+            ],
+            "callout": {
+              "out": 3
+            },
+            "calloutTargetId": "s3",
+            "statusBadge": {
+              "var": "interviewRound",
+              "line": 11
+            },
+            "tone": "ok",
             "values": {
-              "b3": { "text": "Interviewing" },
-              "b4": { "text": "interviewRound" }
+              "s1": {
+                "var": "companyName",
+                "line": 2
+              },
+              "s2": {
+                "var": "jobStatus",
+                "line": 10
+              },
+              "s3": {
+                "var": "interviewRound",
+                "line": 11
+              },
+              "s4": {
+                "var": "roleTitle",
+                "line": 3
+              }
+            },
+            "tones": {
+              "s1": "ok",
+              "s2": "ok",
+              "s3": "ok",
+              "s4": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "const Locked Box vs let Reusable Tag",
-        "layout": "grid",
-        "boxes": [
-          { "id": "b1", "label": "const", "accent": "sky", "tappable": true },
-          { "id": "b2", "label": "roleTitle", "accent": "violet", "tappable": true },
-          { "id": "b3", "label": "let", "accent": "emerald", "tappable": true },
-          { "id": "b4", "label": "interviewRound", "accent": "amber", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Storage Lockers: const Sealed vs let Reusable",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "s1",
+            "label": "const",
+            "role": "Sealed label",
+            "tappable": true
+          },
+          {
+            "id": "s2",
+            "label": "let",
+            "role": "Reusable tag",
+            "tappable": true
+          },
+          {
+            "id": "s3",
+            "label": "Round",
+            "role": "Counter slot",
+            "tappable": true
+          },
+          {
+            "id": "s4",
+            "label": "role",
+            "role": "camelCase",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Use const to lock a fixed label onto one value.",
-            "highlights": ["b1"],
-            "activeBox": "b1",
-            "tones": { "b1": "ok" },
+            "caption": "Use const when a storage label stays locked onto one fixed value.",
+            "activeId": "s1",
+            "callout": "Locked: PinIT Labs",
+            "calloutTargetId": "s1",
+            "statusBadge": "Company: PinIT Labs",
+            "tone": "ok",
             "values": {
-              "b1": "companyName: 'PinIT Labs'"
+              "s1": "PinIT Labs",
+              "s4": "Frontend Developer"
+            },
+            "tones": {
+              "s1": "ok",
+              "s2": "idle",
+              "s3": "idle",
+              "s4": "data"
             }
           },
           {
             "at": "say3",
-            "caption": "Use let when a status or counter needs updates later.",
-            "highlights": ["b3", "b4"],
-            "activeBox": "b3",
-            "tones": { "b3": "data", "b4": "data" },
+            "caption": "Use let when status or round counters need updates over time.",
+            "activeId": "s2",
+            "activeIds": [
+              "s2",
+              "s3"
+            ],
+            "callout": "Initial Status: Saved | Round: 1",
+            "calloutTargetId": "s2",
+            "statusBadge": "Saved",
+            "tone": "data",
             "values": {
-              "b3": "jobStatus: 'Saved'",
-              "b4": "1"
+              "s1": "PinIT Labs",
+              "s2": "Saved",
+              "s3": "1",
+              "s4": "Frontend Developer"
+            },
+            "tones": {
+              "s1": "ok",
+              "s2": "data",
+              "s3": "data",
+              "s4": "idle"
             }
           },
           {
-            "at": "say5",
-            "caption": "Clear camelCase variable names keep your boxes readable and distinct.",
-            "highlights": ["b2"],
-            "activeBox": "b2",
-            "tones": { "b2": "ok" },
+            "at": "example",
+            "caption": "A dry-erase tag lets you wipe the old status and write a fresh step.",
+            "activeId": "s2",
+            "activeIds": [
+              "s2",
+              "s3"
+            ],
+            "callout": "Applied",
+            "calloutTargetId": "s2",
+            "statusBadge": "Updated Status: Applied | Round: 2",
+            "tone": "ok",
             "values": {
-              "b2": "Frontend Developer"
+              "s1": "PinIT Labs",
+              "s2": "Applied",
+              "s3": "2",
+              "s4": "Frontend Developer"
+            },
+            "tones": {
+              "s1": "ok",
+              "s2": "ok",
+              "s3": "ok",
+              "s4": "idle"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Update jobStatus to Interviewing and inspect the updated output.",
-            "highlights": ["b3", "b4"],
-            "activeBox": "b4",
-            "tones": { "b3": "ok", "b4": "ok" },
+            "caption": "Update the status and increment the round to inspect live output.",
+            "activeId": "s3",
+            "activeIds": [
+              "s2",
+              "s3"
+            ],
+            "callout": "Updated Status: Applied | Round: 2",
+            "calloutTargetId": "s3",
+            "statusBadge": "2",
+            "tone": "ok",
             "values": {
-              "b3": "Interviewing",
-              "b4": "3"
+              "s1": "PinIT Labs",
+              "s2": "Applied",
+              "s3": "2",
+              "s4": "Frontend Developer"
+            },
+            "tones": {
+              "s1": "ok",
+              "s2": "ok",
+              "s3": "ok",
+              "s4": "ok"
             }
           }
         ]
@@ -124,110 +328,368 @@
       "partTitle": "The Five Everyday Data Types: String, Number, Boolean, Undefined, and Null",
       "codeHash": "14b2c16c682ec2ec666473c5d1ca2c2c81b9853e9fa313e043c8b28be4d8958a",
       "spec": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Five Core JavaScript Data Types",
-        "layout": "grid",
-        "boxes": [
-          { "id": "t1", "label": "string", "accent": "sky", "tappable": true },
-          { "id": "t2", "label": "number", "accent": "emerald", "tappable": true },
-          { "id": "t3", "label": "boolean", "accent": "violet", "tappable": true },
-          { "id": "t4", "label": "null", "accent": "amber", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "JS Primitive & Empty Types",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "b1",
+            "label": "role",
+            "groupId": "main",
+            "subtitle": "string primitive",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "b2",
+            "label": "yearlySalary",
+            "groupId": "main",
+            "subtitle": "number primitive",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "b3",
+            "label": "isRemote",
+            "groupId": "main",
+            "subtitle": "boolean primitive",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "b4",
+            "label": "interviewNotes",
+            "groupId": "main",
+            "subtitle": "undefined (unset)",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "b5",
+            "label": "referralCode",
+            "groupId": "main",
+            "subtitle": "null (empty)",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "b1",
+            "to": "b2"
+          },
+          {
+            "from": "b2",
+            "to": "b3"
+          },
+          {
+            "from": "b3",
+            "to": "b4"
+          },
+          {
+            "from": "b4",
+            "to": "b5"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Matching quotes always store text as a string.",
-            "highlights": ["t1"],
-            "activeBox": "t1",
-            "tones": { "t1": "data" },
+            "caption": "Quotes always wrap text values into a string rather than a number.",
+            "activeNodeId": "b1",
+            "activeGroupId": "main",
             "values": {
-              "t1": { "text": "Backend Engineer" }
+              "b1": {
+                "var": "role",
+                "line": 2
+              },
+              "b2": {
+                "var": "yearlySalary",
+                "line": 3
+              },
+              "b3": {
+                "var": "isRemote",
+                "line": 4
+              },
+              "b4": {
+                "var": "interviewNotes",
+                "line": 5
+              },
+              "b5": {
+                "var": "referralCode",
+                "line": 6
+              }
+            },
+            "tones": {
+              "b1": "data",
+              "b2": "idle",
+              "b3": "idle",
+              "b4": "idle",
+              "b5": "idle"
             }
           },
           {
             "at": "say3",
-            "caption": "Digits written cleanly without quotes represent numeric math values.",
-            "highlights": ["t2"],
-            "activeBox": "t2",
-            "tones": { "t2": "ok" },
+            "caption": "Numbers are written without quotes so arithmetic and checks work.",
+            "activeNodeId": "b1",
+            "activeGroupId": "main",
             "values": {
-              "t2": { "text": "number" }
+              "b1": {
+                "out": 1
+              },
+              "b2": {
+                "var": "yearlySalary",
+                "line": 3
+              },
+              "b3": {
+                "var": "isRemote",
+                "line": 4
+              },
+              "b4": {
+                "var": "interviewNotes",
+                "line": 5
+              },
+              "b5": {
+                "var": "referralCode",
+                "line": 6
+              }
+            },
+            "tones": {
+              "b1": "ok",
+              "b2": "ok",
+              "b3": "idle",
+              "b4": "idle",
+              "b5": "idle"
             }
           },
           {
-            "at": "say4",
-            "caption": "Strict yes or no toggles use an unquoted boolean switch.",
-            "highlights": ["t3"],
-            "activeBox": "t3",
-            "tones": { "t3": "ok" },
+            "at": "say5",
+            "caption": "Uninitialized fields default to undefined while cleared ones hold null.",
+            "activeNodeId": "b1",
+            "activeGroupId": "main",
             "values": {
-              "t3": { "text": "boolean" }
+              "b1": {
+                "var": "role",
+                "line": 2
+              },
+              "b2": {
+                "var": "yearlySalary",
+                "line": 3
+              },
+              "b3": {
+                "out": 3
+              },
+              "b4": {
+                "out": 4
+              },
+              "b5": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "b1": "ok",
+              "b2": "ok",
+              "b3": "ok",
+              "b4": "data",
+              "b5": "data"
             }
           },
           {
-            "at": "say6",
-            "caption": "Inspect types with typeof and check missing values with triple equals.",
-            "highlights": ["t4"],
-            "activeBox": "t4",
-            "tones": { "t4": "data" },
+            "at": "tryIt",
+            "caption": "Watch typeof inspect yearlySalary and turn to string when quoted.",
+            "activeNodeId": "b1",
+            "activeGroupId": "main",
             "values": {
-              "t4": { "text": "referralCode === null" }
+              "b1": {
+                "var": "role",
+                "line": 2,
+                "as": "type"
+              },
+              "b2": {
+                "out": 2
+              },
+              "b3": {
+                "var": "isRemote",
+                "line": 4,
+                "as": "type"
+              },
+              "b4": {
+                "var": "interviewNotes",
+                "line": 5,
+                "as": "type"
+              },
+              "b5": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "b1": "ok",
+              "b2": "data",
+              "b3": "ok",
+              "b4": "ok",
+              "b5": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Five Core JavaScript Data Types",
-        "layout": "grid",
-        "boxes": [
-          { "id": "t1", "label": "string", "accent": "sky", "tappable": true },
-          { "id": "t2", "label": "number", "accent": "emerald", "tappable": true },
-          { "id": "t3", "label": "boolean", "accent": "violet", "tappable": true },
-          { "id": "t4", "label": "null", "accent": "amber", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "JS Primitive & Empty Types",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "b1",
+            "label": "role",
+            "groupId": "main",
+            "subtitle": "string primitive",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "b2",
+            "label": "yearlySalary",
+            "groupId": "main",
+            "subtitle": "number primitive",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "b3",
+            "label": "isRemote",
+            "groupId": "main",
+            "subtitle": "boolean primitive",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "b4",
+            "label": "interviewNotes",
+            "groupId": "main",
+            "subtitle": "undefined (unset)",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "b5",
+            "label": "referralCode",
+            "groupId": "main",
+            "subtitle": "null (empty)",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "b1",
+            "to": "b2"
+          },
+          {
+            "from": "b2",
+            "to": "b3"
+          },
+          {
+            "from": "b3",
+            "to": "b4"
+          },
+          {
+            "from": "b4",
+            "to": "b5"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Matching quotes always store text as a string.",
-            "highlights": ["t1"],
-            "activeBox": "t1",
-            "tones": { "t1": "data" },
+            "caption": "Quotes always wrap text values into a string rather than a number.",
+            "activeNodeId": "b1",
+            "activeGroupId": "main",
             "values": {
-              "t1": "'Backend Engineer'"
+              "b1": "Backend Engineer",
+              "b2": "600000",
+              "b3": "true",
+              "b4": "undefined",
+              "b5": "null"
+            },
+            "tones": {
+              "b1": "data",
+              "b2": "idle",
+              "b3": "idle",
+              "b4": "idle",
+              "b5": "idle"
             }
           },
           {
             "at": "say3",
-            "caption": "Digits written cleanly without quotes represent numeric math values.",
-            "highlights": ["t2"],
-            "activeBox": "t2",
-            "tones": { "t2": "ok" },
+            "caption": "Numbers are written without quotes so arithmetic and checks work.",
+            "activeNodeId": "b1",
+            "activeGroupId": "main",
             "values": {
-              "t2": "600000 (typeof: 'number')"
+              "b1": "role type: string",
+              "b2": "600000",
+              "b3": "true",
+              "b4": "undefined",
+              "b5": "null"
+            },
+            "tones": {
+              "b1": "ok",
+              "b2": "ok",
+              "b3": "idle",
+              "b4": "idle",
+              "b5": "idle"
             }
           },
           {
-            "at": "say4",
-            "caption": "Strict yes or no toggles use an unquoted boolean switch.",
-            "highlights": ["t3"],
-            "activeBox": "t3",
-            "tones": { "t3": "ok" },
+            "at": "say5",
+            "caption": "Uninitialized fields default to undefined while cleared ones hold null.",
+            "activeNodeId": "b1",
+            "activeGroupId": "main",
             "values": {
-              "t3": "true (typeof: 'boolean')"
+              "b1": "Backend Engineer",
+              "b2": "600000",
+              "b3": "isRemote type: boolean",
+              "b4": "interviewNotes type: undefined",
+              "b5": "referralCode is null: true"
+            },
+            "tones": {
+              "b1": "ok",
+              "b2": "ok",
+              "b3": "ok",
+              "b4": "data",
+              "b5": "data"
             }
           },
           {
-            "at": "say6",
-            "caption": "Inspect types with typeof and check missing values with triple equals.",
-            "highlights": ["t4"],
-            "activeBox": "t4",
-            "tones": { "t4": "data" },
+            "at": "tryIt",
+            "caption": "Watch typeof inspect yearlySalary and turn to string when quoted.",
+            "activeNodeId": "b1",
+            "activeGroupId": "main",
             "values": {
-              "t4": "undefined vs null (=== null)"
+              "b1": "string",
+              "b2": "yearlySalary type: number",
+              "b3": "boolean",
+              "b4": "undefined",
+              "b5": "referralCode is null: true"
+            },
+            "tones": {
+              "b1": "ok",
+              "b2": "data",
+              "b3": "ok",
+              "b4": "ok",
+              "b5": "ok"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -235,115 +697,375 @@
       "partTitle": "Joining Text and Checking Salary Rules with +, Template Literals, >=, and ===",
       "codeHash": "13a4a8bfe1d8099e3f9d516f9212ce7f5545322d8b8c66b12ce7e5debad36011",
       "spec": {
-        "template": "flow",
-        "title": "Job Description & Target Salary Rule",
-        "direction": "horizontal",
+        "template": "decision-flow",
+        "title": "Formatting Labels & Salary Threshold Check",
         "nodes": [
-          { "id": "n1", "label": "title", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "salary", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "boolean", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "true", "kind": "sink", "tappable": true }
+          {
+            "id": "input",
+            "label": "title",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "join",
+            "label": "describeJob",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "check",
+            "label": "isGoodSalary",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "yes",
+            "label": "true",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "no",
+            "label": "false",
+            "shape": "end",
+            "tappable": true
+          }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "+ ' pays ' +" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "compare >=" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "result" }
+        "edges": [
+          {
+            "from": "input",
+            "to": "join",
+            "label": "join +"
+          },
+          {
+            "from": "join",
+            "to": "check",
+            "label": "check >="
+          },
+          {
+            "from": "check",
+            "to": "yes",
+            "label": "Yes >="
+          },
+          {
+            "from": "check",
+            "to": "no",
+            "label": "No <"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Plus glues title text and spacing together into readable job cards.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "caption": "The plus operator joins title text and salary with clean spaces.",
+            "activeNodeId": "join",
+            "activeEdge": [
+              "input",
+              "join"
+            ],
+            "visitedNodeIds": [
+              "input"
+            ],
+            "branchLabel": {
+              "out": 1
+            },
+            "tone": "data",
             "values": {
-              "n1": { "text": "Frontend Developer" }
+              "input": {
+                "text": "Frontend Developer"
+              },
+              "join": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "input": "ok",
+              "join": "data",
+              "check": "idle",
+              "yes": "idle",
+              "no": "idle"
             }
           },
           {
             "at": "say5",
-            "caption": "Every numeric comparison produces a crisp boolean true or false.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "caption": "Testing exact boundary values yields a clean boolean true or false.",
+            "activeNodeId": "yes",
+            "activeEdge": [
+              "check",
+              "yes"
+            ],
+            "visitedNodeIds": [
+              "input",
+              "join",
+              "check"
+            ],
+            "branchLabel": {
+              "out": 3
+            },
+            "tone": "ok",
             "values": {
-              "n3": { "text": "boolean" }
+              "check": {
+                "text": "salary >= 500000"
+              },
+              "yes": {
+                "out": 3
+              },
+              "no": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "input": "ok",
+              "join": "ok",
+              "check": "data",
+              "yes": "ok",
+              "no": "idle"
             }
           },
           {
             "at": "example",
-            "caption": "Filter checks verify the listing meets target threshold bounds.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "caption": "One assistant prints the card label while the filter checks the target.",
+            "activeNodeId": "no",
+            "activeEdge": [
+              "check",
+              "no"
+            ],
+            "visitedNodeIds": [
+              "input",
+              "join",
+              "check"
+            ],
+            "branchLabel": {
+              "out": 4
+            },
+            "tone": "error",
             "values": {
-              "n4": { "text": "Backend Engineer pays 600000" }
+              "join": {
+                "out": 2
+              },
+              "check": {
+                "text": "salary >= 500000"
+              },
+              "no": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "input": "ok",
+              "join": "ok",
+              "check": "data",
+              "yes": "ok",
+              "no": "error"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Verify designer salary satisfies target minimum cleanly.",
-            "highlights": ["n4"],
+            "caption": "Confirm a higher salary returns true and passes the matching check.",
+            "activeNodeId": "yes",
+            "activeEdge": [
+              "check",
+              "yes"
+            ],
+            "visitedNodeIds": [
+              "input",
+              "join",
+              "check",
+              "yes"
+            ],
+            "branchLabel": {
+              "out": 2
+            },
+            "tone": "ok",
             "values": {
-              "n1": { "text": "UI Designer" },
-              "n4": { "text": "isGoodSalary" }
+              "input": {
+                "text": "UI Designer"
+              },
+              "join": {
+                "out": 2
+              },
+              "yes": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "input": "ok",
+              "join": "ok",
+              "check": "ok",
+              "yes": "ok",
+              "no": "idle"
             }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Job Description & Target Salary Rule",
-        "direction": "horizontal",
+        "template": "decision-flow",
+        "title": "Formatting Labels & Salary Threshold Check",
         "nodes": [
-          { "id": "n1", "label": "title", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "salary", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "boolean", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "true", "kind": "sink", "tappable": true }
+          {
+            "id": "input",
+            "label": "title",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "join",
+            "label": "describeJob",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "check",
+            "label": "isGoodSalary",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "yes",
+            "label": "true",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "no",
+            "label": "false",
+            "shape": "end",
+            "tappable": true
+          }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "+ ' pays ' +" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "compare >=" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "result" }
+        "edges": [
+          {
+            "from": "input",
+            "to": "join",
+            "label": "join +"
+          },
+          {
+            "from": "join",
+            "to": "check",
+            "label": "check >="
+          },
+          {
+            "from": "check",
+            "to": "yes",
+            "label": "Yes >="
+          },
+          {
+            "from": "check",
+            "to": "no",
+            "label": "No <"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Plus glues title text and spacing together into readable job cards.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "caption": "The plus operator joins title text and salary with clean spaces.",
+            "activeNodeId": "join",
+            "activeEdge": [
+              "input",
+              "join"
+            ],
+            "visitedNodeIds": [
+              "input"
+            ],
+            "branchLabel": "Frontend Developer pays 400000",
+            "tone": "data",
             "values": {
-              "n1": "Frontend Developer",
-              "n2": "Frontend Developer pays 400000"
+              "input": "Frontend Developer",
+              "join": "Frontend Developer pays 400000"
+            },
+            "tones": {
+              "input": "ok",
+              "join": "data",
+              "check": "idle",
+              "yes": "idle",
+              "no": "idle"
             }
           },
           {
             "at": "say5",
-            "caption": "Every numeric comparison produces a crisp boolean true or false.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "caption": "Testing exact boundary values yields a clean boolean true or false.",
+            "activeNodeId": "yes",
+            "activeEdge": [
+              "check",
+              "yes"
+            ],
+            "visitedNodeIds": [
+              "input",
+              "join",
+              "check"
+            ],
+            "branchLabel": "500000 qualifies: true",
+            "tone": "ok",
             "values": {
-              "n2": "500000 vs 499999",
-              "n3": "true / false"
+              "check": "salary >= 500000",
+              "yes": "500000 qualifies: true",
+              "no": "499999 qualifies: false"
+            },
+            "tones": {
+              "input": "ok",
+              "join": "ok",
+              "check": "data",
+              "yes": "ok",
+              "no": "idle"
             }
           },
           {
             "at": "example",
-            "caption": "Filter checks verify the listing meets target threshold bounds.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "caption": "One assistant prints the card label while the filter checks the target.",
+            "activeNodeId": "no",
+            "activeEdge": [
+              "check",
+              "no"
+            ],
+            "visitedNodeIds": [
+              "input",
+              "join",
+              "check"
+            ],
+            "branchLabel": "499999 qualifies: false",
+            "tone": "error",
             "values": {
-              "n3": "600000 >= 500000",
-              "n4": "true (Target Match)"
+              "join": "Backend Engineer pays 600000",
+              "check": "salary >= 500000",
+              "no": "499999 qualifies: false"
+            },
+            "tones": {
+              "input": "ok",
+              "join": "ok",
+              "check": "data",
+              "yes": "ok",
+              "no": "error"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Verify designer salary satisfies target minimum cleanly.",
-            "highlights": ["n4"],
+            "caption": "Confirm a higher salary returns true and passes the matching check.",
+            "activeNodeId": "yes",
+            "activeEdge": [
+              "check",
+              "yes"
+            ],
+            "visitedNodeIds": [
+              "input",
+              "join",
+              "check",
+              "yes"
+            ],
+            "branchLabel": "Backend Engineer pays 600000",
+            "tone": "ok",
             "values": {
-              "n1": "UI Designer",
-              "n4": "UI Designer pays 550000 -> true"
+              "input": "UI Designer",
+              "join": "Backend Engineer pays 600000",
+              "yes": "500000 qualifies: true"
+            },
+            "tones": {
+              "input": "ok",
+              "join": "ok",
+              "check": "ok",
+              "yes": "ok",
+              "no": "idle"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -352,63 +1074,80 @@
       "codeHash": "638afdbfce356868bfe2c74192f65a600ddf749e5fff3d8395887e76fffe4249",
       "spec": {
         "template": "compare",
-        "title": "Risky Guessing vs Safe Checks",
-        "leftLabel": "Coercion Traps",
+        "title": "Coercion & Rounding Traps vs Safe Math",
+        "leftLabel": "Silent Traps",
         "rightLabel": "Safe Patterns",
         "steps": [
           {
             "at": "say2",
-            "caption": "Mixing text and numbers glues digits together instead of adding.",
+            "caption": "Mixing text with plus glues digits together instead of adding math.",
             "left": {
               "code": "'400000' + 50000",
-              "result": { "text": "40000050000" },
+              "result": {
+                "out": 1
+              },
               "tone": "error"
             },
             "right": {
               "code": "Number('400000') + 50000",
-              "result": { "text": "450000" },
+              "result": {
+                "text": "450000"
+              },
               "tone": "ok"
             }
           },
           {
             "at": "say3",
-            "caption": "Strict triple equals rejects mismatched types instead of guessing.",
+            "caption": "Strict triple equals checks value and type instead of guessing.",
             "left": {
-              "code": "50 == '50'",
-              "result": { "text": "50 == '50'" },
+              "code": "'50' == 50",
+              "result": {
+                "text": "true"
+              },
               "tone": "error"
             },
             "right": {
               "code": "50 === '50'",
-              "result": { "text": "false" },
+              "result": {
+                "out": 2
+              },
               "tone": "ok"
             }
           },
           {
             "at": "say5",
-            "caption": "Integer cents keep money totals exact without binary rounding.",
+            "caption": "Adding whole cents preserves exact integer precision for currency math.",
             "left": {
               "code": "0.1 + 0.2",
-              "result": { "text": "0.30000000000000004" },
+              "result": {
+                "out": 3
+              },
               "tone": "error"
             },
             "right": {
               "code": "const bonusCents = 10 + 20;",
-              "result": { "text": "30 cents" },
+              "result": {
+                "var": "bonusCents",
+                "line": 6
+              },
               "tone": "ok"
             }
           },
           {
-            "at": "tryIt",
-            "caption": "Verify parsed numbers safely add up instead of gluing text.",
+            "at": "say9",
+            "caption": "Appending the BigInt suffix keeps huge whole numbers completely exact.",
             "left": {
-              "code": "Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2",
-              "result": { "text": "Number.MAX_SAFE_INTEGER" },
+              "code": "9007199254740991 + 2",
+              "result": {
+                "text": "Number.MAX_SAFE_INTEGER"
+              },
               "tone": "error"
             },
             "right": {
-              "code": "9007199254740991n + 2n",
-              "result": { "text": "BigInt" },
+              "code": "const safeHugeId = 9007199254740991n + 2n;",
+              "result": {
+                "out": 5
+              },
               "tone": "ok"
             }
           }
@@ -416,64 +1155,72 @@
       },
       "filled": {
         "template": "compare",
-        "title": "Risky Guessing vs Safe Checks",
-        "leftLabel": "Coercion Traps",
+        "title": "Coercion & Rounding Traps vs Safe Math",
+        "leftLabel": "Silent Traps",
         "rightLabel": "Safe Patterns",
         "steps": [
           {
             "at": "say2",
-            "caption": "Mixing text and numbers glues digits together instead of adding.",
+            "caption": "Mixing text with plus glues digits together instead of adding math.",
             "left": {
               "code": "'400000' + 50000",
-              "result": "'40000050000' (string)",
-              "tone": "error"
+              "result": "Text + Number trap: 40000050000",
+              "tone": "error",
+              "checks": []
             },
             "right": {
               "code": "Number('400000') + 50000",
-              "result": "450000 (number)",
-              "tone": "ok"
+              "result": "450000",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say3",
-            "caption": "Strict triple equals rejects mismatched types instead of guessing.",
+            "caption": "Strict triple equals checks value and type instead of guessing.",
             "left": {
-              "code": "50 == '50'",
+              "code": "'50' == 50",
               "result": "true (hides mismatch)",
-              "tone": "error"
+              "tone": "error",
+              "checks": []
             },
             "right": {
               "code": "50 === '50'",
-              "result": "false (honest type check)",
-              "tone": "ok"
+              "result": "Strict check 50 === \"50\": false",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "say5",
-            "caption": "Integer cents keep money totals exact without binary rounding.",
+            "caption": "Adding whole cents preserves exact integer precision for currency math.",
             "left": {
               "code": "0.1 + 0.2",
-              "result": "0.30000000000000004",
-              "tone": "error"
+              "result": "Decimal trap 0.1 + 0.2: 0.30000000000000004",
+              "tone": "error",
+              "checks": []
             },
             "right": {
               "code": "const bonusCents = 10 + 20;",
-              "result": "30 cents ($0.30 exact)",
-              "tone": "ok"
+              "result": "30",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "tryIt",
-            "caption": "Verify parsed numbers safely add up instead of gluing text.",
+            "at": "say9",
+            "caption": "Appending the BigInt suffix keeps huge whole numbers completely exact.",
             "left": {
-              "code": "Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2",
-              "result": "true (overflow bug!)",
-              "tone": "error"
+              "code": "9007199254740991 + 2",
+              "result": "Rounds past Number.MAX_SAFE_INTEGER",
+              "tone": "error",
+              "checks": []
             },
             "right": {
-              "code": "9007199254740991n + 2n",
-              "result": "'9007199254740993' (exact BigInt)",
-              "tone": "ok"
+              "code": "const safeHugeId = 9007199254740991n + 2n;",
+              "result": "Exact BigInt ID: 9007199254740993",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]
@@ -485,81 +1232,187 @@
       "codeHash": "4be019157caccd1eb0412f2f28f1a727cb839813e75a8c1c3411d075fba7817d",
       "spec": {
         "template": "states",
-        "title": "Shared Folder vs Fresh Object Copy",
+        "title": "Sticky Notes vs Shared Folders vs Fresh Copy",
         "states": [
-          { "id": "primitive", "label": "Sticky Notes", "summary": "Separate copies", "tone": "ok" },
-          { "id": "shared", "label": "Shared Folder", "summary": "Same object box", "tone": "error" },
-          { "id": "fresh", "label": "Fresh Spread Copy", "summary": "New object box", "tone": "data" }
+          {
+            "id": "primitive",
+            "label": "Sticky Notes",
+            "summary": "Primitives copy independent values"
+          },
+          {
+            "id": "shared",
+            "label": "Shared Folder",
+            "summary": "Same object box across labels"
+          },
+          {
+            "id": "fresh",
+            "label": "Fresh Spread Copy",
+            "summary": "New object box via { ...cardA }"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Copying numbers makes independent sticky notes safely.",
+            "caption": "Copying numbers writes two independent sticky notes safely.",
             "currentState": "primitive",
             "tone": "ok",
-            "transition": { "from": "primitive", "to": "primitive", "label": "salaryB = 600000" }
+            "transition": {
+              "from": "primitive",
+              "to": "primitive",
+              "label": {
+                "out": 1
+              }
+            },
+            "summaries": {
+              "primitive": "salaryA: 500000 | salaryB: 600000",
+              "shared": "Same folder link",
+              "fresh": "Safe new snapshot"
+            }
           },
           {
             "at": "say3",
-            "caption": "Assigning an object shares the same folder across both labels.",
+            "caption": "Assigning an object copies the link to the exact same shared folder.",
             "currentState": "shared",
             "tone": "error",
-            "transition": { "from": "primitive", "to": "shared", "label": "sharedRef = cardA" }
+            "transition": {
+              "from": "primitive",
+              "to": "shared",
+              "label": {
+                "out": 2
+              }
+            },
+            "summaries": {
+              "primitive": "salaryA: 500000 stayed safe",
+              "shared": "sharedRef === cardA (both Applied!)",
+              "fresh": "Safe new snapshot"
+            }
           },
           {
             "at": "say6",
-            "caption": "Object spread builds a fresh folder so React spots changes reliably.",
+            "caption": "Object spread builds a fresh folder so React detects updates cleanly.",
             "currentState": "fresh",
             "tone": "data",
-            "transition": { "from": "shared", "to": "fresh", "label": "{ ...cardA, status }" }
+            "transition": {
+              "from": "shared",
+              "to": "fresh",
+              "label": {
+                "out": 3
+              }
+            },
+            "summaries": {
+              "primitive": "Primitives stay separate",
+              "shared": "cardA stays 'Applied'",
+              "fresh": "freshCard has 'Interviewing'"
+            }
           },
           {
             "at": "tryIt",
-            "caption": "Create another fresh copy and confirm status updates stay separate.",
+            "caption": "Create another fresh object copy and confirm status stays separate.",
             "currentState": "fresh",
             "tone": "ok",
-            "transition": { "from": "fresh", "to": "fresh", "label": "{ ...freshCard, status }" }
+            "transition": {
+              "from": "fresh",
+              "to": "fresh",
+              "label": {
+                "var": "salaryA",
+                "line": 1
+              }
+            },
+            "summaries": {
+              "primitive": "Primitives stay separate",
+              "shared": "cardA !== freshCard is true",
+              "fresh": "New copy leaves old card safe"
+            }
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Shared Folder vs Fresh Object Copy",
+        "title": "Sticky Notes vs Shared Folders vs Fresh Copy",
         "states": [
-          { "id": "primitive", "label": "Sticky Notes", "summary": "salaryA = 500000 stays safe", "tone": "ok" },
-          { "id": "shared", "label": "Shared Folder", "summary": "sharedRef === cardA (same box!)", "tone": "error" },
-          { "id": "fresh", "label": "Fresh Spread Copy", "summary": "cardA !== freshCard (true)", "tone": "data" }
+          {
+            "id": "primitive",
+            "label": "Sticky Notes",
+            "summary": "Primitives copy independent values"
+          },
+          {
+            "id": "shared",
+            "label": "Shared Folder",
+            "summary": "Same object box across labels"
+          },
+          {
+            "id": "fresh",
+            "label": "Fresh Spread Copy",
+            "summary": "New object box via { ...cardA }"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Copying numbers makes independent sticky notes safely.",
+            "caption": "Copying numbers writes two independent sticky notes safely.",
             "currentState": "primitive",
             "tone": "ok",
-            "transition": { "from": "primitive", "to": "primitive", "label": "salaryA: 500000 | salaryB: 600000" }
+            "transition": {
+              "from": "primitive",
+              "to": "primitive",
+              "label": "Primitives stay separate: 500000 600000"
+            },
+            "summaries": {
+              "primitive": "salaryA: 500000 | salaryB: 600000",
+              "shared": "Same folder link",
+              "fresh": "Safe new snapshot"
+            }
           },
           {
             "at": "say3",
-            "caption": "Assigning an object shares the same folder across both labels.",
+            "caption": "Assigning an object copies the link to the exact same shared folder.",
             "currentState": "shared",
             "tone": "error",
-            "transition": { "from": "primitive", "to": "shared", "label": "sharedRef.status -> alters cardA" }
+            "transition": {
+              "from": "primitive",
+              "to": "shared",
+              "label": "Shared object changed cardA too: Applied"
+            },
+            "summaries": {
+              "primitive": "salaryA: 500000 stayed safe",
+              "shared": "sharedRef === cardA (both Applied!)",
+              "fresh": "Safe new snapshot"
+            }
           },
           {
             "at": "say6",
-            "caption": "Object spread builds a fresh folder so React spots changes reliably.",
+            "caption": "Object spread builds a fresh folder so React detects updates cleanly.",
             "currentState": "fresh",
             "tone": "data",
-            "transition": { "from": "shared", "to": "fresh", "label": "{ ...cardA, status: 'Interviewing' }" }
+            "transition": {
+              "from": "shared",
+              "to": "fresh",
+              "label": "Fresh copy kept cardA safe: Applied -> Interviewing"
+            },
+            "summaries": {
+              "primitive": "Primitives stay separate",
+              "shared": "cardA stays 'Applied'",
+              "fresh": "freshCard has 'Interviewing'"
+            }
           },
           {
             "at": "tryIt",
-            "caption": "Create another fresh copy and confirm status updates stay separate.",
+            "caption": "Create another fresh object copy and confirm status stays separate.",
             "currentState": "fresh",
             "tone": "ok",
-            "transition": { "from": "fresh", "to": "fresh", "label": "{ ...freshCard, status: 'Offer' }" }
+            "transition": {
+              "from": "fresh",
+              "to": "fresh",
+              "label": "500000"
+            },
+            "summaries": {
+              "primitive": "Primitives stay separate",
+              "shared": "cardA !== freshCard is true",
+              "fresh": "New copy leaves old card safe"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

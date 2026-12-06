@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 18,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -18,15 +20,24 @@
             "caption": "Use camelCase className in JSX because class is reserved in JavaScript.",
             "left": {
               "code": "<span class=\"badge\">Offer</span>",
-              "result": { "text": "warning" },
+              "result": {
+                "text": "warning"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Triggers React console warning"
+              ]
             },
             "right": {
               "code": "<span className=\"badge\">Offer</span>",
-              "result": { "var": "baseClass", "line": 2 },
+              "result": {
+                "var": "baseClass",
+                "line": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Compiles cleanly to DOM class"
+              ]
             }
           },
           {
@@ -34,15 +45,25 @@
             "caption": "Combine shared base class with tone modifier separated by one space.",
             "left": {
               "code": "Duplicate padding in every badge rule",
-              "result": { "text": "modifier" },
+              "result": {
+                "text": "modifier"
+              },
               "tone": "idle",
-              "checks": []
+              "checks": [
+                "Duplicates shared badge sizing"
+              ]
             },
             "right": {
               "code": "className={`job-badge ${toneClass}`}",
-              "result": { "var": "toneClass", "line": 3 },
+              "result": {
+                "var": "toneClass",
+                "line": 3,
+                "hit": 1
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Pairs base with tone modifier"
+              ]
             }
           },
           {
@@ -50,15 +71,23 @@
             "caption": "Keep space gap between joined class names so CSS rules apply.",
             "left": {
               "code": "baseClass + toneClass // no space!",
-              "result": { "text": "job-badgebadge-offer" },
+              "result": {
+                "text": "job-badgebadge-offer"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Missing space merges class names"
+              ]
             },
             "right": {
               "code": "baseClass + ' ' + toneClass",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Single space separates classes"
+              ]
             }
           },
           {
@@ -66,15 +95,23 @@
             "caption": "Verify offer and applied badges output clean spaced class attributes.",
             "left": {
               "code": "renderJobBadge('applied')",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Applied badge uses badge-default"
+              ]
             },
             "right": {
               "code": "renderJobBadge('offer')",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Offer badge uses badge-offer"
+              ]
             }
           }
         ]
@@ -90,15 +127,19 @@
             "caption": "Use camelCase className in JSX because class is reserved in JavaScript.",
             "left": {
               "code": "<span class=\"badge\">Offer</span>",
-              "result": "Triggers React console warning in JSX",
+              "result": "warning",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Triggers React console warning"
+              ]
             },
             "right": {
               "code": "<span className=\"badge\">Offer</span>",
-              "result": "Compiles cleanly to DOM class attribute",
+              "result": "job-badge",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Compiles cleanly to DOM class"
+              ]
             }
           },
           {
@@ -106,15 +147,19 @@
             "caption": "Combine shared base class with tone modifier separated by one space.",
             "left": {
               "code": "Duplicate padding in every badge rule",
-              "result": "Harder to update shared badge sizing",
+              "result": "modifier",
               "tone": "idle",
-              "checks": []
+              "checks": [
+                "Duplicates shared badge sizing"
+              ]
             },
             "right": {
               "code": "className={`job-badge ${toneClass}`}",
-              "result": "Base .job-badge + modifier .badge-offer",
+              "result": "badge-offer",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Pairs base with tone modifier"
+              ]
             }
           },
           {
@@ -122,15 +167,19 @@
             "caption": "Keep space gap between joined class names so CSS rules apply.",
             "left": {
               "code": "baseClass + toneClass // no space!",
-              "result": "Glues into nonexistent 'job-badgebadge-offer'",
+              "result": "job-badgebadge-offer",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Missing space merges class names"
+              ]
             },
             "right": {
               "code": "baseClass + ' ' + toneClass",
-              "result": "<span class=\"job-badge badge-offer\">offer</span>",
+              "result": "Offer badge: <span class=\"job-badge badge-offer\">offer</span>",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Single space separates classes"
+              ]
             }
           },
           {
@@ -138,15 +187,19 @@
             "caption": "Verify offer and applied badges output clean spaced class attributes.",
             "left": {
               "code": "renderJobBadge('applied')",
-              "result": "<span class=\"job-badge badge-default\">applied</span>",
+              "result": "Applied badge: <span class=\"job-badge badge-default\">applied</span>",
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Applied badge uses badge-default"
+              ]
             },
             "right": {
               "code": "renderJobBadge('offer')",
-              "result": "<span class=\"job-badge badge-offer\">offer</span>",
+              "result": "Offer badge: <span class=\"job-badge badge-offer\">offer</span>",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Offer badge uses badge-offer"
+              ]
             }
           }
         ]
@@ -157,114 +210,307 @@
       "partTitle": "Dynamic Conditional Classes & Building classNames(...names)",
       "codeHash": "42988b3d548ffbfff9ca43f6cdccff45d0ad4ff1193e09cb8172f05a6fefbdc4",
       "spec": {
-        "template": "flow",
-        "title": "classNames(...names) Pipeline: Rest Args -> .filter(Boolean) -> .join(' ')",
-        "nodes": [
-          { "id": "names", "label": "names", "tappable": true },
-          { "id": "Boolean", "label": "Boolean", "tappable": true },
-          { "id": "classNames", "label": "classNames", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Security Gate: .filter(Boolean) Admits Truthy Classes & Blocks Falsy",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "a_names",
+            "label": "names",
+            "role": "Rest Args",
+            "tappable": true
+          },
+          {
+            "id": "a_gate",
+            "label": "Boolean",
+            "role": "Filter Gate",
+            "tappable": true
+          },
+          {
+            "id": "a_false",
+            "label": "false",
+            "role": "Blocked",
+            "tappable": true
+          },
+          {
+            "id": "a_active",
+            "label": "active",
+            "role": "Admitted",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Collect arbitrary class arguments into an array using rest parameters.",
-            "values": {
-              "names": { "text": "...names" },
-              "Boolean": { "text": "" },
-              "classNames": { "var": "classNames", "line": 1 }
+            "caption": "Collect incoming class arguments into names using rest syntax.",
+            "activeId": "a_names",
+            "activeIds": [
+              "a_names",
+              "a_gate"
+            ],
+            "callout": {
+              "text": "...names"
             },
-            "tones": { "names": "data", "Boolean": "idle", "classNames": "data" },
-            "arrows": [["names", "Boolean"]]
+            "statusBadge": {
+              "text": "names"
+            },
+            "tone": "data",
+            "values": {
+              "a_names": {
+                "text": "...names"
+              },
+              "a_gate": {
+                "text": "Boolean"
+              },
+              "a_false": {
+                "text": "false"
+              },
+              "a_active": {
+                "text": "active"
+              }
+            },
+            "tones": {
+              "a_names": "data",
+              "a_gate": "data",
+              "a_false": "idle",
+              "a_active": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Filter out empty strings, false, null, and undefined cleanly via Boolean.",
-            "values": {
-              "names": { "text": "false" },
-              "Boolean": { "text": "Boolean" },
-              "classNames": { "out": 2 }
+            "caption": "Filter falsy flags with Boolean while keeping real class tokens.",
+            "activeId": "a_false",
+            "activeIds": [
+              "a_gate",
+              "a_false"
+            ],
+            "callout": {
+              "out": 2
             },
-            "tones": { "names": "data", "Boolean": "ok", "classNames": "ok" },
-            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
+            "statusBadge": "REJECT: falsy values",
+            "tone": "error",
+            "values": {
+              "a_names": {
+                "text": "false"
+              },
+              "a_gate": {
+                "text": ".filter(Boolean)"
+              },
+              "a_false": {
+                "text": "undefined"
+              },
+              "a_active": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "a_names": "data",
+              "a_gate": "error",
+              "a_false": "error",
+              "a_active": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Join surviving class names together with one clean single space.",
-            "values": {
-              "names": { "text": "active" },
-              "Boolean": { "out": 1 },
-              "classNames": { "out": 3 }
+            "caption": "Join surviving class names together with one single clean space.",
+            "activeId": "a_active",
+            "activeIds": [
+              "a_gate",
+              "a_active"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "names": "ok", "Boolean": "ok", "classNames": "ok" },
-            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
+            "statusBadge": "ALLOW: truthy classes",
+            "tone": "ok",
+            "values": {
+              "a_names": {
+                "text": "card"
+              },
+              "a_gate": {
+                "text": ".join(' ')"
+              },
+              "a_false": {
+                "text": "null"
+              },
+              "a_active": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "a_names": "ok",
+              "a_gate": "ok",
+              "a_false": "idle",
+              "a_active": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Confirm empty gaps, falsy flags, toggles, and blank inputs output cleanly.",
-            "values": {
-              "names": { "out": 1 },
-              "Boolean": { "out": 3 },
-              "classNames": { "out": 4 }
+            "caption": "Verify toggle flags and all falsy inputs output clean strings.",
+            "activeId": "a_gate",
+            "activeIds": [
+              "a_gate",
+              "a_active"
+            ],
+            "callout": {
+              "out": 3
             },
-            "tones": { "names": "ok", "Boolean": "ok", "classNames": "ok" },
-            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
+            "statusBadge": {
+              "out": 4
+            },
+            "tone": "ok",
+            "values": {
+              "a_names": {
+                "out": 1
+              },
+              "a_gate": {
+                "out": 2
+              },
+              "a_false": {
+                "out": 4
+              },
+              "a_active": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "a_names": "ok",
+              "a_gate": "ok",
+              "a_false": "data",
+              "a_active": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "classNames(...names) Pipeline: Rest Args -> .filter(Boolean) -> .join(' ')",
-        "nodes": [
-          { "id": "names", "label": "names", "tappable": true },
-          { "id": "Boolean", "label": "Boolean", "tappable": true },
-          { "id": "classNames", "label": "classNames", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Security Gate: .filter(Boolean) Admits Truthy Classes & Blocks Falsy",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "a_names",
+            "label": "names",
+            "role": "Rest Args",
+            "tappable": true
+          },
+          {
+            "id": "a_gate",
+            "label": "Boolean",
+            "role": "Filter Gate",
+            "tappable": true
+          },
+          {
+            "id": "a_false",
+            "label": "false",
+            "role": "Blocked",
+            "tappable": true
+          },
+          {
+            "id": "a_active",
+            "label": "active",
+            "role": "Admitted",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Collect arbitrary class arguments into an array using rest parameters.",
+            "caption": "Collect incoming class arguments into names using rest syntax.",
+            "activeId": "a_names",
+            "activeIds": [
+              "a_names",
+              "a_gate"
+            ],
+            "callout": "...names",
+            "statusBadge": "names",
+            "tone": "data",
             "values": {
-              "names": "['card', '', false, null, 'active']",
-              "Boolean": "(waiting to filter falsy values)",
-              "classNames": "function classNames(...names)"
+              "a_names": "...names",
+              "a_gate": "Boolean",
+              "a_false": "false",
+              "a_active": "active"
             },
-            "tones": { "names": "data", "Boolean": "idle", "classNames": "data" },
-            "arrows": [["names", "Boolean"]]
+            "tones": {
+              "a_names": "data",
+              "a_gate": "data",
+              "a_false": "idle",
+              "a_active": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Filter out empty strings, false, null, and undefined cleanly via Boolean.",
+            "caption": "Filter falsy flags with Boolean while keeping real class tokens.",
+            "activeId": "a_false",
+            "activeIds": [
+              "a_gate",
+              "a_false"
+            ],
+            "callout": "Falsy flags: \"card\"",
+            "statusBadge": "REJECT: falsy values",
+            "tone": "error",
             "values": {
-              "names": "['card', false, null, undefined]",
-              "Boolean": "Strips '', false, null, undefined cleanly",
-              "classNames": "Falsy flags: \"card\""
+              "a_names": "false",
+              "a_gate": ".filter(Boolean)",
+              "a_false": "undefined",
+              "a_active": "Falsy flags: \"card\""
             },
-            "tones": { "names": "data", "Boolean": "ok", "classNames": "ok" },
-            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
+            "tones": {
+              "a_names": "data",
+              "a_gate": "error",
+              "a_false": "error",
+              "a_active": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Join surviving class names together with one clean single space.",
+            "caption": "Join surviving class names together with one single clean space.",
+            "activeId": "a_active",
+            "activeIds": [
+              "a_gate",
+              "a_active"
+            ],
+            "callout": "Empty gap: \"card active\"",
+            "statusBadge": "ALLOW: truthy classes",
+            "tone": "ok",
             "values": {
-              "names": "['btn', 'btn-primary', false, 'btn-lg']",
-              "Boolean": "Empty gap -> \"card active\"",
-              "classNames": "Multi toggle: \"btn btn-primary btn-lg\""
+              "a_names": "card",
+              "a_gate": ".join(' ')",
+              "a_false": "null",
+              "a_active": "Empty gap: \"card active\""
             },
-            "tones": { "names": "ok", "Boolean": "ok", "classNames": "ok" },
-            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
+            "tones": {
+              "a_names": "ok",
+              "a_gate": "ok",
+              "a_false": "idle",
+              "a_active": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Confirm empty gaps, falsy flags, toggles, and blank inputs output cleanly.",
+            "caption": "Verify toggle flags and all falsy inputs output clean strings.",
+            "activeId": "a_gate",
+            "activeIds": [
+              "a_gate",
+              "a_active"
+            ],
+            "callout": "Multi toggle: \"btn btn-primary btn-lg\"",
+            "statusBadge": "All falsy: \"\"",
+            "tone": "ok",
             "values": {
-              "names": "Empty gap: \"card active\"",
-              "Boolean": "Multi toggle: \"btn btn-primary btn-lg\"",
-              "classNames": "All falsy: \"\" (zero stray spaces!)"
+              "a_names": "Empty gap: \"card active\"",
+              "a_gate": "Falsy flags: \"card\"",
+              "a_false": "All falsy: \"\"",
+              "a_active": "Multi toggle: \"btn btn-primary btn-lg\""
             },
-            "tones": { "names": "ok", "Boolean": "ok", "classNames": "ok" },
-            "arrows": [["names", "Boolean"], ["Boolean", "classNames"]]
+            "tones": {
+              "a_names": "ok",
+              "a_gate": "ok",
+              "a_false": "data",
+              "a_active": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -275,50 +521,104 @@
         "template": "boxes",
         "title": "Dynamic React style={{ ... }} Objects with camelCase Keys",
         "boxes": [
-          { "id": "buildProgressBarStyle", "label": "buildProgressBarStyle", "tappable": true },
-          { "id": "half", "label": "half", "tappable": true },
-          { "id": "done", "label": "done", "tappable": true }
+          {
+            "id": "buildProgressBarStyle",
+            "label": "buildProgressBarStyle",
+            "tappable": true
+          },
+          {
+            "id": "half",
+            "label": "half",
+            "tappable": true
+          },
+          {
+            "id": "done",
+            "label": "done",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Nest JavaScript object literal inside JSX curly braces for inline styles.",
+            "caption": "Nest a JavaScript object literal inside curly braces for style.",
             "values": {
-              "buildProgressBarStyle": { "var": "buildProgressBarStyle", "line": 1 },
-              "half": { "text": "" },
-              "done": { "text": "" }
+              "buildProgressBarStyle": {
+                "text": "style={{ ... }}"
+              },
+              "half": {
+                "text": "backgroundColor"
+              },
+              "done": {
+                "text": "borderRadius"
+              }
             },
-            "tones": { "buildProgressBarStyle": "data", "half": "idle", "done": "idle" }
+            "tones": {
+              "buildProgressBarStyle": "data",
+              "half": "idle",
+              "done": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Convert hyphenated CSS properties into camelCase JavaScript style keys.",
+            "caption": "Convert hyphenated CSS properties into camelCase object keys.",
             "values": {
-              "buildProgressBarStyle": { "text": "backgroundColor" },
-              "half": { "var": "half", "line": 9 },
-              "done": { "text": "borderRadius" }
+              "buildProgressBarStyle": {
+                "text": "camelCase"
+              },
+              "half": {
+                "var": "half",
+                "line": 9
+              },
+              "done": {
+                "text": "borderRadius"
+              }
             },
-            "tones": { "buildProgressBarStyle": "data", "half": "ok", "done": "data" }
+            "tones": {
+              "buildProgressBarStyle": "data",
+              "half": "ok",
+              "done": "data"
+            }
           },
           {
             "at": "say7",
-            "caption": "Keep reusable layout in CSS classes and dynamic math in style objects.",
+            "caption": "Keep layout in CSS classes and dynamic math in style objects.",
             "values": {
-              "buildProgressBarStyle": { "text": "width" },
-              "half": { "out": 1 },
-              "done": { "var": "done", "line": 10 }
+              "buildProgressBarStyle": {
+                "text": "className"
+              },
+              "half": {
+                "out": 1
+              },
+              "done": {
+                "var": "done",
+                "line": 10
+              }
             },
-            "tones": { "buildProgressBarStyle": "ok", "half": "ok", "done": "ok" }
+            "tones": {
+              "buildProgressBarStyle": "ok",
+              "half": "ok",
+              "done": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "Verify in progress blue bar and completed emerald bar style values.",
+            "caption": "Verify progress blue bar and completed emerald bar style output.",
             "values": {
-              "buildProgressBarStyle": { "text": "50%" },
-              "half": { "out": 1 },
-              "done": { "out": 2 }
+              "buildProgressBarStyle": {
+                "text": "width"
+              },
+              "half": {
+                "out": 1
+              },
+              "done": {
+                "out": 2
+              }
             },
-            "tones": { "buildProgressBarStyle": "ok", "half": "ok", "done": "ok" }
+            "tones": {
+              "buildProgressBarStyle": "ok",
+              "half": "ok",
+              "done": "ok"
+            }
           }
         ]
       },
@@ -326,50 +626,78 @@
         "template": "boxes",
         "title": "Dynamic React style={{ ... }} Objects with camelCase Keys",
         "boxes": [
-          { "id": "buildProgressBarStyle", "label": "buildProgressBarStyle", "tappable": true },
-          { "id": "half", "label": "half", "tappable": true },
-          { "id": "done", "label": "done", "tappable": true }
+          {
+            "id": "buildProgressBarStyle",
+            "label": "buildProgressBarStyle",
+            "tappable": true
+          },
+          {
+            "id": "half",
+            "label": "half",
+            "tappable": true
+          },
+          {
+            "id": "done",
+            "label": "done",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Nest JavaScript object literal inside JSX curly braces for inline styles.",
+            "caption": "Nest a JavaScript object literal inside curly braces for style.",
             "values": {
-              "buildProgressBarStyle": "Outer {} = JSX expression, Inner {} = JS object",
-              "half": "(waiting for 50% calculation)",
-              "done": "(waiting for 100% calculation)"
+              "buildProgressBarStyle": "style={{ ... }}",
+              "half": "backgroundColor",
+              "done": "borderRadius"
             },
-            "tones": { "buildProgressBarStyle": "data", "half": "idle", "done": "idle" }
+            "tones": {
+              "buildProgressBarStyle": "data",
+              "half": "idle",
+              "done": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Convert hyphenated CSS properties into camelCase JavaScript style keys.",
+            "caption": "Convert hyphenated CSS properties into camelCase object keys.",
             "values": {
-              "buildProgressBarStyle": "background-color -> backgroundColor",
-              "half": "{ width: '50%', backgroundColor: '#3b82f6' }",
-              "done": "borderRadius: 8 -> auto '8px'"
+              "buildProgressBarStyle": "camelCase",
+              "half": "{\"width\":\"50%\",\"backgroundColor\":\"#3b82f6\",\"b…",
+              "done": "borderRadius"
             },
-            "tones": { "buildProgressBarStyle": "data", "half": "ok", "done": "data" }
+            "tones": {
+              "buildProgressBarStyle": "data",
+              "half": "ok",
+              "done": "data"
+            }
           },
           {
             "at": "say7",
-            "caption": "Keep reusable layout in CSS classes and dynamic math in style objects.",
+            "caption": "Keep layout in CSS classes and dynamic math in style objects.",
             "values": {
-              "buildProgressBarStyle": "Track uses className; fill uses dynamic width",
+              "buildProgressBarStyle": "className",
               "half": "50% bar: 50% #3b82f6 8px",
-              "done": "100% bar switches fill to #10b981"
+              "done": "{\"width\":\"100%\",\"backgroundColor\":\"#10b981\",…"
             },
-            "tones": { "buildProgressBarStyle": "ok", "half": "ok", "done": "ok" }
+            "tones": {
+              "buildProgressBarStyle": "ok",
+              "half": "ok",
+              "done": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "Verify in progress blue bar and completed emerald bar style values.",
+            "caption": "Verify progress blue bar and completed emerald bar style output.",
             "values": {
-              "buildProgressBarStyle": "Dynamic '%' strings + auto px radius",
+              "buildProgressBarStyle": "width",
               "half": "50% bar: 50% #3b82f6 8px",
               "done": "100% bar: 100% #10b981 8px"
             },
-            "tones": { "buildProgressBarStyle": "ok", "half": "ok", "done": "ok" }
+            "tones": {
+              "buildProgressBarStyle": "ok",
+              "half": "ok",
+              "done": "ok"
+            }
           }
         ]
       }
@@ -379,114 +707,416 @@
       "partTitle": "Responsive Layouts, Mobile-First Breakpoints & columnsFor(width)",
       "codeHash": "2f142087b83a4cb27bbb2421432a6e31fa74c9ea9f0418a680e8860063764820",
       "spec": {
-        "template": "states",
-        "title": "Mobile-First Breakpoint Tiers (< 600 -> 1, < 1000 -> 2, 1000+ -> 3)",
-        "states": [
-          { "id": "phone", "label": "Phone (< 600px -> 1 col)" },
-          { "id": "tablet", "label": "Tablet (600-999px -> 2 cols)" },
-          { "id": "desktop", "label": "Desktop (1000px+ -> 3 cols)" }
+        "template": "decision-flow",
+        "title": "Breakpoint Router: width -> < 600 -> 1 col / < 1000 -> 2 cols / 3 cols",
+        "nodes": [
+          {
+            "id": "n_width",
+            "label": "width",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_phone",
+            "label": "< 600",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_col1",
+            "label": "1 col",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "d_tablet",
+            "label": "< 1000",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_col2",
+            "label": "2 cols",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_col3",
+            "label": "3 cols",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_width",
+            "to": "d_phone",
+            "label": "check"
+          },
+          {
+            "from": "d_phone",
+            "to": "n_col1",
+            "label": "Yes < 600"
+          },
+          {
+            "from": "d_phone",
+            "to": "d_tablet",
+            "label": "No >= 600"
+          },
+          {
+            "from": "d_tablet",
+            "to": "n_col2",
+            "label": "Yes < 1000"
+          },
+          {
+            "from": "d_tablet",
+            "to": "n_col3",
+            "label": "No 1000+"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Scale mobile first from single column phones to wide desktop grids.",
-            "currentState": "phone",
-            "transition": {
-              "from": "phone",
-              "to": "tablet",
-              "label": { "var": "columnsFor", "line": 1 }
+            "caption": "Start mobile first with one column before widening for tablets.",
+            "activeNodeId": "n_col1",
+            "activeEdge": [
+              "d_phone",
+              "n_col1"
+            ],
+            "visitedNodeIds": [
+              "n_width",
+              "d_phone",
+              "n_col1"
+            ],
+            "branchLabel": {
+              "text": "Mobile-First"
             },
-            "tone": "data"
+            "tone": "data",
+            "values": {
+              "n_width": {
+                "text": "width < 600"
+              },
+              "d_phone": {
+                "text": "< 600"
+              },
+              "n_col1": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_width": "data",
+              "d_phone": "data",
+              "n_col1": "ok",
+              "d_tablet": "idle",
+              "n_col2": "idle",
+              "n_col3": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Check smallest phone threshold first before checking tablet widths.",
-            "currentState": "phone",
-            "transition": {
-              "from": "phone",
-              "to": "tablet",
-              "label": { "out": 2 }
+            "caption": "Check smallest phone width threshold first before tablet rules.",
+            "activeNodeId": "d_phone",
+            "activeEdge": [
+              "n_width",
+              "d_phone"
+            ],
+            "visitedNodeIds": [
+              "n_width",
+              "d_phone",
+              "n_col1"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tone": "ok"
+            "tone": "ok",
+            "values": {
+              "n_width": {
+                "text": "375"
+              },
+              "d_phone": {
+                "text": "width < 600"
+              },
+              "n_col1": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_width": "data",
+              "d_phone": "ok",
+              "n_col1": "ok",
+              "d_tablet": "idle",
+              "n_col2": "idle",
+              "n_col3": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Use strict less than so exact breakpoints step cleanly upward.",
-            "currentState": "tablet",
-            "transition": {
-              "from": "phone",
-              "to": "tablet",
-              "label": { "out": 3 }
+            "caption": "Use strict less than checks so exact breakpoints step upward.",
+            "activeNodeId": "n_col2",
+            "activeEdge": [
+              "d_tablet",
+              "n_col2"
+            ],
+            "visitedNodeIds": [
+              "n_width",
+              "d_phone",
+              "d_tablet",
+              "n_col2"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tone": "ok"
+            "tone": "ok",
+            "values": {
+              "d_phone": {
+                "text": "600"
+              },
+              "d_tablet": {
+                "text": "width < 1000"
+              },
+              "n_col2": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_width": "data",
+              "d_phone": "data",
+              "n_col1": "idle",
+              "d_tablet": "ok",
+              "n_col2": "ok",
+              "n_col3": "idle"
+            }
           },
           {
             "at": "say9",
-            "caption": "Trace console output lines across mobile, tablet, and desktop widths.",
-            "currentState": "desktop",
-            "transition": {
-              "from": "tablet",
-              "to": "desktop",
-              "label": { "out": 6 }
+            "caption": "Trace console output across phone, tablet, and desktop widths.",
+            "activeNodeId": "n_col3",
+            "activeEdge": [
+              "d_tablet",
+              "n_col3"
+            ],
+            "visitedNodeIds": [
+              "n_width",
+              "d_phone",
+              "d_tablet",
+              "n_col3"
+            ],
+            "branchLabel": {
+              "var": "widths",
+              "line": 7
             },
-            "tone": "ok"
+            "tone": "ok",
+            "values": {
+              "n_col1": {
+                "out": 1
+              },
+              "n_col2": {
+                "out": 3
+              },
+              "n_col3": {
+                "out": 6
+              }
+            },
+            "tones": {
+              "n_width": "ok",
+              "d_phone": "data",
+              "n_col1": "ok",
+              "d_tablet": "data",
+              "n_col2": "ok",
+              "n_col3": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Mobile-First Breakpoint Tiers (< 600 -> 1, < 1000 -> 2, 1000+ -> 3)",
-        "states": [
-          { "id": "phone", "label": "Phone (< 600px -> 1 col)" },
-          { "id": "tablet", "label": "Tablet (600-999px -> 2 cols)" },
-          { "id": "desktop", "label": "Desktop (1000px+ -> 3 cols)" }
+        "template": "decision-flow",
+        "title": "Breakpoint Router: width -> < 600 -> 1 col / < 1000 -> 2 cols / 3 cols",
+        "nodes": [
+          {
+            "id": "n_width",
+            "label": "width",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_phone",
+            "label": "< 600",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_col1",
+            "label": "1 col",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "d_tablet",
+            "label": "< 1000",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_col2",
+            "label": "2 cols",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_col3",
+            "label": "3 cols",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_width",
+            "to": "d_phone",
+            "label": "check"
+          },
+          {
+            "from": "d_phone",
+            "to": "n_col1",
+            "label": "Yes < 600"
+          },
+          {
+            "from": "d_phone",
+            "to": "d_tablet",
+            "label": "No >= 600"
+          },
+          {
+            "from": "d_tablet",
+            "to": "n_col2",
+            "label": "Yes < 1000"
+          },
+          {
+            "from": "d_tablet",
+            "to": "n_col3",
+            "label": "No 1000+"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Scale mobile first from single column phones to wide desktop grids.",
-            "currentState": "phone",
-            "transition": {
-              "from": "phone",
-              "to": "tablet",
-              "label": "Start with 1-column mobile stack, expand upward"
+            "caption": "Start mobile first with one column before widening for tablets.",
+            "activeNodeId": "n_col1",
+            "activeEdge": [
+              "d_phone",
+              "n_col1"
+            ],
+            "visitedNodeIds": [
+              "n_width",
+              "d_phone",
+              "n_col1"
+            ],
+            "branchLabel": "Mobile-First",
+            "tone": "data",
+            "values": {
+              "n_width": "width < 600",
+              "d_phone": "< 600",
+              "n_col1": "375px -> 1 col(s)"
             },
-            "tone": "data"
+            "tones": {
+              "n_width": "data",
+              "d_phone": "data",
+              "n_col1": "ok",
+              "d_tablet": "idle",
+              "n_col2": "idle",
+              "n_col3": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Check smallest phone threshold first before checking tablet widths.",
-            "currentState": "phone",
-            "transition": {
-              "from": "phone",
-              "to": "tablet",
-              "label": "375px & 599px -> 1 col(s) (strict < 600)"
+            "caption": "Check smallest phone width threshold first before tablet rules.",
+            "activeNodeId": "d_phone",
+            "activeEdge": [
+              "n_width",
+              "d_phone"
+            ],
+            "visitedNodeIds": [
+              "n_width",
+              "d_phone",
+              "n_col1"
+            ],
+            "branchLabel": "375px -> 1 col(s)",
+            "tone": "ok",
+            "values": {
+              "n_width": "375",
+              "d_phone": "width < 600",
+              "n_col1": "375px -> 1 col(s)"
             },
-            "tone": "ok"
+            "tones": {
+              "n_width": "data",
+              "d_phone": "ok",
+              "n_col1": "ok",
+              "d_tablet": "idle",
+              "n_col2": "idle",
+              "n_col3": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Use strict less than so exact breakpoints step cleanly upward.",
-            "currentState": "tablet",
-            "transition": {
-              "from": "phone",
-              "to": "tablet",
-              "label": "600px, 800px, 999px -> 2 col(s) (strict < 1000)"
+            "caption": "Use strict less than checks so exact breakpoints step upward.",
+            "activeNodeId": "n_col2",
+            "activeEdge": [
+              "d_tablet",
+              "n_col2"
+            ],
+            "visitedNodeIds": [
+              "n_width",
+              "d_phone",
+              "d_tablet",
+              "n_col2"
+            ],
+            "branchLabel": "600px -> 2 col(s)",
+            "tone": "ok",
+            "values": {
+              "d_phone": "600",
+              "d_tablet": "width < 1000",
+              "n_col2": "600px -> 2 col(s)"
             },
-            "tone": "ok"
+            "tones": {
+              "n_width": "data",
+              "d_phone": "data",
+              "n_col1": "idle",
+              "d_tablet": "ok",
+              "n_col2": "ok",
+              "n_col3": "idle"
+            }
           },
           {
             "at": "say9",
-            "caption": "Trace console output lines across mobile, tablet, and desktop widths.",
-            "currentState": "desktop",
-            "transition": {
-              "from": "tablet",
-              "to": "desktop",
-              "label": "1000px & 1366px -> 3 col(s)"
+            "caption": "Trace console output across phone, tablet, and desktop widths.",
+            "activeNodeId": "n_col3",
+            "activeEdge": [
+              "d_tablet",
+              "n_col3"
+            ],
+            "visitedNodeIds": [
+              "n_width",
+              "d_phone",
+              "d_tablet",
+              "n_col3"
+            ],
+            "branchLabel": "No 1000+",
+            "tone": "ok",
+            "values": {
+              "n_col1": "375px -> 1 col(s)",
+              "n_col2": "600px -> 2 col(s)",
+              "n_col3": "1000px -> 3 col(s)"
             },
-            "tone": "ok"
+            "tones": {
+              "n_width": "ok",
+              "d_phone": "data",
+              "n_col1": "ok",
+              "d_tablet": "data",
+              "n_col2": "ok",
+              "n_col3": "error"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -494,112 +1124,448 @@
       "partTitle": "Putting It Together: Styled Responsive PinIT Job Grid & Scoped CSS",
       "codeHash": "6e5b66aba927e3e18a195aa5930779a04fcc4738cf45e5c5d0ff6818a0ffd356",
       "spec": {
-        "template": "flow",
-        "title": "PinIT Responsive Styled Grid: columnsFor + classNames + Scoped CSS",
+        "template": "architecture-map",
+        "title": "PinIT Responsive Styled Grid: LayoutTier -> ClassComposition -> RenderedCard",
+        "groups": [
+          {
+            "id": "g_layout",
+            "label": "LayoutTier",
+            "tone": "data"
+          },
+          {
+            "id": "g_class",
+            "label": "ClassComposition",
+            "tone": "ok"
+          },
+          {
+            "id": "g_card",
+            "label": "RenderedCard",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "columnsFor", "label": "columnsFor", "tappable": true },
-          { "id": "classNames", "label": "classNames", "tappable": true },
-          { "id": "describeGridCard", "label": "describeGridCard", "tappable": true }
+          {
+            "id": "n_cols",
+            "label": "columnsFor",
+            "groupId": "g_layout",
+            "subtitle": "Breakpoint Math",
+            "tappable": true
+          },
+          {
+            "id": "n_cnames",
+            "label": "classNames",
+            "groupId": "g_class",
+            "subtitle": "Truthy Joiner",
+            "tappable": true
+          },
+          {
+            "id": "n_scoped",
+            "label": "CSS Modules",
+            "groupId": "g_class",
+            "subtitle": "Scoped Styles",
+            "tappable": true
+          },
+          {
+            "id": "n_card",
+            "label": "describeGridCard",
+            "groupId": "g_card",
+            "subtitle": "Card Snapshot",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_cols",
+            "to": "n_card",
+            "label": "cols"
+          },
+          {
+            "from": "n_cnames",
+            "to": "n_card",
+            "label": "cardClass"
+          },
+          {
+            "from": "n_scoped",
+            "to": "n_cnames",
+            "label": "styles"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Prevent CSS collisions cleanly using scoped prefixes or CSS Modules.",
-            "values": {
-              "columnsFor": { "var": "columnsFor", "line": 2 },
-              "classNames": { "var": "classNames", "line": 1 },
-              "describeGridCard": { "text": "Modules" }
+            "caption": "Prevent CSS collisions with scoped prefixes or CSS Modules.",
+            "activeGroupId": "g_class",
+            "activeNodeId": "n_scoped",
+            "activeEdge": [
+              "n_scoped",
+              "n_cnames"
+            ],
+            "packetLabel": {
+              "text": "CSS Modules"
             },
-            "tones": { "columnsFor": "data", "classNames": "data", "describeGridCard": "idle" },
-            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+            "tone": "data",
+            "values": {
+              "n_cols": {
+                "text": "columnsFor"
+              },
+              "n_cnames": {
+                "text": "classNames"
+              },
+              "n_scoped": {
+                "text": "CSS Modules"
+              },
+              "n_card": {
+                "text": "job-card"
+              }
+            },
+            "badges": {
+              "n_scoped": "scoped",
+              "n_cnames": "helper"
+            },
+            "tones": {
+              "n_cols": "idle",
+              "n_cnames": "data",
+              "n_scoped": "data",
+              "n_card": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Combine columnsFor breakpoints and classNames inside describeGridCard.",
-            "values": {
-              "columnsFor": { "text": "cols" },
-              "classNames": { "text": "job-card" },
-              "describeGridCard": { "var": "describeGridCard", "line": 8 }
+            "caption": "Compute responsive column count and active class list together.",
+            "activeGroupId": "g_layout",
+            "activeNodeId": "n_cols",
+            "activeEdges": [
+              [
+                "n_cols",
+                "n_card"
+              ],
+              [
+                "n_cnames",
+                "n_card"
+              ]
+            ],
+            "packetLabel": {
+              "var": "cols",
+              "line": 9,
+              "hit": 1
             },
-            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "data" },
-            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+            "tone": "data",
+            "values": {
+              "n_cols": {
+                "var": "cols",
+                "line": 9,
+                "hit": 1
+              },
+              "n_cnames": {
+                "var": "cardClass",
+                "line": 10,
+                "hit": 1
+              },
+              "n_scoped": {
+                "text": "styles"
+              },
+              "n_card": {
+                "out": 1
+              }
+            },
+            "badges": {
+              "n_cols": "phone",
+              "n_cnames": "base"
+            },
+            "tones": {
+              "n_cols": "data",
+              "n_cnames": "data",
+              "n_scoped": "ok",
+              "n_card": "data"
+            }
           },
           {
             "at": "say7",
-            "caption": "Verify narrow phone default card renders single column base class.",
-            "values": {
-              "columnsFor": { "text": "375" },
-              "classNames": { "text": "applied" },
-              "describeGridCard": { "out": 1 }
+            "caption": "Verify phone default card renders base class without stray spaces.",
+            "activeGroupId": "g_card",
+            "activeNodeId": "n_card",
+            "activeEdge": [
+              "n_cnames",
+              "n_card"
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "ok" },
-            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+            "tone": "ok",
+            "values": {
+              "n_cols": {
+                "var": "cols",
+                "line": 9,
+                "hit": 2
+              },
+              "n_cnames": {
+                "var": "cardClass",
+                "line": 10,
+                "hit": 2
+              },
+              "n_scoped": {
+                "text": "selected"
+              },
+              "n_card": {
+                "out": 2
+              }
+            },
+            "badges": {
+              "n_cols": "tablet",
+              "n_card": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_cols": "ok",
+              "n_cnames": "ok",
+              "n_scoped": "ok",
+              "n_card": "ok"
+            }
           },
           {
             "at": "say8",
-            "caption": "Verify tablet and desktop offer cards attach selected and highlight.",
-            "values": {
-              "columnsFor": { "out": 2 },
-              "classNames": { "text": "highlight" },
-              "describeGridCard": { "out": 3 }
+            "caption": "Confirm desktop offer card attaches selected and highlight classes.",
+            "activeGroupId": "g_card",
+            "activeNodeId": "n_card",
+            "activeEdges": [
+              [
+                "n_cols",
+                "n_card"
+              ],
+              [
+                "n_cnames",
+                "n_card"
+              ]
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "ok" },
-            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+            "tone": "ok",
+            "values": {
+              "n_cols": {
+                "var": "cols",
+                "line": 9,
+                "hit": 3
+              },
+              "n_cnames": {
+                "var": "cardClass",
+                "line": 10,
+                "hit": 3
+              },
+              "n_scoped": {
+                "text": "highlight"
+              },
+              "n_card": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "n_cols": "desktop",
+              "n_card": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_cols": "ok",
+              "n_cnames": "ok",
+              "n_scoped": "ok",
+              "n_card": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "PinIT Responsive Styled Grid: columnsFor + classNames + Scoped CSS",
+        "template": "architecture-map",
+        "title": "PinIT Responsive Styled Grid: LayoutTier -> ClassComposition -> RenderedCard",
+        "groups": [
+          {
+            "id": "g_layout",
+            "label": "LayoutTier",
+            "tone": "data"
+          },
+          {
+            "id": "g_class",
+            "label": "ClassComposition",
+            "tone": "ok"
+          },
+          {
+            "id": "g_card",
+            "label": "RenderedCard",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "columnsFor", "label": "columnsFor", "tappable": true },
-          { "id": "classNames", "label": "classNames", "tappable": true },
-          { "id": "describeGridCard", "label": "describeGridCard", "tappable": true }
+          {
+            "id": "n_cols",
+            "label": "columnsFor",
+            "groupId": "g_layout",
+            "subtitle": "Breakpoint Math",
+            "tappable": true
+          },
+          {
+            "id": "n_cnames",
+            "label": "classNames",
+            "groupId": "g_class",
+            "subtitle": "Truthy Joiner",
+            "tappable": true
+          },
+          {
+            "id": "n_scoped",
+            "label": "CSS Modules",
+            "groupId": "g_class",
+            "subtitle": "Scoped Styles",
+            "tappable": true
+          },
+          {
+            "id": "n_card",
+            "label": "describeGridCard",
+            "groupId": "g_card",
+            "subtitle": "Card Snapshot",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_cols",
+            "to": "n_card",
+            "label": "cols"
+          },
+          {
+            "from": "n_cnames",
+            "to": "n_card",
+            "label": "cardClass"
+          },
+          {
+            "from": "n_scoped",
+            "to": "n_cnames",
+            "label": "styles"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Prevent CSS collisions cleanly using scoped prefixes or CSS Modules.",
+            "caption": "Prevent CSS collisions with scoped prefixes or CSS Modules.",
+            "activeGroupId": "g_class",
+            "activeNodeId": "n_scoped",
+            "activeEdge": [
+              "n_scoped",
+              "n_cnames"
+            ],
+            "packetLabel": "CSS Modules",
+            "tone": "data",
             "values": {
-              "columnsFor": "Mobile-first breakpoint helper",
-              "classNames": "Truthy class joiner",
-              "describeGridCard": "JobCard.module.css scopes class names uniquely"
+              "n_cols": "columnsFor",
+              "n_cnames": "classNames",
+              "n_scoped": "CSS Modules",
+              "n_card": "job-card"
             },
-            "tones": { "columnsFor": "data", "classNames": "data", "describeGridCard": "idle" },
-            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+            "badges": {
+              "n_scoped": "scoped",
+              "n_cnames": "helper"
+            },
+            "tones": {
+              "n_cols": "idle",
+              "n_cnames": "data",
+              "n_scoped": "data",
+              "n_card": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Combine columnsFor breakpoints and classNames inside describeGridCard.",
+            "caption": "Compute responsive column count and active class list together.",
+            "activeGroupId": "g_layout",
+            "activeNodeId": "n_cols",
+            "activeEdges": [
+              [
+                "n_cols",
+                "n_card"
+              ],
+              [
+                "n_cnames",
+                "n_card"
+              ]
+            ],
+            "packetLabel": "1",
+            "tone": "data",
             "values": {
-              "columnsFor": "cols = 1 | 2 | 3",
-              "classNames": "job-card + selected + highlight",
-              "describeGridCard": "Computes live grid columns + active card class"
+              "n_cols": "1",
+              "n_cnames": "job-card",
+              "n_scoped": "styles",
+              "n_card": "Phone default: 1 cols | class=\"job-card\""
             },
-            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "data" },
-            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+            "badges": {
+              "n_cols": "phone",
+              "n_cnames": "base"
+            },
+            "tones": {
+              "n_cols": "data",
+              "n_cnames": "data",
+              "n_scoped": "ok",
+              "n_card": "data"
+            }
           },
           {
             "at": "say7",
-            "caption": "Verify narrow phone default card renders single column base class.",
+            "caption": "Verify phone default card renders base class without stray spaces.",
+            "activeGroupId": "g_card",
+            "activeNodeId": "n_card",
+            "activeEdge": [
+              "n_cnames",
+              "n_card"
+            ],
+            "packetLabel": "Phone default: 1 cols | class=\"job-card\"",
+            "tone": "ok",
             "values": {
-              "columnsFor": "375px -> 1 col",
-              "classNames": "default applied -> 'job-card' only",
-              "describeGridCard": "Phone default: 1 cols | class=\"job-card\""
+              "n_cols": "2",
+              "n_cnames": "job-card selected",
+              "n_scoped": "selected",
+              "n_card": "Tablet selected: 2 cols | class=\"job-card selected\""
             },
-            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "ok" },
-            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+            "badges": {
+              "n_cols": "tablet",
+              "n_card": "Phone default: 1 cols | class=\"job-card\""
+            },
+            "tones": {
+              "n_cols": "ok",
+              "n_cnames": "ok",
+              "n_scoped": "ok",
+              "n_card": "ok"
+            }
           },
           {
             "at": "say8",
-            "caption": "Verify tablet and desktop offer cards attach selected and highlight.",
+            "caption": "Confirm desktop offer card attaches selected and highlight classes.",
+            "activeGroupId": "g_card",
+            "activeNodeId": "n_card",
+            "activeEdges": [
+              [
+                "n_cols",
+                "n_card"
+              ],
+              [
+                "n_cnames",
+                "n_card"
+              ]
+            ],
+            "packetLabel": "Desktop offer: 3 cols | class=\"job-card selected highlight\"",
+            "tone": "ok",
             "values": {
-              "columnsFor": "Tablet 800px -> 2 cols | Desktop 1280px -> 3 cols",
-              "classNames": "Offer adds 'highlight' cleanly",
-              "describeGridCard": "Desktop offer: 3 cols | class=\"job-card selected highlight\""
+              "n_cols": "3",
+              "n_cnames": "job-card selected highlight",
+              "n_scoped": "highlight",
+              "n_card": "Desktop offer: 3 cols | class=\"job-card selected highlight\""
             },
-            "tones": { "columnsFor": "ok", "classNames": "ok", "describeGridCard": "ok" },
-            "arrows": [["columnsFor", "describeGridCard"], ["classNames", "describeGridCard"]]
+            "badges": {
+              "n_cols": "desktop",
+              "n_card": "Tablet selected: 2 cols | class=\"job-card selected\""
+            },
+            "tones": {
+              "n_cols": "ok",
+              "n_cnames": "ok",
+              "n_scoped": "ok",
+              "n_card": "ok"
+            }
           }
         ]
       }

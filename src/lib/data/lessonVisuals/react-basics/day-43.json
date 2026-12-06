@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 43,
+  "generatedAt": "2026-12-06T13:53:53.920Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -16,26 +20,100 @@
           {
             "at": "say2",
             "caption": "Avoid freezing the main thread across all DOM nodes during hydration.",
-            "left": { "code": "ReactDOM.hydrate() all at once", "result": { "out": 1 }, "tone": "error", "checks": ["Uncanny Valley freeze"] },
-            "right": { "code": "Split into cooperative islands", "result": { "out": 6 }, "tone": "ok", "checks": ["Zero blocking time"] }
+            "left": {
+              "code": "ReactDOM.hydrate() all at once",
+              "result": {
+                "var": "monolithicTbt",
+                "line": 10
+              },
+              "tone": "error",
+              "checks": [
+                "Uncanny Valley freeze"
+              ]
+            },
+            "right": {
+              "code": "Split into cooperative islands",
+              "result": {
+                "var": "selectiveTbt",
+                "line": 11
+              },
+              "tone": "ok",
+              "checks": [
+                "Zero blocking time"
+              ]
+            }
           },
           {
             "at": "say13",
             "caption": "Penalize only milliseconds strictly exceeding the Long Task threshold.",
-            "left": { "code": "calculateTbt(51)", "result": { "out": 3 }, "tone": "error", "checks": ["Exceeds threshold"] },
-            "right": { "code": "calculateTbt(50)", "result": { "out": 4 }, "tone": "ok", "checks": ["Exact boundary passes"] }
+            "left": {
+              "code": "calculateTbt(51)",
+              "result": {
+                "out": 3
+              },
+              "tone": "error",
+              "checks": [
+                "Exceeds threshold"
+              ]
+            },
+            "right": {
+              "code": "calculateTbt(50)",
+              "result": {
+                "out": 4
+              },
+              "tone": "ok",
+              "checks": [
+                "Exact boundary passes"
+              ]
+            }
           },
           {
             "at": "say16",
             "caption": "Return zero cleanly for idle or negative task duration inputs.",
-            "left": { "code": "taskDurationMs - 50 raw", "result": { "out": 2 }, "tone": "error", "checks": ["Negative TBT bug"] },
-            "right": { "code": "calculateTbt(0) & (-10)", "result": { "out": 7 }, "tone": "ok", "checks": ["Clean zero floor"] }
+            "left": {
+              "code": "taskDurationMs - 50 raw",
+              "result": {
+                "out": 2
+              },
+              "tone": "error",
+              "checks": [
+                "Negative TBT bug"
+              ]
+            },
+            "right": {
+              "code": "calculateTbt(0) & (-10)",
+              "result": {
+                "out": 7
+              },
+              "tone": "ok",
+              "checks": [
+                "Clean zero floor"
+              ]
+            }
           },
           {
             "at": "say19",
             "caption": "Slice one monolithic hydration task into short islands to eliminate TBT.",
-            "left": { "code": "One monolithic 120ms pass", "result": { "out": 1 }, "tone": "error", "checks": ["Seventy ms TBT"] },
-            "right": { "code": "Four 30ms cooperative islands", "result": { "out": 9 }, "tone": "ok", "checks": ["Zero total TBT"] }
+            "left": {
+              "code": "One monolithic 120ms pass",
+              "result": {
+                "out": 1
+              },
+              "tone": "error",
+              "checks": [
+                "Seventy ms TBT"
+              ]
+            },
+            "right": {
+              "code": "Four 30ms cooperative islands",
+              "result": {
+                "out": 9
+              },
+              "tone": "ok",
+              "checks": [
+                "Zero total TBT"
+              ]
+            }
           }
         ]
       },
@@ -48,26 +126,82 @@
           {
             "at": "say2",
             "caption": "Avoid freezing the main thread across all DOM nodes during hydration.",
-            "left": { "code": "ReactDOM.hydrate() all at once", "result": "task=120ms -> TBT=70ms", "tone": "error", "checks": ["Uncanny Valley freeze"] },
-            "right": { "code": "Split into cooperative islands", "result": "task=30ms -> TBT=0ms", "tone": "ok", "checks": ["Zero blocking time"] }
+            "left": {
+              "code": "ReactDOM.hydrate() all at once",
+              "result": "70ms TBT freeze",
+              "tone": "error",
+              "checks": [
+                "Uncanny Valley freeze"
+              ]
+            },
+            "right": {
+              "code": "Split into cooperative islands",
+              "result": "0ms TBT (responsive)",
+              "tone": "ok",
+              "checks": [
+                "Zero blocking time"
+              ]
+            }
           },
           {
             "at": "say13",
             "caption": "Penalize only milliseconds strictly exceeding the Long Task threshold.",
-            "left": { "code": "calculateTbt(51)", "result": "task=51ms -> TBT=1ms", "tone": "error", "checks": ["Exceeds threshold"] },
-            "right": { "code": "calculateTbt(50)", "result": "task=50ms -> TBT=0ms", "tone": "ok", "checks": ["Exact boundary passes"] }
+            "left": {
+              "code": "calculateTbt(51)",
+              "result": "task=51ms -> TBT=1ms",
+              "tone": "error",
+              "checks": [
+                "Exceeds threshold"
+              ]
+            },
+            "right": {
+              "code": "calculateTbt(50)",
+              "result": "task=50ms -> TBT=0ms",
+              "tone": "ok",
+              "checks": [
+                "Exact boundary passes"
+              ]
+            }
           },
           {
             "at": "say16",
             "caption": "Return zero cleanly for idle or negative task duration inputs.",
-            "left": { "code": "taskDurationMs - 50 raw", "result": "task=200ms -> TBT=150ms", "tone": "error", "checks": ["Negative TBT bug"] },
-            "right": { "code": "calculateTbt(0) & (-10)", "result": "task=0ms -> TBT=0ms", "tone": "ok", "checks": ["Clean zero floor"] }
+            "left": {
+              "code": "taskDurationMs - 50 raw",
+              "result": "task=200ms -> TBT=150ms",
+              "tone": "error",
+              "checks": [
+                "Negative TBT bug"
+              ]
+            },
+            "right": {
+              "code": "calculateTbt(0) & (-10)",
+              "result": "task=0ms -> TBT=0ms",
+              "tone": "ok",
+              "checks": [
+                "Clean zero floor"
+              ]
+            }
           },
           {
             "at": "say19",
             "caption": "Slice one monolithic hydration task into short islands to eliminate TBT.",
-            "left": { "code": "One monolithic 120ms pass", "result": "70ms Total Blocking Time", "tone": "error", "checks": ["Seventy ms TBT"] },
-            "right": { "code": "Four 30ms cooperative islands", "result": "Monolithic (1x120ms) TBT=70ms vs Selective (4x30ms) TBT=0ms", "tone": "ok", "checks": ["Zero total TBT"] }
+            "left": {
+              "code": "One monolithic 120ms pass",
+              "result": "task=120ms -> TBT=70ms",
+              "tone": "error",
+              "checks": [
+                "Seventy ms TBT"
+              ]
+            },
+            "right": {
+              "code": "Four 30ms cooperative islands",
+              "result": "Monolithic (1x120ms) TBT=70ms vs Selective (4x30ms) TBT=0ms",
+              "tone": "ok",
+              "checks": [
+                "Zero total TBT"
+              ]
+            }
           }
         ]
       }
@@ -77,104 +211,220 @@
       "partTitle": "Segmenting Hydration Trees with React 18 hydrateRoot & <Suspense> Islands",
       "codeHash": "06992e64627cd974e6f8aa90f7e994873c71ef7fc011d71a27d5c66d7ba7ae9b",
       "spec": {
-        "template": "boxes",
+        "template": "component-tree",
         "title": "Independent Suspense Hydration Islands Under hydrateRoot",
-        "boxes": [
-          { "id": "header", "label": "HeaderNav", "tappable": true },
-          { "id": "search", "label": "JobSearchBar", "tappable": true },
-          { "id": "reviews", "label": "CompanyReviews", "tappable": true }
+        "nodes": [
+          {
+            "id": "HeaderNav",
+            "name": "<HeaderNav />",
+            "props": {
+              "duration": "20ms"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "JobSearchBar",
+            "name": "<JobSearchBar />",
+            "props": {
+              "duration": "28ms"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "CompanyReviews",
+            "name": "<CompanyReviews />",
+            "props": {
+              "duration": "35ms"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "FooterLinks",
+            "name": "<FooterLinks />",
+            "props": {
+              "duration": "15ms"
+            },
+            "tone": "idle"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Hydrate ready top-of-page islands immediately without waiting on slow code.",
-            "values": {
-              "header": { "out": 1 },
-              "search": { "out": 2 },
-              "reviews": { "text": "CompanyReviews" }
+            "activeId": "JobSearchBar",
+            "reRenderingIds": [
+              "HeaderNav",
+              "JobSearchBar"
+            ],
+            "propsPassed": {
+              "from": "HeaderNav",
+              "to": "JobSearchBar",
+              "propName": "islandTbt",
+              "value": {
+                "var": "islandTbt",
+                "line": 10,
+                "hit": 1
+              }
             },
-            "tones": { "header": "ok", "search": "ok", "reviews": "idle" }
+            "tone": "ok"
           },
           {
             "at": "say5",
             "caption": "Yield cooperatively back to the browser main thread between each island.",
-            "values": {
-              "header": { "out": 1 },
-              "search": { "out": 2 },
-              "reviews": { "out": 3 }
+            "activeId": "CompanyReviews",
+            "reRenderingIds": [
+              "CompanyReviews"
+            ],
+            "propsPassed": {
+              "from": "HeaderNav",
+              "to": "CompanyReviews",
+              "propName": "island",
+              "value": {
+                "out": 3
+              }
             },
-            "tones": { "header": "ok", "search": "ok", "reviews": "data" }
+            "tone": "data"
           },
           {
             "at": "say6",
             "caption": "Keep every individual island below the threshold for zero blocking time.",
-            "values": {
-              "header": { "out": 1 },
-              "search": { "out": 2 },
-              "reviews": { "out": 4 }
+            "activeId": "FooterLinks",
+            "reRenderingIds": [
+              "FooterLinks"
+            ],
+            "propsPassed": {
+              "from": "CompanyReviews",
+              "to": "FooterLinks",
+              "propName": "selectiveTbt",
+              "value": {
+                "out": 4
+              }
             },
-            "tones": { "header": "ok", "search": "ok", "reviews": "ok" }
+            "tone": "ok"
           },
           {
             "at": "say8",
             "caption": "Drop monolithic blocking time cleanly to zero with four segmented islands.",
-            "values": {
-              "header": { "out": 1 },
-              "search": { "out": 2 },
-              "reviews": { "out": 5 }
+            "activeId": "HeaderNav",
+            "reRenderingIds": [
+              "HeaderNav",
+              "JobSearchBar",
+              "CompanyReviews",
+              "FooterLinks"
+            ],
+            "propsPassed": {
+              "from": "HeaderNav",
+              "to": "CompanyReviews",
+              "propName": "summary",
+              "value": {
+                "out": 5
+              }
             },
-            "tones": { "header": "ok", "search": "ok", "reviews": "ok" }
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "component-tree",
         "title": "Independent Suspense Hydration Islands Under hydrateRoot",
-        "boxes": [
-          { "id": "header", "label": "HeaderNav", "tappable": true },
-          { "id": "search", "label": "JobSearchBar", "tappable": true },
-          { "id": "reviews", "label": "CompanyReviews", "tappable": true }
+        "nodes": [
+          {
+            "id": "HeaderNav",
+            "name": "<HeaderNav />",
+            "props": {
+              "duration": "20ms"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "JobSearchBar",
+            "name": "<JobSearchBar />",
+            "props": {
+              "duration": "28ms"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "CompanyReviews",
+            "name": "<CompanyReviews />",
+            "props": {
+              "duration": "35ms"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "FooterLinks",
+            "name": "<FooterLinks />",
+            "props": {
+              "duration": "15ms"
+            },
+            "tone": "idle"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Hydrate ready top-of-page islands immediately without waiting on slow code.",
-            "values": {
-              "header": "Island [HeaderNav] -> 20ms (islandTbt=0ms, status=HYDRATED)",
-              "search": "Island [JobSearchBar] -> 28ms (islandTbt=0ms, status=HYDRATED)",
-              "reviews": "lazy chunk downloading..."
+            "activeId": "JobSearchBar",
+            "reRenderingIds": [
+              "HeaderNav",
+              "JobSearchBar"
+            ],
+            "propsPassed": {
+              "from": "HeaderNav",
+              "to": "JobSearchBar",
+              "propName": "islandTbt",
+              "value": "0ms (20ms & 28ms ready)"
             },
-            "tones": { "header": "ok", "search": "ok", "reviews": "idle" }
+            "tone": "ok"
           },
           {
             "at": "say5",
             "caption": "Yield cooperatively back to the browser main thread between each island.",
-            "values": {
-              "header": "20ms (yields via MessageChannel)",
-              "search": "28ms (yields cleanly)",
-              "reviews": "Island [CompanyReviews] -> 35ms (islandTbt=0ms, status=HYDRATED)"
+            "activeId": "CompanyReviews",
+            "reRenderingIds": [
+              "CompanyReviews"
+            ],
+            "propsPassed": {
+              "from": "HeaderNav",
+              "to": "CompanyReviews",
+              "propName": "island",
+              "value": "35ms <= 50ms (MessageChannel yield)"
             },
-            "tones": { "header": "ok", "search": "ok", "reviews": "data" }
+            "tone": "data"
           },
           {
             "at": "say6",
             "caption": "Keep every individual island below the threshold for zero blocking time.",
-            "values": {
-              "header": "20ms <= 50ms -> 0ms TBT",
-              "search": "28ms <= 50ms -> 0ms TBT",
-              "reviews": "Island [FooterLinks] -> 15ms (islandTbt=0ms, status=HYDRATED)"
+            "activeId": "FooterLinks",
+            "reRenderingIds": [
+              "FooterLinks"
+            ],
+            "propsPassed": {
+              "from": "CompanyReviews",
+              "to": "FooterLinks",
+              "propName": "selectiveTbt",
+              "value": "15ms -> 0ms TBT"
             },
-            "tones": { "header": "ok", "search": "ok", "reviews": "ok" }
+            "tone": "ok"
           },
           {
             "at": "say8",
             "caption": "Drop monolithic blocking time cleanly to zero with four segmented islands.",
-            "values": {
-              "header": "All 4 Suspense islands hydrated",
-              "search": "Every island <= 35ms",
-              "reviews": "Monolithic total=98ms (TBT=48ms) vs Selective TBT=0ms"
+            "activeId": "HeaderNav",
+            "reRenderingIds": [
+              "HeaderNav",
+              "JobSearchBar",
+              "CompanyReviews",
+              "FooterLinks"
+            ],
+            "propsPassed": {
+              "from": "HeaderNav",
+              "to": "CompanyReviews",
+              "propName": "summary",
+              "value": "Monolithic 48ms -> Selective 0ms TBT"
             },
-            "tones": { "header": "ok", "search": "ok", "reviews": "ok" }
+            "tone": "ok"
           }
         ]
       }
@@ -187,38 +437,99 @@
         "template": "states",
         "title": "Click-Driven Island Promotion: IDLE -> Intercepted -> URGENT_SYNC_LANE",
         "states": [
-          { "id": "idle", "label": "IDLE" },
-          { "id": "intercepted", "label": "Intercepted" },
-          { "id": "urgent", "label": "URGENT_SYNC_LANE" }
+          {
+            "id": "idle",
+            "label": "IDLE",
+            "summary": "Dehydrated island waiting in background lane"
+          },
+          {
+            "id": "intercepted",
+            "label": "Intercepted",
+            "summary": "Root capture listener catches discrete click"
+          },
+          {
+            "id": "urgent",
+            "label": "URGENT_SYNC_LANE",
+            "summary": "Fresh immutable copy promoted to front"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Intercept discrete clicks top-down during the capture phase at the root.",
             "currentState": "intercepted",
-            "transition": { "from": "idle", "to": "intercepted", "label": { "out": 2 } },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "intercepted",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "data",
+            "summary": "Capture listener intercepts discrete click before bubbling reaches unhydrated node.",
+            "summaries": {
+              "idle": "ApplyButton sits unhydrated in IDLE lane",
+              "intercepted": "Active: Top-down #root capture caught click",
+              "urgent": "Preparing urgent priority upgrade"
+            }
           },
           {
             "at": "say4",
             "caption": "Promote the clicked island immutably to urgent priority right away.",
             "currentState": "urgent",
-            "transition": { "from": "intercepted", "to": "urgent", "label": { "out": 1 } },
-            "tone": "ok"
+            "transition": {
+              "from": "intercepted",
+              "to": "urgent",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "ok",
+            "summary": "Clicked ApplyButton moves straight to URGENT_SYNC_LANE ahead of siblings.",
+            "summaries": {
+              "idle": "Original applyBtn object stays untouched",
+              "intercepted": "Target Suspense island identified",
+              "urgent": "Active: priority = URGENT_SYNC_LANE"
+            }
           },
           {
             "at": "say12",
             "caption": "Keep unclicked islands cleanly at their existing default or idle priority.",
             "currentState": "idle",
-            "transition": { "from": "idle", "to": "idle", "label": { "out": 3 } },
-            "tone": "idle"
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": {
+                "out": 3
+              }
+            },
+            "tone": "idle",
+            "summary": "When isClicked is false, original IDLE or DEFAULT priority remains unchanged.",
+            "summaries": {
+              "idle": "Active: Unclicked DEFAULT & IDLE preserved",
+              "intercepted": "No click event on reviews island",
+              "urgent": "Only interacted island promoted"
+            }
           },
           {
             "at": "say13",
             "caption": "Return a fresh spread copy without mutating the original island object.",
             "currentState": "urgent",
-            "transition": { "from": "intercepted", "to": "urgent", "label": { "out": 1 } },
-            "tone": "ok"
+            "transition": {
+              "from": "intercepted",
+              "to": "urgent",
+              "label": {
+                "var": "applyBtn",
+                "line": 4
+              }
+            },
+            "tone": "ok",
+            "summary": "Object spread preserves every property while keeping original reference pure.",
+            "summaries": {
+              "idle": "applyBtn.priority remains IDLE",
+              "intercepted": "Immutable spread copy returned",
+              "urgent": "Active: promoted !== applyBtn (immutable=true)"
+            }
           }
         ]
       },
@@ -226,40 +537,93 @@
         "template": "states",
         "title": "Click-Driven Island Promotion: IDLE -> Intercepted -> URGENT_SYNC_LANE",
         "states": [
-          { "id": "idle", "label": "IDLE" },
-          { "id": "intercepted", "label": "Intercepted" },
-          { "id": "urgent", "label": "URGENT_SYNC_LANE" }
+          {
+            "id": "idle",
+            "label": "IDLE",
+            "summary": "Dehydrated island waiting in background lane"
+          },
+          {
+            "id": "intercepted",
+            "label": "Intercepted",
+            "summary": "Root capture listener catches discrete click"
+          },
+          {
+            "id": "urgent",
+            "label": "URGENT_SYNC_LANE",
+            "summary": "Fresh immutable copy promoted to front"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Intercept discrete clicks top-down during the capture phase at the root.",
             "currentState": "intercepted",
-            "transition": { "from": "idle", "to": "intercepted", "label": "unclicked IDLE -> id=apply-btn, priority=IDLE" },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "intercepted",
+              "label": "unclicked IDLE -> id=apply-btn, priority=IDLE"
+            },
+            "tone": "data",
+            "summary": "Capture listener intercepts discrete click before bubbling reaches unhydrated node.",
+            "summaries": {
+              "idle": "ApplyButton sits unhydrated in IDLE lane",
+              "intercepted": "Active: Top-down #root capture caught click",
+              "urgent": "Preparing urgent priority upgrade"
+            }
           },
           {
             "at": "say4",
             "caption": "Promote the clicked island immutably to urgent priority right away.",
             "currentState": "urgent",
-            "transition": { "from": "intercepted", "to": "urgent", "label": "clicked -> id=apply-btn, priority=URGENT_SYNC_LANE, immutable=true" },
-            "tone": "ok"
+            "transition": {
+              "from": "intercepted",
+              "to": "urgent",
+              "label": "clicked -> id=apply-btn, priority=URGENT_SYNC_LANE, immutable=true"
+            },
+            "tone": "ok",
+            "summary": "Clicked ApplyButton moves straight to URGENT_SYNC_LANE ahead of siblings.",
+            "summaries": {
+              "idle": "Original applyBtn object stays untouched",
+              "intercepted": "Target Suspense island identified",
+              "urgent": "Active: priority = URGENT_SYNC_LANE"
+            }
           },
           {
             "at": "say12",
             "caption": "Keep unclicked islands cleanly at their existing default or idle priority.",
             "currentState": "idle",
-            "transition": { "from": "idle", "to": "idle", "label": "unclicked DEFAULT -> id=reviews, priority=DEFAULT" },
-            "tone": "idle"
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": "unclicked DEFAULT -> id=reviews, priority=DEFAULT"
+            },
+            "tone": "idle",
+            "summary": "When isClicked is false, original IDLE or DEFAULT priority remains unchanged.",
+            "summaries": {
+              "idle": "Active: Unclicked DEFAULT & IDLE preserved",
+              "intercepted": "No click event on reviews island",
+              "urgent": "Only interacted island promoted"
+            }
           },
           {
             "at": "say13",
             "caption": "Return a fresh spread copy without mutating the original island object.",
             "currentState": "urgent",
-            "transition": { "from": "intercepted", "to": "urgent", "label": "{ ...island, priority: 'URGENT_SYNC_LANE' } (immutable=true)" },
-            "tone": "ok"
+            "transition": {
+              "from": "intercepted",
+              "to": "urgent",
+              "label": "{\"id\":\"apply-btn\",\"name\":\"ApplyButton\",\"prior…"
+            },
+            "tone": "ok",
+            "summary": "Object spread preserves every property while keeping original reference pure.",
+            "summaries": {
+              "idle": "applyBtn.priority remains IDLE",
+              "intercepted": "Immutable spread copy returned",
+              "urgent": "Active: promoted !== applyBtn (immutable=true)"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -267,106 +631,324 @@
       "partTitle": "Viewport-Aware Island Scheduling: Above-the-Fold vs. Off-Screen Priority Lanes",
       "codeHash": "07f6e392974ed44f55f12108c1ef22b8771ef826180741d88738a08fb961d07d",
       "spec": {
-        "template": "boxes",
-        "title": "Viewport-Driven Hydration Priority Ladder: Clicked -> Visible -> Idle",
-        "boxes": [
-          { "id": "apply", "label": "ApplyCard", "tappable": true },
-          { "id": "search", "label": "LiveSearchBar", "tappable": true },
-          { "id": "footer", "label": "FooterNewsletter", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Viewport Priority Router: Clicked -> Visible -> Near -> Offscreen",
+        "sceneType": "traffic-router",
+        "actors": [
+          {
+            "id": "router",
+            "label": "LANE_RANK",
+            "role": "Hydration lanes",
+            "tappable": true
+          },
+          {
+            "id": "apply",
+            "label": "ApplyCard",
+            "role": "Rank 1 urgent",
+            "tappable": true
+          },
+          {
+            "id": "search",
+            "label": "LiveSearchBar",
+            "role": "Rank 2 visible",
+            "tappable": true
+          },
+          {
+            "id": "chart",
+            "label": "SalaryChart",
+            "role": "Rank 3 near",
+            "tappable": true
+          },
+          {
+            "id": "footer",
+            "label": "FooterNewsletter",
+            "role": "Rank 4 idle",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say8",
             "caption": "Place any clicked island first in urgent lane ahead of all other work.",
-            "values": {
-              "apply": { "out": 1 },
-              "search": { "text": "DEFAULT_LANE" },
-              "footer": { "text": "IDLE_LANE" }
+            "activeId": "apply",
+            "activePath": [
+              "router",
+              "apply"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "apply": "ok", "search": "data", "footer": "idle" }
+            "statusBadge": {
+              "text": "URGENT_SYNC_LANE"
+            },
+            "values": {
+              "router": {
+                "text": "LANE_RANK"
+              },
+              "apply": {
+                "out": 1
+              },
+              "search": {
+                "text": "DEFAULT_LANE"
+              },
+              "footer": {
+                "text": "IDLE_LANE"
+              }
+            },
+            "tones": {
+              "router": "data",
+              "apply": "ok",
+              "search": "data",
+              "chart": "idle",
+              "footer": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say9",
             "caption": "Hydrate visible above-the-fold controls next on default priority.",
-            "values": {
-              "apply": { "out": 1 },
-              "search": { "out": 2 },
-              "footer": { "text": "IDLE_LANE" }
+            "activeId": "search",
+            "activePath": [
+              "router",
+              "search"
+            ],
+            "callout": {
+              "out": 2
             },
-            "tones": { "apply": "ok", "search": "ok", "footer": "idle" }
+            "statusBadge": {
+              "text": "DEFAULT_LANE"
+            },
+            "values": {
+              "apply": {
+                "out": 1
+              },
+              "search": {
+                "out": 2
+              },
+              "footer": {
+                "text": "IDLE_LANE"
+              }
+            },
+            "tones": {
+              "router": "ok",
+              "apply": "ok",
+              "search": "ok",
+              "chart": "idle",
+              "footer": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say10",
             "caption": "Pre-hydrate near-viewport charts cooperatively before the user scrolls.",
-            "values": {
-              "apply": { "out": 1 },
-              "search": { "out": 2 },
-              "footer": { "out": 3 }
+            "activeId": "chart",
+            "activePath": [
+              "router",
+              "chart"
+            ],
+            "callout": {
+              "out": 3
             },
-            "tones": { "apply": "ok", "search": "ok", "footer": "data" }
+            "statusBadge": {
+              "text": "TRANSITION_LANE"
+            },
+            "values": {
+              "apply": {
+                "out": 1
+              },
+              "search": {
+                "out": 2
+              },
+              "chart": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "router": "data",
+              "apply": "ok",
+              "search": "ok",
+              "chart": "data",
+              "footer": "idle"
+            },
+            "tone": "data"
           },
           {
             "at": "say11",
             "caption": "Defer deep off-screen footer islands politely into idle priority last.",
-            "values": {
-              "apply": { "out": 1 },
-              "search": { "out": 2 },
-              "footer": { "out": 4 }
+            "activeId": "footer",
+            "activePath": [
+              "router",
+              "footer"
+            ],
+            "callout": {
+              "out": 4
             },
-            "tones": { "apply": "ok", "search": "ok", "footer": "idle" }
+            "statusBadge": {
+              "var": "LANE_RANK",
+              "line": 1
+            },
+            "values": {
+              "apply": {
+                "out": 1
+              },
+              "search": {
+                "out": 2
+              },
+              "chart": {
+                "out": 3
+              },
+              "footer": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "router": "ok",
+              "apply": "ok",
+              "search": "ok",
+              "chart": "ok",
+              "footer": "idle"
+            },
+            "tone": "idle"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Viewport-Driven Hydration Priority Ladder: Clicked -> Visible -> Idle",
-        "boxes": [
-          { "id": "apply", "label": "ApplyCard", "tappable": true },
-          { "id": "search", "label": "LiveSearchBar", "tappable": true },
-          { "id": "footer", "label": "FooterNewsletter", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Viewport Priority Router: Clicked -> Visible -> Near -> Offscreen",
+        "sceneType": "traffic-router",
+        "actors": [
+          {
+            "id": "router",
+            "label": "LANE_RANK",
+            "role": "Hydration lanes",
+            "tappable": true
+          },
+          {
+            "id": "apply",
+            "label": "ApplyCard",
+            "role": "Rank 1 urgent",
+            "tappable": true
+          },
+          {
+            "id": "search",
+            "label": "LiveSearchBar",
+            "role": "Rank 2 visible",
+            "tappable": true
+          },
+          {
+            "id": "chart",
+            "label": "SalaryChart",
+            "role": "Rank 3 near",
+            "tappable": true
+          },
+          {
+            "id": "footer",
+            "label": "FooterNewsletter",
+            "role": "Rank 4 idle",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say8",
             "caption": "Place any clicked island first in urgent lane ahead of all other work.",
+            "activeId": "apply",
+            "activePath": [
+              "router",
+              "apply"
+            ],
+            "callout": "rank 1 -> ApplyCard (URGENT_SYNC_LANE)",
+            "statusBadge": "URGENT_SYNC_LANE",
             "values": {
+              "router": "LANE_RANK",
               "apply": "rank 1 -> ApplyCard (URGENT_SYNC_LANE)",
-              "search": "visible above-the-fold (rank 2)",
-              "footer": "offscreen (rank 4)"
+              "search": "DEFAULT_LANE",
+              "footer": "IDLE_LANE"
             },
-            "tones": { "apply": "ok", "search": "data", "footer": "idle" }
+            "tones": {
+              "router": "data",
+              "apply": "ok",
+              "search": "data",
+              "chart": "idle",
+              "footer": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say9",
             "caption": "Hydrate visible above-the-fold controls next on default priority.",
+            "activeId": "search",
+            "activePath": [
+              "router",
+              "search"
+            ],
+            "callout": "rank 2 -> LiveSearchBar (DEFAULT_LANE)",
+            "statusBadge": "DEFAULT_LANE",
             "values": {
               "apply": "rank 1 -> ApplyCard (URGENT_SYNC_LANE)",
               "search": "rank 2 -> LiveSearchBar (DEFAULT_LANE)",
-              "footer": "waits politely in IDLE_LANE"
+              "footer": "IDLE_LANE"
             },
-            "tones": { "apply": "ok", "search": "ok", "footer": "idle" }
+            "tones": {
+              "router": "ok",
+              "apply": "ok",
+              "search": "ok",
+              "chart": "idle",
+              "footer": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say10",
             "caption": "Pre-hydrate near-viewport charts cooperatively before the user scrolls.",
+            "activeId": "chart",
+            "activePath": [
+              "router",
+              "chart"
+            ],
+            "callout": "rank 3 -> SalaryChart (TRANSITION_LANE)",
+            "statusBadge": "TRANSITION_LANE",
             "values": {
-              "apply": "rank 1 -> ApplyCard",
-              "search": "rank 2 -> LiveSearchBar",
-              "footer": "rank 3 -> SalaryChart (TRANSITION_LANE)"
+              "apply": "rank 1 -> ApplyCard (URGENT_SYNC_LANE)",
+              "search": "rank 2 -> LiveSearchBar (DEFAULT_LANE)",
+              "chart": "rank 3 -> SalaryChart (TRANSITION_LANE)"
             },
-            "tones": { "apply": "ok", "search": "ok", "footer": "data" }
+            "tones": {
+              "router": "data",
+              "apply": "ok",
+              "search": "ok",
+              "chart": "data",
+              "footer": "idle"
+            },
+            "tone": "data"
           },
           {
             "at": "say11",
             "caption": "Defer deep off-screen footer islands politely into idle priority last.",
+            "activeId": "footer",
+            "activePath": [
+              "router",
+              "footer"
+            ],
+            "callout": "rank 4 -> FooterNewsletter (IDLE_LANE)",
+            "statusBadge": "{\"URGENT_SYNC_LANE\":1,\"DEFAULT_LANE\":2,\"TRANS…",
             "values": {
               "apply": "rank 1 -> ApplyCard (URGENT_SYNC_LANE)",
               "search": "rank 2 -> LiveSearchBar (DEFAULT_LANE)",
+              "chart": "rank 3 -> SalaryChart (TRANSITION_LANE)",
               "footer": "rank 4 -> FooterNewsletter (IDLE_LANE)"
             },
-            "tones": { "apply": "ok", "search": "ok", "footer": "idle" }
+            "tones": {
+              "router": "ok",
+              "apply": "ok",
+              "search": "ok",
+              "chart": "ok",
+              "footer": "idle"
+            },
+            "tone": "idle"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -374,112 +956,195 @@
       "partTitle": "PinIT's Complete Selective Hydration Runtime (With Real Event Buffering & Replay)",
       "codeHash": "8caf5d60d93c9c48c33ad0387c84727bf7c1cb55aea6efabf360d2d426d7c676",
       "spec": {
-        "template": "flow",
-        "title": "Selective Hydration Replay: interceptEvent -> promoteIslandPriority -> Replay",
-        "nodes": [
-          { "id": "intercept", "label": "interceptEvent", "tappable": true },
-          { "id": "promote", "label": "promoteIslandPriority", "tappable": true },
-          { "id": "replay", "label": "bufferedEvents", "tappable": true }
+        "template": "sequence",
+        "title": "Selective Hydration Replay: User -> Root Capture -> ApplyButton -> Queue",
+        "actors": [
+          "User",
+          "RootCapture",
+          "ApplyButton",
+          "BufferedQueue"
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Buffer the intercepted click and promote ApplyButton to urgent priority.",
-            "values": {
-              "intercept": { "out": 1 },
-              "promote": { "text": "URGENT_SYNC_LANE" },
-              "replay": { "text": "bufferedEvents" }
-            },
-            "tones": { "intercept": "data", "promote": "ok", "replay": "idle" },
-            "arrows": [["intercept", "promote"]]
+            "activeActor": "RootCapture",
+            "messages": [
+              {
+                "from": "User",
+                "to": "RootCapture",
+                "label": {
+                  "out": 1
+                },
+                "tone": "data"
+              },
+              {
+                "from": "RootCapture",
+                "to": "BufferedQueue",
+                "label": {
+                  "text": "bufferedEvents"
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Hydrate ApplyButton first and replay its buffered click handler cleanly.",
-            "values": {
-              "intercept": { "out": 1 },
-              "promote": { "out": 2 },
-              "replay": { "out": 3 }
-            },
-            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
-            "arrows": [["intercept", "promote"], ["promote", "replay"]]
+            "activeActor": "ApplyButton",
+            "messages": [
+              {
+                "from": "RootCapture",
+                "to": "ApplyButton",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "BufferedQueue",
+                "to": "ApplyButton",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "Hydrate remaining reviews and footer islands afterward with zero TBT.",
-            "values": {
-              "intercept": { "out": 4 },
-              "promote": { "out": 5 },
-              "replay": { "out": 6 }
-            },
-            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
-            "arrows": [["promote", "replay"]]
+            "activeActor": "ApplyButton",
+            "messages": [
+              {
+                "from": "RootCapture",
+                "to": "ApplyButton",
+                "label": {
+                  "out": 4
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "RootCapture",
+                "to": "BufferedQueue",
+                "label": {
+                  "out": 5
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say11",
             "caption": "Drain every queued click cleanly until zero unplayed events remain.",
-            "values": {
-              "intercept": { "out": 2 },
-              "promote": { "out": 3 },
-              "replay": { "out": 6 }
-            },
-            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
-            "arrows": [["intercept", "promote"], ["promote", "replay"]]
+            "activeActor": "BufferedQueue",
+            "messages": [
+              {
+                "from": "BufferedQueue",
+                "to": "ApplyButton",
+                "label": {
+                  "var": "summary",
+                  "line": 49
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "BufferedQueue",
+                "to": "User",
+                "label": {
+                  "out": 6
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Selective Hydration Replay: interceptEvent -> promoteIslandPriority -> Replay",
-        "nodes": [
-          { "id": "intercept", "label": "interceptEvent", "tappable": true },
-          { "id": "promote", "label": "promoteIslandPriority", "tappable": true },
-          { "id": "replay", "label": "bufferedEvents", "tappable": true }
+        "template": "sequence",
+        "title": "Selective Hydration Replay: User -> Root Capture -> ApplyButton -> Queue",
+        "actors": [
+          "User",
+          "RootCapture",
+          "ApplyButton",
+          "BufferedQueue"
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Buffer the intercepted click and promote ApplyButton to urgent priority.",
-            "values": {
-              "intercept": "INTERCEPT click on ApplyButton -> promoted to URGENT_SYNC_LANE",
-              "promote": "priority='URGENT_SYNC_LANE' (rank 1)",
-              "replay": "[{ islandId: 'ApplyButton', eventType: 'click' }]"
-            },
-            "tones": { "intercept": "data", "promote": "ok", "replay": "idle" },
-            "arrows": [["intercept", "promote"]]
+            "activeActor": "RootCapture",
+            "messages": [
+              {
+                "from": "User",
+                "to": "RootCapture",
+                "label": "click -> promote URGENT_SYNC_LANE",
+                "tone": "data"
+              },
+              {
+                "from": "RootCapture",
+                "to": "BufferedQueue",
+                "label": "push({ ApplyButton, click })",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Hydrate ApplyButton first and replay its buffered click handler cleanly.",
-            "values": {
-              "intercept": "click captured on unhydrated DOM",
-              "promote": "HYDRATED ApplyButton (URGENT_SYNC_LANE, 14ms, tbt=0ms)",
-              "replay": "REPLAYED \"click\" -> ApplyButton handler executed!"
-            },
-            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
-            "arrows": [["intercept", "promote"], ["promote", "replay"]]
+            "activeActor": "ApplyButton",
+            "messages": [
+              {
+                "from": "RootCapture",
+                "to": "ApplyButton",
+                "label": "HYDRATED ApplyButton (14ms, tbt=0)",
+                "tone": "ok"
+              },
+              {
+                "from": "BufferedQueue",
+                "to": "ApplyButton",
+                "label": "REPLAYED \"click\" -> executed!",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "Hydrate remaining reviews and footer islands afterward with zero TBT.",
-            "values": {
-              "intercept": "HYDRATED CompanyReviews (DEFAULT, 32ms, tbt=0ms)",
-              "promote": "HYDRATED FooterLinks (IDLE, 18ms, tbt=0ms)",
-              "replay": "DONE -> totalTbt=0ms, unplayedEvents=0"
-            },
-            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
-            "arrows": [["promote", "replay"]]
+            "activeActor": "ApplyButton",
+            "messages": [
+              {
+                "from": "RootCapture",
+                "to": "ApplyButton",
+                "label": "CompanyReviews (32ms, tbt=0)",
+                "tone": "ok"
+              },
+              {
+                "from": "RootCapture",
+                "to": "BufferedQueue",
+                "label": "FooterLinks (18ms, tbt=0)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say11",
             "caption": "Drain every queued click cleanly until zero unplayed events remain.",
-            "values": {
-              "intercept": "HYDRATED ApplyButton (14ms, tbt=0ms)",
-              "promote": "REPLAYED \"click\" -> ApplyButton handler executed!",
-              "replay": "DONE -> totalTbt=0ms, unplayedEvents=0"
-            },
-            "tones": { "intercept": "ok", "promote": "ok", "replay": "ok" },
-            "arrows": [["intercept", "promote"], ["promote", "replay"]]
+            "activeActor": "BufferedQueue",
+            "messages": [
+              {
+                "from": "BufferedQueue",
+                "to": "ApplyButton",
+                "label": "totalTbt=0, remainingBuffered=0",
+                "tone": "ok"
+              },
+              {
+                "from": "BufferedQueue",
+                "to": "User",
+                "label": "DONE -> totalTbt=0ms, unplayed=0",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }

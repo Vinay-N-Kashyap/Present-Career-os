@@ -17,9 +17,26 @@ export function FlowTemplate({
   onShapeTap,
   showSpaces,
 }: FlowTemplateProps): React.ReactElement {
+  const litArrows: [string, string][] = [];
+  for (const arrow of step.arrows || []) {
+    if (Array.isArray(arrow) && arrow.length >= 2) {
+      litArrows.push([String(arrow[0]), String(arrow[1])]);
+    } else if (arrow && typeof arrow === 'object' && 'from' in arrow && 'to' in arrow) {
+      litArrows.push([String((arrow as any).from), String((arrow as any).to)]);
+    }
+  }
+  const activeArrow = (step as any).activeArrow;
+  if (Array.isArray(activeArrow) && activeArrow.length >= 2) {
+    litArrows.push([String(activeArrow[0]), String(activeArrow[1])]);
+  }
+
   const isLitArrow = (fromId: string, toId: string): boolean => {
-    return (step.arrows || []).some(([from, to]: [string, string]) => from === fromId && to === toId);
+    return litArrows.some(([from, to]) => from === fromId && to === toId);
   };
+
+  const highlightSet = new Set(
+    Array.isArray((step as any).highlights) ? (step as any).highlights.map(String) : []
+  );
 
   // Check if this is the convergent 2-row layout of 3.6
   const isConvergent =
@@ -61,7 +78,11 @@ export function FlowTemplate({
       highlightedLabel !== null &&
       highlightedLabel.trim().toLowerCase() === node.label.trim().toLowerCase();
 
-    const rawTone: VisualTone = step.tones?.[node.id] || 'idle';
+    const rawTone: VisualTone =
+      step.tones?.[node.id] ||
+      (highlightSet.has(node.id) ? 'data' : undefined) ||
+      (node as any).tone ||
+      'idle';
     const effectiveTone: VisualTone = isHighlighted ? 'data' : rawTone;
     const isTappable = node.tappable !== false;
     const value = step.values?.[node.id] || '';
@@ -208,6 +229,7 @@ export function FlowTemplate({
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeDasharray={lit ? '6 4' : 'none'}
+          className={lit ? 'flow-laser-dash' : undefined}
           style={{
             transition: 'stroke 300ms ease, stroke-width 300ms ease',
             animation: lit ? 'laserDash 0.9s linear infinite' : 'none',
@@ -267,6 +289,22 @@ export function FlowTemplate({
     );
   }
 
+  // Non-adjacent or backward feedback connectors (e.g. loop-back or skip-jump arrows)
+  const nonAdjacentArrows = litArrows
+    .map(([fromId, toId]) => {
+      const fromIdx = nodes.findIndex((n) => n.id === fromId);
+      const toIdx = nodes.findIndex((n) => n.id === toId);
+      return {
+        fromId,
+        toId,
+        fromIdx,
+        toIdx,
+        fromLabel: nodes[fromIdx]?.label || fromId,
+        toLabel: nodes[toIdx]?.label || toId,
+      };
+    })
+    .filter((a) => a.fromIdx !== -1 && a.toIdx !== -1 && a.toIdx !== a.fromIdx + 1);
+
   // Linear flow
   return (
     <div
@@ -274,11 +312,10 @@ export function FlowTemplate({
       data-flow-layout="linear"
       style={{
         display: 'flex',
-        flexDirection: 'row',
-        flexWrap: 'wrap',
+        flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: '8px',
+        gap: '12px',
         width: '100%',
         padding: '16px 8px',
       }}
@@ -288,18 +325,94 @@ export function FlowTemplate({
           from { stroke-dashoffset: 20; }
           to { stroke-dashoffset: 0; }
         }
+        @media (prefers-reduced-motion: reduce) {
+          .flow-laser-dash {
+            animation: none !important;
+          }
+        }
       `}</style>
-      {nodes.map((node, i) => {
-        const nextNode = nodes[i + 1];
-        const lit = nextNode ? isLitArrow(node.id, nextNode.id) : false;
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '8px',
+          width: '100%',
+        }}
+      >
+        {nodes.map((node, i) => {
+          const nextNode = nodes[i + 1];
+          const lit = nextNode ? isLitArrow(node.id, nextNode.id) : false;
 
-        return (
-          <React.Fragment key={node.id}>
-            {renderNodeBox(node)}
-            {nextNode && renderArrow(lit, `arrow-${node.id}-${nextNode.id}`)}
-          </React.Fragment>
-        );
-      })}
+          return (
+            <React.Fragment key={node.id}>
+              {renderNodeBox(node)}
+              {nextNode && renderArrow(lit, `arrow-${node.id}-${nextNode.id}`)}
+            </React.Fragment>
+          );
+        })}
+      </div>
+
+      {nonAdjacentArrows.length > 0 && (
+        <div
+          data-testid="flow-feedback-connectors"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '8px',
+            width: '100%',
+          }}
+        >
+          {nonAdjacentArrows.map((conn, idx) => {
+            const isBackward = conn.toIdx <= conn.fromIdx;
+            return (
+              <div
+                key={`${conn.fromId}-${conn.toId}-${idx}`}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '4px 12px',
+                  borderRadius: '999px',
+                  background: 'color-mix(in srgb, var(--accent) 12%, var(--bg2))',
+                  border: '1px solid color-mix(in srgb, var(--accent) 45%, var(--border))',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  fontFamily: 'var(--font-mono, monospace)',
+                  color: 'var(--t1)',
+                }}
+              >
+                <span>{conn.fromLabel}</span>
+                <svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true">
+                  <path
+                    d={isBackward ? 'M 30 4 C 24 14, 10 14, 4 5' : 'M 4 11 C 10 2, 24 2, 30 10'}
+                    fill="none"
+                    stroke="var(--accent)"
+                    strokeWidth="2"
+                    strokeDasharray="5 3"
+                    strokeLinecap="round"
+                    className="flow-laser-dash"
+                    style={{ animation: 'laserDash 0.9s linear infinite' }}
+                  />
+                  <path
+                    d={isBackward ? 'M 8 3 L 3 5 L 7 9' : 'M 26 7 L 31 10 L 26 13'}
+                    fill="none"
+                    stroke="var(--accent)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>{conn.toLabel}</span>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

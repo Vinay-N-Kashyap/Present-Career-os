@@ -6,11 +6,12 @@ import crypto from 'node:crypto';
 import vm from 'node:vm';
 
 import { REACT_LONG_LESSONS } from '../src/lib/data/reactLongLessons';
-import { REACT_30_DAYS_CONFIGS } from '../src/lib/data/react30DayData';
+import { REACT_30_DAYS_CONFIGS, REACT_30_DAYS_QUESTS } from '../src/lib/data/react30DayData';
+import { gradeNonCodingExam } from '../src/lib/courses/gradeTest';
 import { getLongLesson } from '../src/lib/data/longLessons';
 import { loadDayFile, getVisual, clearDayFileCache } from '../src/lib/visuals/loadVisuals';
 import { isCourseVisualsEnabled } from '../src/lib/visuals/enabledCourses';
-import { checkDayFile } from '../src/lib/visuals/gate';
+import { checkDayFile, COURSE_ALLOWED_TEMPLATES } from '../src/lib/visuals/gate';
 import { visualSpecSchema } from '../src/lib/visuals/schema';
 import { formatLogArgs } from '../src/lib/code/sandbox/logFormat';
 import practiceSolutions from './fixtures/practice_solutions.json';
@@ -111,9 +112,14 @@ test('Block 7 (Days 31–35) React Expansion: On-Disk Visuals and Gate Contracts
 
       const visual = getVisual('react-basics', day, i);
       assert.ok(visual, `getVisual must resolve for Day ${day} Part ${i + 1}`);
-      assert.ok(['component-tree', 'wireframe', 'flow', 'boxes', 'compare', 'states'].includes(visual.template), `Template "${visual.template}" must be allowed`);
+      assert.ok(COURSE_ALLOWED_TEMPLATES['react-basics'].includes(visual.template), `Template "${visual.template}" must be allowed`);
       if (OVERHAULED_BLOCK7_DAYS.has(day)) {
         assert.equal(visual.steps.length, 4, `Day ${day} Part ${i + 1} must have 4 synchronized steps`);
+        visual.steps.forEach((step, sIdx) => {
+          assert.equal(/\d/.test(step.caption), false, `Day ${day} Part ${i + 1} Step ${sIdx} caption must avoid digits: "${step.caption}"`);
+          assert.ok(step.caption.endsWith('.'), `Day ${day} Part ${i + 1} Step ${sIdx} caption must end with period`);
+          assert.ok(step.caption.length <= 75, `Day ${day} Part ${i + 1} Step ${sIdx} caption length ${step.caption.length} > 75`);
+        });
       } else {
         assert.ok(visual.steps.length >= 4, `Day ${day} Part ${i + 1} must have >= 4 synchronized steps`);
       }
@@ -121,14 +127,34 @@ test('Block 7 (Days 31–35) React Expansion: On-Disk Visuals and Gate Contracts
   }
 });
 
-test('Block 7 (Days 31–35) React Expansion: Course Configs, Titles & Exam/Assignment Sandbox Tests', () => {
+test('Block 7 (Days 31–35) React Expansion: Course Configs, Titles & Exam Sandbox Tests', () => {
   const solutions = practiceSolutions as Record<string, string>;
   for (let day = 31; day <= 35; day++) {
     const lesson = REACT_LONG_LESSONS.find((l) => l.day === day)!;
     const config = REACT_30_DAYS_CONFIGS[day - 1];
     assert.ok(config, `Config for Day ${day} must exist in REACT_30_DAYS_CONFIGS`);
     assert.equal(config.title, lesson.title, `Day ${day} title mismatch between config and lesson`);
-    assert.ok(config.syllabus.length >= 3, `Day ${day} syllabus must have >= 3 points`);
+    assert.ok((config.syllabus || []).length >= 3, `Day ${day} syllabus must have >= 3 points`);
+
+    assert.equal(
+      REACT_30_DAYS_QUESTS.some((q) => q.id === `react-basics-assign-day-${day}`),
+      false,
+      `Day ${day} assignment quest must be omitted`
+    );
+    const examQuest = REACT_30_DAYS_QUESTS.find((q) => q.id === `react-basics-exam-day-${day}`);
+    assert.ok(examQuest, `Day ${day} exam quest must exist`);
+    assert.equal(examQuest.category, 'exam', `Day ${day} exam quest must have category 'exam'`);
+
+    if (config.examFormat === 'three-page') {
+      assert.ok(config.nonCodingExam, `Day ${day} three-page exam missing nonCodingExam spec`);
+      const passGrade = gradeNonCodingExam(`react-basics-exam-day-${day}`, {
+        page1Answers: config.nonCodingExam.page1Mcqs.map((q) => q.answerIndex),
+        page2Matches: Object.fromEntries(config.nonCodingExam.page2Match.pairs.map((p) => [p.id, p.right])),
+        page3Blanks: config.nonCodingExam.page3Blanks.blanks.map((b) => b.answer),
+      });
+      assert.ok(passGrade.ok && passGrade.passed, `Day ${day} three-page exam reference submission must pass`);
+      continue;
+    }
 
     function buildRunnable(starter: string, hint: string): string {
       const lastBrace = starter.lastIndexOf('}');
@@ -137,19 +163,13 @@ test('Block 7 (Days 31–35) React Expansion: Course Configs, Titles & Exam/Assi
       return `${cleaned}\n  ${hint}\n}\n`;
     }
 
-    const runExam = `${buildRunnable(config.eStarter, config.eHint)}\n${config.eTest}`;
+    const runExam = `${buildRunnable(config.eStarter!, config.eHint!)}\n${config.eTest!}`;
     vm.runInNewContext(runExam, { console });
-
-    const runAssign = `${buildRunnable(config.aStarter, config.aHint)}\n${config.aTest}`;
-    vm.runInNewContext(runAssign, { console });
 
     if (OVERHAULED_BLOCK7_DAYS.has(day)) {
       const examSol = solutions[`react-basics-exam-day-${day}`];
-      const assignSol = solutions[`react-basics-assign-day-${day}`];
       assert.ok(examSol, `Missing practice_solutions.json for react-basics-exam-day-${day}`);
-      assert.ok(assignSol, `Missing practice_solutions.json for react-basics-assign-day-${day}`);
-      vm.runInNewContext(`${examSol}\n${config.eTest}`, { console });
-      vm.runInNewContext(`${assignSol}\n${config.aTest}`, { console });
+      vm.runInNewContext(`${examSol}\n${config.eTest!}`, { console });
     }
   }
 });

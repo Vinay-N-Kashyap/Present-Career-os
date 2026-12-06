@@ -84,6 +84,8 @@ export const flowStepSpecSchema = stepBaseSpecSchema.extend({
   values: z.record(z.string(), bindingSchema),
   tones: z.record(z.string(), visualToneSchema).optional(),
   arrows: z.array(z.tuple([z.string(), z.string()])).optional(),
+  activeArrow: z.tuple([z.string(), z.string()]).optional(),
+  highlights: z.array(z.string()).optional(),
 });
 
 export const flowSpecSchema = z.object({
@@ -271,6 +273,7 @@ export const sequenceSpecSchema = z.object({
 export const stateNodeSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
+  summary: z.string().optional(),
 });
 
 export const statesStepSpecSchema = stepBaseSpecSchema.extend({
@@ -283,6 +286,8 @@ export const statesStepSpecSchema = stepBaseSpecSchema.extend({
     })
     .optional(),
   tone: visualToneSchema.optional(),
+  summary: z.string().optional(),
+  summaries: z.record(z.string(), z.string()).optional(),
 });
 
 export const statesSpecSchema = z.object({
@@ -379,6 +384,135 @@ export const wireframeSpecSchema = z.object({
   showSpaces: z.boolean().optional(),
 });
 
+// --- Template 18: decision-flow ---
+export const decisionNodeShapeSchema = z.enum(['start', 'end', 'process', 'decision', 'connector']);
+
+export const decisionFlowNodeSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  shape: decisionNodeShapeSchema.optional(),
+  tappable: z.boolean().optional(),
+  tone: visualToneSchema.optional(),
+});
+
+export const decisionFlowEdgeSchema = z.object({
+  from: z.string().min(1),
+  to: z.string().min(1),
+  label: z.string().optional(),
+  isLoop: z.boolean().optional(),
+});
+
+export const decisionFlowStepSpecSchema = stepBaseSpecSchema.extend({
+  activeNodeId: z.string().min(1).optional(),
+  activeEdge: z.tuple([z.string(), z.string()]).optional(),
+  visitedNodeIds: z.array(z.string()).optional(),
+  values: z.record(z.string(), bindingSchema).optional(),
+  tones: z.record(z.string(), visualToneSchema).optional(),
+  branchLabel: z.union([bindingSchema, z.string()]).optional(),
+  tone: visualToneSchema.optional(),
+});
+
+export const decisionFlowSpecSchema = z.object({
+  template: z.literal('decision-flow'),
+  title: z.string().min(1),
+  nodes: z.array(decisionFlowNodeSchema).min(1).max(6),
+  edges: z.array(decisionFlowEdgeSchema),
+  steps: z.array(decisionFlowStepSpecSchema).min(2).max(5),
+  showSpaces: z.boolean().optional(),
+});
+
+// --- Template 19: architecture-map ---
+export const architectureGroupSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  tone: visualToneSchema.optional(),
+  tappable: z.boolean().optional(),
+});
+
+export const architectureNodeSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  groupId: z.string().min(1).optional(),
+  subtitle: z.string().optional(),
+  badge: z.string().optional(),
+  icon: z.string().optional(),
+  tone: visualToneSchema.optional(),
+  tappable: z.boolean().optional(),
+});
+
+export const architectureEdgeSchema = z.object({
+  from: z.string().min(1),
+  to: z.string().min(1),
+  label: z.string().optional(),
+  dashed: z.boolean().optional(),
+});
+
+export const architectureMapStepSpecSchema = stepBaseSpecSchema.extend({
+  activeNodeId: z.string().min(1).optional(),
+  activeGroupId: z.string().min(1).optional(),
+  activeEdge: z.tuple([z.string(), z.string()]).optional(),
+  activeEdges: z.array(z.tuple([z.string(), z.string()])).optional(),
+  values: z.record(z.string(), bindingSchema).optional(),
+  badges: z.record(z.string(), z.union([bindingSchema, z.string()])).optional(),
+  tones: z.record(z.string(), visualToneSchema).optional(),
+  packetLabel: z.union([bindingSchema, z.string()]).optional(),
+  tone: visualToneSchema.optional(),
+});
+
+export const architectureMapSpecSchema = z.object({
+  template: z.literal('architecture-map'),
+  title: z.string().min(1),
+  groups: z.array(architectureGroupSchema).max(6),
+  nodes: z.array(architectureNodeSchema).min(1).max(6),
+  edges: z.array(architectureEdgeSchema),
+  steps: z.array(architectureMapStepSpecSchema).min(2).max(5),
+  showSpaces: z.boolean().optional(),
+});
+
+// --- Template 20: analogy-scene ---
+export const analogySceneTypeSchema = z.enum([
+  'family-tree',
+  'kitchen-queue',
+  'security-gate',
+  'conveyor-belt',
+  'locker-room',
+  'traffic-router',
+]);
+
+export const analogySceneItemSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  role: z.string().optional(),
+  parentId: z.string().optional(),
+  value: z.string().optional(),
+  tone: visualToneSchema.optional(),
+  tappable: z.boolean().optional(),
+});
+
+export const analogySceneStepSpecSchema = stepBaseSpecSchema.extend({
+  activeId: z.string().min(1).optional(),
+  activeIds: z.array(z.string()).optional(),
+  activePath: z.tuple([z.string(), z.string()]).optional(),
+  callout: z.union([bindingSchema, z.string()]).optional(),
+  calloutTargetId: z.string().min(1).optional(),
+  values: z.record(z.string(), bindingSchema).optional(),
+  tones: z.record(z.string(), visualToneSchema).optional(),
+  statusBadge: z.union([bindingSchema, z.string()]).optional(),
+  tone: visualToneSchema.optional(),
+});
+
+export const analogySceneSpecSchema = z.object({
+  template: z.literal('analogy-scene'),
+  title: z.string().min(1),
+  sceneType: analogySceneTypeSchema,
+  nodes: z.array(analogySceneItemSchema).max(6).optional(),
+  actors: z.array(analogySceneItemSchema).max(6).optional(),
+  slots: z.array(analogySceneItemSchema).max(6).optional(),
+  edges: z.array(z.tuple([z.string(), z.string()])).optional(),
+  steps: z.array(analogySceneStepSpecSchema).min(2).max(5),
+  showSpaces: z.boolean().optional(),
+});
+
 // --- None Template ---
 export const noneSpecSchema = z.object({
   template: z.literal('none'),
@@ -401,6 +535,9 @@ export const visualSpecSchema = z.discriminatedUnion('template', [
   componentTreeSpecSchema,
   workflowSpecSchema,
   wireframeSpecSchema,
+  decisionFlowSpecSchema,
+  architectureMapSpecSchema,
+  analogySceneSpecSchema,
   noneSpecSchema,
 ]);
 

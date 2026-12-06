@@ -2,154 +2,221 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 25,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Why Multiple useState Flags Break Down (and How One status Fixes It)",
       "codeHash": "abb151ca62155e328e029b3fcf2c77286dc19c36c316da8786e6956f27055705",
       "spec": {
-        "template": "compare",
-        "title": "Tangled Boolean Flags vs One Explicit status State String",
-        "leftLabel": "3 Independent Booleans",
-        "rightLabel": "One Explicit status + nextStatus()",
-        "steps": [
+        "template": "states",
+        "title": "One Explicit status String + Pure nextStatus() Transitions",
+        "states": [
           {
-            "at": "say3",
-            "caption": "Separate boolean flags can drift into impossible loading and error states.",
-            "left": {
-              "code": "isLoading: true && isError: true",
-              "result": { "text": "impossible" },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "status: 'loading' (only 1 stage)",
-              "result": { "text": "loading" },
-              "tone": "ok",
-              "checks": []
-            }
+            "id": "idle",
+            "label": "idle",
+            "summary": "Ready before FETCH starts"
           },
+          {
+            "id": "loading",
+            "label": "loading",
+            "summary": "Fetching seats; only active stage"
+          },
+          {
+            "id": "success",
+            "label": "success",
+            "summary": "Loaded cleanly; ignores stray REJECT"
+          },
+          {
+            "id": "error",
+            "label": "error",
+            "summary": "Failed request; FETCH retries safely"
+          }
+        ],
+        "steps": [
           {
             "at": "say5",
             "caption": "Replace tangled booleans with one status string holding a single stage.",
-            "left": {
-              "code": "8 combinations for 4 real UI stages",
-              "result": { "text": "booleans" },
-              "tone": "idle",
-              "checks": []
+            "currentState": "loading",
+            "transition": {
+              "from": "idle",
+              "to": "loading",
+              "label": {
+                "out": 1
+              }
             },
-            "right": {
-              "code": "type Status = 'idle'|'loading'|'success'|'error'",
-              "result": { "var": "nextStatus", "line": 1 },
-              "tone": "ok",
-              "checks": []
+            "tone": "data",
+            "summary": "One status variable holds idle, loading, success, or error.",
+            "summaries": {
+              "idle": "Ready before FETCH",
+              "loading": "idle + FETCH -> loading",
+              "success": "Not reached yet",
+              "error": "Cannot overlap loading"
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Move cleanly from loading to success on resolve or error on reject.",
+            "currentState": "success",
+            "transition": {
+              "from": "loading",
+              "to": "success",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "RESOLVE moves loading to success; REJECT moves loading to error.",
+            "summaries": {
+              "idle": "Initial stage passed",
+              "loading": "Dispatched RESOLVE",
+              "success": "loading + RESOLVE -> success",
+              "error": "Only reached on REJECT"
             }
           },
           {
             "at": "say9",
             "caption": "Ignore stray reject events once a request already finished in success.",
-            "left": {
-              "code": "setIsError(true) overwrites finished UI",
-              "result": { "text": "stray" },
-              "tone": "error",
-              "checks": []
+            "currentState": "success",
+            "transition": {
+              "from": "success",
+              "to": "success",
+              "label": {
+                "out": 3
+              }
             },
-            "right": {
-              "code": "nextStatus('success', 'REJECT')",
-              "result": { "out": 3 },
-              "tone": "ok",
-              "checks": []
+            "tone": "ok",
+            "summary": "No rule allows success -> error, so stray REJECT stays ignored.",
+            "summaries": {
+              "idle": "Not active",
+              "loading": "Already completed",
+              "success": "success + REJECT (ignored) -> success",
+              "error": "Blocked from finished state"
             }
           },
           {
             "at": "say11",
-            "caption": "Trace valid fetch and resolve moves plus an ignored stray reject event.",
-            "left": {
-              "code": "nextStatus('idle', 'FETCH')",
-              "result": { "out": 1 },
-              "tone": "data",
-              "checks": []
+            "caption": "Retry from error back to loading cleanly when fetch fires again.",
+            "currentState": "loading",
+            "transition": {
+              "from": "error",
+              "to": "loading",
+              "label": {
+                "out": 4
+              }
             },
-            "right": {
-              "code": "nextStatus('loading', 'RESOLVE')",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
+            "tone": "data",
+            "summary": "Explicit transition rules keep retries predictable and safe.",
+            "summaries": {
+              "idle": "idle + FETCH -> loading",
+              "loading": "error + FETCH -> loading",
+              "success": "loading + RESOLVE -> success",
+              "error": "Retrying via FETCH"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Tangled Boolean Flags vs One Explicit status State String",
-        "leftLabel": "3 Independent Booleans",
-        "rightLabel": "One Explicit status + nextStatus()",
-        "steps": [
+        "template": "states",
+        "title": "One Explicit status String + Pure nextStatus() Transitions",
+        "states": [
           {
-            "at": "say3",
-            "caption": "Separate boolean flags can drift into impossible loading and error states.",
-            "left": {
-              "code": "isLoading: true && isError: true",
-              "result": "Spinner renders right on top of error banner!",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "status: 'loading' (only 1 stage)",
-              "result": "Impossible states cannot exist by design",
-              "tone": "ok",
-              "checks": []
-            }
+            "id": "idle",
+            "label": "idle",
+            "summary": "Ready before FETCH starts"
           },
+          {
+            "id": "loading",
+            "label": "loading",
+            "summary": "Fetching seats; only active stage"
+          },
+          {
+            "id": "success",
+            "label": "success",
+            "summary": "Loaded cleanly; ignores stray REJECT"
+          },
+          {
+            "id": "error",
+            "label": "error",
+            "summary": "Failed request; FETCH retries safely"
+          }
+        ],
+        "steps": [
           {
             "at": "say5",
             "caption": "Replace tangled booleans with one status string holding a single stage.",
-            "left": {
-              "code": "8 combinations for 4 real UI stages",
-              "result": "Forgetting 1 setFalse call corrupts UI",
-              "tone": "idle",
-              "checks": []
+            "currentState": "loading",
+            "transition": {
+              "from": "idle",
+              "to": "loading",
+              "label": "idle + FETCH -> loading"
             },
-            "right": {
-              "code": "type Status = 'idle'|'loading'|'success'|'error'",
-              "result": "Pure nextStatus(current, event) enforces legal moves",
-              "tone": "ok",
-              "checks": []
+            "tone": "data",
+            "summary": "One status variable holds idle, loading, success, or error.",
+            "summaries": {
+              "idle": "Ready before FETCH",
+              "loading": "idle + FETCH -> loading",
+              "success": "Not reached yet",
+              "error": "Cannot overlap loading"
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Move cleanly from loading to success on resolve or error on reject.",
+            "currentState": "success",
+            "transition": {
+              "from": "loading",
+              "to": "success",
+              "label": "loading + RESOLVE -> success"
+            },
+            "tone": "ok",
+            "summary": "RESOLVE moves loading to success; REJECT moves loading to error.",
+            "summaries": {
+              "idle": "Initial stage passed",
+              "loading": "Dispatched RESOLVE",
+              "success": "loading + RESOLVE -> success",
+              "error": "Only reached on REJECT"
             }
           },
           {
             "at": "say9",
             "caption": "Ignore stray reject events once a request already finished in success.",
-            "left": {
-              "code": "setIsError(true) overwrites finished UI",
-              "result": "Late error ruins already-loaded screen",
-              "tone": "error",
-              "checks": []
+            "currentState": "success",
+            "transition": {
+              "from": "success",
+              "to": "success",
+              "label": "success + REJECT (ignored) -> success"
             },
-            "right": {
-              "code": "nextStatus('success', 'REJECT')",
-              "result": "success + REJECT (ignored) -> success",
-              "tone": "ok",
-              "checks": []
+            "tone": "ok",
+            "summary": "No rule allows success -> error, so stray REJECT stays ignored.",
+            "summaries": {
+              "idle": "Not active",
+              "loading": "Already completed",
+              "success": "success + REJECT (ignored) -> success",
+              "error": "Blocked from finished state"
             }
           },
           {
             "at": "say11",
-            "caption": "Trace valid fetch and resolve moves plus an ignored stray reject event.",
-            "left": {
-              "code": "nextStatus('idle', 'FETCH')",
-              "result": "idle + FETCH -> loading",
-              "tone": "data",
-              "checks": []
+            "caption": "Retry from error back to loading cleanly when fetch fires again.",
+            "currentState": "loading",
+            "transition": {
+              "from": "error",
+              "to": "loading",
+              "label": "error + FETCH -> loading"
             },
-            "right": {
-              "code": "nextStatus('loading', 'RESOLVE')",
-              "result": "loading + RESOLVE -> success",
-              "tone": "ok",
-              "checks": []
+            "tone": "data",
+            "summary": "Explicit transition rules keep retries predictable and safe.",
+            "summaries": {
+              "idle": "idle + FETCH -> loading",
+              "loading": "error + FETCH -> loading",
+              "success": "loading + RESOLVE -> success",
+              "error": "Retrying via FETCH"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -157,114 +224,465 @@
       "partTitle": "Meet useReducer: Pure Reducers, Actions & inventoryReducer(stock, action)",
       "codeHash": "7c66d7aca4cc8022216dea852e9a5ba2c680c143c1fec0aad6f07d45b9788e64",
       "spec": {
-        "template": "flow",
-        "title": "useReducer Pipeline: dispatch(action) -> inventoryReducer(stock, action) -> nextStock",
+        "template": "decision-flow",
+        "title": "inventoryReducer(stock, action) Branching & Boundary Guard",
         "nodes": [
-          { "id": "stock", "label": "stock", "tappable": true },
-          { "id": "action", "label": "action", "tappable": true },
-          { "id": "inventoryReducer", "label": "inventoryReducer", "tappable": true }
+          {
+            "id": "d_action",
+            "label": "action.type?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_guard",
+            "label": "stock >= qty?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_subtract",
+            "label": "stock - qty",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_keep",
+            "label": "keep stock",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_restock",
+            "label": "stock + qty",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_default",
+            "label": "default: stock",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_action",
+            "to": "d_guard",
+            "label": "RESERVE"
+          },
+          {
+            "from": "d_action",
+            "to": "n_restock",
+            "label": "RESTOCK"
+          },
+          {
+            "from": "d_action",
+            "to": "n_default",
+            "label": "default"
+          },
+          {
+            "from": "d_guard",
+            "to": "n_subtract",
+            "label": "Yes"
+          },
+          {
+            "from": "d_guard",
+            "to": "n_keep",
+            "label": "No"
+          }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Call useReducer to pair your current stock with a dispatch function.",
-            "values": {
-              "stock": { "text": "100" },
-              "action": { "text": "RESERVE" },
-              "inventoryReducer": { "out": 1 }
+            "at": "say3",
+            "caption": "Button dispatches a reserve action without computing math directly.",
+            "activeNodeId": "n_subtract",
+            "activeEdge": [
+              "d_action",
+              "d_guard"
+            ],
+            "visitedNodeIds": [
+              "d_action",
+              "d_guard",
+              "n_subtract"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "stock": "data", "action": "data", "inventoryReducer": "ok" },
-            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+            "tone": "data",
+            "values": {
+              "d_action": {
+                "text": "RESERVE"
+              },
+              "n_subtract": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "d_action": "data",
+              "d_guard": "data",
+              "n_subtract": "ok",
+              "n_keep": "idle",
+              "n_restock": "idle",
+              "n_default": "idle"
+            }
           },
           {
             "at": "say8",
             "caption": "Use greater or equal so reserving the exact remaining stock reaches zero.",
-            "values": {
-              "stock": { "text": "30" },
-              "action": { "text": "quantity" },
-              "inventoryReducer": { "out": 2 }
+            "activeNodeId": "n_subtract",
+            "activeEdge": [
+              "d_guard",
+              "n_subtract"
+            ],
+            "visitedNodeIds": [
+              "d_action",
+              "d_guard",
+              "n_subtract"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "stock": "ok", "action": "ok", "inventoryReducer": "ok" },
-            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+            "tone": "ok",
+            "values": {
+              "d_guard": {
+                "text": "quantity"
+              },
+              "n_subtract": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "d_action": "ok",
+              "d_guard": "ok",
+              "n_subtract": "ok",
+              "n_keep": "idle",
+              "n_restock": "idle",
+              "n_default": "idle"
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Handle restock actions by adding incoming quantity to current stock.",
+            "activeNodeId": "n_restock",
+            "activeEdge": [
+              "d_action",
+              "n_restock"
+            ],
+            "visitedNodeIds": [
+              "d_action",
+              "n_restock"
+            ],
+            "branchLabel": {
+              "out": 4
+            },
+            "tone": "ok",
+            "values": {
+              "d_action": {
+                "text": "RESTOCK"
+              },
+              "n_restock": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "d_action": "data",
+              "d_guard": "idle",
+              "n_subtract": "idle",
+              "n_keep": "idle",
+              "n_restock": "ok",
+              "n_default": "idle"
+            }
           },
           {
             "at": "say10",
             "caption": "Always return current stock unchanged when receiving an unknown action.",
-            "values": {
-              "stock": { "text": "40" },
-              "action": { "text": "UNKNOWN" },
-              "inventoryReducer": { "out": 5 }
+            "activeNodeId": "n_default",
+            "activeEdge": [
+              "d_action",
+              "n_default"
+            ],
+            "visitedNodeIds": [
+              "d_action",
+              "n_default"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "stock": "data", "action": "error", "inventoryReducer": "ok" },
-            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+            "tone": "error",
+            "values": {
+              "d_action": {
+                "text": "UNKNOWN"
+              },
+              "n_default": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "d_action": "data",
+              "d_guard": "idle",
+              "n_subtract": "idle",
+              "n_keep": "idle",
+              "n_restock": "idle",
+              "n_default": "error"
+            }
           },
           {
             "at": "say13",
-            "caption": "Trace reserve, exact boundary, over-reserve guard, restock, and unknown.",
-            "values": {
-              "stock": { "out": 3 },
-              "action": { "out": 4 },
-              "inventoryReducer": { "out": 5 }
+            "caption": "Block over-reserves cleanly while keeping restock and fallback paths pure.",
+            "activeNodeId": "n_keep",
+            "activeEdge": [
+              "d_guard",
+              "n_keep"
+            ],
+            "visitedNodeIds": [
+              "d_action",
+              "d_guard",
+              "n_keep",
+              "n_restock",
+              "n_default"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "stock": "error", "action": "ok", "inventoryReducer": "ok" },
-            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+            "tone": "data",
+            "values": {
+              "d_guard": {
+                "text": "stock"
+              },
+              "n_keep": {
+                "out": 3
+              },
+              "n_restock": {
+                "out": 4
+              },
+              "n_default": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "d_action": "ok",
+              "d_guard": "data",
+              "n_subtract": "ok",
+              "n_keep": "error",
+              "n_restock": "ok",
+              "n_default": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "useReducer Pipeline: dispatch(action) -> inventoryReducer(stock, action) -> nextStock",
+        "template": "decision-flow",
+        "title": "inventoryReducer(stock, action) Branching & Boundary Guard",
         "nodes": [
-          { "id": "stock", "label": "stock", "tappable": true },
-          { "id": "action", "label": "action", "tappable": true },
-          { "id": "inventoryReducer", "label": "inventoryReducer", "tappable": true }
+          {
+            "id": "d_action",
+            "label": "action.type?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_guard",
+            "label": "stock >= qty?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_subtract",
+            "label": "stock - qty",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_keep",
+            "label": "keep stock",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_restock",
+            "label": "stock + qty",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_default",
+            "label": "default: stock",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_action",
+            "to": "d_guard",
+            "label": "RESERVE"
+          },
+          {
+            "from": "d_action",
+            "to": "n_restock",
+            "label": "RESTOCK"
+          },
+          {
+            "from": "d_action",
+            "to": "n_default",
+            "label": "default"
+          },
+          {
+            "from": "d_guard",
+            "to": "n_subtract",
+            "label": "Yes"
+          },
+          {
+            "from": "d_guard",
+            "to": "n_keep",
+            "label": "No"
+          }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Call useReducer to pair your current stock with a dispatch function.",
+            "at": "say3",
+            "caption": "Button dispatches a reserve action without computing math directly.",
+            "activeNodeId": "n_subtract",
+            "activeEdge": [
+              "d_action",
+              "d_guard"
+            ],
+            "visitedNodeIds": [
+              "d_action",
+              "d_guard",
+              "n_subtract"
+            ],
+            "branchLabel": "reserve 30 of 100 -> 70",
+            "tone": "data",
             "values": {
-              "stock": "Scalar number: 100",
-              "action": "{ type: 'RESERVE', quantity: 30 }",
-              "inventoryReducer": "reserve 30 of 100 -> 70"
+              "d_action": "RESERVE",
+              "n_subtract": "reserve 30 of 100 -> 70"
             },
-            "tones": { "stock": "data", "action": "data", "inventoryReducer": "ok" },
-            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+            "tones": {
+              "d_action": "data",
+              "d_guard": "data",
+              "n_subtract": "ok",
+              "n_keep": "idle",
+              "n_restock": "idle",
+              "n_default": "idle"
+            }
           },
           {
             "at": "say8",
             "caption": "Use greater or equal so reserving the exact remaining stock reaches zero.",
+            "activeNodeId": "n_subtract",
+            "activeEdge": [
+              "d_guard",
+              "n_subtract"
+            ],
+            "visitedNodeIds": [
+              "d_action",
+              "d_guard",
+              "n_subtract"
+            ],
+            "branchLabel": "exact boundary 30 of 30 -> 0",
+            "tone": "ok",
             "values": {
-              "stock": "stock = 30",
-              "action": "quantity = 30 (30 >= 30 is true!)",
-              "inventoryReducer": "exact boundary 30 of 30 -> 0"
+              "d_guard": "quantity",
+              "n_subtract": "exact boundary 30 of 30 -> 0"
             },
-            "tones": { "stock": "ok", "action": "ok", "inventoryReducer": "ok" },
-            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+            "tones": {
+              "d_action": "ok",
+              "d_guard": "ok",
+              "n_subtract": "ok",
+              "n_keep": "idle",
+              "n_restock": "idle",
+              "n_default": "idle"
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Handle restock actions by adding incoming quantity to current stock.",
+            "activeNodeId": "n_restock",
+            "activeEdge": [
+              "d_action",
+              "n_restock"
+            ],
+            "visitedNodeIds": [
+              "d_action",
+              "n_restock"
+            ],
+            "branchLabel": "restock 50 + 25 -> 75",
+            "tone": "ok",
+            "values": {
+              "d_action": "RESTOCK",
+              "n_restock": "restock 50 + 25 -> 75"
+            },
+            "tones": {
+              "d_action": "data",
+              "d_guard": "idle",
+              "n_subtract": "idle",
+              "n_keep": "idle",
+              "n_restock": "ok",
+              "n_default": "idle"
+            }
           },
           {
             "at": "say10",
             "caption": "Always return current stock unchanged when receiving an unknown action.",
+            "activeNodeId": "n_default",
+            "activeEdge": [
+              "d_action",
+              "n_default"
+            ],
+            "visitedNodeIds": [
+              "d_action",
+              "n_default"
+            ],
+            "branchLabel": "unknown action on 40 -> 40",
+            "tone": "error",
             "values": {
-              "stock": "stock = 40",
-              "action": "{ type: 'UNKNOWN', quantity: 5 }",
-              "inventoryReducer": "unknown action on 40 -> 40"
+              "d_action": "UNKNOWN",
+              "n_default": "unknown action on 40 -> 40"
             },
-            "tones": { "stock": "data", "action": "error", "inventoryReducer": "ok" },
-            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+            "tones": {
+              "d_action": "data",
+              "d_guard": "idle",
+              "n_subtract": "idle",
+              "n_keep": "idle",
+              "n_restock": "idle",
+              "n_default": "error"
+            }
           },
           {
             "at": "say13",
-            "caption": "Trace reserve, exact boundary, over-reserve guard, restock, and unknown.",
+            "caption": "Block over-reserves cleanly while keeping restock and fallback paths pure.",
+            "activeNodeId": "n_keep",
+            "activeEdge": [
+              "d_guard",
+              "n_keep"
+            ],
+            "visitedNodeIds": [
+              "d_action",
+              "d_guard",
+              "n_keep",
+              "n_restock",
+              "n_default"
+            ],
+            "branchLabel": "No",
+            "tone": "data",
             "values": {
-              "stock": "over-reserve 50 of 20 -> 20 (blocked!)",
-              "action": "restock 50 + 25 -> 75",
-              "inventoryReducer": "unknown action on 40 -> 40"
+              "d_guard": "stock",
+              "n_keep": "over-reserve 50 of 20 -> 20",
+              "n_restock": "restock 50 + 25 -> 75",
+              "n_default": "unknown action on 40 -> 40"
             },
-            "tones": { "stock": "error", "action": "ok", "inventoryReducer": "ok" },
-            "arrows": [["stock", "inventoryReducer"], ["action", "inventoryReducer"]]
+            "tones": {
+              "d_action": "ok",
+              "d_guard": "data",
+              "n_subtract": "ok",
+              "n_keep": "error",
+              "n_restock": "ok",
+              "n_default": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -272,219 +690,724 @@
       "partTitle": "Object Reducers, Immutability & Building calculateDiscountedTotal()",
       "codeHash": "ef5db27dee286d79b3d7a968e0338987ba9ab820fe0d5e4a4a8502e1920c53de",
       "spec": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Derived Currency Math with calculateDiscountedTotal(items, discountRate)",
-        "boxes": [
-          { "id": "items", "label": "items", "tappable": true },
-          { "id": "discountRate", "label": "discountRate", "tappable": true },
-          { "id": "calculateDiscountedTotal", "label": "calculateDiscountedTotal", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Derived State Selector",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "items",
+            "label": "items",
+            "groupId": "main",
+            "subtitle": "Cart line items",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "discountRate",
+            "label": "discountRate",
+            "groupId": "main",
+            "subtitle": "Promo multiplier",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "calculateDiscountedTotal",
+            "label": "calculateDiscountedTotal",
+            "groupId": "main",
+            "subtitle": "Derived final total",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "items",
+            "to": "discountRate"
+          },
+          {
+            "from": "discountRate",
+            "to": "calculateDiscountedTotal"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Return a fresh spread copy instead of mutating state arrays in place.",
+            "activeNodeId": "items",
+            "activeGroupId": "main",
             "values": {
-              "items": { "var": "bundle", "line": 7 },
-              "discountRate": { "text": "0.20" },
-              "calculateDiscountedTotal": { "out": 1 }
+              "items": {
+                "var": "bundle",
+                "line": 7
+              },
+              "discountRate": {
+                "text": "0.20"
+              },
+              "calculateDiscountedTotal": {
+                "out": 1
+              }
             },
-            "tones": { "items": "data", "discountRate": "data", "calculateDiscountedTotal": "ok" }
+            "tones": {
+              "items": "data",
+              "discountRate": "data",
+              "calculateDiscountedTotal": "ok"
+            }
           },
           {
             "at": "say6",
             "caption": "Keep items and discountRate in state and derive totals cleanly on demand.",
+            "activeNodeId": "items",
+            "activeGroupId": "main",
             "values": {
-              "items": { "var": "subtotal", "line": 2 },
-              "discountRate": { "text": "0.0" },
-              "calculateDiscountedTotal": { "out": 2 }
+              "items": {
+                "var": "subtotal",
+                "line": 2
+              },
+              "discountRate": {
+                "text": "0.0"
+              },
+              "calculateDiscountedTotal": {
+                "out": 2
+              }
             },
-            "tones": { "items": "ok", "discountRate": "data", "calculateDiscountedTotal": "ok" }
+            "tones": {
+              "items": "ok",
+              "discountRate": "data",
+              "calculateDiscountedTotal": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Round currency with toFixed and wrap in Number to return a numeric value.",
+            "activeNodeId": "items",
+            "activeGroupId": "main",
             "values": {
-              "items": { "var": "promo", "line": 8 },
-              "discountRate": { "text": "0.15" },
-              "calculateDiscountedTotal": { "out": 3 }
+              "items": {
+                "var": "promo",
+                "line": 8
+              },
+              "discountRate": {
+                "text": "0.15"
+              },
+              "calculateDiscountedTotal": {
+                "out": 3
+              }
             },
-            "tones": { "items": "data", "discountRate": "ok", "calculateDiscountedTotal": "ok" }
+            "tones": {
+              "items": "data",
+              "discountRate": "ok",
+              "calculateDiscountedTotal": "ok"
+            }
           },
           {
             "at": "say13",
             "caption": "Verify normal discounts, rounded decimal math, and empty cart totals.",
+            "activeNodeId": "items",
+            "activeGroupId": "main",
             "values": {
-              "items": { "out": 1 },
-              "discountRate": { "out": 3 },
-              "calculateDiscountedTotal": { "out": 4 }
+              "items": {
+                "out": 1
+              },
+              "discountRate": {
+                "out": 3
+              },
+              "calculateDiscountedTotal": {
+                "out": 4
+              }
             },
-            "tones": { "items": "ok", "discountRate": "ok", "calculateDiscountedTotal": "ok" }
+            "tones": {
+              "items": "ok",
+              "discountRate": "ok",
+              "calculateDiscountedTotal": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Derived Currency Math with calculateDiscountedTotal(items, discountRate)",
-        "boxes": [
-          { "id": "items", "label": "items", "tappable": true },
-          { "id": "discountRate", "label": "discountRate", "tappable": true },
-          { "id": "calculateDiscountedTotal", "label": "calculateDiscountedTotal", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Derived State Selector",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "items",
+            "label": "items",
+            "groupId": "main",
+            "subtitle": "Cart line items",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "discountRate",
+            "label": "discountRate",
+            "groupId": "main",
+            "subtitle": "Promo multiplier",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "calculateDiscountedTotal",
+            "label": "calculateDiscountedTotal",
+            "groupId": "main",
+            "subtitle": "Derived final total",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "items",
+            "to": "discountRate"
+          },
+          {
+            "from": "discountRate",
+            "to": "calculateDiscountedTotal"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Return a fresh spread copy instead of mutating state arrays in place.",
+            "activeNodeId": "items",
+            "activeGroupId": "main",
             "values": {
-              "items": "[{ price: 100, qty: 2 }, { price: 50, qty: 1 }] (subtotal 250)",
-              "discountRate": "0.20 (20% off)",
+              "items": "[2 items]",
+              "discountRate": "0.20",
               "calculateDiscountedTotal": "20% off 250 -> 200"
             },
-            "tones": { "items": "data", "discountRate": "data", "calculateDiscountedTotal": "ok" }
+            "tones": {
+              "items": "data",
+              "discountRate": "data",
+              "calculateDiscountedTotal": "ok"
+            }
           },
           {
             "at": "say6",
             "caption": "Keep items and discountRate in state and derive totals cleanly on demand.",
+            "activeNodeId": "items",
+            "activeGroupId": "main",
             "values": {
-              "items": "subtotal = items.reduce((acc, i) => acc + i.price * i.qty, 0)",
-              "discountRate": "0.0 (full price)",
+              "items": "250",
+              "discountRate": "0.0",
               "calculateDiscountedTotal": "0% off 250 -> 250"
             },
-            "tones": { "items": "ok", "discountRate": "data", "calculateDiscountedTotal": "ok" }
+            "tones": {
+              "items": "ok",
+              "discountRate": "data",
+              "calculateDiscountedTotal": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Round currency with toFixed and wrap in Number to return a numeric value.",
+            "activeNodeId": "items",
+            "activeGroupId": "main",
             "values": {
-              "items": "[{ sku: 'C', price: 19.99, qty: 3 }] (subtotal 59.97)",
-              "discountRate": "0.15 -> raw 50.9744999...",
-              "calculateDiscountedTotal": "15% off 59.97 -> 50.97 (Number!)"
+              "items": "[{\"sku\":\"C\",\"price\":19.99,\"qty\":3}]",
+              "discountRate": "0.15",
+              "calculateDiscountedTotal": "15% off 59.97 -> 50.97"
             },
-            "tones": { "items": "data", "discountRate": "ok", "calculateDiscountedTotal": "ok" }
+            "tones": {
+              "items": "data",
+              "discountRate": "ok",
+              "calculateDiscountedTotal": "ok"
+            }
           },
           {
             "at": "say13",
             "caption": "Verify normal discounts, rounded decimal math, and empty cart totals.",
+            "activeNodeId": "items",
+            "activeGroupId": "main",
             "values": {
               "items": "20% off 250 -> 200",
               "discountRate": "15% off 59.97 -> 50.97",
               "calculateDiscountedTotal": "empty cart -> 0"
             },
-            "tones": { "items": "ok", "discountRate": "ok", "calculateDiscountedTotal": "ok" }
+            "tones": {
+              "items": "ok",
+              "discountRate": "ok",
+              "calculateDiscountedTotal": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
       "partIndex": 3,
       "partTitle": "Sharing useReducer Across Your App: Split State & Dispatch Contexts",
-      "codeHash": "83680b1c7a94863cea28486b2658574e41fd5e4ab3acaf4ca5eb75e035ab2e64",
+      "codeHash": "cead35902745b843935615f89a9c8b500a0f7357a9bf458efb97038e1ace341e",
       "spec": {
-        "template": "flow",
-        "title": "Split Context Store: CartProvider -> StateContext (Updates) + DispatchContext (Stable)",
+        "template": "architecture-map",
+        "title": "Split Context Store: CartProvider | CartStateContext | CartDispatchContext",
+        "groups": [
+          {
+            "id": "g_provider",
+            "label": "CartProvider",
+            "tone": "ok"
+          },
+          {
+            "id": "g_state",
+            "label": "CartStateContext",
+            "tone": "data"
+          },
+          {
+            "id": "g_dispatch",
+            "label": "CartDispatchContext",
+            "tone": "idle"
+          }
+        ],
         "nodes": [
-          { "id": "CartProvider", "label": "CartProvider", "tappable": true },
-          { "id": "CartStateContext", "label": "CartStateContext", "tappable": true },
-          { "id": "CartDispatchContext", "label": "CartDispatchContext", "tappable": true }
+          {
+            "id": "n_provider",
+            "label": "CartProvider",
+            "groupId": "g_provider",
+            "subtitle": "useReducer Store",
+            "tappable": true
+          },
+          {
+            "id": "n_state_ctx",
+            "label": "CartStateContext",
+            "groupId": "g_state",
+            "subtitle": "Live State Value",
+            "tappable": true
+          },
+          {
+            "id": "n_state_badge",
+            "label": "StateBadge",
+            "groupId": "g_state",
+            "subtitle": "Reads useCartState()",
+            "tappable": false
+          },
+          {
+            "id": "n_dispatch_ctx",
+            "label": "CartDispatchContext",
+            "groupId": "g_dispatch",
+            "subtitle": "Stable Dispatch Ref",
+            "tappable": true
+          },
+          {
+            "id": "n_action_btn",
+            "label": "ActionButton",
+            "groupId": "g_dispatch",
+            "subtitle": "Calls useCartDispatch()",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_provider",
+            "to": "n_state_ctx",
+            "label": "state"
+          },
+          {
+            "from": "n_state_ctx",
+            "to": "n_state_badge",
+            "label": "updates"
+          },
+          {
+            "from": "n_provider",
+            "to": "n_dispatch_ctx",
+            "label": "dispatch"
+          },
+          {
+            "from": "n_dispatch_ctx",
+            "to": "n_action_btn",
+            "label": "stable",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Putting state and dispatch in one Context re-renders buttons needlessly.",
-            "values": {
-              "CartProvider": { "text": "state" },
-              "CartStateContext": { "text": "dispatch" },
-              "CartDispatchContext": { "text": "Object.is" }
+            "activeGroupId": "g_dispatch",
+            "activeNodeId": "n_action_btn",
+            "activeEdges": [
+              [
+                "n_provider",
+                "n_state_ctx"
+              ],
+              [
+                "n_provider",
+                "n_dispatch_ctx"
+              ]
+            ],
+            "packetLabel": {
+              "text": "Object.is"
             },
-            "tones": { "CartProvider": "error", "CartStateContext": "error", "CartDispatchContext": "error" },
-            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+            "tone": "error",
+            "values": {
+              "n_provider": {
+                "text": "state"
+              },
+              "n_state_ctx": {
+                "text": "dispatch"
+              },
+              "n_action_btn": {
+                "text": "Object.is"
+              }
+            },
+            "badges": {
+              "n_provider": {
+                "text": "CartContext"
+              }
+            },
+            "tones": {
+              "n_provider": "error",
+              "n_state_ctx": "error",
+              "n_state_badge": "error",
+              "n_dispatch_ctx": "error",
+              "n_action_btn": "error"
+            }
           },
           {
             "at": "say8",
             "caption": "React guarantees useReducer dispatch keeps the exact same reference.",
-            "values": {
-              "CartProvider": { "var": "savedDispatch", "line": 21 },
-              "CartStateContext": { "out": 2 },
-              "CartDispatchContext": { "out": 1 }
+            "activeGroupId": "g_dispatch",
+            "activeNodeId": "n_dispatch_ctx",
+            "activeEdge": [
+              "n_provider",
+              "n_dispatch_ctx"
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "CartProvider": "ok", "CartStateContext": "data", "CartDispatchContext": "ok" },
-            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+            "tone": "ok",
+            "values": {
+              "n_provider": {
+                "var": "state",
+                "line": 13,
+                "hit": 2
+              },
+              "n_state_ctx": {
+                "out": 2
+              },
+              "n_dispatch_ctx": {
+                "out": 1
+              }
+            },
+            "badges": {
+              "n_dispatch_ctx": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_provider": "ok",
+              "n_state_ctx": "data",
+              "n_state_badge": "data",
+              "n_dispatch_ctx": "ok",
+              "n_action_btn": "ok"
+            }
           },
           {
             "at": "say9",
             "caption": "CartBadge updates while dispatch-only buttons skip wasted re-renders.",
-            "values": {
-              "CartProvider": { "out": 2 },
-              "CartStateContext": { "out": 3 },
-              "CartDispatchContext": { "out": 4 }
+            "activeGroupId": "g_state",
+            "activeNodeId": "n_state_badge",
+            "activeEdge": [
+              "n_state_ctx",
+              "n_state_badge"
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "CartProvider": "ok", "CartStateContext": "data", "CartDispatchContext": "ok" },
-            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+            "tone": "data",
+            "values": {
+              "n_provider": {
+                "out": 2
+              },
+              "n_state_badge": {
+                "var": "stateRenders",
+                "line": 14,
+                "hit": 2
+              },
+              "n_action_btn": {
+                "var": "buttonRenders",
+                "line": 9
+              }
+            },
+            "badges": {
+              "n_state_badge": {
+                "out": 3
+              },
+              "n_action_btn": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_provider": "ok",
+              "n_state_ctx": "data",
+              "n_state_badge": "data",
+              "n_dispatch_ctx": "ok",
+              "n_action_btn": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Confirm identical dispatch identity and zero extra button renders.",
-            "values": {
-              "CartProvider": { "out": 1 },
-              "CartStateContext": { "out": 3 },
-              "CartDispatchContext": { "out": 4 }
+            "activeGroupId": "g_provider",
+            "activeNodeId": "n_provider",
+            "activeEdges": [
+              [
+                "n_provider",
+                "n_state_ctx"
+              ],
+              [
+                "n_state_ctx",
+                "n_state_badge"
+              ]
+            ],
+            "packetLabel": {
+              "out": 4
             },
-            "tones": { "CartProvider": "ok", "CartStateContext": "ok", "CartDispatchContext": "ok" },
-            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+            "tone": "ok",
+            "values": {
+              "n_provider": {
+                "out": 2
+              },
+              "n_state_badge": {
+                "out": 3
+              },
+              "n_dispatch_ctx": {
+                "out": 1
+              },
+              "n_action_btn": {
+                "out": 4
+              }
+            },
+            "badges": {
+              "n_dispatch_ctx": {
+                "out": 1
+              },
+              "n_action_btn": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_provider": "ok",
+              "n_state_ctx": "ok",
+              "n_state_badge": "ok",
+              "n_dispatch_ctx": "ok",
+              "n_action_btn": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Split Context Store: CartProvider -> StateContext (Updates) + DispatchContext (Stable)",
+        "template": "architecture-map",
+        "title": "Split Context Store: CartProvider | CartStateContext | CartDispatchContext",
+        "groups": [
+          {
+            "id": "g_provider",
+            "label": "CartProvider",
+            "tone": "ok"
+          },
+          {
+            "id": "g_state",
+            "label": "CartStateContext",
+            "tone": "data"
+          },
+          {
+            "id": "g_dispatch",
+            "label": "CartDispatchContext",
+            "tone": "idle"
+          }
+        ],
         "nodes": [
-          { "id": "CartProvider", "label": "CartProvider", "tappable": true },
-          { "id": "CartStateContext", "label": "CartStateContext", "tappable": true },
-          { "id": "CartDispatchContext", "label": "CartDispatchContext", "tappable": true }
+          {
+            "id": "n_provider",
+            "label": "CartProvider",
+            "groupId": "g_provider",
+            "subtitle": "useReducer Store",
+            "tappable": true
+          },
+          {
+            "id": "n_state_ctx",
+            "label": "CartStateContext",
+            "groupId": "g_state",
+            "subtitle": "Live State Value",
+            "tappable": true
+          },
+          {
+            "id": "n_state_badge",
+            "label": "StateBadge",
+            "groupId": "g_state",
+            "subtitle": "Reads useCartState()",
+            "tappable": false
+          },
+          {
+            "id": "n_dispatch_ctx",
+            "label": "CartDispatchContext",
+            "groupId": "g_dispatch",
+            "subtitle": "Stable Dispatch Ref",
+            "tappable": true
+          },
+          {
+            "id": "n_action_btn",
+            "label": "ActionButton",
+            "groupId": "g_dispatch",
+            "subtitle": "Calls useCartDispatch()",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_provider",
+            "to": "n_state_ctx",
+            "label": "state"
+          },
+          {
+            "from": "n_state_ctx",
+            "to": "n_state_badge",
+            "label": "updates"
+          },
+          {
+            "from": "n_provider",
+            "to": "n_dispatch_ctx",
+            "label": "dispatch"
+          },
+          {
+            "from": "n_dispatch_ctx",
+            "to": "n_action_btn",
+            "label": "stable",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Putting state and dispatch in one Context re-renders buttons needlessly.",
+            "activeGroupId": "g_dispatch",
+            "activeNodeId": "n_action_btn",
+            "activeEdges": [
+              [
+                "n_provider",
+                "n_state_ctx"
+              ],
+              [
+                "n_provider",
+                "n_dispatch_ctx"
+              ]
+            ],
+            "packetLabel": "Object.is(prev, next) -> false",
+            "tone": "error",
             "values": {
-              "CartProvider": "Single value={{ state, dispatch }} allocates new object",
-              "CartStateContext": "Object.is returns false on every state update",
-              "CartDispatchContext": "Action buttons re-render unnecessarily!"
+              "n_provider": "value={{ state, dispatch }}",
+              "n_state_ctx": "New object every render",
+              "n_action_btn": "Re-renders unnecessarily"
             },
-            "tones": { "CartProvider": "error", "CartStateContext": "error", "CartDispatchContext": "error" },
-            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+            "badges": {
+              "n_provider": "Combined Context"
+            },
+            "tones": {
+              "n_provider": "error",
+              "n_state_ctx": "error",
+              "n_state_badge": "error",
+              "n_dispatch_ctx": "error",
+              "n_action_btn": "error"
+            }
           },
           {
             "at": "say8",
             "caption": "React guarantees useReducer dispatch keeps the exact same reference.",
+            "activeGroupId": "g_dispatch",
+            "activeNodeId": "n_dispatch_ctx",
+            "activeEdge": [
+              "n_provider",
+              "n_dispatch_ctx"
+            ],
+            "packetLabel": "dispatch ref identical: true",
+            "tone": "ok",
             "values": {
-              "CartProvider": "Splits state and dispatch into 2 Providers",
-              "CartStateContext": "state after 2 reserves: 80",
-              "CartDispatchContext": "dispatch ref identical: true"
+              "n_provider": "state=80",
+              "n_state_ctx": "state after 2 reserves: 80",
+              "n_dispatch_ctx": "dispatch ref identical: true"
             },
-            "tones": { "CartProvider": "ok", "CartStateContext": "data", "CartDispatchContext": "ok" },
-            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+            "badges": {
+              "n_dispatch_ctx": "dispatch ref identical: true"
+            },
+            "tones": {
+              "n_provider": "ok",
+              "n_state_ctx": "data",
+              "n_state_badge": "data",
+              "n_dispatch_ctx": "ok",
+              "n_action_btn": "ok"
+            }
           },
           {
             "at": "say9",
             "caption": "CartBadge updates while dispatch-only buttons skip wasted re-renders.",
+            "activeGroupId": "g_state",
+            "activeNodeId": "n_state_badge",
+            "activeEdge": [
+              "n_state_ctx",
+              "n_state_badge"
+            ],
+            "packetLabel": "state badge renders: 2",
+            "tone": "data",
             "values": {
-              "CartProvider": "state after 2 reserves: 80",
-              "CartStateContext": "state badge renders: 2 (stays fresh!)",
-              "CartDispatchContext": "dispatch-only button renders: 0 (stays calm!)"
+              "n_provider": "state after 2 reserves: 80",
+              "n_state_badge": "renders=2",
+              "n_action_btn": "renders=0"
             },
-            "tones": { "CartProvider": "ok", "CartStateContext": "data", "CartDispatchContext": "ok" },
-            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+            "badges": {
+              "n_state_badge": "state badge renders: 2",
+              "n_action_btn": "dispatch-only button renders: 0"
+            },
+            "tones": {
+              "n_provider": "ok",
+              "n_state_ctx": "data",
+              "n_state_badge": "data",
+              "n_dispatch_ctx": "ok",
+              "n_action_btn": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Confirm identical dispatch identity and zero extra button renders.",
+            "activeGroupId": "g_provider",
+            "activeNodeId": "n_provider",
+            "activeEdges": [
+              [
+                "n_provider",
+                "n_state_ctx"
+              ],
+              [
+                "n_state_ctx",
+                "n_state_badge"
+              ]
+            ],
+            "packetLabel": "dispatch-only button renders: 0",
+            "tone": "ok",
             "values": {
-              "CartProvider": "dispatch ref identical: true",
-              "CartStateContext": "state badge renders: 2",
-              "CartDispatchContext": "dispatch-only button renders: 0"
+              "n_provider": "state after 2 reserves: 80",
+              "n_state_badge": "state badge renders: 2",
+              "n_dispatch_ctx": "dispatch ref identical: true",
+              "n_action_btn": "dispatch-only button renders: 0"
             },
-            "tones": { "CartProvider": "ok", "CartStateContext": "ok", "CartDispatchContext": "ok" },
-            "arrows": [["CartProvider", "CartStateContext"], ["CartProvider", "CartDispatchContext"]]
+            "badges": {
+              "n_dispatch_ctx": "dispatch ref identical: true",
+              "n_action_btn": "dispatch-only button renders: 0"
+            },
+            "tones": {
+              "n_provider": "ok",
+              "n_state_ctx": "ok",
+              "n_state_badge": "ok",
+              "n_dispatch_ctx": "ok",
+              "n_action_btn": "ok"
+            }
           }
         ]
       }
@@ -492,106 +1415,250 @@
     {
       "partIndex": 4,
       "partTitle": "Block 5 Capstone: Immutable PinIT Checkout Reducer & Rollback",
-      "codeHash": "cfb8ebd5f344e51287f4a65a6bc839e49ce376c11a8c22f33082fbec30e3240b",
+      "codeHash": "8b69819b5f0129d40c766786a35fa6e761f18cef0512a64d35a25ea1c4e74287",
       "spec": {
-        "template": "boxes",
-        "title": "Immutable Checkout Flow: ADD_ITEM -> CHECKOUT -> CANCEL_CHECKOUT Rollback",
-        "boxes": [
-          { "id": "initialState", "label": "initialState", "tappable": true },
-          { "id": "checkoutReducer", "label": "checkoutReducer", "tappable": true },
-          { "id": "s3", "label": "s3", "tappable": true }
+        "template": "states",
+        "title": "Immutable Checkout Lifecycle: browsing -> checked-out -> rolled-back",
+        "states": [
+          {
+            "id": "browsing",
+            "label": "browsing",
+            "summary": "seats=10 initially; seats=8 total=160 after ADD_ITEM (qty: 2)"
+          },
+          {
+            "id": "checked-out",
+            "label": "checked-out",
+            "summary": "seats=8 total=160 confirmed cleanly"
+          },
+          {
+            "id": "rolled-back",
+            "label": "rolled-back",
+            "summary": "seats=10 total=0 restored on CANCEL_CHECKOUT"
+          }
         ],
         "steps": [
           {
             "at": "say9",
             "caption": "Add items immutably with array spread when workshop seats remain.",
-            "values": {
-              "initialState": { "var": "initialState", "line": 19 },
-              "checkoutReducer": { "out": 1 },
-              "s3": { "text": "" }
+            "currentState": "browsing",
+            "transition": {
+              "from": "browsing",
+              "to": "browsing",
+              "label": {
+                "out": 1
+              }
             },
-            "tones": { "initialState": "data", "checkoutReducer": "ok", "s3": "idle" }
+            "tone": "data",
+            "summary": "ADD_ITEM (qty: 2) reserves 2 seats (10 -> 8) with 20% off (total=160).",
+            "summaries": {
+              "browsing": "after add: seats=8 total=160 status=browsing",
+              "checked-out": "Awaiting CHECKOUT action",
+              "rolled-back": "Inactive unless cancelled"
+            },
+            "values": {
+              "initialState": {
+                "var": "initialState",
+                "line": 19
+              },
+              "s1": {
+                "var": "s1",
+                "line": 20
+              }
+            }
           },
           {
             "at": "say10",
             "caption": "Transition cleanly from browsing into checked-out when order confirms.",
-            "values": {
-              "initialState": { "text": "browsing" },
-              "checkoutReducer": { "out": 2 },
-              "s3": { "text": "" }
+            "currentState": "checked-out",
+            "transition": {
+              "from": "browsing",
+              "to": "checked-out",
+              "label": {
+                "out": 2
+              }
             },
-            "tones": { "initialState": "data", "checkoutReducer": "ok", "s3": "idle" }
+            "tone": "ok",
+            "summary": "CHECKOUT updates status immutably while keeping seats=8 and total=160.",
+            "summaries": {
+              "browsing": "initialState stays seats=10 untouched",
+              "checked-out": "after checkout: seats=8 total=160 status=checked-out",
+              "rolled-back": "Not cancelled"
+            },
+            "values": {
+              "s2": {
+                "var": "s2",
+                "line": 21
+              }
+            }
           },
           {
             "at": "say11",
             "caption": "Roll back cancelled checkouts by restoring seats and clearing items.",
-            "values": {
-              "initialState": { "text": "seats" },
-              "checkoutReducer": { "out": 2 },
-              "s3": { "out": 3 }
+            "currentState": "rolled-back",
+            "transition": {
+              "from": "checked-out",
+              "to": "rolled-back",
+              "label": {
+                "out": 3
+              }
             },
-            "tones": { "initialState": "data", "checkoutReducer": "data", "s3": "ok" }
+            "tone": "ok",
+            "summary": "CANCEL_CHECKOUT sums qty back into seats (8+2 -> 10) and clears items.",
+            "summaries": {
+              "browsing": "Original initialState untouched",
+              "checked-out": "Order cancelled cleanly",
+              "rolled-back": "after cancel: seats=10 total=0 status=rolled-back"
+            },
+            "values": {
+              "s3": {
+                "var": "s3",
+                "line": 22
+              }
+            }
           },
           {
             "at": "say14",
             "caption": "Verify seats, totals, rollback status, and untouched initial state.",
-            "values": {
-              "initialState": { "out": 4 },
-              "checkoutReducer": { "out": 2 },
-              "s3": { "out": 3 }
+            "currentState": "rolled-back",
+            "transition": {
+              "from": "browsing",
+              "to": "rolled-back",
+              "label": {
+                "out": 4
+              }
             },
-            "tones": { "initialState": "ok", "checkoutReducer": "ok", "s3": "ok" }
+            "tone": "ok",
+            "summary": "Every transition stayed 100% immutable: initialState remains untouched.",
+            "summaries": {
+              "browsing": "initial state untouched: true (seats=10)",
+              "checked-out": "seats=8 total=160 verified",
+              "rolled-back": "after cancel: seats=10 total=0 status=rolled-back"
+            },
+            "values": {
+              "initialState": {
+                "var": "initialState",
+                "line": 19
+              },
+              "s1": {
+                "var": "s1",
+                "line": 20
+              },
+              "s2": {
+                "var": "s2",
+                "line": 21
+              },
+              "s3": {
+                "var": "s3",
+                "line": 22
+              }
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Immutable Checkout Flow: ADD_ITEM -> CHECKOUT -> CANCEL_CHECKOUT Rollback",
-        "boxes": [
-          { "id": "initialState", "label": "initialState", "tappable": true },
-          { "id": "checkoutReducer", "label": "checkoutReducer", "tappable": true },
-          { "id": "s3", "label": "s3", "tappable": true }
+        "template": "states",
+        "title": "Immutable Checkout Lifecycle: browsing -> checked-out -> rolled-back",
+        "states": [
+          {
+            "id": "browsing",
+            "label": "browsing",
+            "summary": "seats=10 initially; seats=8 total=160 after ADD_ITEM (qty: 2)"
+          },
+          {
+            "id": "checked-out",
+            "label": "checked-out",
+            "summary": "seats=8 total=160 confirmed cleanly"
+          },
+          {
+            "id": "rolled-back",
+            "label": "rolled-back",
+            "summary": "seats=10 total=0 restored on CANCEL_CHECKOUT"
+          }
         ],
         "steps": [
           {
             "at": "say9",
             "caption": "Add items immutably with array spread when workshop seats remain.",
-            "values": {
-              "initialState": "{ seats: 10, items: [], discountRate: 0.2 }",
-              "checkoutReducer": "after add: seats=9 total=160 status=browsing",
-              "s3": "(waiting for checkout / cancel)"
+            "currentState": "browsing",
+            "transition": {
+              "from": "browsing",
+              "to": "browsing",
+              "label": "after add: seats=8 total=160 status=browsing"
             },
-            "tones": { "initialState": "data", "checkoutReducer": "ok", "s3": "idle" }
+            "tone": "data",
+            "summary": "ADD_ITEM (qty: 2) reserves 2 seats (10 -> 8) with 20% off (total=160).",
+            "summaries": {
+              "browsing": "after add: seats=8 total=160 status=browsing",
+              "checked-out": "Awaiting CHECKOUT action",
+              "rolled-back": "Inactive unless cancelled"
+            },
+            "values": {
+              "initialState": "{ seats: 10, items: [], status: 'browsing' }",
+              "s1": "{ seats: 8, items: [{ sku: 'MOCK-1', qty: 2 }], status: 'browsing' }"
+            }
           },
           {
             "at": "say10",
             "caption": "Transition cleanly from browsing into checked-out when order confirms.",
-            "values": {
-              "initialState": "Original browsing state untouched",
-              "checkoutReducer": "after checkout: seats=9 total=160 status=checked-out",
-              "s3": "(order confirmed)"
+            "currentState": "checked-out",
+            "transition": {
+              "from": "browsing",
+              "to": "checked-out",
+              "label": "after checkout: seats=8 total=160 status=checked-out"
             },
-            "tones": { "initialState": "data", "checkoutReducer": "ok", "s3": "idle" }
+            "tone": "ok",
+            "summary": "CHECKOUT updates status immutably while keeping seats=8 and total=160.",
+            "summaries": {
+              "browsing": "initialState stays seats=10 untouched",
+              "checked-out": "after checkout: seats=8 total=160 status=checked-out",
+              "rolled-back": "Not cancelled"
+            },
+            "values": {
+              "s2": "{ seats: 8, items: [{ sku: 'MOCK-1', qty: 2 }], status: 'checked-out' }"
+            }
           },
           {
             "at": "say11",
             "caption": "Roll back cancelled checkouts by restoring seats and clearing items.",
-            "values": {
-              "initialState": "Seats restored cleanly (+1)",
-              "checkoutReducer": "after checkout: seats=9 total=160 status=checked-out",
-              "s3": "after cancel: seats=10 total=0 status=rolled-back"
+            "currentState": "rolled-back",
+            "transition": {
+              "from": "checked-out",
+              "to": "rolled-back",
+              "label": "after cancel: seats=10 total=0 status=rolled-back"
             },
-            "tones": { "initialState": "data", "checkoutReducer": "data", "s3": "ok" }
+            "tone": "ok",
+            "summary": "CANCEL_CHECKOUT sums qty back into seats (8+2 -> 10) and clears items.",
+            "summaries": {
+              "browsing": "Original initialState untouched",
+              "checked-out": "Order cancelled cleanly",
+              "rolled-back": "after cancel: seats=10 total=0 status=rolled-back"
+            },
+            "values": {
+              "s3": "{ seats: 10, items: [], status: 'rolled-back' }"
+            }
           },
           {
             "at": "say14",
             "caption": "Verify seats, totals, rollback status, and untouched initial state.",
-            "values": {
-              "initialState": "initial state untouched: true",
-              "checkoutReducer": "after checkout: seats=9 total=160 status=checked-out",
-              "s3": "after cancel: seats=10 total=0 status=rolled-back"
+            "currentState": "rolled-back",
+            "transition": {
+              "from": "browsing",
+              "to": "rolled-back",
+              "label": "initial state untouched: true"
             },
-            "tones": { "initialState": "ok", "checkoutReducer": "ok", "s3": "ok" }
+            "tone": "ok",
+            "summary": "Every transition stayed 100% immutable: initialState remains untouched.",
+            "summaries": {
+              "browsing": "initial state untouched: true (seats=10)",
+              "checked-out": "seats=8 total=160 verified",
+              "rolled-back": "after cancel: seats=10 total=0 status=rolled-back"
+            },
+            "values": {
+              "initialState": "{ seats: 10, items: [], status: 'browsing' }",
+              "s1": "{ seats: 8, status: 'browsing' }",
+              "s2": "{ seats: 8, status: 'checked-out' }",
+              "s3": "{ seats: 10, items: [], status: 'rolled-back' }"
+            }
           }
         ]
       }

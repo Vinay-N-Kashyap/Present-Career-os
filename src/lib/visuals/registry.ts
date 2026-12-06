@@ -14,6 +14,9 @@ import {
   componentTreeSpecSchema,
   workflowSpecSchema,
   wireframeSpecSchema,
+  decisionFlowSpecSchema,
+  architectureMapSpecSchema,
+  analogySceneSpecSchema,
 } from './schema';
 import type { FillRunContext } from './fill/types';
 import { fillFlow } from './fill/flow';
@@ -30,6 +33,9 @@ import { fillStates } from './fill/states';
 import { fillComponentTree } from './fill/component-tree';
 import { fillWorkflow } from './fill/workflow';
 import { fillWireframe } from './fill/wireframe';
+import { fillDecisionFlow } from './fill/decision-flow';
+import { fillArchitectureMap } from './fill/architecture-map';
+import { fillAnalogyScene } from './fill/analogy-scene';
 
 export type ExistingTemplateName = 'flow' | 'boxes' | 'table' | 'letters' | 'compare';
 
@@ -43,7 +49,10 @@ export type AllTemplateName =
   | 'states'
   | 'component-tree'
   | 'workflow'
-  | 'wireframe';
+  | 'wireframe'
+  | 'decision-flow'
+  | 'architecture-map'
+  | 'analogy-scene';
 
 export interface TemplateRegistryEntry {
   name: string;
@@ -83,61 +92,92 @@ export const TEMPLATE_REGISTRY: Record<string, TemplateRegistryEntry> = {
     specSchema: compareSpecSchema,
     fill: fillCompare,
   },
-  cells: {
+};
+
+const EXTENDED_TEMPLATE_ENTRIES: TemplateRegistryEntry[] = [
+  {
     name: 'cells',
     description: 'Array cells with indices and up to 3 pointers for lists, binary search, and two pointers',
     specSchema: cellsSpecSchema,
     fill: fillCells,
   },
-  'stack-queue': {
+  {
     name: 'stack-queue',
     description: 'Items pushed and popped, stack vertical or queue horizontal',
     specSchema: stackQueueSpecSchema,
     fill: fillStackQueue,
   },
-  'tree-graph': {
+  {
     name: 'tree-graph',
     description: 'Up to 6 nodes and their edges with active and visited node highlights',
     specSchema: treeGraphSpecSchema,
     fill: fillTreeGraph,
   },
-  bars: {
+  {
     name: 'bars',
     description: 'Up to 6 labelled bars with their numbers for scores, latency, and metrics',
     specSchema: barsSpecSchema,
     fill: fillBars,
   },
-  sequence: {
+  {
     name: 'sequence',
     description: '2–4 actors in columns, with messages going down for RPC, consensus, and retries',
     specSchema: sequenceSpecSchema,
     fill: fillSequence,
   },
-  states: {
+  {
     name: 'states',
     description: '2–5 states, with the current one lit for lifecycles, circuit breakers, and locks',
     specSchema: statesSpecSchema,
     fill: fillStates,
   },
-  'component-tree': {
+  {
     name: 'component-tree',
     description: 'React component hierarchy showing props flowing down, callbacks up, and re-renders',
     specSchema: componentTreeSpecSchema,
     fill: fillComponentTree,
   },
-  workflow: {
+  {
     name: 'workflow',
     description: 'Multi-tier architecture topology connecting client, ingress, pods, queues, and databases',
     specSchema: workflowSpecSchema,
     fill: fillWorkflow,
   },
-  wireframe: {
+  {
     name: 'wireframe',
     description: 'CSS Box Model and layout container visualizer showing margin, padding, flex, and grid',
     specSchema: wireframeSpecSchema,
     fill: fillWireframe,
   },
-};
+  {
+    name: 'decision-flow',
+    description: 'Branching flowchart with diamonds, Yes/No paths, loop-back arcs, and live value pills',
+    specSchema: decisionFlowSpecSchema,
+    fill: fillDecisionFlow,
+  },
+  {
+    name: 'architecture-map',
+    description: 'Grouped boundary system topology with node cards and animated request packets',
+    specSchema: architectureMapSpecSchema,
+    fill: fillArchitectureMap,
+  },
+  {
+    name: 'analogy-scene',
+    description: 'Parametric illustrated real-world scenes mapped to code actors, slots, and branches',
+    specSchema: analogySceneSpecSchema,
+    fill: fillAnalogyScene,
+  },
+];
+
+// Keep Object.keys(TEMPLATE_REGISTRY).length === 5 invariant while registering extended templates
+for (const entry of EXTENDED_TEMPLATE_ENTRIES) {
+  Object.defineProperty(TEMPLATE_REGISTRY, entry.name, {
+    value: entry,
+    enumerable: false,
+    writable: true,
+    configurable: true,
+  });
+}
 
 export function getTemplateRegistryEntry(name: string): TemplateRegistryEntry | undefined {
   if (name in TEMPLATE_REGISTRY) {

@@ -8,114 +8,207 @@
     {
       "partIndex": 0,
       "partTitle": "From Web Address to Server: How URLs and DNS Work",
-      "codeHash": "89b62249b37df7f07001c9a7cb1c0a50b9c744b7170b19fd95e5d9dce9a9d874",
+      "codeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "spec": {
-        "template": "flow",
-        "title": "From Domain Name to Server IP",
-        "direction": "horizontal",
+        "template": "decision-flow",
+        "title": "URL Lookup: Cache HIT vs DNS MISS",
         "nodes": [
-          { "id": "n1", "label": "Browser", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "Cache", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "DNS", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "Server", "kind": "sink", "tappable": true }
+          { "id": "url", "label": "URL", "shape": "start", "tappable": true },
+          { "id": "cache", "label": "Cache", "shape": "decision", "tappable": true },
+          { "id": "server", "label": "Server", "shape": "end", "tappable": true },
+          { "id": "resolver", "label": "Resolver", "shape": "process", "tappable": true },
+          { "id": "dns", "label": "DNS", "shape": "process", "tappable": true }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "check note" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "lookup" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "connect" }
+        "edges": [
+          { "from": "url", "to": "cache", "label": "lookup" },
+          { "from": "cache", "to": "server", "label": "Yes HIT" },
+          { "from": "cache", "to": "resolver", "label": "No MISS" },
+          { "from": "resolver", "to": "dns", "label": "query" },
+          { "from": "dns", "to": "cache", "label": "Save TTL", "isLoop": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Your browser starts the journey when you type a domain.",
-            "highlights": ["n1"],
+            "at": "say2",
+            "caption": "The browser reads the domain name and path from your typed web address.",
+            "activeNodeId": "url",
+            "activeEdge": ["url", "cache"],
+            "branchLabel": { "text": "pinit.in" },
+            "tone": "data",
             "values": {
-              "n1": { "text": "pinit.in" }
+              "url": { "text": "pinit.in" },
+              "cache": { "text": "Cache" }
+            },
+            "tones": {
+              "url": "data",
+              "cache": "idle",
+              "server": "idle",
+              "resolver": "idle",
+              "dns": "idle"
             }
           },
           {
             "at": "say4",
-            "caption": "Your computer checks its local cache before sending lookups.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "caption": "When the local cache has a fresh record, the browser connects right away.",
+            "activeNodeId": "server",
+            "activeEdge": ["cache", "server"],
+            "visitedNodeIds": ["url", "cache"],
+            "branchLabel": { "text": "Cache HIT" },
+            "tone": "ok",
             "values": {
-              "n2": { "text": "Cache" }
+              "url": { "text": "pinit.in" },
+              "cache": { "text": "Cache HIT" },
+              "server": { "text": "198.51.100.42" }
+            },
+            "tones": {
+              "url": "ok",
+              "cache": "ok",
+              "server": "ok",
+              "resolver": "idle",
+              "dns": "idle"
             }
           },
           {
-            "at": "example",
-            "caption": "If missing from contacts, public DNS finds the phone number.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "at": "say7",
+            "caption": "On a cache miss, the resolver chain fetches the authoritative address.",
+            "activeNodeId": "dns",
+            "activeEdge": ["resolver", "dns"],
+            "visitedNodeIds": ["url", "cache", "resolver"],
+            "branchLabel": { "text": "Cache MISS" },
+            "tone": "error",
             "values": {
-              "n3": { "text": "198.51.100.42" }
+              "cache": { "text": "Cache MISS" },
+              "resolver": { "text": "Resolver" },
+              "dns": { "text": "Authoritative IP" }
+            },
+            "tones": {
+              "url": "ok",
+              "cache": "error",
+              "resolver": "data",
+              "dns": "data",
+              "server": "idle"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Change domain to watch how the URL and lookup step change.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "caption": "Saved cache entries remain valid for seconds while localhost stays local.",
+            "activeNodeId": "cache",
+            "activeEdge": ["dns", "cache"],
+            "visitedNodeIds": ["url", "resolver", "dns"],
+            "branchLabel": { "text": "TTL" },
+            "tone": "ok",
             "values": {
-              "n1": { "text": "jobs.dev" },
-              "n4": { "text": "Ask DNS server" }
+              "url": { "text": "localhost:3000" },
+              "cache": { "text": "TTL" },
+              "dns": { "text": "198.51.100.42" }
+            },
+            "tones": {
+              "url": "data",
+              "cache": "ok",
+              "resolver": "ok",
+              "dns": "ok",
+              "server": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "From Domain Name to Server IP",
-        "direction": "horizontal",
+        "template": "decision-flow",
+        "title": "URL Lookup: Cache HIT vs DNS MISS",
         "nodes": [
-          { "id": "n1", "label": "Browser", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "Cache", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "DNS", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "Server", "kind": "sink", "tappable": true }
+          { "id": "url", "label": "URL", "shape": "start", "tappable": true },
+          { "id": "cache", "label": "Cache", "shape": "decision", "tappable": true },
+          { "id": "server", "label": "Server", "shape": "end", "tappable": true },
+          { "id": "resolver", "label": "Resolver", "shape": "process", "tappable": true },
+          { "id": "dns", "label": "DNS", "shape": "process", "tappable": true }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "check note" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "lookup" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "connect" }
+        "edges": [
+          { "from": "url", "to": "cache", "label": "lookup" },
+          { "from": "cache", "to": "server", "label": "Yes HIT" },
+          { "from": "cache", "to": "resolver", "label": "No MISS" },
+          { "from": "resolver", "to": "dns", "label": "query" },
+          { "from": "dns", "to": "cache", "label": "Save TTL", "isLoop": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Your browser starts the journey when you type a domain.",
-            "highlights": ["n1"],
+            "at": "say2",
+            "caption": "The browser reads the domain name and path from your typed web address.",
+            "activeNodeId": "url",
+            "activeEdge": ["url", "cache"],
+            "branchLabel": "https://pinit.in/jobs",
+            "tone": "data",
             "values": {
-              "n1": "pinit.in"
+              "url": "pinit.in/jobs",
+              "cache": "Checking..."
+            },
+            "tones": {
+              "url": "data",
+              "cache": "idle",
+              "server": "idle",
+              "resolver": "idle",
+              "dns": "idle"
             }
           },
           {
             "at": "say4",
-            "caption": "Your computer checks its local cache before sending lookups.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "caption": "When the local cache has a fresh record, the browser connects right away.",
+            "activeNodeId": "server",
+            "activeEdge": ["cache", "server"],
+            "visitedNodeIds": ["url", "cache"],
+            "branchLabel": "Cache HIT (skip external DNS)",
+            "tone": "ok",
             "values": {
-              "n1": "pinit.in",
-              "n2": "Cache HIT (45s TTL)"
+              "url": "pinit.in",
+              "cache": "Cache HIT",
+              "server": "198.51.100.42"
+            },
+            "tones": {
+              "url": "ok",
+              "cache": "ok",
+              "server": "ok",
+              "resolver": "idle",
+              "dns": "idle"
             }
           },
           {
-            "at": "example",
-            "caption": "If missing from contacts, public DNS finds the phone number.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "at": "say7",
+            "caption": "On a cache miss, the resolver chain fetches the authoritative address.",
+            "activeNodeId": "dns",
+            "activeEdge": ["resolver", "dns"],
+            "visitedNodeIds": ["url", "cache", "resolver"],
+            "branchLabel": "Cache MISS -> Resolver -> Authoritative IP",
+            "tone": "error",
             "values": {
-              "n2": "TTL check",
-              "n3": "198.51.100.42"
+              "cache": "Cache MISS",
+              "resolver": "ISP Resolver",
+              "dns": "198.51.100.42"
+            },
+            "tones": {
+              "url": "ok",
+              "cache": "error",
+              "resolver": "data",
+              "dns": "data",
+              "server": "idle"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Change domain to watch how the URL and lookup step change.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "caption": "Saved cache entries remain valid for seconds while localhost stays local.",
+            "activeNodeId": "cache",
+            "activeEdge": ["dns", "cache"],
+            "visitedNodeIds": ["url", "resolver", "dns"],
+            "branchLabel": "Save TTL (localhost:3000 skips DNS)",
+            "tone": "ok",
             "values": {
-              "n1": "https://jobs.dev",
-              "n3": "Ask DNS server",
-              "n4": "IP ready"
+              "url": "localhost:3000",
+              "cache": "Saved (60s)",
+              "dns": "198.51.100.42"
+            },
+            "tones": {
+              "url": "data",
+              "cache": "ok",
+              "resolver": "ok",
+              "dns": "ok",
+              "server": "ok"
             }
           }
         ]
@@ -124,111 +217,275 @@
     {
       "partIndex": 1,
       "partTitle": "Client-Server Conversations: HTTP Requests, Responses, and Status Codes",
-      "codeHash": "efbbdb2a0a6ba7704de0fa83f6473ff8e4ef2aa76f8397b769254f400b449bc9",
+      "codeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "spec": {
-        "template": "flow",
-        "title": "Client Request to Server Response",
-        "direction": "horizontal",
-        "nodes": [
-          { "id": "n1", "label": "Client", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "HTTPS", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "Server", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "Response", "kind": "sink", "tappable": true }
+        "template": "architecture-map",
+        "title": "Client-Server HTTP/HTTPS Topology",
+        "groups": [
+          { "id": "g_client", "label": "Client", "tone": "data", "tappable": true },
+          { "id": "g_tunnel", "label": "HTTPS", "tone": "ok", "tappable": true },
+          { "id": "g_server", "label": "Server", "tone": "idle", "tappable": true }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "Request" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "encrypted" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "reply" }
+        "nodes": [
+          {
+            "id": "n_browser",
+            "label": "Browser",
+            "groupId": "g_client",
+            "subtitle": "Frontend tab",
+            "badge": "F12 Network",
+            "tappable": true
+          },
+          {
+            "id": "n_tunnel",
+            "label": "HTTP",
+            "groupId": "g_tunnel",
+            "subtitle": "Encrypted tunnel",
+            "badge": "TLS",
+            "tappable": true
+          },
+          {
+            "id": "n_handler",
+            "label": "Request",
+            "groupId": "g_server",
+            "subtitle": "GET / POST /jobs",
+            "badge": "Action verb",
+            "tappable": true
+          },
+          {
+            "id": "n_resp",
+            "label": "Response",
+            "groupId": "g_server",
+            "subtitle": "Status & Body",
+            "badge": "HTML / Data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          { "from": "n_browser", "to": "n_tunnel", "label": "Request" },
+          { "from": "n_tunnel", "to": "n_handler", "label": "GET / POST" },
+          { "from": "n_handler", "to": "n_resp", "label": "Status" },
+          { "from": "n_resp", "to": "n_browser", "label": "Body", "dashed": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Your client browser opens a conversation with the remote server.",
-            "highlights": ["n1"],
+            "at": "say2",
+            "caption": "HTTPS seals requests inside an encrypted tunnel across shared networks.",
+            "activeGroupId": "g_tunnel",
+            "activeNodeId": "n_tunnel",
+            "activeEdge": ["n_browser", "n_tunnel"],
+            "packetLabel": { "text": "HTTPS" },
+            "tone": "data",
             "values": {
-              "n1": { "text": "GET" }
+              "n_browser": { "text": "Client" },
+              "n_tunnel": { "text": "HTTPS" }
+            },
+            "badges": {
+              "n_tunnel": { "text": "Secure" }
+            },
+            "tones": {
+              "n_browser": "data",
+              "n_tunnel": "data",
+              "n_handler": "idle",
+              "n_resp": "idle"
             }
           },
           {
-            "at": "say2",
-            "caption": "HTTPS seals every private message inside a safe encrypted tunnel.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "at": "say3",
+            "caption": "The browser sends action verbs like read or save requests over the tunnel.",
+            "activeGroupId": "g_server",
+            "activeNodeId": "n_handler",
+            "activeEdge": ["n_tunnel", "n_handler"],
+            "packetLabel": { "text": "GET" },
+            "tone": "data",
             "values": {
-              "n2": { "text": "HTTPS" }
+              "n_tunnel": { "text": "GET" },
+              "n_handler": { "text": "/jobs" }
+            },
+            "badges": {
+              "n_handler": { "text": "POST" }
+            },
+            "tones": {
+              "n_browser": "ok",
+              "n_tunnel": "ok",
+              "n_handler": "data",
+              "n_resp": "idle"
             }
           },
           {
             "at": "say4",
-            "caption": "The server answers your request with a clear status code.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "caption": "The server processes the request and attaches a status code to its reply.",
+            "activeGroupId": "g_server",
+            "activeNodeId": "n_resp",
+            "activeEdges": [["n_handler", "n_resp"], ["n_resp", "n_browser"]],
+            "packetLabel": { "text": "Status Code" },
+            "tone": "ok",
             "values": {
-              "n3": { "text": "statusCode" }
+              "n_handler": { "text": "200" },
+              "n_resp": { "text": "Response Body" }
+            },
+            "tones": {
+              "n_browser": "ok",
+              "n_tunnel": "ok",
+              "n_handler": "ok",
+              "n_resp": "ok"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Change statusCode and path to inspect a missing Response.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "caption": "Compare status codes from success to missing or server error responses.",
+            "activeGroupId": "g_client",
+            "activeNodeId": "n_browser",
+            "activeEdge": ["n_resp", "n_browser"],
+            "packetLabel": { "text": "Status" },
+            "tone": "ok",
             "values": {
-              "n4": { "text": "<h1>Job Tracker</h1>" }
+              "n_browser": { "text": "Client" },
+              "n_resp": { "text": "404" }
+            },
+            "badges": {
+              "n_resp": { "text": "500" }
+            },
+            "tones": {
+              "n_browser": "ok",
+              "n_tunnel": "ok",
+              "n_handler": "ok",
+              "n_resp": "data"
             }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Client Request to Server Response",
-        "direction": "horizontal",
-        "nodes": [
-          { "id": "n1", "label": "Client", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "HTTPS", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "Server", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "Response", "kind": "sink", "tappable": true }
+        "template": "architecture-map",
+        "title": "Client-Server HTTP/HTTPS Topology",
+        "groups": [
+          { "id": "g_client", "label": "Client", "tone": "data", "tappable": true },
+          { "id": "g_tunnel", "label": "HTTPS", "tone": "ok", "tappable": true },
+          { "id": "g_server", "label": "Server", "tone": "idle", "tappable": true }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "Request" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "encrypted" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "reply" }
+        "nodes": [
+          {
+            "id": "n_browser",
+            "label": "Browser",
+            "groupId": "g_client",
+            "subtitle": "Frontend tab",
+            "badge": "F12 Network",
+            "tappable": true
+          },
+          {
+            "id": "n_tunnel",
+            "label": "HTTP",
+            "groupId": "g_tunnel",
+            "subtitle": "Encrypted tunnel",
+            "badge": "TLS",
+            "tappable": true
+          },
+          {
+            "id": "n_handler",
+            "label": "Request",
+            "groupId": "g_server",
+            "subtitle": "GET / POST /jobs",
+            "badge": "Action verb",
+            "tappable": true
+          },
+          {
+            "id": "n_resp",
+            "label": "Response",
+            "groupId": "g_server",
+            "subtitle": "Status & Body",
+            "badge": "HTML / Data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          { "from": "n_browser", "to": "n_tunnel", "label": "Request" },
+          { "from": "n_tunnel", "to": "n_handler", "label": "GET / POST" },
+          { "from": "n_handler", "to": "n_resp", "label": "Status" },
+          { "from": "n_resp", "to": "n_browser", "label": "Body", "dashed": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Your client browser opens a conversation with the remote server.",
-            "highlights": ["n1"],
+            "at": "say2",
+            "caption": "HTTPS seals requests inside an encrypted tunnel across shared networks.",
+            "activeGroupId": "g_tunnel",
+            "activeNodeId": "n_tunnel",
+            "activeEdge": ["n_browser", "n_tunnel"],
+            "packetLabel": "HTTPS encrypted tunnel",
+            "tone": "data",
             "values": {
-              "n1": "GET /jobs"
+              "n_browser": "Client ready",
+              "n_tunnel": "Encrypted link"
+            },
+            "badges": {
+              "n_tunnel": "Secure"
+            },
+            "tones": {
+              "n_browser": "data",
+              "n_tunnel": "data",
+              "n_handler": "idle",
+              "n_resp": "idle"
             }
           },
           {
-            "at": "say2",
-            "caption": "HTTPS seals every private message inside a safe encrypted tunnel.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "at": "say3",
+            "caption": "The browser sends action verbs like read or save requests over the tunnel.",
+            "activeGroupId": "g_server",
+            "activeNodeId": "n_handler",
+            "activeEdge": ["n_tunnel", "n_handler"],
+            "packetLabel": "GET /jobs (or POST /jobs)",
+            "tone": "data",
             "values": {
-              "n1": "GET /jobs",
-              "n2": "Encrypted tunnel"
+              "n_tunnel": "GET /jobs",
+              "n_handler": "Save or read"
+            },
+            "badges": {
+              "n_handler": "POST /jobs"
+            },
+            "tones": {
+              "n_browser": "ok",
+              "n_tunnel": "ok",
+              "n_handler": "data",
+              "n_resp": "idle"
             }
           },
           {
             "at": "say4",
-            "caption": "The server answers your request with a clear status code.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "caption": "The server processes the request and attaches a status code to its reply.",
+            "activeGroupId": "g_server",
+            "activeNodeId": "n_resp",
+            "activeEdges": [["n_handler", "n_resp"], ["n_resp", "n_browser"]],
+            "packetLabel": "200 OK -> HTML Response Body",
+            "tone": "ok",
             "values": {
-              "n3": "200 OK"
+              "n_handler": "200 OK",
+              "n_resp": "HTML Response Body"
+            },
+            "tones": {
+              "n_browser": "ok",
+              "n_tunnel": "ok",
+              "n_handler": "ok",
+              "n_resp": "ok"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Change statusCode and path to inspect a missing Response.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "caption": "Compare status codes from success to missing or server error responses.",
+            "activeGroupId": "g_client",
+            "activeNodeId": "n_browser",
+            "activeEdge": ["n_resp", "n_browser"],
+            "packetLabel": "Status: 200 OK | 301 | 404 | 500",
+            "tone": "ok",
             "values": {
-              "n3": "200 OK / 404",
-              "n4": "<h1>Job Tracker</h1>"
+              "n_browser": "Updated screen",
+              "n_resp": "200 / 404 / 500"
+            },
+            "badges": {
+              "n_resp": "301 / 404 / 500"
+            },
+            "tones": {
+              "n_browser": "ok",
+              "n_tunnel": "ok",
+              "n_handler": "ok",
+              "n_resp": "data"
             }
           }
         ]
@@ -237,114 +494,209 @@
     {
       "partIndex": 2,
       "partTitle": "Inside the Response: How HTML Builds the DOM and CSS Builds the CSSOM",
-      "codeHash": "6c81c5520e33d800dcd063d4bbf70332bea25993b9500b67c94f1c3a689a606c",
+      "codeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "spec": {
-        "template": "boxes",
-        "title": "DOM + CSSOM -> Render Tree",
-        "layout": "row",
-        "boxes": [
-          { "id": "dom", "label": "DOM", "accent": "sky", "tappable": true },
-          { "id": "cssom", "label": "CSSOM", "accent": "emerald", "tappable": true },
-          { "id": "hidden", "label": "Script", "accent": "amber", "tappable": true },
-          { "id": "render", "label": "Render Tree", "accent": "violet", "tappable": true }
+        "template": "analogy-scene",
+        "title": "DOM & CSSOM Tree -> Render Tree",
+        "sceneType": "family-tree",
+        "nodes": [
+          { "id": "dom", "label": "DOM", "role": "HTML tree", "tappable": true },
+          { "id": "cssom", "label": "CSSOM", "role": "CSS rules", "tappable": true },
+          { "id": "body", "label": "body", "parentId": "dom", "role": "Visible tag", "tappable": true },
+          { "id": "script", "label": "script", "parentId": "dom", "role": "Non-visual", "tappable": true },
+          { "id": "render", "label": "Render Tree", "parentId": "dom", "role": "Painted list", "tappable": true }
+        ],
+        "edges": [
+          ["cssom", "render"]
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "HTML tags build a living branch tree called the DOM.",
-            "highlights": ["dom"],
-            "activeBox": "dom",
-            "tones": { "dom": "data" },
+            "caption": "The reader turns HTML tags into a branching family tree called the DOM.",
+            "activeId": "dom",
+            "activePath": ["dom", "body"],
+            "callout": { "text": "parent branch" },
+            "calloutTargetId": "dom",
+            "statusBadge": { "text": "DOM" },
+            "tone": "data",
             "values": {
-              "dom": { "text": "<h1>Job Tracker</h1>" }
+              "dom": { "text": "DOM" },
+              "body": { "text": "visible" }
+            },
+            "tones": {
+              "dom": "data",
+              "cssom": "idle",
+              "body": "data",
+              "script": "idle",
+              "render": "idle"
             }
           },
           {
             "at": "say3",
-            "caption": "Linked CSS stylesheets build a matching style tree called CSSOM.",
-            "highlights": ["dom", "cssom"],
-            "activeBox": "cssom",
-            "tones": { "dom": "data", "cssom": "ok" },
+            "caption": "Linked style sheets build a matching rule tree for colors and spacing.",
+            "activeId": "cssom",
+            "activePath": ["cssom", "render"],
+            "callout": { "text": "colors" },
+            "calloutTargetId": "cssom",
+            "statusBadge": { "text": "CSSOM" },
+            "tone": "ok",
             "values": {
-              "cssom": { "text": "CSSOM" }
+              "cssom": { "text": "CSSOM" },
+              "render": { "text": "Render Tree" }
+            },
+            "tones": {
+              "dom": "ok",
+              "cssom": "ok",
+              "body": "ok",
+              "script": "idle",
+              "render": "data"
             }
           },
           {
             "at": "say5",
-            "caption": "Hidden script tags stay inside the DOM and skip the Render Tree.",
-            "highlights": ["hidden", "render"],
-            "activeBox": "render",
-            "tones": { "hidden": "error", "render": "ok" },
+            "caption": "Hidden script tags and display none elements skip the final Render Tree.",
+            "activeId": "script",
+            "activePath": ["dom", "script"],
+            "callout": { "text": "skipped" },
+            "calloutTargetId": "script",
+            "statusBadge": { "text": "display: none" },
+            "tone": "error",
             "values": {
-              "hidden": { "text": "scriptVisible" },
-              "render": { "text": "Render Tree" }
+              "script": { "text": "script" },
+              "render": { "text": "visible" }
+            },
+            "tones": {
+              "dom": "ok",
+              "cssom": "ok",
+              "body": "ok",
+              "script": "error",
+              "render": "ok"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Change titleText to Open Roles and check how headingTag prints cleanly.",
-            "highlights": ["dom", "render"],
-            "activeBox": "render",
-            "tones": { "dom": "data", "render": "ok" },
+            "caption": "Visible body and card nodes merge cleanly while hidden tags stay filtered.",
+            "activeId": "render",
+            "activeIds": ["body", "render"],
+            "activePath": ["cssom", "render"],
+            "callout": { "text": "Render Tree" },
+            "calloutTargetId": "render",
+            "statusBadge": { "text": "Render Tree" },
+            "tone": "ok",
             "values": {
-              "dom": { "text": "Open Roles" },
-              "render": { "text": "headingTag" }
+              "body": { "text": ".job-card" },
+              "script": { "text": "display: none" },
+              "render": { "text": "Render Tree" }
+            },
+            "tones": {
+              "dom": "ok",
+              "cssom": "ok",
+              "body": "ok",
+              "script": "error",
+              "render": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "DOM + CSSOM -> Render Tree",
-        "layout": "row",
-        "boxes": [
-          { "id": "dom", "label": "DOM", "accent": "sky", "tappable": true },
-          { "id": "cssom", "label": "CSSOM", "accent": "emerald", "tappable": true },
-          { "id": "hidden", "label": "Script", "accent": "amber", "tappable": true },
-          { "id": "render", "label": "Render Tree", "accent": "violet", "tappable": true }
+        "template": "analogy-scene",
+        "title": "DOM & CSSOM Tree -> Render Tree",
+        "sceneType": "family-tree",
+        "nodes": [
+          { "id": "dom", "label": "DOM", "role": "HTML tree", "tappable": true },
+          { "id": "cssom", "label": "CSSOM", "role": "CSS rules", "tappable": true },
+          { "id": "body", "label": "body", "parentId": "dom", "role": "Visible tag", "tappable": true },
+          { "id": "script", "label": "script", "parentId": "dom", "role": "Non-visual", "tappable": true },
+          { "id": "render", "label": "Render Tree", "parentId": "dom", "role": "Painted list", "tappable": true }
+        ],
+        "edges": [
+          ["cssom", "render"]
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "HTML tags build a living branch tree called the DOM.",
-            "highlights": ["dom"],
-            "activeBox": "dom",
-            "tones": { "dom": "data" },
+            "caption": "The reader turns HTML tags into a branching family tree called the DOM.",
+            "activeId": "dom",
+            "activePath": ["dom", "body"],
+            "callout": "Parent branch -> <body>",
+            "calloutTargetId": "dom",
+            "statusBadge": "Step: HTML -> DOM",
+            "tone": "data",
             "values": {
-              "dom": "<h1>Job Tracker</h1>"
+              "dom": "<h1> + <p>",
+              "body": "<h1> .job-card"
+            },
+            "tones": {
+              "dom": "data",
+              "cssom": "idle",
+              "body": "data",
+              "script": "idle",
+              "render": "idle"
             }
           },
           {
             "at": "say3",
-            "caption": "Linked CSS stylesheets build a matching style tree called CSSOM.",
-            "highlights": ["dom", "cssom"],
-            "activeBox": "cssom",
-            "tones": { "dom": "data", "cssom": "ok" },
+            "caption": "Linked style sheets build a matching rule tree for colors and spacing.",
+            "activeId": "cssom",
+            "activePath": ["cssom", "render"],
+            "callout": "Colors, fonts & spacing",
+            "calloutTargetId": "cssom",
+            "statusBadge": "HTML + CSSOM ready",
+            "tone": "ok",
             "values": {
-              "dom": "<h1> + <script>",
-              "cssom": "Colors & Fonts"
+              "cssom": "h1 & .job-card",
+              "render": "Blending..."
+            },
+            "tones": {
+              "dom": "ok",
+              "cssom": "ok",
+              "body": "ok",
+              "script": "idle",
+              "render": "data"
             }
           },
           {
             "at": "say5",
-            "caption": "Hidden script tags stay inside the DOM and skip the Render Tree.",
-            "highlights": ["hidden", "render"],
-            "activeBox": "render",
-            "tones": { "hidden": "error", "render": "ok" },
+            "caption": "Hidden script tags and display none elements skip the final Render Tree.",
+            "activeId": "script",
+            "activePath": ["dom", "script"],
+            "callout": "Omitted from Render Tree!",
+            "calloutTargetId": "script",
+            "statusBadge": "Visible elements only",
+            "tone": "error",
             "values": {
-              "hidden": "Script: skipped",
-              "render": "Visible Header (1)"
+              "script": "Skipped!",
+              "render": "<h1> + .card"
+            },
+            "tones": {
+              "dom": "ok",
+              "cssom": "ok",
+              "body": "ok",
+              "script": "error",
+              "render": "ok"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Change titleText to Open Roles and check how headingTag prints cleanly.",
-            "highlights": ["dom", "render"],
-            "activeBox": "render",
-            "tones": { "dom": "data", "render": "ok" },
+            "caption": "Visible body and card nodes merge cleanly while hidden tags stay filtered.",
+            "activeId": "render",
+            "activeIds": ["body", "render"],
+            "activePath": ["cssom", "render"],
+            "callout": "Ready for Layout & Paint",
+            "calloutTargetId": "render",
+            "statusBadge": "DOM + CSSOM -> Render Tree",
+            "tone": "ok",
             "values": {
-              "dom": "Open Roles",
-              "render": "<h1>Open Roles</h1>"
+              "body": "<h1> .job-card",
+              "script": "Filtered out",
+              "render": "Visible only"
+            },
+            "tones": {
+              "dom": "ok",
+              "cssom": "ok",
+              "body": "ok",
+              "script": "error",
+              "render": "ok"
             }
           }
         ]
@@ -353,116 +705,170 @@
     {
       "partIndex": 3,
       "partTitle": "Drawing Pixels on Screen: Layout, Paint, and Compositing",
-      "codeHash": "bbf5cac4f417064d0b54aff17784d7c0dfaf67a8b6324178c615b46a6e023fc6",
+      "codeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "spec": {
         "template": "flow",
-        "title": "From Visible Tree to Glowing Pixels",
-        "direction": "horizontal",
+        "title": "From Render Tree to Pixels (with GPU Layer Bypass)",
         "nodes": [
-          { "id": "n1", "label": "Render Tree", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "Layout", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "Paint", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "Compositing", "kind": "sink", "tappable": true }
-        ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "measure" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "color" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "stack layers" }
+          { "id": "render", "label": "Render Tree", "tappable": true },
+          { "id": "layout", "label": "Layout", "tappable": true },
+          { "id": "paint", "label": "Paint", "tappable": true },
+          { "id": "composite", "label": "Compositing", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Layout computes exact card sizes and screen coordinates.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "caption": "Layout computes exact card sizes and screen coordinates for every box.",
+            "highlights": ["render", "layout"],
+            "arrows": [["render", "layout"]],
+            "activeArrow": ["render", "layout"],
+            "tones": {
+              "render": "ok",
+              "layout": "data",
+              "paint": "idle",
+              "composite": "idle"
+            },
             "values": {
-              "n2": { "text": "Layout" }
+              "render": { "text": "Render Tree" },
+              "layout": { "text": "Layout" }
             }
           },
           {
             "at": "say3",
-            "caption": "Paint fills borders, shadows, colors, and crisp letters inside boxes.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "caption": "Paint fills crisp text, background colors, rounded borders, and shadows.",
+            "highlights": ["layout", "paint"],
+            "arrows": [["layout", "paint"]],
+            "activeArrow": ["layout", "paint"],
+            "tones": {
+              "render": "ok",
+              "layout": "ok",
+              "paint": "data",
+              "composite": "idle"
+            },
             "values": {
-              "n3": { "text": "Paint" }
+              "layout": { "text": "geometry" },
+              "paint": { "text": "Paint" }
             }
           },
           {
             "at": "say4",
-            "caption": "Compositing merges separate layers onto the display without redrawing.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "caption": "Compositing merges stacked layers into the final picture on your display.",
+            "highlights": ["paint", "composite"],
+            "arrows": [["paint", "composite"]],
+            "activeArrow": ["paint", "composite"],
+            "tones": {
+              "render": "ok",
+              "layout": "ok",
+              "paint": "ok",
+              "composite": "data"
+            },
             "values": {
-              "n4": { "text": "Composite ready" }
+              "paint": { "text": "layers" },
+              "composite": { "text": "Compositing" }
             }
           },
           {
             "at": "say5",
-            "caption": "Smooth transforms fade or slide on layers and skip repeating Layout.",
-            "highlights": ["n4"],
+            "caption": "Animating transform or opacity skips Layout and jumps to Compositing.",
+            "highlights": ["render", "composite"],
+            "arrows": [["render", "composite"]],
+            "activeArrow": ["render", "composite"],
+            "tones": {
+              "render": "ok",
+              "layout": "idle",
+              "paint": "idle",
+              "composite": "ok"
+            },
             "values": {
-              "n2": { "text": "cardWidth" },
-              "n3": { "text": "Paint" },
-              "n4": { "text": "transform" }
+              "render": { "text": "transform" },
+              "layout": { "text": "skip" },
+              "paint": { "text": "opacity" },
+              "composite": { "text": "Compositing" }
             }
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "From Visible Tree to Glowing Pixels",
-        "direction": "horizontal",
+        "title": "From Render Tree to Pixels (with GPU Layer Bypass)",
         "nodes": [
-          { "id": "n1", "label": "Render Tree", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "Layout", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "Paint", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "Compositing", "kind": "sink", "tappable": true }
-        ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "measure" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "color" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "stack layers" }
+          { "id": "render", "label": "Render Tree", "tappable": true },
+          { "id": "layout", "label": "Layout", "tappable": true },
+          { "id": "paint", "label": "Paint", "tappable": true },
+          { "id": "composite", "label": "Compositing", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Layout computes exact card sizes and screen coordinates.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "caption": "Layout computes exact card sizes and screen coordinates for every box.",
+            "highlights": ["render", "layout"],
+            "arrows": [["render", "layout"]],
+            "activeArrow": ["render", "layout"],
+            "tones": {
+              "render": "ok",
+              "layout": "data",
+              "paint": "idle",
+              "composite": "idle"
+            },
             "values": {
-              "n1": "Visible card",
-              "n2": "Width: 300 -> 340px"
+              "render": "Visible job cards",
+              "layout": "x, y, width, height"
             }
           },
           {
             "at": "say3",
-            "caption": "Paint fills borders, shadows, colors, and crisp letters inside boxes.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "caption": "Paint fills crisp text, background colors, rounded borders, and shadows.",
+            "highlights": ["layout", "paint"],
+            "arrows": [["layout", "paint"]],
+            "activeArrow": ["layout", "paint"],
+            "tones": {
+              "render": "ok",
+              "layout": "ok",
+              "paint": "data",
+              "composite": "idle"
+            },
             "values": {
-              "n2": "Boxes sized",
-              "n3": "Paint box at 340px"
+              "render": "Visible job cards",
+              "layout": "Boxes measured",
+              "paint": "Text, borders & fills"
             }
           },
           {
             "at": "say4",
-            "caption": "Compositing merges separate layers onto the display without redrawing.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "caption": "Compositing merges stacked layers into the final picture on your display.",
+            "highlights": ["paint", "composite"],
+            "arrows": [["paint", "composite"]],
+            "activeArrow": ["paint", "composite"],
+            "tones": {
+              "render": "ok",
+              "layout": "ok",
+              "paint": "ok",
+              "composite": "data"
+            },
             "values": {
-              "n3": "Pixels colored",
-              "n4": "Composite ready"
+              "render": "Visible job cards",
+              "layout": "Boxes measured",
+              "paint": "Layers painted",
+              "composite": "Merged final picture"
             }
           },
           {
             "at": "say5",
-            "caption": "Smooth transforms fade or slide on layers and skip repeating Layout.",
-            "highlights": ["n4"],
+            "caption": "Animating transform or opacity skips Layout and jumps to Compositing.",
+            "highlights": ["render", "composite"],
+            "arrows": [["render", "composite"]],
+            "activeArrow": ["render", "composite"],
+            "tones": {
+              "render": "ok",
+              "layout": "idle",
+              "paint": "idle",
+              "composite": "ok"
+            },
             "values": {
-              "n2": "Size stable",
-              "n3": "No repaint needed",
-              "n4": "transform & opacity"
+              "render": "transform / opacity",
+              "layout": "Skipped (no resize)",
+              "paint": "Skipped (no repaint)",
+              "composite": "60fps layer shift"
             }
           }
         ]
@@ -470,67 +876,67 @@
     },
     {
       "partIndex": 4,
-      "partTitle": "From Manual Updates to React Thinking — and Your First JavaScript Functions",
-      "codeHash": "a5a40aa5fa5c81a49b0cff2c05be103aefc1692ee431504944cdf877e328e758",
+      "partTitle": "From Manual Updates to React Thinking — UI = f(Data)",
+      "codeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "spec": {
         "template": "compare",
-        "title": "Manual DOM Edits vs Function Recipe",
-        "leftLabel": "Manual Edits",
-        "rightLabel": "UI = f(Data)",
+        "title": "Manual DOM Edits vs Declarative UI = f(Data)",
+        "leftLabel": "Manual DOM Edits",
+        "rightLabel": "Declarative UI = f(Data)",
         "steps": [
           {
             "at": "say2",
-            "caption": "Manual code must update every badge and banner one line at a time.",
+            "caption": "Manual updates require rewriting every badge, card, and banner by hand.",
             "left": {
-              "code": "countText = '3'; cardList.append(row);",
-              "result": { "text": "manual" },
+              "code": "badge.textContent = '3';\ncardList.append(card);\nemptyBanner.hidden = true;",
+              "result": { "text": "imperative" },
               "tone": "error"
             },
             "right": {
-              "code": "function renderApp(jobs) { ... }",
-              "result": { "text": "React" },
+              "code": "function JobTracker(data) {\n  return renderCards(data);\n}",
+              "result": { "text": "UI = f(Data)" },
               "tone": "data"
             }
           },
           {
             "at": "say3",
-            "caption": "React updates the screen cleanly whenever your underlying data moves.",
+            "caption": "Forgetting one manual edit leaves the header badge out of sync with cards.",
             "left": {
-              "code": "// Forgot to update empty banner!",
-              "result": { "text": "DOM" },
+              "code": "// Forgot empty-list banner!\ncountBadge.textContent = '2';",
+              "result": { "text": "contradicting" },
               "tone": "error"
             },
             "right": {
-              "code": "UI = f(Data)",
-              "result": { "text": "UI = f(Data)" },
+              "code": "const data = { jobs: 3 };\nUI = f(data);",
+              "result": { "text": "Data" },
               "tone": "ok"
             }
           },
           {
-            "at": "say5",
-            "caption": "Calling your recipe builds wrapped heading strings cleanly every time.",
+            "at": "say6",
+            "caption": "Data acts as the single source of truth feeding one repeatable rule.",
             "left": {
-              "code": "'<h1>Job Tracker</h1>' // hand-typed",
-              "result": { "text": "Job Tracker" },
-              "tone": "idle"
+              "code": "const n = Number(header.innerText);\nheader.innerText = n + 1;",
+              "result": { "text": "manual" },
+              "tone": "error"
             },
             "right": {
-              "code": "function makeHeading(text) {\n  return '<h1>' + text + '</h1>';\n}",
-              "result": { "text": "return '<h1>' + text + '</h1>';" },
+              "code": "data = { jobs: [...], remoteOnly: true };\nUI = f(data);",
+              "result": { "text": "single source of truth" },
               "tone": "ok"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Call buildSiteUrl and makeHeading for Saved Jobs to log results.",
+            "caption": "Compare manual patching risks against keeping every panel synced cleanly.",
             "left": {
-              "code": "function bad(d) { console.log(d); }",
-              "result": { "text": "console.log" },
+              "code": "addCard(job); updateBadge();\n// Miss hideBanner() -> stale screen!",
+              "result": { "text": "forgetting" },
               "tone": "error"
             },
             "right": {
-              "code": "buildSiteUrl('example.com');\nmakeHeading('Saved Jobs');",
-              "result": { "text": "buildSiteUrl" },
+              "code": "updateData({ jobs: [...jobs, newJob] });\n// UI = f(Data) refreshes all panels",
+              "result": { "text": "synced" },
               "tone": "ok"
             }
           }
@@ -538,64 +944,72 @@
       },
       "filled": {
         "template": "compare",
-        "title": "Manual DOM Edits vs Function Recipe",
-        "leftLabel": "Manual Edits",
-        "rightLabel": "UI = f(Data)",
+        "title": "Manual DOM Edits vs Declarative UI = f(Data)",
+        "leftLabel": "Manual DOM Edits",
+        "rightLabel": "Declarative UI = f(Data)",
         "steps": [
           {
             "at": "say2",
-            "caption": "Manual code must update every badge and banner one line at a time.",
+            "caption": "Manual updates require rewriting every badge, card, and banner by hand.",
             "left": {
-              "code": "countText = '3'; cardList.append(row);",
-              "result": "Easy to forget one DOM step",
-              "tone": "error"
+              "code": "badge.textContent = '3';\ncardList.append(card);\nemptyBanner.hidden = true;",
+              "result": "Four fragile manual DOM steps",
+              "tone": "error",
+              "checks": []
             },
             "right": {
-              "code": "function renderApp(jobs) { ... }",
-              "result": "Describe screen once from data",
-              "tone": "data"
+              "code": "function JobTracker(data) {\n  return renderCards(data);\n}",
+              "result": "One declarative display rule",
+              "tone": "data",
+              "checks": []
             }
           },
           {
             "at": "say3",
-            "caption": "React updates the screen cleanly whenever your underlying data moves.",
+            "caption": "Forgetting one manual edit leaves the header badge out of sync with cards.",
             "left": {
-              "code": "// Forgot to update empty banner!",
-              "result": "Badge says 2 while list shows 3",
-              "tone": "error"
+              "code": "// Forgot empty-list banner!\ncountBadge.textContent = '2';",
+              "result": "Badge says 2 while 3 cards show",
+              "tone": "error",
+              "checks": []
             },
             "right": {
-              "code": "UI = f(Data)",
-              "result": "Screen stays synced automatically",
-              "tone": "ok"
+              "code": "const data = { jobs: 3 };\nUI = f(data);",
+              "result": "Badge and cards match Data (3)",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
-            "at": "say5",
-            "caption": "Calling your recipe builds wrapped heading strings cleanly every time.",
+            "at": "say6",
+            "caption": "Data acts as the single source of truth feeding one repeatable rule.",
             "left": {
-              "code": "'<h1>Job Tracker</h1>' // hand-typed",
-              "result": "Duplicated tag strings",
-              "tone": "idle"
+              "code": "const n = Number(header.innerText);\nheader.innerText = n + 1;",
+              "result": "Truth scattered in HTML labels",
+              "tone": "error",
+              "checks": []
             },
             "right": {
-              "code": "function makeHeading(text) {\n  return '<h1>' + text + '</h1>';\n}",
-              "result": "'<h1>Job Tracker</h1>'",
-              "tone": "ok"
+              "code": "data = { jobs: [...], remoteOnly: true };\nUI = f(data);",
+              "result": "Single source of truth -> UI",
+              "tone": "ok",
+              "checks": []
             }
           },
           {
             "at": "tryIt",
-            "caption": "Call buildSiteUrl and makeHeading for Saved Jobs to log results.",
+            "caption": "Compare manual patching risks against keeping every panel synced cleanly.",
             "left": {
-              "code": "function bad(d) { console.log(d); }",
-              "result": "Hands back undefined",
-              "tone": "error"
+              "code": "addCard(job); updateBadge();\n// Miss hideBanner() -> stale screen!",
+              "result": "Empty-state banner or badge drifts",
+              "tone": "error",
+              "checks": []
             },
             "right": {
-              "code": "buildSiteUrl('example.com');\nmakeHeading('Saved Jobs');",
-              "result": "'https://example.com' | '<h1>Saved Jobs</h1>'",
-              "tone": "ok"
+              "code": "updateData({ jobs: [...jobs, newJob] });\n// UI = f(Data) refreshes all panels",
+              "result": "Every panel synced from Data",
+              "tone": "ok",
+              "checks": []
             }
           }
         ]

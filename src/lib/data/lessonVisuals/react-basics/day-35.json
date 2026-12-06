@@ -1,111 +1,451 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 35,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T12:55:00.000Z",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "PinIT HyperGrid Architecture: Urgent Search Input vs Deferred 10,000-Row Queue",
       "codeHash": "273d18fb38d61dc89f7a4a5ea50f2c28fe46b34ceb0545ac53215d530c64cb63",
       "spec": {
-        "template": "boxes",
-        "title": "PinIT HyperGrid Lanes: Urgent Keystroke vs Deferred Filter Queue",
-        "boxes": [
-          { "id": "urgentQuery", "label": "urgentQuery", "tappable": true },
-          { "id": "deferredQuery", "label": "deferredQuery", "tappable": true },
-          { "id": "isPending", "label": "isPending", "tappable": true }
+        "template": "architecture-map",
+        "title": "PinIT HyperGrid Architecture: Urgent Input -> Deferred Queue -> Virtual Window",
+        "groups": [
+          {
+            "id": "urgent",
+            "label": "Urgent Input",
+            "tone": "ok"
+          },
+          {
+            "id": "deferred",
+            "label": "Deferred Queue",
+            "tone": "data"
+          },
+          {
+            "id": "virtual",
+            "label": "Virtual Window",
+            "tone": "idle"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "input",
+            "label": "urgentQuery",
+            "groupId": "urgent",
+            "subtitle": "Controlled <input>",
+            "badge": "1-2ms",
+            "tappable": true
+          },
+          {
+            "id": "pending",
+            "label": "isPending",
+            "groupId": "urgent",
+            "subtitle": "Transition flag",
+            "badge": "boolean",
+            "tappable": true
+          },
+          {
+            "id": "queue",
+            "label": "queuedQuery",
+            "groupId": "deferred",
+            "subtitle": "Latest target",
+            "badge": "coalesced",
+            "tappable": true
+          },
+          {
+            "id": "filter",
+            "label": "deferredQuery",
+            "groupId": "deferred",
+            "subtitle": "10k sector filter",
+            "badge": "2500 rows",
+            "tappable": true
+          },
+          {
+            "id": "viewport",
+            "label": "Viewport",
+            "groupId": "virtual",
+            "subtitle": "Visible DOM slice",
+            "badge": "~10 rows",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "input",
+            "to": "pending",
+            "label": "echo"
+          },
+          {
+            "from": "input",
+            "to": "queue",
+            "label": "enqueue",
+            "dashed": true
+          },
+          {
+            "from": "queue",
+            "to": "filter",
+            "label": "flush"
+          },
+          {
+            "from": "filter",
+            "to": "viewport",
+            "label": "slice"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Capture urgent keystrokes immediately so the controlled input stays responsive.",
-            "values": {
-              "urgentQuery": { "text": "Fin" },
-              "deferredQuery": { "text": "" },
-              "isPending": { "out": 1 }
+            "caption": "Capture raw keystrokes in urgentQuery so the input echoes immediately.",
+            "activeGroupId": "urgent",
+            "activeNodeId": "input",
+            "activeEdge": [
+              "input",
+              "pending"
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "urgentQuery": "ok", "deferredQuery": "idle", "isPending": "data" }
+            "tone": "ok",
+            "values": {
+              "input": {
+                "var": "urgentQuery",
+                "line": 15,
+                "hit": 1
+              },
+              "pending": {
+                "var": "isPending",
+                "line": 17,
+                "hit": 1
+              },
+              "queue": {
+                "var": "queuedQuery",
+                "line": 16,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "input": "ok",
+              "pending": "data",
+              "queue": "data",
+              "filter": "idle",
+              "viewport": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Queue heavy filtering in a deferred lane instead of blocking keystrokes.",
-            "values": {
-              "urgentQuery": { "text": "Fintech" },
-              "deferredQuery": { "text": "" },
-              "isPending": { "out": 2 }
+            "caption": "Queue heavy filtering in the background instead of blocking keystrokes.",
+            "activeGroupId": "deferred",
+            "activeNodeId": "queue",
+            "activeEdges": [
+              [
+                "input",
+                "queue"
+              ]
+            ],
+            "packetLabel": {
+              "out": 2
             },
-            "tones": { "urgentQuery": "ok", "deferredQuery": "idle", "isPending": "data" }
+            "tone": "data",
+            "values": {
+              "input": {
+                "var": "urgentQuery",
+                "line": 15,
+                "hit": 2
+              },
+              "pending": {
+                "var": "isPending",
+                "line": 17,
+                "hit": 2
+              },
+              "queue": {
+                "var": "queuedQuery",
+                "line": 16,
+                "hit": 2
+              }
+            },
+            "tones": {
+              "input": "ok",
+              "pending": "data",
+              "queue": "data",
+              "filter": "idle",
+              "viewport": "idle"
+            }
           },
           {
             "at": "say8",
-            "caption": "Flush only the latest queued query while skipping superseded drafts cleanly.",
-            "values": {
-              "urgentQuery": { "out": 2 },
-              "deferredQuery": { "out": 3 },
-              "isPending": { "text": "false" }
+            "caption": "Flush only the latest queued query and flip isPending back to false.",
+            "activeGroupId": "deferred",
+            "activeNodeId": "filter",
+            "activeEdge": [
+              "queue",
+              "filter"
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "urgentQuery": "ok", "deferredQuery": "ok", "isPending": "ok" }
+            "tone": "ok",
+            "values": {
+              "input": {
+                "var": "urgentQuery",
+                "line": 15,
+                "hit": 2
+              },
+              "pending": {
+                "var": "isPending",
+                "line": 25,
+                "hit": 1
+              },
+              "queue": {
+                "var": "queuedQuery",
+                "line": 23,
+                "hit": 1
+              },
+              "filter": {
+                "var": "deferredQuery",
+                "line": 22,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "input": "ok",
+              "pending": "ok",
+              "queue": "idle",
+              "filter": "ok",
+              "viewport": "data"
+            }
           },
           {
-            "at": "say9",
-            "caption": "Narrow ten thousand PinIT rows cleanly down to exact Fintech matches.",
-            "values": {
-              "urgentQuery": { "out": 1 },
-              "deferredQuery": { "out": 2 },
-              "isPending": { "out": 3 }
+            "at": "say13",
+            "caption": "Mount only visible rows inside the virtual window slice for fast UI.",
+            "activeGroupId": "virtual",
+            "activeNodeId": "viewport",
+            "activeEdge": [
+              "filter",
+              "viewport"
+            ],
+            "packetLabel": {
+              "text": "Virtual Viewport Slice"
             },
-            "tones": { "urgentQuery": "ok", "deferredQuery": "data", "isPending": "ok" }
+            "tone": "ok",
+            "values": {
+              "input": {
+                "var": "urgentQuery",
+                "line": 15,
+                "hit": 2
+              },
+              "pending": {
+                "var": "isPending",
+                "line": 25,
+                "hit": 1
+              },
+              "filter": {
+                "var": "deferredQuery",
+                "line": 22,
+                "hit": 1
+              },
+              "viewport": {
+                "text": "10 visible rows"
+              }
+            },
+            "tones": {
+              "input": "ok",
+              "pending": "ok",
+              "queue": "ok",
+              "filter": "ok",
+              "viewport": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "PinIT HyperGrid Lanes: Urgent Keystroke vs Deferred Filter Queue",
-        "boxes": [
-          { "id": "urgentQuery", "label": "urgentQuery", "tappable": true },
-          { "id": "deferredQuery", "label": "deferredQuery", "tappable": true },
-          { "id": "isPending", "label": "isPending", "tappable": true }
+        "template": "architecture-map",
+        "title": "PinIT HyperGrid Architecture: Urgent Input -> Deferred Queue -> Virtual Window",
+        "groups": [
+          {
+            "id": "urgent",
+            "label": "Urgent Input",
+            "tone": "ok"
+          },
+          {
+            "id": "deferred",
+            "label": "Deferred Queue",
+            "tone": "data"
+          },
+          {
+            "id": "virtual",
+            "label": "Virtual Window",
+            "tone": "idle"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "input",
+            "label": "urgentQuery",
+            "groupId": "urgent",
+            "subtitle": "Controlled <input>",
+            "badge": "1-2ms",
+            "tappable": true
+          },
+          {
+            "id": "pending",
+            "label": "isPending",
+            "groupId": "urgent",
+            "subtitle": "Transition flag",
+            "badge": "boolean",
+            "tappable": true
+          },
+          {
+            "id": "queue",
+            "label": "queuedQuery",
+            "groupId": "deferred",
+            "subtitle": "Latest target",
+            "badge": "coalesced",
+            "tappable": true
+          },
+          {
+            "id": "filter",
+            "label": "deferredQuery",
+            "groupId": "deferred",
+            "subtitle": "10k sector filter",
+            "badge": "2500 rows",
+            "tappable": true
+          },
+          {
+            "id": "viewport",
+            "label": "Viewport",
+            "groupId": "virtual",
+            "subtitle": "Visible DOM slice",
+            "badge": "~10 rows",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "input",
+            "to": "pending",
+            "label": "echo"
+          },
+          {
+            "from": "input",
+            "to": "queue",
+            "label": "enqueue",
+            "dashed": true
+          },
+          {
+            "from": "queue",
+            "to": "filter",
+            "label": "flush"
+          },
+          {
+            "from": "filter",
+            "to": "viewport",
+            "label": "slice"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Capture urgent keystrokes immediately so the controlled input stays responsive.",
+            "caption": "Capture raw keystrokes in urgentQuery so the input echoes immediately.",
+            "activeGroupId": "urgent",
+            "activeNodeId": "input",
+            "activeEdge": [
+              "input",
+              "pending"
+            ],
+            "packetLabel": "URGENT echo=\"Fin\" | isPending=true | deferred=\"\"",
+            "tone": "ok",
             "values": {
-              "urgentQuery": "'Fin' echoed immediately (~1ms)",
-              "deferredQuery": "'' (waiting to flush off-screen)",
-              "isPending": "URGENT echo=\"Fin\" | isPending=true | deferred=\"\""
+              "input": "Fin",
+              "pending": "true",
+              "queue": "Fin"
             },
-            "tones": { "urgentQuery": "ok", "deferredQuery": "idle", "isPending": "data" }
+            "tones": {
+              "input": "ok",
+              "pending": "data",
+              "queue": "data",
+              "filter": "idle",
+              "viewport": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Queue heavy filtering in a deferred lane instead of blocking keystrokes.",
+            "caption": "Queue heavy filtering in the background instead of blocking keystrokes.",
+            "activeGroupId": "deferred",
+            "activeNodeId": "queue",
+            "activeEdges": [
+              [
+                "input",
+                "queue"
+              ]
+            ],
+            "packetLabel": "URGENT echo=\"Fintech\" | isPending=true | deferred=\"\"",
+            "tone": "data",
             "values": {
-              "urgentQuery": "'Fintech' replaces queued target immediately",
-              "deferredQuery": "'' (still non-blocking while typing)",
-              "isPending": "URGENT echo=\"Fintech\" | isPending=true | deferred=\"\""
+              "input": "Fintech",
+              "pending": "true",
+              "queue": "Fintech"
             },
-            "tones": { "urgentQuery": "ok", "deferredQuery": "idle", "isPending": "data" }
+            "tones": {
+              "input": "ok",
+              "pending": "data",
+              "queue": "data",
+              "filter": "idle",
+              "viewport": "idle"
+            }
           },
           {
             "at": "say8",
-            "caption": "Flush only the latest queued query while skipping superseded drafts cleanly.",
+            "caption": "Flush only the latest queued query and flip isPending back to false.",
+            "activeGroupId": "deferred",
+            "activeNodeId": "filter",
+            "activeEdge": [
+              "queue",
+              "filter"
+            ],
+            "packetLabel": "COMMITTED \"Fintech\" -> 2500 rows | isPending=false",
+            "tone": "ok",
             "values": {
-              "urgentQuery": "URGENT echo=\"Fintech\" | isPending=true | deferred=\"\"",
-              "deferredQuery": "COMMITTED \"Fintech\" -> 2500 rows | isPending=false",
-              "isPending": "false (calmly synced!)"
+              "input": "Fintech",
+              "pending": "false",
+              "queue": "null",
+              "filter": "Fintech"
             },
-            "tones": { "urgentQuery": "ok", "deferredQuery": "ok", "isPending": "ok" }
+            "tones": {
+              "input": "ok",
+              "pending": "ok",
+              "queue": "idle",
+              "filter": "ok",
+              "viewport": "data"
+            }
           },
           {
-            "at": "say9",
-            "caption": "Narrow ten thousand PinIT rows cleanly down to exact Fintech matches.",
+            "at": "say13",
+            "caption": "Mount only visible rows inside the virtual window slice for fast UI.",
+            "activeGroupId": "virtual",
+            "activeNodeId": "viewport",
+            "activeEdge": [
+              "filter",
+              "viewport"
+            ],
+            "packetLabel": "Virtual Viewport Slice (~10 rows)",
+            "tone": "ok",
             "values": {
-              "urgentQuery": "URGENT echo=\"Fin\" | isPending=true | deferred=\"\"",
-              "deferredQuery": "URGENT echo=\"Fintech\" | isPending=true | deferred=\"\"",
-              "isPending": "COMMITTED \"Fintech\" -> 2500 rows | isPending=false"
+              "input": "Fintech",
+              "pending": "false",
+              "filter": "Fintech",
+              "viewport": "~10 visible rows"
             },
-            "tones": { "urgentQuery": "ok", "deferredQuery": "data", "isPending": "ok" }
+            "tones": {
+              "input": "ok",
+              "pending": "ok",
+              "queue": "ok",
+              "filter": "ok",
+              "viewport": "ok"
+            }
           }
         ]
       }
@@ -118,39 +458,108 @@
         "template": "states",
         "title": "Status-First HyperGrid FSM: idle, filtering, sorting & error",
         "states": [
-          { "id": "idle", "label": "idle" },
-          { "id": "filtering", "label": "filtering" },
-          { "id": "sorting", "label": "sorting" },
-          { "id": "error", "label": "error" }
+          {
+            "id": "idle",
+            "label": "idle",
+            "summary": "Resting state showing committed rows; accepts FILTER_START or SORT_START"
+          },
+          {
+            "id": "filtering",
+            "label": "filtering",
+            "summary": "Active filter scan guarded by a fresh monotonic token"
+          },
+          {
+            "id": "sorting",
+            "label": "sorting",
+            "summary": "Active column sort under a fresh token; handles SORT_DONE or FAIL"
+          },
+          {
+            "id": "error",
+            "label": "error",
+            "summary": "Calm recovery banner waiting for RETRY back to idle"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Keep filtering active and reject stale completions while rows stay safe.",
             "currentState": "filtering",
-            "transition": { "from": "filtering", "to": "filtering", "label": { "out": 1 } },
-            "tone": "data"
+            "transition": {
+              "from": "filtering",
+              "to": "filtering",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "data",
+            "summary": "Stale token 0 FILTER_DONE is ignored so filtering stays active.",
+            "summaries": {
+              "idle": "Exited cleanly when FILTER_START bumped token to 1",
+              "filtering": "Active (token=1): stale token 0 completion ignored",
+              "sorting": "Inactive until SORT_START fires from idle",
+              "error": "No failure recorded during active filter pass"
+            }
           },
           {
             "at": "say4",
             "caption": "Return cleanly to idle once a matching token commits filtered rows.",
             "currentState": "idle",
-            "transition": { "from": "filtering", "to": "idle", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "filtering",
+              "to": "idle",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Matching token 1 FILTER_DONE commits 2 rows and returns to idle.",
+            "summaries": {
+              "idle": "Active: committed 2 filtered rows cleanly",
+              "filtering": "Exited upon matching token 1 FILTER_DONE",
+              "sorting": "Ready for SORT_START from idle",
+              "error": "Error remains null after clean commit"
+            }
           },
           {
             "at": "say5",
             "caption": "Move from sorting to error cleanly when a worker timeout occurs.",
             "currentState": "error",
-            "transition": { "from": "sorting", "to": "error", "label": { "out": 3 } },
-            "tone": "error"
+            "transition": {
+              "from": "sorting",
+              "to": "error",
+              "label": {
+                "out": 3
+              }
+            },
+            "tone": "error",
+            "summary": "FAIL during sorting transitions cleanly to error with Worker timeout.",
+            "summaries": {
+              "idle": "Entered sorting first when SORT_START bumped token to 2",
+              "filtering": "Already completed prior filter cycle",
+              "sorting": "Aborted cleanly when FAIL arrived",
+              "error": "Active: shows Worker timeout recovery banner"
+            }
           },
           {
             "at": "say6",
             "caption": "Clear the error banner and transition back to idle cleanly on retry.",
             "currentState": "idle",
-            "transition": { "from": "error", "to": "idle", "label": { "out": 4 } },
-            "tone": "ok"
+            "transition": {
+              "from": "error",
+              "to": "idle",
+              "label": {
+                "var": "sampleRows",
+                "line": 36
+              }
+            },
+            "tone": "ok",
+            "summary": "RETRY clears the error banner and restores idle with error=null.",
+            "summaries": {
+              "idle": "Active: error cleared (null), ready for next search",
+              "filtering": "Ready to launch fresh token on FILTER_START",
+              "sorting": "Ready to sort safely once triggered",
+              "error": "Exited cleanly when RETRY cleared banner"
+            }
           }
         ]
       },
@@ -158,154 +567,303 @@
         "template": "states",
         "title": "Status-First HyperGrid FSM: idle, filtering, sorting & error",
         "states": [
-          { "id": "idle", "label": "idle" },
-          { "id": "filtering", "label": "filtering" },
-          { "id": "sorting", "label": "sorting" },
-          { "id": "error", "label": "error" }
+          {
+            "id": "idle",
+            "label": "idle",
+            "summary": "Resting state showing committed rows; accepts FILTER_START or SORT_START"
+          },
+          {
+            "id": "filtering",
+            "label": "filtering",
+            "summary": "Active filter scan guarded by a fresh monotonic token"
+          },
+          {
+            "id": "sorting",
+            "label": "sorting",
+            "summary": "Active column sort under a fresh token; handles SORT_DONE or FAIL"
+          },
+          {
+            "id": "error",
+            "label": "error",
+            "summary": "Calm recovery banner waiting for RETRY back to idle"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Keep filtering active and reject stale completions while rows stay safe.",
             "currentState": "filtering",
-            "transition": { "from": "filtering", "to": "filtering", "label": "stale token ignored? true (status=filtering)" },
-            "tone": "data"
+            "transition": {
+              "from": "filtering",
+              "to": "filtering",
+              "label": "stale token ignored? true (status=filtering)"
+            },
+            "tone": "data",
+            "summary": "Stale token 0 FILTER_DONE is ignored so filtering stays active.",
+            "summaries": {
+              "idle": "Exited cleanly when FILTER_START bumped token to 1",
+              "filtering": "Active (token=1): stale token 0 completion ignored",
+              "sorting": "Inactive until SORT_START fires from idle",
+              "error": "No failure recorded during active filter pass"
+            }
           },
           {
             "at": "say4",
             "caption": "Return cleanly to idle once a matching token commits filtered rows.",
             "currentState": "idle",
-            "transition": { "from": "filtering", "to": "idle", "label": "valid filter commit -> status=idle, rows=2" },
-            "tone": "ok"
+            "transition": {
+              "from": "filtering",
+              "to": "idle",
+              "label": "valid filter commit -> status=idle, rows=2"
+            },
+            "tone": "ok",
+            "summary": "Matching token 1 FILTER_DONE commits 2 rows and returns to idle.",
+            "summaries": {
+              "idle": "Active: committed 2 filtered rows cleanly",
+              "filtering": "Exited upon matching token 1 FILTER_DONE",
+              "sorting": "Ready for SORT_START from idle",
+              "error": "Error remains null after clean commit"
+            }
           },
           {
             "at": "say5",
             "caption": "Move from sorting to error cleanly when a worker timeout occurs.",
             "currentState": "error",
-            "transition": { "from": "sorting", "to": "error", "label": "error caught -> status=error, error=Worker timeout" },
-            "tone": "error"
+            "transition": {
+              "from": "sorting",
+              "to": "error",
+              "label": "error caught -> status=error, error=Worker timeout"
+            },
+            "tone": "error",
+            "summary": "FAIL during sorting transitions cleanly to error with Worker timeout.",
+            "summaries": {
+              "idle": "Entered sorting first when SORT_START bumped token to 2",
+              "filtering": "Already completed prior filter cycle",
+              "sorting": "Aborted cleanly when FAIL arrived",
+              "error": "Active: shows Worker timeout recovery banner"
+            }
           },
           {
             "at": "say6",
             "caption": "Clear the error banner and transition back to idle cleanly on retry.",
             "currentState": "idle",
-            "transition": { "from": "error", "to": "idle", "label": "after retry -> status=idle, error=null" },
-            "tone": "ok"
+            "transition": {
+              "from": "error",
+              "to": "idle",
+              "label": "[\"Stripe\",\"Figma\",\"Vercel\"]"
+            },
+            "tone": "ok",
+            "summary": "RETRY clears the error banner and restores idle with error=null.",
+            "summaries": {
+              "idle": "Active: error cleared (null), ready for next search",
+              "filtering": "Ready to launch fresh token on FILTER_START",
+              "sorting": "Ready to sort safely once triggered",
+              "error": "Exited cleanly when RETRY cleared banner"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
       "partIndex": 2,
       "partTitle": "Interruptible Chunked Filtering & Real Mid-Flight Preemption",
-      "codeHash": "faf3be6eba3bca82a5580acf088084ed4509b2fa589f3eb732d6dc3435c0434b",
+      "codeHash": "92d24316255655094d76d386ebbfdfe8c36937d6ab527ca6bd09b6c1cf3917c9",
       "spec": {
-        "template": "flow",
-        "title": "Chunked Filter Preemption: Engine -> Job 1 Preempted -> Job 2 Committed",
-        "nodes": [
-          { "id": "engine", "label": "engine", "tappable": true },
-          { "id": "job1", "label": "job1", "tappable": true },
-          { "id": "job2", "label": "job2", "tappable": true }
+        "template": "sequence",
+        "title": "Chunked Filter Preemption: Input -> ChunkFilterEngine -> Job1 vs Job2",
+        "actors": [
+          "Input",
+          "ChunkFilterEngine",
+          "Job1",
+          "Job2"
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Process the first chunk cleanly and yield back to the browser.",
-            "values": {
-              "engine": { "var": "engine", "line": 28 },
-              "job1": { "out": 1 },
-              "job2": { "text": "Fintech" }
-            },
-            "tones": { "engine": "data", "job1": "ok", "job2": "idle" },
-            "arrows": [["engine", "job1"]]
+            "caption": "Run the first chunk of job one and yield back to the browser.",
+            "activeActor": "Job1",
+            "messages": [
+              {
+                "from": "Input",
+                "to": "ChunkFilterEngine",
+                "label": {
+                  "var": "job1",
+                  "line": 29
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ChunkFilterEngine",
+                "to": "Job1",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Bump activeJobId when a newer keystroke starts a fresh search job.",
-            "values": {
-              "engine": { "text": "activeJobId" },
-              "job1": { "var": "job1", "line": 29 },
-              "job2": { "var": "job2", "line": 31 }
-            },
-            "tones": { "engine": "ok", "job1": "idle", "job2": "data" },
-            "arrows": [["engine", "job1"], ["job1", "job2"]]
+            "caption": "Bump activeJobId when a fresh keystroke starts a new search job.",
+            "activeActor": "Job2",
+            "messages": [
+              {
+                "from": "Input",
+                "to": "ChunkFilterEngine",
+                "label": {
+                  "var": "activeJobId",
+                  "line": 5,
+                  "hit": 2
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ChunkFilterEngine",
+                "to": "Job2",
+                "label": {
+                  "var": "job2",
+                  "line": 31
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "Preempt obsolete job one at the chunk boundary to save wasted scans.",
-            "values": {
-              "engine": { "text": "preempted" },
-              "job1": { "out": 2 },
-              "job2": { "text": "running" }
-            },
-            "tones": { "engine": "data", "job1": "error", "job2": "data" },
-            "arrows": [["engine", "job1"]]
+            "caption": "Preempt obsolete job one at the chunk boundary to save wasted rows.",
+            "activeActor": "Job1",
+            "messages": [
+              {
+                "from": "ChunkFilterEngine",
+                "to": "Job1",
+                "label": {
+                  "text": "job.id !== activeJobId"
+                },
+                "tone": "error"
+              },
+              {
+                "from": "Job1",
+                "to": "ChunkFilterEngine",
+                "label": {
+                  "out": 2
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Complete all chunks for fresh job two and commit exact Fintech matches.",
-            "values": {
-              "engine": { "out": 1 },
-              "job1": { "out": 2 },
-              "job2": { "out": 3 }
-            },
-            "tones": { "engine": "ok", "job1": "error", "job2": "ok" },
-            "arrows": [["engine", "job1"], ["job1", "job2"]]
+            "caption": "Complete all chunks for job two and commit exact Fintech matches.",
+            "activeActor": "Job2",
+            "messages": [
+              {
+                "from": "ChunkFilterEngine",
+                "to": "Job2",
+                "label": {
+                  "var": "job",
+                  "line": 19,
+                  "hit": 1
+                },
+                "tone": "data"
+              },
+              {
+                "from": "Job2",
+                "to": "Input",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Chunked Filter Preemption: Engine -> Job 1 Preempted -> Job 2 Committed",
-        "nodes": [
-          { "id": "engine", "label": "engine", "tappable": true },
-          { "id": "job1", "label": "job1", "tappable": true },
-          { "id": "job2", "label": "job2", "tappable": true }
+        "template": "sequence",
+        "title": "Chunked Filter Preemption: Input -> ChunkFilterEngine -> Job1 vs Job2",
+        "actors": [
+          "Input",
+          "ChunkFilterEngine",
+          "Job1",
+          "Job2"
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Process the first chunk cleanly and yield back to the browser.",
-            "values": {
-              "engine": "Chunk size = 2,500 rows per slice",
-              "job1": "JOB #1 chunk done (cursor=2500)",
-              "job2": "Not started yet"
-            },
-            "tones": { "engine": "data", "job1": "ok", "job2": "idle" },
-            "arrows": [["engine", "job1"]]
+            "caption": "Run the first chunk of job one and yield back to the browser.",
+            "activeActor": "Job1",
+            "messages": [
+              {
+                "from": "Input",
+                "to": "ChunkFilterEngine",
+                "label": "startJob('F') -> id=1, cursor=0",
+                "tone": "data"
+              },
+              {
+                "from": "ChunkFilterEngine",
+                "to": "Job1",
+                "label": "JOB #1 chunk done (cursor=5)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Bump activeJobId when a newer keystroke starts a fresh search job.",
-            "values": {
-              "engine": "activeJobId bumped from 1 -> 2!",
-              "job1": "Job #1 ('F') now behind activeJobId",
-              "job2": "Job #2 ('Fintech') starts at cursor = 0"
-            },
-            "tones": { "engine": "ok", "job1": "idle", "job2": "data" },
-            "arrows": [["engine", "job1"], ["job1", "job2"]]
+            "caption": "Bump activeJobId when a fresh keystroke starts a new search job.",
+            "activeActor": "Job2",
+            "messages": [
+              {
+                "from": "Input",
+                "to": "ChunkFilterEngine",
+                "label": "activeJobId = 2 ('Fintech')",
+                "tone": "data"
+              },
+              {
+                "from": "ChunkFilterEngine",
+                "to": "Job2",
+                "label": "startJob('Fintech') -> id=2, cursor=0",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "Preempt obsolete job one at the chunk boundary to save wasted scans.",
-            "values": {
-              "engine": "job.id (1) !== activeJobId (2) -> PREEMPT!",
-              "job1": "JOB #1 PREEMPTED at row 2500 (saved 7500 rows)",
-              "job2": "Running cleanly across 4 chunks"
-            },
-            "tones": { "engine": "data", "job1": "error", "job2": "data" },
-            "arrows": [["engine", "job1"]]
+            "caption": "Preempt obsolete job one at the chunk boundary to save wasted rows.",
+            "activeActor": "Job1",
+            "messages": [
+              {
+                "from": "ChunkFilterEngine",
+                "to": "Job1",
+                "label": "job.id (1) !== activeJobId (2)",
+                "tone": "error"
+              },
+              {
+                "from": "Job1",
+                "to": "ChunkFilterEngine",
+                "label": "JOB #1 PREEMPTED at row 5 (saved 7 rows)",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Complete all chunks for fresh job two and commit exact Fintech matches.",
-            "values": {
-              "engine": "JOB #1 chunk done (cursor=2500)",
-              "job1": "JOB #1 PREEMPTED at row 2500 (saved 7500 rows)",
-              "job2": "JOB #2 DONE -> 2500 matches for \"Fintech\""
-            },
-            "tones": { "engine": "ok", "job1": "error", "job2": "ok" },
-            "arrows": [["engine", "job1"], ["job1", "job2"]]
+            "caption": "Complete all chunks for job two and commit exact Fintech matches.",
+            "activeActor": "Job2",
+            "messages": [
+              {
+                "from": "ChunkFilterEngine",
+                "to": "Job2",
+                "label": "cursor=12, status='done'",
+                "tone": "data"
+              },
+              {
+                "from": "Job2",
+                "to": "Input",
+                "label": "JOB #2 DONE -> 3 matches for \"Fintech\"",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -315,106 +873,256 @@
       "partTitle": "Virtual Windowing & Stale Dimming with getVirtualSlice()",
       "codeHash": "cea243fa8351f6309293b0bc03ff13c24f729127ee0be991afc2b850e474ab86",
       "spec": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Virtual Viewport Windowing with getVirtualSlice()",
-        "boxes": [
-          { "id": "scrollTop", "label": "scrollTop", "tappable": true },
-          { "id": "overscan", "label": "overscan", "tappable": true },
-          { "id": "getVirtualSlice", "label": "getVirtualSlice", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Virtual Window Slice",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "scrollTop",
+            "label": "scrollTop",
+            "groupId": "main",
+            "subtitle": "Viewport scroll offset",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "overscan",
+            "label": "overscan",
+            "groupId": "main",
+            "subtitle": "Buffer row padding",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "getVirtualSlice",
+            "label": "getVirtualSlice",
+            "groupId": "main",
+            "subtitle": "Visible index window",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "scrollTop",
+            "to": "overscan"
+          },
+          {
+            "from": "overscan",
+            "to": "getVirtualSlice"
+          }
         ],
         "steps": [
           {
             "at": "say6",
             "caption": "Clamp startIndex at zero so overscan near the top stays non-negative.",
+            "activeNodeId": "scrollTop",
+            "activeGroupId": "main",
             "values": {
-              "scrollTop": { "text": "0" },
-              "overscan": { "text": "2" },
-              "getVirtualSlice": { "out": 2 }
+              "scrollTop": {
+                "text": "0"
+              },
+              "overscan": {
+                "text": "2"
+              },
+              "getVirtualSlice": {
+                "out": 2
+              }
             },
-            "tones": { "scrollTop": "data", "overscan": "ok", "getVirtualSlice": "ok" }
+            "tones": {
+              "scrollTop": "data",
+              "overscan": "ok",
+              "getVirtualSlice": "ok"
+            }
           },
           {
             "at": "say10",
             "caption": "Mount only the visible window plus overscan rows at standard scroll.",
+            "activeNodeId": "scrollTop",
+            "activeGroupId": "main",
             "values": {
-              "scrollTop": { "text": "400" },
-              "overscan": { "text": "2" },
-              "getVirtualSlice": { "out": 1 }
+              "scrollTop": {
+                "text": "400"
+              },
+              "overscan": {
+                "text": "2"
+              },
+              "getVirtualSlice": {
+                "out": 1
+              }
             },
-            "tones": { "scrollTop": "ok", "overscan": "ok", "getVirtualSlice": "ok" }
+            "tones": {
+              "scrollTop": "ok",
+              "overscan": "ok",
+              "getVirtualSlice": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Floor partial scroll positions cleanly instead of rounding up row indices.",
+            "activeNodeId": "scrollTop",
+            "activeGroupId": "main",
             "values": {
-              "scrollTop": { "text": "415" },
-              "overscan": { "var": "s3", "line": 9 },
-              "getVirtualSlice": { "out": 3 }
+              "scrollTop": {
+                "text": "415"
+              },
+              "overscan": {
+                "var": "s3",
+                "line": 9
+              },
+              "getVirtualSlice": {
+                "out": 3
+              }
             },
-            "tones": { "scrollTop": "data", "overscan": "ok", "getVirtualSlice": "ok" }
+            "tones": {
+              "scrollTop": "data",
+              "overscan": "ok",
+              "getVirtualSlice": "ok"
+            }
           },
           {
             "at": "say13",
             "caption": "Respect custom rowHeight and zero overscan without hardcoded constants.",
+            "activeNodeId": "scrollTop",
+            "activeGroupId": "main",
             "values": {
-              "scrollTop": { "out": 4 },
-              "overscan": { "out": 5 },
-              "getVirtualSlice": { "out": 1 }
+              "scrollTop": {
+                "out": 4
+              },
+              "overscan": {
+                "out": 5
+              },
+              "getVirtualSlice": {
+                "out": 1
+              }
             },
-            "tones": { "scrollTop": "ok", "overscan": "ok", "getVirtualSlice": "ok" }
+            "tones": {
+              "scrollTop": "ok",
+              "overscan": "ok",
+              "getVirtualSlice": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Virtual Viewport Windowing with getVirtualSlice()",
-        "boxes": [
-          { "id": "scrollTop", "label": "scrollTop", "tappable": true },
-          { "id": "overscan", "label": "overscan", "tappable": true },
-          { "id": "getVirtualSlice", "label": "getVirtualSlice", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Virtual Window Slice",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "scrollTop",
+            "label": "scrollTop",
+            "groupId": "main",
+            "subtitle": "Viewport scroll offset",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "overscan",
+            "label": "overscan",
+            "groupId": "main",
+            "subtitle": "Buffer row padding",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "getVirtualSlice",
+            "label": "getVirtualSlice",
+            "groupId": "main",
+            "subtitle": "Visible index window",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "scrollTop",
+            "to": "overscan"
+          },
+          {
+            "from": "overscan",
+            "to": "getVirtualSlice"
+          }
         ],
         "steps": [
           {
             "at": "say6",
             "caption": "Clamp startIndex at zero so overscan near the top stays non-negative.",
+            "activeNodeId": "scrollTop",
+            "activeGroupId": "main",
             "values": {
-              "scrollTop": "0px (top of scrollable list)",
-              "overscan": "2 buffer rows (clamped at 0!)",
+              "scrollTop": "0",
+              "overscan": "2",
               "getVirtualSlice": "top (0,40,100,2) -> 0..4"
             },
-            "tones": { "scrollTop": "data", "overscan": "ok", "getVirtualSlice": "ok" }
+            "tones": {
+              "scrollTop": "data",
+              "overscan": "ok",
+              "getVirtualSlice": "ok"
+            }
           },
           {
             "at": "say10",
             "caption": "Mount only the visible window plus overscan rows at standard scroll.",
+            "activeNodeId": "scrollTop",
+            "activeGroupId": "main",
             "values": {
-              "scrollTop": "400px (rowHeight=40, viewport=200)",
-              "overscan": "2 rows above & 2 rows below",
+              "scrollTop": "400",
+              "overscan": "2",
               "getVirtualSlice": "standard (400,40,200,2) -> 8..17"
             },
-            "tones": { "scrollTop": "ok", "overscan": "ok", "getVirtualSlice": "ok" }
+            "tones": {
+              "scrollTop": "ok",
+              "overscan": "ok",
+              "getVirtualSlice": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Floor partial scroll positions cleanly instead of rounding up row indices.",
+            "activeNodeId": "scrollTop",
+            "activeGroupId": "main",
             "values": {
-              "scrollTop": "415px -> Math.floor(415/40) = 10",
-              "overscan": "{ startIndex: 8, endIndex: 17 }",
+              "scrollTop": "415",
+              "overscan": "{\"startIndex\":8,\"endIndex\":17}",
               "getVirtualSlice": "partial (415,40,200,2) -> 8..17"
             },
-            "tones": { "scrollTop": "data", "overscan": "ok", "getVirtualSlice": "ok" }
+            "tones": {
+              "scrollTop": "data",
+              "overscan": "ok",
+              "getVirtualSlice": "ok"
+            }
           },
           {
             "at": "say13",
             "caption": "Respect custom rowHeight and zero overscan without hardcoded constants.",
+            "activeNodeId": "scrollTop",
+            "activeGroupId": "main",
             "values": {
               "scrollTop": "zero overscan (250,50,300,0) -> 5..11",
               "overscan": "near-top clamp (40,40,200,3) -> 0..9",
               "getVirtualSlice": "standard (400,40,200,2) -> 8..17"
             },
-            "tones": { "scrollTop": "ok", "overscan": "ok", "getVirtualSlice": "ok" }
+            "tones": {
+              "scrollTop": "ok",
+              "overscan": "ok",
+              "getVirtualSlice": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -432,13 +1140,18 @@
             "caption": "Urgent keystrokes and short slices pass well below the frame deadline.",
             "left": {
               "code": "naive 10k sync filter (42.5ms)",
-              "result": { "out": 5 },
+              "result": {
+                "out": 5
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "auditLatency(1.4) & auditLatency(4.8)",
-              "result": { "out": 1 },
+              "result": {
+                "var": "samples",
+                "line": 5
+              },
               "tone": "ok",
               "checks": []
             }
@@ -448,13 +1161,17 @@
             "caption": "Durations strictly below the deadline still qualify as passing frames.",
             "left": {
               "code": "auditLatency(42.5) -> blows budget",
-              "result": { "out": 5 },
+              "result": {
+                "out": 5
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "auditLatency(16.5) -> strictly < 16.6",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "ok",
               "checks": []
             }
@@ -464,13 +1181,17 @@
             "caption": "Exact boundary hits return jank because the check is strictly less than.",
             "left": {
               "code": "auditLatency(16.6) -> exact boundary!",
-              "result": { "out": 4 },
+              "result": {
+                "out": 4
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "auditLatency(4.8) -> fiber chunk slice",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
               "checks": []
             }
@@ -480,13 +1201,17 @@
             "caption": "Audit deterministic sample durations cleanly without flaky system clocks.",
             "left": {
               "code": "exact 16.6ms & 42.5ms -> jank",
-              "result": { "out": 4 },
+              "result": {
+                "out": 4
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "1.4ms, 4.8ms, 16.5ms -> pass",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
               "checks": []
             }
@@ -510,7 +1235,7 @@
             },
             "right": {
               "code": "auditLatency(1.4) & auditLatency(4.8)",
-              "result": "urgent keystroke (1.4ms) -> pass",
+              "result": "[5 items]",
               "tone": "ok",
               "checks": []
             }
@@ -563,7 +1288,8 @@
               "checks": []
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

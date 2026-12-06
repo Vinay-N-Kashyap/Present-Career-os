@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 48,
+  "generatedAt": "2026-12-06T14:11:24.338Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -18,15 +22,24 @@
             "caption": "Monolith forces every squad into one giant release queue and bundle.",
             "left": {
               "code": "All 4 squads in one build",
-              "result": { "out": 1 },
+              "result": {
+                "var": "monolithKb",
+                "line": 2
+              },
               "tone": "error",
-              "checks": ["1140KB upfront download"]
+              "checks": [
+                "1140KB upfront download"
+              ]
             },
             "right": {
               "code": "Host + Shared + Active Remote",
-              "result": { "text": "459 KB" },
+              "result": {
+                "text": "459 KB"
+              },
               "tone": "ok",
-              "checks": ["Independent squad deploys"]
+              "checks": [
+                "Independent squad deploys"
+              ]
             }
           },
           {
@@ -34,15 +47,23 @@
             "caption": "Monolith initial download ships billing and studio before anyone clicks.",
             "left": {
               "code": "240 + 135 + 84 + 310 + 371",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": ["Loads unused verticals"]
+              "checks": [
+                "Loads unused verticals"
+              ]
             },
             "right": {
               "code": "Defer Billing & Studio tabs",
-              "result": { "text": "459 KB" },
+              "result": {
+                "text": "459 KB"
+              },
               "tone": "ok",
-              "checks": ["Loads active route only"]
+              "checks": [
+                "Loads active route only"
+              ]
             }
           },
           {
@@ -50,15 +71,24 @@
             "caption": "Federated initial download keeps shell, shared runtime, and jobs lean.",
             "left": {
               "code": "Full monolith parse cost",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": ["Slow initial landing"]
+              "checks": [
+                "Slow initial landing"
+              ]
             },
             "right": {
               "code": "auditMicroFrontendSplit(...)",
-              "result": { "out": 2 },
+              "result": {
+                "var": "federatedInitialKb",
+                "line": 3
+              },
               "tone": "ok",
-              "checks": ["Saves 681KB upfront"]
+              "checks": [
+                "Saves 681KB upfront"
+              ]
             }
           },
           {
@@ -66,15 +96,24 @@
             "caption": "Exact initial savings deliver steep network byte reduction on landing.",
             "left": {
               "code": "Single release train",
-              "result": { "text": "1,140 KB" },
+              "result": {
+                "text": "1,140 KB"
+              },
               "tone": "error",
-              "checks": ["Coupled deployments"]
+              "checks": [
+                "Coupled deployments"
+              ]
             },
             "right": {
               "code": "Deferred remote chunks",
-              "result": { "out": 2 },
+              "result": {
+                "var": "reductionPct",
+                "line": 5
+              },
               "tone": "ok",
-              "checks": ["59.7% fewer initial bytes"]
+              "checks": [
+                "59.7% fewer initial bytes"
+              ]
             }
           }
         ]
@@ -90,15 +129,19 @@
             "caption": "Monolith forces every squad into one giant release queue and bundle.",
             "left": {
               "code": "All 4 squads in one build",
-              "result": "Monolith=1140KB | FederatedInitial=459KB",
+              "result": "1140",
               "tone": "error",
-              "checks": ["1140KB upfront download"]
+              "checks": [
+                "1140KB upfront download"
+              ]
             },
             "right": {
               "code": "Host + Shared + Active Remote",
-              "result": "459 KB active initial payload",
+              "result": "459 KB",
               "tone": "ok",
-              "checks": ["Independent squad deploys"]
+              "checks": [
+                "Independent squad deploys"
+              ]
             }
           },
           {
@@ -108,13 +151,17 @@
               "code": "240 + 135 + 84 + 310 + 371",
               "result": "Monolith=1140KB | FederatedInitial=459KB",
               "tone": "error",
-              "checks": ["Loads unused verticals"]
+              "checks": [
+                "Loads unused verticals"
+              ]
             },
             "right": {
               "code": "Defer Billing & Studio tabs",
-              "result": "459 KB (681 KB deferred)",
+              "result": "459 KB",
               "tone": "ok",
-              "checks": ["Loads active route only"]
+              "checks": [
+                "Loads active route only"
+              ]
             }
           },
           {
@@ -124,13 +171,17 @@
               "code": "Full monolith parse cost",
               "result": "Monolith=1140KB | FederatedInitial=459KB",
               "tone": "error",
-              "checks": ["Slow initial landing"]
+              "checks": [
+                "Slow initial landing"
+              ]
             },
             "right": {
               "code": "auditMicroFrontendSplit(...)",
-              "result": "Saved=681KB | Reduction=59.7%",
+              "result": "459",
               "tone": "ok",
-              "checks": ["Saves 681KB upfront"]
+              "checks": [
+                "Saves 681KB upfront"
+              ]
             }
           },
           {
@@ -138,18 +189,23 @@
             "caption": "Exact initial savings deliver steep network byte reduction on landing.",
             "left": {
               "code": "Single release train",
-              "result": "1,140 KB monolith every deploy",
+              "result": "1,140 KB",
               "tone": "error",
-              "checks": ["Coupled deployments"]
+              "checks": [
+                "Coupled deployments"
+              ]
             },
             "right": {
               "code": "Deferred remote chunks",
-              "result": "Saved=681KB | Reduction=59.7%",
+              "result": "59.7",
               "tone": "ok",
-              "checks": ["59.7% fewer initial bytes"]
+              "checks": [
+                "59.7% fewer initial bytes"
+              ]
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -157,124 +213,134 @@
       "partTitle": "Webpack 5, Rspack & MF 2.0 Runtime Containers: init(sharedScope) & get(module)",
       "codeHash": "0d7248bbbd33493bdaac1f39746ee00f538a8f044993d43837d7f7c50d901e2d",
       "spec": {
-        "template": "flow",
-        "title": "Runtime Container Handshake",
-        "nodes": [
-          { "id": "entry", "label": "navRemote", "tappable": true },
-          { "id": "init", "label": "init", "tappable": true },
-          { "id": "scope", "label": "boundScope", "tappable": true },
-          { "id": "get", "label": "get", "tappable": true }
+        "template": "sequence",
+        "title": "Webpack 5 / Rspack / MF Runtime Container init(sharedScope) & get()",
+        "actors": [
+          "HostShell",
+          "NavRemote",
+          "SharedScope"
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Container entry exposes named init and get hooks without global collisions.",
-            "values": {
-              "entry": { "text": "remoteEntry.js" },
-              "init": { "text": "sharedScope" },
-              "scope": { "text": "localReact" },
-              "get": { "out": 1 }
-            },
-            "tones": { "entry": "data", "init": "idle", "scope": "error", "get": "error" },
-            "arrows": [["entry", "init"]]
+            "activeActor": "NavRemote",
+            "messages": [
+              {
+                "from": "HostShell",
+                "to": "NavRemote",
+                "label": "Load remoteEntry",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say4",
             "caption": "Host injects its shared scope registry before requesting remote components.",
-            "values": {
-              "entry": { "text": "navRemote" },
-              "init": { "text": "hostReact" },
-              "scope": { "text": "host-react-18.3.1" },
-              "get": { "text": "./Header" }
-            },
-            "tones": { "entry": "ok", "init": "data", "scope": "data", "get": "idle" },
-            "arrows": [["init", "scope"]]
+            "activeActor": "SharedScope",
+            "messages": [
+              {
+                "from": "HostShell",
+                "to": "NavRemote",
+                "label": "init(sharedScope)",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Remote reads bound shared scope so exposed module reuses host React.",
-            "values": {
-              "entry": { "text": "navRemote" },
-              "init": { "text": "boundScope" },
-              "scope": { "text": "host-react-18.3.1" },
-              "get": { "out": 2 }
-            },
-            "tones": { "entry": "ok", "init": "ok", "scope": "ok", "get": "ok" },
-            "arrows": [["scope", "get"]]
+            "activeActor": "NavRemote",
+            "messages": [
+              {
+                "from": "NavRemote",
+                "to": "SharedScope",
+                "label": "get(./Header)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "Initialized container switches cleanly from fallback to reused host React.",
-            "values": {
-              "entry": { "text": "navRemote" },
-              "init": { "text": "init(sharedScope)" },
-              "scope": { "text": "reusedHost" },
-              "get": { "out": 2 }
-            },
-            "tones": { "entry": "ok", "init": "ok", "scope": "ok", "get": "ok" },
-            "arrows": [["entry", "init"], ["init", "scope"], ["scope", "get"]]
+            "caption": "Initialized container switches smoothly from fallback to shared React.",
+            "activeActor": "HostShell",
+            "messages": [
+              {
+                "from": "NavRemote",
+                "to": "HostShell",
+                "label": {
+                  "var": "hostReact",
+                  "line": 15
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Runtime Container Handshake",
-        "nodes": [
-          { "id": "entry", "label": "navRemote", "tappable": true },
-          { "id": "init", "label": "init", "tappable": true },
-          { "id": "scope", "label": "boundScope", "tappable": true },
-          { "id": "get", "label": "get", "tappable": true }
+        "template": "sequence",
+        "title": "Webpack 5 / Rspack / MF Runtime Container init(sharedScope) & get()",
+        "actors": [
+          "HostShell",
+          "NavRemote",
+          "SharedScope"
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Container entry exposes named init and get hooks without global collisions.",
-            "values": {
-              "entry": "window.navRemote / ESM",
-              "init": "Not called yet",
-              "scope": "boundScope = null",
-              "get": "Before init -> reactId=remote-fallback-18.2.0, reusedHost=false"
-            },
-            "tones": { "entry": "data", "init": "idle", "scope": "error", "get": "error" },
-            "arrows": [["entry", "init"]]
+            "activeActor": "NavRemote",
+            "messages": [
+              {
+                "from": "HostShell",
+                "to": "NavRemote",
+                "label": "Load remoteEntry",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say4",
             "caption": "Host injects its shared scope registry before requesting remote components.",
-            "values": {
-              "entry": "navRemote ready",
-              "init": "init({ react: hostReact })",
-              "scope": "Bound to host-react-18.3.1",
-              "get": "Preparing ./Header"
-            },
-            "tones": { "entry": "ok", "init": "data", "scope": "data", "get": "idle" },
-            "arrows": [["init", "scope"]]
+            "activeActor": "SharedScope",
+            "messages": [
+              {
+                "from": "HostShell",
+                "to": "NavRemote",
+                "label": "init(sharedScope)",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Remote reads bound shared scope so exposed module reuses host React.",
-            "values": {
-              "entry": "navRemote",
-              "init": "Shared scope injected",
-              "scope": "host-react-18.3.1",
-              "get": "After init -> reactId=host-react-18.3.1, reusedHost=true"
-            },
-            "tones": { "entry": "ok", "init": "ok", "scope": "ok", "get": "ok" },
-            "arrows": [["scope", "get"]]
+            "activeActor": "NavRemote",
+            "messages": [
+              {
+                "from": "NavRemote",
+                "to": "SharedScope",
+                "label": "get(./Header)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "Initialized container switches cleanly from fallback to reused host React.",
-            "values": {
-              "entry": "navRemote",
-              "init": "init(sharedScope) done",
-              "scope": "reusedHost=true",
-              "get": "After init -> reactId=host-react-18.3.1, reusedHost=true"
-            },
-            "tones": { "entry": "ok", "init": "ok", "scope": "ok", "get": "ok" },
-            "arrows": [["entry", "init"], ["init", "scope"], ["scope", "get"]]
+            "caption": "Initialized container switches smoothly from fallback to shared React.",
+            "activeActor": "HostShell",
+            "messages": [
+              {
+                "from": "NavRemote",
+                "to": "HostShell",
+                "label": "{\"id\":\"host-react-18.3.1\"}",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -282,116 +348,272 @@
       "partTitle": "Shared Singletons, strictVersion, Eager Bootstrap & Building resolveSharedSingleton()",
       "codeHash": "994ad7246200263a64cc1ab4b4f274021412fcf80b538d36260d55bf0aad837b",
       "spec": {
-        "template": "boxes",
-        "title": "Shared React Singleton Negotiator",
-        "boxes": [
-          { "id": "v1", "label": "v1", "tappable": true },
-          { "id": "v2", "label": "v2", "tappable": true },
-          { "id": "chosen", "label": "chosen", "tappable": true },
-          { "id": "strict", "label": "strictVersion", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Shared React Singleton Lock vs Unsatisfied strictVersion Rejection",
+        "sceneType": "security-gate",
+        "nodes": [
+          {
+            "id": "host",
+            "label": "async",
+            "role": "import bootstrap",
+            "value": "v18.2.0 / 18.3",
+            "tone": "data"
+          },
+          {
+            "id": "neg",
+            "label": "resolveSharedSingleton",
+            "role": "Pick highest version",
+            "value": "chosen",
+            "tone": "data"
+          },
+          {
+            "id": "caret",
+            "label": "strictVersion",
+            "role": "SemVer tuple check",
+            "value": "strictOk",
+            "tone": "error"
+          },
+          {
+            "id": "err",
+            "label": "singleton",
+            "role": "Single shared runtime",
+            "value": "singleton: true",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Strict version throws a runtime error when negotiated singleton misses range.",
-            "values": {
-              "v1": { "text": "18.2.0" },
-              "v2": { "text": "18.1.0" },
-              "chosen": { "text": "18.2.0" },
-              "strict": { "out": 5 }
+            "caption": "Strict version throws a runtime error when singleton misses range.",
+            "activeIds": [
+              "neg",
+              "caret"
+            ],
+            "activePath": [
+              "neg",
+              "caret"
+            ],
+            "callout": {
+              "var": "strictOk",
+              "line": 22
             },
-            "tones": { "v1": "data", "v2": "data", "chosen": "data", "strict": "error" }
+            "calloutTargetId": "caret",
+            "values": {
+              "caret": {
+                "var": "strictOk",
+                "line": 22
+              },
+              "neg": {
+                "var": "chosen",
+                "line": 21
+              }
+            },
+            "tones": {
+              "caret": "error",
+              "neg": "data"
+            },
+            "statusBadge": "STRICT ERROR"
           },
           {
             "at": "say4",
-            "caption": "Async bootstrap lets containers negotiate singletons before eager execution.",
-            "values": {
-              "v1": { "text": "18.3.1" },
-              "v2": { "text": "18.2.0" },
-              "chosen": { "out": 1 },
-              "strict": { "text": "import('./bootstrap')" }
+            "caption": "Async bootstrap lets containers negotiate before eager execution.",
+            "activeIds": [
+              "host",
+              "neg"
+            ],
+            "activePath": [
+              "host",
+              "neg"
+            ],
+            "callout": {
+              "var": "chosen",
+              "line": 21
             },
-            "tones": { "v1": "ok", "v2": "data", "chosen": "ok", "strict": "ok" }
+            "calloutTargetId": "host",
+            "values": {
+              "host": {
+                "var": "chosen",
+                "line": 21
+              }
+            },
+            "tones": {
+              "host": "ok",
+              "neg": "data"
+            },
+            "statusBadge": "ASYNC BOUNDARY"
           },
           {
             "at": "say10",
             "caption": "Singleton negotiator picks higher version regardless of argument order.",
-            "values": {
-              "v1": { "text": "18.1.0" },
-              "v2": { "text": "18.2.0" },
-              "chosen": { "out": 2 },
-              "strict": { "text": "singleton: true" }
+            "activeId": "neg",
+            "activePath": [
+              "neg",
+              "err"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "v1": "data", "v2": "ok", "chosen": "ok", "strict": "ok" }
+            "calloutTargetId": "neg",
+            "values": {
+              "neg": {
+                "out": 1
+              },
+              "err": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "neg": "ok",
+              "err": "ok"
+            },
+            "statusBadge": "SINGLETON PICKED"
           },
           {
             "at": "say16",
-            "caption": "Major and patch negotiations select the highest compatible singleton cleanly.",
-            "values": {
-              "v1": { "text": "19.0.0" },
-              "v2": { "text": "18.9.9" },
-              "chosen": { "out": 3 },
-              "strict": { "out": 4 }
+            "caption": "Major and patch negotiations select the highest compatible singleton.",
+            "activeIds": [
+              "neg",
+              "err"
+            ],
+            "callout": {
+              "out": 3
             },
-            "tones": { "v1": "ok", "v2": "data", "chosen": "ok", "strict": "ok" }
+            "calloutTargetId": "err",
+            "values": {
+              "err": {
+                "out": 4
+              },
+              "caret": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "err": "ok"
+            },
+            "statusBadge": "ONE REACT HOOK TREE"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Shared React Singleton Negotiator",
-        "boxes": [
-          { "id": "v1", "label": "v1", "tappable": true },
-          { "id": "v2", "label": "v2", "tappable": true },
-          { "id": "chosen", "label": "chosen", "tappable": true },
-          { "id": "strict", "label": "strictVersion", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Shared React Singleton Lock vs Unsatisfied strictVersion Rejection",
+        "sceneType": "security-gate",
+        "nodes": [
+          {
+            "id": "host",
+            "label": "async",
+            "role": "import bootstrap",
+            "value": "v18.2.0 / 18.3",
+            "tone": "data"
+          },
+          {
+            "id": "neg",
+            "label": "resolveSharedSingleton",
+            "role": "Pick highest version",
+            "value": "chosen",
+            "tone": "data"
+          },
+          {
+            "id": "caret",
+            "label": "strictVersion",
+            "role": "SemVer tuple check",
+            "value": "strictOk",
+            "tone": "error"
+          },
+          {
+            "id": "err",
+            "label": "singleton",
+            "role": "Single shared runtime",
+            "value": "singleton: true",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Strict version throws a runtime error when negotiated singleton misses range.",
+            "caption": "Strict version throws a runtime error when singleton misses range.",
+            "activeIds": [
+              "neg",
+              "caret"
+            ],
+            "activePath": [
+              "neg",
+              "caret"
+            ],
+            "callout": "false",
+            "calloutTargetId": "caret",
             "values": {
-              "v1": "'18.2.0'",
-              "v2": "'18.1.0'",
-              "chosen": "'18.2.0' vs ^18.3.0",
-              "strict": "strictVersion check (chosen=18.2.0 vs ^18.3.0) -> THROWS Unsatisfied version Error"
+              "caret": "false",
+              "neg": "18.2.0"
             },
-            "tones": { "v1": "data", "v2": "data", "chosen": "data", "strict": "error" }
+            "tones": {
+              "caret": "error",
+              "neg": "data"
+            },
+            "statusBadge": "STRICT ERROR"
           },
           {
             "at": "say4",
-            "caption": "Async bootstrap lets containers negotiate singletons before eager execution.",
+            "caption": "Async bootstrap lets containers negotiate before eager execution.",
+            "activeIds": [
+              "host",
+              "neg"
+            ],
+            "activePath": [
+              "host",
+              "neg"
+            ],
+            "callout": "18.2.0",
+            "calloutTargetId": "host",
             "values": {
-              "v1": "'18.3.1'",
-              "v2": "'18.2.0'",
-              "chosen": "18.3.1 vs 18.2.0 -> 18.3.1",
-              "strict": "import('./bootstrap') async entry"
+              "host": "18.2.0"
             },
-            "tones": { "v1": "ok", "v2": "data", "chosen": "ok", "strict": "ok" }
+            "tones": {
+              "host": "ok",
+              "neg": "data"
+            },
+            "statusBadge": "ASYNC BOUNDARY"
           },
           {
             "at": "say10",
             "caption": "Singleton negotiator picks higher version regardless of argument order.",
+            "activeId": "neg",
+            "activePath": [
+              "neg",
+              "err"
+            ],
+            "callout": "18.3.1 vs 18.2.0 -> 18.3.1",
+            "calloutTargetId": "neg",
             "values": {
-              "v1": "'18.1.0'",
-              "v2": "'18.2.0'",
-              "chosen": "18.1.0 vs 18.2.0 -> 18.2.0",
-              "strict": "One shared dispatcher (singleton: true)"
+              "neg": "18.3.1 vs 18.2.0 -> 18.3.1",
+              "err": "18.1.0 vs 18.2.0 -> 18.2.0"
             },
-            "tones": { "v1": "data", "v2": "ok", "chosen": "ok", "strict": "ok" }
+            "tones": {
+              "neg": "ok",
+              "err": "ok"
+            },
+            "statusBadge": "SINGLETON PICKED"
           },
           {
             "at": "say16",
-            "caption": "Major and patch negotiations select the highest compatible singleton cleanly.",
+            "caption": "Major and patch negotiations select the highest compatible singleton.",
+            "activeIds": [
+              "neg",
+              "err"
+            ],
+            "callout": "19.0.0 vs 18.9.9 -> 19.0.0",
+            "calloutTargetId": "err",
             "values": {
-              "v1": "'19.0.0'",
-              "v2": "'18.9.9'",
-              "chosen": "19.0.0 vs 18.9.9 -> 19.0.0",
-              "strict": "18.3.1 vs 18.3.9 -> 18.3.9"
+              "err": "18.3.1 vs 18.3.9 -> 18.3.9",
+              "caret": "strictVersion check (chosen=18.2.0 vs ^18.3.0) -> THROWS Unsatisfied version Error"
             },
-            "tones": { "v1": "ok", "v2": "data", "chosen": "ok", "strict": "ok" }
+            "tones": {
+              "err": "ok"
+            },
+            "statusBadge": "ONE REACT HOOK TREE"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -402,39 +624,108 @@
         "template": "states",
         "title": "Timeout Guard & Fault Isolation",
         "states": [
-          { "id": "fetching", "label": "Fetching Remote" },
-          { "id": "mounted", "label": "MOUNTED" },
-          { "id": "backoff", "label": "Backoff Retry" },
-          { "id": "fallback", "label": "FALLBACK_UI" }
+          {
+            "id": "fetching",
+            "label": "Fetching Remote",
+            "summary": "Latency monitor checks every remote script fetch against deadline."
+          },
+          {
+            "id": "mounted",
+            "label": "MOUNTED",
+            "summary": "Remotes responding within inclusive timeout budget mount live widgets."
+          },
+          {
+            "id": "backoff",
+            "label": "Backoff Retry",
+            "summary": "Aborted attempts wait over deterministic exponential backoff delays."
+          },
+          {
+            "id": "fallback",
+            "label": "FALLBACK_UI",
+            "summary": "Budget overflow isolates slow billing cleanly inside fallback UI."
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Latency timeout guard monitors remote fetches against strict deadline budgets.",
+            "caption": "Timeout guard monitors remote fetches against strict deadline budgets.",
             "currentState": "fetching",
-            "transition": { "from": "fetching", "to": "fetching", "label": { "out": 1 } },
-            "tone": "data"
+            "transition": {
+              "from": "fetching",
+              "to": "fetching",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "data",
+            "summary": "Latency monitor checks every remote script fetch against deadline.",
+            "summaries": {
+              "fetching": "Latency monitor checks every remote script fetch against deadline.",
+              "mounted": "Remotes responding within inclusive timeout budget mount live widgets.",
+              "backoff": "Aborted attempts wait over deterministic exponential backoff delays.",
+              "fallback": "Budget overflow isolates slow billing cleanly inside fallback UI."
+            }
           },
           {
             "at": "say4",
-            "caption": "Deterministic exponential backoff spaces retries cleanly after transient spikes.",
+            "caption": "Deterministic exponential backoff spaces retries cleanly after spikes.",
             "currentState": "backoff",
-            "transition": { "from": "fetching", "to": "backoff", "label": { "out": 2 } },
-            "tone": "data"
+            "transition": {
+              "from": "fetching",
+              "to": "backoff",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "data",
+            "summary": "Aborted attempts wait over deterministic exponential backoff delays.",
+            "summaries": {
+              "fetching": "Latency monitor checks every remote script fetch against deadline.",
+              "mounted": "Remotes responding within inclusive timeout budget mount live widgets.",
+              "backoff": "Aborted attempts wait over deterministic exponential backoff delays.",
+              "fallback": "Budget overflow isolates slow billing cleanly inside fallback UI."
+            }
           },
           {
             "at": "say12",
-            "caption": "Exact inclusive deadline stays within budget and mounts fast remotes smoothly.",
+            "caption": "Exact inclusive deadline stays on budget and mounts fast remotes.",
             "currentState": "mounted",
-            "transition": { "from": "fetching", "to": "mounted", "label": { "out": 3 } },
-            "tone": "ok"
+            "transition": {
+              "from": "fetching",
+              "to": "mounted",
+              "label": {
+                "out": 3
+              }
+            },
+            "tone": "ok",
+            "summary": "Remotes responding within inclusive timeout budget mount live widgets.",
+            "summaries": {
+              "fetching": "Latency monitor checks every remote script fetch against deadline.",
+              "mounted": "Remotes responding within inclusive timeout budget mount live widgets.",
+              "backoff": "Aborted attempts wait over deterministic exponential backoff delays.",
+              "fallback": "Budget overflow isolates slow billing cleanly inside fallback UI."
+            }
           },
           {
             "at": "say17",
             "caption": "Exceeded timeout isolates slow billing cleanly into calm fallback banner.",
             "currentState": "fallback",
-            "transition": { "from": "backoff", "to": "fallback", "label": { "out": 4 } },
-            "tone": "error"
+            "transition": {
+              "from": "backoff",
+              "to": "fallback",
+              "label": {
+                "var": "lat",
+                "line": 7
+              }
+            },
+            "tone": "error",
+            "summary": "Budget overflow isolates slow billing cleanly inside fallback UI.",
+            "summaries": {
+              "fetching": "Latency monitor checks every remote script fetch against deadline.",
+              "mounted": "Remotes responding within inclusive timeout budget mount live widgets.",
+              "backoff": "Aborted attempts wait over deterministic exponential backoff delays.",
+              "fallback": "Budget overflow isolates slow billing cleanly inside fallback UI."
+            }
           }
         ]
       },
@@ -442,41 +733,102 @@
         "template": "states",
         "title": "Timeout Guard & Fault Isolation",
         "states": [
-          { "id": "fetching", "label": "Fetching Remote" },
-          { "id": "mounted", "label": "MOUNTED" },
-          { "id": "backoff", "label": "Backoff Retry" },
-          { "id": "fallback", "label": "FALLBACK_UI" }
+          {
+            "id": "fetching",
+            "label": "Fetching Remote",
+            "summary": "Latency monitor checks every remote script fetch against deadline."
+          },
+          {
+            "id": "mounted",
+            "label": "MOUNTED",
+            "summary": "Remotes responding within inclusive timeout budget mount live widgets."
+          },
+          {
+            "id": "backoff",
+            "label": "Backoff Retry",
+            "summary": "Aborted attempts wait over deterministic exponential backoff delays."
+          },
+          {
+            "id": "fallback",
+            "label": "FALLBACK_UI",
+            "summary": "Budget overflow isolates slow billing cleanly inside fallback UI."
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Latency timeout guard monitors remote fetches against strict deadline budgets.",
+            "caption": "Timeout guard monitors remote fetches against strict deadline budgets.",
             "currentState": "fetching",
-            "transition": { "from": "fetching", "to": "fetching", "label": "Boundary (3000,3000) -> false | (3001,3000) -> true" },
-            "tone": "data"
+            "transition": {
+              "from": "fetching",
+              "to": "fetching",
+              "label": "Boundary (3000,3000) -> false | (3001,3000) -> true"
+            },
+            "tone": "data",
+            "summary": "Latency monitor checks every remote script fetch against deadline.",
+            "summaries": {
+              "fetching": "Latency monitor checks every remote script fetch against deadline.",
+              "mounted": "Remotes responding within inclusive timeout budget mount live widgets.",
+              "backoff": "Aborted attempts wait over deterministic exponential backoff delays.",
+              "fallback": "Budget overflow isolates slow billing cleanly inside fallback UI."
+            }
           },
           {
             "at": "say4",
-            "caption": "Deterministic exponential backoff spaces retries cleanly after transient spikes.",
+            "caption": "Deterministic exponential backoff spaces retries cleanly after spikes.",
             "currentState": "backoff",
-            "transition": { "from": "fetching", "to": "backoff", "label": "Fast budget (50,50) -> false | (51,50) -> true" },
-            "tone": "data"
+            "transition": {
+              "from": "fetching",
+              "to": "backoff",
+              "label": "Fast budget (50,50) -> false | (51,50) -> true"
+            },
+            "tone": "data",
+            "summary": "Aborted attempts wait over deterministic exponential backoff delays.",
+            "summaries": {
+              "fetching": "Latency monitor checks every remote script fetch against deadline.",
+              "mounted": "Remotes responding within inclusive timeout budget mount live widgets.",
+              "backoff": "Aborted attempts wait over deterministic exponential backoff delays.",
+              "fallback": "Budget overflow isolates slow billing cleanly inside fallback UI."
+            }
           },
           {
             "at": "say12",
-            "caption": "Exact inclusive deadline stays within budget and mounts fast remotes smoothly.",
+            "caption": "Exact inclusive deadline stays on budget and mounts fast remotes.",
             "currentState": "mounted",
-            "transition": { "from": "fetching", "to": "mounted", "label": "JobsRemote -> MOUNTED (420ms)" },
-            "tone": "ok"
+            "transition": {
+              "from": "fetching",
+              "to": "mounted",
+              "label": "JobsRemote -> MOUNTED (420ms)"
+            },
+            "tone": "ok",
+            "summary": "Remotes responding within inclusive timeout budget mount live widgets.",
+            "summaries": {
+              "fetching": "Latency monitor checks every remote script fetch against deadline.",
+              "mounted": "Remotes responding within inclusive timeout budget mount live widgets.",
+              "backoff": "Aborted attempts wait over deterministic exponential backoff delays.",
+              "fallback": "Budget overflow isolates slow billing cleanly inside fallback UI."
+            }
           },
           {
             "at": "say17",
             "caption": "Exceeded timeout isolates slow billing cleanly into calm fallback banner.",
             "currentState": "fallback",
-            "transition": { "from": "backoff", "to": "fallback", "label": "BillingRemote -> FALLBACK_UI | backoffsMs=100,200" },
-            "tone": "error"
+            "transition": {
+              "from": "backoff",
+              "to": "fallback",
+              "label": "420"
+            },
+            "tone": "error",
+            "summary": "Budget overflow isolates slow billing cleanly inside fallback UI.",
+            "summaries": {
+              "fetching": "Latency monitor checks every remote script fetch against deadline.",
+              "mounted": "Remotes responding within inclusive timeout budget mount live widgets.",
+              "backoff": "Aborted attempts wait over deterministic exponential backoff delays.",
+              "fallback": "Budget overflow isolates slow billing cleanly inside fallback UI."
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -484,124 +836,248 @@
       "partTitle": "PinIT's End-to-End Federated Shell: Active Event Bus & Runtime Composition",
       "codeHash": "e325329b0a5b003fa51820cb47f3bd86d416286a6a795d3afde4f9679d6b1e19",
       "spec": {
-        "template": "flow",
-        "title": "Federated Shell Event Bus Composition",
+        "template": "architecture-map",
+        "title": "Federated Shell Timeout Fault Isolation & Active Event Bus",
+        "groups": [
+          {
+            "id": "core",
+            "label": "Shell Platform",
+            "tone": "data"
+          },
+          {
+            "id": "rem",
+            "label": "Federated Remotes",
+            "tone": "idle"
+          }
+        ],
         "nodes": [
-          { "id": "react", "label": "sharedReact", "tappable": true },
-          { "id": "guard", "label": "mountRemote", "tappable": true },
-          { "id": "bus", "label": "dispatchGlobalEvent", "tappable": true },
-          { "id": "nav", "label": "navBadgeCount", "tappable": true }
+          {
+            "id": "bus",
+            "label": "onGlobalEvent",
+            "groupId": "core",
+            "subtitle": "Typed pub-sub",
+            "tone": "ok"
+          },
+          {
+            "id": "nav",
+            "label": "NavRemote",
+            "groupId": "rem",
+            "subtitle": "MOUNTED",
+            "tone": "ok"
+          },
+          {
+            "id": "bill",
+            "label": "BillingRemote",
+            "groupId": "rem",
+            "subtitle": "FALLBACK_UI",
+            "tone": "error"
+          }
+        ],
+        "edges": [
+          {
+            "from": "bus",
+            "to": "nav",
+            "label": "SAVED_JOBS_UPDATED"
+          },
+          {
+            "from": "bus",
+            "to": "bill",
+            "label": "Timeout Isolated",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Host and remotes negotiate one shared React version before rendering.",
+            "activeNodeId": "bus",
+            "activeGroupId": "core",
             "values": {
-              "react": { "text": "18.3.1" },
-              "guard": { "text": "NavRemote" },
-              "bus": { "text": "onGlobalEvent" },
-              "nav": { "text": "navBadgeCount" }
+              "bus": {
+                "var": "sharedReact",
+                "line": 29
+              }
             },
-            "tones": { "react": "ok", "guard": "idle", "bus": "idle", "nav": "idle" },
-            "arrows": [["react", "guard"]]
+            "tones": {
+              "bus": "ok"
+            }
           },
           {
             "at": "say5",
-            "caption": "Timeout guard mounts healthy nav remote while isolating slow billing cleanly.",
+            "caption": "Timeout guard mounts healthy nav remote while isolating slow billing.",
+            "activeNodeId": "bill",
+            "activeEdge": [
+              "bus",
+              "bill"
+            ],
             "values": {
-              "react": { "text": "18.3.1" },
-              "guard": { "out": 1 },
-              "bus": { "text": "onGlobalEvent" },
-              "nav": { "text": "0" }
+              "nav": {
+                "var": "navStatus",
+                "line": 30
+              },
+              "bill": {
+                "var": "billingStatus",
+                "line": 31
+              }
             },
-            "tones": { "react": "ok", "guard": "data", "bus": "idle", "nav": "idle" },
-            "arrows": [["guard", "bus"]]
+            "tones": {
+              "nav": "ok",
+              "bill": "error"
+            }
           },
           {
             "at": "say6",
             "caption": "Active event bus delivers saved jobs update with zero direct mutation.",
+            "activeNodeId": "nav",
+            "activeEdge": [
+              "bus",
+              "nav"
+            ],
             "values": {
-              "react": { "text": "18.3.1" },
-              "guard": { "text": "NavRemote" },
-              "bus": { "text": "SAVED_JOBS_UPDATED" },
-              "nav": { "out": 2 }
+              "nav": {
+                "out": 2
+              }
             },
-            "tones": { "react": "ok", "guard": "ok", "bus": "data", "nav": "ok" },
-            "arrows": [["bus", "nav"]]
+            "packetLabel": "SAVED_JOBS_UPDATED",
+            "tones": {
+              "bus": "ok",
+              "nav": "ok"
+            }
           },
           {
             "at": "say8",
             "caption": "Federated shell verifies singleton lock, timeout fallback, and cleanup.",
+            "activeNodeId": "bus",
             "values": {
-              "react": { "text": "18.3.1" },
-              "guard": { "out": 1 },
-              "bus": { "text": "unsubNav" },
-              "nav": { "out": 2 }
+              "bus": {
+                "out": 1
+              },
+              "nav": {
+                "out": 2
+              }
             },
-            "tones": { "react": "ok", "guard": "ok", "bus": "ok", "nav": "ok" },
-            "arrows": [["react", "guard"], ["guard", "bus"], ["bus", "nav"]]
+            "tones": {
+              "bus": "ok",
+              "nav": "ok",
+              "bill": "error"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Federated Shell Event Bus Composition",
+        "template": "architecture-map",
+        "title": "Federated Shell Timeout Fault Isolation & Active Event Bus",
+        "groups": [
+          {
+            "id": "core",
+            "label": "Shell Platform",
+            "tone": "data"
+          },
+          {
+            "id": "rem",
+            "label": "Federated Remotes",
+            "tone": "idle"
+          }
+        ],
         "nodes": [
-          { "id": "react", "label": "sharedReact", "tappable": true },
-          { "id": "guard", "label": "mountRemote", "tappable": true },
-          { "id": "bus", "label": "dispatchGlobalEvent", "tappable": true },
-          { "id": "nav", "label": "navBadgeCount", "tappable": true }
+          {
+            "id": "bus",
+            "label": "onGlobalEvent",
+            "groupId": "core",
+            "subtitle": "Typed pub-sub",
+            "tone": "ok"
+          },
+          {
+            "id": "nav",
+            "label": "NavRemote",
+            "groupId": "rem",
+            "subtitle": "MOUNTED",
+            "tone": "ok"
+          },
+          {
+            "id": "bill",
+            "label": "BillingRemote",
+            "groupId": "rem",
+            "subtitle": "FALLBACK_UI",
+            "tone": "error"
+          }
+        ],
+        "edges": [
+          {
+            "from": "bus",
+            "to": "nav",
+            "label": "SAVED_JOBS_UPDATED"
+          },
+          {
+            "from": "bus",
+            "to": "bill",
+            "label": "Timeout Isolated",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Host and remotes negotiate one shared React version before rendering.",
+            "activeNodeId": "bus",
+            "activeGroupId": "core",
             "values": {
-              "react": "Negotiated '18.3.1'",
-              "guard": "Preparing mounts",
-              "bus": "Idle",
-              "nav": "Initial badge = 0"
+              "bus": "18.3.1"
             },
-            "tones": { "react": "ok", "guard": "idle", "bus": "idle", "nav": "idle" },
-            "arrows": [["react", "guard"]]
+            "tones": {
+              "bus": "ok"
+            }
           },
           {
             "at": "say5",
-            "caption": "Timeout guard mounts healthy nav remote while isolating slow billing cleanly.",
+            "caption": "Timeout guard mounts healthy nav remote while isolating slow billing.",
+            "activeNodeId": "bill",
+            "activeEdge": [
+              "bus",
+              "bill"
+            ],
             "values": {
-              "react": "SharedReact=18.3.1",
-              "guard": "SharedReact=18.3.1 | NavRemote:MOUNTED | BillingRemote:FALLBACK_UI",
-              "bus": "Nav subscribed",
-              "nav": "Badge = 0"
+              "nav": "NavRemote:MOUNTED",
+              "bill": "BillingRemote:FALLBACK_UI"
             },
-            "tones": { "react": "ok", "guard": "data", "bus": "idle", "nav": "idle" },
-            "arrows": [["guard", "bus"]]
+            "tones": {
+              "nav": "ok",
+              "bill": "error"
+            }
           },
           {
             "at": "say6",
             "caption": "Active event bus delivers saved jobs update with zero direct mutation.",
+            "activeNodeId": "nav",
+            "activeEdge": [
+              "bus",
+              "nav"
+            ],
             "values": {
-              "react": "SharedReact=18.3.1",
-              "guard": "NavRemote:MOUNTED",
-              "bus": "dispatchGlobalEvent(itemCount: 2)",
               "nav": "EventBus navBadgeCount=2 (unsub ignored 99 cleanly)"
             },
-            "tones": { "react": "ok", "guard": "ok", "bus": "data", "nav": "ok" },
-            "arrows": [["bus", "nav"]]
+            "packetLabel": "SAVED_JOBS_UPDATED",
+            "tones": {
+              "bus": "ok",
+              "nav": "ok"
+            }
           },
           {
             "at": "say8",
             "caption": "Federated shell verifies singleton lock, timeout fallback, and cleanup.",
+            "activeNodeId": "bus",
             "values": {
-              "react": "SharedReact=18.3.1",
-              "guard": "SharedReact=18.3.1 | NavRemote:MOUNTED | BillingRemote:FALLBACK_UI",
-              "bus": "unsubNav() detached cleanly",
+              "bus": "SharedReact=18.3.1 | NavRemote:MOUNTED | BillingRemote:FALLBACK_UI",
               "nav": "EventBus navBadgeCount=2 (unsub ignored 99 cleanly)"
             },
-            "tones": { "react": "ok", "guard": "ok", "bus": "ok", "nav": "ok" },
-            "arrows": [["react", "guard"], ["guard", "bus"], ["bus", "nav"]]
+            "tones": {
+              "bus": "ok",
+              "nav": "ok",
+              "bill": "error"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

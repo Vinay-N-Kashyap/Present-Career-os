@@ -11,6 +11,7 @@ import { generateLessonPuzzle, generateRapidFireBattle } from '@/lib/puzzles/les
 import { parseQuestId } from '@/lib/data/curriculumEnricher';
 import { getLongLessonAsync } from '@/lib/data/longLessonClient';
 import { VisualStage } from './visuals';
+import { InlineFormattedText, INLINE_CODE_STYLE, parseInlineMarkdownSegments } from './InlineFormattedText';
 import type { LessonVisual } from '@/lib/types/lessonVisual';
 import {
   getTappableLabelsForVisual,
@@ -80,31 +81,34 @@ interface LessonContentRendererProps {
   currentPieceAt?: string | null;
 }
 
-function renderWithTappableWords(
-  text: string,
+function renderTappableLeafText(
+  leafText: string,
+  keyPrefix: string,
   labels: string[],
+  usedLabels: Set<string>,
   highlightedLabel: string | null,
   onWordClick: (label: string) => void,
-  onWordHover?: (label: string | null) => void,
-  _isSpokenParagraph?: boolean,
-  _audioProgress?: number
+  onWordHover?: (label: string | null) => void
 ): React.ReactNode {
-  if (!text) return text;
-  const tokens = tokenizeParagraphWithUnderlines(text, labels);
+  const remaining = labels.filter((l) => l && !usedLabels.has(l.toLowerCase()));
+  if (!leafText || remaining.length === 0) return leafText;
 
+  const tokens = tokenizeParagraphWithUnderlines(leafText, remaining);
   if (tokens.length <= 1 && (!tokens[0] || !tokens[0].isUnderlined)) {
-    return text;
+    return leafText;
   }
+
   return tokens.map((token, idx) => {
     if (!token.isUnderlined || !token.matchedLabel) {
-      return <React.Fragment key={idx}>{token.text}</React.Fragment>;
+      return <React.Fragment key={`${keyPrefix}-t-${idx}`}>{token.text}</React.Fragment>;
     }
     const lowerKey = token.matchedLabel.toLowerCase();
+    usedLabels.add(lowerKey);
     const isHighlighted = highlightedLabel && highlightedLabel.toLowerCase() === lowerKey;
 
     return (
       <button
-        key={idx}
+        key={`${keyPrefix}-b-${idx}`}
         type="button"
         data-testid={`tappable-word-${lowerKey}`}
         onClick={(e) => {
@@ -130,6 +134,56 @@ function renderWithTappableWords(
       >
         {token.text}
       </button>
+    );
+  });
+}
+
+function renderWithTappableWords(
+  text: string,
+  labels: string[],
+  highlightedLabel: string | null,
+  onWordClick: (label: string) => void,
+  onWordHover?: (label: string | null) => void,
+  _isSpokenParagraph?: boolean,
+  _audioProgress?: number
+): React.ReactNode {
+  if (!text) return text;
+  if (!labels || labels.length === 0) {
+    return <InlineFormattedText text={text} />;
+  }
+
+  const segments = parseInlineMarkdownSegments(text);
+  const usedLabels = new Set<string>();
+
+  return segments.map((seg, idx) => {
+    if (seg.type === 'code') {
+      return (
+        <code key={idx} style={INLINE_CODE_STYLE}>
+          {renderTappableLeafText(seg.value, `c-${idx}`, labels, usedLabels, highlightedLabel, onWordClick, onWordHover)}
+        </code>
+      );
+    }
+    if (seg.type === 'bold') {
+      return (
+        <strong key={idx} style={{ fontWeight: 700 }}>
+          {seg.children.map((child, cIdx) =>
+            child.type === 'code' ? (
+              <code key={`bc-${idx}-${cIdx}`} style={INLINE_CODE_STYLE}>
+                {renderTappableLeafText(child.value, `bc-${idx}-${cIdx}`, labels, usedLabels, highlightedLabel, onWordClick, onWordHover)}
+              </code>
+            ) : (
+              <React.Fragment key={`bt-${idx}-${cIdx}`}>
+                {renderTappableLeafText(child.value, `bt-${idx}-${cIdx}`, labels, usedLabels, highlightedLabel, onWordClick, onWordHover)}
+              </React.Fragment>
+            )
+          )}
+        </strong>
+      );
+    }
+    return (
+      <React.Fragment key={idx}>
+        {renderTappableLeafText(seg.value, `p-${idx}`, labels, usedLabels, highlightedLabel, onWordClick, onWordHover)}
+      </React.Fragment>
     );
   });
 }
@@ -390,6 +444,7 @@ export function LessonContentRenderer({
               onSyncWithVoice={onSyncWithVoice || (() => {})}
               highlightedLabel={highlightedLabel}
               onShapeTap={handleTriggerHighlight}
+              fallbackNote={currentSlideData?.visualFallbackNote ?? null}
             />
           </div>
         )}
@@ -749,7 +804,7 @@ export function LessonContentRenderer({
                       </div>
                       <ul style={{ listStyleType: 'none', paddingLeft: 0, display: 'flex', flexDirection: 'column', gap: 8, margin: 0 }}>
                         {bulletPoints.map((bp: string, i: number) => (
-                          <li key={i} style={{ fontSize: 12.5, color: 'var(--t2)', lineHeight: 1.45 }}>{bp}</li>
+                          <li key={i} style={{ fontSize: 12.5, color: 'var(--t2)', lineHeight: 1.45 }}><InlineFormattedText text={bp} /></li>
                         ))}
                       </ul>
                     </div>
@@ -880,7 +935,7 @@ export function LessonContentRenderer({
                       </div>
 
                       <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--t1)', margin: 0, lineHeight: 1.45 }}>
-                        {slide.mcq.question}
+                        <InlineFormattedText text={slide.mcq.question} />
                       </p>
 
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -982,7 +1037,7 @@ export function LessonContentRenderer({
                               }}>
                                 {String.fromCharCode(65 + oIdx)}
                               </span>
-                              <span style={{ flex: 1, lineHeight: 1.4 }}>{option}</span>
+                              <span style={{ flex: 1, lineHeight: 1.4 }}><InlineFormattedText text={option} /></span>
                             </button>
                           );
                         })}
@@ -1006,7 +1061,7 @@ export function LessonContentRenderer({
                         }}>
                           <span>
                             {slideAnswerFeedback[currentSlide - 1].isCorrect ? '✓ ' : '⚠️ '}
-                            {slideAnswerFeedback[currentSlide - 1].feedback}
+                            <InlineFormattedText text={slideAnswerFeedback[currentSlide - 1].feedback} />
                           </span>
                           {!slideAnswerFeedback[currentSlide - 1].isCorrect && (
                             <button
@@ -1113,6 +1168,62 @@ export function LessonContentRenderer({
                           >
                             👎 No, explain further
                           </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {((Array.isArray(slide.lessonSummary) && slide.lessonSummary.length > 0) || slide.lessonProjectStep) && (
+                    <div
+                      data-testid="lesson-final-takeaways"
+                      style={{
+                        padding: '14px 16px',
+                        borderRadius: 14,
+                        background: 'rgba(var(--accent-rgb, 99, 102, 241), 0.06)',
+                        border: '1px solid rgba(var(--accent-rgb, 99, 102, 241), 0.25)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 10,
+                      }}
+                    >
+                      {Array.isArray(slide.lessonSummary) && slide.lessonSummary.length > 0 && (
+                        <div>
+                          <div style={{ fontSize: 12.5, fontWeight: 900, color: 'var(--accent)', marginBottom: 6 }}>
+                            📌 Today&apos;s Key Takeaways
+                          </div>
+                          <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                            {slide.lessonSummary.map((item: string, sIdx: number) => (
+                              <li key={sIdx} style={{ fontSize: 12.5, color: 'var(--t1)', lineHeight: 1.45 }}>
+                                <InlineFormattedText text={item} />
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {slide.lessonProjectStep && (
+                        <div style={{ paddingTop: Array.isArray(slide.lessonSummary) && slide.lessonSummary.length > 0 ? 8 : 0, borderTop: Array.isArray(slide.lessonSummary) && slide.lessonSummary.length > 0 ? '1px solid var(--border)' : 'none' }}>
+                          <div style={{ fontSize: 12.5, fontWeight: 900, color: 'var(--success)', marginBottom: 4 }}>
+                            🛠️ Project Milestone{slide.lessonProjectStep.title ? `: ${slide.lessonProjectStep.title}` : ''}
+                          </div>
+                          {(slide.lessonProjectStep.description || slide.lessonProjectStep.goal) && (
+                            <p style={{ margin: '0 0 6px 0', fontSize: 12.5, color: 'var(--t2)', lineHeight: 1.45 }}>
+                              <InlineFormattedText text={slide.lessonProjectStep.description || slide.lessonProjectStep.goal} />
+                            </p>
+                          )}
+                          {Array.isArray(slide.lessonProjectStep.tasks || slide.lessonProjectStep.steps) && (
+                            <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 3 }}>
+                              {(slide.lessonProjectStep.tasks || slide.lessonProjectStep.steps).map((step: string, stIdx: number) => (
+                                <li key={stIdx} style={{ fontSize: 12, color: 'var(--t2)', lineHeight: 1.4 }}>
+                                  <InlineFormattedText text={step} />
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {slide.lessonProjectStep.deliverable && (
+                            <div style={{ marginTop: 6, fontSize: 12, color: 'var(--t1)', fontWeight: 600 }}>
+                              Deliverable: <InlineFormattedText text={slide.lessonProjectStep.deliverable} />
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>

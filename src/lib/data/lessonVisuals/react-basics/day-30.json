@@ -1,121 +1,426 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 30,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T12:05:00.000Z",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "The Full-Stack Map of PinIT: How All 30 Days Connect Together",
       "codeHash": "09e5be47661819468a9462a49b42be4b5fb024561439146f52be1d04306a2aad",
       "spec": {
-        "template": "flow",
-        "title": "PinIT 4-Layer Request Lifecycle: UI -> Auth -> API -> PostgreSQL",
+        "template": "architecture-map",
+        "title": "PinIT 4-Layer Architecture: BrowserUI -> AuthCSRF -> APIValidate -> PostgreSQL",
+        "groups": [
+          {
+            "id": "l1",
+            "label": "Layer 1 UI",
+            "tone": "data"
+          },
+          {
+            "id": "l2",
+            "label": "Layer 2 Auth",
+            "tone": "data"
+          },
+          {
+            "id": "l3",
+            "label": "Layer 3 API",
+            "tone": "data"
+          },
+          {
+            "id": "l4",
+            "label": "Layer 4 DB",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "req", "label": "req", "tappable": true },
-          { "id": "traceFullStackRequest", "label": "traceFullStackRequest", "tappable": true },
-          { "id": "PostgreSQL", "label": "PostgreSQL", "tappable": true }
+          {
+            "id": "BrowserUI",
+            "label": "BrowserUI",
+            "groupId": "l1",
+            "subtitle": "React & Hooks",
+            "badge": "POST /api/jobs",
+            "tappable": false
+          },
+          {
+            "id": "AuthCSRF",
+            "label": "AuthCSRF",
+            "groupId": "l2",
+            "subtitle": "Cookie & CSRF",
+            "badge": "401 Guard",
+            "tappable": false
+          },
+          {
+            "id": "APIValidate",
+            "label": "APIValidate",
+            "groupId": "l3",
+            "subtitle": "validateJobPayload",
+            "badge": "422 Guard",
+            "tappable": false
+          },
+          {
+            "id": "PostgreSQL",
+            "label": "PostgreSQL",
+            "groupId": "l4",
+            "subtitle": "FK & Pooled Tx",
+            "badge": "201 Created",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "BrowserUI",
+            "to": "AuthCSRF",
+            "label": "Cookie+CSRF"
+          },
+          {
+            "from": "AuthCSRF",
+            "to": "APIValidate",
+            "label": "Verified"
+          },
+          {
+            "from": "APIValidate",
+            "to": "PostgreSQL",
+            "label": "INSERT"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Capture user clicks cleanly in React UI components and state hooks first.",
-            "values": {
-              "req": { "text": "Maya" },
-              "traceFullStackRequest": { "text": "React" },
-              "PostgreSQL": { "text": "201" }
+            "caption": "Capture Maya form clicks cleanly inside React UI components and state.",
+            "activeGroupId": "l1",
+            "activeNodeId": "BrowserUI",
+            "activeEdge": [
+              "BrowserUI",
+              "AuthCSRF"
+            ],
+            "packetLabel": {
+              "text": "Add Job"
             },
-            "tones": { "req": "data", "traceFullStackRequest": "data", "PostgreSQL": "idle" },
-            "arrows": [["req", "traceFullStackRequest"]]
-          },
-          {
-            "at": "say5",
-            "caption": "Send HttpOnly session cookies and CSRF headers cleanly across the network.",
             "values": {
-              "req": { "text": "Guest" },
-              "traceFullStackRequest": { "out": 2 },
-              "PostgreSQL": { "text": "401" }
+              "BrowserUI": {
+                "text": "Maya"
+              },
+              "AuthCSRF": {
+                "text": "HttpOnly"
+              }
             },
-            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "idle" },
-            "arrows": [["req", "traceFullStackRequest"]]
-          },
-          {
-            "at": "say6",
-            "caption": "Guard API routes with CSRF checks and validateJobPayload before saving.",
-            "values": {
-              "req": { "text": "Hi" },
-              "traceFullStackRequest": { "out": 3 },
-              "PostgreSQL": { "text": "422" }
+            "tones": {
+              "BrowserUI": "data",
+              "AuthCSRF": "idle",
+              "APIValidate": "idle",
+              "PostgreSQL": "idle"
             },
-            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "idle" },
-            "arrows": [["req", "traceFullStackRequest"]]
+            "tone": "data"
           },
           {
             "at": "say10",
-            "caption": "Trace a valid job click cleanly from React UI down to PostgreSQL storage.",
-            "values": {
-              "req": { "out": 2 },
-              "traceFullStackRequest": { "out": 3 },
-              "PostgreSQL": { "out": 1 }
+            "caption": "Trace valid clicks through UI, Auth, validation, and PostgreSQL storage.",
+            "activeGroupId": "l4",
+            "activeNodeId": "PostgreSQL",
+            "activeEdges": [
+              [
+                "BrowserUI",
+                "AuthCSRF"
+              ],
+              [
+                "AuthCSRF",
+                "APIValidate"
+              ],
+              [
+                "APIValidate",
+                "PostgreSQL"
+              ]
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "ok" },
-            "arrows": [["req", "traceFullStackRequest"], ["traceFullStackRequest", "PostgreSQL"]]
+            "values": {
+              "BrowserUI": {
+                "text": "React Engineer"
+              },
+              "AuthCSRF": {
+                "text": "Maya"
+              },
+              "APIValidate": {
+                "text": "201"
+              },
+              "PostgreSQL": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "BrowserUI": "ok",
+              "AuthCSRF": "ok",
+              "APIValidate": "ok",
+              "PostgreSQL": "ok"
+            },
+            "tone": "ok"
+          },
+          {
+            "at": "say11",
+            "caption": "Stop missing cookies at Auth and short titles at validation before DB.",
+            "activeGroupId": "l2",
+            "activeNodeId": "AuthCSRF",
+            "activeEdge": [
+              "BrowserUI",
+              "AuthCSRF"
+            ],
+            "packetLabel": {
+              "out": 2
+            },
+            "values": {
+              "BrowserUI": {
+                "text": "Guest"
+              },
+              "AuthCSRF": {
+                "out": 2
+              },
+              "APIValidate": {
+                "out": 3
+              },
+              "PostgreSQL": {
+                "text": "PostgreSQL"
+              }
+            },
+            "tones": {
+              "BrowserUI": "data",
+              "AuthCSRF": "error",
+              "APIValidate": "error",
+              "PostgreSQL": "idle"
+            },
+            "tone": "error"
+          },
+          {
+            "at": "say13",
+            "caption": "Verify every Month layer works smoothly inside one connected application.",
+            "activeGroupId": "l3",
+            "activeNodeId": "APIValidate",
+            "activeEdges": [
+              [
+                "AuthCSRF",
+                "APIValidate"
+              ],
+              [
+                "APIValidate",
+                "PostgreSQL"
+              ]
+            ],
+            "packetLabel": {
+              "out": 3
+            },
+            "values": {
+              "AuthCSRF": {
+                "out": 2
+              },
+              "APIValidate": {
+                "out": 3
+              },
+              "PostgreSQL": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "BrowserUI": "ok",
+              "AuthCSRF": "error",
+              "APIValidate": "error",
+              "PostgreSQL": "ok"
+            },
+            "tone": "data"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "PinIT 4-Layer Request Lifecycle: UI -> Auth -> API -> PostgreSQL",
+        "template": "architecture-map",
+        "title": "PinIT 4-Layer Architecture: BrowserUI -> AuthCSRF -> APIValidate -> PostgreSQL",
+        "groups": [
+          {
+            "id": "l1",
+            "label": "Layer 1 UI",
+            "tone": "data"
+          },
+          {
+            "id": "l2",
+            "label": "Layer 2 Auth",
+            "tone": "data"
+          },
+          {
+            "id": "l3",
+            "label": "Layer 3 API",
+            "tone": "data"
+          },
+          {
+            "id": "l4",
+            "label": "Layer 4 DB",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "req", "label": "req", "tappable": true },
-          { "id": "traceFullStackRequest", "label": "traceFullStackRequest", "tappable": true },
-          { "id": "PostgreSQL", "label": "PostgreSQL", "tappable": true }
+          {
+            "id": "BrowserUI",
+            "label": "BrowserUI",
+            "groupId": "l1",
+            "subtitle": "React & Hooks",
+            "badge": "POST /api/jobs",
+            "tappable": false
+          },
+          {
+            "id": "AuthCSRF",
+            "label": "AuthCSRF",
+            "groupId": "l2",
+            "subtitle": "Cookie & CSRF",
+            "badge": "401 Guard",
+            "tappable": false
+          },
+          {
+            "id": "APIValidate",
+            "label": "APIValidate",
+            "groupId": "l3",
+            "subtitle": "validateJobPayload",
+            "badge": "422 Guard",
+            "tappable": false
+          },
+          {
+            "id": "PostgreSQL",
+            "label": "PostgreSQL",
+            "groupId": "l4",
+            "subtitle": "FK & Pooled Tx",
+            "badge": "201 Created",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "BrowserUI",
+            "to": "AuthCSRF",
+            "label": "Cookie+CSRF"
+          },
+          {
+            "from": "AuthCSRF",
+            "to": "APIValidate",
+            "label": "Verified"
+          },
+          {
+            "from": "APIValidate",
+            "to": "PostgreSQL",
+            "label": "INSERT"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Capture user clicks cleanly in React UI components and state hooks first.",
+            "caption": "Capture Maya form clicks cleanly inside React UI components and state.",
+            "activeGroupId": "l1",
+            "activeNodeId": "BrowserUI",
+            "activeEdge": [
+              "BrowserUI",
+              "AuthCSRF"
+            ],
+            "packetLabel": "Add Job",
             "values": {
-              "req": "Maya clicks 'Add Job' in Layer 1 React UI",
-              "traceFullStackRequest": "Builds POST /api/jobs payload from form state",
-              "PostgreSQL": "Waiting for verified server request"
+              "BrowserUI": "Maya",
+              "AuthCSRF": "HttpOnly"
             },
-            "tones": { "req": "data", "traceFullStackRequest": "data", "PostgreSQL": "idle" },
-            "arrows": [["req", "traceFullStackRequest"]]
-          },
-          {
-            "at": "say5",
-            "caption": "Send HttpOnly session cookies and CSRF headers cleanly across the network.",
-            "values": {
-              "req": "Guest missing session cookie",
-              "traceFullStackRequest": "guest click -> L2 AUTH -> 401 Unauthorized (stopped before API)",
-              "PostgreSQL": "Protected — DB never touched!"
+            "tones": {
+              "BrowserUI": "data",
+              "AuthCSRF": "idle",
+              "APIValidate": "idle",
+              "PostgreSQL": "idle"
             },
-            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "idle" },
-            "arrows": [["req", "traceFullStackRequest"]]
-          },
-          {
-            "at": "say6",
-            "caption": "Guard API routes with CSRF checks and validateJobPayload before saving.",
-            "values": {
-              "req": "Short title 'Hi' (< 3 trimmed chars)",
-              "traceFullStackRequest": "short title -> L3 VALIDATE -> 422 Invalid title (stopped before DB)",
-              "PostgreSQL": "Protected — bad input blocked at door!"
-            },
-            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "idle" },
-            "arrows": [["req", "traceFullStackRequest"]]
+            "tone": "data"
           },
           {
             "at": "say10",
-            "caption": "Trace a valid job click cleanly from React UI down to PostgreSQL storage.",
+            "caption": "Trace valid clicks through UI, Auth, validation, and PostgreSQL storage.",
+            "activeGroupId": "l4",
+            "activeNodeId": "PostgreSQL",
+            "activeEdges": [
+              [
+                "BrowserUI",
+                "AuthCSRF"
+              ],
+              [
+                "AuthCSRF",
+                "APIValidate"
+              ],
+              [
+                "APIValidate",
+                "PostgreSQL"
+              ]
+            ],
+            "packetLabel": "valid click -> L4 DATABASE -> 201 Created (React Engineer saved for Maya)",
             "values": {
-              "req": "guest click -> L2 AUTH -> 401 Unauthorized (stopped before API)",
-              "traceFullStackRequest": "short title -> L3 VALIDATE -> 422 Invalid title (stopped before DB)",
+              "BrowserUI": "React Engineer",
+              "AuthCSRF": "Maya",
+              "APIValidate": "201",
               "PostgreSQL": "valid click -> L4 DATABASE -> 201 Created (React Engineer saved for Maya)"
             },
-            "tones": { "req": "error", "traceFullStackRequest": "error", "PostgreSQL": "ok" },
-            "arrows": [["req", "traceFullStackRequest"], ["traceFullStackRequest", "PostgreSQL"]]
+            "tones": {
+              "BrowserUI": "ok",
+              "AuthCSRF": "ok",
+              "APIValidate": "ok",
+              "PostgreSQL": "ok"
+            },
+            "tone": "ok"
+          },
+          {
+            "at": "say11",
+            "caption": "Stop missing cookies at Auth and short titles at validation before DB.",
+            "activeGroupId": "l2",
+            "activeNodeId": "AuthCSRF",
+            "activeEdge": [
+              "BrowserUI",
+              "AuthCSRF"
+            ],
+            "packetLabel": "guest click -> L2 AUTH -> 401 Unauthorized (stopped before API)",
+            "values": {
+              "BrowserUI": "Guest",
+              "AuthCSRF": "guest click -> L2 AUTH -> 401 Unauthorized (stopped before API)",
+              "APIValidate": "short title -> L3 VALIDATE -> 422 Invalid title (stopped before DB)",
+              "PostgreSQL": "PostgreSQL"
+            },
+            "tones": {
+              "BrowserUI": "data",
+              "AuthCSRF": "error",
+              "APIValidate": "error",
+              "PostgreSQL": "idle"
+            },
+            "tone": "error"
+          },
+          {
+            "at": "say13",
+            "caption": "Verify every Month layer works smoothly inside one connected application.",
+            "activeGroupId": "l3",
+            "activeNodeId": "APIValidate",
+            "activeEdges": [
+              [
+                "AuthCSRF",
+                "APIValidate"
+              ],
+              [
+                "APIValidate",
+                "PostgreSQL"
+              ]
+            ],
+            "packetLabel": "short title -> L3 VALIDATE -> 422 Invalid title (stopped before DB)",
+            "values": {
+              "AuthCSRF": "guest click -> L2 AUTH -> 401 Unauthorized (stopped before API)",
+              "APIValidate": "short title -> L3 VALIDATE -> 422 Invalid title (stopped before DB)",
+              "PostgreSQL": "valid click -> L4 DATABASE -> 201 Created (React Engineer saved for Maya)"
+            },
+            "tones": {
+              "BrowserUI": "ok",
+              "AuthCSRF": "error",
+              "APIValidate": "error",
+              "PostgreSQL": "ok"
+            },
+            "tone": "data"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -123,145 +428,223 @@
       "partTitle": "Instant Lookups with Normalized State: byId, allIds & normalizeJobList()",
       "codeHash": "96e38a934c8f7b883726c9c809772a683875322f909195b9deceeb3fa5a26cd5",
       "spec": {
-        "template": "compare",
-        "title": "Scanning Raw Job Arrays vs Normalized { byId, allIds } State",
-        "leftLabel": "Raw Array Lookups",
-        "rightLabel": "Normalized { byId, allIds }",
+        "template": "boxes",
+        "title": "Normalized Job Store: rawJobs -> { byId, allIds } & Immutable Update",
+        "boxes": [
+          {
+            "id": "rawJobs",
+            "label": "rawJobs",
+            "tappable": true
+          },
+          {
+            "id": "byId",
+            "label": "byId",
+            "tappable": true
+          },
+          {
+            "id": "allIds",
+            "label": "allIds",
+            "tappable": true
+          },
+          {
+            "id": "updatedById",
+            "label": "updatedById",
+            "tappable": true
+          }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Scanning arrays slows lookups and risks stale copies across screens.",
-            "left": {
-              "code": "jobs.find((j) => j.id === 'j2')",
-              "result": { "var": "rawJobs", "line": 11 },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "byId['j2'] instant single-step lookup",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Pair an instant byId lookup dictionary with an ordered allIds display list.",
-            "left": {
-              "code": "Duplicate job copies drift out of sync",
-              "result": { "text": "INTERVIEWING" },
-              "tone": "error",
-              "checks": []
+            "caption": "Pair a fast byId dictionary with an ordered allIds array for instant reads.",
+            "values": {
+              "rawJobs": {
+                "var": "rawJobs",
+                "line": 11
+              },
+              "byId": {
+                "out": 2
+              },
+              "allIds": {
+                "out": 1
+              },
+              "updatedById": {
+                "text": "OFFER"
+              }
             },
-            "right": {
-              "code": "allIds.map((id) => byId[id])",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "rawJobs": "data",
+              "byId": "ok",
+              "allIds": "ok",
+              "updatedById": "idle"
             }
           },
           {
-            "at": "say7",
-            "caption": "Initialize an empty byId lookup object and an empty allIds order array.",
-            "left": {
-              "code": "Crashing if jobs is [] or null",
-              "result": { "text": "null" },
-              "tone": "idle",
-              "checks": []
+            "at": "say13",
+            "caption": "Return empty byId and allIds containers cleanly when given no jobs.",
+            "values": {
+              "rawJobs": {
+                "text": "[]"
+              },
+              "byId": {
+                "var": "empty",
+                "line": 19
+              },
+              "allIds": {
+                "out": 4
+              },
+              "updatedById": {
+                "text": "empty"
+              }
             },
-            "right": {
-              "code": "normalizeJobList([]) -> { byId: {}, allIds: [] }",
-              "result": { "out": 4 },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "rawJobs": "idle",
+              "byId": "ok",
+              "allIds": "ok",
+              "updatedById": "idle"
             }
           },
           {
             "at": "say15",
-            "caption": "Trace normalizeJobList preserving order and updating records immutably.",
-            "left": {
-              "code": "Before update: norm.byId['j2'].status",
-              "result": { "out": 2 },
-              "tone": "data",
-              "checks": []
+            "caption": "Normalize rawJobs into byId and update records immutably via spread.",
+            "values": {
+              "rawJobs": {
+                "var": "rawJobs",
+                "line": 11
+              },
+              "byId": {
+                "var": "norm",
+                "line": 17
+              },
+              "allIds": {
+                "out": 1
+              },
+              "updatedById": {
+                "var": "updatedById",
+                "line": 18
+              }
             },
-            "right": {
-              "code": "{ ...norm.byId, j2: { ...norm.byId.j2, status: 'OFFER' } }",
-              "result": { "out": 3 },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "rawJobs": "data",
+              "byId": "ok",
+              "allIds": "ok",
+              "updatedById": "ok"
+            }
+          },
+          {
+            "at": "say17",
+            "caption": "Keep one single source of truth across React views and backend tables.",
+            "values": {
+              "rawJobs": {
+                "var": "norm",
+                "line": 17
+              },
+              "byId": {
+                "out": 2
+              },
+              "allIds": {
+                "out": 1
+              },
+              "updatedById": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "rawJobs": "data",
+              "byId": "ok",
+              "allIds": "ok",
+              "updatedById": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Scanning Raw Job Arrays vs Normalized { byId, allIds } State",
-        "leftLabel": "Raw Array Lookups",
-        "rightLabel": "Normalized { byId, allIds }",
+        "template": "boxes",
+        "title": "Normalized Job Store: rawJobs -> { byId, allIds } & Immutable Update",
+        "boxes": [
+          {
+            "id": "rawJobs",
+            "label": "rawJobs",
+            "tappable": true
+          },
+          {
+            "id": "byId",
+            "label": "byId",
+            "tappable": true
+          },
+          {
+            "id": "allIds",
+            "label": "allIds",
+            "tappable": true
+          },
+          {
+            "id": "updatedById",
+            "label": "updatedById",
+            "tappable": true
+          }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Scanning arrays slows lookups and risks stale copies across screens.",
-            "left": {
-              "code": "jobs.find((j) => j.id === 'j2')",
-              "result": "Scans 3+ array items linearly on every lookup",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "byId['j2'] instant single-step lookup",
-              "result": "instant lookup j2 -> UI Engineer (INTERVIEWING)",
-              "tone": "ok",
-              "checks": []
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Pair an instant byId lookup dictionary with an ordered allIds display list.",
-            "left": {
-              "code": "Duplicate job copies drift out of sync",
-              "result": "Sidebar still shows old INTERVIEWING status!",
-              "tone": "error",
-              "checks": []
+            "caption": "Pair a fast byId dictionary with an ordered allIds array for instant reads.",
+            "values": {
+              "rawJobs": "[3 job objects]",
+              "byId": "instant lookup j2 -> UI Engineer (INTERVIEWING)",
+              "allIds": "allIds order -> j1, j2, j3",
+              "updatedById": "Awaiting immutable OFFER update"
             },
-            "right": {
-              "code": "allIds.map((id) => byId[id])",
-              "result": "allIds order -> j1, j2, j3 (exact order preserved!)",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "rawJobs": "data",
+              "byId": "ok",
+              "allIds": "ok",
+              "updatedById": "idle"
             }
           },
           {
-            "at": "say7",
-            "caption": "Initialize an empty byId lookup object and an empty allIds order array.",
-            "left": {
-              "code": "Crashing if jobs is [] or null",
-              "result": "Unguarded .forEach throws TypeError on null",
-              "tone": "idle",
-              "checks": []
+            "at": "say13",
+            "caption": "Return empty byId and allIds containers cleanly when given no jobs.",
+            "values": {
+              "rawJobs": "[]",
+              "byId": "{\"byId\":{},\"allIds\":[]}",
+              "allIds": "empty list -> ids=0, keys=0",
+              "updatedById": "Safely handles empty array"
             },
-            "right": {
-              "code": "normalizeJobList([]) -> { byId: {}, allIds: [] }",
-              "result": "empty list -> ids=0, keys=0",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "rawJobs": "idle",
+              "byId": "ok",
+              "allIds": "ok",
+              "updatedById": "idle"
             }
           },
           {
             "at": "say15",
-            "caption": "Trace normalizeJobList preserving order and updating records immutably.",
-            "left": {
-              "code": "Before update: norm.byId['j2'].status",
-              "result": "instant lookup j2 -> UI Engineer (INTERVIEWING)",
-              "tone": "data",
-              "checks": []
+            "caption": "Normalize rawJobs into byId and update records immutably via spread.",
+            "values": {
+              "rawJobs": "[3 job objects]",
+              "byId": "{ byId: { j1, j2, j3 }, allIds: [...] }",
+              "allIds": "allIds order -> j1, j2, j3",
+              "updatedById": "j2.status -> OFFER (immutable spread)"
             },
-            "right": {
-              "code": "{ ...norm.byId, j2: { ...norm.byId.j2, status: 'OFFER' } }",
-              "result": "after immutable update -> OFFER",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "rawJobs": "data",
+              "byId": "ok",
+              "allIds": "ok",
+              "updatedById": "ok"
+            }
+          },
+          {
+            "at": "say17",
+            "caption": "Keep one single source of truth across React views and backend tables.",
+            "values": {
+              "rawJobs": "{ byId, allIds }",
+              "byId": "instant lookup j2 -> UI Engineer (INTERVIEWING)",
+              "allIds": "allIds order -> j1, j2, j3",
+              "updatedById": "after immutable update -> OFFER"
+            },
+            "tones": {
+              "rawJobs": "data",
+              "byId": "ok",
+              "allIds": "ok",
+              "updatedById": "ok"
             }
           }
         ]
@@ -272,104 +655,242 @@
       "partTitle": "Pre-Launch Safety Check: Security Headers, Escaped Text & Ownership Guards",
       "codeHash": "1b492034b8cea89430c4f4d9768299d6fbaab7a107397b5d77e9b761397a13d7",
       "spec": {
-        "template": "boxes",
-        "title": "Pre-Launch Defense-in-Depth: Strict CSP, Escaped HTML & Ownership",
-        "boxes": [
-          { "id": "headers", "label": "headers", "tappable": true },
-          { "id": "escapeHtml", "label": "escapeHtml", "tappable": true },
-          { "id": "canEditJob", "label": "canEditJob", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Pre-Launch Security Gate: Strict CSP, escapeHtml() & canEditJob()",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "CSP",
+            "label": "CSP",
+            "role": "Headers",
+            "tappable": true
+          },
+          {
+            "id": "escapeHtml",
+            "label": "escapeHtml",
+            "role": "Text Guard",
+            "tappable": true
+          },
+          {
+            "id": "canEditJob",
+            "label": "canEditJob",
+            "role": "Owner Gate",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Ship a strict Content-Security-Policy without unsafe-eval or framing.",
-            "values": {
-              "headers": { "var": "headers", "line": 21 },
-              "escapeHtml": { "text": "DENY" },
-              "canEditJob": { "out": 1 }
+            "caption": "Ship strict CSP headers allowing self scripts without unsafe eval rules.",
+            "activeId": "CSP",
+            "callout": {
+              "var": "headers",
+              "line": 21
             },
-            "tones": { "headers": "ok", "escapeHtml": "data", "canEditJob": "ok" }
+            "statusBadge": {
+              "out": 1
+            },
+            "values": {
+              "CSP": {
+                "text": "DENY"
+              },
+              "escapeHtml": {
+                "text": "nosniff"
+              },
+              "canEditJob": {
+                "text": "ALLOW"
+              }
+            },
+            "tones": {
+              "CSP": "ok",
+              "escapeHtml": "idle",
+              "canEditJob": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say6",
-            "caption": "Escape raw HTML angle brackets so untrusted user text renders harmlessly.",
-            "values": {
-              "headers": { "text": "nosniff" },
-              "escapeHtml": { "out": 2 },
-              "canEditJob": { "text": "ALLOW" }
+            "caption": "Escape angle brackets with escapeHtml so untrusted text stays harmless.",
+            "activeId": "escapeHtml",
+            "callout": {
+              "text": "escapeHtml"
             },
-            "tones": { "headers": "ok", "escapeHtml": "ok", "canEditJob": "data" }
+            "statusBadge": {
+              "out": 2
+            },
+            "values": {
+              "CSP": {
+                "text": "default-src"
+              },
+              "escapeHtml": {
+                "text": "&lt;"
+              },
+              "canEditJob": {
+                "text": "ALLOW"
+              }
+            },
+            "tones": {
+              "CSP": "ok",
+              "escapeHtml": "ok",
+              "canEditJob": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Verify record ownership on the server so another user receives forbidden.",
-            "values": {
-              "headers": { "out": 3 },
-              "escapeHtml": { "text": "u2" },
-              "canEditJob": { "out": 4 }
+            "caption": "Block non-owners with forbidden status when ownerId mismatches user.",
+            "activeId": "canEditJob",
+            "callout": {
+              "text": "u2"
             },
-            "tones": { "headers": "ok", "escapeHtml": "error", "canEditJob": "error" }
+            "statusBadge": {
+              "out": 4
+            },
+            "values": {
+              "CSP": {
+                "text": "DENY"
+              },
+              "escapeHtml": {
+                "text": "nosniff"
+              },
+              "canEditJob": {
+                "text": "FORBIDDEN_403"
+              }
+            },
+            "tones": {
+              "CSP": "ok",
+              "escapeHtml": "ok",
+              "canEditJob": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say10",
-            "caption": "Trace strict headers, escaped script tags, and ownership access guards.",
-            "values": {
-              "headers": { "out": 1 },
-              "escapeHtml": { "out": 2 },
-              "canEditJob": { "out": 4 }
+            "caption": "Trace safe headers, escaped script tags, and owner access checks together.",
+            "activeId": "canEditJob",
+            "callout": {
+              "out": 1
             },
-            "tones": { "headers": "ok", "escapeHtml": "ok", "canEditJob": "error" }
+            "statusBadge": {
+              "out": 3
+            },
+            "values": {
+              "CSP": {
+                "var": "headers",
+                "line": 21
+              },
+              "escapeHtml": {
+                "out": 2
+              },
+              "canEditJob": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "CSP": "ok",
+              "escapeHtml": "ok",
+              "canEditJob": "ok"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Pre-Launch Defense-in-Depth: Strict CSP, Escaped HTML & Ownership",
-        "boxes": [
-          { "id": "headers", "label": "headers", "tappable": true },
-          { "id": "escapeHtml", "label": "escapeHtml", "tappable": true },
-          { "id": "canEditJob", "label": "canEditJob", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Pre-Launch Security Gate: Strict CSP, escapeHtml() & canEditJob()",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "CSP",
+            "label": "CSP",
+            "role": "Headers",
+            "tappable": true
+          },
+          {
+            "id": "escapeHtml",
+            "label": "escapeHtml",
+            "role": "Text Guard",
+            "tappable": true
+          },
+          {
+            "id": "canEditJob",
+            "label": "canEditJob",
+            "role": "Owner Gate",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Ship a strict Content-Security-Policy without unsafe-eval or framing.",
+            "caption": "Ship strict CSP headers allowing self scripts without unsafe eval rules.",
+            "activeId": "CSP",
+            "callout": "default-src 'self'; script-src 'self'",
+            "statusBadge": "CSP safe (no unsafe-eval)? true",
             "values": {
-              "headers": "default-src 'self'; script-src 'self'; frame-ancestors 'none'",
-              "escapeHtml": "X-Frame-Options: DENY blocks clickjacking",
-              "canEditJob": "CSP safe (no unsafe-eval)? true"
+              "CSP": "DENY framing",
+              "escapeHtml": "nosniff",
+              "canEditJob": "Ready"
             },
-            "tones": { "headers": "ok", "escapeHtml": "data", "canEditJob": "ok" }
+            "tones": {
+              "CSP": "ok",
+              "escapeHtml": "idle",
+              "canEditJob": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say6",
-            "caption": "Escape raw HTML angle brackets so untrusted user text renders harmlessly.",
+            "caption": "Escape angle brackets with escapeHtml so untrusted text stays harmless.",
+            "activeId": "escapeHtml",
+            "callout": "Escaped brackets cleanly",
+            "statusBadge": "escaped input -> &lt;script&gt;hi&lt;/script&gt;",
             "values": {
-              "headers": "X-Content-Type-Options: nosniff enabled",
-              "escapeHtml": "escaped input -> &lt;script&gt;hi&lt;/script&gt;",
-              "canEditJob": "Neutralized text can never execute as script"
+              "CSP": "default-src",
+              "escapeHtml": "&lt;script&gt;",
+              "canEditJob": "Ready"
             },
-            "tones": { "headers": "ok", "escapeHtml": "ok", "canEditJob": "data" }
+            "tones": {
+              "CSP": "ok",
+              "escapeHtml": "ok",
+              "canEditJob": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Verify record ownership on the server so another user receives forbidden.",
+            "caption": "Block non-owners with forbidden status when ownerId mismatches user.",
+            "activeId": "canEditJob",
+            "callout": "u2 !== u1 -> FORBIDDEN",
+            "statusBadge": "other user Sam -> FORBIDDEN_403",
             "values": {
-              "headers": "owner Maya -> ALLOW (u1 === u1)",
-              "escapeHtml": "Sam (u2) tries editing Maya's job (u1)",
-              "canEditJob": "other user Sam -> FORBIDDEN_403"
+              "CSP": "DENY",
+              "escapeHtml": "nosniff",
+              "canEditJob": "FORBIDDEN_403"
             },
-            "tones": { "headers": "ok", "escapeHtml": "error", "canEditJob": "error" }
+            "tones": {
+              "CSP": "ok",
+              "escapeHtml": "ok",
+              "canEditJob": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say10",
-            "caption": "Trace strict headers, escaped script tags, and ownership access guards.",
+            "caption": "Trace safe headers, escaped script tags, and owner access checks together.",
+            "activeId": "canEditJob",
+            "callout": "CSP safe (no unsafe-eval)? true",
+            "statusBadge": "owner Maya -> ALLOW",
             "values": {
-              "headers": "CSP safe (no unsafe-eval)? true",
-              "escapeHtml": "escaped input -> &lt;script&gt;hi&lt;/script&gt;",
-              "canEditJob": "other user Sam -> FORBIDDEN_403"
+              "CSP": "default-src 'self'",
+              "escapeHtml": "&lt;script&gt;hi&lt;/script&gt;",
+              "canEditJob": "ALLOW (u1)"
             },
-            "tones": { "headers": "ok", "escapeHtml": "ok", "canEditJob": "error" }
+            "tones": {
+              "CSP": "ok",
+              "escapeHtml": "ok",
+              "canEditJob": "ok"
+            },
+            "tone": "ok"
           }
         ]
       }
@@ -386,64 +907,84 @@
         "steps": [
           {
             "at": "say5",
-            "caption": "Measure how quickly the largest visible content finishes painting for LCP.",
+            "caption": "Measure how quickly the biggest visible page content appears on screen.",
             "left": {
               "code": "lcpMs: 3400 (> 2500ms budget)",
-              "result": { "var": "slow", "line": 13 },
+              "result": {
+                "var": "slow",
+                "line": 13
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "SSG/SSR + Server Components -> lcpMs: 1400",
-              "result": { "var": "tuned", "line": 12 },
+              "result": {
+                "var": "tuned",
+                "line": 12
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say9",
-            "caption": "Keep button clicks and typing snappy by lowering interaction delay for INP.",
+            "caption": "Keep button clicks and filter typing snappy by reducing interaction delay.",
             "left": {
               "code": "inpMs: 260 (sluggish clicks > 200ms)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "React.lazy + optimistic UI -> inpMs: 90",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say14",
-            "caption": "Reserve explicit image width and height so page cards never jump around.",
+            "caption": "Set explicit image width and height so cards never jump during loading.",
             "left": {
               "code": "Un-sized logo -> cls: 0.25 (layout jump!)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "<img width={40} height={40} /> -> cls: 0.04",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say16",
-            "caption": "Trace evaluateWebVitals passing tuned dashboards and flagging slow pages.",
+            "caption": "Trace tuned dashboards passing budgets while slow pages fail vitals.",
             "left": {
               "code": "evaluateWebVitals({ lcpMs: 3400, inpMs: 260, cls: 0.25 })",
-              "result": { "out": 2 },
+              "result": {
+                "var": "slow",
+                "line": 13
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
-              "code": "evaluateWebVitals({ lcpMs: 1400, inpMs: 90, cls: 0.04 })",
-              "result": { "out": 1 },
+              "code": "evaluateWebVitals({ lcpMs: 2500, inpMs: 200, cls: 0.1 })",
+              "result": {
+                "var": "boundary",
+                "line": 14
+              },
               "tone": "ok",
               "checks": []
             }
@@ -458,7 +999,7 @@
         "steps": [
           {
             "at": "say5",
-            "caption": "Measure how quickly the largest visible content finishes painting for LCP.",
+            "caption": "Measure how quickly the biggest visible page content appears on screen.",
             "left": {
               "code": "lcpMs: 3400 (> 2500ms budget)",
               "result": "Users wait over 3 seconds staring at blank UI",
@@ -474,7 +1015,7 @@
           },
           {
             "at": "say9",
-            "caption": "Keep button clicks and typing snappy by lowering interaction delay for INP.",
+            "caption": "Keep button clicks and filter typing snappy by reducing interaction delay.",
             "left": {
               "code": "inpMs: 260 (sluggish clicks > 200ms)",
               "result": "un-tuned page -> FAIL: fix LCP, INP, CLS (ok=false)",
@@ -490,7 +1031,7 @@
           },
           {
             "at": "say14",
-            "caption": "Reserve explicit image width and height so page cards never jump around.",
+            "caption": "Set explicit image width and height so cards never jump during loading.",
             "left": {
               "code": "Un-sized logo -> cls: 0.25 (layout jump!)",
               "result": "un-tuned page -> FAIL: fix LCP, INP, CLS (ok=false)",
@@ -506,16 +1047,16 @@
           },
           {
             "at": "say16",
-            "caption": "Trace evaluateWebVitals passing tuned dashboards and flagging slow pages.",
+            "caption": "Trace tuned dashboards passing budgets while slow pages fail vitals.",
             "left": {
               "code": "evaluateWebVitals({ lcpMs: 3400, inpMs: 260, cls: 0.25 })",
-              "result": "un-tuned page -> FAIL: fix LCP, INP, CLS (ok=false)",
+              "result": "withinBudget=false (FAIL: fix LCP, INP, CLS)",
               "tone": "error",
               "checks": []
             },
             "right": {
-              "code": "evaluateWebVitals({ lcpMs: 1400, inpMs: 90, cls: 0.04 })",
-              "result": "PinIT tuned -> PASS: 3/3 vitals within budget (ok=true)",
+              "code": "evaluateWebVitals({ lcpMs: 2500, inpMs: 200, cls: 0.1 })",
+              "result": "withinBudget=true (PASS: 3/3 vitals within budget)",
               "tone": "ok",
               "checks": []
             }
@@ -528,112 +1069,400 @@
       "partTitle": "Your Launch Checklist: evaluateDeploymentGate() & Month 1 Graduation",
       "codeHash": "6e8741ac04aed45df605a0926e163c5399fb144e13fb3c2852a51095c44dd8c7",
       "spec": {
-        "template": "flow",
-        "title": "Month 1 Deployment Gate: 5 Strict Boolean Checks -> Launch Approval",
+        "template": "decision-flow",
+        "title": "Deployment Gate: 5 Strict === true Checks -> APPROVED vs HOLD",
         "nodes": [
-          { "id": "keys", "label": "keys", "tappable": true },
-          { "id": "passed", "label": "passed", "tappable": true },
-          { "id": "evaluateDeploymentGate", "label": "evaluateDeploymentGate", "tappable": true }
+          {
+            "id": "n_checklist",
+            "label": "checklist",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_guard",
+            "label": "not null?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_strict",
+            "label": "5 === true?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_approved",
+            "label": "APPROVED",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_hold",
+            "label": "HOLD",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_checklist",
+            "to": "d_guard"
+          },
+          {
+            "from": "d_guard",
+            "to": "d_strict",
+            "label": "Object"
+          },
+          {
+            "from": "d_guard",
+            "to": "n_hold",
+            "label": "Null"
+          },
+          {
+            "from": "d_strict",
+            "to": "n_approved",
+            "label": "All 5"
+          },
+          {
+            "from": "d_strict",
+            "to": "n_hold",
+            "label": "< 5 True"
+          }
         ],
         "steps": [
           {
-            "at": "say3",
-            "caption": "Require all five mandatory boolean launch checks before deploying live.",
-            "values": {
-              "keys": { "var": "keys", "line": 2 },
-              "passed": { "text": "5" },
-              "evaluateDeploymentGate": { "out": 1 }
+            "at": "say9",
+            "caption": "Automate those five strict deployment rules with one clean checklist.",
+            "activeNodeId": "n_hold",
+            "activeEdge": [
+              "d_guard",
+              "n_hold"
+            ],
+            "visitedNodeIds": [
+              "n_checklist",
+              "d_guard",
+              "n_hold"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "keys": "data", "passed": "ok", "evaluateDeploymentGate": "ok" },
-            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+            "tone": "error",
+            "values": {
+              "n_checklist": {
+                "text": "null"
+              },
+              "d_guard": {
+                "var": "emptyNull",
+                "line": 37
+              },
+              "n_hold": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_checklist": "error",
+              "d_guard": "error",
+              "d_strict": "idle",
+              "n_approved": "idle",
+              "n_hold": "error"
+            }
           },
           {
             "at": "say11",
-            "caption": "Check strict boolean equality so truthy strings cannot sneak past the gate.",
-            "values": {
-              "keys": { "text": "yes" },
-              "passed": { "text": "4" },
-              "evaluateDeploymentGate": { "out": 3 }
+            "caption": "Require strict boolean true so truthy strings cannot pass the launch gate.",
+            "activeNodeId": "n_hold",
+            "activeEdge": [
+              "d_strict",
+              "n_hold"
+            ],
+            "visitedNodeIds": [
+              "n_checklist",
+              "d_guard",
+              "d_strict",
+              "n_hold"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "keys": "error", "passed": "error", "evaluateDeploymentGate": "error" },
-            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+            "tone": "error",
+            "values": {
+              "n_checklist": {
+                "text": "yes"
+              },
+              "d_strict": {
+                "var": "sneakyString",
+                "line": 30
+              },
+              "n_hold": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_checklist": "data",
+              "d_guard": "ok",
+              "d_strict": "error",
+              "n_approved": "idle",
+              "n_hold": "error"
+            }
           },
           {
             "at": "say13",
-            "caption": "Approve deployment only when every required check passes for a full score.",
-            "values": {
-              "keys": { "text": "databaseMigrationsApplied" },
-              "passed": { "out": 2 },
-              "evaluateDeploymentGate": { "out": 1 }
+            "caption": "Hold launch below a perfect score when any required gate check fails.",
+            "activeNodeId": "n_hold",
+            "activeEdge": [
+              "d_strict",
+              "n_hold"
+            ],
+            "visitedNodeIds": [
+              "n_checklist",
+              "d_guard",
+              "d_strict",
+              "n_hold"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "keys": "data", "passed": "error", "evaluateDeploymentGate": "ok" },
-            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+            "tone": "error",
+            "values": {
+              "n_checklist": {
+                "text": "databaseMigrationsApplied"
+              },
+              "d_strict": {
+                "var": "missingDb",
+                "line": 23
+              },
+              "n_hold": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_checklist": "data",
+              "d_guard": "ok",
+              "d_strict": "error",
+              "n_approved": "idle",
+              "n_hold": "error"
+            }
           },
           {
             "at": "say14",
-            "caption": "Trace ready checklists, missing migrations, sneaky strings, and null input.",
-            "values": {
-              "keys": { "out": 1 },
-              "passed": { "out": 2 },
-              "evaluateDeploymentGate": { "out": 4 }
+            "caption": "Approve release only when all mandatory launch checks evaluate to true.",
+            "activeNodeId": "n_approved",
+            "activeEdge": [
+              "d_strict",
+              "n_approved"
+            ],
+            "visitedNodeIds": [
+              "n_checklist",
+              "d_guard",
+              "d_strict",
+              "n_approved"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "keys": "ok", "passed": "error", "evaluateDeploymentGate": "error" },
-            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+            "tone": "ok",
+            "values": {
+              "n_checklist": {
+                "var": "allGood",
+                "line": 16
+              },
+              "d_strict": {
+                "text": "passed"
+              },
+              "n_approved": {
+                "out": 1
+              },
+              "n_hold": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_checklist": "ok",
+              "d_guard": "ok",
+              "d_strict": "ok",
+              "n_approved": "ok",
+              "n_hold": "error"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Month 1 Deployment Gate: 5 Strict Boolean Checks -> Launch Approval",
+        "template": "decision-flow",
+        "title": "Deployment Gate: 5 Strict === true Checks -> APPROVED vs HOLD",
         "nodes": [
-          { "id": "keys", "label": "keys", "tappable": true },
-          { "id": "passed", "label": "passed", "tappable": true },
-          { "id": "evaluateDeploymentGate", "label": "evaluateDeploymentGate", "tappable": true }
+          {
+            "id": "n_checklist",
+            "label": "checklist",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_guard",
+            "label": "not null?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_strict",
+            "label": "5 === true?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_approved",
+            "label": "APPROVED",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_hold",
+            "label": "HOLD",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_checklist",
+            "to": "d_guard"
+          },
+          {
+            "from": "d_guard",
+            "to": "d_strict",
+            "label": "Object"
+          },
+          {
+            "from": "d_guard",
+            "to": "n_hold",
+            "label": "Null"
+          },
+          {
+            "from": "d_strict",
+            "to": "n_approved",
+            "label": "All 5"
+          },
+          {
+            "from": "d_strict",
+            "to": "n_hold",
+            "label": "< 5 True"
+          }
         ],
         "steps": [
           {
-            "at": "say3",
-            "caption": "Require all five mandatory boolean launch checks before deploying live.",
+            "at": "say9",
+            "caption": "Automate those five strict deployment rules with one clean checklist.",
+            "activeNodeId": "n_hold",
+            "activeEdge": [
+              "d_guard",
+              "n_hold"
+            ],
+            "visitedNodeIds": [
+              "n_checklist",
+              "d_guard",
+              "n_hold"
+            ],
+            "branchLabel": "null input -> approved=false, score=0",
+            "tone": "error",
             "values": {
-              "keys": "TS, Tests, Security, Web Vitals, DB Migrations",
-              "passed": "5 / 5 strictly === true",
-              "evaluateDeploymentGate": "5/5 ready -> approved=true, score=100"
+              "n_checklist": "null",
+              "d_guard": "approved=false",
+              "n_hold": "score=0 (HOLD)"
             },
-            "tones": { "keys": "data", "passed": "ok", "evaluateDeploymentGate": "ok" },
-            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+            "tones": {
+              "n_checklist": "error",
+              "d_guard": "error",
+              "d_strict": "idle",
+              "n_approved": "idle",
+              "n_hold": "error"
+            }
           },
           {
             "at": "say11",
-            "caption": "Check strict boolean equality so truthy strings cannot sneak past the gate.",
+            "caption": "Require strict boolean true so truthy strings cannot pass the launch gate.",
+            "activeNodeId": "n_hold",
+            "activeEdge": [
+              "d_strict",
+              "n_hold"
+            ],
+            "visitedNodeIds": [
+              "n_checklist",
+              "d_guard",
+              "d_strict",
+              "n_hold"
+            ],
+            "branchLabel": "sneaky string -> approved=false, score=80",
+            "tone": "error",
             "values": {
-              "keys": "typescriptCompiled: 'yes' (rejected!)",
-              "passed": "4 / 5 true -> blocks accidental launch",
-              "evaluateDeploymentGate": "sneaky string -> approved=false, score=80"
+              "n_checklist": "'yes' != true",
+              "d_strict": "4/5 strict true",
+              "n_hold": "score=80 (HOLD)"
             },
-            "tones": { "keys": "error", "passed": "error", "evaluateDeploymentGate": "error" },
-            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+            "tones": {
+              "n_checklist": "data",
+              "d_guard": "ok",
+              "d_strict": "error",
+              "n_approved": "idle",
+              "n_hold": "error"
+            }
           },
           {
             "at": "say13",
-            "caption": "Approve deployment only when every required check passes for a full score.",
+            "caption": "Hold launch below a perfect score when any required gate check fails.",
+            "activeNodeId": "n_hold",
+            "activeEdge": [
+              "d_strict",
+              "n_hold"
+            ],
+            "visitedNodeIds": [
+              "n_checklist",
+              "d_guard",
+              "d_strict",
+              "n_hold"
+            ],
+            "branchLabel": "4/5 missing db -> approved=false, score=80",
+            "tone": "error",
             "values": {
-              "keys": "Missing DB migration keeps plane at gate",
-              "passed": "4/5 missing db -> approved=false, score=80",
-              "evaluateDeploymentGate": "5/5 ready -> approved=true, score=100"
+              "n_checklist": "missing db",
+              "d_strict": "4/5 passed",
+              "n_hold": "score=80 (HOLD)"
             },
-            "tones": { "keys": "data", "passed": "error", "evaluateDeploymentGate": "ok" },
-            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+            "tones": {
+              "n_checklist": "data",
+              "d_guard": "ok",
+              "d_strict": "error",
+              "n_approved": "idle",
+              "n_hold": "error"
+            }
           },
           {
             "at": "say14",
-            "caption": "Trace ready checklists, missing migrations, sneaky strings, and null input.",
+            "caption": "Approve release only when all mandatory launch checks evaluate to true.",
+            "activeNodeId": "n_approved",
+            "activeEdge": [
+              "d_strict",
+              "n_approved"
+            ],
+            "visitedNodeIds": [
+              "n_checklist",
+              "d_guard",
+              "d_strict",
+              "n_approved"
+            ],
+            "branchLabel": "5/5 ready -> approved=true, score=100",
+            "tone": "ok",
             "values": {
-              "keys": "5/5 ready -> approved=true, score=100",
-              "passed": "4/5 missing db -> approved=false, score=80",
-              "evaluateDeploymentGate": "null input -> approved=false, score=0"
+              "n_checklist": "5/5 true",
+              "d_strict": "passed=5",
+              "n_approved": "score=100 (OK)",
+              "n_hold": "4/5 -> score=80"
             },
-            "tones": { "keys": "ok", "passed": "error", "evaluateDeploymentGate": "error" },
-            "arrows": [["keys", "passed"], ["passed", "evaluateDeploymentGate"]]
+            "tones": {
+              "n_checklist": "ok",
+              "d_guard": "ok",
+              "d_strict": "ok",
+              "n_approved": "ok",
+              "n_hold": "error"
+            }
           }
         ]
       }

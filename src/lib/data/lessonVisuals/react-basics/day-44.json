@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 44,
+  "generatedAt": "2026-12-06T13:53:53.927Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -16,26 +20,99 @@
           {
             "at": "say3",
             "caption": "Avoid duplicating route files and manual fetch parsing for every mutation.",
-            "left": { "code": "/api/jobs/upvote route + fetch", "result": { "out": 1 }, "tone": "error", "checks": ["Two separate files"] },
-            "right": { "code": "'use server' action function", "result": { "out": 2 }, "tone": "ok", "checks": ["Typed direct import"] }
+            "left": {
+              "code": "/api/jobs/upvote route + fetch",
+              "result": {
+                "out": 1
+              },
+              "tone": "error",
+              "checks": [
+                "Two separate files"
+              ]
+            },
+            "right": {
+              "code": "'use server' action function",
+              "result": {
+                "out": 2
+              },
+              "tone": "ok",
+              "checks": [
+                "Typed direct import"
+              ]
+            }
           },
           {
             "at": "say5",
             "caption": "Collapse client boilerplate and double network round-trips into one call.",
-            "left": { "code": "POST mutation + GET refetch", "result": { "out": 1 }, "tone": "error", "checks": ["Two round-trips"] },
-            "right": { "code": "Single Action ID RPC response", "result": { "out": 2 }, "tone": "ok", "checks": ["One round-trip"] }
+            "left": {
+              "code": "POST mutation + GET refetch",
+              "result": {
+                "text": "MANUAL_REST"
+              },
+              "tone": "error",
+              "checks": [
+                "Two round-trips"
+              ]
+            },
+            "right": {
+              "code": "Single Action ID RPC response",
+              "result": {
+                "var": "rest",
+                "line": 7
+              },
+              "tone": "ok",
+              "checks": [
+                "One round-trip"
+              ]
+            }
           },
           {
             "at": "say6",
             "caption": "Enforce server authentication and input validation inside every action.",
-            "left": { "code": "Auth check in REST route", "result": { "text": "MANUAL_REST" }, "tone": "data", "checks": ["Mandatory security"] },
-            "right": { "code": "Auth + validation in action", "result": { "text": "SERVER_ACTION" }, "tone": "ok", "checks": ["Safe POST endpoint"] }
+            "left": {
+              "code": "Auth check in REST route",
+              "result": {
+                "text": "MANUAL_REST"
+              },
+              "tone": "data",
+              "checks": [
+                "Mandatory security"
+              ]
+            },
+            "right": {
+              "code": "Auth + validation in action",
+              "result": {
+                "text": "SERVER_ACTION"
+              },
+              "tone": "ok",
+              "checks": [
+                "Safe POST endpoint"
+              ]
+            }
           },
           {
-            "at": "say10",
-            "caption": "Stream updated Server Component trees back inside the same action reply.",
-            "left": { "code": "Manual client cache refetch", "result": { "out": 1 }, "tone": "error", "checks": ["Extra boilerplate"] },
-            "right": { "code": "Unified mutation + UI refresh", "result": { "out": 2 }, "tone": "ok", "checks": ["Zero fetch glue"] }
+            "at": "say9",
+            "caption": "Pair zero-bundle RSC reads cleanly with boilerplate-free server mutations.",
+            "left": {
+              "code": "Manual client cache refetch",
+              "result": {
+                "out": 1
+              },
+              "tone": "error",
+              "checks": [
+                "Extra boilerplate"
+              ]
+            },
+            "right": {
+              "code": "Unified RSC + Server Action RPC",
+              "result": {
+                "out": 2
+              },
+              "tone": "ok",
+              "checks": [
+                "Zero fetch glue"
+              ]
+            }
           }
         ]
       },
@@ -48,28 +125,85 @@
           {
             "at": "say3",
             "caption": "Avoid duplicating route files and manual fetch parsing for every mutation.",
-            "left": { "code": "/api/jobs/upvote route + fetch", "result": "MANUAL_REST -> lines=38, roundTrips=2", "tone": "error", "checks": ["Two separate files"] },
-            "right": { "code": "'use server' action function", "result": "SERVER_ACTION -> lines=9, roundTrips=1, linesSaved=29", "tone": "ok", "checks": ["Typed direct import"] }
+            "left": {
+              "code": "/api/jobs/upvote route + fetch",
+              "result": "MANUAL_REST -> lines=38, roundTrips=2",
+              "tone": "error",
+              "checks": [
+                "Two separate files"
+              ]
+            },
+            "right": {
+              "code": "'use server' action function",
+              "result": "SERVER_ACTION -> lines=9, roundTrips=1, linesSaved=29",
+              "tone": "ok",
+              "checks": [
+                "Typed direct import"
+              ]
+            }
           },
           {
             "at": "say5",
             "caption": "Collapse client boilerplate and double network round-trips into one call.",
-            "left": { "code": "POST mutation + GET refetch", "result": "38 lines of manual client glue", "tone": "error", "checks": ["Two round-trips"] },
-            "right": { "code": "Single Action ID RPC response", "result": "29 lines saved, 1 clean round-trip", "tone": "ok", "checks": ["One round-trip"] }
+            "left": {
+              "code": "POST mutation + GET refetch",
+              "result": "MANUAL_REST",
+              "tone": "error",
+              "checks": [
+                "Two round-trips"
+              ]
+            },
+            "right": {
+              "code": "Single Action ID RPC response",
+              "result": "{\"mode\":\"MANUAL_REST\",\"clientBoilerplateLines…",
+              "tone": "ok",
+              "checks": [
+                "One round-trip"
+              ]
+            }
           },
           {
             "at": "say6",
             "caption": "Enforce server authentication and input validation inside every action.",
-            "left": { "code": "Auth check in REST route", "result": "Validates session & payload", "tone": "data", "checks": ["Mandatory security"] },
-            "right": { "code": "Auth + validation in action", "result": "Validates session & FormData on server", "tone": "ok", "checks": ["Safe POST endpoint"] }
+            "left": {
+              "code": "Auth check in REST route",
+              "result": "MANUAL_REST",
+              "tone": "data",
+              "checks": [
+                "Mandatory security"
+              ]
+            },
+            "right": {
+              "code": "Auth + validation in action",
+              "result": "SERVER_ACTION",
+              "tone": "ok",
+              "checks": [
+                "Safe POST endpoint"
+              ]
+            }
           },
           {
-            "at": "say10",
-            "caption": "Stream updated Server Component trees back inside the same action reply.",
-            "left": { "code": "Manual client cache refetch", "result": "MANUAL_REST -> lines=38, roundTrips=2", "tone": "error", "checks": ["Extra boilerplate"] },
-            "right": { "code": "Unified mutation + UI refresh", "result": "SERVER_ACTION -> lines=9, roundTrips=1, linesSaved=29", "tone": "ok", "checks": ["Zero fetch glue"] }
+            "at": "say9",
+            "caption": "Pair zero-bundle RSC reads cleanly with boilerplate-free server mutations.",
+            "left": {
+              "code": "Manual client cache refetch",
+              "result": "MANUAL_REST -> lines=38, roundTrips=2",
+              "tone": "error",
+              "checks": [
+                "Extra boilerplate"
+              ]
+            },
+            "right": {
+              "code": "Unified RSC + Server Action RPC",
+              "result": "SERVER_ACTION -> lines=9, roundTrips=1, linesSaved=29",
+              "tone": "ok",
+              "checks": [
+                "Zero fetch glue"
+              ]
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -77,104 +211,294 @@
       "partTitle": "Progressive Enhancement with Native <form action={fn}> & FormData",
       "codeHash": "dd8310098aa598bc8f1d377965d7613b98e5de17b77ea5634137ec2fb979aec1",
       "spec": {
-        "template": "boxes",
-        "title": "Progressive Form Actions: Native POST Before JS -> Enhanced RPC After",
-        "boxes": [
-          { "id": "fields", "label": "fields", "tappable": true },
-          { "id": "preJs", "label": "preJs", "tappable": true },
-          { "id": "postJs", "label": "postJs", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Progressive Form Router: Pre-JS Native POST -> Post-JS RPC",
+        "sceneType": "traffic-router",
+        "actors": [
+          {
+            "id": "form",
+            "label": "FormData",
+            "role": "Submit input",
+            "tappable": true
+          },
+          {
+            "id": "preJs",
+            "label": "NATIVE_POST",
+            "role": "Before JS",
+            "tappable": true
+          },
+          {
+            "id": "postJs",
+            "label": "ENHANCED_RPC",
+            "role": "Hydrated SPA",
+            "tappable": true
+          },
+          {
+            "id": "guard",
+            "label": "fields",
+            "role": "Server guard",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Submit named FormData natively over HTTP POST before JS hydrates.",
-            "values": {
-              "fields": { "text": "NATIVE_POST" },
-              "preJs": { "out": 1 },
-              "postJs": { "text": "ENHANCED_RPC" }
+            "activeId": "preJs",
+            "activePath": [
+              "form",
+              "preJs"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "fields": "data", "preJs": "ok", "postJs": "idle" }
+            "statusBadge": {
+              "text": "NATIVE_POST"
+            },
+            "values": {
+              "form": {
+                "var": "company",
+                "line": 3,
+                "hit": 1
+              },
+              "preJs": {
+                "out": 1
+              },
+              "postJs": {
+                "text": "ENHANCED_RPC"
+              }
+            },
+            "tones": {
+              "form": "data",
+              "preJs": "ok",
+              "postJs": "idle",
+              "guard": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say4",
             "caption": "Upgrade seamlessly to non-blocking RPC transitions once React hydrates.",
-            "values": {
-              "fields": { "text": "ENHANCED_RPC" },
-              "preJs": { "out": 1 },
-              "postJs": { "out": 2 }
+            "activeId": "postJs",
+            "activePath": [
+              "form",
+              "postJs"
+            ],
+            "callout": {
+              "out": 2
             },
-            "tones": { "fields": "ok", "preJs": "ok", "postJs": "ok" }
+            "statusBadge": {
+              "text": "ENHANCED_RPC"
+            },
+            "values": {
+              "form": {
+                "var": "company",
+                "line": 3,
+                "hit": 2
+              },
+              "preJs": {
+                "out": 1
+              },
+              "postJs": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "form": "ok",
+              "preJs": "ok",
+              "postJs": "ok",
+              "guard": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say5",
             "caption": "Read named input fields cleanly from FormData without extra state hooks.",
-            "values": {
-              "fields": { "text": "company" },
-              "preJs": { "out": 1 },
-              "postJs": { "out": 2 }
+            "activeId": "form",
+            "callout": {
+              "var": "role",
+              "line": 4,
+              "hit": 1
             },
-            "tones": { "fields": "ok", "preJs": "ok", "postJs": "ok" }
+            "statusBadge": {
+              "text": "FormData"
+            },
+            "values": {
+              "form": {
+                "var": "company",
+                "line": 3,
+                "hit": 1
+              },
+              "preJs": {
+                "var": "role",
+                "line": 4,
+                "hit": 1
+              },
+              "postJs": {
+                "var": "role",
+                "line": 4,
+                "hit": 2
+              }
+            },
+            "tones": {
+              "form": "ok",
+              "preJs": "ok",
+              "postJs": "ok",
+              "guard": "data"
+            },
+            "tone": "data"
           },
           {
             "at": "say12",
             "caption": "Validate required fields once on the server to protect both paths.",
-            "values": {
-              "fields": { "text": "invalid" },
-              "preJs": { "out": 1 },
-              "postJs": { "out": 3 }
+            "activeId": "guard",
+            "activePath": [
+              "form",
+              "guard"
+            ],
+            "callout": {
+              "out": 3
             },
-            "tones": { "fields": "error", "preJs": "ok", "postJs": "error" }
+            "statusBadge": {
+              "out": 3
+            },
+            "values": {
+              "form": {
+                "var": "company",
+                "line": 3,
+                "hit": 3
+              },
+              "guard": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "form": "data",
+              "preJs": "ok",
+              "postJs": "ok",
+              "guard": "error"
+            },
+            "tone": "error"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Progressive Form Actions: Native POST Before JS -> Enhanced RPC After",
-        "boxes": [
-          { "id": "fields", "label": "fields", "tappable": true },
-          { "id": "preJs", "label": "preJs", "tappable": true },
-          { "id": "postJs", "label": "postJs", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Progressive Form Router: Pre-JS Native POST -> Post-JS RPC",
+        "sceneType": "traffic-router",
+        "actors": [
+          {
+            "id": "form",
+            "label": "FormData",
+            "role": "Submit input",
+            "tappable": true
+          },
+          {
+            "id": "preJs",
+            "label": "NATIVE_POST",
+            "role": "Before JS",
+            "tappable": true
+          },
+          {
+            "id": "postJs",
+            "label": "ENHANCED_RPC",
+            "role": "Hydrated SPA",
+            "tappable": true
+          },
+          {
+            "id": "guard",
+            "label": "fields",
+            "role": "Server guard",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Submit named FormData natively over HTTP POST before JS hydrates.",
+            "activeId": "preJs",
+            "activePath": [
+              "form",
+              "preJs"
+            ],
+            "callout": "Pre-Hydration -> NATIVE_POST",
+            "statusBadge": "NATIVE_POST",
             "values": {
-              "fields": "company=Stripe&role=Frontend+Engineer",
-              "preJs": "Pre-Hydration -> ok=true, transport=NATIVE_POST, saved=\"Stripe - Frontend Engineer\"",
-              "postJs": "awaiting hydration"
+              "form": "Stripe",
+              "preJs": "Stripe - Frontend Engineer",
+              "postJs": "awaiting JS"
             },
-            "tones": { "fields": "data", "preJs": "ok", "postJs": "idle" }
+            "tones": {
+              "form": "data",
+              "preJs": "ok",
+              "postJs": "idle",
+              "guard": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say4",
             "caption": "Upgrade seamlessly to non-blocking RPC transitions once React hydrates.",
+            "activeId": "postJs",
+            "activePath": [
+              "form",
+              "postJs"
+            ],
+            "callout": "Post-Hydration -> ENHANCED_RPC",
+            "statusBadge": "ENHANCED_RPC",
             "values": {
-              "fields": "company=Vercel&role=Staff+React",
-              "preJs": "Native fallback always ready",
-              "postJs": "Post-Hydration -> ok=true, transport=ENHANCED_RPC, saved=\"Vercel - Staff React\""
+              "form": "Vercel",
+              "preJs": "fallback ready",
+              "postJs": "Vercel - Staff React"
             },
-            "tones": { "fields": "ok", "preJs": "ok", "postJs": "ok" }
+            "tones": {
+              "form": "ok",
+              "preJs": "ok",
+              "postJs": "ok",
+              "guard": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say5",
             "caption": "Read named input fields cleanly from FormData without extra state hooks.",
+            "activeId": "form",
+            "callout": "fields.get(\"company\") & role",
+            "statusBadge": "Uncontrolled FormData",
             "values": {
-              "fields": "fields.get('company') + fields.get('role')",
-              "preJs": "Stripe - Frontend Engineer",
-              "postJs": "Vercel - Staff React"
+              "form": "Stripe",
+              "preJs": "Frontend Engineer",
+              "postJs": "Staff React"
             },
-            "tones": { "fields": "ok", "preJs": "ok", "postJs": "ok" }
+            "tones": {
+              "form": "ok",
+              "preJs": "ok",
+              "postJs": "ok",
+              "guard": "data"
+            },
+            "tone": "data"
           },
           {
             "at": "say12",
             "caption": "Validate required fields once on the server to protect both paths.",
+            "activeId": "guard",
+            "activePath": [
+              "form",
+              "guard"
+            ],
+            "callout": "ok=false, Missing required fields",
+            "statusBadge": "Server Validation Reject",
             "values": {
-              "fields": "company=Stripe&role= (empty role!)",
-              "preJs": "Same server guard protects both",
-              "postJs": "Validation fail -> ok=false, error=\"Missing required fields\""
+              "form": "Stripe (empty role)",
+              "guard": "Missing required fields"
             },
-            "tones": { "fields": "error", "preJs": "ok", "postJs": "error" }
+            "tones": {
+              "form": "data",
+              "preJs": "ok",
+              "postJs": "ok",
+              "guard": "error"
+            },
+            "tone": "error"
           }
         ]
       }
@@ -187,38 +511,99 @@
         "template": "states",
         "title": "useActionState Sequential Queue: Idle -> Queued -> Settling -> Idle",
         "states": [
-          { "id": "idle", "label": "Idle" },
-          { "id": "queued", "label": "Queued" },
-          { "id": "settling", "label": "Settling" }
+          {
+            "id": "idle",
+            "label": "Idle",
+            "summary": "Queue empty and isPending is false"
+          },
+          {
+            "id": "queued",
+            "label": "Queued",
+            "summary": "Rapid dispatches ordered without dropping"
+          },
+          {
+            "id": "settling",
+            "label": "Settling",
+            "summary": "Passes previous result into next call"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Enqueue rapid action dispatches sequentially so every update runs in order.",
             "currentState": "queued",
-            "transition": { "from": "idle", "to": "queued", "label": { "out": 1 } },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "queued",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "data",
+            "summary": "First rapid dispatch enters sequential queue with isPending=true.",
+            "summaries": {
+              "idle": "Exited idle state upon dispatch",
+              "queued": "Active: queueLen=1, isPending=true",
+              "settling": "Awaiting first reducer run"
+            }
           },
           {
             "at": "say6",
             "caption": "Read ancestor form status inside a child button to disable double clicks.",
             "currentState": "queued",
-            "transition": { "from": "queued", "to": "queued", "label": { "out": 2 } },
-            "tone": "data"
+            "transition": {
+              "from": "queued",
+              "to": "queued",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "data",
+            "summary": "Child SubmitButton reads pending=true from parent form via useFormStatus.",
+            "summaries": {
+              "idle": "Parent form actively submitting",
+              "queued": "Active: queueLen=2, child disabled={pending}",
+              "settling": "Running queued items in order"
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Track queued kitchen tickets sequentially while keeping window status lit.",
+            "currentState": "settling",
+            "transition": {
+              "from": "queued",
+              "to": "settling",
+              "label": {
+                "out": 3
+              }
+            },
+            "tone": "ok",
+            "summary": "Dispatch #1 settles (count=1) and hands previousState to Dispatch #2.",
+            "summaries": {
+              "idle": "Still one queued ticket remaining",
+              "queued": "Dispatch #2 waiting for #1 result",
+              "settling": "Active: count=1, isPending=true"
+            }
           },
           {
             "at": "say9",
-            "caption": "Pass the first settled result cleanly as previous state into the next.",
-            "currentState": "settling",
-            "transition": { "from": "queued", "to": "settling", "label": { "out": 3 } },
-            "tone": "ok"
-          },
-          {
-            "at": "say12",
             "caption": "Flip pending back to false once the final queued dispatch finishes.",
             "currentState": "idle",
-            "transition": { "from": "settling", "to": "idle", "label": { "out": 4 } },
-            "tone": "ok"
+            "transition": {
+              "from": "settling",
+              "to": "idle",
+              "label": {
+                "var": "isPending",
+                "line": 3
+              }
+            },
+            "tone": "ok",
+            "summary": "Final queued dispatch commits count=2 and restores isPending=false.",
+            "summaries": {
+              "idle": "Active: count=2, isPending=false",
+              "queued": "Sequential queue completely drained",
+              "settling": "Previous state passed cleanly"
+            }
           }
         ]
       },
@@ -226,40 +611,93 @@
         "template": "states",
         "title": "useActionState Sequential Queue: Idle -> Queued -> Settling -> Idle",
         "states": [
-          { "id": "idle", "label": "Idle" },
-          { "id": "queued", "label": "Queued" },
-          { "id": "settling", "label": "Settling" }
+          {
+            "id": "idle",
+            "label": "Idle",
+            "summary": "Queue empty and isPending is false"
+          },
+          {
+            "id": "queued",
+            "label": "Queued",
+            "summary": "Rapid dispatches ordered without dropping"
+          },
+          {
+            "id": "settling",
+            "label": "Settling",
+            "summary": "Passes previous result into next call"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Enqueue rapid action dispatches sequentially so every update runs in order.",
             "currentState": "queued",
-            "transition": { "from": "idle", "to": "queued", "label": "QUEUED payload=\"Prep system design\" | isPending=true, queueLen=1" },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "queued",
+              "label": "QUEUED payload=\"Prep system design\" | isPending=true, queueLen=1"
+            },
+            "tone": "data",
+            "summary": "First rapid dispatch enters sequential queue with isPending=true.",
+            "summaries": {
+              "idle": "Exited idle state upon dispatch",
+              "queued": "Active: queueLen=1, isPending=true",
+              "settling": "Awaiting first reducer run"
+            }
           },
           {
             "at": "say6",
             "caption": "Read ancestor form status inside a child button to disable double clicks.",
             "currentState": "queued",
-            "transition": { "from": "queued", "to": "queued", "label": "QUEUED payload=\"Follow up recruiter\" | isPending=true, queueLen=2" },
-            "tone": "data"
+            "transition": {
+              "from": "queued",
+              "to": "queued",
+              "label": "QUEUED payload=\"Follow up recruiter\" | isPending=true, queueLen=2"
+            },
+            "tone": "data",
+            "summary": "Child SubmitButton reads pending=true from parent form via useFormStatus.",
+            "summaries": {
+              "idle": "Parent form actively submitting",
+              "queued": "Active: queueLen=2, child disabled={pending}",
+              "settling": "Running queued items in order"
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Track queued kitchen tickets sequentially while keeping window status lit.",
+            "currentState": "settling",
+            "transition": {
+              "from": "queued",
+              "to": "settling",
+              "label": "SETTLED -> count=1, msg=\"Saved: Prep system design\", isPending=true"
+            },
+            "tone": "ok",
+            "summary": "Dispatch #1 settles (count=1) and hands previousState to Dispatch #2.",
+            "summaries": {
+              "idle": "Still one queued ticket remaining",
+              "queued": "Dispatch #2 waiting for #1 result",
+              "settling": "Active: count=1, isPending=true"
+            }
           },
           {
             "at": "say9",
-            "caption": "Pass the first settled result cleanly as previous state into the next.",
-            "currentState": "settling",
-            "transition": { "from": "queued", "to": "settling", "label": "SETTLED -> count=1, msg=\"Saved: Prep system design\", isPending=true" },
-            "tone": "ok"
-          },
-          {
-            "at": "say12",
             "caption": "Flip pending back to false once the final queued dispatch finishes.",
             "currentState": "idle",
-            "transition": { "from": "settling", "to": "idle", "label": "SETTLED -> count=2, msg=\"Saved: Follow up recruiter\", isPending=false" },
-            "tone": "ok"
+            "transition": {
+              "from": "settling",
+              "to": "idle",
+              "label": "false"
+            },
+            "tone": "ok",
+            "summary": "Final queued dispatch commits count=2 and restores isPending=false.",
+            "summaries": {
+              "idle": "Active: count=2, isPending=false",
+              "queued": "Sequential queue completely drained",
+              "settling": "Previous state passed cleanly"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -267,106 +705,150 @@
       "partTitle": "Instant Optimistic Projections & Building applyOptimisticDelta(currentCount, delta)",
       "codeHash": "cfbe44af63bc74af1e3459d336330ecb9242369e32aac80353c7d8225c645bb9",
       "spec": {
-        "template": "boxes",
-        "title": "Clamped Optimistic Counter: applyOptimisticDelta(currentCount, delta)",
-        "boxes": [
-          { "id": "curr", "label": "currentCount", "tappable": true },
-          { "id": "delta", "label": "delta", "tappable": true },
-          { "id": "next", "label": "applyOptimisticDelta", "tappable": true }
+        "template": "workflow",
+        "title": "Clamped Optimistic Counter: currentCount -> delta -> Math.max Floor",
+        "stages": [
+          {
+            "id": "curr",
+            "name": "currentCount",
+            "subtext": "Baseline count",
+            "tone": "data"
+          },
+          {
+            "id": "delta",
+            "name": "delta",
+            "subtext": "+/- tap input",
+            "tone": "data"
+          },
+          {
+            "id": "clamp",
+            "name": "Math.max",
+            "subtext": "Zero underflow stop",
+            "tone": "ok"
+          },
+          {
+            "id": "next",
+            "name": "applyOptimisticDelta",
+            "subtext": "Instant 0ms UI",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say10",
             "caption": "Project positive counter increments immediately before the server replies.",
-            "values": {
-              "curr": { "out": 1 },
-              "delta": { "text": "delta" },
-              "next": { "out": 1 }
+            "activeStageId": "curr",
+            "statusBadge": {
+              "out": 1
             },
-            "tones": { "curr": "ok", "delta": "data", "next": "ok" }
+            "throughput": {
+              "text": "applyOptimisticDelta"
+            },
+            "tone": "ok"
           },
           {
             "at": "say11",
             "caption": "Clamp negative underflows safely at zero so counters never go negative.",
-            "values": {
-              "curr": { "out": 2 },
-              "delta": { "text": "delta" },
-              "next": { "out": 2 }
+            "activeStageId": "clamp",
+            "statusBadge": {
+              "out": 2
             },
-            "tones": { "curr": "data", "delta": "error", "next": "ok" }
+            "throughput": {
+              "text": "Math.max"
+            },
+            "tone": "error"
           },
           {
             "at": "say12",
             "caption": "Preserve positive results cleanly when applying partial negative deltas.",
-            "values": {
-              "curr": { "out": 3 },
-              "delta": { "text": "delta" },
-              "next": { "out": 3 }
+            "activeStageId": "delta",
+            "statusBadge": {
+              "out": 3
             },
-            "tones": { "curr": "ok", "delta": "data", "next": "ok" }
+            "throughput": {
+              "out": 3
+            },
+            "tone": "ok"
           },
           {
             "at": "say15",
             "caption": "Handle zero deltas and starting-at-zero counts cleanly without bugs.",
-            "values": {
-              "curr": { "out": 4 },
-              "delta": { "out": 6 },
-              "next": { "out": 7 }
+            "activeStageId": "next",
+            "statusBadge": {
+              "var": "cases",
+              "line": 5
             },
-            "tones": { "curr": "ok", "delta": "ok", "next": "ok" }
+            "throughput": {
+              "out": 7
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Clamped Optimistic Counter: applyOptimisticDelta(currentCount, delta)",
-        "boxes": [
-          { "id": "curr", "label": "currentCount", "tappable": true },
-          { "id": "delta", "label": "delta", "tappable": true },
-          { "id": "next", "label": "applyOptimisticDelta", "tappable": true }
+        "template": "workflow",
+        "title": "Clamped Optimistic Counter: currentCount -> delta -> Math.max Floor",
+        "stages": [
+          {
+            "id": "curr",
+            "name": "currentCount",
+            "subtext": "Baseline count",
+            "tone": "data"
+          },
+          {
+            "id": "delta",
+            "name": "delta",
+            "subtext": "+/- tap input",
+            "tone": "data"
+          },
+          {
+            "id": "clamp",
+            "name": "Math.max",
+            "subtext": "Zero underflow stop",
+            "tone": "ok"
+          },
+          {
+            "id": "next",
+            "name": "applyOptimisticDelta",
+            "subtext": "Instant 0ms UI",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say10",
             "caption": "Project positive counter increments immediately before the server replies.",
-            "values": {
-              "curr": "5",
-              "delta": "+2",
-              "next": "(5, 2) -> 7"
-            },
-            "tones": { "curr": "ok", "delta": "data", "next": "ok" }
+            "activeStageId": "curr",
+            "statusBadge": "(5, 2) -> 7",
+            "throughput": "applyOptimisticDelta",
+            "tone": "ok"
           },
           {
             "at": "say11",
             "caption": "Clamp negative underflows safely at zero so counters never go negative.",
-            "values": {
-              "curr": "2",
-              "delta": "-5 (underflow!)",
-              "next": "(2, -5) -> 0 (clamped at 0)"
-            },
-            "tones": { "curr": "data", "delta": "error", "next": "ok" }
+            "activeStageId": "clamp",
+            "statusBadge": "(2, -5) -> 0",
+            "throughput": "Math.max",
+            "tone": "error"
           },
           {
             "at": "say12",
             "caption": "Preserve positive results cleanly when applying partial negative deltas.",
-            "values": {
-              "curr": "10",
-              "delta": "-3",
-              "next": "(10, -3) -> 7 (not 0!)"
-            },
-            "tones": { "curr": "ok", "delta": "data", "next": "ok" }
+            "activeStageId": "delta",
+            "statusBadge": "(10, -3) -> 7",
+            "throughput": "(10, -3) -> 7",
+            "tone": "ok"
           },
           {
             "at": "say15",
             "caption": "Handle zero deltas and starting-at-zero counts cleanly without bugs.",
-            "values": {
-              "curr": "(4, 0) -> 4",
-              "delta": "(0, 3) -> 3",
-              "next": "(0, -1) -> 0"
-            },
-            "tones": { "curr": "ok", "delta": "ok", "next": "ok" }
+            "activeStageId": "next",
+            "statusBadge": "[[5,2],[2,-5],[10,-3],[4,0],[5,-5],[0,3],[0,-1]]",
+            "throughput": "(0, -1) -> 0",
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -374,112 +856,305 @@
       "partTitle": "Authoritative Rollback, Cache Revalidation & Building auditActionRollback()",
       "codeHash": "a2b41264d5e2528f095ada019136c0ffa18f1646cf23e22beaf5c8f56d6ff53f",
       "spec": {
-        "template": "flow",
-        "title": "Action Resolution Flow: applyOptimisticDelta -> Server -> auditActionRollback",
+        "template": "decision-flow",
+        "title": "Action Rollback Guard: serverSuccess ? optimisticVal : serverAuthoritativeVal",
         "nodes": [
-          { "id": "proj", "label": "applyOptimisticDelta", "tappable": true },
-          { "id": "server", "label": "serverSuccess", "tappable": true },
-          { "id": "rollback", "label": "auditActionRollback", "tappable": true }
+          {
+            "id": "proj",
+            "label": "applyOptimisticDelta",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "dec",
+            "label": "serverSuccess",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "opt",
+            "label": "optimisticVal",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "srv",
+            "label": "serverAuthoritativeVal",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "proj",
+            "to": "dec",
+            "label": "Audit"
+          },
+          {
+            "from": "dec",
+            "to": "opt",
+            "label": "Yes"
+          },
+          {
+            "from": "dec",
+            "to": "srv",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Commit the optimistic projection cleanly whenever the server succeeds.",
-            "values": {
-              "proj": { "text": "projectedAdd" },
-              "server": { "text": "true" },
-              "rollback": { "out": 1 }
+            "activeNodeId": "opt",
+            "activeEdge": [
+              "dec",
+              "opt"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "proj": "data", "server": "ok", "rollback": "ok" },
-            "arrows": [["proj", "server"], ["server", "rollback"]]
+            "values": {
+              "proj": {
+                "var": "projectedAdd",
+                "line": 10
+              },
+              "opt": {
+                "out": 1
+              },
+              "srv": {
+                "var": "serverStock",
+                "line": 9
+              }
+            },
+            "tones": {
+              "proj": "data",
+              "dec": "ok",
+              "opt": "ok",
+              "srv": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say3",
             "caption": "Revert immediately to authoritative server state when a mutation fails.",
-            "values": {
-              "proj": { "text": "projectedAdd" },
-              "server": { "text": "false" },
-              "rollback": { "out": 2 }
+            "activeNodeId": "srv",
+            "activeEdge": [
+              "dec",
+              "srv"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "proj": "data", "server": "error", "rollback": "ok" },
-            "arrows": [["proj", "server"], ["server", "rollback"]]
+            "values": {
+              "proj": {
+                "var": "projectedAdd",
+                "line": 10
+              },
+              "srv": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "proj": "data",
+              "dec": "error",
+              "opt": "idle",
+              "srv": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say7",
             "caption": "Preserve valid falsy zero values on success using an explicit ternary.",
-            "values": {
-              "proj": { "text": "projectedEmpty" },
-              "server": { "text": "true" },
-              "rollback": { "out": 3 }
+            "activeNodeId": "opt",
+            "activeEdge": [
+              "dec",
+              "opt"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "proj": "ok", "server": "ok", "rollback": "ok" },
-            "arrows": [["server", "rollback"]]
+            "values": {
+              "proj": {
+                "var": "projectedEmpty",
+                "line": 11
+              },
+              "opt": {
+                "out": 3
+              },
+              "srv": {
+                "var": "serverStock",
+                "line": 9
+              }
+            },
+            "tones": {
+              "proj": "ok",
+              "dec": "ok",
+              "opt": "ok",
+              "srv": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say9",
             "caption": "Resolve both decrement confirmations and failure rollbacks accurately.",
-            "values": {
-              "proj": { "out": 4 },
-              "server": { "out": 5 },
-              "rollback": { "out": 3 }
+            "activeNodeId": "srv",
+            "activeEdge": [
+              "dec",
+              "srv"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "proj": "ok", "server": "error", "rollback": "ok" },
-            "arrows": [["proj", "server"], ["server", "rollback"]]
+            "values": {
+              "proj": {
+                "out": 4
+              },
+              "srv": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "proj": "ok",
+              "dec": "data",
+              "opt": "ok",
+              "srv": "ok"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Action Resolution Flow: applyOptimisticDelta -> Server -> auditActionRollback",
+        "template": "decision-flow",
+        "title": "Action Rollback Guard: serverSuccess ? optimisticVal : serverAuthoritativeVal",
         "nodes": [
-          { "id": "proj", "label": "applyOptimisticDelta", "tappable": true },
-          { "id": "server", "label": "serverSuccess", "tappable": true },
-          { "id": "rollback", "label": "auditActionRollback", "tappable": true }
+          {
+            "id": "proj",
+            "label": "applyOptimisticDelta",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "dec",
+            "label": "serverSuccess",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "opt",
+            "label": "optimisticVal",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "srv",
+            "label": "serverAuthoritativeVal",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "proj",
+            "to": "dec",
+            "label": "Audit"
+          },
+          {
+            "from": "dec",
+            "to": "opt",
+            "label": "Yes"
+          },
+          {
+            "from": "dec",
+            "to": "srv",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Commit the optimistic projection cleanly whenever the server succeeds.",
+            "activeNodeId": "opt",
+            "activeEdge": [
+              "dec",
+              "opt"
+            ],
+            "branchLabel": "Success (true, 10, 5) -> 10",
             "values": {
-              "proj": "projectedAdd = 10",
-              "server": "serverSuccess = true",
-              "rollback": "Success (true, 10, 5) -> 10"
+              "proj": "10",
+              "opt": "10 confirmed",
+              "srv": "5"
             },
-            "tones": { "proj": "data", "server": "ok", "rollback": "ok" },
-            "arrows": [["proj", "server"], ["server", "rollback"]]
+            "tones": {
+              "proj": "data",
+              "dec": "ok",
+              "opt": "ok",
+              "srv": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say3",
             "caption": "Revert immediately to authoritative server state when a mutation fails.",
+            "activeNodeId": "srv",
+            "activeEdge": [
+              "dec",
+              "srv"
+            ],
+            "branchLabel": "Rollback (false, 10, 5) -> 5",
             "values": {
-              "proj": "projectedAdd = 10 (unconfirmed)",
-              "server": "serverSuccess = false",
-              "rollback": "Rollback (false, 10, 5) -> 5"
+              "proj": "10",
+              "srv": "5 authoritative"
             },
-            "tones": { "proj": "data", "server": "error", "rollback": "ok" },
-            "arrows": [["proj", "server"], ["server", "rollback"]]
+            "tones": {
+              "proj": "data",
+              "dec": "error",
+              "opt": "idle",
+              "srv": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say7",
             "caption": "Preserve valid falsy zero values on success using an explicit ternary.",
+            "activeNodeId": "opt",
+            "activeEdge": [
+              "dec",
+              "opt"
+            ],
+            "branchLabel": "Falsy zero success (true, 0, 5) -> 0",
             "values": {
-              "proj": "projectedEmpty = 0 (last seat booked!)",
-              "server": "serverSuccess = true",
-              "rollback": "Falsy zero success (true, 0, 5) -> 0"
+              "proj": "0",
+              "opt": "0 preserved",
+              "srv": "5"
             },
-            "tones": { "proj": "ok", "server": "ok", "rollback": "ok" },
-            "arrows": [["server", "rollback"]]
+            "tones": {
+              "proj": "ok",
+              "dec": "ok",
+              "opt": "ok",
+              "srv": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say9",
             "caption": "Resolve both decrement confirmations and failure rollbacks accurately.",
+            "activeNodeId": "srv",
+            "activeEdge": [
+              "dec",
+              "srv"
+            ],
+            "branchLabel": "Decrement rollback (false, 3, 8) -> 8",
             "values": {
-              "proj": "Decrement success (true, 3, 8) -> 3",
-              "server": "Decrement rollback (false, 3, 8) -> 8",
-              "rollback": "Explicit ternary handles all types cleanly"
+              "proj": "3 confirmed",
+              "srv": "8 rolled back"
             },
-            "tones": { "proj": "ok", "server": "error", "rollback": "ok" },
-            "arrows": [["proj", "server"], ["server", "rollback"]]
+            "tones": {
+              "proj": "ok",
+              "dec": "data",
+              "opt": "ok",
+              "srv": "ok"
+            },
+            "tone": "ok"
           }
         ]
       }

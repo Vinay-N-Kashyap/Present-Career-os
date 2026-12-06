@@ -144,7 +144,7 @@ const PREFIX_MAP: Record<string, string> = {
   'course-ai-prompt-literacy': 'ai_prompt',
 };
 
-test('every web course used by 1m-12m has 30 long lessons and 60 tasks', () => {
+test('every web course used by 1m-12m has 30 long lessons and expected exam/practice counts', () => {
   const p12m = getCrashPlanById('plan-12m-fellow');
   assert.ok(p12m);
   const courses = Array.from(new Set(p12m.modulesByTrack.web_fullstack.map((m) => m.courseId)));
@@ -152,8 +152,12 @@ test('every web course used by 1m-12m has 30 long lessons and 60 tasks', () => {
     const course = COURSES_REGISTRY.find((c) => c.id === courseId);
     assert.ok(course, `${courseId} is registered`);
     const practice = course.quests.filter((q) => /-(exam|assign)-day-\d+$/.test(q.id));
-    const expectedTasks = (courseId === 'course-react-web' || courseId === 'course-node-web') ? 120 : 60;
-    assert.equal(practice.length, expectedTasks, `${courseId} has ${expectedTasks} practice tasks`);
+    const expectedTasks = (courseId === 'course-node-web' || courseId === 'course-database-eng') ? 120 : 60;
+    assert.equal(practice.length, expectedTasks, `${courseId} has ${expectedTasks} practice/exam tasks`);
+    if (courseId === 'course-react-web') {
+      assert.equal(course.durationWeeks, 12, 'course-react-web durationWeeks must be 12');
+      assert.equal(course.quests.filter((q) => /-assign-day-\d+$/.test(q.id)).length, 0, 'course-react-web must have 0 assignment quests');
+    }
     const prefix = PREFIX_MAP[courseId] || courseId.replace(/^course-/, '');
     for (let day = 1; day <= 30; day++) {
       assert.ok(getLongLesson(prefix, day), `${courseId} Day ${day} long lesson exists`);

@@ -40,7 +40,9 @@ export interface Node {
 export interface FlowStep extends StepBase {
   values: Record<string, string>; // node id -> text shown in the box
   tones: Record<string, VisualTone>; // node id -> colour
-  arrows: [string, string][]; // lit arrows, as [fromId, toId]
+  arrows?: [string, string][]; // lit arrows, as [fromId, toId]
+  activeArrow?: [string, string]; // single active arrow highlight [fromId, toId]
+  highlights?: string[]; // optional highlighted node ids
 }
 
 export interface FlowVisual {
@@ -49,12 +51,15 @@ export interface FlowVisual {
   nodes: Node[];
   steps: FlowStep[];
   showSpaces?: boolean;
+  direction?: 'horizontal' | 'vertical';
 }
 
 export interface FlowStepSpec extends StepBaseSpec {
   values: Record<string, Binding>;
   tones?: Record<string, VisualTone>;
   arrows?: [string, string][];
+  activeArrow?: [string, string];
+  highlights?: string[];
 }
 
 export interface FlowSpec {
@@ -352,12 +357,14 @@ export interface StatesStep extends StepBase {
   currentState: string;
   transition?: { from: string; to: string; label?: string };
   tone?: VisualTone;
+  summary?: string;
+  summaries?: Record<string, string>;
 }
 
 export interface StatesVisual {
   template: 'states';
   title: string;
-  states: { id: string; label: string }[];
+  states: { id: string; label: string; summary?: string }[];
   steps: StatesStep[];
   showSpaces?: boolean;
 }
@@ -366,12 +373,14 @@ export interface StatesStepSpec extends StepBaseSpec {
   currentState: string;
   transition?: { from: string; to: string; label?: Binding | string };
   tone?: VisualTone;
+  summary?: string;
+  summaries?: Record<string, string>;
 }
 
 export interface StatesSpec {
   template: 'states';
   title: string;
-  states: { id: string; label: string }[];
+  states: { id: string; label: string; summary?: string }[];
   steps: StatesStepSpec[];
   showSpaces?: boolean;
 }
@@ -616,6 +625,199 @@ export interface FunnelSpec {
   showSpaces?: boolean;
 }
 
+// --- Template 18: decision-flow (Branching Flowcharts & Loop-backs) ---
+export type DecisionNodeShape = 'start' | 'end' | 'process' | 'decision' | 'connector';
+
+export interface DecisionFlowNode {
+  id: string;
+  label: string;
+  shape?: DecisionNodeShape;
+  tappable?: boolean;
+  tone?: VisualTone;
+}
+
+export interface DecisionFlowEdge {
+  from: string;
+  to: string;
+  label?: string;
+  isLoop?: boolean;
+}
+
+export interface DecisionFlowStep extends StepBase {
+  activeNodeId?: string;
+  activeEdge?: [string, string];
+  visitedNodeIds?: string[];
+  values?: Record<string, string>;
+  tones?: Record<string, VisualTone>;
+  branchLabel?: string;
+  tone?: VisualTone;
+}
+
+export interface DecisionFlowVisual {
+  template: 'decision-flow';
+  title: string;
+  nodes: DecisionFlowNode[];
+  edges: DecisionFlowEdge[];
+  steps: DecisionFlowStep[];
+  showSpaces?: boolean;
+}
+
+export interface DecisionFlowStepSpec extends StepBaseSpec {
+  activeNodeId?: string;
+  activeEdge?: [string, string];
+  visitedNodeIds?: string[];
+  values?: Record<string, Binding>;
+  tones?: Record<string, VisualTone>;
+  branchLabel?: Binding | string;
+  tone?: VisualTone;
+}
+
+export interface DecisionFlowSpec {
+  template: 'decision-flow';
+  title: string;
+  nodes: DecisionFlowNode[];
+  edges: DecisionFlowEdge[];
+  steps: DecisionFlowStepSpec[];
+  showSpaces?: boolean;
+}
+
+// --- Template 19: architecture-map (Grouped Boundary System Topology) ---
+export interface ArchitectureGroup {
+  id: string;
+  label: string;
+  tone?: VisualTone;
+  tappable?: boolean;
+}
+
+export interface ArchitectureNode {
+  id: string;
+  label: string;
+  groupId?: string;
+  subtitle?: string;
+  badge?: string;
+  icon?: string;
+  tone?: VisualTone;
+  tappable?: boolean;
+}
+
+export interface ArchitectureEdge {
+  from: string;
+  to: string;
+  label?: string;
+  dashed?: boolean;
+}
+
+export interface ArchitectureMapStep extends StepBase {
+  activeNodeId?: string;
+  activeGroupId?: string;
+  activeEdge?: [string, string];
+  activeEdges?: [string, string][];
+  values?: Record<string, string>;
+  badges?: Record<string, string>;
+  tones?: Record<string, VisualTone>;
+  packetLabel?: string;
+  tone?: VisualTone;
+}
+
+export interface ArchitectureMapVisual {
+  template: 'architecture-map';
+  title: string;
+  groups: ArchitectureGroup[];
+  nodes: ArchitectureNode[];
+  edges: ArchitectureEdge[];
+  steps: ArchitectureMapStep[];
+  showSpaces?: boolean;
+}
+
+export interface ArchitectureMapStepSpec extends StepBaseSpec {
+  activeNodeId?: string;
+  activeGroupId?: string;
+  activeEdge?: [string, string];
+  activeEdges?: [string, string][];
+  values?: Record<string, Binding>;
+  badges?: Record<string, Binding | string>;
+  tones?: Record<string, VisualTone>;
+  packetLabel?: Binding | string;
+  tone?: VisualTone;
+}
+
+export interface ArchitectureMapSpec {
+  template: 'architecture-map';
+  title: string;
+  groups: ArchitectureGroup[];
+  nodes: ArchitectureNode[];
+  edges: ArchitectureEdge[];
+  steps: ArchitectureMapStepSpec[];
+  showSpaces?: boolean;
+}
+
+// --- Template 20: analogy-scene (Parametric Illustrated Real-World Scenes) ---
+export type AnalogySceneType =
+  | 'family-tree'
+  | 'kitchen-queue'
+  | 'security-gate'
+  | 'conveyor-belt'
+  | 'locker-room'
+  | 'traffic-router';
+
+export interface AnalogySceneItem {
+  id: string;
+  label: string;
+  role?: string;
+  parentId?: string;
+  value?: string;
+  tone?: VisualTone;
+  tappable?: boolean;
+}
+
+export interface AnalogySceneStep extends StepBase {
+  activeId?: string;
+  activeIds?: string[];
+  activePath?: [string, string];
+  callout?: string;
+  calloutTargetId?: string;
+  values?: Record<string, string>;
+  tones?: Record<string, VisualTone>;
+  statusBadge?: string;
+  tone?: VisualTone;
+}
+
+export interface AnalogySceneVisual {
+  template: 'analogy-scene';
+  title: string;
+  sceneType: AnalogySceneType;
+  nodes?: AnalogySceneItem[];
+  actors?: AnalogySceneItem[];
+  slots?: AnalogySceneItem[];
+  edges?: [string, string][];
+  steps: AnalogySceneStep[];
+  showSpaces?: boolean;
+}
+
+export interface AnalogySceneStepSpec extends StepBaseSpec {
+  activeId?: string;
+  activeIds?: string[];
+  activePath?: [string, string];
+  callout?: Binding | string;
+  calloutTargetId?: string;
+  values?: Record<string, Binding>;
+  tones?: Record<string, VisualTone>;
+  statusBadge?: Binding | string;
+  tone?: VisualTone;
+}
+
+export interface AnalogySceneSpec {
+  template: 'analogy-scene';
+  title: string;
+  sceneType: AnalogySceneType;
+  nodes?: AnalogySceneItem[];
+  actors?: AnalogySceneItem[];
+  slots?: AnalogySceneItem[];
+  edges?: [string, string][];
+  steps: AnalogySceneStepSpec[];
+  showSpaces?: boolean;
+}
+
 // --- None template ---
 export interface NoneVisual {
   template: 'none';
@@ -627,7 +829,7 @@ export interface NoneSpec {
   reason: string;
 }
 
-// --- Filled LessonVisual (Union of all 17 filled visual templates) ---
+// --- Filled LessonVisual (Union of all 20 filled visual templates) ---
 export type LessonVisual =
   | FlowVisual
   | BoxesVisual
@@ -645,7 +847,10 @@ export type LessonVisual =
   | WireframeVisual
   | RegisterBitsVisual
   | LedgerSheetVisual
-  | FunnelVisual;
+  | FunnelVisual
+  | DecisionFlowVisual
+  | ArchitectureMapVisual
+  | AnalogySceneVisual;
 
 // --- VisualSpec (Union of all specs with bindings) ---
 export type VisualSpec =
@@ -666,6 +871,9 @@ export type VisualSpec =
   | RegisterBitsSpec
   | LedgerSheetSpec
   | FunnelSpec
+  | DecisionFlowSpec
+  | ArchitectureMapSpec
+  | AnalogySceneSpec
   | NoneSpec;
 
 // --- Day-File Type (Plan C3) ---

@@ -30,7 +30,20 @@ export const COURSE_ALLOWED_TEMPLATES: Record<string, string[]> = {
   'safe-py': ['flow', 'table', 'bars', 'compare', 'states'],
   'cyber-py': ['flow', 'sequence', 'table', 'compare', 'states', 'boxes'],
   // Web Full-Stack Certification Course Tracks (Months 1–12)
-  'react-basics': ['component-tree', 'wireframe', 'flow', 'boxes', 'compare', 'states'],
+  'react-basics': [
+    'component-tree',
+    'wireframe',
+    'flow',
+    'boxes',
+    'compare',
+    'states',
+    'sequence',
+    'workflow',
+    'tree-graph',
+    'decision-flow',
+    'architecture-map',
+    'analogy-scene',
+  ],
   'node-web': ['sequence', 'stack-queue', 'flow', 'boxes', 'table', 'states'],
   'dsa-optim': ['cells', 'stack-queue', 'tree-graph', 'table', 'bars', 'compare'],
   devops: ['flow', 'workflow', 'states', 'sequence', 'compare'],
@@ -177,7 +190,7 @@ function extractBindings(spec: any): any[] {
 
   if (Array.isArray(spec.steps)) {
     for (const step of spec.steps) {
-      if (step.values) {
+      if (step.values && typeof step.values === 'object') {
         for (const v of Object.values(step.values)) {
           if (isBinding(v)) bindings.push(v);
         }
@@ -189,6 +202,29 @@ function extractBindings(spec: any): any[] {
       }
       if (step.transition?.label && isBinding(step.transition.label)) {
         bindings.push(step.transition.label);
+      }
+      if (isBinding(step.branchLabel)) {
+        bindings.push(step.branchLabel);
+      }
+      if (isBinding(step.packetLabel)) {
+        bindings.push(step.packetLabel);
+      }
+      if (step.badges && typeof step.badges === 'object') {
+        for (const b of Object.values(step.badges)) {
+          if (isBinding(b)) bindings.push(b);
+        }
+      }
+      if (isBinding(step.callout)) {
+        bindings.push(step.callout);
+      }
+      if (isBinding(step.statusBadge)) {
+        bindings.push(step.statusBadge);
+      }
+      if (step.propsPassed?.value && isBinding(step.propsPassed.value)) {
+        bindings.push(step.propsPassed.value);
+      }
+      if (isBinding(step.throughput)) {
+        bindings.push(step.throughput);
       }
     }
   }
@@ -343,6 +379,37 @@ export function checkDayFile(fileInput: string | any, options?: GateCheckOptions
             errors.push(`R3: Entry [${i}] states has ${spec.states.length} states, expected 2-5`);
           }
           break;
+        case 'decision-flow':
+          if (!Array.isArray(spec.nodes) || spec.nodes.length === 0) {
+            errors.push(`R3: Entry [${i}] decision-flow is missing non-empty nodes array`);
+          } else if (spec.nodes.length > 6) {
+            errors.push(`R3: Entry [${i}] decision-flow has ${spec.nodes.length} nodes, max 6`);
+          }
+          break;
+        case 'architecture-map':
+          if (!Array.isArray(spec.nodes) || spec.nodes.length === 0) {
+            errors.push(`R3: Entry [${i}] architecture-map is missing non-empty nodes array`);
+          } else if (spec.nodes.length > 6) {
+            errors.push(`R3: Entry [${i}] architecture-map has ${spec.nodes.length} nodes, max 6`);
+          }
+          if (Array.isArray(spec.groups) && spec.groups.length > 6) {
+            errors.push(`R3: Entry [${i}] architecture-map has ${spec.groups.length} groups, max 6`);
+          }
+          break;
+        case 'analogy-scene': {
+          const itemCount =
+            (Array.isArray(spec.nodes) ? spec.nodes.length : 0) +
+            (Array.isArray(spec.actors) ? spec.actors.length : 0) +
+            (Array.isArray(spec.slots) ? spec.slots.length : 0);
+          if (itemCount === 0) {
+            errors.push(`R3: Entry [${i}] analogy-scene is missing nodes/actors/slots`);
+          } else if (itemCount > 6) {
+            errors.push(
+              `R3: Entry [${i}] analogy-scene has ${itemCount} items across nodes/actors/slots, max 6`
+            );
+          }
+          break;
+        }
       }
     }
   }
@@ -513,6 +580,13 @@ export function checkDayFile(fileInput: string | any, options?: GateCheckOptions
 
       // Check step values are bindings
       if (Array.isArray(spec.steps)) {
+        const specBindings = extractBindings(spec);
+        for (const b of specBindings) {
+          if (b.text && !partAllText.includes(b.text)) {
+            errors.push(`R6: Entry [${i}] text binding "${b.text}" does not appear verbatim in the part`);
+          }
+        }
+
         for (let s = 0; s < spec.steps.length; s++) {
           const step = spec.steps[s];
           if (step.values && typeof step.values === 'object') {
@@ -522,13 +596,24 @@ export function checkDayFile(fileInput: string | any, options?: GateCheckOptions
               }
             }
           }
-
-          // Check text binding verbatim presence
-          const bindings = extractBindings(spec);
-          for (const b of bindings) {
-            if (b.text && !partAllText.includes(b.text)) {
-              errors.push(`R6: Entry [${i}] text binding "${b.text}" does not appear verbatim in the part`);
+          if (step.branchLabel !== undefined && typeof step.branchLabel !== 'string' && !isBinding(step.branchLabel)) {
+            errors.push(`R6: Entry [${i}] step [${s}] branchLabel is neither string nor binding`);
+          }
+          if (step.packetLabel !== undefined && typeof step.packetLabel !== 'string' && !isBinding(step.packetLabel)) {
+            errors.push(`R6: Entry [${i}] step [${s}] packetLabel is neither string nor binding`);
+          }
+          if (step.badges && typeof step.badges === 'object') {
+            for (const [k, val] of Object.entries(step.badges)) {
+              if (typeof val !== 'string' && !isBinding(val)) {
+                errors.push(`R6: Entry [${i}] step [${s}] badge for "${k}" is neither string nor binding`);
+              }
             }
+          }
+          if (step.callout !== undefined && typeof step.callout !== 'string' && !isBinding(step.callout)) {
+            errors.push(`R6: Entry [${i}] step [${s}] callout is neither string nor binding`);
+          }
+          if (step.statusBadge !== undefined && typeof step.statusBadge !== 'string' && !isBinding(step.statusBadge)) {
+            errors.push(`R6: Entry [${i}] step [${s}] statusBadge is neither string nor binding`);
           }
 
           // Check edit lines verbatim presence
@@ -609,13 +694,47 @@ export function checkDayFile(fileInput: string | any, options?: GateCheckOptions
       const entry = entries[i];
       const spec = entry?.spec;
       if (!spec || spec.template === 'none') continue;
-      // Spec v1.1 Rule: Only flow and boxes have tappable nodes/boxes for text underline linking
-      if (spec.template !== 'flow' && spec.template !== 'boxes') continue;
+      // Spec v1.1 Rule + Extended interactive templates: flow, boxes, decision-flow, architecture-map, analogy-scene
+      const isLegacyTappable = spec.template === 'flow' || spec.template === 'boxes';
+      const isExtendedTappable =
+        spec.template === 'decision-flow' ||
+        spec.template === 'architecture-map' ||
+        spec.template === 'analogy-scene';
+      if (!isLegacyTappable && !isExtendedTappable) continue;
       const part = lesson.parts[i];
       const partAllText = getPartAllText(part);
 
-      // Call getTappableLabelsForVisual from visualRules.ts
-      const labels = getTappableLabelsForVisual(spec as any);
+      let labels: string[] = [];
+      if (isLegacyTappable) {
+        labels = getTappableLabelsForVisual(spec as any);
+      } else if (spec.template === 'decision-flow' || spec.template === 'architecture-map') {
+        if (Array.isArray(spec.nodes)) {
+          for (const n of spec.nodes) {
+            if (n?.tappable !== false && typeof n?.label === 'string' && n.label.trim()) {
+              labels.push(n.label);
+            }
+          }
+        }
+        if (spec.template === 'architecture-map' && Array.isArray(spec.groups)) {
+          for (const g of spec.groups) {
+            if (g?.tappable === true && typeof g?.label === 'string' && g.label.trim()) {
+              labels.push(g.label);
+            }
+          }
+        }
+      } else if (spec.template === 'analogy-scene') {
+        const items = [
+          ...(Array.isArray(spec.nodes) ? spec.nodes : []),
+          ...(Array.isArray(spec.actors) ? spec.actors : []),
+          ...(Array.isArray(spec.slots) ? spec.slots : []),
+        ];
+        for (const item of items) {
+          if (item?.tappable !== false && typeof item?.label === 'string' && item.label.trim()) {
+            labels.push(item.label);
+          }
+        }
+      }
+
       for (const label of labels) {
         const strLabel = typeof label === 'string' ? label.trim() : String(label || '').trim();
         if (!strLabel) continue;
@@ -634,7 +753,23 @@ export function checkDayFile(fileInput: string | any, options?: GateCheckOptions
   if (Array.isArray(entries)) {
     for (let i = 0; i < entries.length; i++) {
       const spec = entries[i]?.spec;
-      if (!spec || spec.template === 'none' || !Array.isArray(spec.steps)) continue;
+      if (!spec || spec.template === 'none') continue;
+
+      const checkToneArr = (arr: any[] | undefined, kind: string) => {
+        if (!Array.isArray(arr)) return;
+        for (let idx = 0; idx < arr.length; idx++) {
+          const t = arr[idx]?.tone;
+          if (t && !VALID_TONES.has(t)) {
+            errors.push(`R9: Entry [${i}] ${kind} [${idx}] invalid tone "${t}"`);
+          }
+        }
+      };
+      checkToneArr(spec.nodes, 'node');
+      checkToneArr(spec.groups, 'group');
+      checkToneArr(spec.actors, 'actor');
+      checkToneArr(spec.slots, 'slot');
+
+      if (!Array.isArray(spec.steps)) continue;
 
       for (let s = 0; s < spec.steps.length; s++) {
         const step = spec.steps[s];

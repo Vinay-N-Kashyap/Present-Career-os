@@ -10,13 +10,13 @@ import { getAuthoritativeQuest, isAuthoritativeExam } from '../src/lib/quests/qu
 
 const react = () => COURSES_REGISTRY.find((c) => c.id === 'course-react-web')!;
 
-test('React course: a test after every 5 days, placed after that day\'s practice', () => {
+test('React course: a test after every 5 days, placed after that day\'s exam', () => {
   const ids = react().quests.map((q) => q.id);
   const tests = ids.filter((id) => parseTestQuestId(id));
   assert.deepEqual(tests, [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60].map((d) => `react-basics-test-days-${d - 4}-${d}`));
   for (const id of tests) {
     const { end } = parseTestQuestId(id)!;
-    assert.equal(ids[ids.indexOf(id) - 1], `react-basics-assign-day-${end}`, `${id} must follow day ${end}'s last practice`);
+    assert.equal(ids[ids.indexOf(id) - 1], `react-basics-exam-day-${end}`, `${id} must follow day ${end}'s exam`);
   }
 });
 
@@ -31,25 +31,35 @@ test('each React test has 10 valid questions from its 5 lessons', () => {
   }
 });
 
-test('daily tasks are practice, not exams, and keep their ids', () => {
+test('React course retires daily assignments and marks daily tasks as exams while keeping ids', () => {
   const quests = react().quests;
+  assert.equal(
+    quests.filter((q) => /-assign-day-/.test(q.id)).length,
+    0,
+    'course-react-web must have 0 -assign-day- quests'
+  );
   for (const q of quests) {
     if (parseTestQuestId(q.id)) {
       assert.equal(q.category, 'exam');
       continue;
     }
-    assert.ok(!/exam/i.test(q.title), `"${q.title}" is still called an exam`);
-    if (/-(exam|assign)-day-/.test(q.id)) assert.equal(q.category, 'assignment', q.id);
+    if (/-exam-day-/.test(q.id)) {
+      assert.equal(q.category, 'exam', q.id);
+      assert.match(q.title, /^Day \d+ Exam:/, `${q.id} title must use Day N Exam format`);
+    } else {
+      assert.equal(q.category, 'learning', q.id);
+    }
   }
   // No original quest id was lost.
   const ids = new Set(quests.map((q) => q.id));
   for (const q of REACT_30_DAYS_QUESTS) assert.ok(ids.has(q.id), `missing ${q.id}`);
 });
 
-test('the server treats tests as exams and daily practice as practice', () => {
+test('the server treats block tests and React daily exams as exams, while keeping sibling daily practice as practice', () => {
   assert.equal(getAuthoritativeQuest('react-basics-test-days-1-5')?.category, 'exam');
   assert.equal(isAuthoritativeExam('react-basics-test-days-1-5'), true);
-  assert.equal(isAuthoritativeExam('react-basics-exam-day-1'), false);
+  assert.equal(isAuthoritativeExam('react-basics-exam-day-1'), true);
+  assert.equal(isAuthoritativeExam('python-exam-day-1'), false);
 });
 
 test('every day-based course has a test for each block of 5 days', () => {

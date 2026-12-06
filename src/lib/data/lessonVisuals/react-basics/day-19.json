@@ -2,154 +2,387 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 19,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "How Multi-Page React Apps Work: URLs, Paths & Client-Side Navigation",
       "codeHash": "aa0309111782f5928356fb486aaf414a72640f8f7e4c8819721b1768bf7b57c1",
       "spec": {
-        "template": "compare",
-        "title": "Traditional Full Reload vs Smooth React Client-Side Routing",
-        "leftLabel": "Traditional Multi-Page Reload",
-        "rightLabel": "React SPA Client-Side Routing",
-        "steps": [
+        "template": "analogy-scene",
+        "title": "Traffic Router: Mapping URL Paths Without Full Page Reloads",
+        "sceneType": "traffic-router",
+        "actors": [
           {
-            "at": "say2",
-            "caption": "Traditional sites reload entire HTML documents causing white flashes.",
-            "left": {
-              "code": "GET /jobs -> download full HTML",
-              "result": { "text": "flash" },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "Keep HTML shell alive once",
-              "result": { "text": "smoothly" },
-              "tone": "ok",
-              "checks": []
-            }
+            "id": "r_path",
+            "label": "path",
+            "role": "URL Path",
+            "tappable": true
           },
           {
+            "id": "r_home",
+            "label": "PinIT Home",
+            "role": "/",
+            "tappable": true
+          },
+          {
+            "id": "r_jobs",
+            "label": "All Jobs",
+            "role": "/jobs",
+            "tappable": true
+          },
+          {
+            "id": "r_saved",
+            "label": "Saved Jobs",
+            "role": "/saved",
+            "tappable": true
+          },
+          {
+            "id": "r_unknown",
+            "label": "Page Not Found",
+            "role": "/unknown",
+            "tappable": true
+          }
+        ],
+        "steps": [
+          {
             "at": "say3",
-            "caption": "Single page React apps update URL paths and swap views smoothly.",
-            "left": {
-              "code": "Rebuild header and styles again",
-              "result": { "text": "scratch" },
-              "tone": "idle",
-              "checks": []
+            "caption": "Update the shell views smoothly when navigation paths change.",
+            "activeId": "r_home",
+            "activeIds": [
+              "r_path",
+              "r_home"
+            ],
+            "activePath": [
+              "r_path",
+              "r_home"
+            ],
+            "callout": {
+              "text": "Single Page Application"
             },
-            "right": {
-              "code": "onNavigate('/jobs') -> swap view",
-              "result": { "var": "pageTitleFor", "line": 1 },
-              "tone": "ok",
-              "checks": []
+            "statusBadge": {
+              "text": "client-side routing"
+            },
+            "tone": "data",
+            "values": {
+              "r_path": {
+                "text": "/"
+              },
+              "r_home": {
+                "out": 1
+              },
+              "r_jobs": {
+                "text": "/jobs"
+              },
+              "r_saved": {
+                "text": "/saved"
+              },
+              "r_unknown": {
+                "text": "/unknown"
+              }
+            },
+            "tones": {
+              "r_path": "data",
+              "r_home": "ok",
+              "r_jobs": "idle",
+              "r_saved": "idle",
+              "r_unknown": "idle"
             }
           },
           {
             "at": "say8",
-            "caption": "Real URLs let users bookmark screens, share links, and navigate back.",
-            "left": {
-              "code": "Hidden state only -> URL stays /",
-              "result": { "text": "home" },
-              "tone": "error",
-              "checks": []
+            "caption": "Keep real URLs so users can bookmark any screen and share direct links.",
+            "activeId": "r_jobs",
+            "activeIds": [
+              "r_path",
+              "r_jobs"
+            ],
+            "activePath": [
+              "r_path",
+              "r_jobs"
+            ],
+            "callout": {
+              "out": 2
             },
-            "right": {
-              "code": "Pathname /jobs/42 in address bar",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
+            "statusBadge": {
+              "text": "bookmark"
+            },
+            "tone": "ok",
+            "values": {
+              "r_path": {
+                "text": "/jobs"
+              },
+              "r_home": {
+                "out": 1
+              },
+              "r_jobs": {
+                "out": 2
+              },
+              "r_saved": {
+                "text": "/saved"
+              },
+              "r_unknown": {
+                "text": "/unknown"
+              }
+            },
+            "tones": {
+              "r_path": "ok",
+              "r_home": "ok",
+              "r_jobs": "ok",
+              "r_saved": "idle",
+              "r_unknown": "idle"
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Map root, jobs, and saved pathnames to their matching screen labels.",
+            "activeId": "r_saved",
+            "activeIds": [
+              "r_path",
+              "r_saved"
+            ],
+            "activePath": [
+              "r_path",
+              "r_saved"
+            ],
+            "callout": {
+              "out": 3
+            },
+            "statusBadge": {
+              "text": "/saved"
+            },
+            "tone": "ok",
+            "values": {
+              "r_path": {
+                "text": "/saved"
+              },
+              "r_home": {
+                "out": 1
+              },
+              "r_jobs": {
+                "out": 2
+              },
+              "r_saved": {
+                "out": 3
+              },
+              "r_unknown": {
+                "text": "/unknown"
+              }
+            },
+            "tones": {
+              "r_path": "ok",
+              "r_home": "ok",
+              "r_jobs": "ok",
+              "r_saved": "ok",
+              "r_unknown": "idle"
             }
           },
           {
             "at": "say12",
-            "caption": "Helper pageTitleFor maps root, jobs, saved, and unknown paths cleanly.",
-            "left": {
-              "code": "pageTitleFor('/unknown')",
-              "result": { "out": 4 },
-              "tone": "data",
-              "checks": []
+            "caption": "Route known paths to page titles and fall back on unknown addresses.",
+            "activeId": "r_unknown",
+            "activeIds": [
+              "r_path",
+              "r_unknown"
+            ],
+            "activePath": [
+              "r_path",
+              "r_unknown"
+            ],
+            "callout": {
+              "out": 4
             },
-            "right": {
-              "code": "pageTitleFor('/saved')",
-              "result": { "out": 3 },
-              "tone": "ok",
-              "checks": []
+            "statusBadge": {
+              "text": "Page Not Found"
+            },
+            "tone": "error",
+            "values": {
+              "r_path": {
+                "text": "/unknown"
+              },
+              "r_home": {
+                "out": 1
+              },
+              "r_jobs": {
+                "out": 2
+              },
+              "r_saved": {
+                "out": 3
+              },
+              "r_unknown": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "r_path": "data",
+              "r_home": "ok",
+              "r_jobs": "ok",
+              "r_saved": "ok",
+              "r_unknown": "error"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Traditional Full Reload vs Smooth React Client-Side Routing",
-        "leftLabel": "Traditional Multi-Page Reload",
-        "rightLabel": "React SPA Client-Side Routing",
-        "steps": [
+        "template": "analogy-scene",
+        "title": "Traffic Router: Mapping URL Paths Without Full Page Reloads",
+        "sceneType": "traffic-router",
+        "actors": [
           {
-            "at": "say2",
-            "caption": "Traditional sites reload entire HTML documents causing white flashes.",
-            "left": {
-              "code": "GET /jobs -> download full HTML",
-              "result": "Full page teardown + brief white flash",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "Keep HTML shell alive once",
-              "result": "Instant component swap with zero flicker",
-              "tone": "ok",
-              "checks": []
-            }
+            "id": "r_path",
+            "label": "path",
+            "role": "URL Path",
+            "tappable": true
           },
           {
+            "id": "r_home",
+            "label": "PinIT Home",
+            "role": "/",
+            "tappable": true
+          },
+          {
+            "id": "r_jobs",
+            "label": "All Jobs",
+            "role": "/jobs",
+            "tappable": true
+          },
+          {
+            "id": "r_saved",
+            "label": "Saved Jobs",
+            "role": "/saved",
+            "tappable": true
+          },
+          {
+            "id": "r_unknown",
+            "label": "Page Not Found",
+            "role": "/unknown",
+            "tappable": true
+          }
+        ],
+        "steps": [
+          {
             "at": "say3",
-            "caption": "Single page React apps update URL paths and swap views smoothly.",
-            "left": {
-              "code": "Rebuild header and styles again",
-              "result": "Loses shared UI state on every click",
-              "tone": "idle",
-              "checks": []
+            "caption": "Update the shell views smoothly when navigation paths change.",
+            "activeId": "r_home",
+            "activeIds": [
+              "r_path",
+              "r_home"
+            ],
+            "activePath": [
+              "r_path",
+              "r_home"
+            ],
+            "callout": "Single Page Application",
+            "statusBadge": "client-side routing",
+            "tone": "data",
+            "values": {
+              "r_path": "/",
+              "r_home": "/ -> PinIT Home",
+              "r_jobs": "/jobs",
+              "r_saved": "/saved",
+              "r_unknown": "/unknown"
             },
-            "right": {
-              "code": "onNavigate('/jobs') -> swap view",
-              "result": "NavBar stays mounted while main view updates",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "r_path": "data",
+              "r_home": "ok",
+              "r_jobs": "idle",
+              "r_saved": "idle",
+              "r_unknown": "idle"
             }
           },
           {
             "at": "say8",
-            "caption": "Real URLs let users bookmark screens, share links, and navigate back.",
-            "left": {
-              "code": "Hidden state only -> URL stays /",
-              "result": "Shared links drop friends back on home",
-              "tone": "error",
-              "checks": []
+            "caption": "Keep real URLs so users can bookmark any screen and share direct links.",
+            "activeId": "r_jobs",
+            "activeIds": [
+              "r_path",
+              "r_jobs"
+            ],
+            "activePath": [
+              "r_path",
+              "r_jobs"
+            ],
+            "callout": "/jobs -> All Jobs",
+            "statusBadge": "bookmark",
+            "tone": "ok",
+            "values": {
+              "r_path": "/jobs",
+              "r_home": "/ -> PinIT Home",
+              "r_jobs": "/jobs -> All Jobs",
+              "r_saved": "/saved",
+              "r_unknown": "/unknown"
             },
-            "right": {
-              "code": "Pathname /jobs/42 in address bar",
-              "result": "/jobs -> All Jobs (bookmarkable & shareable)",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "r_path": "ok",
+              "r_home": "ok",
+              "r_jobs": "ok",
+              "r_saved": "idle",
+              "r_unknown": "idle"
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Map root, jobs, and saved pathnames to their matching screen labels.",
+            "activeId": "r_saved",
+            "activeIds": [
+              "r_path",
+              "r_saved"
+            ],
+            "activePath": [
+              "r_path",
+              "r_saved"
+            ],
+            "callout": "/saved -> Saved Jobs",
+            "statusBadge": "/saved",
+            "tone": "ok",
+            "values": {
+              "r_path": "/saved",
+              "r_home": "/ -> PinIT Home",
+              "r_jobs": "/jobs -> All Jobs",
+              "r_saved": "/saved -> Saved Jobs",
+              "r_unknown": "/unknown"
+            },
+            "tones": {
+              "r_path": "ok",
+              "r_home": "ok",
+              "r_jobs": "ok",
+              "r_saved": "ok",
+              "r_unknown": "idle"
             }
           },
           {
             "at": "say12",
-            "caption": "Helper pageTitleFor maps root, jobs, saved, and unknown paths cleanly.",
-            "left": {
-              "code": "pageTitleFor('/unknown')",
-              "result": "/unknown -> Page Not Found",
-              "tone": "data",
-              "checks": []
+            "caption": "Route known paths to page titles and fall back on unknown addresses.",
+            "activeId": "r_unknown",
+            "activeIds": [
+              "r_path",
+              "r_unknown"
+            ],
+            "activePath": [
+              "r_path",
+              "r_unknown"
+            ],
+            "callout": "/unknown -> Page Not Found",
+            "statusBadge": "Page Not Found",
+            "tone": "error",
+            "values": {
+              "r_path": "/unknown",
+              "r_home": "/ -> PinIT Home",
+              "r_jobs": "/jobs -> All Jobs",
+              "r_saved": "/saved -> Saved Jobs",
+              "r_unknown": "/unknown -> Page Not Found"
             },
-            "right": {
-              "code": "pageTitleFor('/saved')",
-              "result": "/saved -> Saved Jobs",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "r_path": "data",
+              "r_home": "ok",
+              "r_jobs": "ok",
+              "r_saved": "ok",
+              "r_unknown": "error"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -157,112 +390,438 @@
       "partTitle": "Matching Static & Dynamic Routes: Writing matchRoute(path)",
       "codeHash": "0efc6ba55c7727a763ea0ca2011304fa3f60388903031aed7f80593d1472c45d",
       "spec": {
-        "template": "flow",
-        "title": "matchRoute(path): Static Checks -> split('/') -> Dynamic Guards",
+        "template": "decision-flow",
+        "title": "matchRoute(path): Static Check -> split('/') -> 3-Seg Dynamic Guard",
         "nodes": [
-          { "id": "path", "label": "path", "tappable": true },
-          { "id": "parts", "label": "parts", "tappable": true },
-          { "id": "matchRoute", "label": "matchRoute", "tappable": true }
+          {
+            "id": "n_path",
+            "label": "path",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_static",
+            "label": "static?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_split",
+            "label": "split('/')",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "d_jobs3",
+            "label": "3-seg jobs?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_detail",
+            "label": "job-detail",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_notfound",
+            "label": "not-found",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_path",
+            "to": "d_static",
+            "label": "check"
+          },
+          {
+            "from": "d_static",
+            "to": "n_split",
+            "label": "No dynamic"
+          },
+          {
+            "from": "n_split",
+            "to": "d_jobs3",
+            "label": "4 guards"
+          },
+          {
+            "from": "d_jobs3",
+            "to": "n_detail",
+            "label": "Yes 3-seg"
+          },
+          {
+            "from": "d_jobs3",
+            "to": "n_notfound",
+            "label": "No invalid"
+          }
         ],
         "steps": [
           {
-            "at": "say4",
-            "caption": "Split the URL path on slashes to inspect each segment safely.",
-            "values": {
-              "path": { "text": "/jobs/42" },
-              "parts": { "var": "parts", "line": 4 },
-              "matchRoute": { "text": "" }
+            "at": "say1",
+            "caption": "Check exact static routes first before splitting dynamic paths.",
+            "activeNodeId": "d_static",
+            "activeEdge": [
+              "n_path",
+              "d_static"
+            ],
+            "visitedNodeIds": [
+              "n_path",
+              "d_static"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "path": "data", "parts": "data", "matchRoute": "idle" },
-            "arrows": [["path", "parts"]]
+            "tone": "ok",
+            "values": {
+              "n_path": {
+                "text": "'/'"
+              },
+              "d_static": {
+                "out": 1
+              },
+              "n_split": {
+                "text": "path.split('/')"
+              }
+            },
+            "tones": {
+              "n_path": "data",
+              "d_static": "ok",
+              "n_split": "idle",
+              "d_jobs3": "idle",
+              "n_detail": "idle",
+              "n_notfound": "idle"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Split a real dynamic path on the slash to inspect each array slot.",
+            "activeNodeId": "n_detail",
+            "activeEdge": [
+              "d_jobs3",
+              "n_detail"
+            ],
+            "visitedNodeIds": [
+              "n_path",
+              "d_static",
+              "n_split",
+              "d_jobs3",
+              "n_detail"
+            ],
+            "branchLabel": {
+              "out": 3
+            },
+            "tone": "ok",
+            "values": {
+              "n_path": {
+                "text": "'/jobs/42'"
+              },
+              "n_split": {
+                "var": "parts",
+                "line": 4,
+                "hit": 1
+              },
+              "d_jobs3": {
+                "text": "parts[2]"
+              },
+              "n_detail": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_path": "ok",
+              "d_static": "data",
+              "n_split": "data",
+              "d_jobs3": "ok",
+              "n_detail": "ok",
+              "n_notfound": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Trailing slash splits with an empty third slot that fails validation.",
-            "values": {
-              "path": { "text": "/jobs/" },
-              "parts": { "text": "jobs" },
-              "matchRoute": { "out": 4 }
+            "caption": "Reject trailing slash paths where the third slot is an empty string.",
+            "activeNodeId": "n_notfound",
+            "activeEdge": [
+              "d_jobs3",
+              "n_notfound"
+            ],
+            "visitedNodeIds": [
+              "n_path",
+              "d_static",
+              "n_split",
+              "d_jobs3",
+              "n_notfound"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "path": "error", "parts": "error", "matchRoute": "error" },
-            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
-          },
-          {
-            "at": "say10",
-            "caption": "Four plain segment checks verify length, root slash, jobs, and id.",
+            "tone": "error",
             "values": {
-              "path": { "text": "/jobs/42" },
-              "parts": { "text": "parts.length === 3" },
-              "matchRoute": { "out": 3 }
+              "n_path": {
+                "text": "'/jobs/'"
+              },
+              "n_split": {
+                "var": "parts",
+                "line": 4,
+                "hit": 2
+              },
+              "d_jobs3": {
+                "text": "parts[2]"
+              },
+              "n_notfound": {
+                "out": 4
+              }
             },
-            "tones": { "path": "ok", "parts": "ok", "matchRoute": "ok" },
-            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
+            "tones": {
+              "n_path": "error",
+              "d_static": "data",
+              "n_split": "error",
+              "d_jobs3": "error",
+              "n_detail": "idle",
+              "n_notfound": "error"
+            }
           },
           {
             "at": "say12",
-            "caption": "Check static home and jobs routes before dynamic detail fallback.",
-            "values": {
-              "path": { "out": 1 },
-              "parts": { "out": 2 },
-              "matchRoute": { "out": 6 }
+            "caption": "Reject extra path segments and fall back to not found on unknown routes.",
+            "activeNodeId": "n_notfound",
+            "activeEdge": [
+              "d_jobs3",
+              "n_notfound"
+            ],
+            "visitedNodeIds": [
+              "n_path",
+              "d_static",
+              "n_split",
+              "d_jobs3",
+              "n_notfound"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "path": "ok", "parts": "ok", "matchRoute": "data" },
-            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
+            "tone": "error",
+            "values": {
+              "n_path": {
+                "var": "parts",
+                "line": 4,
+                "hit": 3
+              },
+              "n_split": {
+                "var": "parts",
+                "line": 4,
+                "hit": 4
+              },
+              "d_jobs3": {
+                "text": "parts.length === 3"
+              },
+              "n_notfound": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "n_path": "data",
+              "d_static": "data",
+              "n_split": "error",
+              "d_jobs3": "data",
+              "n_detail": "ok",
+              "n_notfound": "error"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "matchRoute(path): Static Checks -> split('/') -> Dynamic Guards",
+        "template": "decision-flow",
+        "title": "matchRoute(path): Static Check -> split('/') -> 3-Seg Dynamic Guard",
         "nodes": [
-          { "id": "path", "label": "path", "tappable": true },
-          { "id": "parts", "label": "parts", "tappable": true },
-          { "id": "matchRoute", "label": "matchRoute", "tappable": true }
+          {
+            "id": "n_path",
+            "label": "path",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_static",
+            "label": "static?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_split",
+            "label": "split('/')",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "d_jobs3",
+            "label": "3-seg jobs?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_detail",
+            "label": "job-detail",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_notfound",
+            "label": "not-found",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_path",
+            "to": "d_static",
+            "label": "check"
+          },
+          {
+            "from": "d_static",
+            "to": "n_split",
+            "label": "No dynamic"
+          },
+          {
+            "from": "n_split",
+            "to": "d_jobs3",
+            "label": "4 guards"
+          },
+          {
+            "from": "d_jobs3",
+            "to": "n_detail",
+            "label": "Yes 3-seg"
+          },
+          {
+            "from": "d_jobs3",
+            "to": "n_notfound",
+            "label": "No invalid"
+          }
         ],
         "steps": [
           {
-            "at": "say4",
-            "caption": "Split the URL path on slashes to inspect each segment safely.",
+            "at": "say1",
+            "caption": "Check exact static routes first before splitting dynamic paths.",
+            "activeNodeId": "d_static",
+            "activeEdge": [
+              "n_path",
+              "d_static"
+            ],
+            "visitedNodeIds": [
+              "n_path",
+              "d_static"
+            ],
+            "branchLabel": "/ => home",
+            "tone": "ok",
             "values": {
-              "path": "'/jobs/42'",
-              "parts": "['', 'jobs', '42'] (length 3)",
-              "matchRoute": "(ready to check four guards)"
+              "n_path": "'/'",
+              "d_static": "/ => home",
+              "n_split": "path.split('/')"
             },
-            "tones": { "path": "data", "parts": "data", "matchRoute": "idle" },
-            "arrows": [["path", "parts"]]
+            "tones": {
+              "n_path": "data",
+              "d_static": "ok",
+              "n_split": "idle",
+              "d_jobs3": "idle",
+              "n_detail": "idle",
+              "n_notfound": "idle"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Split a real dynamic path on the slash to inspect each array slot.",
+            "activeNodeId": "n_detail",
+            "activeEdge": [
+              "d_jobs3",
+              "n_detail"
+            ],
+            "visitedNodeIds": [
+              "n_path",
+              "d_static",
+              "n_split",
+              "d_jobs3",
+              "n_detail"
+            ],
+            "branchLabel": "/jobs/42 => job-detail",
+            "tone": "ok",
+            "values": {
+              "n_path": "'/jobs/42'",
+              "n_split": "[\"\",\"jobs\",\"42\"]",
+              "d_jobs3": "parts[2]",
+              "n_detail": "/jobs/42 => job-detail"
+            },
+            "tones": {
+              "n_path": "ok",
+              "d_static": "data",
+              "n_split": "data",
+              "d_jobs3": "ok",
+              "n_detail": "ok",
+              "n_notfound": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Trailing slash splits with an empty third slot that fails validation.",
+            "caption": "Reject trailing slash paths where the third slot is an empty string.",
+            "activeNodeId": "n_notfound",
+            "activeEdge": [
+              "d_jobs3",
+              "n_notfound"
+            ],
+            "visitedNodeIds": [
+              "n_path",
+              "d_static",
+              "n_split",
+              "d_jobs3",
+              "n_notfound"
+            ],
+            "branchLabel": "/jobs/ => not-found",
+            "tone": "error",
             "values": {
-              "path": "'/jobs/'",
-              "parts": "['', 'jobs', ''] -> parts[2] is empty!",
-              "matchRoute": "/jobs/ => not-found"
+              "n_path": "'/jobs/'",
+              "n_split": "[\"\",\"jobs\",\"\"]",
+              "d_jobs3": "parts[2]",
+              "n_notfound": "/jobs/ => not-found"
             },
-            "tones": { "path": "error", "parts": "error", "matchRoute": "error" },
-            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
-          },
-          {
-            "at": "say10",
-            "caption": "Four plain segment checks verify length, root slash, jobs, and id.",
-            "values": {
-              "path": "'/jobs/42'",
-              "parts": "len===3 && '' && 'jobs' && '42'",
-              "matchRoute": "/jobs/42 => job-detail"
-            },
-            "tones": { "path": "ok", "parts": "ok", "matchRoute": "ok" },
-            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
+            "tones": {
+              "n_path": "error",
+              "d_static": "data",
+              "n_split": "error",
+              "d_jobs3": "error",
+              "n_detail": "idle",
+              "n_notfound": "error"
+            }
           },
           {
             "at": "say12",
-            "caption": "Check static home and jobs routes before dynamic detail fallback.",
+            "caption": "Reject extra path segments and fall back to not found on unknown routes.",
+            "activeNodeId": "n_notfound",
+            "activeEdge": [
+              "d_jobs3",
+              "n_notfound"
+            ],
+            "visitedNodeIds": [
+              "n_path",
+              "d_static",
+              "n_split",
+              "d_jobs3",
+              "n_notfound"
+            ],
+            "branchLabel": "/jobs/42/edit => not-found",
+            "tone": "error",
             "values": {
-              "path": "/ => home",
-              "parts": "/jobs => jobs",
-              "matchRoute": "/xyz => not-found"
+              "n_path": "[\"\",\"jobs\",\"42\",\"edit\"]",
+              "n_split": "[\"\",\"xyz\"]",
+              "d_jobs3": "parts.length === 3",
+              "n_notfound": "/jobs/42/edit => not-found"
             },
-            "tones": { "path": "ok", "parts": "ok", "matchRoute": "data" },
-            "arrows": [["path", "parts"], ["parts", "matchRoute"]]
+            "tones": {
+              "n_path": "data",
+              "d_static": "data",
+              "n_split": "error",
+              "d_jobs3": "data",
+              "n_detail": "ok",
+              "n_notfound": "error"
+            }
           }
         ]
       }
@@ -275,50 +834,159 @@
         "template": "boxes",
         "title": "Safe URL Parameter Extraction with jobIdFromPath(path)",
         "boxes": [
-          { "id": "path", "label": "path", "tappable": true },
-          { "id": "parts", "label": "parts", "tappable": true },
-          { "id": "jobIdFromPath", "label": "jobIdFromPath", "tappable": true }
+          {
+            "id": "path",
+            "label": "path",
+            "tappable": true
+          },
+          {
+            "id": "parts",
+            "label": "parts",
+            "tappable": true
+          },
+          {
+            "id": "jobId",
+            "label": "jobId",
+            "tappable": true
+          },
+          {
+            "id": "jobIdFromPath",
+            "label": "jobIdFromPath",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Dynamic route parameters identify which specific job posting to show.",
             "values": {
-              "path": { "text": "/jobs/42" },
-              "parts": { "var": "parts", "line": 2 },
-              "jobIdFromPath": { "out": 1 }
+              "path": {
+                "text": "'/jobs/42'"
+              },
+              "parts": {
+                "var": "parts",
+                "line": 2,
+                "hit": 1
+              },
+              "jobId": {
+                "out": 1
+              },
+              "jobIdFromPath": {
+                "out": 3
+              }
             },
-            "tones": { "path": "data", "parts": "data", "jobIdFromPath": "ok" }
+            "tones": {
+              "path": "data",
+              "parts": "data",
+              "jobId": "ok",
+              "jobIdFromPath": "idle"
+            },
+            "types": {
+              "path": "string",
+              "parts": "array",
+              "jobId": "string",
+              "jobIdFromPath": "null"
+            }
           },
           {
             "at": "say7",
             "caption": "Check the jobs section so buggy helpers never extract a user posting.",
             "values": {
-              "path": { "text": "/users/42" },
-              "parts": { "text": "users" },
-              "jobIdFromPath": { "out": 5 }
+              "path": {
+                "text": "'/users/42'"
+              },
+              "parts": {
+                "var": "parts",
+                "line": 2,
+                "hit": 5
+              },
+              "jobId": {
+                "var": "parts",
+                "line": 2,
+                "hit": 4
+              },
+              "jobIdFromPath": {
+                "out": 5
+              }
             },
-            "tones": { "path": "error", "parts": "error", "jobIdFromPath": "error" }
+            "tones": {
+              "path": "error",
+              "parts": "error",
+              "jobId": "error",
+              "jobIdFromPath": "error"
+            },
+            "types": {
+              "path": "string",
+              "parts": "array",
+              "jobId": "array",
+              "jobIdFromPath": "null"
+            }
           },
           {
             "at": "say10",
             "caption": "Extracted URL parameters always return as strings for numeric or slug ids.",
             "values": {
-              "path": { "text": "/jobs/react-99" },
-              "parts": { "text": "react-99" },
-              "jobIdFromPath": { "out": 2 }
+              "path": {
+                "text": "'/jobs/react-99'"
+              },
+              "parts": {
+                "var": "parts",
+                "line": 2,
+                "hit": 2
+              },
+              "jobId": {
+                "out": 4
+              },
+              "jobIdFromPath": {
+                "out": 2
+              }
             },
-            "tones": { "path": "data", "parts": "ok", "jobIdFromPath": "ok" }
+            "tones": {
+              "path": "data",
+              "parts": "ok",
+              "jobId": "error",
+              "jobIdFromPath": "ok"
+            },
+            "types": {
+              "path": "string",
+              "parts": "array",
+              "jobId": "null",
+              "jobIdFromPath": "string"
+            }
           },
           {
             "at": "say12",
             "caption": "Valid detail paths yield their exact id while invalid shapes return null.",
             "values": {
-              "path": { "text": "/jobs/42/edit" },
-              "parts": { "text": "edit" },
-              "jobIdFromPath": { "out": 6 }
+              "path": {
+                "text": "'/jobs/42/edit'"
+              },
+              "parts": {
+                "var": "parts",
+                "line": 2,
+                "hit": 6
+              },
+              "jobId": {
+                "var": "parts",
+                "line": 2,
+                "hit": 3
+              },
+              "jobIdFromPath": {
+                "out": 6
+              }
             },
-            "tones": { "path": "error", "parts": "error", "jobIdFromPath": "ok" }
+            "tones": {
+              "path": "error",
+              "parts": "error",
+              "jobId": "idle",
+              "jobIdFromPath": "ok"
+            },
+            "types": {
+              "path": "string",
+              "parts": "array",
+              "jobId": "array",
+              "jobIdFromPath": "null"
+            }
           }
         ]
       },
@@ -326,9 +994,26 @@
         "template": "boxes",
         "title": "Safe URL Parameter Extraction with jobIdFromPath(path)",
         "boxes": [
-          { "id": "path", "label": "path", "tappable": true },
-          { "id": "parts", "label": "parts", "tappable": true },
-          { "id": "jobIdFromPath", "label": "jobIdFromPath", "tappable": true }
+          {
+            "id": "path",
+            "label": "path",
+            "tappable": true
+          },
+          {
+            "id": "parts",
+            "label": "parts",
+            "tappable": true
+          },
+          {
+            "id": "jobId",
+            "label": "jobId",
+            "tappable": true
+          },
+          {
+            "id": "jobIdFromPath",
+            "label": "jobIdFromPath",
+            "tappable": true
+          }
         ],
         "steps": [
           {
@@ -336,40 +1021,88 @@
             "caption": "Dynamic route parameters identify which specific job posting to show.",
             "values": {
               "path": "'/jobs/42'",
-              "parts": "['', 'jobs', '42']",
-              "jobIdFromPath": "/jobs/42 => '42'"
+              "parts": "[\"\",\"jobs\",\"42\"]",
+              "jobId": "/jobs/42 => 42",
+              "jobIdFromPath": "/jobs => null"
             },
-            "tones": { "path": "data", "parts": "data", "jobIdFromPath": "ok" }
+            "tones": {
+              "path": "data",
+              "parts": "data",
+              "jobId": "ok",
+              "jobIdFromPath": "idle"
+            },
+            "types": {
+              "path": "string",
+              "parts": "array",
+              "jobId": "string",
+              "jobIdFromPath": "null"
+            }
           },
           {
             "at": "say7",
             "caption": "Check the jobs section so buggy helpers never extract a user posting.",
             "values": {
               "path": "'/users/42'",
-              "parts": "parts[1] is 'users' !== 'jobs'",
-              "jobIdFromPath": "/users/42 => null (blocked safely)"
+              "parts": "[\"\",\"users\",\"42\"]",
+              "jobId": "[\"\",\"jobs\",\"\"]",
+              "jobIdFromPath": "/users/42 => null"
             },
-            "tones": { "path": "error", "parts": "error", "jobIdFromPath": "error" }
+            "tones": {
+              "path": "error",
+              "parts": "error",
+              "jobId": "error",
+              "jobIdFromPath": "error"
+            },
+            "types": {
+              "path": "string",
+              "parts": "array",
+              "jobId": "array",
+              "jobIdFromPath": "null"
+            }
           },
           {
             "at": "say10",
             "caption": "Extracted URL parameters always return as strings for numeric or slug ids.",
             "values": {
               "path": "'/jobs/react-99'",
-              "parts": "['', 'jobs', 'react-99']",
-              "jobIdFromPath": "/jobs/react-99 => 'react-99'"
+              "parts": "[\"\",\"jobs\",\"react-99\"]",
+              "jobId": "/jobs/ => null",
+              "jobIdFromPath": "/jobs/react-99 => react-99"
             },
-            "tones": { "path": "data", "parts": "ok", "jobIdFromPath": "ok" }
+            "tones": {
+              "path": "data",
+              "parts": "ok",
+              "jobId": "error",
+              "jobIdFromPath": "ok"
+            },
+            "types": {
+              "path": "string",
+              "parts": "array",
+              "jobId": "null",
+              "jobIdFromPath": "string"
+            }
           },
           {
             "at": "say12",
             "caption": "Valid detail paths yield their exact id while invalid shapes return null.",
             "values": {
               "path": "'/jobs/42/edit'",
-              "parts": "length 4 !== 3 (extra segment)",
+              "parts": "[\"\",\"jobs\",\"42\",\"edit\"]",
+              "jobId": "[\"\",\"jobs\"]",
               "jobIdFromPath": "/jobs/42/edit => null"
             },
-            "tones": { "path": "error", "parts": "error", "jobIdFromPath": "ok" }
+            "tones": {
+              "path": "error",
+              "parts": "error",
+              "jobId": "idle",
+              "jobIdFromPath": "ok"
+            },
+            "types": {
+              "path": "string",
+              "parts": "array",
+              "jobId": "array",
+              "jobIdFromPath": "null"
+            }
           }
         ]
       }
@@ -389,47 +1122,73 @@
             "caption": "Use a path parameter to identify which exact item is loaded.",
             "left": {
               "code": "/jobs/42",
-              "result": { "text": "item" },
+              "result": {
+                "text": "path parameter"
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Identifies one required job item"
+              ]
             },
             "right": {
               "code": "/jobs (no query still works)",
-              "result": { "text": "all" },
+              "result": {
+                "text": "all jobs"
+              },
               "tone": "data",
-              "checks": []
-            }
-          },
-          {
-            "at": "say5",
-            "caption": "Use a query string for optional filters, search words, and sorting.",
-            "left": {
-              "code": "Required resource identity",
-              "result": { "text": "jobs" },
-              "tone": "data",
-              "checks": []
-            },
-            "right": {
-              "code": "new URLSearchParams('?status=interview&q=react')",
-              "result": { "var": "params", "line": 1 },
-              "tone": "ok",
-              "checks": []
+              "checks": [
+                "Shows unfiltered list when empty"
+              ]
             }
           },
           {
             "at": "say8",
-            "caption": "Missing query keys return null so fallback defaults stay clean.",
+            "caption": "Read existing query keys and supply defaults for missing values.",
             "left": {
-              "code": "params.get('status')",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
+              "code": "const params = new URLSearchParams('?status=interview&q=react')",
+              "result": {
+                "var": "params",
+                "line": 1
+              },
+              "tone": "data",
+              "checks": [
+                "Parses status and q query keys"
+              ]
             },
             "right": {
               "code": "params.get('remote') || 'any'",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Missing key returns null -> 'any'"
+              ]
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Create a fresh URLSearchParams object to format shareable links.",
+            "left": {
+              "code": "params.get('status')",
+              "result": {
+                "out": 1
+              },
+              "tone": "ok",
+              "checks": [
+                "Reads status='interview' cleanly"
+              ]
+            },
+            "right": {
+              "code": "const next = new URLSearchParams()",
+              "result": {
+                "var": "next",
+                "line": 6
+              },
+              "tone": "data",
+              "checks": [
+                "Allocates empty URLSearchParams"
+              ]
             }
           },
           {
@@ -437,15 +1196,23 @@
             "caption": "Parse query keys and build a brand-new shareable path cleanly.",
             "left": {
               "code": "params.get('q')",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Reads query filter 'react' safely"
+              ]
             },
             "right": {
               "code": "'/jobs?' + next.toString()",
-              "result": { "out": 4 },
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Serializes applied & frontend URL"
+              ]
             }
           }
         ]
@@ -461,47 +1228,59 @@
             "caption": "Use a path parameter to identify which exact item is loaded.",
             "left": {
               "code": "/jobs/42",
-              "result": "Identifies one exact job posting",
+              "result": "path parameter",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Identifies one required job item"
+              ]
             },
             "right": {
               "code": "/jobs (no query still works)",
-              "result": "Shows full unfiltered jobs list",
+              "result": "all jobs",
               "tone": "data",
-              "checks": []
-            }
-          },
-          {
-            "at": "say5",
-            "caption": "Use a query string for optional filters, search words, and sorting.",
-            "left": {
-              "code": "Required resource identity",
-              "result": "Belongs in the URL pathname",
-              "tone": "data",
-              "checks": []
-            },
-            "right": {
-              "code": "new URLSearchParams('?status=interview&q=react')",
-              "result": "Parses status='interview', q='react' safely",
-              "tone": "ok",
-              "checks": []
+              "checks": [
+                "Shows unfiltered list when empty"
+              ]
             }
           },
           {
             "at": "say8",
-            "caption": "Missing query keys return null so fallback defaults stay clean.",
+            "caption": "Read existing query keys and supply defaults for missing values.",
+            "left": {
+              "code": "const params = new URLSearchParams('?status=interview&q=react')",
+              "result": "{}",
+              "tone": "data",
+              "checks": [
+                "Parses status and q query keys"
+              ]
+            },
+            "right": {
+              "code": "params.get('remote') || 'any'",
+              "result": "remote: any",
+              "tone": "ok",
+              "checks": [
+                "Missing key returns null -> 'any'"
+              ]
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Create a fresh URLSearchParams object to format shareable links.",
             "left": {
               "code": "params.get('status')",
               "result": "status: interview",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Reads status='interview' cleanly"
+              ]
             },
             "right": {
-              "code": "params.get('remote') || 'any'",
-              "result": "remote: any (null triggers default)",
-              "tone": "ok",
-              "checks": []
+              "code": "const next = new URLSearchParams()",
+              "result": "{}",
+              "tone": "data",
+              "checks": [
+                "Allocates empty URLSearchParams"
+              ]
             }
           },
           {
@@ -511,13 +1290,17 @@
               "code": "params.get('q')",
               "result": "query: react",
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Reads query filter 'react' safely"
+              ]
             },
             "right": {
               "code": "'/jobs?' + next.toString()",
               "result": "share url: /jobs?status=applied&q=frontend",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Serializes applied & frontend URL"
+              ]
             }
           }
         ]
@@ -528,112 +1311,506 @@
       "partTitle": "Handling Not-Found Pages, Active Links & Browser History Safely",
       "codeHash": "cf81601ac2fa36c0ca89ee8e118b5a97dd30770f7bbf07d5909cece382e059e9",
       "spec": {
-        "template": "flow",
-        "title": "Navigation State Pipeline: matchRoute + jobIdFromPath -> buildNavState",
+        "template": "architecture-map",
+        "title": "Navigation Architecture: URLParser -> NavState -> RecoveryUI",
+        "groups": [
+          {
+            "id": "g_parser",
+            "label": "URLParser",
+            "tone": "data"
+          },
+          {
+            "id": "g_nav",
+            "label": "NavState",
+            "tone": "ok"
+          },
+          {
+            "id": "g_ui",
+            "label": "RecoveryUI",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "matchRoute", "label": "matchRoute", "tappable": true },
-          { "id": "jobIdFromPath", "label": "jobIdFromPath", "tappable": true },
-          { "id": "buildNavState", "label": "buildNavState", "tappable": true }
+          {
+            "id": "n_match",
+            "label": "matchRoute",
+            "groupId": "g_parser",
+            "subtitle": "Route Classifier",
+            "tappable": true
+          },
+          {
+            "id": "n_jobid",
+            "label": "jobIdFromPath",
+            "groupId": "g_parser",
+            "subtitle": "Detail Param",
+            "tappable": true
+          },
+          {
+            "id": "n_nav",
+            "label": "buildNavState",
+            "groupId": "g_nav",
+            "subtitle": "Tab & Crumb",
+            "tappable": true
+          },
+          {
+            "id": "n_pop",
+            "label": "popstate",
+            "groupId": "g_nav",
+            "subtitle": "History Sync",
+            "tappable": true
+          },
+          {
+            "id": "n_notfound",
+            "label": "NotFoundPage",
+            "groupId": "g_ui",
+            "subtitle": "404 Recovery",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_match",
+            "to": "n_nav",
+            "label": "route"
+          },
+          {
+            "from": "n_jobid",
+            "to": "n_nav",
+            "label": "id"
+          },
+          {
+            "from": "n_pop",
+            "to": "n_nav",
+            "label": "pushState",
+            "dashed": true
+          },
+          {
+            "from": "n_nav",
+            "to": "n_notfound",
+            "label": "fallback"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Keep the jobs tab highlighted while viewing nested job detail pages.",
-            "values": {
-              "matchRoute": { "text": "job-detail" },
-              "jobIdFromPath": { "text": "42" },
-              "buildNavState": { "var": "activeTab", "line": 17 }
+            "activeGroupId": "g_nav",
+            "activeNodeId": "n_nav",
+            "activeEdges": [
+              [
+                "n_match",
+                "n_nav"
+              ],
+              [
+                "n_jobid",
+                "n_nav"
+              ]
+            ],
+            "packetLabel": {
+              "var": "activeTab",
+              "line": 17,
+              "hit": 3
             },
-            "tones": { "matchRoute": "ok", "jobIdFromPath": "ok", "buildNavState": "ok" },
-            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+            "tone": "ok",
+            "values": {
+              "n_match": {
+                "var": "route",
+                "line": 15,
+                "hit": 3
+              },
+              "n_jobid": {
+                "var": "id",
+                "line": 16,
+                "hit": 3
+              },
+              "n_nav": {
+                "var": "activeTab",
+                "line": 17,
+                "hit": 3
+              },
+              "n_pop": {
+                "text": "popstate"
+              },
+              "n_notfound": {
+                "text": "NotFoundPage"
+              }
+            },
+            "badges": {
+              "n_match": "detail",
+              "n_nav": "tab: jobs"
+            },
+            "tones": {
+              "n_match": "ok",
+              "n_jobid": "ok",
+              "n_nav": "ok",
+              "n_pop": "idle",
+              "n_notfound": "idle"
+            }
           },
           {
             "at": "say4",
             "caption": "Combine matchRoute and jobIdFromPath to build clear breadcrumb trails.",
-            "values": {
-              "matchRoute": { "var": "route", "line": 15 },
-              "jobIdFromPath": { "var": "id", "line": 16 },
-              "buildNavState": { "out": 3 }
+            "activeGroupId": "g_parser",
+            "activeNodeId": "n_jobid",
+            "activeEdges": [
+              [
+                "n_match",
+                "n_nav"
+              ],
+              [
+                "n_jobid",
+                "n_nav"
+              ]
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "matchRoute": "data", "jobIdFromPath": "data", "buildNavState": "ok" },
-            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+            "tone": "ok",
+            "values": {
+              "n_match": {
+                "var": "route",
+                "line": 15,
+                "hit": 2
+              },
+              "n_jobid": {
+                "var": "id",
+                "line": 16,
+                "hit": 3
+              },
+              "n_nav": {
+                "out": 3
+              },
+              "n_pop": {
+                "text": "Home / Jobs"
+              },
+              "n_notfound": {
+                "out": 2
+              }
+            },
+            "badges": {
+              "n_jobid": "#42",
+              "n_nav": "crumb"
+            },
+            "tones": {
+              "n_match": "data",
+              "n_jobid": "data",
+              "n_nav": "ok",
+              "n_pop": "idle",
+              "n_notfound": "ok"
+            }
           },
           {
             "at": "say8",
             "caption": "Listen for browser popstate events in useEffect with clean removal.",
-            "values": {
-              "matchRoute": { "text": "popstate" },
-              "jobIdFromPath": { "text": "cleanup" },
-              "buildNavState": { "out": 2 }
+            "activeGroupId": "g_nav",
+            "activeNodeId": "n_pop",
+            "activeEdge": [
+              "n_pop",
+              "n_nav"
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "matchRoute": "data", "jobIdFromPath": "ok", "buildNavState": "ok" },
-            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+            "tone": "data",
+            "values": {
+              "n_match": {
+                "var": "route",
+                "line": 15,
+                "hit": 1
+              },
+              "n_jobid": {
+                "var": "id",
+                "line": 16,
+                "hit": 1
+              },
+              "n_nav": {
+                "var": "activeTab",
+                "line": 17,
+                "hit": 1
+              },
+              "n_pop": {
+                "text": "useEffect"
+              },
+              "n_notfound": {
+                "out": 1
+              }
+            },
+            "badges": {
+              "n_pop": "cleanup",
+              "n_nav": "synced"
+            },
+            "tones": {
+              "n_match": "ok",
+              "n_jobid": "data",
+              "n_nav": "ok",
+              "n_pop": "data",
+              "n_notfound": "ok"
+            }
           },
           {
             "at": "say11",
             "caption": "Verify active tabs and breadcrumbs across home, jobs, detail, and oops.",
-            "values": {
-              "matchRoute": { "out": 1 },
-              "jobIdFromPath": { "out": 3 },
-              "buildNavState": { "out": 4 }
+            "activeGroupId": "g_ui",
+            "activeNodeId": "n_notfound",
+            "activeEdge": [
+              "n_nav",
+              "n_notfound"
+            ],
+            "packetLabel": {
+              "out": 4
             },
-            "tones": { "matchRoute": "ok", "jobIdFromPath": "ok", "buildNavState": "error" },
-            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+            "tone": "error",
+            "values": {
+              "n_match": {
+                "var": "route",
+                "line": 15,
+                "hit": 4
+              },
+              "n_jobid": {
+                "var": "id",
+                "line": 16,
+                "hit": 4
+              },
+              "n_nav": {
+                "var": "activeTab",
+                "line": 17,
+                "hit": 4
+              },
+              "n_pop": {
+                "text": "Back to All Jobs"
+              },
+              "n_notfound": {
+                "out": 4
+              }
+            },
+            "badges": {
+              "n_nav": "tab: none",
+              "n_notfound": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_match": "ok",
+              "n_jobid": "data",
+              "n_nav": "error",
+              "n_pop": "data",
+              "n_notfound": "error"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Navigation State Pipeline: matchRoute + jobIdFromPath -> buildNavState",
+        "template": "architecture-map",
+        "title": "Navigation Architecture: URLParser -> NavState -> RecoveryUI",
+        "groups": [
+          {
+            "id": "g_parser",
+            "label": "URLParser",
+            "tone": "data"
+          },
+          {
+            "id": "g_nav",
+            "label": "NavState",
+            "tone": "ok"
+          },
+          {
+            "id": "g_ui",
+            "label": "RecoveryUI",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "matchRoute", "label": "matchRoute", "tappable": true },
-          { "id": "jobIdFromPath", "label": "jobIdFromPath", "tappable": true },
-          { "id": "buildNavState", "label": "buildNavState", "tappable": true }
+          {
+            "id": "n_match",
+            "label": "matchRoute",
+            "groupId": "g_parser",
+            "subtitle": "Route Classifier",
+            "tappable": true
+          },
+          {
+            "id": "n_jobid",
+            "label": "jobIdFromPath",
+            "groupId": "g_parser",
+            "subtitle": "Detail Param",
+            "tappable": true
+          },
+          {
+            "id": "n_nav",
+            "label": "buildNavState",
+            "groupId": "g_nav",
+            "subtitle": "Tab & Crumb",
+            "tappable": true
+          },
+          {
+            "id": "n_pop",
+            "label": "popstate",
+            "groupId": "g_nav",
+            "subtitle": "History Sync",
+            "tappable": true
+          },
+          {
+            "id": "n_notfound",
+            "label": "NotFoundPage",
+            "groupId": "g_ui",
+            "subtitle": "404 Recovery",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_match",
+            "to": "n_nav",
+            "label": "route"
+          },
+          {
+            "from": "n_jobid",
+            "to": "n_nav",
+            "label": "id"
+          },
+          {
+            "from": "n_pop",
+            "to": "n_nav",
+            "label": "pushState",
+            "dashed": true
+          },
+          {
+            "from": "n_nav",
+            "to": "n_notfound",
+            "label": "fallback"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Keep the jobs tab highlighted while viewing nested job detail pages.",
+            "activeGroupId": "g_nav",
+            "activeNodeId": "n_nav",
+            "activeEdges": [
+              [
+                "n_match",
+                "n_nav"
+              ],
+              [
+                "n_jobid",
+                "n_nav"
+              ]
+            ],
+            "packetLabel": "jobs",
+            "tone": "ok",
             "values": {
-              "matchRoute": "route = 'job-detail'",
-              "jobIdFromPath": "id = '42'",
-              "buildNavState": "activeTab stays 'jobs' on detail pages"
+              "n_match": "job-detail",
+              "n_jobid": "42",
+              "n_nav": "jobs",
+              "n_pop": "popstate",
+              "n_notfound": "NotFoundPage"
             },
-            "tones": { "matchRoute": "ok", "jobIdFromPath": "ok", "buildNavState": "ok" },
-            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+            "badges": {
+              "n_match": "detail",
+              "n_nav": "tab: jobs"
+            },
+            "tones": {
+              "n_match": "ok",
+              "n_jobid": "ok",
+              "n_nav": "ok",
+              "n_pop": "idle",
+              "n_notfound": "idle"
+            }
           },
           {
             "at": "say4",
             "caption": "Combine matchRoute and jobIdFromPath to build clear breadcrumb trails.",
+            "activeGroupId": "g_parser",
+            "activeNodeId": "n_jobid",
+            "activeEdges": [
+              [
+                "n_match",
+                "n_nav"
+              ],
+              [
+                "n_jobid",
+                "n_nav"
+              ]
+            ],
+            "packetLabel": "/jobs/42 => tab: jobs | crumb: Home / Jobs / #42",
+            "tone": "ok",
             "values": {
-              "matchRoute": "Classifies route ('home'|'jobs'|'job-detail')",
-              "jobIdFromPath": "Extracts '#42' for detail breadcrumb",
-              "buildNavState": "/jobs/42 => tab: jobs | crumb: Home / Jobs / #42"
+              "n_match": "jobs",
+              "n_jobid": "42",
+              "n_nav": "/jobs/42 => tab: jobs | crumb: Home / Jobs / #42",
+              "n_pop": "Home / Jobs",
+              "n_notfound": "/jobs => tab: jobs | crumb: Home / Jobs"
             },
-            "tones": { "matchRoute": "data", "jobIdFromPath": "data", "buildNavState": "ok" },
-            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+            "badges": {
+              "n_jobid": "#42",
+              "n_nav": "crumb"
+            },
+            "tones": {
+              "n_match": "data",
+              "n_jobid": "data",
+              "n_nav": "ok",
+              "n_pop": "idle",
+              "n_notfound": "ok"
+            }
           },
           {
             "at": "say8",
             "caption": "Listen for browser popstate events in useEffect with clean removal.",
+            "activeGroupId": "g_nav",
+            "activeNodeId": "n_pop",
+            "activeEdge": [
+              "n_pop",
+              "n_nav"
+            ],
+            "packetLabel": "/ => tab: home | crumb: Home",
+            "tone": "data",
             "values": {
-              "matchRoute": "window 'popstate' updates path state",
-              "jobIdFromPath": "useEffect cleanup removes listener on unmount",
-              "buildNavState": "/jobs => tab: jobs | crumb: Home / Jobs"
+              "n_match": "home",
+              "n_jobid": "null",
+              "n_nav": "home",
+              "n_pop": "useEffect",
+              "n_notfound": "/ => tab: home | crumb: Home"
             },
-            "tones": { "matchRoute": "data", "jobIdFromPath": "ok", "buildNavState": "ok" },
-            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+            "badges": {
+              "n_pop": "cleanup",
+              "n_nav": "synced"
+            },
+            "tones": {
+              "n_match": "ok",
+              "n_jobid": "data",
+              "n_nav": "ok",
+              "n_pop": "data",
+              "n_notfound": "ok"
+            }
           },
           {
             "at": "say11",
             "caption": "Verify active tabs and breadcrumbs across home, jobs, detail, and oops.",
+            "activeGroupId": "g_ui",
+            "activeNodeId": "n_notfound",
+            "activeEdge": [
+              "n_nav",
+              "n_notfound"
+            ],
+            "packetLabel": "/oops => tab: none | crumb: Home / Not Found",
+            "tone": "error",
             "values": {
-              "matchRoute": "/ => tab: home | crumb: Home",
-              "jobIdFromPath": "/jobs/42 => tab: jobs | crumb: Home / Jobs / #42",
-              "buildNavState": "/oops => tab: none | crumb: Home / Not Found"
+              "n_match": "not-found",
+              "n_jobid": "null",
+              "n_nav": "none",
+              "n_pop": "Back to All Jobs",
+              "n_notfound": "/oops => tab: none | crumb: Home / Not Found"
             },
-            "tones": { "matchRoute": "ok", "jobIdFromPath": "ok", "buildNavState": "error" },
-            "arrows": [["matchRoute", "buildNavState"], ["jobIdFromPath", "buildNavState"]]
+            "badges": {
+              "n_nav": "tab: none",
+              "n_notfound": "/oops => tab: none | crumb: Home / Not Found"
+            },
+            "tones": {
+              "n_match": "ok",
+              "n_jobid": "data",
+              "n_nav": "error",
+              "n_pop": "data",
+              "n_notfound": "error"
+            }
           }
         ]
       }

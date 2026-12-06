@@ -2,152 +2,243 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 22,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Why React Components Re-Render (and When It Actually Matters)",
       "codeHash": "7628c701019bd0032ff741871cb3a825fa4662276df4f7ebc0b5126b0dacc3b4",
       "spec": {
-        "template": "compare",
-        "title": "Default Parent Cascade vs Selective Child Isolation",
-        "leftLabel": "Unoptimized Parent Cascade",
-        "rightLabel": "Smart State Placement / Memo",
+        "template": "component-tree",
+        "title": "Parent Cascade: JobBoard bannerCount Update Re-Runs JobCard#1, #2 & #3",
+        "nodes": [
+          {
+            "id": "JobBoard",
+            "name": "<JobBoard />",
+            "state": {
+              "bannerCount": "2"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "JobCard1",
+            "name": "<JobCard#1 />",
+            "props": {
+              "id": "card1",
+              "title": "React Dev"
+            },
+            "tone": "error"
+          },
+          {
+            "id": "JobCard2",
+            "name": "<JobCard#2 />",
+            "props": {
+              "id": "card2",
+              "title": "UI Engineer"
+            },
+            "tone": "error"
+          },
+          {
+            "id": "JobCard3",
+            "name": "<JobCard#3 />",
+            "props": {
+              "id": "card3",
+              "title": "QA Lead"
+            },
+            "tone": "error"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Parent state updates re-run all child component functions by default.",
-            "left": {
-              "code": "renderJobBoard(1, jobs)",
-              "result": { "var": "renderJobBoard", "line": 8 },
-              "tone": "data",
-              "checks": []
+            "caption": "Parent state updates re-run all child components underneath by default.",
+            "activeId": "JobBoard",
+            "reRenderingIds": [
+              "JobBoard",
+              "JobCard1",
+              "JobCard2",
+              "JobCard3"
+            ],
+            "propsPassed": {
+              "from": "JobBoard",
+              "to": "JobCard2",
+              "propName": "jobs",
+              "value": {
+                "var": "jobs",
+                "line": 14
+              }
             },
-            "right": {
-              "code": "Small screens (<20 cards) stay fast already",
-              "result": { "text": "default" },
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "data"
           },
           {
             "at": "say6",
-            "caption": "Extra child re-runs with identical props are called wasted renders.",
-            "left": {
-              "code": "500 JobCards re-run on banner click",
-              "result": { "text": "wasted" },
-              "tone": "error",
-              "checks": []
+            "caption": "Re-running children with identical props creates wasted renders.",
+            "activeId": "JobCard1",
+            "reRenderingIds": [
+              "JobCard1",
+              "JobCard2",
+              "JobCard3"
+            ],
+            "propsPassed": {
+              "from": "JobBoard",
+              "to": "JobCard1",
+              "propName": "counts",
+              "value": {
+                "var": "counts",
+                "line": 4,
+                "hit": 4
+              }
             },
-            "right": {
-              "code": "Skip cards whose props stayed identical",
-              "result": { "text": "identical" },
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "error"
           },
           {
             "at": "say10",
-            "caption": "Unrelated banner clicks re-run unchanged JobCard rows by default.",
-            "left": {
-              "code": "counts.card1 after 2 banner clicks",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": []
+            "caption": "Unrelated banner clicks re-run JobBoard and every unchanged JobCard.",
+            "activeId": "JobCard2",
+            "reRenderingIds": [
+              "JobBoard",
+              "JobCard1",
+              "JobCard2",
+              "JobCard3"
+            ],
+            "propsPassed": {
+              "from": "JobBoard",
+              "to": "JobCard2",
+              "propName": "renders",
+              "value": {
+                "out": 2
+              }
             },
-            "right": {
-              "code": "counts.JobBoard after 2 banner clicks",
-              "result": { "out": 1 },
-              "tone": "data",
-              "checks": []
-            }
+            "tone": "error"
           },
           {
             "at": "say14",
-            "caption": "Move fast-changing state into a small child to isolate re-renders.",
-            "left": {
-              "code": "bannerClicks inside JobBoard parent",
-              "result": { "out": 3 },
-              "tone": "error",
-              "checks": []
+            "caption": "Moving changing state into a dedicated child isolates re-renders cleanly.",
+            "activeId": "JobBoard",
+            "reRenderingIds": [
+              "JobBoard"
+            ],
+            "propsPassed": {
+              "from": "JobBoard",
+              "to": "JobCard2",
+              "propName": "board",
+              "value": {
+                "out": 1
+              }
             },
-            "right": {
-              "code": "Isolate inside <BannerCounter /> child",
-              "result": { "text": "isolate" },
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Default Parent Cascade vs Selective Child Isolation",
-        "leftLabel": "Unoptimized Parent Cascade",
-        "rightLabel": "Smart State Placement / Memo",
+        "template": "component-tree",
+        "title": "Parent Cascade: JobBoard bannerCount Update Re-Runs JobCard#1, #2 & #3",
+        "nodes": [
+          {
+            "id": "JobBoard",
+            "name": "<JobBoard />",
+            "state": {
+              "bannerCount": "2"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "JobCard1",
+            "name": "<JobCard#1 />",
+            "props": {
+              "id": "card1",
+              "title": "React Dev"
+            },
+            "tone": "error"
+          },
+          {
+            "id": "JobCard2",
+            "name": "<JobCard#2 />",
+            "props": {
+              "id": "card2",
+              "title": "UI Engineer"
+            },
+            "tone": "error"
+          },
+          {
+            "id": "JobCard3",
+            "name": "<JobCard#3 />",
+            "props": {
+              "id": "card3",
+              "title": "QA Lead"
+            },
+            "tone": "error"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Parent state updates re-run all child component functions by default.",
-            "left": {
-              "code": "renderJobBoard(1, jobs)",
-              "result": "Calls renderJobCard for every child in list",
-              "tone": "data",
-              "checks": []
+            "caption": "Parent state updates re-run all child components underneath by default.",
+            "activeId": "JobBoard",
+            "reRenderingIds": [
+              "JobBoard",
+              "JobCard1",
+              "JobCard2",
+              "JobCard3"
+            ],
+            "propsPassed": {
+              "from": "JobBoard",
+              "to": "JobCard2",
+              "propName": "jobs",
+              "value": "[3 items]"
             },
-            "right": {
-              "code": "Small screens (<20 cards) stay fast already",
-              "result": "React DOM diff keeps small lists effortless",
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "data"
           },
           {
             "at": "say6",
-            "caption": "Extra child re-runs with identical props are called wasted renders.",
-            "left": {
-              "code": "500 JobCards re-run on banner click",
-              "result": "Wasted CPU work when card props did not change",
-              "tone": "error",
-              "checks": []
+            "caption": "Re-running children with identical props creates wasted renders.",
+            "activeId": "JobCard1",
+            "reRenderingIds": [
+              "JobCard1",
+              "JobCard2",
+              "JobCard3"
+            ],
+            "propsPassed": {
+              "from": "JobBoard",
+              "to": "JobCard1",
+              "propName": "counts",
+              "value": "{\"JobBoard\":2,\"card1\":2,\"card2\":1,\"card3\":1}"
             },
-            "right": {
-              "code": "Skip cards whose props stayed identical",
-              "result": "Reuse previous JSX output cleanly",
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "error"
           },
           {
             "at": "say10",
-            "caption": "Unrelated banner clicks re-run unchanged JobCard rows by default.",
-            "left": {
-              "code": "counts.card1 after 2 banner clicks",
-              "result": "Unchanged card1 renders: 3",
-              "tone": "error",
-              "checks": []
+            "caption": "Unrelated banner clicks re-run JobBoard and every unchanged JobCard.",
+            "activeId": "JobCard2",
+            "reRenderingIds": [
+              "JobBoard",
+              "JobCard1",
+              "JobCard2",
+              "JobCard3"
+            ],
+            "propsPassed": {
+              "from": "JobBoard",
+              "to": "JobCard2",
+              "propName": "renders",
+              "value": "Unchanged card1 renders: 3"
             },
-            "right": {
-              "code": "counts.JobBoard after 2 banner clicks",
-              "result": "JobBoard renders: 3",
-              "tone": "data",
-              "checks": []
-            }
+            "tone": "error"
           },
           {
             "at": "say14",
-            "caption": "Move fast-changing state into a small child to isolate re-renders.",
-            "left": {
-              "code": "bannerClicks inside JobBoard parent",
-              "result": "Unchanged card2 renders: 3",
-              "tone": "error",
-              "checks": []
+            "caption": "Moving changing state into a dedicated child isolates re-renders cleanly.",
+            "activeId": "JobBoard",
+            "reRenderingIds": [
+              "JobBoard"
+            ],
+            "propsPassed": {
+              "from": "JobBoard",
+              "to": "JobCard2",
+              "propName": "board",
+              "value": "JobBoard renders: 3"
             },
-            "right": {
-              "code": "Isolate inside <BannerCounter /> child",
-              "result": "Sibling JobCards stay untouched automatically",
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "ok"
           }
         ]
       }
@@ -157,112 +248,462 @@
       "partTitle": "Skipping Unchanged Cards with React.memo, shallowEqualProps() & customArePropsEqual()",
       "codeHash": "130e1e8f71d1b3417fe0706a5d2c9338764ee553d00e02eab255dc73071081b5",
       "spec": {
-        "template": "flow",
-        "title": "React.memo Bailout Engine: shallowEqualProps & customArePropsEqual",
+        "template": "decision-flow",
+        "title": "React.memo Shallow Bailout: Object.is -> Objects -> Key Count -> Own Keys",
         "nodes": [
-          { "id": "shallowEqualProps", "label": "shallowEqualProps", "tappable": true },
-          { "id": "customArePropsEqual", "label": "customArePropsEqual", "tappable": true },
-          { "id": "JobCard", "label": "JobCard", "tappable": true }
+          {
+            "id": "d_same",
+            "label": "Object.is(a,b)?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_obj",
+            "label": "Both objects?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_len",
+            "label": "Same key count?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_keys",
+            "label": "Own keys match?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_skip",
+            "label": "Skip Render",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_rerender",
+            "label": "Re-render",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_same",
+            "to": "n_skip",
+            "label": "Yes same"
+          },
+          {
+            "from": "d_same",
+            "to": "d_obj",
+            "label": "Next check"
+          },
+          {
+            "from": "d_obj",
+            "to": "d_len",
+            "label": "Valid objs"
+          },
+          {
+            "from": "d_obj",
+            "to": "n_rerender",
+            "label": "Fail guard"
+          },
+          {
+            "from": "d_len",
+            "to": "d_keys",
+            "label": "Pass count"
+          },
+          {
+            "from": "d_len",
+            "to": "n_rerender",
+            "label": "Fail count"
+          },
+          {
+            "from": "d_keys",
+            "to": "n_skip",
+            "label": "Yes equal"
+          },
+          {
+            "from": "d_keys",
+            "to": "n_rerender",
+            "label": "No diff"
+          }
         ],
         "steps": [
           {
             "at": "say1",
             "caption": "React.memo compares previous and next props to skip unchanged cards.",
-            "values": {
-              "shallowEqualProps": { "var": "shallowEqualProps", "line": 1 },
-              "customArePropsEqual": { "text": "" },
-              "JobCard": { "out": 1 }
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_same",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "d_same",
+              "n_skip"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "shallowEqualProps": "data", "customArePropsEqual": "idle", "JobCard": "ok" },
-            "arrows": [["shallowEqualProps", "JobCard"]]
+            "tone": "ok",
+            "values": {
+              "d_same": {
+                "text": "Object.is"
+              },
+              "d_len": {
+                "var": "keysA",
+                "line": 4,
+                "hit": 1
+              },
+              "n_skip": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "d_same": "data",
+              "d_obj": "idle",
+              "d_len": "idle",
+              "d_keys": "idle",
+              "n_skip": "ok",
+              "n_rerender": "idle"
+            }
           },
           {
             "at": "say6",
             "caption": "Verify own keys and Object.is values one level deep for shallow checks.",
-            "values": {
-              "shallowEqualProps": { "out": 3 },
-              "customArePropsEqual": { "text": "Object.is" },
-              "JobCard": { "out": 1 }
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_keys",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "d_same",
+              "d_obj",
+              "d_len",
+              "d_keys",
+              "n_skip"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "shallowEqualProps": "ok", "customArePropsEqual": "data", "JobCard": "ok" },
-            "arrows": [["shallowEqualProps", "JobCard"]]
+            "tone": "ok",
+            "values": {
+              "d_obj": {
+                "text": "object"
+              },
+              "d_len": {
+                "var": "keysA",
+                "line": 4,
+                "hit": 3
+              },
+              "d_keys": {
+                "var": "keysB",
+                "line": 5,
+                "hit": 3
+              },
+              "n_skip": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "d_same": "ok",
+              "d_obj": "ok",
+              "d_len": "ok",
+              "d_keys": "ok",
+              "n_skip": "ok",
+              "n_rerender": "idle"
+            }
           },
           {
             "at": "say7",
             "caption": "Fresh nested objects fail shallow equality because references differ.",
-            "values": {
-              "shallowEqualProps": { "out": 2 },
-              "customArePropsEqual": { "text": "shallow" },
-              "JobCard": { "text": "false" }
+            "activeNodeId": "n_rerender",
+            "activeEdge": [
+              "d_keys",
+              "n_rerender"
+            ],
+            "visitedNodeIds": [
+              "d_same",
+              "d_obj",
+              "d_len",
+              "d_keys",
+              "n_rerender"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "shallowEqualProps": "error", "customArePropsEqual": "data", "JobCard": "error" },
-            "arrows": [["shallowEqualProps", "JobCard"]]
+            "tone": "error",
+            "values": {
+              "d_len": {
+                "var": "keysA",
+                "line": 4,
+                "hit": 2
+              },
+              "d_keys": {
+                "var": "keysB",
+                "line": 5,
+                "hit": 2
+              },
+              "n_rerender": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "d_same": "ok",
+              "d_obj": "ok",
+              "d_len": "ok",
+              "d_keys": "error",
+              "n_skip": "idle",
+              "n_rerender": "error"
+            }
           },
           {
             "at": "say11",
-            "caption": "Check both id and version in custom comparators while ignoring meta.",
-            "values": {
-              "shallowEqualProps": { "out": 4 },
-              "customArePropsEqual": { "var": "customArePropsEqual", "line": 13 },
-              "JobCard": { "out": 5 }
+            "caption": "Check id and version in custom comparators while ignoring extra metadata.",
+            "activeNodeId": "n_rerender",
+            "activeEdge": [
+              "d_keys",
+              "n_rerender"
+            ],
+            "visitedNodeIds": [
+              "d_same",
+              "d_obj",
+              "d_len",
+              "d_keys",
+              "n_rerender"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "shallowEqualProps": "ok", "customArePropsEqual": "ok", "JobCard": "error" },
-            "arrows": [["customArePropsEqual", "JobCard"]]
+            "tone": "error",
+            "values": {
+              "d_same": {
+                "out": 4
+              },
+              "d_keys": {
+                "text": "version"
+              },
+              "n_rerender": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "d_same": "ok",
+              "d_obj": "ok",
+              "d_len": "ok",
+              "d_keys": "data",
+              "n_skip": "ok",
+              "n_rerender": "error"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "React.memo Bailout Engine: shallowEqualProps & customArePropsEqual",
+        "template": "decision-flow",
+        "title": "React.memo Shallow Bailout: Object.is -> Objects -> Key Count -> Own Keys",
         "nodes": [
-          { "id": "shallowEqualProps", "label": "shallowEqualProps", "tappable": true },
-          { "id": "customArePropsEqual", "label": "customArePropsEqual", "tappable": true },
-          { "id": "JobCard", "label": "JobCard", "tappable": true }
+          {
+            "id": "d_same",
+            "label": "Object.is(a,b)?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_obj",
+            "label": "Both objects?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_len",
+            "label": "Same key count?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_keys",
+            "label": "Own keys match?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_skip",
+            "label": "Skip Render",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_rerender",
+            "label": "Re-render",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_same",
+            "to": "n_skip",
+            "label": "Yes same"
+          },
+          {
+            "from": "d_same",
+            "to": "d_obj",
+            "label": "Next check"
+          },
+          {
+            "from": "d_obj",
+            "to": "d_len",
+            "label": "Valid objs"
+          },
+          {
+            "from": "d_obj",
+            "to": "n_rerender",
+            "label": "Fail guard"
+          },
+          {
+            "from": "d_len",
+            "to": "d_keys",
+            "label": "Pass count"
+          },
+          {
+            "from": "d_len",
+            "to": "n_rerender",
+            "label": "Fail count"
+          },
+          {
+            "from": "d_keys",
+            "to": "n_skip",
+            "label": "Yes equal"
+          },
+          {
+            "from": "d_keys",
+            "to": "n_rerender",
+            "label": "No diff"
+          }
         ],
         "steps": [
           {
             "at": "say1",
             "caption": "React.memo compares previous and next props to skip unchanged cards.",
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_same",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "d_same",
+              "n_skip"
+            ],
+            "branchLabel": "equal primitives: true",
+            "tone": "ok",
             "values": {
-              "shallowEqualProps": "Checks top-level keys with Object.is",
-              "customArePropsEqual": "(optional custom domain check)",
-              "JobCard": "equal primitives: true -> SKIP render"
+              "d_same": "Object.is",
+              "d_len": "[\"id\",\"title\"]",
+              "n_skip": "equal primitives: true"
             },
-            "tones": { "shallowEqualProps": "data", "customArePropsEqual": "idle", "JobCard": "ok" },
-            "arrows": [["shallowEqualProps", "JobCard"]]
+            "tones": {
+              "d_same": "data",
+              "d_obj": "idle",
+              "d_len": "idle",
+              "d_keys": "idle",
+              "n_skip": "ok",
+              "n_rerender": "idle"
+            }
           },
           {
             "at": "say6",
             "caption": "Verify own keys and Object.is values one level deep for shallow checks.",
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_keys",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "d_same",
+              "d_obj",
+              "d_len",
+              "d_keys",
+              "n_skip"
+            ],
+            "branchLabel": "NaN match: true",
+            "tone": "ok",
             "values": {
-              "shallowEqualProps": "NaN match: true (Object.is handles NaN)",
-              "customArePropsEqual": "hasOwnProperty catches key-name mismatches",
-              "JobCard": "equal primitives: true"
+              "d_obj": "object",
+              "d_len": "[\"score\"]",
+              "d_keys": "[\"score\"]",
+              "n_skip": "NaN match: true"
             },
-            "tones": { "shallowEqualProps": "ok", "customArePropsEqual": "data", "JobCard": "ok" },
-            "arrows": [["shallowEqualProps", "JobCard"]]
+            "tones": {
+              "d_same": "ok",
+              "d_obj": "ok",
+              "d_len": "ok",
+              "d_keys": "ok",
+              "n_skip": "ok",
+              "n_rerender": "idle"
+            }
           },
           {
             "at": "say7",
             "caption": "Fresh nested objects fail shallow equality because references differ.",
+            "activeNodeId": "n_rerender",
+            "activeEdge": [
+              "d_keys",
+              "n_rerender"
+            ],
+            "visitedNodeIds": [
+              "d_same",
+              "d_obj",
+              "d_len",
+              "d_keys",
+              "n_rerender"
+            ],
+            "branchLabel": "nested fresh obj: false",
+            "tone": "error",
             "values": {
-              "shallowEqualProps": "nested fresh obj: false",
-              "customArePropsEqual": "Shallow checks only 1 level deep",
-              "JobCard": "Re-renders when a fresh nested object is passed"
+              "d_len": "[\"job\"]",
+              "d_keys": "[\"job\"]",
+              "n_rerender": "nested fresh obj: false"
             },
-            "tones": { "shallowEqualProps": "error", "customArePropsEqual": "data", "JobCard": "error" },
-            "arrows": [["shallowEqualProps", "JobCard"]]
+            "tones": {
+              "d_same": "ok",
+              "d_obj": "ok",
+              "d_len": "ok",
+              "d_keys": "error",
+              "n_skip": "idle",
+              "n_rerender": "error"
+            }
           },
           {
             "at": "say11",
-            "caption": "Check both id and version in custom comparators while ignoring meta.",
+            "caption": "Check id and version in custom comparators while ignoring extra metadata.",
+            "activeNodeId": "n_rerender",
+            "activeEdge": [
+              "d_keys",
+              "n_rerender"
+            ],
+            "visitedNodeIds": [
+              "d_same",
+              "d_obj",
+              "d_len",
+              "d_keys",
+              "n_rerender"
+            ],
+            "branchLabel": "custom diff id: false",
+            "tone": "error",
             "values": {
-              "shallowEqualProps": "custom same id+ver: true (ignores meta)",
-              "customArePropsEqual": "prev.id === next.id && prev.version === next.version",
-              "JobCard": "custom diff id: false -> RE-RENDER"
+              "d_same": "custom same id+ver: true",
+              "d_keys": "version",
+              "n_rerender": "custom diff id: false"
             },
-            "tones": { "shallowEqualProps": "ok", "customArePropsEqual": "ok", "JobCard": "error" },
-            "arrows": [["customArePropsEqual", "JobCard"]]
+            "tones": {
+              "d_same": "ok",
+              "d_obj": "ok",
+              "d_len": "ok",
+              "d_keys": "data",
+              "n_skip": "ok",
+              "n_rerender": "error"
+            }
           }
         ]
       }
@@ -273,103 +714,263 @@
       "codeHash": "be7fb5569a834933b3139a1d35ab75a221e100e43bc2f31c637314c106dd7f94",
       "spec": {
         "template": "boxes",
-        "title": "useMemo Dependency Cache: Cache HIT on Theme Flip vs MISS on Query Change",
+        "title": "useMemo Dependency Cache: Cache HIT on Theme Flip vs Recompute on Query",
         "boxes": [
-          { "id": "jobs", "label": "jobs", "tappable": true },
-          { "id": "createMemoCache", "label": "createMemoCache", "tappable": true },
-          { "id": "memoSearch", "label": "memoSearch", "tappable": true }
+          {
+            "id": "jobs",
+            "label": "jobs",
+            "tappable": true
+          },
+          {
+            "id": "r1",
+            "label": "r1",
+            "tappable": true
+          },
+          {
+            "id": "r2",
+            "label": "r2",
+            "tappable": true
+          },
+          {
+            "id": "r3",
+            "label": "r3",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Unrelated theme flips needlessly filter large lists without caching.",
+            "caption": "Without caching, theme flips needlessly filter the entire jobs array.",
             "values": {
-              "jobs": { "var": "jobs", "line": 16 },
-              "createMemoCache": { "var": "createMemoCache", "line": 1 },
-              "memoSearch": { "out": 1 }
+              "jobs": {
+                "var": "jobs",
+                "line": 16
+              },
+              "r1": {
+                "out": 1
+              },
+              "r2": {
+                "text": ""
+              },
+              "r3": {
+                "text": ""
+              }
             },
-            "tones": { "jobs": "data", "createMemoCache": "data", "memoSearch": "data" }
+            "tones": {
+              "jobs": "data",
+              "r1": "data",
+              "r2": "idle",
+              "r3": "idle"
+            },
+            "types": {
+              "jobs": "array",
+              "r1": "mount"
+            }
           },
           {
             "at": "say5",
-            "caption": "useMemo caches a calculation until its dependency array values change.",
+            "caption": "useMemo returns the remembered result when dependency values stay equal.",
             "values": {
-              "jobs": { "text": "react" },
-              "createMemoCache": { "text": "Object.is" },
-              "memoSearch": { "out": 2 }
+              "jobs": {
+                "var": "jobs",
+                "line": 16
+              },
+              "r1": {
+                "var": "r1",
+                "line": 19
+              },
+              "r2": {
+                "out": 2
+              },
+              "r3": {
+                "text": ""
+              }
             },
-            "tones": { "jobs": "ok", "createMemoCache": "ok", "memoSearch": "ok" }
+            "tones": {
+              "jobs": "ok",
+              "r1": "ok",
+              "r2": "ok",
+              "r3": "idle"
+            },
+            "types": {
+              "jobs": "array",
+              "r1": "object",
+              "r2": "HIT"
+            }
           },
           {
             "at": "say9",
-            "caption": "Skip useMemo for tiny fast calculations to avoid extra memory cost.",
+            "caption": "Skip useMemo around tiny fast calculations to avoid extra overhead.",
             "values": {
-              "jobs": { "text": "jobs" },
-              "createMemoCache": { "text": "deps" },
-              "memoSearch": { "out": 2 }
+              "jobs": {
+                "text": "Object.is"
+              },
+              "r1": {
+                "var": "same",
+                "line": 6,
+                "hit": 2
+              },
+              "r2": {
+                "var": "computeCount",
+                "line": 10,
+                "hit": 1
+              },
+              "r3": {
+                "text": "jobs"
+              }
             },
-            "tones": { "jobs": "data", "createMemoCache": "data", "memoSearch": "ok" }
+            "tones": {
+              "jobs": "data",
+              "r1": "ok",
+              "r2": "ok",
+              "r3": "data"
+            },
+            "types": {
+              "r1": "same",
+              "r2": "runs"
+            }
           },
           {
             "at": "say13",
-            "caption": "Unrelated renders hit the memo cache while query changes recompute.",
+            "caption": "Matching deps hit cache while changing query recomputes results cleanly.",
             "values": {
-              "jobs": { "out": 1 },
-              "createMemoCache": { "out": 2 },
-              "memoSearch": { "out": 3 }
+              "jobs": {
+                "var": "jobs",
+                "line": 16
+              },
+              "r1": {
+                "out": 1
+              },
+              "r2": {
+                "out": 2
+              },
+              "r3": {
+                "out": 3
+              }
             },
-            "tones": { "jobs": "data", "createMemoCache": "ok", "memoSearch": "ok" }
+            "tones": {
+              "jobs": "data",
+              "r1": "ok",
+              "r2": "ok",
+              "r3": "data"
+            },
+            "types": {
+              "jobs": "array",
+              "r1": "MISS",
+              "r2": "HIT",
+              "r3": "MISS"
+            }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "useMemo Dependency Cache: Cache HIT on Theme Flip vs MISS on Query Change",
+        "title": "useMemo Dependency Cache: Cache HIT on Theme Flip vs Recompute on Query",
         "boxes": [
-          { "id": "jobs", "label": "jobs", "tappable": true },
-          { "id": "createMemoCache", "label": "createMemoCache", "tappable": true },
-          { "id": "memoSearch", "label": "memoSearch", "tappable": true }
+          {
+            "id": "jobs",
+            "label": "jobs",
+            "tappable": true
+          },
+          {
+            "id": "r1",
+            "label": "r1",
+            "tappable": true
+          },
+          {
+            "id": "r2",
+            "label": "r2",
+            "tappable": true
+          },
+          {
+            "id": "r3",
+            "label": "r3",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Unrelated theme flips needlessly filter large lists without caching.",
+            "caption": "Without caching, theme flips needlessly filter the entire jobs array.",
             "values": {
-              "jobs": "['React Dev', 'UI Engineer', 'React Native']",
-              "createMemoCache": "Stores prevDeps & cachedValue",
-              "memoSearch": "render 1 (mount): hits=false runs=1 matches=2"
+              "jobs": "[\"React Dev\",\"UI Engineer\",\"React Native\"]",
+              "r1": "render 1 (mount): hits=false runs=1 matches=2",
+              "r2": "(waiting for next render)",
+              "r3": "(waiting for query change)"
             },
-            "tones": { "jobs": "data", "createMemoCache": "data", "memoSearch": "data" }
+            "tones": {
+              "jobs": "data",
+              "r1": "data",
+              "r2": "idle",
+              "r3": "idle"
+            },
+            "types": {
+              "jobs": "array",
+              "r1": "mount"
+            }
           },
           {
             "at": "say5",
-            "caption": "useMemo caches a calculation until its dependency array values change.",
+            "caption": "useMemo returns the remembered result when dependency values stay equal.",
             "values": {
-              "jobs": "Deps [jobs, 'react'] unchanged on theme flip",
-              "createMemoCache": "Object.is matches every dep slot",
-              "memoSearch": "render 2 (theme flip): hits=true runs=1 matches=2"
+              "jobs": "[\"React Dev\",\"UI Engineer\",\"React Native\"]",
+              "r1": "{\"value\":[\"React Dev\",\"React Native\"],\"comput…",
+              "r2": "render 2 (theme flip): hits=true runs=1 matches=2",
+              "r3": "(query unchanged)"
             },
-            "tones": { "jobs": "ok", "createMemoCache": "ok", "memoSearch": "ok" }
+            "tones": {
+              "jobs": "ok",
+              "r1": "ok",
+              "r2": "ok",
+              "r3": "idle"
+            },
+            "types": {
+              "jobs": "array",
+              "r1": "object",
+              "r2": "HIT"
+            }
           },
           {
             "at": "say9",
-            "caption": "Skip useMemo for tiny fast calculations to avoid extra memory cost.",
+            "caption": "Skip useMemo around tiny fast calculations to avoid extra overhead.",
             "values": {
-              "jobs": "Use for 500-item filtering/sorting or stable refs",
-              "createMemoCache": "Dep checks still cost memory & CPU",
-              "memoSearch": "Cache HIT keeps array reference identical"
+              "jobs": "Object.is",
+              "r1": "true",
+              "r2": "1",
+              "r3": "jobs"
             },
-            "tones": { "jobs": "data", "createMemoCache": "data", "memoSearch": "ok" }
+            "tones": {
+              "jobs": "data",
+              "r1": "ok",
+              "r2": "ok",
+              "r3": "data"
+            },
+            "types": {
+              "r1": "same",
+              "r2": "runs"
+            }
           },
           {
             "at": "say13",
-            "caption": "Unrelated renders hit the memo cache while query changes recompute.",
+            "caption": "Matching deps hit cache while changing query recomputes results cleanly.",
             "values": {
-              "jobs": "Mount: runs=1 (2 matches)",
-              "createMemoCache": "Theme flip: CACHE HIT (runs stays 1)",
-              "memoSearch": "render 3 (query=ui): hits=false runs=2 matches=1"
+              "jobs": "[\"React Dev\",\"UI Engineer\",\"React Native\"]",
+              "r1": "render 1 (mount): hits=false runs=1 matches=2",
+              "r2": "render 2 (theme flip): hits=true runs=1 matches=2",
+              "r3": "render 3 (query=ui): hits=false runs=2 matches=1"
             },
-            "tones": { "jobs": "data", "createMemoCache": "ok", "memoSearch": "ok" }
+            "tones": {
+              "jobs": "data",
+              "r1": "ok",
+              "r2": "ok",
+              "r3": "data"
+            },
+            "types": {
+              "jobs": "array",
+              "r1": "MISS",
+              "r2": "HIT",
+              "r3": "MISS"
+            }
           }
         ]
       }
@@ -380,40 +981,56 @@
       "codeHash": "edcdd0fbd29e8f15cf0eb3800820b67b0dc017ea36a74bc4b151a559d5b1fd5c",
       "spec": {
         "template": "compare",
-        "title": "Inline Arrow Handler vs useCallback Reference Identity",
+        "title": "Inline Arrow Handler vs useCallback Stable Reference",
         "leftLabel": "Inline onSave={() => ...}",
         "rightLabel": "useCallback(handleSave, [])",
         "steps": [
           {
             "at": "say3",
-            "caption": "Inline arrow handlers create a fresh function reference every render.",
+            "caption": "Inline arrow handlers allocate a fresh function on every parent render.",
             "left": {
               "code": "onSave={() => handleSave(job.id)}",
-              "result": { "var": "inlinePrev", "line": 9 },
+              "result": {
+                "text": "brand-new function"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Fresh arrow expression creates a new function each render"
+              ]
             },
             "right": {
-              "code": "const stableSave = useCallback(...)",
-              "result": { "var": "stableSave", "line": 7 },
+              "code": "const handleSave = useCallback(...)",
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Returns identical function reference across renders"
+              ]
             }
           },
           {
             "at": "say7",
-            "caption": "useCallback returns the same function reference across stable renders.",
+            "caption": "useCallback returns the exact same function reference across renders.",
             "left": {
               "code": "Object.is(inlinePrev.onSave, inlineNext.onSave)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Inline arrow functions fail Object.is comparison"
+              ]
             },
             "right": {
               "code": "Object.is(stablePrev.onSave, stableNext.onSave)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Cached callback passes Object.is comparison"
+              ]
             }
           },
           {
@@ -421,15 +1038,23 @@
             "caption": "Functional state updaters keep callback dependency arrays clean.",
             "left": {
               "code": "Reads outer savedIds -> deps [savedIds]",
-              "result": { "text": "savedIds" },
+              "result": {
+                "text": "savedIds"
+              },
               "tone": "idle",
-              "checks": []
+              "checks": [
+                "Callback changes whenever savedIds updates"
+              ]
             },
             "right": {
               "code": "setSavedIds((prev) => [...prev, id])",
-              "result": { "text": "prev" },
+              "result": {
+                "text": "prev"
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Empty deps [] keeps callback permanently stable"
+              ]
             }
           },
           {
@@ -437,55 +1062,71 @@
             "caption": "Inline handlers break memoization while cached callbacks skip renders.",
             "left": {
               "code": "shallowEqualProps(inlinePrev, inlineNext)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Memoized JobCard forced to re-render"
+              ]
             },
             "right": {
               "code": "shallowEqualProps(stablePrev, stableNext)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Memoized JobCard skips render cleanly"
+              ]
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Inline Arrow Handler vs useCallback Reference Identity",
+        "title": "Inline Arrow Handler vs useCallback Stable Reference",
         "leftLabel": "Inline onSave={() => ...}",
         "rightLabel": "useCallback(handleSave, [])",
         "steps": [
           {
             "at": "say3",
-            "caption": "Inline arrow handlers create a fresh function reference every render.",
+            "caption": "Inline arrow handlers allocate a fresh function on every parent render.",
             "left": {
               "code": "onSave={() => handleSave(job.id)}",
-              "result": "New function object allocated on every render",
+              "result": "brand-new function",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Fresh arrow expression creates a new function each render"
+              ]
             },
             "right": {
-              "code": "const stableSave = useCallback(...)",
-              "result": "Returns identical function pointer across renders",
+              "code": "const handleSave = useCallback(...)",
+              "result": "useCallback handler skips render: true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Returns identical function reference across renders"
+              ]
             }
           },
           {
             "at": "say7",
-            "caption": "useCallback returns the same function reference across stable renders.",
+            "caption": "useCallback returns the exact same function reference across renders.",
             "left": {
               "code": "Object.is(inlinePrev.onSave, inlineNext.onSave)",
               "result": "inline handler skips render: false",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Inline arrow functions fail Object.is comparison"
+              ]
             },
             "right": {
               "code": "Object.is(stablePrev.onSave, stableNext.onSave)",
               "result": "useCallback handler skips render: true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Cached callback passes Object.is comparison"
+              ]
             }
           },
           {
@@ -493,15 +1134,19 @@
             "caption": "Functional state updaters keep callback dependency arrays clean.",
             "left": {
               "code": "Reads outer savedIds -> deps [savedIds]",
-              "result": "New callback every time any job is saved",
+              "result": "savedIds",
               "tone": "idle",
-              "checks": []
+              "checks": [
+                "Callback changes whenever savedIds updates"
+              ]
             },
             "right": {
               "code": "setSavedIds((prev) => [...prev, id])",
-              "result": "Empty deps [] keeps callback permanent",
+              "result": "prev",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Empty deps [] keeps callback permanently stable"
+              ]
             }
           },
           {
@@ -509,18 +1154,23 @@
             "caption": "Inline handlers break memoization while cached callbacks skip renders.",
             "left": {
               "code": "shallowEqualProps(inlinePrev, inlineNext)",
-              "result": "inline handler skips render: false (RE-RENDERS)",
+              "result": "inline handler skips render: false",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Memoized JobCard forced to re-render"
+              ]
             },
             "right": {
               "code": "shallowEqualProps(stablePrev, stableNext)",
-              "result": "useCallback handler skips render: true (SKIPPED)",
+              "result": "useCallback handler skips render: true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Memoized JobCard skips render cleanly"
+              ]
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -528,114 +1178,260 @@
       "partTitle": "Measure First, Optimize Second: React DevTools Profiler & Performance Checklist",
       "codeHash": "9b44abd59e49c07c7970649cf2096472a50223c84991c732ebb75d486760e931",
       "spec": {
-        "template": "flow",
-        "title": "React DevTools Profiler Workflow: Record -> Inspect Gray Bars -> Verify",
+        "template": "architecture-map",
+        "title": "Profiler Pipeline: trace -> summary -> Profiler Flame Chart",
+        "groups": [
+          {
+            "id": "main",
+            "label": "Memo Render Trace",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "trace", "label": "trace", "tappable": true },
-          { "id": "summarizeProfileRun", "label": "summarizeProfileRun", "tappable": true },
-          { "id": "summary", "label": "summary", "tappable": true }
+          {
+            "id": "trace",
+            "label": "trace",
+            "groupId": "main",
+            "subtitle": "Profiler render log",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "summary",
+            "label": "summary",
+            "groupId": "main",
+            "subtitle": "Skipped memo count",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "flame_chart",
+            "label": "Profiler Flame Chart",
+            "groupId": "main",
+            "subtitle": "Total commit time",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "trace",
+            "to": "summary"
+          },
+          {
+            "from": "summary",
+            "to": "flame_chart"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Record real clicks in React DevTools Profiler before optimizing code.",
+            "activeNodeId": "trace",
+            "activeGroupId": "main",
             "values": {
-              "trace": { "var": "trace", "line": 16 },
-              "summarizeProfileRun": { "var": "summarizeProfileRun", "line": 1 },
-              "summary": { "text": "" }
+              "trace": {
+                "var": "trace",
+                "line": 16
+              },
+              "summary": {
+                "var": "summary",
+                "line": 24
+              },
+              "flame_chart": {
+                "text": "React DevTools Profiler"
+              }
             },
-            "tones": { "trace": "data", "summarizeProfileRun": "data", "summary": "idle" },
-            "arrows": [["trace", "summarizeProfileRun"]]
+            "tones": {
+              "trace": "data",
+              "summary": "data",
+              "flame_chart": "data"
+            }
           },
           {
             "at": "say5",
-            "caption": "Colored Profiler bars rendered while gray bars cleanly skipped work.",
+            "caption": "Colored bars rendered while gray bars cleanly skipped render work.",
+            "activeNodeId": "trace",
+            "activeGroupId": "main",
             "values": {
-              "trace": { "text": "Header" },
-              "summarizeProfileRun": { "out": 1 },
-              "summary": { "out": 2 }
+              "trace": {
+                "out": 1
+              },
+              "summary": {
+                "out": 2
+              },
+              "flame_chart": {
+                "text": "gray bar"
+              }
             },
-            "tones": { "trace": "data", "summarizeProfileRun": "ok", "summary": "ok" },
-            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
+            "tones": {
+              "trace": "data",
+              "summary": "ok",
+              "flame_chart": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Apply React.memo, useMemo, and useCallback surgically after measuring.",
+            "caption": "Apply surgical memoization and verify memoized rows turn gray.",
+            "activeNodeId": "trace",
+            "activeGroupId": "main",
             "values": {
-              "trace": { "text": "JobCard" },
-              "summarizeProfileRun": { "out": 2 },
-              "summary": { "out": 3 }
+              "trace": {
+                "var": "skipped",
+                "line": 10,
+                "hit": 3
+              },
+              "summary": {
+                "var": "summary",
+                "line": 24
+              },
+              "flame_chart": {
+                "out": 2
+              }
             },
-            "tones": { "trace": "ok", "summarizeProfileRun": "ok", "summary": "ok" },
-            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
+            "tones": {
+              "trace": "ok",
+              "summary": "ok",
+              "flame_chart": "ok"
+            }
           },
           {
             "at": "say12",
-            "caption": "Verify rendered components, gray skipped bars, and low total time.",
+            "caption": "Verify rendered counts, gray skipped bars, and low total render time.",
+            "activeNodeId": "trace",
+            "activeGroupId": "main",
             "values": {
-              "trace": { "out": 1 },
-              "summarizeProfileRun": { "out": 2 },
-              "summary": { "out": 3 }
+              "trace": {
+                "out": 1
+              },
+              "summary": {
+                "out": 2
+              },
+              "flame_chart": {
+                "out": 3
+              }
             },
-            "tones": { "trace": "ok", "summarizeProfileRun": "ok", "summary": "ok" },
-            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
+            "tones": {
+              "trace": "ok",
+              "summary": "ok",
+              "flame_chart": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "React DevTools Profiler Workflow: Record -> Inspect Gray Bars -> Verify",
+        "template": "architecture-map",
+        "title": "Profiler Pipeline: trace -> summary -> Profiler Flame Chart",
+        "groups": [
+          {
+            "id": "main",
+            "label": "Memo Render Trace",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "trace", "label": "trace", "tappable": true },
-          { "id": "summarizeProfileRun", "label": "summarizeProfileRun", "tappable": true },
-          { "id": "summary", "label": "summary", "tappable": true }
+          {
+            "id": "trace",
+            "label": "trace",
+            "groupId": "main",
+            "subtitle": "Profiler render log",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "summary",
+            "label": "summary",
+            "groupId": "main",
+            "subtitle": "Skipped memo count",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "flame_chart",
+            "label": "Profiler Flame Chart",
+            "groupId": "main",
+            "subtitle": "Total commit time",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "trace",
+            "to": "summary"
+          },
+          {
+            "from": "summary",
+            "to": "flame_chart"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Record real clicks in React DevTools Profiler before optimizing code.",
+            "activeNodeId": "trace",
+            "activeGroupId": "main",
             "values": {
-              "trace": "5 components captured during Dark Mode click",
-              "summarizeProfileRun": "Counts rendered vs skipped & totals ms",
-              "summary": "(measuring...)"
+              "trace": "[5 items]",
+              "summary": "{\"rendered\":2,\"skipped\":3,\"totalMs\":2.4}",
+              "flame_chart": "React DevTools Profiler"
             },
-            "tones": { "trace": "data", "summarizeProfileRun": "data", "summary": "idle" },
-            "arrows": [["trace", "summarizeProfileRun"]]
+            "tones": {
+              "trace": "data",
+              "summary": "data",
+              "flame_chart": "data"
+            }
           },
           {
             "at": "say5",
-            "caption": "Colored Profiler bars rendered while gray bars cleanly skipped work.",
+            "caption": "Colored bars rendered while gray bars cleanly skipped render work.",
+            "activeNodeId": "trace",
+            "activeGroupId": "main",
             "values": {
-              "trace": "Header (0.6ms) + JobBoard (1.8ms) colored",
-              "summarizeProfileRun": "rendered components: 2",
-              "summary": "skipped gray bars: 3 (JobCard #1, #2, #3)"
+              "trace": "rendered components: 2",
+              "summary": "skipped gray bars: 3",
+              "flame_chart": "gray bar"
             },
-            "tones": { "trace": "data", "summarizeProfileRun": "ok", "summary": "ok" },
-            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
+            "tones": {
+              "trace": "data",
+              "summary": "ok",
+              "flame_chart": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Apply React.memo, useMemo, and useCallback surgically after measuring.",
+            "caption": "Apply surgical memoization and verify memoized rows turn gray.",
+            "activeNodeId": "trace",
+            "activeGroupId": "main",
             "values": {
-              "trace": "Memoized JobCards stay gray (0ms spent)",
-              "summarizeProfileRun": "skipped gray bars: 3",
-              "summary": "total render ms: 2.4"
+              "trace": "3",
+              "summary": "{\"rendered\":2,\"skipped\":3,\"totalMs\":2.4}",
+              "flame_chart": "skipped gray bars: 3"
             },
-            "tones": { "trace": "ok", "summarizeProfileRun": "ok", "summary": "ok" },
-            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
+            "tones": {
+              "trace": "ok",
+              "summary": "ok",
+              "flame_chart": "ok"
+            }
           },
           {
             "at": "say12",
-            "caption": "Verify rendered components, gray skipped bars, and low total time.",
+            "caption": "Verify rendered counts, gray skipped bars, and low total render time.",
+            "activeNodeId": "trace",
+            "activeGroupId": "main",
             "values": {
               "trace": "rendered components: 2",
-              "summarizeProfileRun": "skipped gray bars: 3",
-              "summary": "total render ms: 2.4"
+              "summary": "skipped gray bars: 3",
+              "flame_chart": "total render ms: 2.4"
             },
-            "tones": { "trace": "ok", "summarizeProfileRun": "ok", "summary": "ok" },
-            "arrows": [["trace", "summarizeProfileRun"], ["summarizeProfileRun", "summary"]]
+            "tones": {
+              "trace": "ok",
+              "summary": "ok",
+              "flame_chart": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

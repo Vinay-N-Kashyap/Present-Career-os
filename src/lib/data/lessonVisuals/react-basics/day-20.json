@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 20,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -18,47 +20,74 @@
             "caption": "Copy-pasting state logic across components multiplies future bug fixes.",
             "left": {
               "code": "Duplicate useState(false) x5",
-              "result": { "text": "files" },
+              "result": {
+                "text": "five separate files"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Edits must repeat across five files"
+              ]
             },
             "right": {
-              "code": "Extract once into src/hooks/useToggle.ts",
-              "result": { "text": "reusable" },
+              "code": "function createToggle(initial) { let value = initial; }",
+              "result": {
+                "var": "value",
+                "line": 2,
+                "hit": 1
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Encapsulates private initial value"
+              ]
             }
           },
           {
-            "at": "say3",
-            "caption": "Custom hooks start with use and package reusable React hook logic.",
+            "at": "say9",
+            "caption": "Verify isolation of createToggle right in plain JavaScript code.",
             "left": {
-              "code": "Repeated toggle handlers everywhere",
-              "result": { "text": "useState" },
-              "tone": "idle",
-              "checks": []
-            },
-            "right": {
-              "code": "const remote = useToggle(false)",
-              "result": { "var": "createToggle", "line": 1 },
-              "tone": "ok",
-              "checks": []
-            }
-          },
-          {
-            "at": "say7",
-            "caption": "Custom hooks share logic while keeping each state slot independent.",
-            "left": {
-              "code": "savedOnly = createToggle(false)",
-              "result": { "out": 1 },
+              "code": "const savedOnly = createToggle(false)",
+              "result": {
+                "out": 1
+              },
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Allocates private savedOnly slot"
+              ]
             },
             "right": {
-              "code": "remoteOnly = createToggle(true)",
-              "result": { "out": 2 },
+              "code": "const remoteOnly = createToggle(true)",
+              "result": {
+                "var": "value",
+                "line": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Allocates separate remoteOnly slot"
+              ]
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Flipping savedOnly updates its value while remoteOnly stays true.",
+            "left": {
+              "code": "savedOnly.toggle(); savedOnly.isOn()",
+              "result": {
+                "out": 1
+              },
+              "tone": "data",
+              "checks": [
+                "savedOnly flips false -> true"
+              ]
+            },
+            "right": {
+              "code": "remoteOnly.isOn()",
+              "result": {
+                "out": 2
+              },
+              "tone": "ok",
+              "checks": [
+                "remoteOnly stays untouched at true"
+              ]
             }
           },
           {
@@ -66,15 +95,23 @@
             "caption": "Flipping remoteOnly leaves savedOnly untouched in its own private state.",
             "left": {
               "code": "remoteOnly.toggle()",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "data",
-              "checks": []
+              "checks": [
+                "remoteOnly toggles true -> false"
+              ]
             },
             "right": {
               "code": "savedOnly.isOn()",
-              "result": { "out": 4 },
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "savedOnly stays true with zero leak"
+              ]
             }
           }
         ]
@@ -90,47 +127,59 @@
             "caption": "Copy-pasting state logic across components multiplies future bug fixes.",
             "left": {
               "code": "Duplicate useState(false) x5",
-              "result": "Must edit 5 separate files for one change",
+              "result": "five separate files",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Edits must repeat across five files"
+              ]
             },
             "right": {
-              "code": "Extract once into src/hooks/useToggle.ts",
-              "result": "Update one hook file to improve every screen",
+              "code": "function createToggle(initial) { let value = initial; }",
+              "result": "false",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Encapsulates private initial value"
+              ]
             }
           },
           {
-            "at": "say3",
-            "caption": "Custom hooks start with use and package reusable React hook logic.",
+            "at": "say9",
+            "caption": "Verify isolation of createToggle right in plain JavaScript code.",
             "left": {
-              "code": "Repeated toggle handlers everywhere",
-              "result": "Clutters component bodies with boilerplate",
-              "tone": "idle",
-              "checks": []
-            },
-            "right": {
-              "code": "const remote = useToggle(false)",
-              "result": "Plain JS function starting with 'use'",
-              "tone": "ok",
-              "checks": []
-            }
-          },
-          {
-            "at": "say7",
-            "caption": "Custom hooks share logic while keeping each state slot independent.",
-            "left": {
-              "code": "savedOnly = createToggle(false)",
-              "result": "savedOnly: true (after toggle)",
+              "code": "const savedOnly = createToggle(false)",
+              "result": "savedOnly: true",
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Allocates private savedOnly slot"
+              ]
             },
             "right": {
-              "code": "remoteOnly = createToggle(true)",
-              "result": "remoteOnly: true (separate state)",
+              "code": "const remoteOnly = createToggle(true)",
+              "result": "false",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Allocates separate remoteOnly slot"
+              ]
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Flipping savedOnly updates its value while remoteOnly stays true.",
+            "left": {
+              "code": "savedOnly.toggle(); savedOnly.isOn()",
+              "result": "savedOnly: true",
+              "tone": "data",
+              "checks": [
+                "savedOnly flips false -> true"
+              ]
+            },
+            "right": {
+              "code": "remoteOnly.isOn()",
+              "result": "remoteOnly: true",
+              "tone": "ok",
+              "checks": [
+                "remoteOnly stays untouched at true"
+              ]
             }
           },
           {
@@ -140,16 +189,21 @@
               "code": "remoteOnly.toggle()",
               "result": "remoteOnly after toggle: false",
               "tone": "data",
-              "checks": []
+              "checks": [
+                "remoteOnly toggles true -> false"
+              ]
             },
             "right": {
               "code": "savedOnly.isOn()",
-              "result": "savedOnly still: true (zero cross-talk)",
+              "result": "savedOnly still: true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "savedOnly stays true with zero leak"
+              ]
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -157,104 +211,256 @@
       "partTitle": "How Hooks Keep Private State: Closures & Building createCounter(start)",
       "codeHash": "a2cdc8f9213eceac4710f680b431c34ceb0957cfea8db496961d831947d6ffc2",
       "spec": {
-        "template": "boxes",
-        "title": "Closure Backpacks: Isolated Counter Instances in createCounter(start)",
-        "boxes": [
-          { "id": "createCounter", "label": "createCounter", "tappable": true },
-          { "id": "appliedCount", "label": "appliedCount", "tappable": true },
-          { "id": "interviewCount", "label": "interviewCount", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Locker Room: Private Closures Keep appliedCount & interviewCount Isolated",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "slot_a",
+            "label": "appliedCount",
+            "role": "Locker A",
+            "tappable": true
+          },
+          {
+            "id": "slot_b",
+            "label": "interviewCount",
+            "role": "Locker B",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Inner functions carry a private closure backpack holding their local count.",
-            "values": {
-              "createCounter": { "var": "count", "line": 2 },
-              "appliedCount": { "text": "" },
-              "interviewCount": { "text": "" }
+            "caption": "Inner functions carry a private closure holding their own local count.",
+            "activeId": "slot_a",
+            "activeIds": [
+              "slot_a"
+            ],
+            "callout": {
+              "var": "count",
+              "line": 2,
+              "hit": 1
             },
-            "tones": { "createCounter": "data", "appliedCount": "idle", "interviewCount": "idle" }
+            "calloutTargetId": "slot_a",
+            "statusBadge": {
+              "text": "closure"
+            },
+            "tone": "data",
+            "values": {
+              "slot_a": {
+                "var": "count",
+                "line": 2,
+                "hit": 1
+              },
+              "slot_b": {
+                "text": "0"
+              }
+            },
+            "tones": {
+              "slot_a": "data",
+              "slot_b": "idle"
+            }
           },
           {
             "at": "say6",
             "caption": "Calling createCounter twice allocates two separate private backpacks.",
-            "values": {
-              "createCounter": { "var": "createCounter", "line": 1 },
-              "appliedCount": { "var": "appliedCount", "line": 9 },
-              "interviewCount": { "var": "interviewCount", "line": 10 }
+            "activeId": "slot_b",
+            "activeIds": [
+              "slot_a",
+              "slot_b"
+            ],
+            "callout": {
+              "var": "count",
+              "line": 2,
+              "hit": 2
             },
-            "tones": { "createCounter": "data", "appliedCount": "data", "interviewCount": "data" }
+            "calloutTargetId": "slot_b",
+            "statusBadge": {
+              "text": "Locker A"
+            },
+            "tone": "data",
+            "values": {
+              "slot_a": {
+                "var": "count",
+                "line": 2,
+                "hit": 1
+              },
+              "slot_b": {
+                "var": "count",
+                "line": 2,
+                "hit": 2
+              }
+            },
+            "tones": {
+              "slot_a": "data",
+              "slot_b": "data"
+            }
           },
           {
-            "at": "say8",
-            "caption": "Shared outer variables let one counter overwrite another counter silently.",
-            "values": {
-              "createCounter": { "text": "count" },
-              "appliedCount": { "text": "increment" },
-              "interviewCount": { "text": "value" }
+            "at": "say7",
+            "caption": "Advancing appliedCount leaves interviewCount isolated in its own state.",
+            "activeId": "slot_a",
+            "activeIds": [
+              "slot_a",
+              "slot_b"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "createCounter": "ok", "appliedCount": "ok", "interviewCount": "ok" }
+            "calloutTargetId": "slot_a",
+            "statusBadge": {
+              "out": 2
+            },
+            "tone": "ok",
+            "values": {
+              "slot_a": {
+                "var": "count",
+                "line": 4,
+                "hit": 2
+              },
+              "slot_b": {
+                "var": "count",
+                "line": 4,
+                "hit": 3
+              }
+            },
+            "tones": {
+              "slot_a": "ok",
+              "slot_b": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Verify appliedCount and interviewCount stay isolated without cross-talk.",
-            "values": {
-              "createCounter": { "out": 3 },
-              "appliedCount": { "out": 1 },
-              "interviewCount": { "out": 2 }
+            "activeId": "slot_a",
+            "activeIds": [
+              "slot_a",
+              "slot_b"
+            ],
+            "callout": {
+              "out": 3
             },
-            "tones": { "createCounter": "ok", "appliedCount": "ok", "interviewCount": "ok" }
+            "calloutTargetId": "slot_a",
+            "statusBadge": {
+              "text": "Locker B"
+            },
+            "tone": "ok",
+            "values": {
+              "slot_a": {
+                "out": 3
+              },
+              "slot_b": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "slot_a": "ok",
+              "slot_b": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Closure Backpacks: Isolated Counter Instances in createCounter(start)",
-        "boxes": [
-          { "id": "createCounter", "label": "createCounter", "tappable": true },
-          { "id": "appliedCount", "label": "appliedCount", "tappable": true },
-          { "id": "interviewCount", "label": "interviewCount", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Locker Room: Private Closures Keep appliedCount & interviewCount Isolated",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "slot_a",
+            "label": "appliedCount",
+            "role": "Locker A",
+            "tappable": true
+          },
+          {
+            "id": "slot_b",
+            "label": "interviewCount",
+            "role": "Locker B",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Inner functions carry a private closure backpack holding their local count.",
+            "caption": "Inner functions carry a private closure holding their own local count.",
+            "activeId": "slot_a",
+            "activeIds": [
+              "slot_a"
+            ],
+            "callout": "5",
+            "calloutTargetId": "slot_a",
+            "statusBadge": "closure",
+            "tone": "data",
             "values": {
-              "createCounter": "let count = start packed inside closure",
-              "appliedCount": "(not created yet)",
-              "interviewCount": "(not created yet)"
+              "slot_a": "5",
+              "slot_b": "0"
             },
-            "tones": { "createCounter": "data", "appliedCount": "idle", "interviewCount": "idle" }
+            "tones": {
+              "slot_a": "data",
+              "slot_b": "idle"
+            }
           },
           {
             "at": "say6",
             "caption": "Calling createCounter twice allocates two separate private backpacks.",
+            "activeId": "slot_b",
+            "activeIds": [
+              "slot_a",
+              "slot_b"
+            ],
+            "callout": "0",
+            "calloutTargetId": "slot_b",
+            "statusBadge": "Locker A",
+            "tone": "data",
             "values": {
-              "createCounter": "Factory allocates a fresh local count per call",
-              "appliedCount": "Backpack A: count starts at 5",
-              "interviewCount": "Backpack B: count starts at 0"
+              "slot_a": "5",
+              "slot_b": "0"
             },
-            "tones": { "createCounter": "data", "appliedCount": "data", "interviewCount": "data" }
+            "tones": {
+              "slot_a": "data",
+              "slot_b": "data"
+            }
           },
           {
-            "at": "say8",
-            "caption": "Shared outer variables let one counter overwrite another counter silently.",
+            "at": "say7",
+            "caption": "Advancing appliedCount leaves interviewCount isolated in its own state.",
+            "activeId": "slot_a",
+            "activeIds": [
+              "slot_a",
+              "slot_b"
+            ],
+            "callout": "appliedCount: 7",
+            "calloutTargetId": "slot_a",
+            "statusBadge": "interviewCount: 1",
+            "tone": "ok",
             "values": {
-              "createCounter": "Keeping let count inside blocks global leaks",
-              "appliedCount": "increment() touches only Backpack A",
-              "interviewCount": "value() reads only Backpack B"
+              "slot_a": "7",
+              "slot_b": "1"
             },
-            "tones": { "createCounter": "ok", "appliedCount": "ok", "interviewCount": "ok" }
+            "tones": {
+              "slot_a": "ok",
+              "slot_b": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Verify appliedCount and interviewCount stay isolated without cross-talk.",
+            "activeId": "slot_a",
+            "activeIds": [
+              "slot_a",
+              "slot_b"
+            ],
+            "callout": "appliedCount stayed isolated: 7",
+            "calloutTargetId": "slot_a",
+            "statusBadge": "Locker B",
+            "tone": "ok",
             "values": {
-              "createCounter": "appliedCount stayed isolated: 7",
-              "appliedCount": "appliedCount: 7 (5 + 1 + 1)",
-              "interviewCount": "interviewCount: 1 (0 + 1)"
+              "slot_a": "appliedCount stayed isolated: 7",
+              "slot_b": "interviewCount: 1"
             },
-            "tones": { "createCounter": "ok", "appliedCount": "ok", "interviewCount": "ok" }
+            "tones": {
+              "slot_a": "ok",
+              "slot_b": "ok"
+            }
           }
         ]
       }
@@ -267,54 +473,206 @@
         "template": "flow",
         "title": "searchJobs(jobs, text): Lowercase Normalization -> Immutable Filter",
         "nodes": [
-          { "id": "jobs", "label": "jobs", "tappable": true },
-          { "id": "q", "label": "q", "tappable": true },
-          { "id": "searchJobs", "label": "searchJobs", "tappable": true }
+          {
+            "id": "jobs",
+            "label": "jobs",
+            "tappable": true
+          },
+          {
+            "id": "q",
+            "label": "q",
+            "tappable": true
+          },
+          {
+            "id": "searchJobs",
+            "label": "searchJobs",
+            "tappable": true
+          },
+          {
+            "id": "results",
+            "label": "results",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Pair pure plain JavaScript helpers with custom hooks for fast testing.",
             "values": {
-              "jobs": { "var": "jobs", "line": 6 },
-              "q": { "text": "" },
-              "searchJobs": { "var": "searchJobs", "line": 1 }
+              "jobs": {
+                "var": "jobs",
+                "line": 6
+              },
+              "q": {
+                "var": "q",
+                "line": 2,
+                "hit": 1
+              },
+              "searchJobs": {
+                "text": "toLowerCase"
+              },
+              "results": {
+                "out": 1
+              }
             },
-            "tones": { "jobs": "data", "q": "idle", "searchJobs": "data" },
-            "arrows": [["jobs", "searchJobs"]]
+            "tones": {
+              "jobs": "data",
+              "q": "data",
+              "searchJobs": "ok",
+              "results": "ok"
+            },
+            "arrows": [
+              [
+                "jobs",
+                "searchJobs"
+              ],
+              [
+                "q",
+                "searchJobs"
+              ],
+              [
+                "searchJobs",
+                "results"
+              ]
+            ],
+            "activeArrow": [
+              "jobs",
+              "searchJobs"
+            ],
+            "highlights": [
+              "jobs",
+              "searchJobs"
+            ]
           },
           {
             "at": "say5",
             "caption": "Convert both search text and job titles to lowercase before matching.",
             "values": {
-              "jobs": { "text": "React Developer" },
-              "q": { "var": "q", "line": 2 },
-              "searchJobs": { "out": 2 }
+              "jobs": {
+                "text": "React Developer"
+              },
+              "q": {
+                "var": "q",
+                "line": 2,
+                "hit": 2
+              },
+              "searchJobs": {
+                "text": ".toLowerCase()"
+              },
+              "results": {
+                "out": 2
+              }
             },
-            "tones": { "jobs": "data", "q": "ok", "searchJobs": "ok" },
-            "arrows": [["jobs", "searchJobs"], ["q", "searchJobs"]]
+            "tones": {
+              "jobs": "data",
+              "q": "ok",
+              "searchJobs": "ok",
+              "results": "ok"
+            },
+            "arrows": [
+              [
+                "q",
+                "searchJobs"
+              ],
+              [
+                "searchJobs",
+                "results"
+              ]
+            ],
+            "activeArrow": [
+              "q",
+              "searchJobs"
+            ],
+            "highlights": [
+              "q",
+              "results"
+            ]
           },
           {
             "at": "say8",
             "caption": "Empty search text returns every job in a fresh array without mutation.",
             "values": {
-              "jobs": { "out": 5 },
-              "q": { "text": "empty" },
-              "searchJobs": { "out": 3 }
+              "jobs": {
+                "out": 5
+              },
+              "q": {
+                "text": "empty"
+              },
+              "searchJobs": {
+                "text": ".filter()"
+              },
+              "results": {
+                "out": 3
+              }
             },
-            "tones": { "jobs": "ok", "q": "data", "searchJobs": "ok" },
-            "arrows": [["jobs", "searchJobs"], ["q", "searchJobs"]]
+            "tones": {
+              "jobs": "ok",
+              "q": "data",
+              "searchJobs": "ok",
+              "results": "ok"
+            },
+            "arrows": [
+              [
+                "jobs",
+                "searchJobs"
+              ],
+              [
+                "searchJobs",
+                "results"
+              ]
+            ],
+            "activeArrow": [
+              "searchJobs",
+              "results"
+            ],
+            "highlights": [
+              "jobs",
+              "results"
+            ]
           },
           {
             "at": "say11",
             "caption": "Trace case-insensitive matches, empty queries, and zero-match arrays.",
             "values": {
-              "jobs": { "out": 1 },
-              "q": { "text": "python" },
-              "searchJobs": { "out": 4 }
+              "jobs": {
+                "out": 5
+              },
+              "q": {
+                "var": "q",
+                "line": 2,
+                "hit": 4
+              },
+              "searchJobs": {
+                "text": "useJobSearch"
+              },
+              "results": {
+                "out": 4
+              }
             },
-            "tones": { "jobs": "ok", "q": "data", "searchJobs": "ok" },
-            "arrows": [["jobs", "searchJobs"], ["q", "searchJobs"]]
+            "tones": {
+              "jobs": "ok",
+              "q": "data",
+              "searchJobs": "data",
+              "results": "ok"
+            },
+            "arrows": [
+              [
+                "q",
+                "searchJobs"
+              ],
+              [
+                "searchJobs",
+                "results"
+              ]
+            ],
+            "activeArrow": [
+              "searchJobs",
+              "results"
+            ],
+            "highlights": [
+              "q",
+              "results"
+            ]
           }
         ]
       },
@@ -322,54 +680,167 @@
         "template": "flow",
         "title": "searchJobs(jobs, text): Lowercase Normalization -> Immutable Filter",
         "nodes": [
-          { "id": "jobs", "label": "jobs", "tappable": true },
-          { "id": "q", "label": "q", "tappable": true },
-          { "id": "searchJobs", "label": "searchJobs", "tappable": true }
+          {
+            "id": "jobs",
+            "label": "jobs",
+            "tappable": true
+          },
+          {
+            "id": "q",
+            "label": "q",
+            "tappable": true
+          },
+          {
+            "id": "searchJobs",
+            "label": "searchJobs",
+            "tappable": true
+          },
+          {
+            "id": "results",
+            "label": "results",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Pair pure plain JavaScript helpers with custom hooks for fast testing.",
             "values": {
-              "jobs": "3 job records (React, Java, QA)",
-              "q": "(waiting for query text)",
-              "searchJobs": "Pure helper wrapped by useJobSearch(jobs)"
+              "jobs": "[3 items]",
+              "q": "react",
+              "searchJobs": "toLowerCase",
+              "results": "react -> React Developer"
             },
-            "tones": { "jobs": "data", "q": "idle", "searchJobs": "data" },
-            "arrows": [["jobs", "searchJobs"]]
+            "tones": {
+              "jobs": "data",
+              "q": "data",
+              "searchJobs": "ok",
+              "results": "ok"
+            },
+            "arrows": [
+              [
+                "jobs",
+                "searchJobs"
+              ],
+              [
+                "q",
+                "searchJobs"
+              ],
+              [
+                "searchJobs",
+                "results"
+              ]
+            ],
+            "activeArrow": [
+              "jobs",
+              "searchJobs"
+            ],
+            "highlights": [
+              "jobs",
+              "searchJobs"
+            ]
           },
           {
             "at": "say5",
             "caption": "Convert both search text and job titles to lowercase before matching.",
             "values": {
-              "jobs": "'React Developer'.toLowerCase() -> 'react developer'",
-              "q": "'DEVELOPER'.toLowerCase() -> 'developer'",
-              "searchJobs": "DEVELOPER -> React Developer, Java Developer"
+              "jobs": "React Developer",
+              "q": "developer",
+              "searchJobs": ".toLowerCase()",
+              "results": "DEVELOPER -> React Developer, Java Developer"
             },
-            "tones": { "jobs": "data", "q": "ok", "searchJobs": "ok" },
-            "arrows": [["jobs", "searchJobs"], ["q", "searchJobs"]]
+            "tones": {
+              "jobs": "data",
+              "q": "ok",
+              "searchJobs": "ok",
+              "results": "ok"
+            },
+            "arrows": [
+              [
+                "q",
+                "searchJobs"
+              ],
+              [
+                "searchJobs",
+                "results"
+              ]
+            ],
+            "activeArrow": [
+              "q",
+              "searchJobs"
+            ],
+            "highlights": [
+              "q",
+              "results"
+            ]
           },
           {
             "at": "say8",
             "caption": "Empty search text returns every job in a fresh array without mutation.",
             "values": {
-              "jobs": "original length -> 3 (untouched)",
-              "q": "'' matches every title",
-              "searchJobs": "empty -> 3 jobs"
+              "jobs": "original length -> 3",
+              "q": "empty",
+              "searchJobs": ".filter()",
+              "results": "empty -> 3 jobs"
             },
-            "tones": { "jobs": "ok", "q": "data", "searchJobs": "ok" },
-            "arrows": [["jobs", "searchJobs"], ["q", "searchJobs"]]
+            "tones": {
+              "jobs": "ok",
+              "q": "data",
+              "searchJobs": "ok",
+              "results": "ok"
+            },
+            "arrows": [
+              [
+                "jobs",
+                "searchJobs"
+              ],
+              [
+                "searchJobs",
+                "results"
+              ]
+            ],
+            "activeArrow": [
+              "searchJobs",
+              "results"
+            ],
+            "highlights": [
+              "jobs",
+              "results"
+            ]
           },
           {
             "at": "say11",
             "caption": "Trace case-insensitive matches, empty queries, and zero-match arrays.",
             "values": {
-              "jobs": "react -> React Developer",
-              "q": "'python' matches zero titles",
-              "searchJobs": "python -> 0 jobs (clean empty array [])"
+              "jobs": "original length -> 3",
+              "q": "python",
+              "searchJobs": "useJobSearch",
+              "results": "python -> 0 jobs"
             },
-            "tones": { "jobs": "ok", "q": "data", "searchJobs": "ok" },
-            "arrows": [["jobs", "searchJobs"], ["q", "searchJobs"]]
+            "tones": {
+              "jobs": "ok",
+              "q": "data",
+              "searchJobs": "data",
+              "results": "ok"
+            },
+            "arrows": [
+              [
+                "q",
+                "searchJobs"
+              ],
+              [
+                "searchJobs",
+                "results"
+              ]
+            ],
+            "activeArrow": [
+              "searchJobs",
+              "results"
+            ],
+            "highlights": [
+              "q",
+              "results"
+            ]
           }
         ]
       }
@@ -379,145 +850,429 @@
       "partTitle": "Rules of Hooks & Clean Return APIs: Avoiding Beginner Pitfalls",
       "codeHash": "fe42bc72b07a9be70e39975cfca6c2974b9fc5bb3e9ee62c4fb92fe122dd3c84",
       "spec": {
-        "template": "compare",
-        "title": "Rules of Hooks: Top-Level Consistent Slots vs Conditional Bug",
-        "leftLabel": "Broken Conditional Hook Call",
-        "rightLabel": "Valid Top-Level Hook Order",
+        "template": "decision-flow",
+        "title": "Rules of Hooks Slot Check: renderSlots -> slotMatch? -> countMatch?",
+        "nodes": [
+          {
+            "id": "n_slots",
+            "label": "renderSlots",
+            "shape": "start",
+            "tappable": false
+          },
+          {
+            "id": "d_slot",
+            "label": "slotMatch?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_slot_err",
+            "label": "slotError",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "d_count",
+            "label": "countMatch?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_count_err",
+            "label": "countError",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_ok",
+            "label": "okSlots",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_slots",
+            "to": "d_slot",
+            "label": "check"
+          },
+          {
+            "from": "d_slot",
+            "to": "n_slot_err",
+            "label": "No match"
+          },
+          {
+            "from": "d_slot",
+            "to": "d_count",
+            "label": "Yes slots"
+          },
+          {
+            "from": "d_count",
+            "to": "n_count_err",
+            "label": "No count"
+          },
+          {
+            "from": "d_count",
+            "to": "n_ok",
+            "label": "Yes match"
+          }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Always start every custom hook name with the prefix use.",
-            "left": {
-              "code": "function getJobSearch(jobs) { useState('') }",
-              "result": { "text": "use" },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "function useJobSearch(jobs) { useState('') }",
-              "result": { "text": "useJobSearch" },
-              "tone": "ok",
-              "checks": []
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Only call hooks at the top level, never inside conditions or loops.",
-            "left": {
-              "code": "if (isLoggedIn) { useState(''); }",
-              "result": { "text": "if" },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "useEffect(() => { if (!q) return; }, [q])",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
-            }
-          },
-          {
             "at": "say8",
-            "caption": "Skipping a hook inside an if shifts later hooks into wrong slots.",
-            "left": {
-              "code": "Render 2 calls only ['useEffect']",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": []
+            "caption": "Skipping a hook shifts later hooks into the wrong expected slot.",
+            "activeNodeId": "n_slot_err",
+            "activeEdge": [
+              "d_slot",
+              "n_slot_err"
+            ],
+            "visitedNodeIds": [
+              "n_slots",
+              "d_slot",
+              "n_slot_err"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "right": {
-              "code": "Render 2 calls ['useState', 'useEffect']",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
+            "tone": "error",
+            "values": {
+              "n_slots": {
+                "text": "['useEffect']"
+              },
+              "d_slot": {
+                "var": "limit",
+                "line": 2,
+                "hit": 2
+              },
+              "n_slot_err": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_slots": "error",
+              "d_slot": "error",
+              "n_slot_err": "error",
+              "d_count": "idle",
+              "n_count_err": "idle",
+              "n_ok": "idle"
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Matching top-level hook order across renders keeps every slot aligned.",
+            "activeNodeId": "n_ok",
+            "activeEdge": [
+              "d_count",
+              "n_ok"
+            ],
+            "visitedNodeIds": [
+              "n_slots",
+              "d_slot",
+              "d_count",
+              "n_ok"
+            ],
+            "branchLabel": {
+              "out": 1
+            },
+            "tone": "ok",
+            "values": {
+              "n_slots": {
+                "text": "['useState', 'useEffect']"
+              },
+              "d_slot": {
+                "var": "limit",
+                "line": 2,
+                "hit": 1
+              },
+              "d_count": {
+                "text": "OK"
+              },
+              "n_ok": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_slots": "ok",
+              "d_slot": "ok",
+              "n_slot_err": "idle",
+              "d_count": "ok",
+              "n_count_err": "idle",
+              "n_ok": "ok"
             }
           },
           {
             "at": "say10",
-            "caption": "Verify slot mismatches and hook count changes trigger immediate errors.",
-            "left": {
-              "code": "Loop adds a third hook call",
-              "result": { "out": 3 },
-              "tone": "error",
-              "checks": []
+            "caption": "Adding hooks in a loop triggers an immediate hook count mismatch error.",
+            "activeNodeId": "n_count_err",
+            "activeEdge": [
+              "d_count",
+              "n_count_err"
+            ],
+            "visitedNodeIds": [
+              "n_slots",
+              "d_slot",
+              "d_count",
+              "n_count_err"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "right": {
-              "code": "validateHookOrder matches every slot",
-              "result": { "var": "validateHookOrder", "line": 1 },
-              "tone": "ok",
-              "checks": []
+            "tone": "error",
+            "values": {
+              "n_slots": {
+                "text": "useEffect"
+              },
+              "d_count": {
+                "var": "limit",
+                "line": 2,
+                "hit": 3
+              },
+              "n_count_err": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_slots": "data",
+              "d_slot": "ok",
+              "n_slot_err": "idle",
+              "d_count": "error",
+              "n_count_err": "error",
+              "n_ok": "idle"
+            }
+          },
+          {
+            "at": "say16",
+            "caption": "Keep hooks at the top level so every hook slot stays rock-solid.",
+            "activeNodeId": "n_ok",
+            "activeEdge": [
+              "d_count",
+              "n_ok"
+            ],
+            "visitedNodeIds": [
+              "n_slots",
+              "d_slot",
+              "d_count",
+              "n_ok"
+            ],
+            "branchLabel": {
+              "out": 1
+            },
+            "tone": "ok",
+            "values": {
+              "n_slots": {
+                "text": "useState"
+              },
+              "d_slot": {
+                "var": "limit",
+                "line": 2,
+                "hit": 1
+              },
+              "d_count": {
+                "text": "validateHookOrder"
+              },
+              "n_ok": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_slots": "ok",
+              "d_slot": "ok",
+              "n_slot_err": "idle",
+              "d_count": "data",
+              "n_count_err": "idle",
+              "n_ok": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Rules of Hooks: Top-Level Consistent Slots vs Conditional Bug",
-        "leftLabel": "Broken Conditional Hook Call",
-        "rightLabel": "Valid Top-Level Hook Order",
+        "template": "decision-flow",
+        "title": "Rules of Hooks Slot Check: renderSlots -> slotMatch? -> countMatch?",
+        "nodes": [
+          {
+            "id": "n_slots",
+            "label": "renderSlots",
+            "shape": "start",
+            "tappable": false
+          },
+          {
+            "id": "d_slot",
+            "label": "slotMatch?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_slot_err",
+            "label": "slotError",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "d_count",
+            "label": "countMatch?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_count_err",
+            "label": "countError",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_ok",
+            "label": "okSlots",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_slots",
+            "to": "d_slot",
+            "label": "check"
+          },
+          {
+            "from": "d_slot",
+            "to": "n_slot_err",
+            "label": "No match"
+          },
+          {
+            "from": "d_slot",
+            "to": "d_count",
+            "label": "Yes slots"
+          },
+          {
+            "from": "d_count",
+            "to": "n_count_err",
+            "label": "No count"
+          },
+          {
+            "from": "d_count",
+            "to": "n_ok",
+            "label": "Yes match"
+          }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Always start every custom hook name with the prefix use.",
-            "left": {
-              "code": "function getJobSearch(jobs) { useState('') }",
-              "result": "Hides hook usage from linters and teammates",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "function useJobSearch(jobs) { useState('') }",
-              "result": "Clearly signals a React custom hook",
-              "tone": "ok",
-              "checks": []
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Only call hooks at the top level, never inside conditions or loops.",
-            "left": {
-              "code": "if (isLoggedIn) { useState(''); }",
-              "result": "Breaks React's slot-order invariant",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "useEffect(() => { if (!q) return; }, [q])",
-              "result": "OK: hook slots match (put if inside hook)",
-              "tone": "ok",
-              "checks": []
-            }
-          },
-          {
             "at": "say8",
-            "caption": "Skipping a hook inside an if shifts later hooks into wrong slots.",
-            "left": {
-              "code": "Render 2 calls only ['useEffect']",
-              "result": "ERROR: slot 1 expected useState, got useEffect",
-              "tone": "error",
-              "checks": []
+            "caption": "Skipping a hook shifts later hooks into the wrong expected slot.",
+            "activeNodeId": "n_slot_err",
+            "activeEdge": [
+              "d_slot",
+              "n_slot_err"
+            ],
+            "visitedNodeIds": [
+              "n_slots",
+              "d_slot",
+              "n_slot_err"
+            ],
+            "branchLabel": "ERROR: slot 1 expected useState, got useEffect",
+            "tone": "error",
+            "values": {
+              "n_slots": "['useEffect']",
+              "d_slot": "1",
+              "n_slot_err": "ERROR: slot 1 expected useState, got useEffect"
             },
-            "right": {
-              "code": "Render 2 calls ['useState', 'useEffect']",
-              "result": "OK: hook slots match",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "n_slots": "error",
+              "d_slot": "error",
+              "n_slot_err": "error",
+              "d_count": "idle",
+              "n_count_err": "idle",
+              "n_ok": "idle"
+            }
+          },
+          {
+            "at": "say9",
+            "caption": "Matching top-level hook order across renders keeps every slot aligned.",
+            "activeNodeId": "n_ok",
+            "activeEdge": [
+              "d_count",
+              "n_ok"
+            ],
+            "visitedNodeIds": [
+              "n_slots",
+              "d_slot",
+              "d_count",
+              "n_ok"
+            ],
+            "branchLabel": "OK: hook slots match",
+            "tone": "ok",
+            "values": {
+              "n_slots": "['useState', 'useEffect']",
+              "d_slot": "2",
+              "d_count": "OK",
+              "n_ok": "OK: hook slots match"
+            },
+            "tones": {
+              "n_slots": "ok",
+              "d_slot": "ok",
+              "n_slot_err": "idle",
+              "d_count": "ok",
+              "n_count_err": "idle",
+              "n_ok": "ok"
             }
           },
           {
             "at": "say10",
-            "caption": "Verify slot mismatches and hook count changes trigger immediate errors.",
-            "left": {
-              "code": "Loop adds a third hook call",
-              "result": "ERROR: hook count changed from 2 to 3",
-              "tone": "error",
-              "checks": []
+            "caption": "Adding hooks in a loop triggers an immediate hook count mismatch error.",
+            "activeNodeId": "n_count_err",
+            "activeEdge": [
+              "d_count",
+              "n_count_err"
+            ],
+            "visitedNodeIds": [
+              "n_slots",
+              "d_slot",
+              "d_count",
+              "n_count_err"
+            ],
+            "branchLabel": "ERROR: hook count changed from 2 to 3",
+            "tone": "error",
+            "values": {
+              "n_slots": "useEffect",
+              "d_count": "2",
+              "n_count_err": "ERROR: hook count changed from 2 to 3"
             },
-            "right": {
-              "code": "validateHookOrder matches every slot",
-              "result": "Consistent top-level calls keep state aligned",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "n_slots": "data",
+              "d_slot": "ok",
+              "n_slot_err": "idle",
+              "d_count": "error",
+              "n_count_err": "error",
+              "n_ok": "idle"
+            }
+          },
+          {
+            "at": "say16",
+            "caption": "Keep hooks at the top level so every hook slot stays rock-solid.",
+            "activeNodeId": "n_ok",
+            "activeEdge": [
+              "d_count",
+              "n_ok"
+            ],
+            "visitedNodeIds": [
+              "n_slots",
+              "d_slot",
+              "d_count",
+              "n_ok"
+            ],
+            "branchLabel": "OK: hook slots match",
+            "tone": "ok",
+            "values": {
+              "n_slots": "useState",
+              "d_slot": "2",
+              "d_count": "validateHookOrder",
+              "n_ok": "OK: hook slots match"
+            },
+            "tones": {
+              "n_slots": "ok",
+              "d_slot": "ok",
+              "n_slot_err": "idle",
+              "d_count": "data",
+              "n_count_err": "idle",
+              "n_ok": "ok"
             }
           }
         ]
@@ -528,122 +1283,515 @@
       "partTitle": "Block 4 Capstone: Combining Effects, Fetching, Styling, Routing & Custom Hooks",
       "codeHash": "4bbacf4bf15dd8f9d624436a70678fe7731026e035efae4763c5518f166b5090",
       "spec": {
-        "template": "flow",
-        "title": "PinIT Job Explorer Capstone: Routing + Search + Grid + Counter",
+        "template": "architecture-map",
+        "title": "PinIT Capstone: Day19Routing -> Day20HooksSearch -> Day18Layout",
+        "groups": [
+          {
+            "id": "g_route",
+            "label": "Day19Routing",
+            "tone": "data"
+          },
+          {
+            "id": "g_hooks",
+            "label": "Day20HooksSearch",
+            "tone": "ok"
+          },
+          {
+            "id": "g_layout",
+            "label": "Day18Layout",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "matchRoute", "label": "matchRoute", "tappable": true },
-          { "id": "searchJobs", "label": "searchJobs", "tappable": true },
-          { "id": "columnsFor", "label": "columnsFor", "tappable": true },
-          { "id": "createCounter", "label": "createCounter", "tappable": true }
+          {
+            "id": "n_route",
+            "label": "matchRoute",
+            "groupId": "g_route",
+            "subtitle": "URL Router",
+            "tappable": true
+          },
+          {
+            "id": "n_search",
+            "label": "searchJobs",
+            "groupId": "g_hooks",
+            "subtitle": "Pure Filter",
+            "tappable": true
+          },
+          {
+            "id": "n_counter",
+            "label": "createCounter",
+            "groupId": "g_hooks",
+            "subtitle": "Closure State",
+            "tappable": true
+          },
+          {
+            "id": "n_cols",
+            "label": "columnsFor",
+            "groupId": "g_layout",
+            "subtitle": "Grid Width",
+            "tappable": true
+          },
+          {
+            "id": "n_explorer",
+            "label": "PinItJobExplorer",
+            "groupId": "g_layout",
+            "subtitle": "Capstone UI",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_route",
+            "to": "n_search",
+            "label": "active route"
+          },
+          {
+            "from": "n_search",
+            "to": "n_cols",
+            "label": "found"
+          },
+          {
+            "from": "n_counter",
+            "to": "n_explorer",
+            "label": "clicks"
+          },
+          {
+            "from": "n_cols",
+            "to": "n_explorer",
+            "label": "grid"
+          }
         ],
         "steps": [
           {
-            "at": "say7",
-            "caption": "Compose small single-purpose helpers cleanly like building blocks.",
-            "values": {
-              "matchRoute": { "var": "matchRoute", "line": 1 },
-              "searchJobs": { "var": "searchJobs", "line": 7 },
-              "columnsFor": { "var": "columnsFor", "line": 12 },
-              "createCounter": { "var": "createCounter", "line": 18 }
-            },
-            "tones": { "matchRoute": "data", "searchJobs": "data", "columnsFor": "data", "createCounter": "data" },
-            "arrows": [["matchRoute", "searchJobs"], ["searchJobs", "columnsFor"], ["columnsFor", "createCounter"]]
-          },
-          {
             "at": "say9",
             "caption": "Match the active route and filter loaded jobs case-insensitively.",
-            "values": {
-              "matchRoute": { "out": 1 },
-              "searchJobs": { "out": 2 },
-              "columnsFor": { "text": "" },
-              "createCounter": { "text": "" }
+            "activeGroupId": "g_route",
+            "activeNodeId": "n_route",
+            "activeEdge": [
+              "n_route",
+              "n_search"
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "matchRoute": "ok", "searchJobs": "ok", "columnsFor": "idle", "createCounter": "idle" },
-            "arrows": [["matchRoute", "searchJobs"]]
+            "tone": "data",
+            "values": {
+              "n_route": {
+                "out": 1
+              },
+              "n_search": {
+                "var": "q",
+                "line": 8,
+                "hit": 1
+              },
+              "n_counter": {
+                "text": "createCounter(0)"
+              },
+              "n_cols": {
+                "text": "columnsFor"
+              },
+              "n_explorer": {
+                "text": "Job Explorer"
+              }
+            },
+            "badges": {
+              "n_route": {
+                "out": 1
+              },
+              "n_search": "query: 'e'"
+            },
+            "tones": {
+              "n_route": "ok",
+              "n_search": "data",
+              "n_counter": "idle",
+              "n_cols": "idle",
+              "n_explorer": "idle"
+            }
           },
           {
             "at": "say10",
             "caption": "Pick responsive grid columns and track inspected cards with a counter.",
-            "values": {
-              "matchRoute": { "out": 1 },
-              "searchJobs": { "out": 2 },
-              "columnsFor": { "out": 3 },
-              "createCounter": { "out": 4 }
+            "activeGroupId": "g_hooks",
+            "activeNodeId": "n_search",
+            "activeEdges": [
+              [
+                "n_route",
+                "n_search"
+              ],
+              [
+                "n_search",
+                "n_cols"
+              ]
+            ],
+            "packetLabel": {
+              "var": "found",
+              "line": 34
             },
-            "tones": { "matchRoute": "ok", "searchJobs": "ok", "columnsFor": "ok", "createCounter": "ok" },
-            "arrows": [["matchRoute", "searchJobs"], ["searchJobs", "columnsFor"], ["columnsFor", "createCounter"]]
+            "tone": "ok",
+            "values": {
+              "n_route": {
+                "out": 1
+              },
+              "n_search": {
+                "var": "found",
+                "line": 34
+              },
+              "n_counter": {
+                "var": "count",
+                "line": 21,
+                "hit": 1
+              },
+              "n_cols": {
+                "out": 3
+              },
+              "n_explorer": {
+                "text": "2-column"
+              }
+            },
+            "badges": {
+              "n_search": {
+                "out": 2
+              },
+              "n_counter": "click 1"
+            },
+            "tones": {
+              "n_route": "ok",
+              "n_search": "ok",
+              "n_counter": "data",
+              "n_cols": "ok",
+              "n_explorer": "data"
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Compose small focused helpers together to build the explorer snapshot.",
+            "activeGroupId": "g_layout",
+            "activeNodeId": "n_cols",
+            "activeEdges": [
+              [
+                "n_search",
+                "n_cols"
+              ],
+              [
+                "n_cols",
+                "n_explorer"
+              ],
+              [
+                "n_counter",
+                "n_explorer"
+              ]
+            ],
+            "packetLabel": {
+              "out": 3
+            },
+            "tone": "ok",
+            "values": {
+              "n_route": {
+                "out": 1
+              },
+              "n_search": {
+                "out": 2
+              },
+              "n_counter": {
+                "var": "count",
+                "line": 21,
+                "hit": 2
+              },
+              "n_cols": {
+                "out": 3
+              },
+              "n_explorer": {
+                "out": 4
+              }
+            },
+            "badges": {
+              "n_cols": "820px",
+              "n_counter": "click 2"
+            },
+            "tones": {
+              "n_route": "ok",
+              "n_search": "ok",
+              "n_counter": "ok",
+              "n_cols": "ok",
+              "n_explorer": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Verify route, matches, columns, and tracked clicks in one clean summary.",
-            "values": {
-              "matchRoute": { "out": 1 },
-              "searchJobs": { "out": 2 },
-              "columnsFor": { "out": 3 },
-              "createCounter": { "out": 4 }
+            "activeGroupId": "g_layout",
+            "activeNodeId": "n_explorer",
+            "activeEdges": [
+              [
+                "n_cols",
+                "n_explorer"
+              ],
+              [
+                "n_counter",
+                "n_explorer"
+              ]
+            ],
+            "packetLabel": {
+              "out": 4
             },
-            "tones": { "matchRoute": "ok", "searchJobs": "ok", "columnsFor": "ok", "createCounter": "ok" },
-            "arrows": [["matchRoute", "searchJobs"], ["searchJobs", "columnsFor"], ["columnsFor", "createCounter"]]
+            "tone": "ok",
+            "values": {
+              "n_route": {
+                "out": 1
+              },
+              "n_search": {
+                "out": 2
+              },
+              "n_counter": {
+                "out": 4
+              },
+              "n_cols": {
+                "out": 3
+              },
+              "n_explorer": {
+                "var": "found",
+                "line": 34
+              }
+            },
+            "badges": {
+              "n_route": {
+                "out": 1
+              },
+              "n_explorer": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_route": "ok",
+              "n_search": "ok",
+              "n_counter": "ok",
+              "n_cols": "ok",
+              "n_explorer": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "PinIT Job Explorer Capstone: Routing + Search + Grid + Counter",
+        "template": "architecture-map",
+        "title": "PinIT Capstone: Day19Routing -> Day20HooksSearch -> Day18Layout",
+        "groups": [
+          {
+            "id": "g_route",
+            "label": "Day19Routing",
+            "tone": "data"
+          },
+          {
+            "id": "g_hooks",
+            "label": "Day20HooksSearch",
+            "tone": "ok"
+          },
+          {
+            "id": "g_layout",
+            "label": "Day18Layout",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "matchRoute", "label": "matchRoute", "tappable": true },
-          { "id": "searchJobs", "label": "searchJobs", "tappable": true },
-          { "id": "columnsFor", "label": "columnsFor", "tappable": true },
-          { "id": "createCounter", "label": "createCounter", "tappable": true }
+          {
+            "id": "n_route",
+            "label": "matchRoute",
+            "groupId": "g_route",
+            "subtitle": "URL Router",
+            "tappable": true
+          },
+          {
+            "id": "n_search",
+            "label": "searchJobs",
+            "groupId": "g_hooks",
+            "subtitle": "Pure Filter",
+            "tappable": true
+          },
+          {
+            "id": "n_counter",
+            "label": "createCounter",
+            "groupId": "g_hooks",
+            "subtitle": "Closure State",
+            "tappable": true
+          },
+          {
+            "id": "n_cols",
+            "label": "columnsFor",
+            "groupId": "g_layout",
+            "subtitle": "Grid Width",
+            "tappable": true
+          },
+          {
+            "id": "n_explorer",
+            "label": "PinItJobExplorer",
+            "groupId": "g_layout",
+            "subtitle": "Capstone UI",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_route",
+            "to": "n_search",
+            "label": "active route"
+          },
+          {
+            "from": "n_search",
+            "to": "n_cols",
+            "label": "found"
+          },
+          {
+            "from": "n_counter",
+            "to": "n_explorer",
+            "label": "clicks"
+          },
+          {
+            "from": "n_cols",
+            "to": "n_explorer",
+            "label": "grid"
+          }
         ],
         "steps": [
           {
-            "at": "say7",
-            "caption": "Compose small single-purpose helpers cleanly like building blocks.",
-            "values": {
-              "matchRoute": "Day 19: classifies active URL",
-              "searchJobs": "Day 20: immutable case-insensitive search",
-              "columnsFor": "Day 18: responsive layout columns",
-              "createCounter": "Day 20: isolated click counter"
-            },
-            "tones": { "matchRoute": "data", "searchJobs": "data", "columnsFor": "data", "createCounter": "data" },
-            "arrows": [["matchRoute", "searchJobs"], ["searchJobs", "columnsFor"], ["columnsFor", "createCounter"]]
-          },
-          {
             "at": "say9",
             "caption": "Match the active route and filter loaded jobs case-insensitively.",
+            "activeGroupId": "g_route",
+            "activeNodeId": "n_route",
+            "activeEdge": [
+              "n_route",
+              "n_search"
+            ],
+            "packetLabel": "route: jobs",
+            "tone": "data",
             "values": {
-              "matchRoute": "route: jobs",
-              "searchJobs": "matches: 2 (React Developer, Frontend Engineer)",
-              "columnsFor": "(next: measure viewport width)",
-              "createCounter": "(next: record opened cards)"
+              "n_route": "route: jobs",
+              "n_search": "e",
+              "n_counter": "createCounter(0)",
+              "n_cols": "columnsFor",
+              "n_explorer": "Job Explorer"
             },
-            "tones": { "matchRoute": "ok", "searchJobs": "ok", "columnsFor": "idle", "createCounter": "idle" },
-            "arrows": [["matchRoute", "searchJobs"]]
+            "badges": {
+              "n_route": "route: jobs",
+              "n_search": "query: 'e'"
+            },
+            "tones": {
+              "n_route": "ok",
+              "n_search": "data",
+              "n_counter": "idle",
+              "n_cols": "idle",
+              "n_explorer": "idle"
+            }
           },
           {
             "at": "say10",
             "caption": "Pick responsive grid columns and track inspected cards with a counter.",
+            "activeGroupId": "g_hooks",
+            "activeNodeId": "n_search",
+            "activeEdges": [
+              [
+                "n_route",
+                "n_search"
+              ],
+              [
+                "n_search",
+                "n_cols"
+              ]
+            ],
+            "packetLabel": "[2 items]",
+            "tone": "ok",
             "values": {
-              "matchRoute": "route: jobs",
-              "searchJobs": "2 matching roles ready to render",
-              "columnsFor": "columns: 2 (820px tablet layout)",
-              "createCounter": "clicks tracked: 2"
+              "n_route": "route: jobs",
+              "n_search": "[2 items]",
+              "n_counter": "1",
+              "n_cols": "columns: 2",
+              "n_explorer": "2-column"
             },
-            "tones": { "matchRoute": "ok", "searchJobs": "ok", "columnsFor": "ok", "createCounter": "ok" },
-            "arrows": [["matchRoute", "searchJobs"], ["searchJobs", "columnsFor"], ["columnsFor", "createCounter"]]
+            "badges": {
+              "n_search": "matches: 2 (React Developer, Frontend Engineer)",
+              "n_counter": "click 1"
+            },
+            "tones": {
+              "n_route": "ok",
+              "n_search": "ok",
+              "n_counter": "data",
+              "n_cols": "ok",
+              "n_explorer": "data"
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Compose small focused helpers together to build the explorer snapshot.",
+            "activeGroupId": "g_layout",
+            "activeNodeId": "n_cols",
+            "activeEdges": [
+              [
+                "n_search",
+                "n_cols"
+              ],
+              [
+                "n_cols",
+                "n_explorer"
+              ],
+              [
+                "n_counter",
+                "n_explorer"
+              ]
+            ],
+            "packetLabel": "columns: 2",
+            "tone": "ok",
+            "values": {
+              "n_route": "route: jobs",
+              "n_search": "matches: 2 (React Developer, Frontend Engineer)",
+              "n_counter": "2",
+              "n_cols": "columns: 2",
+              "n_explorer": "clicks tracked: 2"
+            },
+            "badges": {
+              "n_cols": "820px",
+              "n_counter": "click 2"
+            },
+            "tones": {
+              "n_route": "ok",
+              "n_search": "ok",
+              "n_counter": "ok",
+              "n_cols": "ok",
+              "n_explorer": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Verify route, matches, columns, and tracked clicks in one clean summary.",
+            "activeGroupId": "g_layout",
+            "activeNodeId": "n_explorer",
+            "activeEdges": [
+              [
+                "n_cols",
+                "n_explorer"
+              ],
+              [
+                "n_counter",
+                "n_explorer"
+              ]
+            ],
+            "packetLabel": "clicks tracked: 2",
+            "tone": "ok",
             "values": {
-              "matchRoute": "route: jobs",
-              "searchJobs": "matches: 2 (React Developer, Frontend Engineer)",
-              "columnsFor": "columns: 2",
-              "createCounter": "clicks tracked: 2"
+              "n_route": "route: jobs",
+              "n_search": "matches: 2 (React Developer, Frontend Engineer)",
+              "n_counter": "clicks tracked: 2",
+              "n_cols": "columns: 2",
+              "n_explorer": "[2 items]"
             },
-            "tones": { "matchRoute": "ok", "searchJobs": "ok", "columnsFor": "ok", "createCounter": "ok" },
-            "arrows": [["matchRoute", "searchJobs"], ["searchJobs", "columnsFor"], ["columnsFor", "createCounter"]]
+            "badges": {
+              "n_route": "route: jobs",
+              "n_explorer": "clicks tracked: 2"
+            },
+            "tones": {
+              "n_route": "ok",
+              "n_search": "ok",
+              "n_counter": "ok",
+              "n_cols": "ok",
+              "n_explorer": "ok"
+            }
           }
         ]
       }

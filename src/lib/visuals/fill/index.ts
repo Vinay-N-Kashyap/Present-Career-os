@@ -10,4 +10,7 @@ export * from './compare';
 export * from './component-tree';
 export * from './workflow';
 export * from './wireframe';
+export * from './decision-flow';
+export * from './architecture-map';
+export * from './analogy-scene';
 export * from './fill';

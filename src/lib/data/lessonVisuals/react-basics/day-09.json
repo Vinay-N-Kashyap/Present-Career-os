@@ -2,130 +2,205 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 9,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Passing Props Top-Down and Calling Parent Handlers",
       "codeHash": "6c26258704d60bbafafb9e61319e5c08defad33d837389a0c2d0700659eb288a",
       "spec": {
-        "template": "flow",
+        "template": "sequence",
         "title": "Top-Down Props Bundle & Upward Callback Flow",
-        "nodes": [
-          { "id": "TrackerBoard", "label": "TrackerBoard", "tappable": true },
-          { "id": "props", "label": "props", "tappable": true },
-          { "id": "JobRow", "label": "JobRow", "tappable": true },
-          { "id": "handleOpen", "label": "handleOpen", "tappable": true }
+        "actors": [
+          "TrackerBoard",
+          "props",
+          "JobRow"
         ],
         "steps": [
           {
             "at": "say1",
-            "caption": "Collect JSX attributes into one plain props object for the child.",
-            "values": {
-              "TrackerBoard": { "var": "TrackerBoard", "line": 9 },
-              "props": { "text": "props" },
-              "JobRow": { "var": "JobRow", "line": 1 },
-              "handleOpen": { "text": "" }
-            },
-            "tones": { "TrackerBoard": "data", "props": "data", "JobRow": "idle", "handleOpen": "idle" },
-            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"]]
+            "caption": "Bundle JSX attributes into one plain props object for the child.",
+            "activeActor": "TrackerBoard",
+            "messages": [
+              {
+                "from": "TrackerBoard",
+                "to": "props",
+                "label": {
+                  "text": "{ title, company, onOpen }"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "props",
+                "to": "JobRow",
+                "label": {
+                  "out": 1
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Send click callbacks whose names start with on downward as props.",
-            "values": {
-              "TrackerBoard": { "var": "handleOpen", "line": 10 },
-              "props": { "text": "onOpen" },
-              "JobRow": { "out": 1 },
-              "handleOpen": { "var": "handleOpen", "line": 10 }
-            },
-            "tones": { "TrackerBoard": "data", "props": "ok", "JobRow": "data", "handleOpen": "data" },
-            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"]]
+            "caption": "Pass callback props like onOpen downward so child buttons signal up.",
+            "activeActor": "props",
+            "messages": [
+              {
+                "from": "TrackerBoard",
+                "to": "props",
+                "label": {
+                  "var": "cardText",
+                  "line": 12
+                },
+                "tone": "data"
+              },
+              {
+                "from": "props",
+                "to": "JobRow",
+                "label": {
+                  "text": "props.onOpen(title)"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "Trace JobRow running handleOpen callback then returning layout text.",
-            "values": {
-              "TrackerBoard": { "out": 3 },
-              "props": { "out": 1 },
-              "JobRow": { "out": 3 },
-              "handleOpen": { "out": 2 }
-            },
-            "tones": { "TrackerBoard": "ok", "props": "ok", "JobRow": "ok", "handleOpen": "ok" },
-            "arrows": [["JobRow", "handleOpen"], ["handleOpen", "TrackerBoard"]]
+            "caption": "Invoke handleOpen back in TrackerBoard before JobRow returns text.",
+            "activeActor": "JobRow",
+            "messages": [
+              {
+                "from": "JobRow",
+                "to": "TrackerBoard",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "JobRow",
+                "to": "TrackerBoard",
+                "label": {
+                  "var": "cardText",
+                  "line": 13
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say12",
-            "caption": "Keep JobRow reusable with one-way props and parent click handlers.",
-            "values": {
-              "TrackerBoard": { "var": "TrackerBoard", "line": 9 },
-              "props": { "text": "title" },
-              "JobRow": { "out": 3 },
-              "handleOpen": { "out": 2 }
-            },
-            "tones": { "TrackerBoard": "ok", "props": "data", "JobRow": "ok", "handleOpen": "ok" },
-            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"], ["JobRow", "handleOpen"]]
+            "caption": "Keep JobRow reusable with top-down props and parent callback flow.",
+            "activeActor": "TrackerBoard",
+            "messages": [
+              {
+                "from": "TrackerBoard",
+                "to": "JobRow",
+                "label": {
+                  "text": "{ title, company, onOpen }"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "JobRow",
+                "to": "TrackerBoard",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
+        "template": "sequence",
         "title": "Top-Down Props Bundle & Upward Callback Flow",
-        "nodes": [
-          { "id": "TrackerBoard", "label": "TrackerBoard", "tappable": true },
-          { "id": "props", "label": "props", "tappable": true },
-          { "id": "JobRow", "label": "JobRow", "tappable": true },
-          { "id": "handleOpen", "label": "handleOpen", "tappable": true }
+        "actors": [
+          "TrackerBoard",
+          "props",
+          "JobRow"
         ],
         "steps": [
           {
             "at": "say1",
-            "caption": "Collect JSX attributes into one plain props object for the child.",
-            "values": {
-              "TrackerBoard": "Parent owner creates handleOpen",
-              "props": "{ title: 'Frontend Dev', company: 'Vercel', onOpen }",
-              "JobRow": "Child receives single props bundle",
-              "handleOpen": "(passed as props.onOpen)"
-            },
-            "tones": { "TrackerBoard": "data", "props": "data", "JobRow": "idle", "handleOpen": "idle" },
-            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"]]
+            "caption": "Bundle JSX attributes into one plain props object for the child.",
+            "activeActor": "TrackerBoard",
+            "messages": [
+              {
+                "from": "TrackerBoard",
+                "to": "props",
+                "label": "{ title, company, onOpen }",
+                "tone": "data"
+              },
+              {
+                "from": "props",
+                "to": "JobRow",
+                "label": "Rendering row: Frontend Dev at Vercel",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Send click callbacks whose names start with on downward as props.",
-            "values": {
-              "TrackerBoard": "Passes onOpen: handleOpen downward",
-              "props": "onOpen is guarded by typeof check",
-              "JobRow": "Rendering row: Frontend Dev at Vercel",
-              "handleOpen": "Ready when child invokes props.onOpen"
-            },
-            "tones": { "TrackerBoard": "data", "props": "ok", "JobRow": "data", "handleOpen": "data" },
-            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"]]
+            "caption": "Pass callback props like onOpen downward so child buttons signal up.",
+            "activeActor": "props",
+            "messages": [
+              {
+                "from": "TrackerBoard",
+                "to": "props",
+                "label": "Frontend Dev (Vercel)",
+                "tone": "data"
+              },
+              {
+                "from": "props",
+                "to": "JobRow",
+                "label": "props.onOpen(title)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "Trace JobRow running handleOpen callback then returning layout text.",
-            "values": {
-              "TrackerBoard": "Returned card: Frontend Dev (Vercel)",
-              "props": "props stayed read-only during render",
-              "JobRow": "Returns 'Frontend Dev (Vercel)'",
-              "handleOpen": "Parent notified to open: Frontend Dev"
-            },
-            "tones": { "TrackerBoard": "ok", "props": "ok", "JobRow": "ok", "handleOpen": "ok" },
-            "arrows": [["JobRow", "handleOpen"], ["handleOpen", "TrackerBoard"]]
+            "caption": "Invoke handleOpen back in TrackerBoard before JobRow returns text.",
+            "activeActor": "JobRow",
+            "messages": [
+              {
+                "from": "JobRow",
+                "to": "TrackerBoard",
+                "label": "Parent notified to open: Frontend Dev",
+                "tone": "ok"
+              },
+              {
+                "from": "JobRow",
+                "to": "TrackerBoard",
+                "label": "Frontend Dev (Vercel)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say12",
-            "caption": "Keep JobRow reusable with one-way props and parent click handlers.",
-            "values": {
-              "TrackerBoard": "Owns handlers & reuses JobRow cleanly",
-              "props": "Data flows down one way cleanly",
-              "JobRow": "Draws UI without editing parent data",
-              "handleOpen": "Handles click signals from any card"
-            },
-            "tones": { "TrackerBoard": "ok", "props": "data", "JobRow": "ok", "handleOpen": "ok" },
-            "arrows": [["TrackerBoard", "props"], ["props", "JobRow"], ["JobRow", "handleOpen"]]
+            "caption": "Keep JobRow reusable with top-down props and parent callback flow.",
+            "activeActor": "TrackerBoard",
+            "messages": [
+              {
+                "from": "TrackerBoard",
+                "to": "JobRow",
+                "label": "{ title, company, onOpen }",
+                "tone": "data"
+              },
+              {
+                "from": "JobRow",
+                "to": "TrackerBoard",
+                "label": "Returned card: Frontend Dev (Vercel)",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -134,144 +209,195 @@
       "codeHash": "dcf31876cd56954061c8e258db4d95684a7ea27f0bc11c5140b381c7dcb0b151",
       "spec": {
         "template": "compare",
-        "title": "Mutating Inputs vs Read-Only Props & Spread Copies",
-        "leftLabel": "Direct Write / In-Place .sort()",
-        "rightLabel": "Read-Only Props & [...arr].sort()",
+        "title": "Direct Edit Blocked vs Spread Copy Safe",
+        "leftLabel": "Direct Edit Blocked",
+        "rightLabel": "Spread Copy Safe",
         "steps": [
           {
             "at": "say4",
-            "caption": "Compare direct prop reassignment failing against frozen object guards.",
+            "caption": "Block direct overwrite when strict mode freezes incoming props.",
             "left": {
               "code": "props.theme = 'light';",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Throws TypeError in strict mode"
+              ]
             },
             "right": {
               "code": "Object.freeze({ title: 'UI Engineer', theme: 'dark' })",
-              "result": { "out": 2 },
+              "result": {
+                "var": "frozenProps",
+                "line": 10
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Props object stays frozen"
+              ]
             }
           },
           {
             "at": "say6",
-            "caption": "Spot how array sort changes original items unless copied beforehand.",
+            "caption": "Spot how sort mutates the original array directly in memory.",
             "left": {
-              "code": "originalJobs.sort()",
-              "result": { "text": "sort" },
+              "code": "originalJobs.sort();",
+              "result": {
+                "text": "mutates the original array"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Scrambles parent array in place"
+              ]
             },
             "right": {
-              "code": "const sortedCopy = [...originalJobs].sort();",
-              "result": { "var": "sortedCopy", "line": 16 },
-              "tone": "ok",
-              "checks": []
+              "code": "const originalJobs = ['Data', 'Backend', 'AI'];",
+              "result": {
+                "var": "originalJobs",
+                "line": 13
+              },
+              "tone": "data",
+              "checks": [
+                "Caller input list preserved"
+              ]
             }
           },
           {
             "at": "say8",
-            "caption": "Copy originalJobs with spread syntax before sorting safely inside.",
+            "caption": "Copy originalJobs into sortedCopy before calling sort safely.",
             "left": {
-              "code": "Mutates parent array reference",
-              "result": { "text": "Data" },
-              "tone": "error",
-              "checks": []
+              "code": "renderBadge(frozenProps)",
+              "result": {
+                "out": 2
+              },
+              "tone": "ok",
+              "checks": [
+                "Dark theme stays intact"
+              ]
             },
             "right": {
               "code": "const sortedCopy = [...originalJobs].sort();",
-              "result": { "out": 4 },
+              "result": {
+                "var": "sortedCopy",
+                "line": 14
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Sorts private spread copy only"
+              ]
             }
           },
           {
             "at": "say9",
-            "caption": "Keep original parent array intact while producing sorted copy list.",
+            "caption": "Verify frozenProps keeps dark theme while originalJobs stays intact.",
             "left": {
-              "code": "props.theme = 'light'",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
+              "code": "console.log('Original stays:', originalJobs.join(', '));",
+              "result": {
+                "out": 3
+              },
+              "tone": "ok",
+              "checks": [
+                "Parent list stays untouched"
+              ]
             },
             "right": {
-              "code": "originalJobs + sortedCopy",
-              "result": { "out": 3 },
+              "code": "console.log('Sorted copy:', sortedCopy.join(', '));",
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Alphabetized display order ready"
+              ]
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Mutating Inputs vs Read-Only Props & Spread Copies",
-        "leftLabel": "Direct Write / In-Place .sort()",
-        "rightLabel": "Read-Only Props & [...arr].sort()",
+        "title": "Direct Edit Blocked vs Spread Copy Safe",
+        "leftLabel": "Direct Edit Blocked",
+        "rightLabel": "Spread Copy Safe",
         "steps": [
           {
             "at": "say4",
-            "caption": "Compare direct prop reassignment failing against frozen object guards.",
+            "caption": "Block direct overwrite when strict mode freezes incoming props.",
             "left": {
               "code": "props.theme = 'light';",
               "result": "Blocked direct edit: TypeError",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Throws TypeError in strict mode"
+              ]
             },
             "right": {
               "code": "Object.freeze({ title: 'UI Engineer', theme: 'dark' })",
-              "result": "Badge[UI Engineer:dark]",
+              "result": "{\"title\":\"UI Engineer\",\"theme\":\"dark\"}",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Props object stays frozen"
+              ]
             }
           },
           {
             "at": "say6",
-            "caption": "Spot how array sort changes original items unless copied beforehand.",
+            "caption": "Spot how sort mutates the original array directly in memory.",
             "left": {
-              "code": "originalJobs.sort()",
-              "result": "Danger: mutates caller's array in memory!",
+              "code": "originalJobs.sort();",
+              "result": "mutates the original array",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Scrambles parent array in place"
+              ]
             },
             "right": {
-              "code": "const sortedCopy = [...originalJobs].sort();",
-              "result": "Clones [Data, Backend, AI] before sorting",
-              "tone": "ok",
-              "checks": []
+              "code": "const originalJobs = ['Data', 'Backend', 'AI'];",
+              "result": "[\"Data\",\"Backend\",\"AI\"]",
+              "tone": "data",
+              "checks": [
+                "Caller input list preserved"
+              ]
             }
           },
           {
             "at": "say8",
-            "caption": "Copy originalJobs with spread syntax before sorting safely inside.",
+            "caption": "Copy originalJobs into sortedCopy before calling sort safely.",
             "left": {
-              "code": "Mutates parent array reference",
-              "result": "Siblings lose original item ordering",
-              "tone": "error",
-              "checks": []
+              "code": "renderBadge(frozenProps)",
+              "result": "Badge[UI Engineer:dark]",
+              "tone": "ok",
+              "checks": [
+                "Dark theme stays intact"
+              ]
             },
             "right": {
               "code": "const sortedCopy = [...originalJobs].sort();",
-              "result": "Sorted copy: AI, Backend, Data",
+              "result": "[\"AI\",\"Backend\",\"Data\"]",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Sorts private spread copy only"
+              ]
             }
           },
           {
             "at": "say9",
-            "caption": "Keep original parent array intact while producing sorted copy list.",
+            "caption": "Verify frozenProps keeps dark theme while originalJobs stays intact.",
             "left": {
-              "code": "props.theme = 'light'",
-              "result": "Strict mode throws TypeError cleanly",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "originalJobs + sortedCopy",
+              "code": "console.log('Original stays:', originalJobs.join(', '));",
               "result": "Original stays: Data, Backend, AI",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Parent list stays untouched"
+              ]
+            },
+            "right": {
+              "code": "console.log('Sorted copy:', sortedCopy.join(', '));",
+              "result": "Sorted copy: AI, Backend, Data",
+              "tone": "ok",
+              "checks": [
+                "Alphabetized display order ready"
+              ]
             }
           }
         ]
@@ -282,104 +408,408 @@
       "partTitle": "Default Prop Values for Missing Optional Inputs",
       "codeHash": "4dc7eff91b9fbed54da597121de3f08848318e9ac0825ac393a6aec27d3efb2b",
       "spec": {
-        "template": "boxes",
-        "title": "Destructuring Defaults vs Nullish Coalescing (??)",
-        "boxes": [
-          { "id": "Button", "label": "Button", "tappable": true },
-          { "id": "Tag", "label": "Tag", "tappable": true },
-          { "id": "finalTone", "label": "finalTone", "tappable": true }
+        "template": "decision-flow",
+        "title": "Default Parameter (= 'blue') vs Nullish Coalescing (??)",
+        "nodes": [
+          {
+            "id": "n_in",
+            "label": "Button",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_undef",
+            "label": "undefined",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_blue",
+            "label": "blue",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_red",
+            "label": "red",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "d_null",
+            "label": "Tag",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_slate",
+            "label": "finalTone",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_in",
+            "to": "d_undef",
+            "label": "color"
+          },
+          {
+            "from": "d_undef",
+            "to": "n_blue",
+            "label": "Yes = blue"
+          },
+          {
+            "from": "d_undef",
+            "to": "n_red",
+            "label": "No explicit"
+          },
+          {
+            "from": "n_in",
+            "to": "d_null",
+            "label": "tone: null"
+          },
+          {
+            "from": "d_null",
+            "to": "n_slate",
+            "label": "Yes ?? slate"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Fill missing color prop cleanly using default parameter value.",
-            "values": {
-              "Button": { "var": "Button", "line": 1 },
-              "Tag": { "text": "" },
-              "finalTone": { "text": "" }
+            "caption": "Apply default blue color whenever Button receives missing input.",
+            "activeNodeId": "n_blue",
+            "activeEdge": [
+              "d_undef",
+              "n_blue"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_undef"
+            ],
+            "branchLabel": {
+              "text": "color = 'blue'"
             },
-            "tones": { "Button": "data", "Tag": "idle", "finalTone": "idle" }
-          },
-          {
-            "at": "say5",
-            "caption": "Use nullish coalescing fallback when API responses deliver null.",
+            "tone": "ok",
             "values": {
-              "Button": { "text": "undefined" },
-              "Tag": { "var": "Tag", "line": 5 },
-              "finalTone": { "var": "finalTone", "line": 6 }
+              "n_in": {
+                "text": "Save"
+              },
+              "d_undef": {
+                "text": "undefined"
+              },
+              "n_blue": {
+                "out": 1
+              }
             },
-            "tones": { "Button": "data", "Tag": "data", "finalTone": "ok" }
+            "tones": {
+              "n_in": "data",
+              "d_undef": "data",
+              "n_blue": "ok",
+              "n_red": "idle",
+              "d_null": "idle",
+              "n_slate": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Render default blue styling first then apply explicit red class.",
-            "values": {
-              "Button": { "out": 1 },
-              "Tag": { "out": 2 },
-              "finalTone": { "text": "" }
+            "caption": "Override the default blue styling when caller supplies explicit red.",
+            "activeNodeId": "n_red",
+            "activeEdge": [
+              "d_undef",
+              "n_red"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_undef"
+            ],
+            "branchLabel": {
+              "text": "color: 'red'"
             },
-            "tones": { "Button": "ok", "Tag": "ok", "finalTone": "idle" }
+            "tone": "data",
+            "values": {
+              "n_in": {
+                "text": "Delete"
+              },
+              "d_undef": {
+                "text": "red"
+              },
+              "n_red": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_in": "data",
+              "d_undef": "data",
+              "n_blue": "idle",
+              "n_red": "ok",
+              "d_null": "idle",
+              "n_slate": "idle"
+            }
           },
           {
             "at": "say8",
-            "caption": "Fall back cleanly on undefined while Tag rescues null to slate.",
-            "values": {
-              "Button": { "out": 3 },
-              "Tag": { "out": 4 },
-              "finalTone": { "out": 4 }
+            "caption": "Trigger the default on undefined while Tag rescues null to slate.",
+            "activeNodeId": "n_slate",
+            "activeEdge": [
+              "d_null",
+              "n_slate"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_null"
+            ],
+            "branchLabel": {
+              "text": "tone ?? 'slate'"
             },
-            "tones": { "Button": "ok", "Tag": "ok", "finalTone": "ok" }
+            "tone": "ok",
+            "values": {
+              "n_blue": {
+                "out": 3
+              },
+              "d_null": {
+                "text": "tone: null"
+              },
+              "n_slate": {
+                "var": "finalTone",
+                "line": 6
+              }
+            },
+            "tones": {
+              "n_in": "ok",
+              "d_undef": "ok",
+              "n_blue": "ok",
+              "n_red": "idle",
+              "d_null": "data",
+              "n_slate": "ok"
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Rescue explicit null inputs with nullish coalescing inside Tag.",
+            "activeNodeId": "n_slate",
+            "activeEdge": [
+              "d_null",
+              "n_slate"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_undef",
+              "n_blue",
+              "d_null",
+              "n_slate"
+            ],
+            "branchLabel": {
+              "out": 4
+            },
+            "tone": "ok",
+            "values": {
+              "n_blue": {
+                "out": 3
+              },
+              "d_null": {
+                "var": "finalTone",
+                "line": 6
+              },
+              "n_slate": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_in": "ok",
+              "d_undef": "ok",
+              "n_blue": "ok",
+              "n_red": "ok",
+              "d_null": "ok",
+              "n_slate": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Destructuring Defaults vs Nullish Coalescing (??)",
-        "boxes": [
-          { "id": "Button", "label": "Button", "tappable": true },
-          { "id": "Tag", "label": "Tag", "tappable": true },
-          { "id": "finalTone", "label": "finalTone", "tappable": true }
+        "template": "decision-flow",
+        "title": "Default Parameter (= 'blue') vs Nullish Coalescing (??)",
+        "nodes": [
+          {
+            "id": "n_in",
+            "label": "Button",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_undef",
+            "label": "undefined",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_blue",
+            "label": "blue",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_red",
+            "label": "red",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "d_null",
+            "label": "Tag",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_slate",
+            "label": "finalTone",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_in",
+            "to": "d_undef",
+            "label": "color"
+          },
+          {
+            "from": "d_undef",
+            "to": "n_blue",
+            "label": "Yes = blue"
+          },
+          {
+            "from": "d_undef",
+            "to": "n_red",
+            "label": "No explicit"
+          },
+          {
+            "from": "n_in",
+            "to": "d_null",
+            "label": "tone: null"
+          },
+          {
+            "from": "d_null",
+            "to": "n_slate",
+            "label": "Yes ?? slate"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Fill missing color prop cleanly using default parameter value.",
+            "caption": "Apply default blue color whenever Button receives missing input.",
+            "activeNodeId": "n_blue",
+            "activeEdge": [
+              "d_undef",
+              "n_blue"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_undef"
+            ],
+            "branchLabel": "color = 'blue'",
+            "tone": "ok",
             "values": {
-              "Button": "{ label, color = 'blue' } defaults missing prop",
-              "Tag": "(idle until null input check)",
-              "finalTone": "(waiting)"
+              "n_in": "Save",
+              "d_undef": "undefined",
+              "n_blue": "<button class=\"blue\">Save</button>"
             },
-            "tones": { "Button": "data", "Tag": "idle", "finalTone": "idle" }
-          },
-          {
-            "at": "say5",
-            "caption": "Use nullish coalescing fallback when API responses deliver null.",
-            "values": {
-              "Button": "= 'blue' fires on omitted or undefined",
-              "Tag": "tone ?? 'slate' catches undefined AND null",
-              "finalTone": "Resolved 'slate' cleanly (keeps 0 or '')"
-            },
-            "tones": { "Button": "data", "Tag": "data", "finalTone": "ok" }
+            "tones": {
+              "n_in": "data",
+              "d_undef": "data",
+              "n_blue": "ok",
+              "n_red": "idle",
+              "d_null": "idle",
+              "n_slate": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Render default blue styling first then apply explicit red class.",
+            "caption": "Override the default blue styling when caller supplies explicit red.",
+            "activeNodeId": "n_red",
+            "activeEdge": [
+              "d_undef",
+              "n_red"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_undef"
+            ],
+            "branchLabel": "color: 'red'",
+            "tone": "data",
             "values": {
-              "Button": "<button class=\"blue\">Save</button>",
-              "Tag": "Override: <button class=\"red\">Delete</button>",
-              "finalTone": "(not used on Button)"
+              "n_in": "Delete",
+              "d_undef": "red",
+              "n_red": "<button class=\"red\">Delete</button>"
             },
-            "tones": { "Button": "ok", "Tag": "ok", "finalTone": "idle" }
+            "tones": {
+              "n_in": "data",
+              "d_undef": "data",
+              "n_blue": "idle",
+              "n_red": "ok",
+              "d_null": "idle",
+              "n_slate": "idle"
+            }
           },
           {
             "at": "say8",
-            "caption": "Fall back cleanly on undefined while Tag rescues null to slate.",
+            "caption": "Trigger the default on undefined while Tag rescues null to slate.",
+            "activeNodeId": "n_slate",
+            "activeEdge": [
+              "d_null",
+              "n_slate"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_null"
+            ],
+            "branchLabel": "tone ?? 'slate'",
+            "tone": "ok",
             "values": {
-              "Button": "<button class=\"blue\">Draft</button>",
-              "Tag": "<span class=\"slate\">Remote</span>",
-              "finalTone": "tone: null rescued -> 'slate'"
+              "n_blue": "<button class=\"blue\">Draft</button>",
+              "d_null": "tone: null",
+              "n_slate": "slate"
             },
-            "tones": { "Button": "ok", "Tag": "ok", "finalTone": "ok" }
+            "tones": {
+              "n_in": "ok",
+              "d_undef": "ok",
+              "n_blue": "ok",
+              "n_red": "idle",
+              "d_null": "data",
+              "n_slate": "ok"
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Rescue explicit null inputs with nullish coalescing inside Tag.",
+            "activeNodeId": "n_slate",
+            "activeEdge": [
+              "d_null",
+              "n_slate"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_undef",
+              "n_blue",
+              "d_null",
+              "n_slate"
+            ],
+            "branchLabel": "<span class=\"slate\">Remote</span>",
+            "tone": "ok",
+            "values": {
+              "n_blue": "<button class=\"blue\">Draft</button>",
+              "d_null": "slate",
+              "n_slate": "<span class=\"slate\">Remote</span>"
+            },
+            "tones": {
+              "n_in": "ok",
+              "d_undef": "ok",
+              "n_blue": "ok",
+              "n_red": "ok",
+              "d_null": "ok",
+              "n_slate": "ok"
+            }
           }
         ]
       }
@@ -389,146 +819,211 @@
       "partTitle": "Dynamic Expressions in Props and the Badge Component",
       "codeHash": "fd9aa7bc12071b1310594f9885f875d3a65479328e37fc0335e78aa72cf1084d",
       "spec": {
-        "template": "compare",
-        "title": "Badge Zero State vs Dynamic Job Counts",
-        "leftLabel": "Zero Count (count === 0)",
-        "rightLabel": "Dynamic Count (> 0)",
+        "template": "component-tree",
+        "title": "Dynamic Props Tree: HeaderBar Passing count to Badge",
+        "nodes": [
+          {
+            "id": "HeaderBar",
+            "name": "<HeaderBar />",
+            "props": {
+              "alerts": "['A', 'B']"
+            },
+            "tone": "idle"
+          },
+          {
+            "id": "ZeroBranch",
+            "name": "No new jobs",
+            "tone": "idle"
+          },
+          {
+            "id": "Badge",
+            "name": "<Badge />",
+            "props": {
+              "count": "totalAlerts"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "SpanTag",
+            "name": "<span>",
+            "tone": "ok"
+          }
+        ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Select distinct messages dynamically using one ternary expression.",
-            "left": {
-              "code": "count === 0 ? 'No new jobs' : ...",
-              "result": { "var": "Badge", "line": 1 },
-              "tone": "data",
-              "checks": []
+            "caption": "Pick empty or plural text dynamically inside one ternary expression.",
+            "activeId": "Badge",
+            "reRenderingIds": [
+              "Badge",
+              "ZeroBranch"
+            ],
+            "propsPassed": {
+              "from": "HeaderBar",
+              "to": "Badge",
+              "propName": "count",
+              "value": {
+                "var": "message",
+                "line": 2,
+                "hit": 1
+              }
             },
-            "right": {
-              "code": "count + ' new jobs'",
-              "result": { "var": "message", "line": 2 },
-              "tone": "data",
-              "checks": []
-            }
+            "tone": "data"
           },
           {
             "at": "say6",
-            "caption": "Measure alerts length inside HeaderBar and pass count downward.",
-            "left": {
-              "code": "HeaderBar({ alerts: [] })",
-              "result": { "var": "HeaderBar", "line": 6 },
-              "tone": "idle",
-              "checks": []
+            "caption": "Measure alerts length in HeaderBar and pass totalAlerts into Badge.",
+            "activeId": "HeaderBar",
+            "reRenderingIds": [
+              "HeaderBar",
+              "Badge"
+            ],
+            "propsPassed": {
+              "from": "HeaderBar",
+              "to": "Badge",
+              "propName": "count",
+              "value": {
+                "var": "totalAlerts",
+                "line": 7
+              }
             },
-            "right": {
-              "code": "Badge({ count: totalAlerts })",
-              "result": { "var": "totalAlerts", "line": 7 },
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Show No new jobs on zero while positive counts show plural jobs.",
-            "left": {
-              "code": "Badge({ count: 0 })",
-              "result": { "out": 1 },
-              "tone": "data",
-              "checks": []
+            "caption": "Render positive count values cleanly via the fallback branch.",
+            "activeId": "SpanTag",
+            "reRenderingIds": [
+              "Badge",
+              "SpanTag"
+            ],
+            "propsPassed": {
+              "from": "HeaderBar",
+              "to": "Badge",
+              "propName": "count",
+              "value": {
+                "out": 2
+              }
             },
-            "right": {
-              "code": "Badge({ count: 3 }) & Badge({ count: 12 })",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "data"
           },
           {
             "at": "say9",
-            "caption": "Delegate array length dynamically so header badge stays accurate.",
-            "left": {
-              "code": "0 -> No new jobs (exact match)",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
+            "caption": "Delegate alerts length from HeaderBar to keep Badge output accurate.",
+            "activeId": "Badge",
+            "reRenderingIds": [
+              "HeaderBar",
+              "Badge",
+              "SpanTag"
+            ],
+            "propsPassed": {
+              "from": "HeaderBar",
+              "to": "Badge",
+              "propName": "count",
+              "value": {
+                "out": 4
+              }
             },
-            "right": {
-              "code": "HeaderBar({ alerts: ['A', 'B'] })",
-              "result": { "out": 4 },
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Badge Zero State vs Dynamic Job Counts",
-        "leftLabel": "Zero Count (count === 0)",
-        "rightLabel": "Dynamic Count (> 0)",
+        "template": "component-tree",
+        "title": "Dynamic Props Tree: HeaderBar Passing count to Badge",
+        "nodes": [
+          {
+            "id": "HeaderBar",
+            "name": "<HeaderBar />",
+            "props": {
+              "alerts": "['A', 'B']"
+            },
+            "tone": "idle"
+          },
+          {
+            "id": "ZeroBranch",
+            "name": "No new jobs",
+            "tone": "idle"
+          },
+          {
+            "id": "Badge",
+            "name": "<Badge />",
+            "props": {
+              "count": "totalAlerts"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "SpanTag",
+            "name": "<span>",
+            "tone": "ok"
+          }
+        ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Select distinct messages dynamically using one ternary expression.",
-            "left": {
-              "code": "count === 0 ? 'No new jobs' : ...",
-              "result": "Takes left ternary branch cleanly",
-              "tone": "data",
-              "checks": []
+            "caption": "Pick empty or plural text dynamically inside one ternary expression.",
+            "activeId": "Badge",
+            "reRenderingIds": [
+              "Badge",
+              "ZeroBranch"
+            ],
+            "propsPassed": {
+              "from": "HeaderBar",
+              "to": "Badge",
+              "propName": "count",
+              "value": "No new jobs"
             },
-            "right": {
-              "code": "count + ' new jobs'",
-              "result": "Formats live count inside <span>",
-              "tone": "data",
-              "checks": []
-            }
+            "tone": "data"
           },
           {
             "at": "say6",
-            "caption": "Measure alerts length inside HeaderBar and pass count downward.",
-            "left": {
-              "code": "HeaderBar({ alerts: [] })",
-              "result": "alerts.length === 0 passes 0 down",
-              "tone": "idle",
-              "checks": []
+            "caption": "Measure alerts length in HeaderBar and pass totalAlerts into Badge.",
+            "activeId": "HeaderBar",
+            "reRenderingIds": [
+              "HeaderBar",
+              "Badge"
+            ],
+            "propsPassed": {
+              "from": "HeaderBar",
+              "to": "Badge",
+              "propName": "count",
+              "value": "2"
             },
-            "right": {
-              "code": "Badge({ count: totalAlerts })",
-              "result": "Computes totalAlerts = 2 dynamically",
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Show No new jobs on zero while positive counts show plural jobs.",
-            "left": {
-              "code": "Badge({ count: 0 })",
-              "result": "<span>No new jobs</span>",
-              "tone": "data",
-              "checks": []
+            "caption": "Render positive count values cleanly via the fallback branch.",
+            "activeId": "SpanTag",
+            "reRenderingIds": [
+              "Badge",
+              "SpanTag"
+            ],
+            "propsPassed": {
+              "from": "HeaderBar",
+              "to": "Badge",
+              "propName": "count",
+              "value": "<span>3 new jobs</span>"
             },
-            "right": {
-              "code": "Badge({ count: 3 }) & Badge({ count: 12 })",
-              "result": "<span>3 new jobs</span> / <span>12 new jobs</span>",
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "data"
           },
           {
             "at": "say9",
-            "caption": "Delegate array length dynamically so header badge stays accurate.",
-            "left": {
-              "code": "0 -> No new jobs (exact match)",
-              "result": "<span>No new jobs</span>",
-              "tone": "ok",
-              "checks": []
+            "caption": "Delegate alerts length from HeaderBar to keep Badge output accurate.",
+            "activeId": "Badge",
+            "reRenderingIds": [
+              "HeaderBar",
+              "Badge",
+              "SpanTag"
+            ],
+            "propsPassed": {
+              "from": "HeaderBar",
+              "to": "Badge",
+              "propName": "count",
+              "value": "<span>2 new jobs</span>"
             },
-            "right": {
-              "code": "HeaderBar({ alerts: ['A', 'B'] })",
-              "result": "<span>2 new jobs</span>",
-              "tone": "ok",
-              "checks": []
-            }
+            "tone": "ok"
           }
         ]
       }
@@ -538,104 +1033,379 @@
       "partTitle": "Composing Flexible Containers with props.children",
       "codeHash": "1c08b8ee0e4a3f56b0b9bce336f9f46f30723ba56e93183049f9e4965f5a1aff",
       "spec": {
-        "template": "boxes",
-        "title": "Flexible Wrapper Slots via props.children",
-        "boxes": [
-          { "id": "Panel", "label": "Panel", "tappable": true },
-          { "id": "topCard", "label": "topCard", "tappable": true },
-          { "id": "noteCard", "label": "noteCard", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Flexible Container Family Tree: Panel Framing children",
+        "sceneType": "family-tree",
+        "nodes": [
+          {
+            "id": "n_panel",
+            "label": "Panel",
+            "role": "Frame",
+            "tappable": true
+          },
+          {
+            "id": "n_body",
+            "label": "body",
+            "parentId": "n_panel",
+            "role": "children",
+            "tappable": true
+          },
+          {
+            "id": "n_top",
+            "label": "topCard",
+            "parentId": "n_panel",
+            "role": "Array Slot",
+            "tappable": true
+          },
+          {
+            "id": "n_note",
+            "label": "noteCard",
+            "parentId": "n_panel",
+            "role": "String Slot",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Collect nested JSX tags automatically inside props children slot.",
-            "values": {
-              "Panel": { "var": "Panel", "line": 1 },
-              "topCard": { "text": "" },
-              "noteCard": { "text": "" }
+            "caption": "Gather nested tags automatically inside the Panel children slot.",
+            "activeId": "n_panel",
+            "activeIds": [
+              "n_panel",
+              "n_body"
+            ],
+            "activePath": [
+              "n_panel",
+              "n_body"
+            ],
+            "callout": {
+              "text": "props.children"
             },
-            "tones": { "Panel": "data", "topCard": "idle", "noteCard": "idle" }
+            "calloutTargetId": "n_panel",
+            "statusBadge": {
+              "text": "children"
+            },
+            "tone": "data",
+            "values": {
+              "n_panel": {
+                "text": "Panel"
+              },
+              "n_body": {
+                "var": "body",
+                "line": 2,
+                "hit": 1
+              },
+              "n_top": {
+                "text": "Interviews"
+              },
+              "n_note": {
+                "text": "Tip"
+              }
+            },
+            "tones": {
+              "n_panel": "data",
+              "n_body": "data",
+              "n_top": "idle",
+              "n_note": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Format both array children lists and single string notes inside.",
-            "values": {
-              "Panel": { "var": "body", "line": 2 },
-              "topCard": { "var": "topCard", "line": 6 },
-              "noteCard": { "var": "noteCard", "line": 10 }
+            "caption": "Join array children cleanly or display a single child string directly.",
+            "activeId": "n_body",
+            "activeIds": [
+              "n_panel",
+              "n_body",
+              "n_top"
+            ],
+            "activePath": [
+              "n_panel",
+              "n_top"
+            ],
+            "callout": {
+              "var": "body",
+              "line": 2,
+              "hit": 1
             },
-            "tones": { "Panel": "data", "topCard": "data", "noteCard": "data" }
+            "calloutTargetId": "n_top",
+            "statusBadge": {
+              "text": "Array.isArray(children)"
+            },
+            "tone": "ok",
+            "values": {
+              "n_panel": {
+                "text": "heading"
+              },
+              "n_body": {
+                "var": "body",
+                "line": 2,
+                "hit": 1
+              },
+              "n_top": {
+                "var": "topCard",
+                "line": 6
+              },
+              "n_note": {
+                "var": "body",
+                "line": 2,
+                "hit": 2
+              }
+            },
+            "tones": {
+              "n_panel": "ok",
+              "n_body": "ok",
+              "n_top": "ok",
+              "n_note": "data"
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Frame both topCard array items and noteCard tip text in one Panel.",
+            "activeId": "n_note",
+            "activeIds": [
+              "n_panel",
+              "n_top",
+              "n_note"
+            ],
+            "activePath": [
+              "n_panel",
+              "n_note"
+            ],
+            "callout": {
+              "var": "body",
+              "line": 2,
+              "hit": 2
+            },
+            "calloutTargetId": "n_note",
+            "statusBadge": {
+              "text": "Interviews"
+            },
+            "tone": "ok",
+            "values": {
+              "n_panel": {
+                "text": "Panel"
+              },
+              "n_body": {
+                "var": "body",
+                "line": 2,
+                "hit": 2
+              },
+              "n_top": {
+                "var": "topCard",
+                "line": 6
+              },
+              "n_note": {
+                "var": "noteCard",
+                "line": 10
+              }
+            },
+            "tones": {
+              "n_panel": "ok",
+              "n_body": "ok",
+              "n_top": "ok",
+              "n_note": "ok"
+            }
           },
           {
             "at": "say7",
-            "caption": "Frame distinct job cards and tip text using one shared Panel.",
-            "values": {
-              "Panel": { "text": "heading" },
-              "topCard": { "out": 1 },
-              "noteCard": { "out": 2 }
+            "caption": "Confirm one shared Panel layout frames completely different inner cards.",
+            "activeId": "n_panel",
+            "activeIds": [
+              "n_panel",
+              "n_body",
+              "n_top",
+              "n_note"
+            ],
+            "activePath": [
+              "n_panel",
+              "n_top"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "Panel": "ok", "topCard": "ok", "noteCard": "ok" }
-          },
-          {
-            "at": "say13",
-            "caption": "Group job details badges and buttons cleanly inside JobCard slots.",
-            "values": {
-              "Panel": { "text": "ReactNode" },
-              "topCard": { "out": 1 },
-              "noteCard": { "out": 2 }
+            "calloutTargetId": "n_panel",
+            "statusBadge": {
+              "out": 2
             },
-            "tones": { "Panel": "ok", "topCard": "ok", "noteCard": "ok" }
+            "tone": "ok",
+            "values": {
+              "n_panel": {
+                "text": "React.ReactNode"
+              },
+              "n_body": {
+                "var": "body",
+                "line": 2,
+                "hit": 1
+              },
+              "n_top": {
+                "out": 1
+              },
+              "n_note": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_panel": "ok",
+              "n_body": "ok",
+              "n_top": "ok",
+              "n_note": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Flexible Wrapper Slots via props.children",
-        "boxes": [
-          { "id": "Panel", "label": "Panel", "tappable": true },
-          { "id": "topCard", "label": "topCard", "tappable": true },
-          { "id": "noteCard", "label": "noteCard", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Flexible Container Family Tree: Panel Framing children",
+        "sceneType": "family-tree",
+        "nodes": [
+          {
+            "id": "n_panel",
+            "label": "Panel",
+            "role": "Frame",
+            "tappable": true
+          },
+          {
+            "id": "n_body",
+            "label": "body",
+            "parentId": "n_panel",
+            "role": "children",
+            "tappable": true
+          },
+          {
+            "id": "n_top",
+            "label": "topCard",
+            "parentId": "n_panel",
+            "role": "Array Slot",
+            "tappable": true
+          },
+          {
+            "id": "n_note",
+            "label": "noteCard",
+            "parentId": "n_panel",
+            "role": "String Slot",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Collect nested JSX tags automatically inside props children slot.",
+            "caption": "Gather nested tags automatically inside the Panel children slot.",
+            "activeId": "n_panel",
+            "activeIds": [
+              "n_panel",
+              "n_body"
+            ],
+            "activePath": [
+              "n_panel",
+              "n_body"
+            ],
+            "callout": "props.children",
+            "calloutTargetId": "n_panel",
+            "statusBadge": "children",
+            "tone": "data",
             "values": {
-              "Panel": "Frames { heading, children } without hardcoding",
-              "topCard": "<Panel heading=\"Interviews\">...</Panel>",
-              "noteCard": "<Panel heading=\"Tip\">...</Panel>"
+              "n_panel": "Panel",
+              "n_body": "Stripe - Friday | Apply button",
+              "n_top": "Interviews",
+              "n_note": "Tip"
             },
-            "tones": { "Panel": "data", "topCard": "idle", "noteCard": "idle" }
+            "tones": {
+              "n_panel": "data",
+              "n_body": "data",
+              "n_top": "idle",
+              "n_note": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Format both array children lists and single string notes inside.",
+            "caption": "Join array children cleanly or display a single child string directly.",
+            "activeId": "n_body",
+            "activeIds": [
+              "n_panel",
+              "n_body",
+              "n_top"
+            ],
+            "activePath": [
+              "n_panel",
+              "n_top"
+            ],
+            "callout": "Stripe - Friday | Apply button",
+            "calloutTargetId": "n_top",
+            "statusBadge": "Array.isArray(children)",
+            "tone": "ok",
             "values": {
-              "Panel": "Checks Array.isArray(children) cleanly",
-              "topCard": "Array children joined with ' | '",
-              "noteCard": "Single string child placed directly in <div>"
+              "n_panel": "heading",
+              "n_body": "Stripe - Friday | Apply button",
+              "n_top": "<section><h2>Interviews</h2><div>Stripe - Friday…",
+              "n_note": "Send a thank-you note after every call"
             },
-            "tones": { "Panel": "data", "topCard": "data", "noteCard": "data" }
+            "tones": {
+              "n_panel": "ok",
+              "n_body": "ok",
+              "n_top": "ok",
+              "n_note": "data"
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Frame both topCard array items and noteCard tip text in one Panel.",
+            "activeId": "n_note",
+            "activeIds": [
+              "n_panel",
+              "n_top",
+              "n_note"
+            ],
+            "activePath": [
+              "n_panel",
+              "n_note"
+            ],
+            "callout": "Send a thank-you note after every call",
+            "calloutTargetId": "n_note",
+            "statusBadge": "Interviews",
+            "tone": "ok",
+            "values": {
+              "n_panel": "Panel",
+              "n_body": "Send a thank-you note after every call",
+              "n_top": "<section><h2>Interviews</h2><div>Stripe - Friday…",
+              "n_note": "<section><h2>Tip</h2><div>Send a thank-you note …"
+            },
+            "tones": {
+              "n_panel": "ok",
+              "n_body": "ok",
+              "n_top": "ok",
+              "n_note": "ok"
+            }
           },
           {
             "at": "say7",
-            "caption": "Frame distinct job cards and tip text using one shared Panel.",
+            "caption": "Confirm one shared Panel layout frames completely different inner cards.",
+            "activeId": "n_panel",
+            "activeIds": [
+              "n_panel",
+              "n_body",
+              "n_top",
+              "n_note"
+            ],
+            "activePath": [
+              "n_panel",
+              "n_top"
+            ],
+            "callout": "<section><h2>Interviews</h2><div>Stripe - Friday | Apply button</div></section>",
+            "calloutTargetId": "n_panel",
+            "statusBadge": "<section><h2>Tip</h2><div>Send a thank-you note after every call</div></section>",
+            "tone": "ok",
             "values": {
-              "Panel": "Zero changes needed in Panel itself",
-              "topCard": "<section><h2>Interviews</h2><div>Stripe - Friday | Apply button</div></section>",
-              "noteCard": "<section><h2>Tip</h2><div>Send a thank-you note after every call</div></section>"
+              "n_panel": "React.ReactNode",
+              "n_body": "Stripe - Friday | Apply button",
+              "n_top": "<section><h2>Interviews</h2><div>Stripe - Friday | Apply button</div></section>",
+              "n_note": "<section><h2>Tip</h2><div>Send a thank-you note after every call</div></section>"
             },
-            "tones": { "Panel": "ok", "topCard": "ok", "noteCard": "ok" }
-          },
-          {
-            "at": "say13",
-            "caption": "Group job details badges and buttons cleanly inside JobCard slots.",
-            "values": {
-              "Panel": "TypeScript: children: React.ReactNode",
-              "topCard": "Hosts JobItem, Badge & Button together",
-              "noteCard": "Keeps spacing uniform across all tracker cards"
-            },
-            "tones": { "Panel": "ok", "topCard": "ok", "noteCard": "ok" }
+            "tones": {
+              "n_panel": "ok",
+              "n_body": "ok",
+              "n_top": "ok",
+              "n_note": "ok"
+            }
           }
         ]
       }

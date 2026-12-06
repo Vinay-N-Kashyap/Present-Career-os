@@ -1,155 +1,246 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 32,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T12:25:00.000Z",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Urgent vs Transition Updates: Why Controlled Inputs Must Never Wait",
       "codeHash": "558bb40eab8b6a0ca25ac4561ed1c242c273d137694554b3ea5db77b8b718906",
       "spec": {
-        "template": "compare",
+        "template": "architecture-map",
         "title": "Coupled Blocking State vs Split Urgent + Transition State",
-        "leftLabel": "Coupled State (Laggy)",
-        "rightLabel": "Split useTransition (Smooth)",
+        "groups": [
+          {
+            "id": "main",
+            "label": "Urgent vs Transition Lanes",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "left",
+            "label": "Coupled State (Laggy)",
+            "groupId": "main",
+            "subtitle": "Blocking sync render",
+            "tone": "error",
+            "tappable": false
+          },
+          {
+            "id": "right",
+            "label": "Split useTransition (Smooth)",
+            "groupId": "main",
+            "subtitle": "Concurrent transition",
+            "tone": "ok",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "left",
+            "to": "right",
+            "label": "upgrade"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
             "caption": "Controlled text boxes need urgent updates so every keystroke echoes fast.",
-            "left": {
-              "code": "One state updates input + 10,000 rows together",
-              "result": { "var": "coupled", "line": 14 },
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "left",
+            "activeGroupId": "main",
+            "values": {
+              "left": {
+                "var": "coupled",
+                "line": 14
+              },
+              "right": {
+                "var": "split",
+                "line": 15
+              }
             },
-            "right": {
-              "code": "setInputValue(next) runs urgently right away",
-              "result": { "var": "split", "line": 15 },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say4",
             "caption": "Coupling typing to heavy list filtering makes every keystroke stutter.",
-            "left": {
-              "code": "simulateCoupledInput(2, 46) -> 48ms block!",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": {
+                "out": 1
+              },
+              "right": {
+                "out": 2
+              }
             },
-            "right": {
-              "code": "Separate inputValue from transition filterQuery",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say9",
             "caption": "Mark heavy filtering with startTransition so urgent typing never waits.",
-            "left": {
-              "code": "Input waits behind slow 46ms list work",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": {
+                "out": 1
+              },
+              "right": {
+                "out": 2
+              }
             },
-            "right": {
-              "code": "startTransition(() => setFilterQuery(next))",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say11",
             "caption": "Compare coupled blocking lag against split urgent and background work.",
-            "left": {
-              "code": "coupled -> sluggish=true (48ms lag)",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": {
+                "out": 1
+              },
+              "right": {
+                "out": 2
+              }
             },
-            "right": {
-              "code": "split -> sluggish=false (2ms instant echo)",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
+        "template": "architecture-map",
         "title": "Coupled Blocking State vs Split Urgent + Transition State",
-        "leftLabel": "Coupled State (Laggy)",
-        "rightLabel": "Split useTransition (Smooth)",
+        "groups": [
+          {
+            "id": "main",
+            "label": "Urgent vs Transition Lanes",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "left",
+            "label": "Coupled State (Laggy)",
+            "groupId": "main",
+            "subtitle": "Blocking sync render",
+            "tone": "error",
+            "tappable": false
+          },
+          {
+            "id": "right",
+            "label": "Split useTransition (Smooth)",
+            "groupId": "main",
+            "subtitle": "Concurrent transition",
+            "tone": "ok",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "left",
+            "to": "right",
+            "label": "upgrade"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
             "caption": "Controlled text boxes need urgent updates so every keystroke echoes fast.",
-            "left": {
-              "code": "One state updates input + 10,000 rows together",
-              "result": "Input freezes for 48ms on every single key!",
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "left",
+            "activeGroupId": "main",
+            "values": {
+              "left": "{\"inputLagMs\":48,\"feltSluggish\":true}",
+              "right": "{\"inputLagMs\":2,\"backgroundWorkMs\":46,\"feltSl…"
             },
-            "right": {
-              "code": "setInputValue(next) runs urgently right away",
-              "result": "Keystroke paints cleanly in 2ms!",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say4",
             "caption": "Coupling typing to heavy list filtering makes every keystroke stutter.",
-            "left": {
-              "code": "simulateCoupledInput(2, 46) -> 48ms block!",
-              "result": "coupled -> inputLag=48ms, sluggish=true",
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": "coupled -> inputLag=48ms, sluggish=true",
+              "right": "split -> inputLag=2ms, background=46ms, sluggish=false"
             },
-            "right": {
-              "code": "Separate inputValue from transition filterQuery",
-              "result": "split -> inputLag=2ms, background=46ms, sluggish=false",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say9",
             "caption": "Mark heavy filtering with startTransition so urgent typing never waits.",
-            "left": {
-              "code": "Input waits behind slow 46ms list work",
-              "result": "coupled -> inputLag=48ms, sluggish=true",
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": "coupled -> inputLag=48ms, sluggish=true",
+              "right": "split -> inputLag=2ms, background=46ms, sluggish=false"
             },
-            "right": {
-              "code": "startTransition(() => setFilterQuery(next))",
-              "result": "split -> inputLag=2ms, background=46ms, sluggish=false",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say11",
             "caption": "Compare coupled blocking lag against split urgent and background work.",
-            "left": {
-              "code": "coupled -> sluggish=true (48ms lag)",
-              "result": "coupled -> inputLag=48ms, sluggish=true",
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": "coupled -> inputLag=48ms, sluggish=true",
+              "right": "split -> inputLag=2ms, background=46ms, sluggish=false"
             },
-            "right": {
-              "code": "split -> sluggish=false (2ms instant echo)",
-              "result": "split -> inputLag=2ms, background=46ms, sluggish=false",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -157,112 +248,387 @@
       "partTitle": "How startTransition Schedules Updates & Building scheduleUpdate()",
       "codeHash": "3763e3b9598290c9f0f2e0a92c8824d8f2369dce0294278a84bbdb670b8f0872",
       "spec": {
-        "template": "flow",
-        "title": "Transition Scheduler Flow: scheduleUpdate -> Urgent vs Transition",
+        "template": "decision-flow",
+        "title": "scheduleUpdate Decision: Urgent (<=2) Immediate vs Transition (3..5) Deferred",
         "nodes": [
-          { "id": "scheduleUpdate", "label": "scheduleUpdate", "tappable": true },
-          { "id": "u1", "label": "u1", "tappable": true },
-          { "id": "u2", "label": "u2", "tappable": true }
+          {
+            "id": "start",
+            "label": "scheduleUpdate",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "dec_urgent",
+            "label": "isUrgent",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "urgent_path",
+            "label": "Urgent Commit",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "trans_path",
+            "label": "Deferred Lane",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "done",
+            "label": "payload",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "dec_urgent"
+          },
+          {
+            "from": "dec_urgent",
+            "to": "urgent_path",
+            "label": "Yes (<=2)"
+          },
+          {
+            "from": "dec_urgent",
+            "to": "trans_path",
+            "label": "Lane 3..5"
+          },
+          {
+            "from": "urgent_path",
+            "to": "done",
+            "label": "high"
+          },
+          {
+            "from": "trans_path",
+            "to": "done",
+            "label": "low"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Tag synchronous state setters inside startTransition with low priority.",
-            "values": {
-              "scheduleUpdate": { "text": "isUrgent" },
-              "u1": { "var": "u1", "line": 9 },
-              "u2": { "var": "u2", "line": 10 }
+            "caption": "Flip scheduler priority from urgent to transition inside startTransition.",
+            "activeNodeId": "dec_urgent",
+            "activeEdge": [
+              "start",
+              "dec_urgent"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_urgent"
+            ],
+            "branchLabel": {
+              "text": "isUrgent"
             },
-            "tones": { "scheduleUpdate": "data", "u1": "ok", "u2": "data" },
-            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
-          },
-          {
-            "at": "say4",
-            "caption": "Call setState synchronously inside startTransition rather than setTimeout.",
+            "tone": "data",
             "values": {
-              "scheduleUpdate": { "text": "high" },
-              "u1": { "out": 1 },
-              "u2": { "text": "low" }
+              "start": {
+                "text": "scheduleUpdate"
+              },
+              "dec_urgent": {
+                "text": "priority"
+              }
             },
-            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "data" },
-            "arrows": [["scheduleUpdate", "u1"]]
+            "tones": {
+              "start": "data",
+              "dec_urgent": "data",
+              "urgent_path": "idle",
+              "trans_path": "idle",
+              "done": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Return priority, preserved payload, and isPending from scheduleUpdate.",
-            "values": {
-              "scheduleUpdate": { "text": "payload" },
-              "u1": { "out": 1 },
-              "u2": { "out": 2 }
+            "caption": "Build scheduleUpdate to tag priority, payload, and isPending cleanly.",
+            "activeNodeId": "urgent_path",
+            "activeEdge": [
+              "dec_urgent",
+              "urgent_path"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_urgent",
+              "urgent_path"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "ok" },
-            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
+            "tone": "ok",
+            "values": {
+              "dec_urgent": {
+                "text": "true"
+              },
+              "urgent_path": {
+                "var": "u1",
+                "line": 9
+              },
+              "done": {
+                "text": "React"
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "dec_urgent": "ok",
+              "urgent_path": "ok",
+              "trans_path": "idle",
+              "done": "ok"
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Tag deferred transition arrays with low priority and isPending true.",
+            "activeNodeId": "trans_path",
+            "activeEdge": [
+              "dec_urgent",
+              "trans_path"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_urgent",
+              "trans_path"
+            ],
+            "branchLabel": {
+              "out": 2
+            },
+            "tone": "data",
+            "values": {
+              "dec_urgent": {
+                "text": "false"
+              },
+              "trans_path": {
+                "var": "u2",
+                "line": 10
+              },
+              "done": {
+                "text": "isPending: true"
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "dec_urgent": "data",
+              "urgent_path": "idle",
+              "trans_path": "data",
+              "done": "data"
+            }
           },
           {
             "at": "say14",
-            "caption": "Verify urgent strings, transition arrays, and objects keep exact payloads.",
-            "values": {
-              "scheduleUpdate": { "out": 3 },
-              "u1": { "out": 1 },
-              "u2": { "out": 2 }
+            "caption": "Preserve urgent strings, transition arrays, and objects without loss.",
+            "activeNodeId": "done",
+            "activeEdge": [
+              "urgent_path",
+              "done"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_urgent",
+              "urgent_path",
+              "trans_path",
+              "done"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "ok" },
-            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
+            "tone": "ok",
+            "values": {
+              "urgent_path": {
+                "out": 1
+              },
+              "trans_path": {
+                "out": 2
+              },
+              "done": {
+                "var": "u3",
+                "line": 11
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "dec_urgent": "ok",
+              "urgent_path": "ok",
+              "trans_path": "data",
+              "done": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Transition Scheduler Flow: scheduleUpdate -> Urgent vs Transition",
+        "template": "decision-flow",
+        "title": "scheduleUpdate Decision: Urgent (<=2) Immediate vs Transition (3..5) Deferred",
         "nodes": [
-          { "id": "scheduleUpdate", "label": "scheduleUpdate", "tappable": true },
-          { "id": "u1", "label": "u1", "tappable": true },
-          { "id": "u2", "label": "u2", "tappable": true }
+          {
+            "id": "start",
+            "label": "scheduleUpdate",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "dec_urgent",
+            "label": "isUrgent",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "urgent_path",
+            "label": "Urgent Commit",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "trans_path",
+            "label": "Deferred Lane",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "done",
+            "label": "payload",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "dec_urgent"
+          },
+          {
+            "from": "dec_urgent",
+            "to": "urgent_path",
+            "label": "Yes (<=2)"
+          },
+          {
+            "from": "dec_urgent",
+            "to": "trans_path",
+            "label": "Lane 3..5"
+          },
+          {
+            "from": "urgent_path",
+            "to": "done",
+            "label": "high"
+          },
+          {
+            "from": "trans_path",
+            "to": "done",
+            "label": "low"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Tag synchronous state setters inside startTransition with low priority.",
+            "caption": "Flip scheduler priority from urgent to transition inside startTransition.",
+            "activeNodeId": "dec_urgent",
+            "activeEdge": [
+              "start",
+              "dec_urgent"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_urgent"
+            ],
+            "branchLabel": "Inspect isUrgent flag",
+            "tone": "data",
             "values": {
-              "scheduleUpdate": "Inspects isUrgent flag + preserves payload",
-              "u1": "Urgent: { priority: 'high', isPending: false }",
-              "u2": "Transition: { priority: 'low', isPending: true }"
+              "start": "scheduleUpdate",
+              "dec_urgent": "priority"
             },
-            "tones": { "scheduleUpdate": "data", "u1": "ok", "u2": "data" },
-            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
-          },
-          {
-            "at": "say4",
-            "caption": "Call setState synchronously inside startTransition rather than setTimeout.",
-            "values": {
-              "scheduleUpdate": "Transition scope ends as soon as callback returns",
-              "u1": "urgent text -> priority=high, pending=false, payload=React",
-              "u2": "Synchronous setter gets priority: 'low' cleanly"
-            },
-            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "data" },
-            "arrows": [["scheduleUpdate", "u1"]]
+            "tones": {
+              "start": "data",
+              "dec_urgent": "data",
+              "urgent_path": "idle",
+              "trans_path": "idle",
+              "done": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Return priority, preserved payload, and isPending from scheduleUpdate.",
+            "caption": "Build scheduleUpdate to tag priority, payload, and isPending cleanly.",
+            "activeNodeId": "urgent_path",
+            "activeEdge": [
+              "dec_urgent",
+              "urgent_path"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_urgent",
+              "urgent_path"
+            ],
+            "branchLabel": "urgent text -> priority=high, pending=false, payload=React",
+            "tone": "ok",
             "values": {
-              "scheduleUpdate": "Preserves string, array, and object payloads intact",
-              "u1": "urgent text -> priority=high, pending=false, payload=React",
-              "u2": "transition list -> priority=low, pending=true, len=3"
+              "dec_urgent": "true",
+              "urgent_path": "high / false",
+              "done": "React"
             },
-            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "ok" },
-            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
+            "tones": {
+              "start": "ok",
+              "dec_urgent": "ok",
+              "urgent_path": "ok",
+              "trans_path": "idle",
+              "done": "ok"
+            }
+          },
+          {
+            "at": "say12",
+            "caption": "Tag deferred transition arrays with low priority and isPending true.",
+            "activeNodeId": "trans_path",
+            "activeEdge": [
+              "dec_urgent",
+              "trans_path"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_urgent",
+              "trans_path"
+            ],
+            "branchLabel": "transition list -> priority=low, pending=true, len=3",
+            "tone": "data",
+            "values": {
+              "dec_urgent": "false",
+              "trans_path": "low / true",
+              "done": "isPending: true"
+            },
+            "tones": {
+              "start": "ok",
+              "dec_urgent": "data",
+              "urgent_path": "idle",
+              "trans_path": "data",
+              "done": "data"
+            }
           },
           {
             "at": "say14",
-            "caption": "Verify urgent strings, transition arrays, and objects keep exact payloads.",
+            "caption": "Preserve urgent strings, transition arrays, and objects without loss.",
+            "activeNodeId": "done",
+            "activeEdge": [
+              "urgent_path",
+              "done"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_urgent",
+              "urgent_path",
+              "trans_path",
+              "done"
+            ],
+            "branchLabel": "urgent obj -> priority=high, pending=false, query=Design",
+            "tone": "ok",
             "values": {
-              "scheduleUpdate": "urgent obj -> priority=high, pending=false, query=Design",
-              "u1": "urgent text -> priority=high, pending=false, payload=React",
-              "u2": "transition list -> priority=low, pending=true, len=3"
+              "urgent_path": "priority=high",
+              "trans_path": "priority=low",
+              "done": "query=Design"
             },
-            "tones": { "scheduleUpdate": "ok", "u1": "ok", "u2": "ok" },
-            "arrows": [["scheduleUpdate", "u1"], ["u1", "u2"]]
+            "tones": {
+              "start": "ok",
+              "dec_urgent": "ok",
+              "urgent_path": "ok",
+              "trans_path": "data",
+              "done": "ok"
+            }
           }
         ]
       }
@@ -272,106 +638,195 @@
       "partTitle": "Calm Loading Feedback with isPending & Building formatPendingBadge()",
       "codeHash": "2dbe7d8e385f795ab0dc4029e431a4eabbe8d649afc0e09502fcec181d3dede8",
       "spec": {
-        "template": "boxes",
+        "template": "states",
         "title": "isPending Lifecycle & Dynamic formatPendingBadge(isPending, query)",
-        "boxes": [
-          { "id": "isPending", "label": "isPending", "tappable": true },
-          { "id": "query", "label": "query", "tappable": true },
-          { "id": "formatPendingBadge", "label": "formatPendingBadge", "tappable": true }
+        "states": [
+          {
+            "id": "idle",
+            "label": "Idle (Synced)",
+            "summary": "isPending is false; table renders at full opacity: 1"
+          },
+          {
+            "id": "pending",
+            "label": "Pending",
+            "summary": "isPending is true; rows dim gently to opacity: 0.65"
+          },
+          {
+            "id": "committed",
+            "label": "Committed",
+            "summary": "New draft commits and status flips back to Synced"
+          }
         ],
         "steps": [
           {
             "at": "say5",
             "caption": "Show full crisp opacity and a Synced pill whenever isPending is false.",
-            "values": {
-              "isPending": { "text": "false" },
-              "query": { "text": "React" },
-              "formatPendingBadge": { "out": 3 }
+            "currentState": "idle",
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": {
+                "out": 3
+              }
             },
-            "tones": { "isPending": "idle", "query": "data", "formatPendingBadge": "ok" }
+            "tone": "ok",
+            "summary": "Before transition starts, isPending is false and badge reads Synced.",
+            "summaries": {
+              "idle": "Full opacity: 1 with Synced badge",
+              "pending": "Waiting for startTransition trigger",
+              "committed": "Ready for next update cycle"
+            }
           },
           {
             "at": "say6",
             "caption": "Keep existing rows gently dimmed while isPending signals active updates.",
-            "values": {
-              "isPending": { "text": "true" },
-              "query": { "text": "React" },
-              "formatPendingBadge": { "out": 1 }
+            "currentState": "pending",
+            "transition": {
+              "from": "idle",
+              "to": "pending",
+              "label": {
+                "out": 1
+              }
             },
-            "tones": { "isPending": "data", "query": "data", "formatPendingBadge": "data" }
+            "tone": "data",
+            "summary": "isPending flips true so rows dim softly without wiping the screen.",
+            "summaries": {
+              "idle": "Transition kicked off via startTransition",
+              "pending": "opacity: 0.65 | Updating (React)...",
+              "committed": "Draft rendering off-screen in Fiber"
+            }
           },
           {
             "at": "say7",
             "caption": "Flip isPending back to false and Synced once React commits the draft.",
-            "values": {
-              "isPending": { "text": "false" },
-              "query": { "text": "Design" },
-              "formatPendingBadge": { "out": 4 }
+            "currentState": "committed",
+            "transition": {
+              "from": "pending",
+              "to": "committed",
+              "label": {
+                "out": 4
+              }
             },
-            "tones": { "isPending": "ok", "query": "ok", "formatPendingBadge": "ok" }
+            "tone": "ok",
+            "summary": "Commit completes, isPending resets to false, and badge shows Synced.",
+            "summaries": {
+              "idle": "Ready for future user input",
+              "pending": "Off-screen transition completed",
+              "committed": "synced Design -> Synced (opacity: 1)"
+            }
           },
           {
-            "at": "say10",
-            "caption": "Interpolate the live query string dynamically inside formatPendingBadge.",
-            "values": {
-              "isPending": { "out": 1 },
-              "query": { "out": 2 },
-              "formatPendingBadge": { "out": 3 }
+            "at": "say13",
+            "caption": "Interpolate the active query dynamically inside formatPendingBadge.",
+            "currentState": "pending",
+            "transition": {
+              "from": "committed",
+              "to": "pending",
+              "label": {
+                "out": 2
+              }
             },
-            "tones": { "isPending": "data", "query": "data", "formatPendingBadge": "ok" }
+            "tone": "data",
+            "summary": "formatPendingBadge inserts Engineer dynamically whenever isPending is true.",
+            "summaries": {
+              "idle": "Synced state ignores query parameter",
+              "pending": "Updating (Engineer)... interpolated live",
+              "committed": "Previous Design commit stayed flicker-free"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "states",
         "title": "isPending Lifecycle & Dynamic formatPendingBadge(isPending, query)",
-        "boxes": [
-          { "id": "isPending", "label": "isPending", "tappable": true },
-          { "id": "query", "label": "query", "tappable": true },
-          { "id": "formatPendingBadge", "label": "formatPendingBadge", "tappable": true }
+        "states": [
+          {
+            "id": "idle",
+            "label": "Idle (Synced)",
+            "summary": "isPending is false; table renders at full opacity: 1"
+          },
+          {
+            "id": "pending",
+            "label": "Pending",
+            "summary": "isPending is true; rows dim gently to opacity: 0.65"
+          },
+          {
+            "id": "committed",
+            "label": "Committed",
+            "summary": "New draft commits and status flips back to Synced"
+          }
         ],
         "steps": [
           {
             "at": "say5",
             "caption": "Show full crisp opacity and a Synced pill whenever isPending is false.",
-            "values": {
-              "isPending": "false (idle, opacity: 1)",
-              "query": "'React'",
-              "formatPendingBadge": "synced React -> Synced"
+            "currentState": "idle",
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": "synced React -> Synced"
             },
-            "tones": { "isPending": "idle", "query": "data", "formatPendingBadge": "ok" }
+            "tone": "ok",
+            "summary": "Before transition starts, isPending is false and badge reads Synced.",
+            "summaries": {
+              "idle": "Full opacity: 1 with Synced badge",
+              "pending": "Waiting for startTransition trigger",
+              "committed": "Ready for next update cycle"
+            }
           },
           {
             "at": "say6",
             "caption": "Keep existing rows gently dimmed while isPending signals active updates.",
-            "values": {
-              "isPending": "true (dimmed opacity: 0.65, aria-busy=true)",
-              "query": "'React' interpolated dynamically",
-              "formatPendingBadge": "pending React -> Updating (React)..."
+            "currentState": "pending",
+            "transition": {
+              "from": "idle",
+              "to": "pending",
+              "label": "pending React -> Updating (React)..."
             },
-            "tones": { "isPending": "data", "query": "data", "formatPendingBadge": "data" }
+            "tone": "data",
+            "summary": "isPending flips true so rows dim softly without wiping the screen.",
+            "summaries": {
+              "idle": "Transition kicked off via startTransition",
+              "pending": "opacity: 0.65 | Updating (React)...",
+              "committed": "Draft rendering off-screen in Fiber"
+            }
           },
           {
             "at": "say7",
             "caption": "Flip isPending back to false and Synced once React commits the draft.",
-            "values": {
-              "isPending": "false (commit complete!)",
-              "query": "'Design'",
-              "formatPendingBadge": "synced Design -> Synced"
+            "currentState": "committed",
+            "transition": {
+              "from": "pending",
+              "to": "committed",
+              "label": "synced Design -> Synced"
             },
-            "tones": { "isPending": "ok", "query": "ok", "formatPendingBadge": "ok" }
+            "tone": "ok",
+            "summary": "Commit completes, isPending resets to false, and badge shows Synced.",
+            "summaries": {
+              "idle": "Ready for future user input",
+              "pending": "Off-screen transition completed",
+              "committed": "synced Design -> Synced (opacity: 1)"
+            }
           },
           {
-            "at": "say10",
-            "caption": "Interpolate the live query string dynamically inside formatPendingBadge.",
-            "values": {
-              "isPending": "pending React -> Updating (React)...",
-              "query": "pending Engineer -> Updating (Engineer)...",
-              "formatPendingBadge": "synced React -> Synced"
+            "at": "say13",
+            "caption": "Interpolate the active query dynamically inside formatPendingBadge.",
+            "currentState": "pending",
+            "transition": {
+              "from": "committed",
+              "to": "pending",
+              "label": "pending Engineer -> Updating (Engineer)..."
             },
-            "tones": { "isPending": "data", "query": "data", "formatPendingBadge": "ok" }
+            "tone": "data",
+            "summary": "formatPendingBadge inserts Engineer dynamically whenever isPending is true.",
+            "summaries": {
+              "idle": "Synced state ignores query parameter",
+              "pending": "Updating (Engineer)... interpolated live",
+              "committed": "Previous Design commit stayed flicker-free"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -386,64 +841,81 @@
         "steps": [
           {
             "at": "say3",
-            "caption": "Synchronous apps waste DOM commits rendering obsolete intermediate lists.",
+            "caption": "Synchronous apps waste commits rendering obsolete intermediate lists.",
             "left": {
               "code": "Commits 'R', then 'Re', then 'Rea' (3 full renders)",
-              "result": { "text": "R" },
+              "result": {
+                "text": "stale intermediate lists"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Renders drafts off-screen in workInProgress",
-              "result": { "out": 1 },
-              "tone": "ok",
+              "result": {
+                "out": 1
+              },
+              "tone": "data",
               "checks": []
             }
           },
           {
             "at": "say6",
-            "caption": "React pauses the obsolete draft at the next yield check when typing continues.",
+            "caption": "React pauses the obsolete draft at yield checks when typing continues.",
             "left": {
               "code": "Forces 'R' to reach 100% before handling 'e'",
-              "result": { "text": "Re" },
+              "result": {
+                "text": "'R'"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Pauses 'R' at 20% and echoes 'Re' immediately",
-              "result": { "out": 1 },
-              "tone": "ok",
+              "result": {
+                "out": 2
+              },
+              "tone": "data",
               "checks": []
             }
           },
           {
             "at": "say7",
-            "caption": "Abandon unfinished off-screen drafts cleanly so zero stale rows hit the DOM.",
+            "caption": "Abandon unfinished drafts cleanly so zero stale rows hit the screen.",
             "left": {
               "code": "Screen flickers through outdated search results",
-              "result": { "out": 2 },
+              "result": {
+                "text": "'Re'"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Discards both 'R' and 'Re' off-screen cleanly",
-              "result": { "out": 4 },
+              "result": {
+                "var": "result",
+                "line": 17
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say11",
-            "caption": "Trace a rapid burst discarding stale drafts and committing only the final query.",
+            "caption": "Trace a burst discarding stale drafts and committing the final query.",
             "left": {
               "code": "3 full DOM commits wasted for 3 keystrokes",
-              "result": { "out": 2 },
+              "result": {
+                "text": "waste DOM commits"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "simulateTypingBurst(['R', 'Re', 'Rea'])",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "ok",
               "checks": []
             }
@@ -458,23 +930,23 @@
         "steps": [
           {
             "at": "say3",
-            "caption": "Synchronous apps waste DOM commits rendering obsolete intermediate lists.",
+            "caption": "Synchronous apps waste commits rendering obsolete intermediate lists.",
             "left": {
               "code": "Commits 'R', then 'Re', then 'Rea' (3 full renders)",
-              "result": "Wastes CPU committing stale 'R' and 'Re' lists!",
+              "result": "Wastes CPU committing stale 'R' and 'Re' lists",
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Renders drafts off-screen in workInProgress",
               "result": "draft \"R\" paused at 20% -> DISCARDED (superseded)",
-              "tone": "ok",
+              "tone": "data",
               "checks": []
             }
           },
           {
             "at": "say6",
-            "caption": "React pauses the obsolete draft at the next yield check when typing continues.",
+            "caption": "React pauses the obsolete draft at yield checks when typing continues.",
             "left": {
               "code": "Forces 'R' to reach 100% before handling 'e'",
               "result": "Typing 'Re' stalls behind obsolete 'R' rows",
@@ -483,33 +955,33 @@
             },
             "right": {
               "code": "Pauses 'R' at 20% and echoes 'Re' immediately",
-              "result": "draft \"R\" paused at 20% -> DISCARDED (superseded)",
-              "tone": "ok",
+              "result": "draft \"Re\" paused at 20% -> DISCARDED (superseded)",
+              "tone": "data",
               "checks": []
             }
           },
           {
             "at": "say7",
-            "caption": "Abandon unfinished off-screen drafts cleanly so zero stale rows hit the DOM.",
+            "caption": "Abandon unfinished drafts cleanly so zero stale rows hit the screen.",
             "left": {
               "code": "Screen flickers through outdated search results",
-              "result": "draft \"Re\" paused at 20% -> DISCARDED (superseded)",
+              "result": "Paints obsolete 'Re' rows before 'Rea'",
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Discards both 'R' and 'Re' off-screen cleanly",
-              "result": "summary -> committed=Rea, abandonedDrafts=2",
+              "result": "{\"committed\":\"Rea\",\"abandoned\":2}",
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say11",
-            "caption": "Trace a rapid burst discarding stale drafts and committing only the final query.",
+            "caption": "Trace a burst discarding stale drafts and committing the final query.",
             "left": {
               "code": "3 full DOM commits wasted for 3 keystrokes",
-              "result": "2 obsolete drafts never needed to paint!",
+              "result": "2 obsolete drafts wasted full DOM commits",
               "tone": "error",
               "checks": []
             },
@@ -528,112 +1000,212 @@
       "partTitle": "Building a Real Interruptible Transition Dispatcher with Stale-Commit Guard",
       "codeHash": "428b00daebcc2b689e1165520e1722b30570169e80bba5e9b102ca4f384bd423",
       "spec": {
-        "template": "flow",
-        "title": "Stale-Commit Guard Flow: Dispatcher -> Ticket 1 Discarded -> Ticket 2 Committed",
-        "nodes": [
-          { "id": "disp", "label": "disp", "tappable": true },
-          { "id": "t1", "label": "t1", "tappable": true },
-          { "id": "t2", "label": "t2", "tappable": true }
+        "template": "sequence",
+        "title": "Stale-Commit Guard Sequence: Input -> Dispatcher -> Worker -> Commit",
+        "actors": [
+          "Input",
+          "TransitionDispatcher",
+          "Worker",
+          "Commit"
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Build three crisp methods inside createTransitionDispatcher for tickets.",
-            "values": {
-              "disp": { "var": "disp", "line": 26 },
-              "t1": { "var": "t1", "line": 28 },
-              "t2": { "var": "t2", "line": 30 }
-            },
-            "tones": { "disp": "data", "t1": "data", "t2": "data" },
-            "arrows": [["disp", "t1"], ["t1", "t2"]]
+            "at": "say3",
+            "caption": "Update input query urgently via dispatchUrgent with zero waiting.",
+            "activeActor": "TransitionDispatcher",
+            "messages": [
+              {
+                "from": "Input",
+                "to": "TransitionDispatcher",
+                "label": {
+                  "text": "dispatchUrgent"
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "TransitionDispatcher",
+                "to": "Worker",
+                "label": {
+                  "var": "t1",
+                  "line": 28
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say4",
             "caption": "Increment latestId and mark isPending true for each scheduled ticket.",
-            "values": {
-              "disp": { "text": "Engineer" },
-              "t1": { "text": "Eng" },
-              "t2": { "text": "Engineer" }
-            },
-            "tones": { "disp": "ok", "t1": "idle", "t2": "ok" },
-            "arrows": [["disp", "t1"], ["t1", "t2"]]
+            "activeActor": "Worker",
+            "messages": [
+              {
+                "from": "Input",
+                "to": "TransitionDispatcher",
+                "label": {
+                  "text": "Engineer"
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "TransitionDispatcher",
+                "to": "Worker",
+                "label": {
+                  "var": "t2",
+                  "line": 30
+                },
+                "tone": "data"
+              },
+              {
+                "from": "Worker",
+                "to": "Worker",
+                "label": {
+                  "var": "latestId",
+                  "line": 9,
+                  "hit": 2
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Guard commitTransition so stale tickets fail the latestId equality check.",
-            "values": {
-              "disp": { "text": "latestId" },
-              "t1": { "out": 1 },
-              "t2": { "text": "isPending" }
-            },
-            "tones": { "disp": "data", "t1": "error", "t2": "data" },
-            "arrows": [["disp", "t1"]]
+            "caption": "Guard commitTransition so stale tickets fail the latestId check.",
+            "activeActor": "Commit",
+            "messages": [
+              {
+                "from": "Worker",
+                "to": "Commit",
+                "label": {
+                  "out": 1
+                },
+                "tone": "error"
+              },
+              {
+                "from": "Commit",
+                "to": "TransitionDispatcher",
+                "label": {
+                  "text": "isPending"
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
-            "at": "say9",
-            "caption": "Discard superseded ticket one and commit only the latest ticket cleanly.",
-            "values": {
-              "disp": { "out": 3 },
-              "t1": { "out": 1 },
-              "t2": { "out": 2 }
-            },
-            "tones": { "disp": "ok", "t1": "error", "t2": "ok" },
-            "arrows": [["disp", "t1"], ["t1", "t2"]]
+            "at": "say10",
+            "caption": "Commit only the matching latest ticket and reset isPending cleanly.",
+            "activeActor": "Commit",
+            "messages": [
+              {
+                "from": "Worker",
+                "to": "Commit",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "Commit",
+                "to": "Input",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Stale-Commit Guard Flow: Dispatcher -> Ticket 1 Discarded -> Ticket 2 Committed",
-        "nodes": [
-          { "id": "disp", "label": "disp", "tappable": true },
-          { "id": "t1", "label": "t1", "tappable": true },
-          { "id": "t2", "label": "t2", "tappable": true }
+        "template": "sequence",
+        "title": "Stale-Commit Guard Sequence: Input -> Dispatcher -> Worker -> Commit",
+        "actors": [
+          "Input",
+          "TransitionDispatcher",
+          "Worker",
+          "Commit"
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Build three crisp methods inside createTransitionDispatcher for tickets.",
-            "values": {
-              "disp": "Dispatcher tracks latestId + urgent query",
-              "t1": "Ticket #1 scheduled for 'Eng'",
-              "t2": "Ticket #2 scheduled for 'Engineer'"
-            },
-            "tones": { "disp": "data", "t1": "data", "t2": "data" },
-            "arrows": [["disp", "t1"], ["t1", "t2"]]
+            "at": "say3",
+            "caption": "Update input query urgently via dispatchUrgent with zero waiting.",
+            "activeActor": "TransitionDispatcher",
+            "messages": [
+              {
+                "from": "Input",
+                "to": "TransitionDispatcher",
+                "label": "dispatchUrgent('Eng')",
+                "tone": "ok"
+              },
+              {
+                "from": "TransitionDispatcher",
+                "to": "Worker",
+                "label": "{\"id\":1,\"query\":\"Eng\"}",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say4",
             "caption": "Increment latestId and mark isPending true for each scheduled ticket.",
-            "values": {
-              "disp": "Urgent input echoes 'Engineer' immediately",
-              "t1": "Ticket #1 ('Eng') now behind latestId = 2",
-              "t2": "Ticket #2 ('Engineer') holds latestId = 2"
-            },
-            "tones": { "disp": "ok", "t1": "idle", "t2": "ok" },
-            "arrows": [["disp", "t1"], ["t1", "t2"]]
+            "activeActor": "Worker",
+            "messages": [
+              {
+                "from": "Input",
+                "to": "TransitionDispatcher",
+                "label": "dispatchUrgent('Engineer')",
+                "tone": "ok"
+              },
+              {
+                "from": "TransitionDispatcher",
+                "to": "Worker",
+                "label": "{\"id\":2,\"query\":\"Engineer\"}",
+                "tone": "data"
+              },
+              {
+                "from": "Worker",
+                "to": "Worker",
+                "label": "latestId = 2",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Guard commitTransition so stale tickets fail the latestId equality check.",
-            "values": {
-              "disp": "if (ticket.id !== latestId) discard!",
-              "t1": "t1 attempt -> DISCARDED (stale #1 for Eng)",
-              "t2": "Still waiting for #2 (isPending stays true)"
-            },
-            "tones": { "disp": "data", "t1": "error", "t2": "data" },
-            "arrows": [["disp", "t1"]]
+            "caption": "Guard commitTransition so stale tickets fail the latestId check.",
+            "activeActor": "Commit",
+            "messages": [
+              {
+                "from": "Worker",
+                "to": "Commit",
+                "label": "t1 attempt -> DISCARDED (stale #1 for Eng)",
+                "tone": "error"
+              },
+              {
+                "from": "Commit",
+                "to": "TransitionDispatcher",
+                "label": "isPending stays true",
+                "tone": "data"
+              }
+            ]
           },
           {
-            "at": "say9",
-            "caption": "Discard superseded ticket one and commit only the latest ticket cleanly.",
-            "values": {
-              "disp": "final query=Engineer, rows=2, pending=false",
-              "t1": "t1 attempt -> DISCARDED (stale #1 for Eng)",
-              "t2": "t2 attempt -> COMMITTED #2 (2 rows, isPending=false)"
-            },
-            "tones": { "disp": "ok", "t1": "error", "t2": "ok" },
-            "arrows": [["disp", "t1"], ["t1", "t2"]]
+            "at": "say10",
+            "caption": "Commit only the matching latest ticket and reset isPending cleanly.",
+            "activeActor": "Commit",
+            "messages": [
+              {
+                "from": "Worker",
+                "to": "Commit",
+                "label": "t2 attempt -> COMMITTED #2 (2 rows, isPending=false)",
+                "tone": "ok"
+              },
+              {
+                "from": "Commit",
+                "to": "Input",
+                "label": "final query=Engineer, rows=2, pending=false",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }

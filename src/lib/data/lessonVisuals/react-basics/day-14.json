@@ -2,152 +2,237 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 14,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Controlled Inputs: Connecting value and onChange to useState",
       "codeHash": "c41419a668ba30f9ab420350e12661d742393882f37383ae054b6336cb989805",
       "spec": {
-        "template": "compare",
-        "title": "Locked Input Missing onChange vs Controlled useState Loop",
-        "leftLabel": "Missing onChange (Frozen Box)",
-        "rightLabel": "Controlled (value + onChange)",
+        "template": "sequence",
+        "title": "Controlled Loop: Keystroke -> onChange -> setTitle -> Input Value",
+        "actors": [
+          "Keystroke",
+          "onChange",
+          "setTitle",
+          "InputBox"
+        ],
         "steps": [
           {
             "at": "say3",
             "caption": "Connect input value prop and onChange setter directly to state.",
-            "left": {
-              "code": "<input value={title} />",
-              "result": { "var": "titleState", "line": 2 },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "onChange={(e) => setTitle(e.target.value)}",
-              "result": { "var": "typing", "line": 11 },
-              "tone": "ok",
-              "checks": []
-            }
+            "activeActor": "onChange",
+            "messages": [
+              {
+                "from": "Keystroke",
+                "to": "onChange",
+                "label": {
+                  "var": "typing",
+                  "line": 11
+                },
+                "tone": "data"
+              },
+              {
+                "from": "onChange",
+                "to": "setTitle",
+                "label": {
+                  "var": "titleState",
+                  "line": 5,
+                  "hit": 1
+                },
+                "tone": "data"
+              },
+              {
+                "from": "setTitle",
+                "to": "InputBox",
+                "label": {
+                  "text": "value={title}"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Notice missing onChange freezes input read only at initial text.",
-            "left": {
-              "code": "simulateControlledTyping(typing, false)",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "simulateControlledTyping(typing, true)",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
-            }
+            "activeActor": "InputBox",
+            "messages": [
+              {
+                "from": "Keystroke",
+                "to": "InputBox",
+                "label": {
+                  "text": "<input value={title} />"
+                },
+                "tone": "error"
+              },
+              {
+                "from": "InputBox",
+                "to": "Keystroke",
+                "label": {
+                  "out": 1
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say7",
             "caption": "Compute live character count straight from state without DOM queries.",
-            "left": {
-              "code": "Uncontrolled DOM query needed",
-              "result": { "text": "locked" },
-              "tone": "idle",
-              "checks": []
-            },
-            "right": {
-              "code": "{title.length} characters",
-              "result": { "out": 3 },
-              "tone": "ok",
-              "checks": []
-            }
+            "activeActor": "setTitle",
+            "messages": [
+              {
+                "from": "onChange",
+                "to": "setTitle",
+                "label": {
+                  "var": "titleState",
+                  "line": 5,
+                  "hit": 4
+                },
+                "tone": "data"
+              },
+              {
+                "from": "setTitle",
+                "to": "InputBox",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say9",
             "caption": "Verify controlled typing stores Frontend and reports exact length.",
-            "left": {
-              "code": "Missing onChange output",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "Controlled value & count",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
-            }
+            "activeActor": "InputBox",
+            "messages": [
+              {
+                "from": "Keystroke",
+                "to": "onChange",
+                "label": {
+                  "text": "e.target.value"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "onChange",
+                "to": "setTitle",
+                "label": {
+                  "var": "titleState",
+                  "line": 5,
+                  "hit": 4
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "setTitle",
+                "to": "InputBox",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Locked Input Missing onChange vs Controlled useState Loop",
-        "leftLabel": "Missing onChange (Frozen Box)",
-        "rightLabel": "Controlled (value + onChange)",
+        "template": "sequence",
+        "title": "Controlled Loop: Keystroke -> onChange -> setTitle -> Input Value",
+        "actors": [
+          "Keystroke",
+          "onChange",
+          "setTitle",
+          "InputBox"
+        ],
         "steps": [
           {
             "at": "say3",
             "caption": "Connect input value prop and onChange setter directly to state.",
-            "left": {
-              "code": "<input value={title} />",
-              "result": "titleState starts '' and never receives updates",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "onChange={(e) => setTitle(e.target.value)}",
-              "result": "Streams 'F' -> 'Fr' -> 'Fro' -> 'Frontend' into state",
-              "tone": "ok",
-              "checks": []
-            }
+            "activeActor": "onChange",
+            "messages": [
+              {
+                "from": "Keystroke",
+                "to": "onChange",
+                "label": "[\"F\",\"Fr\",\"Fro\",\"Frontend\"]",
+                "tone": "data"
+              },
+              {
+                "from": "onChange",
+                "to": "setTitle",
+                "label": "F",
+                "tone": "data"
+              },
+              {
+                "from": "setTitle",
+                "to": "InputBox",
+                "label": "value={title}",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Notice missing onChange freezes input read only at initial text.",
-            "left": {
-              "code": "simulateControlledTyping(typing, false)",
-              "result": "Missing onChange: \"\" (box stays locked!)",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "simulateControlledTyping(typing, true)",
-              "result": "Controlled value: \"Frontend\"",
-              "tone": "ok",
-              "checks": []
-            }
+            "activeActor": "InputBox",
+            "messages": [
+              {
+                "from": "Keystroke",
+                "to": "InputBox",
+                "label": "<input value={title} />",
+                "tone": "error"
+              },
+              {
+                "from": "InputBox",
+                "to": "Keystroke",
+                "label": "Missing onChange: \"\"",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say7",
             "caption": "Compute live character count straight from state without DOM queries.",
-            "left": {
-              "code": "Uncontrolled DOM query needed",
-              "result": "State stays empty while typing",
-              "tone": "idle",
-              "checks": []
-            },
-            "right": {
-              "code": "{title.length} characters",
-              "result": "Character count: 8 computed directly in JSX",
-              "tone": "ok",
-              "checks": []
-            }
+            "activeActor": "setTitle",
+            "messages": [
+              {
+                "from": "onChange",
+                "to": "setTitle",
+                "label": "Frontend",
+                "tone": "data"
+              },
+              {
+                "from": "setTitle",
+                "to": "InputBox",
+                "label": "Character count: 8",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say9",
             "caption": "Verify controlled typing stores Frontend and reports exact length.",
-            "left": {
-              "code": "Missing onChange output",
-              "result": "Stuck at \"\" across all 4 keystrokes",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "Controlled value & count",
-              "result": "\"Frontend\" synced cleanly (length 8)",
-              "tone": "ok",
-              "checks": []
-            }
+            "activeActor": "InputBox",
+            "messages": [
+              {
+                "from": "Keystroke",
+                "to": "onChange",
+                "label": "e.target.value",
+                "tone": "data"
+              },
+              {
+                "from": "onChange",
+                "to": "setTitle",
+                "label": "Frontend",
+                "tone": "ok"
+              },
+              {
+                "from": "setTitle",
+                "to": "InputBox",
+                "label": "Controlled value: \"Frontend\"",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -157,106 +242,258 @@
       "partTitle": "Managing Multiple Form Fields Cleanly with One State Object (updateField)",
       "codeHash": "ced837bb6be5dd593b629af94c2f87b6c21645cf962975854f14871464808ad6",
       "spec": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Immutable Multi-Field Form Updates via { ...form, [name]: value }",
-        "boxes": [
-          { "id": "initialForm", "label": "initialForm", "tappable": true },
-          { "id": "step1", "label": "step1", "tappable": true },
-          { "id": "step2", "label": "step2", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Controlled Form State",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "initialForm",
+            "label": "initialForm",
+            "groupId": "main",
+            "subtitle": "Original draft state",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "step1",
+            "label": "step1",
+            "groupId": "main",
+            "subtitle": "First immutable copy",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "step2",
+            "label": "step2",
+            "groupId": "main",
+            "subtitle": "Second immutable copy",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "initialForm",
+            "to": "step1"
+          },
+          {
+            "from": "step1",
+            "to": "step2"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Store related job fields together inside one tidy state object.",
+            "activeNodeId": "initialForm",
+            "activeGroupId": "main",
             "values": {
-              "initialForm": { "var": "initialForm", "line": 5 },
-              "step1": { "text": "" },
-              "step2": { "text": "" }
+              "initialForm": {
+                "var": "initialForm",
+                "line": 5
+              },
+              "step1": {
+                "text": "updateField"
+              },
+              "step2": {
+                "text": "{ ...form, [name]: value }"
+              }
             },
-            "tones": { "initialForm": "data", "step1": "idle", "step2": "idle" }
+            "tones": {
+              "initialForm": "data",
+              "step1": "idle",
+              "step2": "idle"
+            }
           },
           {
             "at": "say4",
             "caption": "Wrap dynamic key in square brackets to update matching property.",
+            "activeNodeId": "initialForm",
+            "activeGroupId": "main",
             "values": {
-              "initialForm": { "var": "updateField", "line": 1 },
-              "step1": { "var": "step1", "line": 6 },
-              "step2": { "text": "interview" }
+              "initialForm": {
+                "text": "{ ...form, [name]: value }"
+              },
+              "step1": {
+                "var": "step1",
+                "line": 6
+              },
+              "step2": {
+                "text": "interview"
+              }
             },
-            "tones": { "initialForm": "data", "step1": "ok", "step2": "idle" }
+            "tones": {
+              "initialForm": "data",
+              "step1": "ok",
+              "step2": "idle"
+            }
           },
           {
             "at": "say7",
             "caption": "Preserve sibling fields while returning brand new form reference.",
+            "activeNodeId": "initialForm",
+            "activeGroupId": "main",
             "values": {
-              "initialForm": { "text": "TCS" },
-              "step1": { "out": 1 },
-              "step2": { "out": 2 }
+              "initialForm": {
+                "text": "TCS"
+              },
+              "step1": {
+                "out": 1
+              },
+              "step2": {
+                "out": 2
+              }
             },
-            "tones": { "initialForm": "data", "step1": "ok", "step2": "ok" }
+            "tones": {
+              "initialForm": "data",
+              "step1": "ok",
+              "step2": "ok"
+            }
           },
           {
             "at": "say10",
             "caption": "Confirm new reference while keeping initial title intact.",
+            "activeNodeId": "initialForm",
+            "activeGroupId": "main",
             "values": {
-              "initialForm": { "out": 3 },
-              "step1": { "out": 1 },
-              "step2": { "var": "step2", "line": 7 }
+              "initialForm": {
+                "out": 3
+              },
+              "step1": {
+                "out": 1
+              },
+              "step2": {
+                "var": "step2",
+                "line": 7
+              }
             },
-            "tones": { "initialForm": "ok", "step1": "ok", "step2": "ok" }
+            "tones": {
+              "initialForm": "ok",
+              "step1": "ok",
+              "step2": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Immutable Multi-Field Form Updates via { ...form, [name]: value }",
-        "boxes": [
-          { "id": "initialForm", "label": "initialForm", "tappable": true },
-          { "id": "step1", "label": "step1", "tappable": true },
-          { "id": "step2", "label": "step2", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Controlled Form State",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "initialForm",
+            "label": "initialForm",
+            "groupId": "main",
+            "subtitle": "Original draft state",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "step1",
+            "label": "step1",
+            "groupId": "main",
+            "subtitle": "First immutable copy",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "step2",
+            "label": "step2",
+            "groupId": "main",
+            "subtitle": "Second immutable copy",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "initialForm",
+            "to": "step1"
+          },
+          {
+            "from": "step1",
+            "to": "step2"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Store related job fields together inside one tidy state object.",
+            "activeNodeId": "initialForm",
+            "activeGroupId": "main",
             "values": {
-              "initialForm": "{ title: '', company: 'TCS', status: 'applied' }",
-              "step1": "(waiting for title change)",
-              "step2": "(waiting for status change)"
+              "initialForm": "{\"title\":\"\",\"company\":\"TCS\",\"status\":\"applied\"}",
+              "step1": "updateField",
+              "step2": "{ ...form, [name]: value }"
             },
-            "tones": { "initialForm": "data", "step1": "idle", "step2": "idle" }
+            "tones": {
+              "initialForm": "data",
+              "step1": "idle",
+              "step2": "idle"
+            }
           },
           {
             "at": "say4",
             "caption": "Wrap dynamic key in square brackets to update matching property.",
+            "activeNodeId": "initialForm",
+            "activeGroupId": "main",
             "values": {
               "initialForm": "{ ...form, [name]: value }",
-              "step1": "name='title' -> sets title: 'Frontend Dev'",
-              "step2": "Next: name='status' -> 'interview'"
+              "step1": "{\"title\":\"Frontend Dev\",\"company\":\"TCS\",\"stat…",
+              "step2": "interview"
             },
-            "tones": { "initialForm": "data", "step1": "ok", "step2": "idle" }
+            "tones": {
+              "initialForm": "data",
+              "step1": "ok",
+              "step2": "idle"
+            }
           },
           {
             "at": "say7",
             "caption": "Preserve sibling fields while returning brand new form reference.",
+            "activeNodeId": "initialForm",
+            "activeGroupId": "main",
             "values": {
-              "initialForm": "company: 'TCS' preserved via ...form",
+              "initialForm": "TCS",
               "step1": "Step 1: Frontend Dev | TCS",
               "step2": "Step 2: Frontend Dev | interview"
             },
-            "tones": { "initialForm": "data", "step1": "ok", "step2": "ok" }
+            "tones": {
+              "initialForm": "data",
+              "step1": "ok",
+              "step2": "ok"
+            }
           },
           {
             "at": "say10",
             "caption": "Confirm new reference while keeping initial title intact.",
+            "activeNodeId": "initialForm",
+            "activeGroupId": "main",
             "values": {
               "initialForm": "New ref? true | Initial intact? true",
-              "step1": "step1 !== initialForm (immutable copy)",
-              "step2": "All fields synced via 1 shared handler"
+              "step1": "Step 1: Frontend Dev | TCS",
+              "step2": "{\"title\":\"Frontend Dev\",\"company\":\"TCS\",\"stat…"
             },
-            "tones": { "initialForm": "ok", "step1": "ok", "step2": "ok" }
+            "tones": {
+              "initialForm": "ok",
+              "step1": "ok",
+              "step2": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -264,112 +501,418 @@
       "partTitle": "Checkboxes, Select Dropdowns, and Textareas in Controlled Forms",
       "codeHash": "52ace16d85d6ac648cc50e61eb5b42909eb4c16b9f4ca04eeb6019b7ca5999f9",
       "spec": {
-        "template": "flow",
-        "title": "Unified Event Reader for Checkbox, Select & Textarea Controls",
+        "template": "decision-flow",
+        "title": "Control Branch: target.type === 'checkbox'? -> checked vs value",
         "nodes": [
-          { "id": "events", "label": "events", "tappable": true },
-          { "id": "readControlValue", "label": "readControlValue", "tappable": true },
-          { "id": "jobDraft", "label": "jobDraft", "tappable": true }
+          {
+            "id": "n_events",
+            "label": "events",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_check",
+            "label": "checkbox",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_checked",
+            "label": "target.checked",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_value",
+            "label": "target.value",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_draft",
+            "label": "jobDraft",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_events",
+            "to": "d_check",
+            "label": "inspect type"
+          },
+          {
+            "from": "d_check",
+            "to": "n_checked",
+            "label": "Yes boolean"
+          },
+          {
+            "from": "d_check",
+            "to": "n_value",
+            "label": "No string"
+          },
+          {
+            "from": "n_checked",
+            "to": "n_draft",
+            "label": "spread"
+          },
+          {
+            "from": "n_value",
+            "to": "n_draft",
+            "label": "spread"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Standardize select and textarea controls with value and onChange.",
-            "values": {
-              "events": { "var": "events", "line": 6 },
-              "readControlValue": { "text": "value" },
-              "jobDraft": { "var": "jobDraft", "line": 5 }
+            "activeNodeId": "n_value",
+            "activeEdge": [
+              "d_check",
+              "n_value"
+            ],
+            "visitedNodeIds": [
+              "n_events",
+              "d_check",
+              "n_value"
+            ],
+            "branchLabel": {
+              "text": "target.value"
             },
-            "tones": { "events": "data", "readControlValue": "data", "jobDraft": "idle" },
-            "arrows": [["events", "readControlValue"]]
+            "tone": "data",
+            "values": {
+              "n_events": {
+                "var": "events",
+                "line": 6
+              },
+              "d_check": {
+                "text": "select-one"
+              },
+              "n_value": {
+                "text": "target.value"
+              },
+              "n_draft": {
+                "var": "jobDraft",
+                "line": 5
+              }
+            },
+            "tones": {
+              "n_events": "data",
+              "d_check": "data",
+              "n_checked": "idle",
+              "n_value": "ok",
+              "n_draft": "idle"
+            }
           },
           {
             "at": "say5",
             "caption": "Bind checkboxes with checked prop and read boolean target flag.",
-            "values": {
-              "events": { "text": "checkbox" },
-              "readControlValue": { "text": "checked" },
-              "jobDraft": { "out": 1 }
+            "activeNodeId": "n_checked",
+            "activeEdge": [
+              "d_check",
+              "n_checked"
+            ],
+            "visitedNodeIds": [
+              "n_events",
+              "d_check",
+              "n_checked"
+            ],
+            "branchLabel": {
+              "text": "target.checked"
             },
-            "tones": { "events": "data", "readControlValue": "ok", "jobDraft": "ok" },
-            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
+            "tone": "ok",
+            "values": {
+              "n_events": {
+                "text": "checkbox"
+              },
+              "d_check": {
+                "text": "true"
+              },
+              "n_checked": {
+                "out": 1
+              },
+              "n_draft": {
+                "var": "jobDraft",
+                "line": 13,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "n_events": "data",
+              "d_check": "ok",
+              "n_checked": "ok",
+              "n_value": "idle",
+              "n_draft": "ok"
+            }
           },
           {
             "at": "say7",
             "caption": "Branch cleanly on checkbox type inside one shared value helper.",
-            "values": {
-              "events": { "text": "select-one" },
-              "readControlValue": { "var": "readControlValue", "line": 1 },
-              "jobDraft": { "out": 2 }
+            "activeNodeId": "n_draft",
+            "activeEdge": [
+              "n_value",
+              "n_draft"
+            ],
+            "visitedNodeIds": [
+              "n_events",
+              "d_check",
+              "n_value",
+              "n_draft"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "events": "data", "readControlValue": "ok", "jobDraft": "ok" },
-            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
+            "tone": "ok",
+            "values": {
+              "n_events": {
+                "text": "select-one"
+              },
+              "d_check": {
+                "text": "target.type === 'checkbox'"
+              },
+              "n_value": {
+                "out": 2
+              },
+              "n_draft": {
+                "var": "jobDraft",
+                "line": 13,
+                "hit": 2
+              }
+            },
+            "tones": {
+              "n_events": "data",
+              "d_check": "data",
+              "n_checked": "idle",
+              "n_value": "ok",
+              "n_draft": "ok"
+            }
           },
           {
             "at": "say10",
             "caption": "Verify boolean remote flag, dropdown status, and notes output.",
-            "values": {
-              "events": { "text": "textarea" },
-              "readControlValue": { "out": 1 },
-              "jobDraft": { "out": 3 }
+            "activeNodeId": "n_draft",
+            "activeEdge": [
+              "n_value",
+              "n_draft"
+            ],
+            "visitedNodeIds": [
+              "n_events",
+              "d_check",
+              "n_checked",
+              "n_value",
+              "n_draft"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "events": "ok", "readControlValue": "ok", "jobDraft": "ok" },
-            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
+            "tone": "ok",
+            "values": {
+              "n_events": {
+                "text": "textarea"
+              },
+              "n_checked": {
+                "out": 1
+              },
+              "n_value": {
+                "out": 3
+              },
+              "n_draft": {
+                "var": "jobDraft",
+                "line": 13,
+                "hit": 3
+              }
+            },
+            "tones": {
+              "n_events": "ok",
+              "d_check": "ok",
+              "n_checked": "ok",
+              "n_value": "ok",
+              "n_draft": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Unified Event Reader for Checkbox, Select & Textarea Controls",
+        "template": "decision-flow",
+        "title": "Control Branch: target.type === 'checkbox'? -> checked vs value",
         "nodes": [
-          { "id": "events", "label": "events", "tappable": true },
-          { "id": "readControlValue", "label": "readControlValue", "tappable": true },
-          { "id": "jobDraft", "label": "jobDraft", "tappable": true }
+          {
+            "id": "n_events",
+            "label": "events",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_check",
+            "label": "checkbox",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_checked",
+            "label": "target.checked",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_value",
+            "label": "target.value",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_draft",
+            "label": "jobDraft",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_events",
+            "to": "d_check",
+            "label": "inspect type"
+          },
+          {
+            "from": "d_check",
+            "to": "n_checked",
+            "label": "Yes boolean"
+          },
+          {
+            "from": "d_check",
+            "to": "n_value",
+            "label": "No string"
+          },
+          {
+            "from": "n_checked",
+            "to": "n_draft",
+            "label": "spread"
+          },
+          {
+            "from": "n_value",
+            "to": "n_draft",
+            "label": "spread"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Standardize select and textarea controls with value and onChange.",
+            "activeNodeId": "n_value",
+            "activeEdge": [
+              "d_check",
+              "n_value"
+            ],
+            "visitedNodeIds": [
+              "n_events",
+              "d_check",
+              "n_value"
+            ],
+            "branchLabel": "target.value",
+            "tone": "data",
             "values": {
-              "events": "3 controls: checkbox, select-one, textarea",
-              "readControlValue": "Select & textarea use target.value",
-              "jobDraft": "{ remote: false, status: 'applied', notes: '' }"
+              "n_events": "[3 items]",
+              "d_check": "select-one",
+              "n_value": "target.value",
+              "n_draft": "{\"remote\":false,\"status\":\"applied\",\"notes\":\"\"}"
             },
-            "tones": { "events": "data", "readControlValue": "data", "jobDraft": "idle" },
-            "arrows": [["events", "readControlValue"]]
+            "tones": {
+              "n_events": "data",
+              "d_check": "data",
+              "n_checked": "idle",
+              "n_value": "ok",
+              "n_draft": "idle"
+            }
           },
           {
             "at": "say5",
             "caption": "Bind checkboxes with checked prop and read boolean target flag.",
+            "activeNodeId": "n_checked",
+            "activeEdge": [
+              "d_check",
+              "n_checked"
+            ],
+            "visitedNodeIds": [
+              "n_events",
+              "d_check",
+              "n_checked"
+            ],
+            "branchLabel": "target.checked",
+            "tone": "ok",
             "values": {
-              "events": "checkbox emits checked: true (not value: 'on'!)",
-              "readControlValue": "Returns target.checked -> true",
-              "jobDraft": "Remote boolean: true boolean"
+              "n_events": "checkbox",
+              "d_check": "true",
+              "n_checked": "Remote boolean: true boolean",
+              "n_draft": "{\"remote\":true,\"status\":\"applied\",\"notes\":\"\"}"
             },
-            "tones": { "events": "data", "readControlValue": "ok", "jobDraft": "ok" },
-            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
+            "tones": {
+              "n_events": "data",
+              "d_check": "ok",
+              "n_checked": "ok",
+              "n_value": "idle",
+              "n_draft": "ok"
+            }
           },
           {
             "at": "say7",
             "caption": "Branch cleanly on checkbox type inside one shared value helper.",
+            "activeNodeId": "n_draft",
+            "activeEdge": [
+              "n_value",
+              "n_draft"
+            ],
+            "visitedNodeIds": [
+              "n_events",
+              "d_check",
+              "n_value",
+              "n_draft"
+            ],
+            "branchLabel": "Selected status: interview",
+            "tone": "ok",
             "values": {
-              "events": "select-one emits value: 'interview'",
-              "readControlValue": "target.type === 'checkbox' ? checked : value",
-              "jobDraft": "Selected status: interview"
+              "n_events": "select-one",
+              "d_check": "target.type === 'checkbox'",
+              "n_value": "Selected status: interview",
+              "n_draft": "{\"remote\":true,\"status\":\"interview\",\"notes\":\"\"}"
             },
-            "tones": { "events": "data", "readControlValue": "ok", "jobDraft": "ok" },
-            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
+            "tones": {
+              "n_events": "data",
+              "d_check": "data",
+              "n_checked": "idle",
+              "n_value": "ok",
+              "n_draft": "ok"
+            }
           },
           {
             "at": "say10",
             "caption": "Verify boolean remote flag, dropdown status, and notes output.",
+            "activeNodeId": "n_draft",
+            "activeEdge": [
+              "n_value",
+              "n_draft"
+            ],
+            "visitedNodeIds": [
+              "n_events",
+              "d_check",
+              "n_checked",
+              "n_value",
+              "n_draft"
+            ],
+            "branchLabel": "Notes text: Prepare React hooks",
+            "tone": "ok",
             "values": {
-              "events": "textarea emits 'Prepare React hooks'",
-              "readControlValue": "remote: true (boolean), status: 'interview'",
-              "jobDraft": "Notes text: Prepare React hooks"
+              "n_events": "textarea",
+              "n_checked": "Remote boolean: true boolean",
+              "n_value": "Notes text: Prepare React hooks",
+              "n_draft": "{\"remote\":true,\"status\":\"interview\",\"notes\":…"
             },
-            "tones": { "events": "ok", "readControlValue": "ok", "jobDraft": "ok" },
-            "arrows": [["events", "readControlValue"], ["readControlValue", "jobDraft"]]
+            "tones": {
+              "n_events": "ok",
+              "d_check": "ok",
+              "n_checked": "ok",
+              "n_value": "ok",
+              "n_draft": "ok"
+            }
           }
         ]
       }
@@ -382,10 +925,26 @@
         "template": "states",
         "title": "Form onSubmit Lifecycle: Page Reload Hazard vs Clean Reset",
         "states": [
-          { "id": "filled", "label": "Form Filled" },
-          { "id": "reloaded", "label": "Reload Wiped State" },
-          { "id": "saved", "label": "Job Saved" },
-          { "id": "cleared", "label": "Reset EMPTY_FORM" }
+          {
+            "id": "filled",
+            "label": "Form Filled",
+            "summary": "Title & company typed"
+          },
+          {
+            "id": "reloaded",
+            "label": "Reload Wiped State",
+            "summary": "pageReloaded stayed true"
+          },
+          {
+            "id": "saved",
+            "label": "Job Saved",
+            "summary": "preventDefault stopped reload"
+          },
+          {
+            "id": "cleared",
+            "label": "Reset EMPTY_FORM",
+            "summary": "Controlled inputs cleared"
+          }
         ],
         "steps": [
           {
@@ -395,9 +954,18 @@
             "transition": {
               "from": "filled",
               "to": "saved",
-              "label": { "var": "submitJobForm", "line": 3 }
+              "label": {
+                "var": "pageReloaded",
+                "line": 5
+              }
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "filled": "Enter triggers onSubmit",
+              "reloaded": "Risk if unguarded",
+              "saved": "Awaiting preventDefault",
+              "cleared": "EMPTY_FORM ready"
+            }
           },
           {
             "at": "say4",
@@ -406,9 +974,17 @@
             "transition": {
               "from": "filled",
               "to": "reloaded",
-              "label": { "out": 1 }
+              "label": {
+                "out": 1
+              }
             },
-            "tone": "error"
+            "tone": "error",
+            "summaries": {
+              "filled": "Submitted without guard",
+              "reloaded": "RELOAD_WIPED_STATE",
+              "saved": "Saved object is null",
+              "cleared": "Memory wiped by reload"
+            }
           },
           {
             "at": "say6",
@@ -417,9 +993,18 @@
             "transition": {
               "from": "saved",
               "to": "cleared",
-              "label": { "var": "EMPTY_FORM", "line": 1 }
+              "label": {
+                "var": "EMPTY_FORM",
+                "line": 1
+              }
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "filled": "Job copy saved",
+              "reloaded": "pageReloaded: false",
+              "saved": "Frontend | Vercel stored",
+              "cleared": "Reset to EMPTY_FORM"
+            }
           },
           {
             "at": "say11",
@@ -428,9 +1013,17 @@
             "transition": {
               "from": "filled",
               "to": "saved",
-              "label": { "out": 2 }
+              "label": {
+                "out": 2
+              }
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "filled": "e.preventDefault() called",
+              "reloaded": "No reload triggered",
+              "saved": "SAVED_AND_RESET",
+              "cleared": "Form reset empty? true"
+            }
           }
         ]
       },
@@ -438,10 +1031,26 @@
         "template": "states",
         "title": "Form onSubmit Lifecycle: Page Reload Hazard vs Clean Reset",
         "states": [
-          { "id": "filled", "label": "Form Filled" },
-          { "id": "reloaded", "label": "Reload Wiped State" },
-          { "id": "saved", "label": "Job Saved" },
-          { "id": "cleared", "label": "Reset EMPTY_FORM" }
+          {
+            "id": "filled",
+            "label": "Form Filled",
+            "summary": "Title & company typed"
+          },
+          {
+            "id": "reloaded",
+            "label": "Reload Wiped State",
+            "summary": "pageReloaded stayed true"
+          },
+          {
+            "id": "saved",
+            "label": "Job Saved",
+            "summary": "preventDefault stopped reload"
+          },
+          {
+            "id": "cleared",
+            "label": "Reset EMPTY_FORM",
+            "summary": "Controlled inputs cleared"
+          }
         ],
         "steps": [
           {
@@ -451,9 +1060,15 @@
             "transition": {
               "from": "filled",
               "to": "saved",
-              "label": "<form onSubmit={handleSubmit}> handles Enter & click"
+              "label": "false"
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "filled": "Enter triggers onSubmit",
+              "reloaded": "Risk if unguarded",
+              "saved": "Awaiting preventDefault",
+              "cleared": "EMPTY_FORM ready"
+            }
           },
           {
             "at": "say4",
@@ -462,9 +1077,15 @@
             "transition": {
               "from": "filled",
               "to": "reloaded",
-              "label": "Forgot preventDefault -> RELOAD_WIPED_STATE"
+              "label": "Forgot preventDefault: RELOAD_WIPED_STATE"
             },
-            "tone": "error"
+            "tone": "error",
+            "summaries": {
+              "filled": "Submitted without guard",
+              "reloaded": "RELOAD_WIPED_STATE",
+              "saved": "Saved object is null",
+              "cleared": "Memory wiped by reload"
+            }
           },
           {
             "at": "say6",
@@ -473,9 +1094,15 @@
             "transition": {
               "from": "saved",
               "to": "cleared",
-              "label": "setForm(EMPTY_FORM) clears every field cleanly"
+              "label": "{\"title\":\"\",\"company\":\"\"}"
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "filled": "Job copy saved",
+              "reloaded": "pageReloaded: false",
+              "saved": "Frontend | Vercel stored",
+              "cleared": "Reset to EMPTY_FORM"
+            }
           },
           {
             "at": "say11",
@@ -484,9 +1111,15 @@
             "transition": {
               "from": "filled",
               "to": "saved",
-              "label": "Called preventDefault -> SAVED_AND_RESET (Frontend)"
+              "label": "Called preventDefault: SAVED_AND_RESET | Saved: Frontend"
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "filled": "e.preventDefault() called",
+              "reloaded": "No reload triggered",
+              "saved": "SAVED_AND_RESET",
+              "cleared": "Form reset empty? true"
+            }
           }
         ]
       }
@@ -506,15 +1139,23 @@
             "caption": "Extract form validation into pure helper returning error messages.",
             "left": {
               "code": "validateJobForm({ title: '', company: '' })",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Collects both missing fields"
+              ]
             },
             "right": {
               "code": "validateJobForm({ title: 'Dev', company: 'TCS' })",
-              "result": { "out": 4 },
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Zero validation errors returned"
+              ]
             }
           },
           {
@@ -522,15 +1163,24 @@
             "caption": "Trim spaces cleanly and check both required fields independently.",
             "left": {
               "code": "{ title: '   ', company: 'Stripe' }",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Trim catches space-only title"
+              ]
             },
             "right": {
               "code": "!form.title || !form.title.trim()",
-              "result": { "var": "errors", "line": 2 },
+              "result": {
+                "var": "errors",
+                "line": 2
+              },
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Independent checks collect all errors"
+              ]
             }
           },
           {
@@ -538,15 +1188,23 @@
             "caption": "Render keyed error list conditionally using strict positive length.",
             "left": {
               "code": "{ title: 'Dev', company: '' }",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Reports missing company clearly"
+              ]
             },
             "right": {
               "code": "{errors.length > 0 && <ul>...</ul>}",
-              "result": { "out": 4 },
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Hides list when count is zero"
+              ]
             }
           },
           {
@@ -554,15 +1212,23 @@
             "caption": "Verify empty, space only, missing company, and valid outputs.",
             "left": {
               "code": "found.length > 0 -> block submit",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Blocks invalid submit safely"
+              ]
             },
             "right": {
               "code": "found.length === 0 -> save & reset",
-              "result": { "out": 4 },
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Passes cleanly and saves job"
+              ]
             }
           }
         ]
@@ -578,15 +1244,19 @@
             "caption": "Extract form validation into pure helper returning error messages.",
             "left": {
               "code": "validateJobForm({ title: '', company: '' })",
-              "result": "['Title is required', 'Company is required']",
+              "result": "Both empty: Title is required | Company is required",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Collects both missing fields"
+              ]
             },
             "right": {
               "code": "validateJobForm({ title: 'Dev', company: 'TCS' })",
-              "result": "[] (Valid count: 0)",
+              "result": "Valid count: 0",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Zero validation errors returned"
+              ]
             }
           },
           {
@@ -596,13 +1266,17 @@
               "code": "{ title: '   ', company: 'Stripe' }",
               "result": "Spaces title: Title is required",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Trim catches space-only title"
+              ]
             },
             "right": {
               "code": "!form.title || !form.title.trim()",
-              "result": "Separate if checks report all missing fields at once",
+              "result": "[]",
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Independent checks collect all errors"
+              ]
             }
           },
           {
@@ -612,13 +1286,17 @@
               "code": "{ title: 'Dev', company: '' }",
               "result": "Missing company: Company is required",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Reports missing company clearly"
+              ]
             },
             "right": {
               "code": "{errors.length > 0 && <ul>...</ul>}",
-              "result": "Hides error list cleanly when Valid count: 0",
+              "result": "Valid count: 0",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Hides list when count is zero"
+              ]
             }
           },
           {
@@ -626,15 +1304,19 @@
             "caption": "Verify empty, space only, missing company, and valid outputs.",
             "left": {
               "code": "found.length > 0 -> block submit",
-              "result": "Shows both errors & keeps user's typed text intact",
+              "result": "Both empty: Title is required | Company is required",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Blocks invalid submit safely"
+              ]
             },
             "right": {
               "code": "found.length === 0 -> save & reset",
-              "result": "Clears errors, saves job, resets inputs to ''",
+              "result": "Valid count: 0",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Passes cleanly and saves job"
+              ]
             }
           }
         ]

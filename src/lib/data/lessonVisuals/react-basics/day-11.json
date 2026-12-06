@@ -2,118 +2,378 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 11,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Choosing Between Two UI Branches with Ternary (? :)",
       "codeHash": "952b0cf8df1ac9493ce75f1b2acc29408898d732c5c5ba434e4111d7c5370f29",
       "spec": {
-        "template": "flow",
-        "title": "Ternary Operator Choosing Empty vs Active JSX Branch",
+        "template": "decision-flow",
+        "title": "Ternary (? :) Branching: Empty Prompt vs Active Job Count",
         "nodes": [
-          { "id": "jobs", "label": "jobs", "tappable": true },
-          { "id": "text", "label": "text", "tappable": true },
-          { "id": "renderStatusMessage", "label": "renderStatusMessage", "tappable": true }
+          {
+            "id": "n_props",
+            "label": "jobs",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_empty",
+            "label": "jobs.length",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_onboard",
+            "label": "No jobs yet",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_active",
+            "label": "text",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_props",
+            "to": "d_empty",
+            "label": "check"
+          },
+          {
+            "from": "d_empty",
+            "to": "n_onboard",
+            "label": "Yes empty"
+          },
+          {
+            "from": "d_empty",
+            "to": "n_active",
+            "label": "No active"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Compare curly brace expressions cleanly against statement blocks.",
-            "values": {
-              "jobs": { "text": "jobs.length === 0" },
-              "text": { "text": "ternary" },
-              "renderStatusMessage": { "var": "renderStatusMessage", "line": 1 }
+            "caption": "Evaluate a single ternary expression inside JSX curly braces.",
+            "activeNodeId": "d_empty",
+            "activeEdge": [
+              "n_props",
+              "d_empty"
+            ],
+            "visitedNodeIds": [
+              "n_props"
+            ],
+            "branchLabel": {
+              "text": "jobs.length === 0"
             },
-            "tones": { "jobs": "data", "text": "data", "renderStatusMessage": "idle" },
-            "arrows": [["jobs", "text"]]
+            "tone": "data",
+            "values": {
+              "n_props": {
+                "text": "jobs"
+              },
+              "d_empty": {
+                "text": "jobs.length === 0"
+              },
+              "n_onboard": {
+                "text": "No jobs yet"
+              },
+              "n_active": {
+                "text": "ternary"
+              }
+            },
+            "tones": {
+              "n_props": "data",
+              "d_empty": "data",
+              "n_onboard": "idle",
+              "n_active": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Select paragraph message inside StatusMessage ternary branch cleanly.",
-            "values": {
-              "jobs": { "text": "[]" },
-              "text": { "var": "text", "line": 2 },
-              "renderStatusMessage": { "out": 1 }
+            "caption": "Return the onboarding paragraph when jobs length checks true.",
+            "activeNodeId": "n_onboard",
+            "activeEdge": [
+              "d_empty",
+              "n_onboard"
+            ],
+            "visitedNodeIds": [
+              "n_props",
+              "d_empty",
+              "n_onboard"
+            ],
+            "branchLabel": {
+              "var": "text",
+              "line": 2,
+              "hit": 1
             },
-            "tones": { "jobs": "data", "text": "ok", "renderStatusMessage": "ok" },
-            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+            "tone": "ok",
+            "values": {
+              "n_props": {
+                "text": "[]"
+              },
+              "d_empty": {
+                "text": "true"
+              },
+              "n_onboard": {
+                "out": 1
+              },
+              "n_active": {
+                "var": "text",
+                "line": 2,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "n_props": "data",
+              "d_empty": "ok",
+              "n_onboard": "ok",
+              "n_active": "idle"
+            }
           },
           {
             "at": "say9",
-            "caption": "Verify empty onboarding prompt and populated plural array prints cleanly.",
-            "values": {
-              "jobs": { "text": "[{}, {}]" },
-              "text": { "out": 2 },
-              "renderStatusMessage": { "out": 3 }
+            "caption": "Trace populated job arrays taking the fallback branch cleanly.",
+            "activeNodeId": "n_active",
+            "activeEdge": [
+              "d_empty",
+              "n_active"
+            ],
+            "visitedNodeIds": [
+              "n_props",
+              "d_empty",
+              "n_active"
+            ],
+            "branchLabel": {
+              "var": "text",
+              "line": 2,
+              "hit": 2
             },
-            "tones": { "jobs": "ok", "text": "ok", "renderStatusMessage": "ok" },
-            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+            "tone": "ok",
+            "values": {
+              "n_props": {
+                "text": "[{}, {}]"
+              },
+              "d_empty": {
+                "text": "fallback"
+              },
+              "n_onboard": {
+                "out": 1
+              },
+              "n_active": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_props": "ok",
+              "d_empty": "data",
+              "n_onboard": "idle",
+              "n_active": "ok"
+            }
           },
           {
             "at": "say13",
-            "caption": "Check array length cleanly across empty and active job records.",
-            "values": {
-              "jobs": { "text": "unknown[]" },
-              "text": { "out": 4 },
-              "renderStatusMessage": { "out": 4 }
+            "caption": "Pick cleanly between two JSX branches with one single ternary.",
+            "activeNodeId": "n_active",
+            "activeEdge": [
+              "d_empty",
+              "n_active"
+            ],
+            "visitedNodeIds": [
+              "n_props",
+              "d_empty",
+              "n_onboard",
+              "n_active"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "jobs": "data", "text": "ok", "renderStatusMessage": "ok" },
-            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+            "tone": "ok",
+            "values": {
+              "n_props": {
+                "text": "unknown[]"
+              },
+              "d_empty": {
+                "var": "text",
+                "line": 2,
+                "hit": 4
+              },
+              "n_onboard": {
+                "out": 1
+              },
+              "n_active": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_props": "ok",
+              "d_empty": "ok",
+              "n_onboard": "idle",
+              "n_active": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Ternary Operator Choosing Empty vs Active JSX Branch",
+        "template": "decision-flow",
+        "title": "Ternary (? :) Branching: Empty Prompt vs Active Job Count",
         "nodes": [
-          { "id": "jobs", "label": "jobs", "tappable": true },
-          { "id": "text", "label": "text", "tappable": true },
-          { "id": "renderStatusMessage", "label": "renderStatusMessage", "tappable": true }
+          {
+            "id": "n_props",
+            "label": "jobs",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_empty",
+            "label": "jobs.length",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_onboard",
+            "label": "No jobs yet",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_active",
+            "label": "text",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_props",
+            "to": "d_empty",
+            "label": "check"
+          },
+          {
+            "from": "d_empty",
+            "to": "n_onboard",
+            "label": "Yes empty"
+          },
+          {
+            "from": "d_empty",
+            "to": "n_active",
+            "label": "No active"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Compare curly brace expressions cleanly against statement blocks.",
+            "caption": "Evaluate a single ternary expression inside JSX curly braces.",
+            "activeNodeId": "d_empty",
+            "activeEdge": [
+              "n_props",
+              "d_empty"
+            ],
+            "visitedNodeIds": [
+              "n_props"
+            ],
+            "branchLabel": "jobs.length === 0",
+            "tone": "data",
             "values": {
-              "jobs": "jobs.length === 0 ? A : B",
-              "text": "Ternary expression returns 1 value for JSX {}",
-              "renderStatusMessage": "function renderStatusMessage({ jobs })"
+              "n_props": "jobs",
+              "d_empty": "jobs.length === 0",
+              "n_onboard": "No jobs yet",
+              "n_active": "ternary"
             },
-            "tones": { "jobs": "data", "text": "data", "renderStatusMessage": "idle" },
-            "arrows": [["jobs", "text"]]
+            "tones": {
+              "n_props": "data",
+              "d_empty": "data",
+              "n_onboard": "idle",
+              "n_active": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Select paragraph message inside StatusMessage ternary branch cleanly.",
+            "caption": "Return the onboarding paragraph when jobs length checks true.",
+            "activeNodeId": "n_onboard",
+            "activeEdge": [
+              "d_empty",
+              "n_onboard"
+            ],
+            "visitedNodeIds": [
+              "n_props",
+              "d_empty",
+              "n_onboard"
+            ],
+            "branchLabel": "No jobs yet. Add your first one!",
+            "tone": "ok",
             "values": {
-              "jobs": "jobs = [] (length 0)",
-              "text": "'No jobs yet. Add your first one!'",
-              "renderStatusMessage": "<p>No jobs yet. Add your first one!</p>"
+              "n_props": "[]",
+              "d_empty": "true",
+              "n_onboard": "<p>No jobs yet. Add your first one!</p>",
+              "n_active": "No jobs yet. Add your first one!"
             },
-            "tones": { "jobs": "data", "text": "ok", "renderStatusMessage": "ok" },
-            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+            "tones": {
+              "n_props": "data",
+              "d_empty": "ok",
+              "n_onboard": "ok",
+              "n_active": "idle"
+            }
           },
           {
             "at": "say9",
-            "caption": "Verify empty onboarding prompt and populated plural array prints cleanly.",
+            "caption": "Trace populated job arrays taking the fallback branch cleanly.",
+            "activeNodeId": "n_active",
+            "activeEdge": [
+              "d_empty",
+              "n_active"
+            ],
+            "visitedNodeIds": [
+              "n_props",
+              "d_empty",
+              "n_active"
+            ],
+            "branchLabel": "You have 2 jobs",
+            "tone": "ok",
             "values": {
-              "jobs": "[{}, {}] and [{}, {}, {}]",
-              "text": "'You have 2 jobs'",
-              "renderStatusMessage": "<p>You have 3 jobs</p>"
+              "n_props": "[{}, {}]",
+              "d_empty": "fallback",
+              "n_onboard": "<p>No jobs yet. Add your first one!</p>",
+              "n_active": "<p>You have 2 jobs</p>"
             },
-            "tones": { "jobs": "ok", "text": "ok", "renderStatusMessage": "ok" },
-            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+            "tones": {
+              "n_props": "ok",
+              "d_empty": "data",
+              "n_onboard": "idle",
+              "n_active": "ok"
+            }
           },
           {
             "at": "say13",
-            "caption": "Check array length cleanly across empty and active job records.",
+            "caption": "Pick cleanly between two JSX branches with one single ternary.",
+            "activeNodeId": "n_active",
+            "activeEdge": [
+              "d_empty",
+              "n_active"
+            ],
+            "visitedNodeIds": [
+              "n_props",
+              "d_empty",
+              "n_onboard",
+              "n_active"
+            ],
+            "branchLabel": "<p>You have 4 jobs</p>",
+            "tone": "ok",
             "values": {
-              "jobs": "{ jobs: unknown[] } accepts any job items",
-              "text": "'You have 4 jobs'",
-              "renderStatusMessage": "<p>You have 4 jobs</p>"
+              "n_props": "unknown[]",
+              "d_empty": "You have 4 jobs",
+              "n_onboard": "<p>No jobs yet. Add your first one!</p>",
+              "n_active": "<p>You have 4 jobs</p>"
             },
-            "tones": { "jobs": "data", "text": "ok", "renderStatusMessage": "ok" },
-            "arrows": [["jobs", "text"], ["text", "renderStatusMessage"]]
+            "tones": {
+              "n_props": "ok",
+              "d_empty": "ok",
+              "n_onboard": "idle",
+              "n_active": "ok"
+            }
           }
         ]
       }
@@ -124,144 +384,196 @@
       "codeHash": "774eaf5de49578a2b1a8b4c30fc0ce6a9f892e6a014a60b0ecc846dd22b1e9f4",
       "spec": {
         "template": "compare",
-        "title": "Implicit Empty Values vs Explicit null Hide Contract",
-        "leftLabel": "Accidental Returns (Quotes / undefined)",
+        "title": "Accidental Empty Values vs Explicit null Hide Contract",
+        "leftLabel": "Accidental Returns (Quotes / Empty Tag)",
         "rightLabel": "Clean React Hide (Explicit null)",
         "steps": [
           {
             "at": "say2",
-            "caption": "Return JavaScript keyword null to skip creating empty tag.",
+            "caption": "Return JavaScript keyword null to skip creating empty tags.",
             "left": {
               "code": "return <span></span>;",
-              "result": { "text": "empty" },
+              "result": {
+                "text": "<span></span>"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Creates empty DOM node"
+              ]
             },
             "right": {
               "code": "return null;",
-              "result": { "var": "appliedResult", "line": 7 },
+              "result": {
+                "var": "appliedResult",
+                "line": 7
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Zero DOM nodes inserted"
+              ]
             }
           },
           {
             "at": "say5",
-            "caption": "Avoid literal string word inside quotes instead of hiding badge.",
+            "caption": "Avoid literal quoted string words instead of hiding the badge.",
             "left": {
               "code": "return 'null';",
-              "result": { "text": "literal word" },
+              "result": {
+                "text": "'null'"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Prints literal word null"
+              ]
             },
             "right": {
               "code": "if (status !== 'offer') return null;",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Applied === null? true"
+              ]
             }
           },
           {
             "at": "say8",
             "caption": "Compare direct null equality checks against visible span badge HTML.",
             "left": {
-              "code": "OfferBadge({ status: 'applied' })",
-              "result": { "out": 3 },
+              "code": "renderOfferBadge({ status: 'interview' })",
+              "result": {
+                "var": "interviewResult",
+                "line": 8
+              },
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Interview === null? true"
+              ]
             },
             "right": {
-              "code": "OfferBadge({ status: 'offer' })",
-              "result": { "out": 1 },
+              "code": "renderOfferBadge({ status: 'offer' })",
+              "result": {
+                "var": "offerResult",
+                "line": 6
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Renders Offer! badge span"
+              ]
             }
           },
           {
             "at": "say12",
-            "caption": "Enforce strict lowercase status string matching on every badge.",
+            "caption": "Enforce strict lowercase status matching across every badge.",
             "left": {
-              "code": "status: 'Offer '",
-              "result": { "out": 4 },
+              "code": "renderOfferBadge({ status: '' })",
+              "result": {
+                "var": "emptyResult",
+                "line": 9
+              },
               "tone": "idle",
-              "checks": []
+              "checks": [
+                "Empty === null? true"
+              ]
             },
             "right": {
               "code": "status === 'offer'",
-              "result": { "var": "offerResult", "line": 6 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Lowercase offer renders badge"
+              ]
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Implicit Empty Values vs Explicit null Hide Contract",
-        "leftLabel": "Accidental Returns (Quotes / undefined)",
+        "title": "Accidental Empty Values vs Explicit null Hide Contract",
+        "leftLabel": "Accidental Returns (Quotes / Empty Tag)",
         "rightLabel": "Clean React Hide (Explicit null)",
         "steps": [
           {
             "at": "say2",
-            "caption": "Return JavaScript keyword null to skip creating empty tag.",
+            "caption": "Return JavaScript keyword null to skip creating empty tags.",
             "left": {
               "code": "return <span></span>;",
-              "result": "Creates unwanted extra empty DOM element",
+              "result": "<span></span>",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Creates empty DOM node"
+              ]
             },
             "right": {
               "code": "return null;",
-              "result": "Zero DOM nodes inserted into card slot",
+              "result": "null",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Zero DOM nodes inserted"
+              ]
             }
           },
           {
             "at": "say5",
-            "caption": "Avoid literal string word inside quotes instead of hiding badge.",
+            "caption": "Avoid literal quoted string words instead of hiding the badge.",
             "left": {
               "code": "return 'null';",
-              "result": "Prints literal text 'null' beside every card!",
+              "result": "'null'",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Prints literal word null"
+              ]
             },
             "right": {
               "code": "if (status !== 'offer') return null;",
-              "result": "Applied === null? true (hides cleanly)",
+              "result": "Applied === null? true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Applied === null? true"
+              ]
             }
           },
           {
             "at": "say8",
             "caption": "Compare direct null equality checks against visible span badge HTML.",
             "left": {
-              "code": "OfferBadge({ status: 'applied' })",
-              "result": "Direct === null passes cleanly (Interview === null? true)",
+              "code": "renderOfferBadge({ status: 'interview' })",
+              "result": "null",
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Interview === null? true"
+              ]
             },
             "right": {
-              "code": "OfferBadge({ status: 'offer' })",
+              "code": "renderOfferBadge({ status: 'offer' })",
               "result": "<span class=\"badge-offer\">Offer!</span>",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Renders Offer! badge span"
+              ]
             }
           },
           {
             "at": "say12",
-            "caption": "Enforce strict lowercase status string matching on every badge.",
+            "caption": "Enforce strict lowercase status matching across every badge.",
             "left": {
-              "code": "status: 'Offer '",
-              "result": "Strict === 'offer' returns null (case mismatch)",
+              "code": "renderOfferBadge({ status: '' })",
+              "result": "null",
               "tone": "idle",
-              "checks": []
+              "checks": [
+                "Empty === null? true"
+              ]
             },
             "right": {
               "code": "status === 'offer'",
-              "result": "Uniform lowercase 'offer' renders Offer! badge",
+              "result": "Offer output: <span class=\"badge-offer\">Offer!</span>",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Lowercase offer renders badge"
+              ]
             }
           }
         ]
@@ -272,106 +584,313 @@
       "partTitle": "Logical AND (&&) and Avoiding the Falsy Zero (0) Bug",
       "codeHash": "72a120692dea8fb99d2e4a5572808d19129d15c2bd357ade685e0b6015fa0daa",
       "spec": {
-        "template": "boxes",
-        "title": "Boolean Guard vs Raw Numeric Short-Circuit (&&)",
-        "boxes": [
-          { "id": "count", "label": "count", "tappable": true },
-          { "id": "buggyBanner", "label": "buggyBanner", "tappable": true },
-          { "id": "safeBanner", "label": "safeBanner", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Security Gate: Blocking Falsy Zero (0) Before JSX",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "a_count",
+            "label": "count",
+            "role": "Raw Number",
+            "tappable": true
+          },
+          {
+            "id": "a_guard",
+            "label": "Boolean",
+            "role": "Strict Gate",
+            "tappable": true
+          },
+          {
+            "id": "a_buggy",
+            "label": "buggyBanner",
+            "role": "Leaks Zero",
+            "tappable": true
+          },
+          {
+            "id": "a_safe",
+            "label": "safeBanner",
+            "role": "Clean Hide",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Spot empty interviews array handing falsy number straight to React.",
-            "values": {
-              "count": { "text": "0" },
-              "buggyBanner": { "var": "buggyBanner", "line": 8 },
-              "safeBanner": { "text": "invisible" }
+            "caption": "Watch an empty array hand falsy zero straight into React JSX.",
+            "activeId": "a_buggy",
+            "activeIds": [
+              "a_count",
+              "a_buggy"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "count": "data", "buggyBanner": "error", "safeBanner": "idle" }
+            "statusBadge": {
+              "text": "0 &&"
+            },
+            "tone": "error",
+            "values": {
+              "a_count": {
+                "text": "count"
+              },
+              "a_guard": {
+                "text": "raw number"
+              },
+              "a_buggy": {
+                "out": 1
+              },
+              "a_safe": {
+                "text": "false"
+              }
+            },
+            "tones": {
+              "a_count": "data",
+              "a_guard": "error",
+              "a_buggy": "error",
+              "a_safe": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Coerce left operand into strict true or false boolean condition.",
-            "values": {
-              "count": { "text": "count > 0" },
-              "buggyBanner": { "text": "Boolean" },
-              "safeBanner": { "var": "safeBanner", "line": 12 }
+            "caption": "Make the left operand evaluate strictly to a true or false boolean.",
+            "activeId": "a_guard",
+            "activeIds": [
+              "a_count",
+              "a_guard",
+              "a_safe"
+            ],
+            "callout": {
+              "text": "count > 0"
             },
-            "tones": { "count": "data", "buggyBanner": "idle", "safeBanner": "ok" }
+            "statusBadge": {
+              "text": "Boolean"
+            },
+            "tone": "data",
+            "values": {
+              "a_count": {
+                "text": "count > 0"
+              },
+              "a_guard": {
+                "text": "false"
+              },
+              "a_buggy": {
+                "out": 1
+              },
+              "a_safe": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "a_count": "data",
+              "a_guard": "ok",
+              "a_buggy": "idle",
+              "a_safe": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Confirm buggy count output emits while safe guard stays invisible.",
-            "values": {
-              "count": { "text": "count = 3" },
-              "buggyBanner": { "out": 1 },
-              "safeBanner": { "out": 2 }
+            "caption": "Confirm buggy output emits text while safe guard stays invisible.",
+            "activeId": "a_safe",
+            "activeIds": [
+              "a_guard",
+              "a_safe"
+            ],
+            "callout": {
+              "out": 2
             },
-            "tones": { "count": "ok", "buggyBanner": "error", "safeBanner": "ok" }
+            "statusBadge": "ALLOW: count > 0",
+            "tone": "ok",
+            "values": {
+              "a_count": {
+                "text": "count > 0"
+              },
+              "a_guard": {
+                "text": "boolean"
+              },
+              "a_buggy": {
+                "out": 1
+              },
+              "a_safe": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "a_count": "ok",
+              "a_guard": "ok",
+              "a_buggy": "error",
+              "a_safe": "ok"
+            }
           },
           {
             "at": "say12",
-            "caption": "Guard string presence cleanly before painting empty note blocks.",
-            "values": {
-              "count": { "text": "noteText" },
-              "buggyBanner": { "out": 1 },
-              "safeBanner": { "out": 3 }
+            "caption": "Guard string noteText presence cleanly before painting empty notes.",
+            "activeId": "a_guard",
+            "activeIds": [
+              "a_count",
+              "a_guard",
+              "a_safe"
+            ],
+            "callout": {
+              "out": 3
             },
-            "tones": { "count": "data", "buggyBanner": "error", "safeBanner": "ok" }
+            "statusBadge": {
+              "text": "Boolean(noteText)"
+            },
+            "tone": "ok",
+            "values": {
+              "a_count": {
+                "text": "noteText"
+              },
+              "a_guard": {
+                "text": "Boolean(noteText)"
+              },
+              "a_buggy": {
+                "text": "noteText.length"
+              },
+              "a_safe": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "a_count": "data",
+              "a_guard": "ok",
+              "a_buggy": "error",
+              "a_safe": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Boolean Guard vs Raw Numeric Short-Circuit (&&)",
-        "boxes": [
-          { "id": "count", "label": "count", "tappable": true },
-          { "id": "buggyBanner", "label": "buggyBanner", "tappable": true },
-          { "id": "safeBanner", "label": "safeBanner", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Security Gate: Blocking Falsy Zero (0) Before JSX",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "a_count",
+            "label": "count",
+            "role": "Raw Number",
+            "tappable": true
+          },
+          {
+            "id": "a_guard",
+            "label": "Boolean",
+            "role": "Strict Gate",
+            "tappable": true
+          },
+          {
+            "id": "a_buggy",
+            "label": "buggyBanner",
+            "role": "Leaks Zero",
+            "tappable": true
+          },
+          {
+            "id": "a_safe",
+            "label": "safeBanner",
+            "role": "Clean Hide",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Spot empty interviews array handing falsy number straight to React.",
+            "caption": "Watch an empty array hand falsy zero straight into React JSX.",
+            "activeId": "a_buggy",
+            "activeIds": [
+              "a_count",
+              "a_buggy"
+            ],
+            "callout": "Buggy (0): \"0\"",
+            "statusBadge": "0 &&",
+            "tone": "error",
             "values": {
-              "count": "count = 0 (empty interviews)",
-              "buggyBanner": "0 && '<p>...' returns 0 -> prints stray '0'",
-              "safeBanner": "(waiting for > 0 guard)"
+              "a_count": "count",
+              "a_guard": "raw number",
+              "a_buggy": "Buggy (0): \"0\"",
+              "a_safe": "false"
             },
-            "tones": { "count": "data", "buggyBanner": "error", "safeBanner": "idle" }
+            "tones": {
+              "a_count": "data",
+              "a_guard": "error",
+              "a_buggy": "error",
+              "a_safe": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Coerce left operand into strict true or false boolean condition.",
+            "caption": "Make the left operand evaluate strictly to a true or false boolean.",
+            "activeId": "a_guard",
+            "activeIds": [
+              "a_count",
+              "a_guard",
+              "a_safe"
+            ],
+            "callout": "count > 0",
+            "statusBadge": "Boolean",
+            "tone": "data",
             "values": {
-              "count": "0 > 0 === false",
-              "buggyBanner": "Raw count && passes 0 directly to JSX",
-              "safeBanner": "false && '<p>...' -> React renders nothing"
+              "a_count": "count > 0",
+              "a_guard": "false",
+              "a_buggy": "Buggy (0): \"0\"",
+              "a_safe": "Safe  (0): \"\""
             },
-            "tones": { "count": "data", "buggyBanner": "idle", "safeBanner": "ok" }
+            "tones": {
+              "a_count": "data",
+              "a_guard": "ok",
+              "a_buggy": "idle",
+              "a_safe": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Confirm buggy count output emits while safe guard stays invisible.",
+            "caption": "Confirm buggy output emits text while safe guard stays invisible.",
+            "activeId": "a_safe",
+            "activeIds": [
+              "a_guard",
+              "a_safe"
+            ],
+            "callout": "Safe  (0): \"\"",
+            "statusBadge": "ALLOW: count > 0",
+            "tone": "ok",
             "values": {
-              "count": "Tested at count = 0 and count = 3",
-              "buggyBanner": "Buggy (0): \"0\"",
-              "safeBanner": "Safe  (0): \"\""
+              "a_count": "count > 0",
+              "a_guard": "boolean",
+              "a_buggy": "Buggy (0): \"0\"",
+              "a_safe": "Safe  (3): <p>3 interviews</p>"
             },
-            "tones": { "count": "ok", "buggyBanner": "error", "safeBanner": "ok" }
+            "tones": {
+              "a_count": "ok",
+              "a_guard": "ok",
+              "a_buggy": "error",
+              "a_safe": "ok"
+            }
           },
           {
             "at": "say12",
-            "caption": "Guard string presence cleanly before painting empty note blocks.",
+            "caption": "Guard string noteText presence cleanly before painting empty notes.",
+            "activeId": "a_guard",
+            "activeIds": [
+              "a_count",
+              "a_guard",
+              "a_safe"
+            ],
+            "callout": "Safe  (3): <p>3 interviews</p>",
+            "statusBadge": "Boolean(noteText)",
+            "tone": "ok",
             "values": {
-              "count": "noteText.trim().length > 0",
-              "buggyBanner": "noteText.length && ... flashes '0' on empty",
-              "safeBanner": "Safe  (3): <p>3 interviews</p>"
+              "a_count": "noteText",
+              "a_guard": "Boolean(noteText)",
+              "a_buggy": "noteText.length",
+              "a_safe": "Safe  (3): <p>3 interviews</p>"
             },
-            "tones": { "count": "data", "buggyBanner": "error", "safeBanner": "ok" }
+            "tones": {
+              "a_count": "data",
+              "a_guard": "ok",
+              "a_buggy": "error",
+              "a_safe": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -379,114 +898,429 @@
       "partTitle": "Keeping Code Flat with Early Return Guard Clauses",
       "codeHash": "61c015f693f3d436835da4fbc887c841f804ef2ed3a994b14279e5bdf8a4bc05",
       "spec": {
-        "template": "states",
-        "title": "Top-Down Early Return Guard Funnel",
-        "states": [
-          { "id": "enter", "label": "Component Entry" },
-          { "id": "hint", "label": "Missing Prompt" },
-          { "id": "hidden", "label": "Archived Null" },
-          { "id": "card", "label": "Active Detail Card" }
+        "template": "decision-flow",
+        "title": "Early Return Guard Gates: !job -> job.archived -> Active Card",
+        "nodes": [
+          {
+            "id": "n_in",
+            "label": "job",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_missing",
+            "label": "Missing",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_hint",
+            "label": "Select a job",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_arch",
+            "label": "job.archived",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_null",
+            "label": "null",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_card",
+            "label": "Active",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_in",
+            "to": "d_missing",
+            "label": "enter"
+          },
+          {
+            "from": "d_missing",
+            "to": "n_hint",
+            "label": "Yes missing"
+          },
+          {
+            "from": "d_missing",
+            "to": "d_arch",
+            "label": "No exists"
+          },
+          {
+            "from": "d_arch",
+            "to": "n_null",
+            "label": "Yes archived"
+          },
+          {
+            "from": "d_arch",
+            "to": "n_card",
+            "label": "No active"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Place guard lines for special edge cases before main component.",
-            "currentState": "enter",
-            "transition": {
-              "from": "enter",
-              "to": "hint",
-              "label": { "var": "renderJobDetails", "line": 1 }
+            "caption": "Place early return guard lines at the top before active JSX.",
+            "activeNodeId": "n_hint",
+            "activeEdge": [
+              "d_missing",
+              "n_hint"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_missing",
+              "n_hint"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tone": "data"
+            "tone": "ok",
+            "values": {
+              "n_in": {
+                "text": "null"
+              },
+              "d_missing": {
+                "text": "if (!job)"
+              },
+              "n_hint": {
+                "out": 1
+              },
+              "d_arch": {
+                "text": "if (job.archived)"
+              }
+            },
+            "tones": {
+              "n_in": "data",
+              "d_missing": "ok",
+              "n_hint": "ok",
+              "d_arch": "idle",
+              "n_null": "idle",
+              "n_card": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Check missing job before archived to avoid null crash.",
-            "currentState": "hidden",
-            "transition": {
-              "from": "enter",
-              "to": "hidden",
-              "label": { "var": "archivedOut", "line": 12 }
+            "caption": "Check missing job first before reading archived properties safely.",
+            "activeNodeId": "d_arch",
+            "activeEdge": [
+              "d_missing",
+              "d_arch"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_missing",
+              "d_arch"
+            ],
+            "branchLabel": {
+              "text": "if (!job)"
             },
-            "tone": "ok"
+            "tone": "data",
+            "values": {
+              "n_in": {
+                "text": "job"
+              },
+              "d_missing": {
+                "text": "false"
+              },
+              "d_arch": {
+                "text": "if (job.archived)"
+              },
+              "n_null": {
+                "var": "archivedOut",
+                "line": 12
+              }
+            },
+            "tones": {
+              "n_in": "data",
+              "d_missing": "ok",
+              "d_arch": "data",
+              "n_hint": "idle",
+              "n_null": "idle",
+              "n_card": "idle"
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Exit cleanly with explicit null when an archived role hits the guard.",
+            "activeNodeId": "n_null",
+            "activeEdge": [
+              "d_arch",
+              "n_null"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_missing",
+              "d_arch",
+              "n_null"
+            ],
+            "branchLabel": {
+              "out": 2
+            },
+            "tone": "ok",
+            "values": {
+              "n_in": {
+                "text": "Figma"
+              },
+              "d_arch": {
+                "text": "true"
+              },
+              "n_null": {
+                "var": "archivedOut",
+                "line": 12
+              },
+              "n_card": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_in": "data",
+              "d_missing": "ok",
+              "d_arch": "ok",
+              "n_hint": "idle",
+              "n_null": "ok",
+              "n_card": "idle"
+            }
           },
           {
             "at": "say8",
-            "caption": "Inspect console outputs for null hint and active role card.",
-            "currentState": "card",
-            "transition": {
-              "from": "enter",
-              "to": "card",
-              "label": { "out": 3 }
+            "caption": "Render the active Frontend card once both early guards pass.",
+            "activeNodeId": "n_card",
+            "activeEdge": [
+              "d_arch",
+              "n_card"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_missing",
+              "d_arch",
+              "n_card"
+            ],
+            "branchLabel": "No active",
+            "tone": "ok",
+            "values": {
+              "n_in": {
+                "text": "Vercel"
+              },
+              "d_arch": {
+                "text": "false"
+              },
+              "n_null": {
+                "var": "archivedOut",
+                "line": 12
+              },
+              "n_card": {
+                "out": 3
+              }
             },
-            "tone": "ok"
-          },
-          {
-            "at": "say10",
-            "caption": "Keep shared missing prompt guard clean inside child component.",
-            "currentState": "hint",
-            "transition": {
-              "from": "enter",
-              "to": "hint",
-              "label": { "out": 1 }
-            },
-            "tone": "data"
+            "tones": {
+              "n_in": "ok",
+              "d_missing": "ok",
+              "d_arch": "data",
+              "n_hint": "idle",
+              "n_null": "idle",
+              "n_card": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Top-Down Early Return Guard Funnel",
-        "states": [
-          { "id": "enter", "label": "Component Entry" },
-          { "id": "hint", "label": "Missing Prompt" },
-          { "id": "hidden", "label": "Archived Null" },
-          { "id": "card", "label": "Active Detail Card" }
+        "template": "decision-flow",
+        "title": "Early Return Guard Gates: !job -> job.archived -> Active Card",
+        "nodes": [
+          {
+            "id": "n_in",
+            "label": "job",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_missing",
+            "label": "Missing",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_hint",
+            "label": "Select a job",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_arch",
+            "label": "job.archived",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_null",
+            "label": "null",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_card",
+            "label": "Active",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_in",
+            "to": "d_missing",
+            "label": "enter"
+          },
+          {
+            "from": "d_missing",
+            "to": "n_hint",
+            "label": "Yes missing"
+          },
+          {
+            "from": "d_missing",
+            "to": "d_arch",
+            "label": "No exists"
+          },
+          {
+            "from": "d_arch",
+            "to": "n_null",
+            "label": "Yes archived"
+          },
+          {
+            "from": "d_arch",
+            "to": "n_card",
+            "label": "No active"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Place guard lines for special edge cases before main component.",
-            "currentState": "enter",
-            "transition": {
-              "from": "enter",
-              "to": "hint",
-              "label": "if (!job) & if (job.archived) sit cleanly at top"
+            "caption": "Place early return guard lines at the top before active JSX.",
+            "activeNodeId": "n_hint",
+            "activeEdge": [
+              "d_missing",
+              "n_hint"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_missing",
+              "n_hint"
+            ],
+            "branchLabel": "Missing: <p>Select a job</p>",
+            "tone": "ok",
+            "values": {
+              "n_in": "null",
+              "d_missing": "if (!job)",
+              "n_hint": "Missing: <p>Select a job</p>",
+              "d_arch": "if (job.archived)"
             },
-            "tone": "data"
+            "tones": {
+              "n_in": "data",
+              "d_missing": "ok",
+              "n_hint": "ok",
+              "d_arch": "idle",
+              "n_null": "idle",
+              "n_card": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Check missing job before archived to avoid null crash.",
-            "currentState": "hidden",
-            "transition": {
-              "from": "enter",
-              "to": "hidden",
-              "label": "Archived role returns explicit null safely"
+            "caption": "Check missing job first before reading archived properties safely.",
+            "activeNodeId": "d_arch",
+            "activeEdge": [
+              "d_missing",
+              "d_arch"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_missing",
+              "d_arch"
+            ],
+            "branchLabel": "if (!job)",
+            "tone": "data",
+            "values": {
+              "n_in": "job",
+              "d_missing": "false",
+              "d_arch": "if (job.archived)",
+              "n_null": "null"
             },
-            "tone": "ok"
+            "tones": {
+              "n_in": "data",
+              "d_missing": "ok",
+              "d_arch": "data",
+              "n_hint": "idle",
+              "n_null": "idle",
+              "n_card": "idle"
+            }
+          },
+          {
+            "at": "say7",
+            "caption": "Exit cleanly with explicit null when an archived role hits the guard.",
+            "activeNodeId": "n_null",
+            "activeEdge": [
+              "d_arch",
+              "n_null"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_missing",
+              "d_arch",
+              "n_null"
+            ],
+            "branchLabel": "Archived === null? true",
+            "tone": "ok",
+            "values": {
+              "n_in": "Figma",
+              "d_arch": "true",
+              "n_null": "null",
+              "n_card": "Archived === null? true"
+            },
+            "tones": {
+              "n_in": "data",
+              "d_missing": "ok",
+              "d_arch": "ok",
+              "n_hint": "idle",
+              "n_null": "ok",
+              "n_card": "idle"
+            }
           },
           {
             "at": "say8",
-            "caption": "Inspect console outputs for null hint and active role card.",
-            "currentState": "card",
-            "transition": {
-              "from": "enter",
-              "to": "card",
-              "label": "<section><h3>Frontend</h3><p>Vercel</p></section>"
+            "caption": "Render the active Frontend card once both early guards pass.",
+            "activeNodeId": "n_card",
+            "activeEdge": [
+              "d_arch",
+              "n_card"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_missing",
+              "d_arch",
+              "n_card"
+            ],
+            "branchLabel": "No active",
+            "tone": "ok",
+            "values": {
+              "n_in": "Vercel",
+              "d_arch": "false",
+              "n_null": "null",
+              "n_card": "Active: <section><h3>Frontend</h3><p>Vercel</p></section>"
             },
-            "tone": "ok"
-          },
-          {
-            "at": "say10",
-            "caption": "Keep shared missing prompt guard clean inside child component.",
-            "currentState": "hint",
-            "transition": {
-              "from": "enter",
-              "to": "hint",
-              "label": "Missing: <p>Select a job</p> across all callers"
-            },
-            "tone": "data"
+            "tones": {
+              "n_in": "ok",
+              "d_missing": "ok",
+              "d_arch": "data",
+              "n_hint": "idle",
+              "n_null": "idle",
+              "n_card": "ok"
+            }
           }
         ]
       }
@@ -496,112 +1330,478 @@
       "partTitle": "Handling 3+ Stages Cleanly with a Lookup Object",
       "codeHash": "d832703a1fa1bc994120787ee82ae6b3905d1309d242ad621f5fb8ea2d8f824b",
       "spec": {
-        "template": "flow",
-        "title": "Dictionary Lookup Table (STAGE_STYLES) with Fallback",
+        "template": "architecture-map",
+        "title": "Lookup Architecture: status -> STAGE_STYLES -> ?? Fallback -> <span>",
+        "groups": [
+          {
+            "id": "g_in",
+            "label": "Input Prop",
+            "tone": "data"
+          },
+          {
+            "id": "g_map",
+            "label": "Lookup Dictionary",
+            "tone": "ok"
+          },
+          {
+            "id": "g_ui",
+            "label": "Rendered Badge",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "status", "label": "status", "tappable": true },
-          { "id": "STAGE_STYLES", "label": "STAGE_STYLES", "tappable": true },
-          { "id": "stage", "label": "stage", "tappable": true }
+          {
+            "id": "n_status",
+            "label": "status",
+            "groupId": "g_in",
+            "subtitle": "Stage Key",
+            "tappable": true
+          },
+          {
+            "id": "n_dict",
+            "label": "STAGE_STYLES",
+            "groupId": "g_map",
+            "subtitle": "Lookup Object",
+            "tappable": true
+          },
+          {
+            "id": "n_fallback",
+            "label": "Saved",
+            "groupId": "g_map",
+            "subtitle": "?? Fallback",
+            "tappable": true
+          },
+          {
+            "id": "n_badge",
+            "label": "stage",
+            "groupId": "g_ui",
+            "subtitle": "<span> Output",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_status",
+            "to": "n_dict",
+            "label": "key lookup"
+          },
+          {
+            "from": "n_dict",
+            "to": "n_fallback",
+            "label": "?? miss",
+            "dashed": true
+          },
+          {
+            "from": "n_dict",
+            "to": "n_badge",
+            "label": "hit config"
+          },
+          {
+            "from": "n_fallback",
+            "to": "n_badge",
+            "label": "default"
+          }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Replace painful nested ternaries across multiple job stages cleanly.",
-            "values": {
-              "status": { "text": "applied" },
-              "STAGE_STYLES": { "var": "STAGE_STYLES", "line": 1 },
-              "stage": { "text": "" }
+            "at": "say3",
+            "caption": "Define STAGE_STYLES once outside the component to map status.",
+            "activeGroupId": "g_map",
+            "activeNodeId": "n_dict",
+            "activeEdge": [
+              "n_status",
+              "n_dict"
+            ],
+            "packetLabel": {
+              "text": "STAGE_STYLES"
             },
-            "tones": { "status": "data", "STAGE_STYLES": "data", "stage": "idle" },
-            "arrows": [["status", "STAGE_STYLES"]]
+            "tone": "data",
+            "values": {
+              "n_status": {
+                "text": "applied"
+              },
+              "n_dict": {
+                "var": "STAGE_STYLES",
+                "line": 1
+              },
+              "n_fallback": {
+                "text": "badge-slate"
+              },
+              "n_badge": {
+                "out": 1
+              }
+            },
+            "badges": {
+              "n_dict": "lookup",
+              "n_badge": {
+                "var": "stage",
+                "line": 9,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "n_status": "data",
+              "n_dict": "data",
+              "n_fallback": "idle",
+              "n_badge": "ok"
+            }
           },
           {
             "at": "say5",
-            "caption": "Pair dictionary lookup with fallback for unexpected status keys.",
-            "values": {
-              "status": { "text": "draft" },
-              "STAGE_STYLES": { "var": "stage", "line": 9 },
-              "stage": { "out": 4 }
+            "caption": "Pair dictionary lookup with nullish fallback for unknown status.",
+            "activeGroupId": "g_map",
+            "activeNodeId": "n_fallback",
+            "activeEdges": [
+              [
+                "n_status",
+                "n_dict"
+              ],
+              [
+                "n_dict",
+                "n_fallback"
+              ],
+              [
+                "n_fallback",
+                "n_badge"
+              ]
+            ],
+            "packetLabel": {
+              "out": 4
             },
-            "tones": { "status": "data", "STAGE_STYLES": "ok", "stage": "ok" },
-            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
+            "tone": "ok",
+            "values": {
+              "n_status": {
+                "text": "draft"
+              },
+              "n_dict": {
+                "text": "undefined"
+              },
+              "n_fallback": {
+                "var": "stage",
+                "line": 9,
+                "hit": 4
+              },
+              "n_badge": {
+                "out": 4
+              }
+            },
+            "badges": {
+              "n_fallback": "?? default",
+              "n_badge": "Saved"
+            },
+            "tones": {
+              "n_status": "data",
+              "n_dict": "idle",
+              "n_fallback": "ok",
+              "n_badge": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Output distinct badge markup across applied, interview, offer, and draft.",
-            "values": {
-              "status": { "text": "offer" },
-              "STAGE_STYLES": { "out": 2 },
-              "stage": { "out": 3 }
+            "caption": "Render matching interview and offer badge spans from one tag.",
+            "activeGroupId": "g_ui",
+            "activeNodeId": "n_badge",
+            "activeEdges": [
+              [
+                "n_status",
+                "n_dict"
+              ],
+              [
+                "n_dict",
+                "n_badge"
+              ]
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "status": "ok", "STAGE_STYLES": "ok", "stage": "ok" },
-            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
+            "tone": "ok",
+            "values": {
+              "n_status": {
+                "text": "offer"
+              },
+              "n_dict": {
+                "var": "stage",
+                "line": 9,
+                "hit": 3
+              },
+              "n_fallback": {
+                "out": 2
+              },
+              "n_badge": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "n_dict": "hit",
+              "n_badge": {
+                "var": "stage",
+                "line": 9,
+                "hit": 2
+              }
+            },
+            "tones": {
+              "n_status": "ok",
+              "n_dict": "ok",
+              "n_fallback": "data",
+              "n_badge": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "Protect lookup with default fallback so undefined never crashes.",
-            "values": {
-              "status": { "text": "unknown" },
-              "STAGE_STYLES": { "var": "stage", "line": 9 },
-              "stage": { "out": 4 }
+            "caption": "Guarantee stage stays a real object with default fallback protection.",
+            "activeGroupId": "g_ui",
+            "activeNodeId": "n_badge",
+            "activeEdges": [
+              [
+                "n_dict",
+                "n_fallback"
+              ],
+              [
+                "n_fallback",
+                "n_badge"
+              ]
+            ],
+            "packetLabel": {
+              "text": "stage"
             },
-            "tones": { "status": "idle", "STAGE_STYLES": "ok", "stage": "ok" },
-            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
+            "tone": "ok",
+            "values": {
+              "n_status": {
+                "text": "unknown"
+              },
+              "n_dict": {
+                "var": "STAGE_STYLES",
+                "line": 1
+              },
+              "n_fallback": {
+                "var": "stage",
+                "line": 9,
+                "hit": 4
+              },
+              "n_badge": {
+                "out": 4
+              }
+            },
+            "badges": {
+              "n_dict": "safe ??",
+              "n_badge": "Saved"
+            },
+            "tones": {
+              "n_status": "idle",
+              "n_dict": "ok",
+              "n_fallback": "ok",
+              "n_badge": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Dictionary Lookup Table (STAGE_STYLES) with Fallback",
+        "template": "architecture-map",
+        "title": "Lookup Architecture: status -> STAGE_STYLES -> ?? Fallback -> <span>",
+        "groups": [
+          {
+            "id": "g_in",
+            "label": "Input Prop",
+            "tone": "data"
+          },
+          {
+            "id": "g_map",
+            "label": "Lookup Dictionary",
+            "tone": "ok"
+          },
+          {
+            "id": "g_ui",
+            "label": "Rendered Badge",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "status", "label": "status", "tappable": true },
-          { "id": "STAGE_STYLES", "label": "STAGE_STYLES", "tappable": true },
-          { "id": "stage", "label": "stage", "tappable": true }
+          {
+            "id": "n_status",
+            "label": "status",
+            "groupId": "g_in",
+            "subtitle": "Stage Key",
+            "tappable": true
+          },
+          {
+            "id": "n_dict",
+            "label": "STAGE_STYLES",
+            "groupId": "g_map",
+            "subtitle": "Lookup Object",
+            "tappable": true
+          },
+          {
+            "id": "n_fallback",
+            "label": "Saved",
+            "groupId": "g_map",
+            "subtitle": "?? Fallback",
+            "tappable": true
+          },
+          {
+            "id": "n_badge",
+            "label": "stage",
+            "groupId": "g_ui",
+            "subtitle": "<span> Output",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_status",
+            "to": "n_dict",
+            "label": "key lookup"
+          },
+          {
+            "from": "n_dict",
+            "to": "n_fallback",
+            "label": "?? miss",
+            "dashed": true
+          },
+          {
+            "from": "n_dict",
+            "to": "n_badge",
+            "label": "hit config"
+          },
+          {
+            "from": "n_fallback",
+            "to": "n_badge",
+            "label": "default"
+          }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Replace painful nested ternaries across multiple job stages cleanly.",
+            "at": "say3",
+            "caption": "Define STAGE_STYLES once outside the component to map status.",
+            "activeGroupId": "g_map",
+            "activeNodeId": "n_dict",
+            "activeEdge": [
+              "n_status",
+              "n_dict"
+            ],
+            "packetLabel": "STAGE_STYLES",
+            "tone": "data",
             "values": {
-              "status": "status = 'applied' | 'interview' | 'offer' | 'rejected'",
-              "STAGE_STYLES": "1 dictionary holds label + className per stage",
-              "stage": "(resolved in 1 line)"
+              "n_status": "applied",
+              "n_dict": "{\"applied\":{\"label\":\"Applied\",\"className\":\"badge…",
+              "n_fallback": "badge-slate",
+              "n_badge": "<span class=\"badge-blue\">Applied</span>"
             },
-            "tones": { "status": "data", "STAGE_STYLES": "data", "stage": "idle" },
-            "arrows": [["status", "STAGE_STYLES"]]
+            "badges": {
+              "n_dict": "lookup",
+              "n_badge": "{\"label\":\"Applied\",\"className\":\"badge-blue\"}"
+            },
+            "tones": {
+              "n_status": "data",
+              "n_dict": "data",
+              "n_fallback": "idle",
+              "n_badge": "ok"
+            }
           },
           {
             "at": "say5",
-            "caption": "Pair dictionary lookup with fallback for unexpected status keys.",
+            "caption": "Pair dictionary lookup with nullish fallback for unknown status.",
+            "activeGroupId": "g_map",
+            "activeNodeId": "n_fallback",
+            "activeEdges": [
+              [
+                "n_status",
+                "n_dict"
+              ],
+              [
+                "n_dict",
+                "n_fallback"
+              ],
+              [
+                "n_fallback",
+                "n_badge"
+              ]
+            ],
+            "packetLabel": "<span class=\"badge-slate\">Saved</span>",
+            "tone": "ok",
             "values": {
-              "status": "status = 'draft' (unlisted)",
-              "STAGE_STYLES": "STAGE_STYLES['draft'] is undefined -> ?? fallback",
-              "stage": "<span class=\"badge-slate\">Saved</span>"
+              "n_status": "draft",
+              "n_dict": "undefined",
+              "n_fallback": "{\"label\":\"Saved\",\"className\":\"badge-slate\"}",
+              "n_badge": "<span class=\"badge-slate\">Saved</span>"
             },
-            "tones": { "status": "data", "STAGE_STYLES": "ok", "stage": "ok" },
-            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
+            "badges": {
+              "n_fallback": "?? default",
+              "n_badge": "Saved"
+            },
+            "tones": {
+              "n_status": "data",
+              "n_dict": "idle",
+              "n_fallback": "ok",
+              "n_badge": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Output distinct badge markup across applied, interview, offer, and draft.",
+            "caption": "Render matching interview and offer badge spans from one tag.",
+            "activeGroupId": "g_ui",
+            "activeNodeId": "n_badge",
+            "activeEdges": [
+              [
+                "n_status",
+                "n_dict"
+              ],
+              [
+                "n_dict",
+                "n_badge"
+              ]
+            ],
+            "packetLabel": "<span class=\"badge-green\">Offer!</span>",
+            "tone": "ok",
             "values": {
-              "status": "Single <span> renders every matched tone",
-              "STAGE_STYLES": "<span class=\"badge-amber\">Interview</span>",
-              "stage": "<span class=\"badge-green\">Offer!</span>"
+              "n_status": "offer",
+              "n_dict": "{\"label\":\"Offer!\",\"className\":\"badge-green\"}",
+              "n_fallback": "<span class=\"badge-amber\">Interview</span>",
+              "n_badge": "<span class=\"badge-green\">Offer!</span>"
             },
-            "tones": { "status": "ok", "STAGE_STYLES": "ok", "stage": "ok" },
-            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
+            "badges": {
+              "n_dict": "hit",
+              "n_badge": "{\"label\":\"Interview\",\"className\":\"badge-amber\"}"
+            },
+            "tones": {
+              "n_status": "ok",
+              "n_dict": "ok",
+              "n_fallback": "data",
+              "n_badge": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "Protect lookup with default fallback so undefined never crashes.",
+            "caption": "Guarantee stage stays a real object with default fallback protection.",
+            "activeGroupId": "g_ui",
+            "activeNodeId": "n_badge",
+            "activeEdges": [
+              [
+                "n_dict",
+                "n_fallback"
+              ],
+              [
+                "n_fallback",
+                "n_badge"
+              ]
+            ],
+            "packetLabel": "stage",
+            "tone": "ok",
             "values": {
-              "status": "Unexpected status passed at runtime",
-              "STAGE_STYLES": "?? default ensures stage is never undefined",
-              "stage": "<span class=\"badge-slate\">Saved</span>"
+              "n_status": "unknown",
+              "n_dict": "{\"applied\":{\"label\":\"Applied\",\"className\":\"badge…",
+              "n_fallback": "{\"label\":\"Saved\",\"className\":\"badge-slate\"}",
+              "n_badge": "<span class=\"badge-slate\">Saved</span>"
             },
-            "tones": { "status": "idle", "STAGE_STYLES": "ok", "stage": "ok" },
-            "arrows": [["status", "STAGE_STYLES"], ["STAGE_STYLES", "stage"]]
+            "badges": {
+              "n_dict": "safe ??",
+              "n_badge": "Saved"
+            },
+            "tones": {
+              "n_status": "idle",
+              "n_dict": "ok",
+              "n_fallback": "ok",
+              "n_badge": "ok"
+            }
           }
         ]
       }

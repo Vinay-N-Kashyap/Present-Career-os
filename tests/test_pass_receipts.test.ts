@@ -38,8 +38,11 @@ test('malformed submissions are refused', () => {
   assert.deepEqual(gradeCourseTest('dsa-py-lecture1-day-1', [0]), { ok: false, error: 'NOT_A_TEST' });
 });
 
-test('only course tests need a server pass receipt', () => {
+test('course tests and three-page non-coding exams need a server pass receipt', () => {
   assert.equal(questNeedsPassReceipt(QUEST), true);
+  assert.equal(questNeedsPassReceipt('react-basics-exam-day-1'), true);
+  assert.equal(questNeedsPassReceipt('react-basics-exam-day-2'), true);
+  assert.equal(questNeedsPassReceipt('react-basics-exam-day-3'), false);
   assert.equal(questNeedsPassReceipt('dsa-py-lecture1-day-1'), false);
   assert.equal(questNeedsPassReceipt('dsa-py-assign-day-3'), false);
 });

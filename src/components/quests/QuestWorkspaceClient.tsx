@@ -19,6 +19,8 @@ import {
   CompletionScreen,
   SubmitButtonsBar,
 } from './workspace/WorkspaceSubmitPanel';
+import { ThreePageNonCodingExam } from './workspace/ThreePageNonCodingExam';
+import { InlineFormattedText } from '@/app/quests/lesson/components/InlineFormattedText';
 
 const AvatarMentorWidget = dynamic(() => import('@/components/avatar/AvatarMentorWidget'), { ssr: false });
 
@@ -103,6 +105,11 @@ export default function QuestWorkspaceClient({ questId }: { questId: string }) {
 
   const [workspaceMode, setWorkspaceMode] = React.useState<'interactive' | 'code'>('interactive');
 
+  const resolvedCourseId = useMemo(() => {
+    const matchedCourse = COURSES_REGISTRY.find(c => (c.quests || []).some((q: { id?: string }) => q.id === questId));
+    return matchedCourse?.id || ((quest as any)?.courseId as string | undefined) || 'course-react-web';
+  }, [questId, quest]);
+
   if (!quest) {
     return (
       <div style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
@@ -141,6 +148,11 @@ export default function QuestWorkspaceClient({ questId }: { questId: string }) {
   }
 
   const isExam = category === 'exam';
+  const isThreePageExam = Boolean(
+    isExam &&
+      (quest as any)?.examFormat === 'three-page' &&
+      (quest as any)?.nonCodingExam
+  );
 
   return (
     <div data-testid="quest-workspace-root" style={{ maxWidth: 1200, margin: '0 auto', paddingBottom: 60 }} className="animate-fade-in">
@@ -187,7 +199,7 @@ export default function QuestWorkspaceClient({ questId }: { questId: string }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
               <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 20, padding: 24 }}>
                 <h3 style={{ fontSize: 16.5, fontWeight: 800, marginBottom: 12, color: 'var(--t1)' }}>Quest Objective</h3>
-                <p style={{ fontSize: 15, color: 'var(--t2)', lineHeight: 1.6, margin: 0 }}>{quest.desc}</p>
+                <p style={{ fontSize: 15, color: 'var(--t2)', lineHeight: 1.6, margin: 0 }}><InlineFormattedText text={quest.desc} /></p>
               </div>
               {quest.syllabus && (
                 <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 20, padding: 24 }}>
@@ -228,7 +240,7 @@ export default function QuestWorkspaceClient({ questId }: { questId: string }) {
               <h3 style={{ fontSize: 16.5, fontWeight: 800, marginBottom: 12, color: 'var(--t1)' }}>
                 {isExam ? 'Exam Instructions' : 'Assignment Description'}
               </h3>
-              <p style={{ fontSize: 15, color: 'var(--t2)', lineHeight: 1.6, margin: '0 0 16px 0' }}>{quest.desc}</p>
+              <p style={{ fontSize: 15, color: 'var(--t2)', lineHeight: 1.6, margin: '0 0 16px 0' }}><InlineFormattedText text={quest.desc} /></p>
               {isExam && (
                 <div style={{ background: 'rgba(var(--danger-rgb), 0.05)', border: '1px solid rgba(var(--danger-rgb), 0.15)', borderRadius: 12, padding: 14, fontSize: 14, color: 'var(--coral)', display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                   <span>⚠️</span>
@@ -268,7 +280,7 @@ export default function QuestWorkspaceClient({ questId }: { questId: string }) {
                 </button>
                 {state.showHint && (
                   <p style={{ background: 'var(--bg3)', border: '1px solid var(--border)', padding: 12, borderRadius: 10, marginTop: 8, fontSize: 13, color: 'var(--amber)', lineHeight: 1.5 }}>
-                    {quest.hint}
+                    <InlineFormattedText text={quest.hint} />
                   </p>
                 )}
               </div>
@@ -316,7 +328,27 @@ export default function QuestWorkspaceClient({ questId }: { questId: string }) {
               </div>
             )}
 
-            {isInteractiveTrack && workspaceMode === 'interactive' ? (
+            {isThreePageExam ? (
+              <ThreePageNonCodingExam
+                questId={questId}
+                spec={(quest as any).nonCodingExam}
+                title={quest.title}
+                isCompleted={isCompleted}
+                examTimedOut={state.examTimedOut}
+                onExamPassed={(receipt) => {
+                  cOS.addCompletedQuest(
+                    quest.id,
+                    true,
+                    quest.xp || 200,
+                    resolvedCourseId,
+                    receipt ?? undefined
+                  );
+                  state.setIsCompleteView(true);
+                }}
+              />
+            ) : (
+              <>
+                {isInteractiveTrack && workspaceMode === 'interactive' ? (
               <WorkspaceInteractiveCaseEvaluator
                 questId={questId}
                 quest={quest}
@@ -423,6 +455,8 @@ export default function QuestWorkspaceClient({ questId }: { questId: string }) {
                 }
               }}
             />
+              </>
+            )}
           </div>
 
           {state.showGuidedMentor && (

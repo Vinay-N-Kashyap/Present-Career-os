@@ -20,6 +20,8 @@ import { LessonState } from './useLessonState';
 import { compileTs } from '@/lib/code/ts/compileTs';
 import { getVisual, loadDayFile, fetchAndCacheDayFile, synthesizeLongLessonVisual } from '@/lib/visuals/loadVisuals';
 import { PYTHON_TRACER_SOURCE } from '@/lib/visuals/trace/pythonTracer';
+import { instrumentJsForTrace, parseJsTraceFromStdout, applyJsTraceToVisual } from '@/lib/visuals/trace/jsTracer';
+import { stripInlineMarkdown } from '../components/InlineFormattedText';
 import { TEMPLATE_REGISTRY } from '@/lib/visuals/registry';
 import type { VisualAt, LessonVisual } from '@/lib/types/lessonVisual';
 
@@ -732,10 +734,20 @@ export function useLessonEngine({
       if (isJavaBasicsTs) {
         console.log('[PinIT][Fix:LessonEngine] Compiling java-basics TypeScript simulator before sandbox run');
       }
-      const isTs = (parsedId && getLongLessonLanguage(parsedId.prefix) === 'typescript') || isJavaBasicsTs || questData?.language === 'typescript' || questData?.language === 'tsx';
+      const hasInlineJsx =
+        parsedId?.prefix === 'react-basics' &&
+        /(?:return\s*\(?|render\s*\(|=>\s*)\s*<[A-Za-z]/.test(codeSnippet);
+      const isTs =
+        (parsedId && getLongLessonLanguage(parsedId.prefix) === 'typescript') ||
+        isJavaBasicsTs ||
+        questData?.language === 'typescript' ||
+        questData?.language === 'tsx' ||
+        hasInlineJsx;
       if (isTs) {
         setCodeOutputs(prev => ({ ...prev, [slideIdx]: "Compiling TypeScript..." }));
-        const compiled = await compileTs(codeSnippet, { jsx: questData?.language === 'tsx' || /<[A-Za-z]/.test(codeSnippet) });
+        const compiled = await compileTs(codeSnippet, {
+          jsx: questData?.language === 'tsx' || hasInlineJsx || /<[A-Za-z]/.test(codeSnippet),
+        });
         if (!compiled.ok) {
           const lineInfo = compiled.line ? ` (line ${compiled.line})` : '';
           setCodeOutputs(prev => ({ ...prev, [slideIdx]: `TypeScript compilation failed${lineInfo}: ${compiled.message}` }));
@@ -747,12 +759,33 @@ export function useLessonEngine({
       // Run the example inside an async function so examples that await (or print after a
       // promise settles) show all their output, with the hash helpers added when it uses them.
       const questLang = questData?.language || (isTs ? 'typescript' : (parsedId ? getLongLessonLanguage(parsedId.prefix) : undefined));
-      const executable = `return (async () => {\n${withLessonHelpers(adaptCodeForSandbox(codeToExecute, questId, questLang))}\n})();`;
+      const adapted = adaptCodeForSandbox(codeToExecute, questId, questLang);
+      const langNorm = (questLang || '').toLowerCase();
+      const shouldTraceJs = Boolean(
+        slides[slideIdx]?.visual &&
+          parsedId &&
+          !isJavaBasicsTs &&
+          (parsedId.prefix === 'react-basics' ||
+            ['javascript', 'js', 'typescript', 'ts', 'tsx'].includes(langNorm))
+      );
+      let runnableCode = adapted;
+      if (shouldTraceJs) {
+        try {
+          runnableCode = instrumentJsForTrace(adapted);
+        } catch {
+          runnableCode = adapted;
+        }
+      }
+      const executable = `return (async () => {\n${withLessonHelpers(runnableCode)}\n})();`;
       const result = await executeSandboxScript(executable, 4000);
 
+      const parsedTrace = shouldTraceJs
+        ? parseJsTraceFromStdout(result.stdout || '')
+        : { cleanStdout: result.stdout || '', trace: null };
+
       let formattedOutput = '';
-      if (result.stdout) {
-        formattedOutput += result.stdout;
+      if (parsedTrace.cleanStdout) {
+        formattedOutput += parsedTrace.cleanStdout;
       }
       if (result.stderr) {
         formattedOutput += (formattedOutput ? '\n' : '') + `[Stderr] ${result.stderr}`;
@@ -764,6 +797,29 @@ export function useLessonEngine({
       }
 
       setCodeOutputs(prev => ({ ...prev, [slideIdx]: formattedOutput }));
+
+      if (shouldTraceJs && parsedId && slides[slideIdx]?.visual) {
+        const dayFile =
+          loadDayFile(parsedId.prefix, parsedId.dayNum) ||
+          (await fetchAndCacheDayFile(parsedId.prefix, parsedId.dayNum));
+        const entry = dayFile?.entries?.[slideIdx];
+        if (entry && entry.spec && entry.spec.template !== 'none') {
+          const defaultVisual = (entry.filled as unknown as LessonVisual) || slides[slideIdx].visual;
+          const updated = applyJsTraceToVisual(
+            entry.spec,
+            defaultVisual,
+            parsedTrace.trace,
+            parsedTrace.cleanStdout
+          );
+          setSlides(prev =>
+            prev.map((s, idx) =>
+              idx === slideIdx
+                ? { ...s, visual: updated.visual, visualFallbackNote: updated.fallbackNote }
+                : s
+            )
+          );
+        }
+      }
     } catch (err: any) {
       setCodeOutputs(prev => ({ ...prev, [slideIdx]: `Runtime Exception: ${err?.message || err}` }));
     } finally {
@@ -813,7 +869,7 @@ export function useLessonEngine({
         nextSpeechText = `Let us explore Section ${currentSlide + 1}: "${concept}". Observe the live code example and see what happens when it runs. Feel free to ask me any questions!`;
       }
       if (nextSpeechText) {
-        preloadNextSpeech(nextSpeechText, teacherId);
+        preloadNextSpeech(stripInlineMarkdown(nextSpeechText), teacherId);
       }
     }
   }, [currentSlide, slides, syllabus, teacherId, examPassed]);
@@ -847,10 +903,10 @@ export function useLessonEngine({
         const visual = getVisual(coursePrefix, dayNum, i) || synthesizeLongLessonVisual(coursePrefix, dayNum, i, { ...part, say: sayList });
 
         const speechPieces: { at: VisualAt; text: string }[] = [
-          { at: 'intro' as VisualAt, text: `Part ${i + 1}: ${part.title}.` },
-          ...sayList.map((s: string, sIdx: number) => ({ at: `say${sIdx + 1}` as VisualAt, text: s })),
-          ...(part.example ? [{ at: 'example' as VisualAt, text: `Here is an everyday example. ${part.example}` }] : []),
-          ...(part.tryIt ? [{ at: 'tryIt' as VisualAt, text: `Now you try. ${part.tryIt}` }] : []),
+          { at: 'intro' as VisualAt, text: stripInlineMarkdown(`Part ${i + 1}: ${part.title}.`) },
+          ...sayList.map((s: string, sIdx: number) => ({ at: `say${sIdx + 1}` as VisualAt, text: stripInlineMarkdown(s) })),
+          ...(part.example ? [{ at: 'example' as VisualAt, text: stripInlineMarkdown(`Here is an everyday example. ${part.example}`) }] : []),
+          ...(part.tryIt ? [{ at: 'tryIt' as VisualAt, text: stripInlineMarkdown(`Now you try. ${part.tryIt}`) }] : []),
         ].filter(p => Boolean(p.text && p.text.trim()));
 
         return {
@@ -867,6 +923,12 @@ export function useLessonEngine({
           visual,
           speechPieces,
           speech: speechPieces.map(p => p.text).join(' '),
+          ...(i === longLesson.parts.length - 1
+            ? {
+                lessonSummary: Array.isArray(longLesson.summary) ? longLesson.summary : undefined,
+                lessonProjectStep: longLesson.projectStep || undefined,
+              }
+            : {}),
           mcq: {
             question: part.check?.question || `Concept check for Part ${i + 1}`,
             ...withAnswerAt(

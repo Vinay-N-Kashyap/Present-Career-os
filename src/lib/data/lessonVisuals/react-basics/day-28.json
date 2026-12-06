@@ -2,120 +2,481 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 28,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Where HTML Gets Built: CSR, SSG, ISR & SSR with classifyRenderingStrategy()",
       "codeHash": "3f9cb1a7c38997006789c14a64ccf3d7733a489c00346b76e6deae09a021961e",
       "spec": {
-        "template": "flow",
+        "template": "decision-flow",
         "title": "Rendering Precedence Funnel: SSR -> SSG -> ISR -> CSR",
         "nodes": [
-          { "id": "hasDynamicAuth", "label": "hasDynamicAuth", "tappable": true },
-          { "id": "isStatic", "label": "isStatic", "tappable": true },
-          { "id": "classifyRenderingStrategy", "label": "classifyRenderingStrategy", "tappable": true }
+          {
+            "id": "d_auth",
+            "label": "hasDynamicAuth?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_ssr",
+            "label": "SSR",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_route",
+            "label": "static / reval?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_ssg",
+            "label": "SSG",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_isr",
+            "label": "ISR",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_csr",
+            "label": "CSR",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_auth",
+            "to": "n_ssr",
+            "label": "Yes"
+          },
+          {
+            "from": "d_auth",
+            "to": "d_route",
+            "label": "No"
+          },
+          {
+            "from": "d_route",
+            "to": "n_ssg",
+            "label": "isStatic"
+          },
+          {
+            "from": "d_route",
+            "to": "n_isr",
+            "label": "reval > 0"
+          },
+          {
+            "from": "d_route",
+            "to": "n_csr",
+            "label": "none"
+          }
         ],
         "steps": [
           {
             "at": "say10",
-            "caption": "Check hasDynamicAuth first so private user routes always render with SSR.",
-            "values": {
-              "hasDynamicAuth": { "text": "true" },
-              "isStatic": { "text": "true" },
-              "classifyRenderingStrategy": { "out": 5 }
+            "caption": "Check hasDynamicAuth first so private routes always render with SSR.",
+            "activeNodeId": "n_ssr",
+            "activeEdge": [
+              "d_auth",
+              "n_ssr"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "n_ssr"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "hasDynamicAuth": "ok", "isStatic": "idle", "classifyRenderingStrategy": "ok" },
-            "arrows": [["hasDynamicAuth", "classifyRenderingStrategy"]]
+            "tone": "ok",
+            "values": {
+              "d_auth": {
+                "text": "hasDynamicAuth"
+              },
+              "n_ssr": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "d_auth": "data",
+              "n_ssr": "ok",
+              "d_route": "idle",
+              "n_ssg": "idle",
+              "n_isr": "idle",
+              "n_csr": "idle"
+            }
           },
           {
             "at": "say11",
-            "caption": "Pre-build public static content once at build time as fast cached SSG.",
-            "values": {
-              "hasDynamicAuth": { "text": "false" },
-              "isStatic": { "text": "true" },
-              "classifyRenderingStrategy": { "out": 2 }
+            "caption": "Pre-build public static pages once at build time as cached SSG.",
+            "activeNodeId": "n_ssg",
+            "activeEdge": [
+              "d_route",
+              "n_ssg"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "d_route",
+              "n_ssg"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "hasDynamicAuth": "idle", "isStatic": "ok", "classifyRenderingStrategy": "ok" },
-            "arrows": [["isStatic", "classifyRenderingStrategy"]]
+            "tone": "ok",
+            "values": {
+              "d_auth": {
+                "text": "false"
+              },
+              "d_route": {
+                "text": "isStatic"
+              },
+              "n_ssg": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "d_auth": "idle",
+              "n_ssr": "idle",
+              "d_route": "data",
+              "n_ssg": "ok",
+              "n_isr": "idle",
+              "n_csr": "idle"
+            }
           },
           {
             "at": "say12",
-            "caption": "Choose ISR only when revalidateSeconds is a strictly positive interval.",
-            "values": {
-              "hasDynamicAuth": { "text": "false" },
-              "isStatic": { "text": "60" },
-              "classifyRenderingStrategy": { "out": 3 }
+            "caption": "Select ISR only when revalidateSeconds holds a positive interval.",
+            "activeNodeId": "n_isr",
+            "activeEdge": [
+              "d_route",
+              "n_isr"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "d_route",
+              "n_isr"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "hasDynamicAuth": "idle", "isStatic": "data", "classifyRenderingStrategy": "ok" },
-            "arrows": [["isStatic", "classifyRenderingStrategy"]]
+            "tone": "data",
+            "values": {
+              "d_route": {
+                "text": "revalidateSeconds"
+              },
+              "n_isr": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "d_auth": "idle",
+              "n_ssr": "idle",
+              "d_route": "data",
+              "n_ssg": "idle",
+              "n_isr": "ok",
+              "n_csr": "idle"
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Fall back to client-side CSR when no server or static rule matches.",
+            "activeNodeId": "n_csr",
+            "activeEdge": [
+              "d_route",
+              "n_csr"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "d_route",
+              "n_csr"
+            ],
+            "branchLabel": {
+              "out": 4
+            },
+            "tone": "data",
+            "values": {
+              "d_route": {
+                "text": "scratchpad"
+              },
+              "n_csr": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "d_auth": "idle",
+              "n_ssr": "idle",
+              "d_route": "data",
+              "n_ssg": "idle",
+              "n_isr": "idle",
+              "n_csr": "data"
+            }
           },
           {
             "at": "say14",
-            "caption": "Trace all routes through classifyRenderingStrategy including auth override.",
-            "values": {
-              "hasDynamicAuth": { "out": 1 },
-              "isStatic": { "out": 4 },
-              "classifyRenderingStrategy": { "out": 5 }
+            "caption": "Verify auth overrides static routes while fallback yields CSR cleanly.",
+            "activeNodeId": "n_ssr",
+            "activeEdge": [
+              "d_auth",
+              "n_ssr"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "n_ssr",
+              "d_route",
+              "n_ssg",
+              "n_isr",
+              "n_csr"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "hasDynamicAuth": "ok", "isStatic": "data", "classifyRenderingStrategy": "ok" },
-            "arrows": [["hasDynamicAuth", "classifyRenderingStrategy"], ["isStatic", "classifyRenderingStrategy"]]
+            "tone": "ok",
+            "values": {
+              "n_ssr": {
+                "out": 5
+              },
+              "n_ssg": {
+                "out": 2
+              },
+              "n_isr": {
+                "out": 3
+              },
+              "n_csr": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "d_auth": "ok",
+              "n_ssr": "ok",
+              "d_route": "data",
+              "n_ssg": "ok",
+              "n_isr": "ok",
+              "n_csr": "data"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
+        "template": "decision-flow",
         "title": "Rendering Precedence Funnel: SSR -> SSG -> ISR -> CSR",
         "nodes": [
-          { "id": "hasDynamicAuth", "label": "hasDynamicAuth", "tappable": true },
-          { "id": "isStatic", "label": "isStatic", "tappable": true },
-          { "id": "classifyRenderingStrategy", "label": "classifyRenderingStrategy", "tappable": true }
+          {
+            "id": "d_auth",
+            "label": "hasDynamicAuth?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_ssr",
+            "label": "SSR",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_route",
+            "label": "static / reval?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_ssg",
+            "label": "SSG",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_isr",
+            "label": "ISR",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_csr",
+            "label": "CSR",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_auth",
+            "to": "n_ssr",
+            "label": "Yes"
+          },
+          {
+            "from": "d_auth",
+            "to": "d_route",
+            "label": "No"
+          },
+          {
+            "from": "d_route",
+            "to": "n_ssg",
+            "label": "isStatic"
+          },
+          {
+            "from": "d_route",
+            "to": "n_isr",
+            "label": "reval > 0"
+          },
+          {
+            "from": "d_route",
+            "to": "n_csr",
+            "label": "none"
+          }
         ],
         "steps": [
           {
             "at": "say10",
-            "caption": "Check hasDynamicAuth first so private user routes always render with SSR.",
+            "caption": "Check hasDynamicAuth first so private routes always render with SSR.",
+            "activeNodeId": "n_ssr",
+            "activeEdge": [
+              "d_auth",
+              "n_ssr"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "n_ssr"
+            ],
+            "branchLabel": "dashboard (auth) -> SSR",
+            "tone": "ok",
             "values": {
-              "hasDynamicAuth": "true (Highest Priority!)",
-              "isStatic": "true (overridden by auth)",
-              "classifyRenderingStrategy": "precedence (static + auth) -> SSR"
+              "d_auth": "hasDynamicAuth",
+              "n_ssr": "dashboard (auth) -> SSR"
             },
-            "tones": { "hasDynamicAuth": "ok", "isStatic": "idle", "classifyRenderingStrategy": "ok" },
-            "arrows": [["hasDynamicAuth", "classifyRenderingStrategy"]]
+            "tones": {
+              "d_auth": "data",
+              "n_ssr": "ok",
+              "d_route": "idle",
+              "n_ssg": "idle",
+              "n_isr": "idle",
+              "n_csr": "idle"
+            }
           },
           {
             "at": "say11",
-            "caption": "Pre-build public static content once at build time as fast cached SSG.",
+            "caption": "Pre-build public static pages once at build time as cached SSG.",
+            "activeNodeId": "n_ssg",
+            "activeEdge": [
+              "d_route",
+              "n_ssg"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "d_route",
+              "n_ssg"
+            ],
+            "branchLabel": "about page (static) -> SSG",
+            "tone": "ok",
             "values": {
-              "hasDynamicAuth": "false (no personal cookies)",
-              "isStatic": "true (unchanging /about page)",
-              "classifyRenderingStrategy": "about page (static) -> SSG"
+              "d_auth": "false",
+              "d_route": "isStatic",
+              "n_ssg": "about page (static) -> SSG"
             },
-            "tones": { "hasDynamicAuth": "idle", "isStatic": "ok", "classifyRenderingStrategy": "ok" },
-            "arrows": [["isStatic", "classifyRenderingStrategy"]]
+            "tones": {
+              "d_auth": "idle",
+              "n_ssr": "idle",
+              "d_route": "data",
+              "n_ssg": "ok",
+              "n_isr": "idle",
+              "n_csr": "idle"
+            }
           },
           {
             "at": "say12",
-            "caption": "Choose ISR only when revalidateSeconds is a strictly positive interval.",
+            "caption": "Select ISR only when revalidateSeconds holds a positive interval.",
+            "activeNodeId": "n_isr",
+            "activeEdge": [
+              "d_route",
+              "n_isr"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "d_route",
+              "n_isr"
+            ],
+            "branchLabel": "job board (60s) -> ISR",
+            "tone": "data",
             "values": {
-              "hasDynamicAuth": "false",
-              "isStatic": "false, revalidateSeconds = 60 (> 0)",
-              "classifyRenderingStrategy": "job board (60s) -> ISR"
+              "d_route": "revalidateSeconds",
+              "n_isr": "job board (60s) -> ISR"
             },
-            "tones": { "hasDynamicAuth": "idle", "isStatic": "data", "classifyRenderingStrategy": "ok" },
-            "arrows": [["isStatic", "classifyRenderingStrategy"]]
+            "tones": {
+              "d_auth": "idle",
+              "n_ssr": "idle",
+              "d_route": "data",
+              "n_ssg": "idle",
+              "n_isr": "ok",
+              "n_csr": "idle"
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Fall back to client-side CSR when no server or static rule matches.",
+            "activeNodeId": "n_csr",
+            "activeEdge": [
+              "d_route",
+              "n_csr"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "d_route",
+              "n_csr"
+            ],
+            "branchLabel": "scratchpad (none) -> CSR",
+            "tone": "data",
+            "values": {
+              "d_route": "scratchpad",
+              "n_csr": "scratchpad (none) -> CSR"
+            },
+            "tones": {
+              "d_auth": "idle",
+              "n_ssr": "idle",
+              "d_route": "data",
+              "n_ssg": "idle",
+              "n_isr": "idle",
+              "n_csr": "data"
+            }
           },
           {
             "at": "say14",
-            "caption": "Trace all routes through classifyRenderingStrategy including auth override.",
+            "caption": "Verify auth overrides static routes while fallback yields CSR cleanly.",
+            "activeNodeId": "n_ssr",
+            "activeEdge": [
+              "d_auth",
+              "n_ssr"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "n_ssr",
+              "d_route",
+              "n_ssg",
+              "n_isr",
+              "n_csr"
+            ],
+            "branchLabel": "Yes",
+            "tone": "ok",
             "values": {
-              "hasDynamicAuth": "dashboard (auth) -> SSR",
-              "isStatic": "scratchpad (none) -> CSR",
-              "classifyRenderingStrategy": "precedence (static + auth) -> SSR"
+              "n_ssr": "precedence (static + auth) -> SSR",
+              "n_ssg": "about page (static) -> SSG",
+              "n_isr": "job board (60s) -> ISR",
+              "n_csr": "scratchpad (none) -> CSR"
             },
-            "tones": { "hasDynamicAuth": "ok", "isStatic": "data", "classifyRenderingStrategy": "ok" },
-            "arrows": [["hasDynamicAuth", "classifyRenderingStrategy"], ["isStatic", "classifyRenderingStrategy"]]
+            "tones": {
+              "d_auth": "data",
+              "n_ssr": "ok",
+              "d_route": "data",
+              "n_ssg": "ok",
+              "n_isr": "ok",
+              "n_csr": "data"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -124,22 +485,26 @@
       "codeHash": "9b06ae76fc34201460d920447eab1e5a420eddef54c1dee9daf65b1594f41b8b",
       "spec": {
         "template": "compare",
-        "title": "Non-Deterministic Render Mismatch vs Clean useEffect Hydration",
+        "title": "Deterministic Hydration vs Server-Client Render Mismatches",
         "leftLabel": "Hydration Mismatch Risk",
         "rightLabel": "Deterministic Hydration",
         "steps": [
           {
             "at": "say2",
-            "caption": "Hydration attaches React event listeners directly onto server HTML nodes.",
+            "caption": "Hydration attaches React event listeners directly to server HTML nodes.",
             "left": {
               "code": "Server HTML alone (buttons not wired)",
-              "result": { "text": "HTML" },
+              "result": {
+                "text": "HTML"
+              },
               "tone": "idle",
               "checks": []
             },
             "right": {
-              "code": "React hydrates existing DOM nodes",
-              "result": { "out": 1 },
+              "code": "detectHydrationMismatch('PinIT Jobs', 'PinIT Jobs')",
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
               "checks": []
             }
@@ -149,13 +514,18 @@
             "caption": "Rendering live timestamps during SSR breaks server and browser alignment.",
             "left": {
               "code": "detectHydrationMismatch('10:00', '10:01')",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
-              "code": "Keep initial server and client text identical",
-              "result": { "out": 1 },
+              "code": "const r1 = detectHydrationMismatch('PinIT Jobs', 'PinIT Jobs')",
+              "result": {
+                "var": "r1",
+                "line": 9
+              },
               "tone": "ok",
               "checks": []
             }
@@ -164,14 +534,19 @@
             "at": "say10",
             "caption": "Render a deterministic placeholder first and update browser values later.",
             "left": {
-              "code": "new Date() directly inside render",
-              "result": { "out": 2 },
+              "code": "const r2 = detectHydrationMismatch('10:00', '10:01')",
+              "result": {
+                "var": "r2",
+                "line": 10
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "useState('--:--') + useEffect(() => setTime(...))",
-              "result": { "text": "useEffect" },
+              "result": {
+                "text": "useEffect"
+              },
               "tone": "ok",
               "checks": []
             }
@@ -181,14 +556,19 @@
             "caption": "Compare serverText and clientText strictly to catch hydration mismatches.",
             "left": {
               "code": "detectHydrationMismatch('Job', 'job')",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
-              "code": "{ matched: serverText === clientText, serverText, clientText }",
-              "result": { "var": "r1", "line": 9 },
-              "tone": "ok",
+              "code": "const r3 = detectHydrationMismatch('Job', 'job')",
+              "result": {
+                "var": "r3",
+                "line": 11
+              },
+              "tone": "data",
               "checks": []
             }
           }
@@ -196,13 +576,13 @@
       },
       "filled": {
         "template": "compare",
-        "title": "Non-Deterministic Render Mismatch vs Clean useEffect Hydration",
+        "title": "Deterministic Hydration vs Server-Client Render Mismatches",
         "leftLabel": "Hydration Mismatch Risk",
         "rightLabel": "Deterministic Hydration",
         "steps": [
           {
             "at": "say2",
-            "caption": "Hydration attaches React event listeners directly onto server HTML nodes.",
+            "caption": "Hydration attaches React event listeners directly to server HTML nodes.",
             "left": {
               "code": "Server HTML alone (buttons not wired)",
               "result": "Instant readable paint before JS boots",
@@ -210,7 +590,7 @@
               "checks": []
             },
             "right": {
-              "code": "React hydrates existing DOM nodes",
+              "code": "detectHydrationMismatch('PinIT Jobs', 'PinIT Jobs')",
               "result": "heading match -> matched=true (PinIT Jobs)",
               "tone": "ok",
               "checks": []
@@ -226,8 +606,8 @@
               "checks": []
             },
             "right": {
-              "code": "Keep initial server and client text identical",
-              "result": "heading match -> matched=true (PinIT Jobs)",
+              "code": "const r1 = detectHydrationMismatch('PinIT Jobs', 'PinIT Jobs')",
+              "result": "{\"matched\":true,\"serverText\":\"PinIT Jobs\",\"clientText\":\"PinIT Jobs\"}",
               "tone": "ok",
               "checks": []
             }
@@ -236,14 +616,14 @@
             "at": "say10",
             "caption": "Render a deterministic placeholder first and update browser values later.",
             "left": {
-              "code": "new Date() directly inside render",
-              "result": "clock mismatch -> matched=false (10:00 vs 10:01)",
+              "code": "const r2 = detectHydrationMismatch('10:00', '10:01')",
+              "result": "{\"matched\":false,\"serverText\":\"10:00\",\"clientText\":\"10:01\"}",
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "useState('--:--') + useEffect(() => setTime(...))",
-              "result": "Safe '--:--' hydrates cleanly, then updates in browser!",
+              "result": "Safe '--:--' hydrates cleanly, then updates in browser",
               "tone": "ok",
               "checks": []
             }
@@ -258,9 +638,9 @@
               "checks": []
             },
             "right": {
-              "code": "{ matched: serverText === clientText, serverText, clientText }",
-              "result": "Returns all 3 diagnostic fields cleanly",
-              "tone": "ok",
+              "code": "const r3 = detectHydrationMismatch('Job', 'job')",
+              "result": "{\"matched\":false,\"serverText\":\"Job\",\"clientText\":\"job\"}",
+              "tone": "data",
               "checks": []
             }
           }
@@ -272,104 +652,306 @@
       "partTitle": "Server Components vs Client Components: Sending Less JavaScript",
       "codeHash": "b279bcbd7b8bb38987f36cc4d97a5c110f3f74ca1da43be58bfa1be3e57d1fda",
       "spec": {
-        "template": "boxes",
-        "title": "React Server Components vs Client Leaf Bundle Weight",
-        "boxes": [
-          { "id": "pageParts", "label": "pageParts", "tappable": true },
-          { "id": "stats", "label": "stats", "tappable": true },
-          { "id": "calculateClientBundle", "label": "calculateClientBundle", "tappable": true }
+        "template": "component-tree",
+        "title": "<JobsServerPage />: 0 KB Server Components vs Client Islands",
+        "nodes": [
+          {
+            "id": "JobsServerPage",
+            "name": "<JobsServerPage />",
+            "state": {
+              "serverKb": "145 KB",
+              "clientKb": "18 KB",
+              "savedPct": "89%"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "JobDescriptionMarkdown",
+            "name": "<JobDescriptionMarkdown />",
+            "props": {
+              "kind": "server",
+              "kb": "95 (0 KB JS)"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "SaveJobButton",
+            "name": "<SaveJobButton />",
+            "props": {
+              "kind": "client",
+              "kb": "6"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "SearchFilterBar",
+            "name": "<SearchFilterBar />",
+            "props": {
+              "kind": "client",
+              "kb": "12"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "CompanyInfoCard",
+            "name": "<CompanyInfoCard />",
+            "props": {
+              "kind": "server",
+              "kb": "30 (0 KB JS)"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "SalaryFormatter",
+            "name": "<SalaryFormatter />",
+            "props": {
+              "kind": "server",
+              "kb": "20 (0 KB JS)"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Server Components run on the server and ship zero library code to phones.",
-            "values": {
-              "pageParts": { "var": "pageParts", "line": 13 },
-              "stats": { "text": "server" },
-              "calculateClientBundle": { "out": 2 }
+            "caption": "Server Components run on the server and ship zero library code.",
+            "activeId": "JobDescriptionMarkdown",
+            "reRenderingIds": [
+              "JobsServerPage",
+              "JobDescriptionMarkdown"
+            ],
+            "propsPassed": {
+              "from": "JobsServerPage",
+              "to": "JobDescriptionMarkdown",
+              "propName": "serverKb",
+              "value": {
+                "out": 2
+              }
             },
-            "tones": { "pageParts": "data", "stats": "ok", "calculateClientBundle": "ok" }
+            "tone": "ok"
           },
           {
             "at": "say4",
-            "caption": "Add the client directive only to interactive leaves needing browser hooks.",
-            "values": {
-              "pageParts": { "text": "SaveJobButton" },
-              "stats": { "text": "client" },
-              "calculateClientBundle": { "out": 1 }
+            "caption": "Add the client directive only to interactive leaves using hooks.",
+            "activeId": "SaveJobButton",
+            "reRenderingIds": [
+              "SaveJobButton",
+              "SearchFilterBar"
+            ],
+            "propsPassed": {
+              "from": "JobsServerPage",
+              "to": "SaveJobButton",
+              "propName": "clientKb",
+              "value": {
+                "out": 1
+              }
             },
-            "tones": { "pageParts": "data", "stats": "data", "calculateClientBundle": "ok" }
+            "eventFired": {
+              "from": "SaveJobButton",
+              "to": "JobsServerPage",
+              "eventName": "Click"
+            },
+            "tone": "data"
+          },
+          {
+            "at": "say12",
+            "caption": "Keep read-only Server Components out of the browser JavaScript bundle.",
+            "activeId": "JobsServerPage",
+            "reRenderingIds": [
+              "JobsServerPage"
+            ],
+            "propsPassed": {
+              "from": "JobsServerPage",
+              "to": "JobDescriptionMarkdown",
+              "propName": "stats",
+              "value": {
+                "var": "stats",
+                "line": 21
+              }
+            },
+            "tone": "ok"
           },
           {
             "at": "say13",
-            "caption": "Push the client boundary down to small interactive leaves like buttons.",
-            "values": {
-              "pageParts": { "text": "SearchFilterBar" },
-              "stats": { "var": "stats", "line": 21 },
-              "calculateClientBundle": { "out": 3 }
+            "caption": "Push the client boundary down to small interactive leaves.",
+            "activeId": "SearchFilterBar",
+            "reRenderingIds": [
+              "SaveJobButton",
+              "SearchFilterBar"
+            ],
+            "propsPassed": {
+              "from": "JobsServerPage",
+              "to": "SearchFilterBar",
+              "propName": "savedPct",
+              "value": {
+                "var": "savedPct",
+                "line": 9
+              }
             },
-            "tones": { "pageParts": "ok", "stats": "ok", "calculateClientBundle": "ok" }
+            "tone": "ok"
           },
           {
             "at": "say14",
-            "caption": "Trace calculateClientBundle keeping read-only widgets out of the browser.",
-            "values": {
-              "pageParts": { "out": 1 },
-              "stats": { "out": 2 },
-              "calculateClientBundle": { "out": 3 }
+            "caption": "Trace calculateClientBundle keeping read-only views out of JS.",
+            "activeId": "JobsServerPage",
+            "reRenderingIds": [
+              "JobsServerPage"
+            ],
+            "propsPassed": {
+              "from": "JobsServerPage",
+              "to": "SaveJobButton",
+              "propName": "reduction",
+              "value": {
+                "out": 3
+              }
             },
-            "tones": { "pageParts": "data", "stats": "ok", "calculateClientBundle": "ok" }
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "React Server Components vs Client Leaf Bundle Weight",
-        "boxes": [
-          { "id": "pageParts", "label": "pageParts", "tappable": true },
-          { "id": "stats", "label": "stats", "tappable": true },
-          { "id": "calculateClientBundle", "label": "calculateClientBundle", "tappable": true }
+        "template": "component-tree",
+        "title": "<JobsServerPage />: 0 KB Server Components vs Client Islands",
+        "nodes": [
+          {
+            "id": "JobsServerPage",
+            "name": "<JobsServerPage />",
+            "state": {
+              "serverKb": "145 KB",
+              "clientKb": "18 KB",
+              "savedPct": "89%"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "JobDescriptionMarkdown",
+            "name": "<JobDescriptionMarkdown />",
+            "props": {
+              "kind": "server",
+              "kb": "95 (0 KB JS)"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "SaveJobButton",
+            "name": "<SaveJobButton />",
+            "props": {
+              "kind": "client",
+              "kb": "6"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "SearchFilterBar",
+            "name": "<SearchFilterBar />",
+            "props": {
+              "kind": "client",
+              "kb": "12"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "CompanyInfoCard",
+            "name": "<CompanyInfoCard />",
+            "props": {
+              "kind": "server",
+              "kb": "30 (0 KB JS)"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "SalaryFormatter",
+            "name": "<SalaryFormatter />",
+            "props": {
+              "kind": "server",
+              "kb": "20 (0 KB JS)"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Server Components run on the server and ship zero library code to phones.",
-            "values": {
-              "pageParts": "3 read-only Server views (95 + 30 + 20 KB)",
-              "stats": "Runs purely on server (0 KB downloaded)",
-              "calculateClientBundle": "kept on server (0 KB shipped): 145 KB"
+            "caption": "Server Components run on the server and ship zero library code.",
+            "activeId": "JobDescriptionMarkdown",
+            "reRenderingIds": [
+              "JobsServerPage",
+              "JobDescriptionMarkdown"
+            ],
+            "propsPassed": {
+              "from": "JobsServerPage",
+              "to": "JobDescriptionMarkdown",
+              "propName": "serverKb",
+              "value": "kept on server (0 KB shipped): 145 KB"
             },
-            "tones": { "pageParts": "data", "stats": "ok", "calculateClientBundle": "ok" }
+            "tone": "ok"
           },
           {
             "at": "say4",
-            "caption": "Add the client directive only to interactive leaves needing browser hooks.",
-            "values": {
-              "pageParts": "SaveJobButton (6 KB) + SearchFilterBar (12 KB)",
-              "stats": "Marked 'use client' for useState & onClick",
-              "calculateClientBundle": "shipped to browser: 18 KB"
+            "caption": "Add the client directive only to interactive leaves using hooks.",
+            "activeId": "SaveJobButton",
+            "reRenderingIds": [
+              "SaveJobButton",
+              "SearchFilterBar"
+            ],
+            "propsPassed": {
+              "from": "JobsServerPage",
+              "to": "SaveJobButton",
+              "propName": "clientKb",
+              "value": "shipped to browser: 18 KB"
             },
-            "tones": { "pageParts": "data", "stats": "data", "calculateClientBundle": "ok" }
+            "eventFired": {
+              "from": "SaveJobButton",
+              "to": "JobsServerPage",
+              "eventName": "Click"
+            },
+            "tone": "data"
+          },
+          {
+            "at": "say12",
+            "caption": "Keep read-only Server Components out of the browser JavaScript bundle.",
+            "activeId": "JobsServerPage",
+            "reRenderingIds": [
+              "JobsServerPage"
+            ],
+            "propsPassed": {
+              "from": "JobsServerPage",
+              "to": "JobDescriptionMarkdown",
+              "propName": "stats",
+              "value": "{\"clientKb\":18,\"serverKb\":145,\"savedPct\":89}"
+            },
+            "tone": "ok"
           },
           {
             "at": "say13",
-            "caption": "Push the client boundary down to small interactive leaves like buttons.",
-            "values": {
-              "pageParts": "Only tiny leaves ship JS to browser",
-              "stats": "{ clientKb: 18, serverKb: 145, savedPct: 89 }",
-              "calculateClientBundle": "browser JS reduction: 89%"
+            "caption": "Push the client boundary down to small interactive leaves.",
+            "activeId": "SearchFilterBar",
+            "reRenderingIds": [
+              "SaveJobButton",
+              "SearchFilterBar"
+            ],
+            "propsPassed": {
+              "from": "JobsServerPage",
+              "to": "SearchFilterBar",
+              "propName": "savedPct",
+              "value": "89"
             },
-            "tones": { "pageParts": "ok", "stats": "ok", "calculateClientBundle": "ok" }
+            "tone": "ok"
           },
           {
             "at": "say14",
-            "caption": "Trace calculateClientBundle keeping read-only widgets out of the browser.",
-            "values": {
-              "pageParts": "shipped to browser: 18 KB",
-              "stats": "kept on server (0 KB shipped): 145 KB",
-              "calculateClientBundle": "browser JS reduction: 89%"
+            "caption": "Trace calculateClientBundle keeping read-only views out of JS.",
+            "activeId": "JobsServerPage",
+            "reRenderingIds": [
+              "JobsServerPage"
+            ],
+            "propsPassed": {
+              "from": "JobsServerPage",
+              "to": "SaveJobButton",
+              "propName": "reduction",
+              "value": "browser JS reduction: 89%"
             },
-            "tones": { "pageParts": "data", "stats": "ok", "calculateClientBundle": "ok" }
+            "tone": "ok"
           }
         ]
       }
@@ -379,112 +961,222 @@
       "partTitle": "Streaming with <Suspense>: Showing Fast Parts First",
       "codeHash": "9808d5d209c98be10219670e240a7e9b1be6d20fd947960d32cc8853892c0f0c",
       "spec": {
-        "template": "flow",
-        "title": "Streaming SSR Timeline: Instant Shell -> Streamed Suspense Panels",
-        "nodes": [
-          { "id": "sections", "label": "sections", "tappable": true },
-          { "id": "planStreamOrder", "label": "planStreamOrder", "tappable": true },
-          { "id": "SalaryInsights", "label": "SalaryInsights", "tappable": true }
+        "template": "sequence",
+        "title": "Streaming SSR Timeline: 0ms Shell -> 120ms SavedStats -> 350ms SalaryInsights",
+        "actors": [
+          "Server",
+          "HTTP Stream",
+          "Browser"
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Flush the initial HTML shell immediately without waiting on slow queries.",
-            "values": {
-              "sections": { "var": "sections", "line": 11 },
-              "planStreamOrder": { "out": 1 },
-              "SalaryInsights": { "text": "Suspense" }
-            },
-            "tones": { "sections": "data", "planStreamOrder": "ok", "SalaryInsights": "idle" },
-            "arrows": [["sections", "planStreamOrder"]]
+            "caption": "Flush the initial HTML shell immediately before slow queries finish.",
+            "activeActor": "Server",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "HTTP Stream",
+                "label": {
+                  "var": "shell",
+                  "line": 2
+                },
+                "tone": "data"
+              },
+              {
+                "from": "HTTP Stream",
+                "to": "Browser",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "Server",
+                "to": "Browser",
+                "label": {
+                  "text": "Suspense"
+                },
+                "tone": "idle"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "Stream ready HTML for SavedStats down the open connection once it finishes.",
-            "values": {
-              "sections": { "text": "SavedStats" },
-              "planStreamOrder": { "out": 2 },
-              "SalaryInsights": { "text": "350" }
-            },
-            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "data" },
-            "arrows": [["sections", "planStreamOrder"]]
+            "caption": "Stream SavedStats down the open connection once its query completes.",
+            "activeActor": "HTTP Stream",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "HTTP Stream",
+                "label": {
+                  "var": "streamed",
+                  "line": 3
+                },
+                "tone": "data"
+              },
+              {
+                "from": "HTTP Stream",
+                "to": "Browser",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Prioritize hydrating the section a user clicks while slow panels stream.",
-            "values": {
-              "sections": { "text": "JobList" },
-              "planStreamOrder": { "out": 1 },
-              "SalaryInsights": { "out": 3 }
-            },
-            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "ok" },
-            "arrows": [["sections", "planStreamOrder"], ["planStreamOrder", "SalaryInsights"]]
+            "caption": "Hydrate clicked JobList sections first while SalaryInsights streams.",
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "Browser",
+                "label": {
+                  "text": "JobList"
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "HTTP Stream",
+                "to": "Browser",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say11",
-            "caption": "Trace planStreamOrder flushing fast shell parts ahead of slower panels.",
-            "values": {
-              "sections": { "out": 1 },
-              "planStreamOrder": { "out": 2 },
-              "SalaryInsights": { "out": 3 }
-            },
-            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "ok" },
-            "arrows": [["sections", "planStreamOrder"], ["planStreamOrder", "SalaryInsights"]]
+            "caption": "Trace planStreamOrder flushing the shell ahead of slower panels.",
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "Browser",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "HTTP Stream",
+                "to": "Browser",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "HTTP Stream",
+                "to": "Browser",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Streaming SSR Timeline: Instant Shell -> Streamed Suspense Panels",
-        "nodes": [
-          { "id": "sections", "label": "sections", "tappable": true },
-          { "id": "planStreamOrder", "label": "planStreamOrder", "tappable": true },
-          { "id": "SalaryInsights", "label": "SalaryInsights", "tappable": true }
+        "template": "sequence",
+        "title": "Streaming SSR Timeline: 0ms Shell -> 120ms SavedStats -> 350ms SalaryInsights",
+        "actors": [
+          "Server",
+          "HTTP Stream",
+          "Browser"
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Flush the initial HTML shell immediately without waiting on slow queries.",
-            "values": {
-              "sections": "4 dashboard panels (0ms, 120ms, 350ms)",
-              "planStreamOrder": "0ms SHELL: HeaderNav, JobList",
-              "SalaryInsights": "Shows calm <Suspense> skeleton at 0ms"
-            },
-            "tones": { "sections": "data", "planStreamOrder": "ok", "SalaryInsights": "idle" },
-            "arrows": [["sections", "planStreamOrder"]]
+            "caption": "Flush the initial HTML shell immediately before slow queries finish.",
+            "activeActor": "Server",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "HTTP Stream",
+                "label": "[\"HeaderNav\",\"JobList\"]",
+                "tone": "data"
+              },
+              {
+                "from": "HTTP Stream",
+                "to": "Browser",
+                "label": "0ms SHELL: HeaderNav, JobList",
+                "tone": "ok"
+              },
+              {
+                "from": "Server",
+                "to": "Browser",
+                "label": "Suspense fallback",
+                "tone": "idle"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "Stream ready HTML for SavedStats down the open connection once it finishes.",
-            "values": {
-              "sections": "SavedStats query resolves on server",
-              "planStreamOrder": "120ms STREAM: SavedStats",
-              "SalaryInsights": "Still querying analytics (finishes at 350ms)"
-            },
-            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "data" },
-            "arrows": [["sections", "planStreamOrder"]]
+            "caption": "Stream SavedStats down the open connection once its query completes.",
+            "activeActor": "HTTP Stream",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "HTTP Stream",
+                "label": "2 deferred panels",
+                "tone": "data"
+              },
+              {
+                "from": "HTTP Stream",
+                "to": "Browser",
+                "label": "120ms STREAM: SavedStats",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Prioritize hydrating the section a user clicks while slow panels stream.",
-            "values": {
-              "sections": "JobList hydrates first on user click!",
-              "planStreamOrder": "0ms SHELL: HeaderNav, JobList",
-              "SalaryInsights": "350ms STREAM: SalaryInsights"
-            },
-            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "ok" },
-            "arrows": [["sections", "planStreamOrder"], ["planStreamOrder", "SalaryInsights"]]
+            "caption": "Hydrate clicked JobList sections first while SalaryInsights streams.",
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "Browser",
+                "label": "JobList selective hydration",
+                "tone": "ok"
+              },
+              {
+                "from": "HTTP Stream",
+                "to": "Browser",
+                "label": "350ms STREAM: SalaryInsights",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say11",
-            "caption": "Trace planStreamOrder flushing fast shell parts ahead of slower panels.",
-            "values": {
-              "sections": "0ms SHELL: HeaderNav, JobList",
-              "planStreamOrder": "120ms STREAM: SavedStats",
-              "SalaryInsights": "350ms STREAM: SalaryInsights"
-            },
-            "tones": { "sections": "ok", "planStreamOrder": "ok", "SalaryInsights": "ok" },
-            "arrows": [["sections", "planStreamOrder"], ["planStreamOrder", "SalaryInsights"]]
+            "caption": "Trace planStreamOrder flushing the shell ahead of slower panels.",
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "Browser",
+                "label": "0ms SHELL: HeaderNav, JobList",
+                "tone": "ok"
+              },
+              {
+                "from": "HTTP Stream",
+                "to": "Browser",
+                "label": "120ms STREAM: SavedStats",
+                "tone": "ok"
+              },
+              {
+                "from": "HTTP Stream",
+                "to": "Browser",
+                "label": "350ms STREAM: SalaryInsights",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -504,61 +1196,78 @@
             "caption": "Props crossing from Server to Client Components must be serializable.",
             "left": {
               "code": "Passing server functions or Symbols",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "{ id: '42', title: 'React Dev', remote: true }",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say5",
-            "caption": "Keep onClick callbacks inside Client Components and pass plain data props.",
+            "caption": "Keep onClick callbacks in Client Components and pass plain data props.",
             "left": {
               "code": "checkSerializableProps({ id: '42', onClick: () => {} })",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Pass jobId='42' and define onClick inside client file",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say9",
-            "caption": "Pass pre-rendered Server views into Client modals via the children slot.",
+            "caption": "Pass pre-rendered Server views into Client modals via children slots.",
             "left": {
               "code": "Client file directly importing Server Component",
-              "result": { "text": "JobDetailsServer" },
+              "result": {
+                "text": "JobDetailsServer"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "<JobModal><JobDetailsServer id='42' /></JobModal>",
-              "result": { "text": "children" },
+              "result": {
+                "var": "t",
+                "line": 3
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say10",
-            "caption": "Trace checkSerializableProps approving plain data while blocking functions.",
+            "caption": "Trace checkSerializableProps approving plain data and blocking Symbol.",
             "left": {
               "code": "checkSerializableProps({ id: '42', tag: Symbol('x') })",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "checkSerializableProps({ id: '42', title: 'React Dev', remote: true })",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
               "checks": []
             }
@@ -589,7 +1298,7 @@
           },
           {
             "at": "say5",
-            "caption": "Keep onClick callbacks inside Client Components and pass plain data props.",
+            "caption": "Keep onClick callbacks in Client Components and pass plain data props.",
             "left": {
               "code": "checkSerializableProps({ id: '42', onClick: () => {} })",
               "result": "callback prop -> BLOCKED (onClick is function)",
@@ -605,23 +1314,23 @@
           },
           {
             "at": "say9",
-            "caption": "Pass pre-rendered Server views into Client modals via the children slot.",
+            "caption": "Pass pre-rendered Server views into Client modals via children slots.",
             "left": {
               "code": "Client file directly importing Server Component",
-              "result": "Pulls heavy JobDetailsServer into browser JS!",
+              "result": "JobDetailsServer",
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "<JobModal><JobDetailsServer id='42' /></JobModal>",
-              "result": "Server renders children first — 0 KB JS shipped!",
+              "result": "string",
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say10",
-            "caption": "Trace checkSerializableProps approving plain data while blocking functions.",
+            "caption": "Trace checkSerializableProps approving plain data and blocking Symbol.",
             "left": {
               "code": "checkSerializableProps({ id: '42', tag: Symbol('x') })",
               "result": "symbol prop -> BLOCKED (tag is symbol)",
@@ -635,7 +1344,8 @@
               "checks": []
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

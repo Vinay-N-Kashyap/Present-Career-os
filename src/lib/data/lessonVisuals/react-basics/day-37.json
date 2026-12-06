@@ -1,113 +1,311 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 37,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T13:10:00.000Z",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "From Priority Numbers to 31-Bit Lane Bitmasks & Building hasLane()",
       "codeHash": "a56e1e977de35260f1cf56828a6578adeab921162b1385d396c897867136c4f5",
       "spec": {
-        "template": "boxes",
-        "title": "Lane Bitmask Operations: Merge, Test hasLane & Clear",
-        "boxes": [
-          { "id": "pendingLanes", "label": "pendingLanes", "tappable": true },
-          { "id": "targetLane", "label": "targetLane", "tappable": true },
-          { "id": "hasLane", "label": "hasLane", "tappable": true }
+        "template": "analogy-scene",
+        "title": "31-Switch Lighting Console: Merge, Test hasLane & Clear",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "sync",
+            "label": "SYNC_LANE",
+            "role": "bit 0",
+            "tappable": true
+          },
+          {
+            "id": "cont",
+            "label": "CONTINUOUS_LANE",
+            "role": "bit 1",
+            "tappable": true
+          },
+          {
+            "id": "def",
+            "label": "DEFAULT_LANE",
+            "role": "bit 2",
+            "tappable": true
+          },
+          {
+            "id": "idle",
+            "label": "IDLE_LANE",
+            "role": "bit 3",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say9",
-            "caption": "Merge independent lanes into pendingLanes using bitwise OR without loops.",
-            "values": {
-              "pendingLanes": { "out": 1 },
-              "targetLane": { "text": "CONTINUOUS_LANE" },
-              "hasLane": { "out": 2 }
+            "caption": "Merge Continuous and Default spotlight bits into pendingLanes.",
+            "activeIds": [
+              "cont",
+              "def"
+            ],
+            "calloutTargetId": "cont",
+            "callout": {
+              "out": 1
             },
-            "tones": { "pendingLanes": "ok", "targetLane": "data", "hasLane": "ok" }
+            "statusBadge": {
+              "out": 2
+            },
+            "values": {
+              "sync": {
+                "text": "SYNC_LANE"
+              },
+              "cont": {
+                "text": "CONTINUOUS_LANE"
+              },
+              "def": {
+                "text": "DEFAULT_LANE"
+              },
+              "idle": {
+                "text": "IDLE_LANE"
+              }
+            },
+            "tones": {
+              "sync": "idle",
+              "cont": "ok",
+              "def": "ok",
+              "idle": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say11",
-            "caption": "Test lane membership cleanly against zero to get a boolean result.",
-            "values": {
-              "pendingLanes": { "out": 1 },
-              "targetLane": { "text": "SYNC_LANE" },
-              "hasLane": { "out": 3 }
+            "caption": "Test Sync membership cleanly against zero inside pendingLanes.",
+            "activeId": "sync",
+            "calloutTargetId": "sync",
+            "callout": {
+              "out": 3
             },
-            "tones": { "pendingLanes": "data", "targetLane": "idle", "hasLane": "error" }
+            "statusBadge": {
+              "text": "hasLane"
+            },
+            "values": {
+              "sync": {
+                "out": 3
+              },
+              "cont": {
+                "out": 2
+              },
+              "def": {
+                "text": "DEFAULT_LANE"
+              },
+              "idle": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "sync": "error",
+              "cont": "ok",
+              "def": "data",
+              "idle": "idle"
+            },
+            "tone": "error"
           },
           {
             "at": "say15",
-            "caption": "Check multi-bit mask overlap accurately while keeping boolean return types.",
-            "values": {
-              "pendingLanes": { "text": "pendingLanes" },
-              "targetLane": { "text": "IDLE_LANE" },
-              "hasLane": { "out": 5 }
+            "caption": "Check multi-bit lighting console spotlight overlap in one glance.",
+            "activeIds": [
+              "cont",
+              "idle"
+            ],
+            "calloutTargetId": "idle",
+            "callout": {
+              "out": 5
             },
-            "tones": { "pendingLanes": "data", "targetLane": "idle", "hasLane": "ok" }
+            "statusBadge": {
+              "text": "pendingLanes"
+            },
+            "values": {
+              "sync": {
+                "text": "SYNC_LANE"
+              },
+              "cont": {
+                "text": "CONTINUOUS_LANE"
+              },
+              "def": {
+                "text": "DEFAULT_LANE"
+              },
+              "idle": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "sync": "idle",
+              "cont": "data",
+              "def": "data",
+              "idle": "ok"
+            },
+            "tone": "data"
           },
           {
             "at": "say17",
-            "caption": "Clear only the finished lane bit while keeping remaining lanes intact.",
-            "values": {
-              "pendingLanes": { "out": 6 },
-              "targetLane": { "text": "DEFAULT_LANE" },
-              "hasLane": { "out": 4 }
+            "caption": "Clear Continuous spotlight while keeping remaining Default bits lit.",
+            "activeId": "def",
+            "calloutTargetId": "def",
+            "callout": {
+              "out": 6
             },
-            "tones": { "pendingLanes": "ok", "targetLane": "ok", "hasLane": "idle" }
+            "statusBadge": {
+              "var": "SYNC_LANE",
+              "line": 1
+            },
+            "values": {
+              "sync": {
+                "text": "SYNC_LANE"
+              },
+              "cont": {
+                "text": "CONTINUOUS_LANE"
+              },
+              "def": {
+                "out": 6
+              },
+              "idle": {
+                "text": "IDLE_LANE"
+              }
+            },
+            "tones": {
+              "sync": "idle",
+              "cont": "idle",
+              "def": "ok",
+              "idle": "idle"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Lane Bitmask Operations: Merge, Test hasLane & Clear",
-        "boxes": [
-          { "id": "pendingLanes", "label": "pendingLanes", "tappable": true },
-          { "id": "targetLane", "label": "targetLane", "tappable": true },
-          { "id": "hasLane", "label": "hasLane", "tappable": true }
+        "template": "analogy-scene",
+        "title": "31-Switch Lighting Console: Merge, Test hasLane & Clear",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "sync",
+            "label": "SYNC_LANE",
+            "role": "bit 0",
+            "tappable": true
+          },
+          {
+            "id": "cont",
+            "label": "CONTINUOUS_LANE",
+            "role": "bit 1",
+            "tappable": true
+          },
+          {
+            "id": "def",
+            "label": "DEFAULT_LANE",
+            "role": "bit 2",
+            "tappable": true
+          },
+          {
+            "id": "idle",
+            "label": "IDLE_LANE",
+            "role": "bit 3",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say9",
-            "caption": "Merge independent lanes into pendingLanes using bitwise OR without loops.",
+            "caption": "Merge Continuous and Default spotlight bits into pendingLanes.",
+            "activeIds": [
+              "cont",
+              "def"
+            ],
+            "calloutTargetId": "cont",
+            "callout": "merged mask -> 0b0110",
+            "statusBadge": "has Continuous (0b0010)? true",
             "values": {
-              "pendingLanes": "merged mask -> 0b0110",
-              "targetLane": "CONTINUOUS_LANE (0b0010)",
-              "hasLane": "has Continuous (0b0010)? true"
+              "sync": "SYNC_LANE",
+              "cont": "CONTINUOUS_LANE",
+              "def": "DEFAULT_LANE",
+              "idle": "IDLE_LANE"
             },
-            "tones": { "pendingLanes": "ok", "targetLane": "data", "hasLane": "ok" }
+            "tones": {
+              "sync": "idle",
+              "cont": "ok",
+              "def": "ok",
+              "idle": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say11",
-            "caption": "Test lane membership cleanly against zero to get a boolean result.",
+            "caption": "Test Sync membership cleanly against zero inside pendingLanes.",
+            "activeId": "sync",
+            "calloutTargetId": "sync",
+            "callout": "has Sync (0b0001)? false",
+            "statusBadge": "hasLane",
             "values": {
-              "pendingLanes": "merged mask -> 0b0110",
-              "targetLane": "SYNC_LANE (0b0001)",
-              "hasLane": "has Sync (0b0001)? false"
+              "sync": "has Sync (0b0001)? false",
+              "cont": "has Continuous (0b0010)? true",
+              "def": "DEFAULT_LANE",
+              "idle": "has Idle (0b1000)? false"
             },
-            "tones": { "pendingLanes": "data", "targetLane": "idle", "hasLane": "error" }
+            "tones": {
+              "sync": "error",
+              "cont": "ok",
+              "def": "data",
+              "idle": "idle"
+            },
+            "tone": "error"
           },
           {
             "at": "say15",
-            "caption": "Check multi-bit mask overlap accurately while keeping boolean return types.",
+            "caption": "Check multi-bit lighting console spotlight overlap in one glance.",
+            "activeIds": [
+              "cont",
+              "idle"
+            ],
+            "calloutTargetId": "idle",
+            "callout": "overlap (0b1010 & 0b1100)? true",
+            "statusBadge": "pendingLanes",
             "values": {
-              "pendingLanes": "0b1010 & 0b1100",
-              "targetLane": "IDLE_LANE (0b1000)",
-              "hasLane": "overlap (0b1010 & 0b1100)? true"
+              "sync": "SYNC_LANE",
+              "cont": "CONTINUOUS_LANE",
+              "def": "DEFAULT_LANE",
+              "idle": "overlap (0b1010 & 0b1100)? true"
             },
-            "tones": { "pendingLanes": "data", "targetLane": "idle", "hasLane": "ok" }
+            "tones": {
+              "sync": "idle",
+              "cont": "data",
+              "def": "data",
+              "idle": "ok"
+            },
+            "tone": "data"
           },
           {
             "at": "say17",
-            "caption": "Clear only the finished lane bit while keeping remaining lanes intact.",
+            "caption": "Clear Continuous spotlight while keeping remaining Default bits lit.",
+            "activeId": "def",
+            "calloutTargetId": "def",
+            "callout": "after clear Continuous -> 0b0100",
+            "statusBadge": "1",
             "values": {
-              "pendingLanes": "after clear Continuous -> 0b0100",
-              "targetLane": "DEFAULT_LANE (0b0100 still active)",
-              "hasLane": "has Idle (0b1000)? false"
+              "sync": "SYNC_LANE",
+              "cont": "CONTINUOUS_LANE",
+              "def": "after clear Continuous -> 0b0100",
+              "idle": "IDLE_LANE"
             },
-            "tones": { "pendingLanes": "ok", "targetLane": "ok", "hasLane": "idle" }
+            "tones": {
+              "sync": "idle",
+              "cont": "idle",
+              "def": "ok",
+              "idle": "idle"
+            },
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -118,40 +316,117 @@
         "template": "states",
         "title": "React Priority Lane Hierarchy: Lower Bits Mean Higher Urgency",
         "states": [
-          { "id": "sync", "label": "SyncLane" },
-          { "id": "continuous", "label": "InputContinuousLane" },
-          { "id": "default", "label": "DefaultLane" },
-          { "id": "transition", "label": "TransitionLane" },
-          { "id": "idle", "label": "IdleLane" }
+          {
+            "id": "sync",
+            "label": "SyncLane",
+            "summary": "Bit 0 (1): discrete clicks & keystrokes"
+          },
+          {
+            "id": "continuous",
+            "label": "InputContinuousLane",
+            "summary": "Bit 1 (2): scroll & drag streams"
+          },
+          {
+            "id": "default",
+            "label": "DefaultLane",
+            "summary": "Bit 2 (4): standard fetch & timer updates"
+          },
+          {
+            "id": "transition",
+            "label": "TransitionLane",
+            "summary": "Bits 3-4 (8/16): interruptible heavy UI"
+          },
+          {
+            "id": "idle",
+            "label": "IdleLane",
+            "summary": "Bit 6 (64): deferred background telemetry"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Assign discrete keystrokes and clicks to SyncLane at the lowest bit.",
             "currentState": "sync",
-            "transition": { "from": "sync", "to": "sync", "label": { "out": 1 } },
-            "tone": "ok"
+            "transition": {
+              "from": "sync",
+              "to": "sync",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "ok",
+            "summary": "SyncLane (bit 0, value 1) outranks every other tier.",
+            "summaries": {
+              "sync": "Active: bit 0 urgent input",
+              "continuous": "Waits behind SyncLane clicks",
+              "default": "Queued for standard updates",
+              "transition": "Interruptible off-screen work",
+              "idle": "Polite background standby"
+            }
           },
           {
             "at": "say5",
             "caption": "Route smooth scroll and drag streams into InputContinuousLane next.",
             "currentState": "continuous",
-            "transition": { "from": "sync", "to": "continuous", "label": { "out": 2 } },
-            "tone": "data"
+            "transition": {
+              "from": "sync",
+              "to": "continuous",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "data",
+            "summary": "InputContinuousLane (bit 1, value 2) keeps scroll responsive.",
+            "summaries": {
+              "sync": "Completed discrete click handling",
+              "continuous": "Active: bit 1 smooth drag/scroll",
+              "default": "Waits for continuous stream",
+              "transition": "Deferred below user gestures",
+              "idle": "Standby background logs"
+            }
           },
           {
             "at": "say7",
-            "caption": "Place interruptible heavy UI updates into dedicated TransitionLane slots.",
+            "caption": "Place interruptible heavy UI updates inside TransitionLane slots.",
             "currentState": "transition",
-            "transition": { "from": "default", "to": "transition", "label": { "out": 4 } },
-            "tone": "data"
+            "transition": {
+              "from": "default",
+              "to": "transition",
+              "label": {
+                "out": 4
+              }
+            },
+            "tone": "data",
+            "summary": "TransitionLane slots keep separate non-urgent updates independent.",
+            "summaries": {
+              "sync": "Ready to preempt any slice",
+              "continuous": "Higher priority than transitions",
+              "default": "Standard fetch resolves first",
+              "transition": "Active: bit 3 (8) non-blocking UI",
+              "idle": "Waits behind transitions"
+            }
           },
           {
             "at": "say8",
             "caption": "Defer low-priority background telemetry politely into IdleLane.",
             "currentState": "idle",
-            "transition": { "from": "transition", "to": "idle", "label": { "out": 5 } },
-            "tone": "idle"
+            "transition": {
+              "from": "transition",
+              "to": "idle",
+              "label": {
+                "var": "checks",
+                "line": 22
+              }
+            },
+            "tone": "idle",
+            "summary": "IdleLane (value 64) executes only after urgent lanes clear.",
+            "summaries": {
+              "sync": "Drained before idle work",
+              "continuous": "Drained before idle work",
+              "default": "Drained before idle work",
+              "transition": "Drained before idle work",
+              "idle": "Active: bit 6 (64) background work"
+            }
           }
         ]
       },
@@ -159,42 +434,111 @@
         "template": "states",
         "title": "React Priority Lane Hierarchy: Lower Bits Mean Higher Urgency",
         "states": [
-          { "id": "sync", "label": "SyncLane" },
-          { "id": "continuous", "label": "InputContinuousLane" },
-          { "id": "default", "label": "DefaultLane" },
-          { "id": "transition", "label": "TransitionLane" },
-          { "id": "idle", "label": "IdleLane" }
+          {
+            "id": "sync",
+            "label": "SyncLane",
+            "summary": "Bit 0 (1): discrete clicks & keystrokes"
+          },
+          {
+            "id": "continuous",
+            "label": "InputContinuousLane",
+            "summary": "Bit 1 (2): scroll & drag streams"
+          },
+          {
+            "id": "default",
+            "label": "DefaultLane",
+            "summary": "Bit 2 (4): standard fetch & timer updates"
+          },
+          {
+            "id": "transition",
+            "label": "TransitionLane",
+            "summary": "Bits 3-4 (8/16): interruptible heavy UI"
+          },
+          {
+            "id": "idle",
+            "label": "IdleLane",
+            "summary": "Bit 6 (64): deferred background telemetry"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Assign discrete keystrokes and clicks to SyncLane at the lowest bit.",
             "currentState": "sync",
-            "transition": { "from": "sync", "to": "sync", "label": "bit 1 (0b0000001) -> SYNC (Urgent Click/Type)" },
-            "tone": "ok"
+            "transition": {
+              "from": "sync",
+              "to": "sync",
+              "label": "bit 1 (0b0000001) -> SYNC (Urgent Click/Type)"
+            },
+            "tone": "ok",
+            "summary": "SyncLane (bit 0, value 1) outranks every other tier.",
+            "summaries": {
+              "sync": "Active: bit 0 urgent input",
+              "continuous": "Waits behind SyncLane clicks",
+              "default": "Queued for standard updates",
+              "transition": "Interruptible off-screen work",
+              "idle": "Polite background standby"
+            }
           },
           {
             "at": "say5",
             "caption": "Route smooth scroll and drag streams into InputContinuousLane next.",
             "currentState": "continuous",
-            "transition": { "from": "sync", "to": "continuous", "label": "bit 2 (0b0000010) -> CONTINUOUS (Scroll/Drag)" },
-            "tone": "data"
+            "transition": {
+              "from": "sync",
+              "to": "continuous",
+              "label": "bit 2 (0b0000010) -> CONTINUOUS (Scroll/Drag)"
+            },
+            "tone": "data",
+            "summary": "InputContinuousLane (bit 1, value 2) keeps scroll responsive.",
+            "summaries": {
+              "sync": "Completed discrete click handling",
+              "continuous": "Active: bit 1 smooth drag/scroll",
+              "default": "Waits for continuous stream",
+              "transition": "Deferred below user gestures",
+              "idle": "Standby background logs"
+            }
           },
           {
             "at": "say7",
-            "caption": "Place interruptible heavy UI updates into dedicated TransitionLane slots.",
+            "caption": "Place interruptible heavy UI updates inside TransitionLane slots.",
             "currentState": "transition",
-            "transition": { "from": "default", "to": "transition", "label": "bit 8 (0b0001000) -> TRANSITION (Interruptible)" },
-            "tone": "data"
+            "transition": {
+              "from": "default",
+              "to": "transition",
+              "label": "bit 8 (0b0001000) -> TRANSITION (Interruptible)"
+            },
+            "tone": "data",
+            "summary": "TransitionLane slots keep separate non-urgent updates independent.",
+            "summaries": {
+              "sync": "Ready to preempt any slice",
+              "continuous": "Higher priority than transitions",
+              "default": "Standard fetch resolves first",
+              "transition": "Active: bit 3 (8) non-blocking UI",
+              "idle": "Waits behind transitions"
+            }
           },
           {
             "at": "say8",
             "caption": "Defer low-priority background telemetry politely into IdleLane.",
             "currentState": "idle",
-            "transition": { "from": "transition", "to": "idle", "label": "bit 64 (0b1000000) -> IDLE (Background)" },
-            "tone": "idle"
+            "transition": {
+              "from": "transition",
+              "to": "idle",
+              "label": "[1,2,4,8,64]"
+            },
+            "tone": "idle",
+            "summary": "IdleLane (value 64) executes only after urgent lanes clear.",
+            "summaries": {
+              "sync": "Drained before idle work",
+              "continuous": "Drained before idle work",
+              "default": "Drained before idle work",
+              "transition": "Drained before idle work",
+              "idle": "Active: bit 6 (64) background work"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -202,114 +546,336 @@
       "partTitle": "Two's Complement Magic (lanes & -lanes) & Building isolateHighestPriorityLane()",
       "codeHash": "3220704317a32545de654a1a07148b809499d92afb46ede972203a194e3384ea",
       "spec": {
-        "template": "flow",
-        "title": "Two's Complement Isolation: lanes -> isolateHighestPriorityLane -> order",
+        "template": "decision-flow",
+        "title": "Two's Complement Drain Loop: queueMask -> isolateHighestPriorityLane",
         "nodes": [
-          { "id": "lanes", "label": "lanes", "tappable": true },
-          { "id": "isolate", "label": "isolateHighestPriorityLane", "tappable": true },
-          { "id": "order", "label": "order", "tappable": true }
+          {
+            "id": "start",
+            "label": "lanes",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "dec",
+            "label": "Non-zero?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "isolate",
+            "label": "isolateHighestPriorityLane",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "drain",
+            "label": "order",
+            "shape": "connector",
+            "tappable": true
+          },
+          {
+            "id": "done",
+            "label": "NoLanes",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "dec"
+          },
+          {
+            "from": "dec",
+            "to": "isolate",
+            "label": "Yes"
+          },
+          {
+            "from": "isolate",
+            "to": "drain",
+            "label": "Next"
+          },
+          {
+            "from": "drain",
+            "to": "dec",
+            "label": "Loop",
+            "isLoop": true
+          },
+          {
+            "from": "dec",
+            "to": "done",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Start with a pending bitmask holding multiple active lanes simultaneously.",
-            "values": {
-              "lanes": { "out": 1 },
-              "isolate": { "text": "isolateHighestPriorityLane" },
-              "order": { "text": "order" }
+            "caption": "Start with a pending bitmask holding active rightmost lanes.",
+            "activeNodeId": "start",
+            "activeEdge": [
+              "start",
+              "dec"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "lanes": "data", "isolate": "idle", "order": "idle" },
-            "arrows": [["lanes", "isolate"]]
+            "values": {
+              "start": {
+                "out": 1
+              },
+              "isolate": {
+                "text": "isolateHighestPriorityLane"
+              }
+            },
+            "tones": {
+              "start": "data",
+              "dec": "data",
+              "isolate": "idle",
+              "drain": "idle",
+              "done": "idle"
+            },
+            "tone": "data"
           },
           {
             "at": "say7",
-            "caption": "Compute bitwise AND with negated lanes to extract the rightmost bit.",
-            "values": {
-              "lanes": { "out": 2 },
-              "isolate": { "out": 5 },
-              "order": { "text": "order" }
+            "caption": "Compute bitwise AND with negated lanes to extract the lowest bit.",
+            "activeNodeId": "isolate",
+            "activeEdge": [
+              "dec",
+              "isolate"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "lanes": "ok", "isolate": "ok", "order": "idle" },
-            "arrows": [["lanes", "isolate"]]
+            "values": {
+              "start": {
+                "out": 2
+              },
+              "isolate": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "dec": "ok",
+              "isolate": "ok",
+              "drain": "idle",
+              "done": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say14",
-            "caption": "Handle empty NoLanes cleanly by returning zero without extra branches.",
-            "values": {
-              "lanes": { "out": 4 },
-              "isolate": { "out": 6 },
-              "order": { "text": "order" }
+            "caption": "Return zero cleanly on empty NoLanes without extra branches.",
+            "activeNodeId": "done",
+            "activeEdge": [
+              "dec",
+              "done"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "lanes": "idle", "isolate": "ok", "order": "data" },
-            "arrows": [["isolate", "order"]]
+            "values": {
+              "start": {
+                "out": 4
+              },
+              "done": {
+                "text": "0"
+              }
+            },
+            "tones": {
+              "start": "idle",
+              "dec": "data",
+              "isolate": "idle",
+              "drain": "idle",
+              "done": "ok"
+            },
+            "tone": "data"
           },
           {
             "at": "say17",
-            "caption": "Drain every pending lane bit strictly in highest-to-lowest priority order.",
-            "values": {
-              "lanes": { "out": 3 },
-              "isolate": { "out": 5 },
-              "order": { "out": 7 }
+            "caption": "Loop back while clearing bits to drain lanes in priority order.",
+            "activeNodeId": "drain",
+            "activeEdge": [
+              "drain",
+              "dec"
+            ],
+            "branchLabel": {
+              "var": "top",
+              "line": 7
             },
-            "tones": { "lanes": "ok", "isolate": "ok", "order": "ok" },
-            "arrows": [["lanes", "isolate"], ["isolate", "order"]]
+            "values": {
+              "isolate": {
+                "out": 6
+              },
+              "drain": {
+                "out": 7
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "dec": "ok",
+              "isolate": "ok",
+              "drain": "ok",
+              "done": "idle"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Two's Complement Isolation: lanes -> isolateHighestPriorityLane -> order",
+        "template": "decision-flow",
+        "title": "Two's Complement Drain Loop: queueMask -> isolateHighestPriorityLane",
         "nodes": [
-          { "id": "lanes", "label": "lanes", "tappable": true },
-          { "id": "isolate", "label": "isolateHighestPriorityLane", "tappable": true },
-          { "id": "order", "label": "order", "tappable": true }
+          {
+            "id": "start",
+            "label": "lanes",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "dec",
+            "label": "Non-zero?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "isolate",
+            "label": "isolateHighestPriorityLane",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "drain",
+            "label": "order",
+            "shape": "connector",
+            "tappable": true
+          },
+          {
+            "id": "done",
+            "label": "NoLanes",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "dec"
+          },
+          {
+            "from": "dec",
+            "to": "isolate",
+            "label": "Yes"
+          },
+          {
+            "from": "isolate",
+            "to": "drain",
+            "label": "Next"
+          },
+          {
+            "from": "drain",
+            "to": "dec",
+            "label": "Loop",
+            "isLoop": true
+          },
+          {
+            "from": "dec",
+            "to": "done",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Start with a pending bitmask holding multiple active lanes simultaneously.",
+            "caption": "Start with a pending bitmask holding active rightmost lanes.",
+            "activeNodeId": "start",
+            "activeEdge": [
+              "start",
+              "dec"
+            ],
+            "branchLabel": "mask=12 (0b1100) -> highest=4 (0b100)",
             "values": {
-              "lanes": "mask=12 (0b1100) -> highest=4 (0b100)",
-              "isolate": "lanes & -lanes",
-              "order": "pending drain"
+              "start": "mask=12 (0b1100) -> highest=4 (0b100)",
+              "isolate": "isolateHighestPriorityLane"
             },
-            "tones": { "lanes": "data", "isolate": "idle", "order": "idle" },
-            "arrows": [["lanes", "isolate"]]
+            "tones": {
+              "start": "data",
+              "dec": "data",
+              "isolate": "idle",
+              "drain": "idle",
+              "done": "idle"
+            },
+            "tone": "data"
           },
           {
             "at": "say7",
-            "caption": "Compute bitwise AND with negated lanes to extract the rightmost bit.",
+            "caption": "Compute bitwise AND with negated lanes to extract the lowest bit.",
+            "activeNodeId": "isolate",
+            "activeEdge": [
+              "dec",
+              "isolate"
+            ],
+            "branchLabel": "mask=88 (0b1011000) -> highest=8 (0b1000)",
             "values": {
-              "lanes": "mask=5 (0b101) -> highest=1 (0b1)",
-              "isolate": "mask=88 (0b1011000) -> highest=8 (0b1000)",
-              "order": "constant O(1) bit extraction"
+              "start": "mask=5 (0b101) -> highest=1 (0b1)",
+              "isolate": "mask=88 (0b1011000) -> highest=8 (0b1000)"
             },
-            "tones": { "lanes": "ok", "isolate": "ok", "order": "idle" },
-            "arrows": [["lanes", "isolate"]]
+            "tones": {
+              "start": "ok",
+              "dec": "ok",
+              "isolate": "ok",
+              "drain": "idle",
+              "done": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say14",
-            "caption": "Handle empty NoLanes cleanly by returning zero without extra branches.",
+            "caption": "Return zero cleanly on empty NoLanes without extra branches.",
+            "activeNodeId": "done",
+            "activeEdge": [
+              "dec",
+              "done"
+            ],
+            "branchLabel": "mask=0 (0b0) -> highest=0 (0b0)",
             "values": {
-              "lanes": "mask=0 (0b0) -> highest=0 (0b0)",
-              "isolate": "mask=192 (0b11000000) -> highest=64 (0b1000000)",
-              "order": "graceful zero exit"
+              "start": "mask=0 (0b0) -> highest=0 (0b0)",
+              "done": "0"
             },
-            "tones": { "lanes": "idle", "isolate": "ok", "order": "data" },
-            "arrows": [["isolate", "order"]]
+            "tones": {
+              "start": "idle",
+              "dec": "data",
+              "isolate": "idle",
+              "drain": "idle",
+              "done": "ok"
+            },
+            "tone": "data"
           },
           {
             "at": "say17",
-            "caption": "Drain every pending lane bit strictly in highest-to-lowest priority order.",
+            "caption": "Loop back while clearing bits to drain lanes in priority order.",
+            "activeNodeId": "drain",
+            "activeEdge": [
+              "drain",
+              "dec"
+            ],
+            "branchLabel": "4",
             "values": {
-              "lanes": "mask=16 (0b10000) -> highest=16 (0b10000)",
-              "isolate": "mask=88 (0b1011000) -> highest=8 (0b1000)",
-              "order": "drain order -> [4, 8, 32]"
+              "isolate": "mask=192 (0b11000000) -> highest=64 (0b1000000)",
+              "drain": "drain order -> [4, 8, 32]"
             },
-            "tones": { "lanes": "ok", "isolate": "ok", "order": "ok" },
-            "arrows": [["lanes", "isolate"], ["isolate", "order"]]
+            "tones": {
+              "start": "ok",
+              "dec": "ok",
+              "isolate": "ok",
+              "drain": "ok",
+              "done": "idle"
+            },
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -320,39 +886,108 @@
         "template": "states",
         "title": "Starvation Escalation Lifecycle: Pending -> Waiting -> Expired -> Cleared",
         "states": [
-          { "id": "pending", "label": "pendingLanes" },
-          { "id": "waiting", "label": "deadlines" },
-          { "id": "expired", "label": "expiredLanes" },
-          { "id": "cleared", "label": "complete" }
+          {
+            "id": "pending",
+            "label": "pendingLanes",
+            "summary": "Lane bit added to pending mask"
+          },
+          {
+            "id": "waiting",
+            "label": "deadlines",
+            "summary": "First-enqueue deadline anchored"
+          },
+          {
+            "id": "expired",
+            "label": "expiredLanes",
+            "summary": "Deadline passed: synchronous escalation"
+          },
+          {
+            "id": "cleared",
+            "label": "complete",
+            "summary": "Pending, expired, and deadline cleared"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Assign an expiration deadline the first time each pending lane enqueues.",
+            "caption": "Assign an expiration deadline when each pending lane enqueues.",
             "currentState": "pending",
-            "transition": { "from": "pending", "to": "waiting", "label": { "out": 1 } },
-            "tone": "data"
+            "transition": {
+              "from": "pending",
+              "to": "waiting",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "data",
+            "summary": "Continuous (lane 2) runs ahead of fresh Transition (lane 8).",
+            "summaries": {
+              "pending": "Active: Transition queued at t=0ms",
+              "waiting": "Deadline anchored at 1000ms",
+              "expired": "Empty before deadline passes",
+              "cleared": "Awaits completion"
+            }
           },
           {
             "at": "say6",
             "caption": "Promote starved transition lanes into expiredLanes once deadlines pass.",
             "currentState": "expired",
-            "transition": { "from": "waiting", "to": "expired", "label": { "out": 2 } },
-            "tone": "error"
+            "transition": {
+              "from": "waiting",
+              "to": "expired",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "error",
+            "summary": "At 1100ms, Transition passes its 1000ms deadline into expiredLanes.",
+            "summaries": {
+              "pending": "Holds both Continuous and Transition",
+              "waiting": "1100ms >= 1000ms triggers escalation",
+              "expired": "Active: bit 8 promoted to front",
+              "cleared": "Pending execution"
+            }
           },
           {
             "at": "say7",
-            "caption": "Preempt fresh continuous events immediately whenever expiredLanes is active.",
+            "caption": "Preempt fresh continuous events immediately when expiredLanes is active.",
             "currentState": "expired",
-            "transition": { "from": "expired", "to": "expired", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "expired",
+              "to": "expired",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Escalated Transition jumps ahead of fresh Continuous scroll.",
+            "summaries": {
+              "pending": "Continuous remains queued safely",
+              "waiting": "Continuous deadline still fresh",
+              "expired": "Active: escalated=true dispatches lane 8",
+              "cleared": "Runs synchronously before yielding"
+            }
           },
           {
             "at": "say8",
             "caption": "Clear completed bits cleanly so the next continuous scroll resumes.",
             "currentState": "cleared",
-            "transition": { "from": "expired", "to": "cleared", "label": { "out": 3 } },
-            "tone": "ok"
+            "transition": {
+              "from": "expired",
+              "to": "cleared",
+              "label": {
+                "var": "CONTINUOUS",
+                "line": 1
+              }
+            },
+            "tone": "ok",
+            "summary": "complete(8) clears bit 8 and lets Continuous (lane 2) run next.",
+            "summaries": {
+              "pending": "Only Continuous (lane 2) remains",
+              "waiting": "Transition deadline deleted cleanly",
+              "expired": "Cleared back to zero",
+              "cleared": "Active: Continuous lane 2 resumes"
+            }
           }
         ]
       },
@@ -360,41 +995,102 @@
         "template": "states",
         "title": "Starvation Escalation Lifecycle: Pending -> Waiting -> Expired -> Cleared",
         "states": [
-          { "id": "pending", "label": "pendingLanes" },
-          { "id": "waiting", "label": "deadlines" },
-          { "id": "expired", "label": "expiredLanes" },
-          { "id": "cleared", "label": "complete" }
+          {
+            "id": "pending",
+            "label": "pendingLanes",
+            "summary": "Lane bit added to pending mask"
+          },
+          {
+            "id": "waiting",
+            "label": "deadlines",
+            "summary": "First-enqueue deadline anchored"
+          },
+          {
+            "id": "expired",
+            "label": "expiredLanes",
+            "summary": "Deadline passed: synchronous escalation"
+          },
+          {
+            "id": "cleared",
+            "label": "complete",
+            "summary": "Pending, expired, and deadline cleared"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Assign an expiration deadline the first time each pending lane enqueues.",
+            "caption": "Assign an expiration deadline when each pending lane enqueues.",
             "currentState": "pending",
-            "transition": { "from": "pending", "to": "waiting", "label": "t=400ms -> lane=2, escalated=false" },
-            "tone": "data"
+            "transition": {
+              "from": "pending",
+              "to": "waiting",
+              "label": "t=400ms -> lane=2, escalated=false"
+            },
+            "tone": "data",
+            "summary": "Continuous (lane 2) runs ahead of fresh Transition (lane 8).",
+            "summaries": {
+              "pending": "Active: Transition queued at t=0ms",
+              "waiting": "Deadline anchored at 1000ms",
+              "expired": "Empty before deadline passes",
+              "cleared": "Awaits completion"
+            }
           },
           {
             "at": "say6",
             "caption": "Promote starved transition lanes into expiredLanes once deadlines pass.",
             "currentState": "expired",
-            "transition": { "from": "waiting", "to": "expired", "label": "t=1100ms -> lane=8, escalated=true" },
-            "tone": "error"
+            "transition": {
+              "from": "waiting",
+              "to": "expired",
+              "label": "t=1100ms -> lane=8, escalated=true"
+            },
+            "tone": "error",
+            "summary": "At 1100ms, Transition passes its 1000ms deadline into expiredLanes.",
+            "summaries": {
+              "pending": "Holds both Continuous and Transition",
+              "waiting": "1100ms >= 1000ms triggers escalation",
+              "expired": "Active: bit 8 promoted to front",
+              "cleared": "Pending execution"
+            }
           },
           {
             "at": "say7",
-            "caption": "Preempt fresh continuous events immediately whenever expiredLanes is active.",
+            "caption": "Preempt fresh continuous events immediately when expiredLanes is active.",
             "currentState": "expired",
-            "transition": { "from": "expired", "to": "expired", "label": "t=1100ms -> lane=8, escalated=true" },
-            "tone": "ok"
+            "transition": {
+              "from": "expired",
+              "to": "expired",
+              "label": "t=1100ms -> lane=8, escalated=true"
+            },
+            "tone": "ok",
+            "summary": "Escalated Transition jumps ahead of fresh Continuous scroll.",
+            "summaries": {
+              "pending": "Continuous remains queued safely",
+              "waiting": "Continuous deadline still fresh",
+              "expired": "Active: escalated=true dispatches lane 8",
+              "cleared": "Runs synchronously before yielding"
+            }
           },
           {
             "at": "say8",
             "caption": "Clear completed bits cleanly so the next continuous scroll resumes.",
             "currentState": "cleared",
-            "transition": { "from": "expired", "to": "cleared", "label": "t=1100ms after Transition done -> next lane=2" },
-            "tone": "ok"
+            "transition": {
+              "from": "expired",
+              "to": "cleared",
+              "label": "2"
+            },
+            "tone": "ok",
+            "summary": "complete(8) clears bit 8 and lets Continuous (lane 2) run next.",
+            "summaries": {
+              "pending": "Only Continuous (lane 2) remains",
+              "waiting": "Transition deadline deleted cleanly",
+              "expired": "Cleared back to zero",
+              "cleared": "Active: Continuous lane 2 resumes"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -402,68 +1098,368 @@
       "partTitle": "PinIT's End-to-End Bitmask Lane Scheduler",
       "codeHash": "1f2bbc7b73ca6b05f66ed6b9ec8d362995d7e887bb93eb3db96af5c627a89a8d",
       "spec": {
-        "template": "compare",
-        "title": "Scalar Priority List vs. PinIT Bitmask Lane Scheduler",
-        "leftLabel": "Sorted Array Queue",
-        "rightLabel": "PinITLaneScheduler",
+        "template": "architecture-map",
+        "title": "PinIT Bitmask Scheduler Topology: Tasks -> Root -> Dispatcher",
+        "groups": [
+          {
+            "id": "jobs",
+            "label": "PinIT Jobs",
+            "tone": "data"
+          },
+          {
+            "id": "root",
+            "label": "Bitmask Root",
+            "tone": "ok"
+          },
+          {
+            "id": "exec",
+            "label": "Dispatcher",
+            "tone": "idle"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "keystroke",
+            "label": "EchoSearchKeystroke",
+            "groupId": "jobs",
+            "subtitle": "Sync bit 1",
+            "tappable": true
+          },
+          {
+            "id": "grid",
+            "label": "Filter10kGrid",
+            "groupId": "jobs",
+            "subtitle": "Transition bit 8",
+            "tappable": true
+          },
+          {
+            "id": "pending",
+            "label": "pendingLanes",
+            "groupId": "root",
+            "subtitle": "Bitmask state",
+            "tappable": true
+          },
+          {
+            "id": "hasLane",
+            "label": "hasLane",
+            "groupId": "root",
+            "subtitle": "O(1) check",
+            "tappable": true
+          },
+          {
+            "id": "sched",
+            "label": "scheduler",
+            "groupId": "exec",
+            "subtitle": "flushNext()",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "keystroke",
+            "to": "pending",
+            "label": "OR |"
+          },
+          {
+            "from": "grid",
+            "to": "pending",
+            "label": "OR |"
+          },
+          {
+            "from": "pending",
+            "to": "hasLane",
+            "label": "Test &"
+          },
+          {
+            "from": "hasLane",
+            "to": "sched",
+            "label": "Isolate",
+            "dashed": true
+          }
+        ],
         "steps": [
           {
             "at": "say7",
-            "caption": "Merge four PinIT jobs into one bitmask and verify Sync membership.",
-            "left": { "code": "tasks.push(...); tasks.sort(...)", "result": { "text": "IndexAnalytics" }, "tone": "error", "checks": ["Scans array linearly"] },
-            "right": { "code": "hasLane(pendingLanes, SYNC)", "result": { "out": 1 }, "tone": "ok", "checks": ["Instant O(1) check"] }
+            "caption": "Merge four PinIT jobs into one bitmask and check Sync membership.",
+            "activeGroupId": "root",
+            "activeNodeId": "hasLane",
+            "activeEdges": [
+              [
+                "keystroke",
+                "pending"
+              ],
+              [
+                "pending",
+                "hasLane"
+              ]
+            ],
+            "packetLabel": {
+              "out": 1
+            },
+            "values": {
+              "pending": {
+                "text": "PinITLaneScheduler"
+              },
+              "hasLane": {
+                "out": 1
+              }
+            },
+            "badges": {
+              "hasLane": {
+                "text": "true"
+              }
+            },
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Run EchoSearchKeystroke first by isolating the lowest Sync bit immediately.",
-            "left": { "code": "tasks.shift() after sort", "result": { "text": "Filter10kGrid" }, "tone": "error", "checks": ["Re-sorts tasks"] },
-            "right": { "code": "isolateHighestPriorityLane(0b11101)", "result": { "out": 2 }, "tone": "ok", "checks": ["Bitwise Sync first"] }
+            "caption": "Isolate lowest Sync bit to run EchoSearchKeystroke before lower lanes.",
+            "activeGroupId": "exec",
+            "activeNodeId": "sched",
+            "activeEdge": [
+              "hasLane",
+              "sched"
+            ],
+            "packetLabel": {
+              "out": 2
+            },
+            "values": {
+              "keystroke": {
+                "text": "EchoSearchKeystroke"
+              },
+              "sched": {
+                "out": 2
+              }
+            },
+            "badges": {
+              "keystroke": {
+                "text": "SYNC"
+              }
+            },
+            "tone": "ok"
           },
           {
             "at": "say10",
-            "caption": "Drain FetchJobDetails and Filter10kGrid next in exact bit priority order.",
-            "left": { "code": "Array splice per job", "result": { "text": "Filter10kGrid" }, "tone": "idle", "checks": ["Extra allocations"] },
-            "right": { "code": "scheduler.flushNext()", "result": { "out": 3 }, "tone": "ok", "checks": ["Strict lane order"] }
+            "caption": "Drain FetchJobDetails cleanly inside deterministic PinITLaneScheduler.",
+            "activeGroupId": "exec",
+            "activeNodeId": "sched",
+            "activeEdge": [
+              "pending",
+              "hasLane"
+            ],
+            "packetLabel": {
+              "out": 3
+            },
+            "values": {
+              "grid": {
+                "out": 4
+              },
+              "sched": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "sched": {
+                "text": "PinITLaneScheduler"
+              }
+            },
+            "tone": "data"
           },
           {
-            "at": "say14",
-            "caption": "Clear the final IndexAnalytics bit idempotently until pendingLanes reaches zero.",
-            "left": { "code": "pendingLanes = pendingLanes - lane", "result": { "text": "pendingLanes" }, "tone": "idle", "checks": ["Unsafe subtraction"] },
-            "right": { "code": "pendingLanes & ~nextLane", "result": { "out": 5 }, "tone": "ok", "checks": ["Clean zero bitmask"] }
+            "at": "say15",
+            "caption": "Clear the completed lane bit idempotently without binary borrow.",
+            "activeGroupId": "root",
+            "activeNodeId": "pending",
+            "activeEdge": [
+              "hasLane",
+              "sched"
+            ],
+            "packetLabel": {
+              "var": "SYNC",
+              "line": 1
+            },
+            "values": {
+              "pending": {
+                "text": "0b00000"
+              },
+              "sched": {
+                "out": 5
+              }
+            },
+            "badges": {
+              "pending": {
+                "text": "0b00000"
+              }
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Scalar Priority List vs. PinIT Bitmask Lane Scheduler",
-        "leftLabel": "Sorted Array Queue",
-        "rightLabel": "PinITLaneScheduler",
+        "template": "architecture-map",
+        "title": "PinIT Bitmask Scheduler Topology: Tasks -> Root -> Dispatcher",
+        "groups": [
+          {
+            "id": "jobs",
+            "label": "PinIT Jobs",
+            "tone": "data"
+          },
+          {
+            "id": "root",
+            "label": "Bitmask Root",
+            "tone": "ok"
+          },
+          {
+            "id": "exec",
+            "label": "Dispatcher",
+            "tone": "idle"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "keystroke",
+            "label": "EchoSearchKeystroke",
+            "groupId": "jobs",
+            "subtitle": "Sync bit 1",
+            "tappable": true
+          },
+          {
+            "id": "grid",
+            "label": "Filter10kGrid",
+            "groupId": "jobs",
+            "subtitle": "Transition bit 8",
+            "tappable": true
+          },
+          {
+            "id": "pending",
+            "label": "pendingLanes",
+            "groupId": "root",
+            "subtitle": "Bitmask state",
+            "tappable": true
+          },
+          {
+            "id": "hasLane",
+            "label": "hasLane",
+            "groupId": "root",
+            "subtitle": "O(1) check",
+            "tappable": true
+          },
+          {
+            "id": "sched",
+            "label": "scheduler",
+            "groupId": "exec",
+            "subtitle": "flushNext()",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "keystroke",
+            "to": "pending",
+            "label": "OR |"
+          },
+          {
+            "from": "grid",
+            "to": "pending",
+            "label": "OR |"
+          },
+          {
+            "from": "pending",
+            "to": "hasLane",
+            "label": "Test &"
+          },
+          {
+            "from": "hasLane",
+            "to": "sched",
+            "label": "Isolate",
+            "dashed": true
+          }
+        ],
         "steps": [
           {
             "at": "say7",
-            "caption": "Merge four PinIT jobs into one bitmask and verify Sync membership.",
-            "left": { "code": "tasks.push(...); tasks.sort(...)", "result": "O(n log n) queue scan", "tone": "error", "checks": ["Scans array linearly"] },
-            "right": { "code": "hasLane(pendingLanes, SYNC)", "result": "has Sync=true, has Continuous=false, mask=0b11101", "tone": "ok", "checks": ["Instant O(1) check"] }
+            "caption": "Merge four PinIT jobs into one bitmask and check Sync membership.",
+            "activeGroupId": "root",
+            "activeNodeId": "hasLane",
+            "activeEdges": [
+              [
+                "keystroke",
+                "pending"
+              ],
+              [
+                "pending",
+                "hasLane"
+              ]
+            ],
+            "packetLabel": "has Sync=true, has Continuous=false, mask=0b11101",
+            "values": {
+              "pending": "PinITLaneScheduler",
+              "hasLane": "has Sync=true, has Continuous=false, mask=0b11101"
+            },
+            "badges": {
+              "hasLane": "true"
+            },
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Run EchoSearchKeystroke first by isolating the lowest Sync bit immediately.",
-            "left": { "code": "tasks.shift() after sort", "result": "Allocates comparator closures", "tone": "error", "checks": ["Re-sorts tasks"] },
-            "right": { "code": "isolateHighestPriorityLane(0b11101)", "result": "run lane 1 -> EchoSearchKeystroke (left=0b11100)", "tone": "ok", "checks": ["Bitwise Sync first"] }
+            "caption": "Isolate lowest Sync bit to run EchoSearchKeystroke before lower lanes.",
+            "activeGroupId": "exec",
+            "activeNodeId": "sched",
+            "activeEdge": [
+              "hasLane",
+              "sched"
+            ],
+            "packetLabel": "run lane 1 -> EchoSearchKeystroke (left=0b11100)",
+            "values": {
+              "keystroke": "EchoSearchKeystroke",
+              "sched": "run lane 1 -> EchoSearchKeystroke (left=0b11100)"
+            },
+            "badges": {
+              "keystroke": "SYNC"
+            },
+            "tone": "ok"
           },
           {
             "at": "say10",
-            "caption": "Drain FetchJobDetails and Filter10kGrid next in exact bit priority order.",
-            "left": { "code": "Array splice per job", "result": "Shifts remaining items", "tone": "idle", "checks": ["Extra allocations"] },
-            "right": { "code": "scheduler.flushNext()", "result": "run lane 4 -> FetchJobDetails (left=0b11000)", "tone": "ok", "checks": ["Strict lane order"] }
+            "caption": "Drain FetchJobDetails cleanly inside deterministic PinITLaneScheduler.",
+            "activeGroupId": "exec",
+            "activeNodeId": "sched",
+            "activeEdge": [
+              "pending",
+              "hasLane"
+            ],
+            "packetLabel": "run lane 4 -> FetchJobDetails (left=0b11000)",
+            "values": {
+              "grid": "run lane 8 -> Filter10kGrid (left=0b10000)",
+              "sched": "run lane 4 -> FetchJobDetails (left=0b11000)"
+            },
+            "badges": {
+              "sched": "PinITLaneScheduler"
+            },
+            "tone": "data"
           },
           {
-            "at": "say14",
-            "caption": "Clear the final IndexAnalytics bit idempotently until pendingLanes reaches zero.",
-            "left": { "code": "pendingLanes = pendingLanes - lane", "result": "Borrows on double clear", "tone": "idle", "checks": ["Unsafe subtraction"] },
-            "right": { "code": "pendingLanes & ~nextLane", "result": "run lane 16 -> IndexAnalytics (left=0b00000)", "tone": "ok", "checks": ["Clean zero bitmask"] }
+            "at": "say15",
+            "caption": "Clear the completed lane bit idempotently without binary borrow.",
+            "activeGroupId": "root",
+            "activeNodeId": "pending",
+            "activeEdge": [
+              "hasLane",
+              "sched"
+            ],
+            "packetLabel": "1",
+            "values": {
+              "pending": "0b00000",
+              "sched": "run lane 16 -> IndexAnalytics (left=0b00000)"
+            },
+            "badges": {
+              "pending": "0b00000"
+            },
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

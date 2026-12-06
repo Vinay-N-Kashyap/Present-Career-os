@@ -2,130 +2,471 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 7,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Splitting Growing Programs into Clean Files with export and import",
       "codeHash": "d21af30d2f12bd4b3c6313f79e3027e9c3f02b44b6cc0dcc89a49f1982f80607",
       "spec": {
-        "template": "flow",
-        "title": "Splitting Code with Named Exports and Imports",
+        "template": "architecture-map",
+        "title": "ES Modules: Exporting jobHelpersModule to Consumer",
+        "groups": [
+          {
+            "id": "g_mod",
+            "label": "jobHelpers.js",
+            "tone": "data"
+          },
+          {
+            "id": "g_app",
+            "label": "Consumer",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "jobHelpersModule", "label": "jobHelpersModule", "tappable": true },
-          { "id": "makeJob", "label": "makeJob", "tappable": true },
-          { "id": "jobCard", "label": "jobCard", "tappable": true },
-          { "id": "sampleJob", "label": "sampleJob", "tappable": true }
+          {
+            "id": "n_mod",
+            "label": "jobHelpersModule",
+            "groupId": "g_mod",
+            "subtitle": "export module",
+            "badge": "exports",
+            "tappable": true
+          },
+          {
+            "id": "n_make",
+            "label": "makeJob",
+            "groupId": "g_mod",
+            "subtitle": "Named Export",
+            "tappable": true
+          },
+          {
+            "id": "n_card",
+            "label": "jobCard",
+            "groupId": "g_mod",
+            "subtitle": "Named Export",
+            "tappable": true
+          },
+          {
+            "id": "n_sample",
+            "label": "sampleJob",
+            "groupId": "g_app",
+            "subtitle": "import { ... }",
+            "badge": "Infosys",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_mod",
+            "to": "n_make",
+            "label": "export"
+          },
+          {
+            "from": "n_mod",
+            "to": "n_card",
+            "label": "export"
+          },
+          {
+            "from": "n_make",
+            "to": "n_sample",
+            "label": "import { makeJob }"
+          },
+          {
+            "from": "n_card",
+            "to": "n_sample",
+            "label": "import { jobCard }",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Share helpers cleanly across files with explicit module exports.",
-            "values": {
-              "jobHelpersModule": { "text": "export" },
-              "makeJob": { "text": "" },
-              "jobCard": { "text": "" },
-              "sampleJob": { "text": "" }
+            "caption": "Export selected helpers from jobHelpersModule while keeping files tidy.",
+            "activeGroupId": "g_mod",
+            "activeNodeId": "n_mod",
+            "activeEdges": [
+              [
+                "n_mod",
+                "n_make"
+              ],
+              [
+                "n_mod",
+                "n_card"
+              ]
+            ],
+            "packetLabel": {
+              "text": "export"
             },
-            "tones": { "jobHelpersModule": "data", "makeJob": "idle", "jobCard": "idle", "sampleJob": "idle" },
-            "arrows": [["jobHelpersModule", "makeJob"]]
+            "tone": "data",
+            "values": {
+              "n_mod": {
+                "var": "title",
+                "line": 6
+              },
+              "n_make": {
+                "text": "makeJob"
+              },
+              "n_card": {
+                "text": "jobCard"
+              },
+              "n_sample": {
+                "text": "import"
+              }
+            },
+            "tones": {
+              "n_mod": "data",
+              "n_make": "data",
+              "n_card": "data",
+              "n_sample": "idle"
+            }
           },
           {
             "at": "say3",
-            "caption": "Import exact named helpers inside clean curly braces.",
-            "values": {
-              "jobHelpersModule": { "text": "jobHelpers.js" },
-              "makeJob": { "var": "makeJob", "line": 13 },
-              "jobCard": { "var": "jobCard", "line": 13 },
-              "sampleJob": { "text": "Named Export" }
+            "caption": "Pull exact named helpers makeJob and jobCard inside curly braces.",
+            "activeGroupId": "g_app",
+            "activeNodeId": "n_make",
+            "activeEdges": [
+              [
+                "n_make",
+                "n_sample"
+              ],
+              [
+                "n_card",
+                "n_sample"
+              ]
+            ],
+            "packetLabel": {
+              "text": "./jobHelpers.js"
             },
-            "tones": { "jobHelpersModule": "data", "makeJob": "ok", "jobCard": "ok", "sampleJob": "idle" },
-            "arrows": [["jobHelpersModule", "makeJob"], ["makeJob", "jobCard"]]
+            "tone": "data",
+            "values": {
+              "n_mod": {
+                "var": "title",
+                "line": 6
+              },
+              "n_make": {
+                "var": "company",
+                "line": 6
+              },
+              "n_card": {
+                "var": "status",
+                "line": 6
+              },
+              "n_sample": {
+                "text": "Named Export"
+              }
+            },
+            "tones": {
+              "n_mod": "ok",
+              "n_make": "ok",
+              "n_card": "ok",
+              "n_sample": "data"
+            }
           },
           {
             "at": "say6",
-            "caption": "Prefix local file paths cleanly so modules resolve next door.",
-            "values": {
-              "jobHelpersModule": { "text": "./jobHelpers.js" },
-              "makeJob": { "text": "./" },
-              "jobCard": { "var": "sampleJob", "line": 14 },
-              "sampleJob": { "out": 1 }
+            "caption": "Prefix local import paths cleanly so sampleJob resolves next door.",
+            "activeGroupId": "g_app",
+            "activeNodeId": "n_sample",
+            "activeEdge": [
+              "n_make",
+              "n_sample"
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "jobHelpersModule": "ok", "makeJob": "data", "jobCard": "data", "sampleJob": "data" },
-            "arrows": [["makeJob", "jobCard"], ["jobCard", "sampleJob"]]
+            "tone": "ok",
+            "values": {
+              "n_mod": {
+                "text": "./jobHelpers.js"
+              },
+              "n_make": {
+                "var": "company",
+                "line": 6
+              },
+              "n_card": {
+                "var": "status",
+                "line": 6
+              },
+              "n_sample": {
+                "var": "sampleJob",
+                "line": 14
+              }
+            },
+            "badges": {
+              "n_mod": "./ relative",
+              "n_sample": {
+                "var": "company",
+                "line": 7
+              }
+            },
+            "tones": {
+              "n_mod": "ok",
+              "n_make": "ok",
+              "n_card": "data",
+              "n_sample": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Verify destructured sampleJob keeps Infosys intact cleanly.",
-            "values": {
-              "jobHelpersModule": { "var": "jobHelpersModule", "line": 2 },
-              "makeJob": { "var": "sampleJob", "line": 14 },
-              "jobCard": { "out": 1 },
-              "sampleJob": { "out": 2 }
+            "caption": "Confirm destructured sampleJob formats cleanly and preserves Infosys.",
+            "activeGroupId": "g_app",
+            "activeNodeId": "n_sample",
+            "activeEdges": [
+              [
+                "n_mod",
+                "n_make"
+              ],
+              [
+                "n_mod",
+                "n_card"
+              ],
+              [
+                "n_make",
+                "n_sample"
+              ],
+              [
+                "n_card",
+                "n_sample"
+              ]
+            ],
+            "packetLabel": {
+              "out": 2
             },
-            "tones": { "jobHelpersModule": "ok", "makeJob": "ok", "jobCard": "ok", "sampleJob": "ok" },
-            "arrows": [["jobHelpersModule", "makeJob"], ["makeJob", "jobCard"], ["jobCard", "sampleJob"]]
+            "tone": "ok",
+            "values": {
+              "n_mod": {
+                "var": "title",
+                "line": 6
+              },
+              "n_make": {
+                "var": "sampleJob",
+                "line": 14
+              },
+              "n_card": {
+                "out": 1
+              },
+              "n_sample": {
+                "out": 2
+              }
+            },
+            "badges": {
+              "n_mod": "2 exports",
+              "n_sample": "Infosys"
+            },
+            "tones": {
+              "n_mod": "ok",
+              "n_make": "ok",
+              "n_card": "ok",
+              "n_sample": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Splitting Code with Named Exports and Imports",
+        "template": "architecture-map",
+        "title": "ES Modules: Exporting jobHelpersModule to Consumer",
+        "groups": [
+          {
+            "id": "g_mod",
+            "label": "jobHelpers.js",
+            "tone": "data"
+          },
+          {
+            "id": "g_app",
+            "label": "Consumer",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "jobHelpersModule", "label": "jobHelpersModule", "tappable": true },
-          { "id": "makeJob", "label": "makeJob", "tappable": true },
-          { "id": "jobCard", "label": "jobCard", "tappable": true },
-          { "id": "sampleJob", "label": "sampleJob", "tappable": true }
+          {
+            "id": "n_mod",
+            "label": "jobHelpersModule",
+            "groupId": "g_mod",
+            "subtitle": "export module",
+            "badge": "exports",
+            "tappable": true
+          },
+          {
+            "id": "n_make",
+            "label": "makeJob",
+            "groupId": "g_mod",
+            "subtitle": "Named Export",
+            "tappable": true
+          },
+          {
+            "id": "n_card",
+            "label": "jobCard",
+            "groupId": "g_mod",
+            "subtitle": "Named Export",
+            "tappable": true
+          },
+          {
+            "id": "n_sample",
+            "label": "sampleJob",
+            "groupId": "g_app",
+            "subtitle": "import { ... }",
+            "badge": "Infosys",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_mod",
+            "to": "n_make",
+            "label": "export"
+          },
+          {
+            "from": "n_mod",
+            "to": "n_card",
+            "label": "export"
+          },
+          {
+            "from": "n_make",
+            "to": "n_sample",
+            "label": "import { makeJob }"
+          },
+          {
+            "from": "n_card",
+            "to": "n_sample",
+            "label": "import { jobCard }",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Share helpers cleanly across files with explicit module exports.",
+            "caption": "Export selected helpers from jobHelpersModule while keeping files tidy.",
+            "activeGroupId": "g_mod",
+            "activeNodeId": "n_mod",
+            "activeEdges": [
+              [
+                "n_mod",
+                "n_make"
+              ],
+              [
+                "n_mod",
+                "n_card"
+              ]
+            ],
+            "packetLabel": "export",
+            "tone": "data",
             "values": {
-              "jobHelpersModule": "export selected helpers outward",
-              "makeJob": "Waiting",
-              "jobCard": "Waiting",
-              "sampleJob": "(none)"
+              "n_mod": "Frontend Dev",
+              "n_make": "makeJob",
+              "n_card": "jobCard",
+              "n_sample": "import"
             },
-            "tones": { "jobHelpersModule": "data", "makeJob": "idle", "jobCard": "idle", "sampleJob": "idle" },
-            "arrows": [["jobHelpersModule", "makeJob"]]
+            "tones": {
+              "n_mod": "data",
+              "n_make": "data",
+              "n_card": "data",
+              "n_sample": "idle"
+            }
           },
           {
             "at": "say3",
-            "caption": "Import exact named helpers inside clean curly braces.",
+            "caption": "Pull exact named helpers makeJob and jobCard inside curly braces.",
+            "activeGroupId": "g_app",
+            "activeNodeId": "n_make",
+            "activeEdges": [
+              [
+                "n_make",
+                "n_sample"
+              ],
+              [
+                "n_card",
+                "n_sample"
+              ]
+            ],
+            "packetLabel": "./jobHelpers.js",
+            "tone": "data",
             "values": {
-              "jobHelpersModule": "jobHelpers.js module file",
-              "makeJob": "import { makeJob }",
-              "jobCard": "import { jobCard }",
-              "sampleJob": "Private unexported helpers stay hidden"
+              "n_mod": "Frontend Dev",
+              "n_make": "Infosys",
+              "n_card": "interview",
+              "n_sample": "Named Export"
             },
-            "tones": { "jobHelpersModule": "data", "makeJob": "ok", "jobCard": "ok", "sampleJob": "idle" },
-            "arrows": [["jobHelpersModule", "makeJob"], ["makeJob", "jobCard"]]
+            "tones": {
+              "n_mod": "ok",
+              "n_make": "ok",
+              "n_card": "ok",
+              "n_sample": "data"
+            }
           },
           {
             "at": "say6",
-            "caption": "Prefix local file paths cleanly so modules resolve next door.",
+            "caption": "Prefix local import paths cleanly so sampleJob resolves next door.",
+            "activeGroupId": "g_app",
+            "activeNodeId": "n_sample",
+            "activeEdge": [
+              "n_make",
+              "n_sample"
+            ],
+            "packetLabel": "Module Card: Frontend Dev at Infosys [interview]",
+            "tone": "ok",
             "values": {
-              "jobHelpersModule": "Path starts with ./jobHelpers.js",
-              "makeJob": "./ means same project folder",
-              "jobCard": "{ title: 'Frontend Dev', company: 'Infosys' }",
-              "sampleJob": "Module Card: Frontend Dev at Infosys [interview]"
+              "n_mod": "./jobHelpers.js",
+              "n_make": "Infosys",
+              "n_card": "interview",
+              "n_sample": "{\"title\":\"Frontend Dev\",\"company\":\"Infosys\",\"…"
             },
-            "tones": { "jobHelpersModule": "ok", "makeJob": "data", "jobCard": "data", "sampleJob": "data" },
-            "arrows": [["makeJob", "jobCard"], ["jobCard", "sampleJob"]]
+            "badges": {
+              "n_mod": "./ relative",
+              "n_sample": "Infosys"
+            },
+            "tones": {
+              "n_mod": "ok",
+              "n_make": "ok",
+              "n_card": "data",
+              "n_sample": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Verify destructured sampleJob keeps Infosys intact cleanly.",
+            "caption": "Confirm destructured sampleJob formats cleanly and preserves Infosys.",
+            "activeGroupId": "g_app",
+            "activeNodeId": "n_sample",
+            "activeEdges": [
+              [
+                "n_mod",
+                "n_make"
+              ],
+              [
+                "n_mod",
+                "n_card"
+              ],
+              [
+                "n_make",
+                "n_sample"
+              ],
+              [
+                "n_card",
+                "n_sample"
+              ]
+            ],
+            "packetLabel": "Company preserved: Infosys",
+            "tone": "ok",
             "values": {
-              "jobHelpersModule": "Clean cohesive module",
-              "makeJob": "{ title: 'Frontend Dev', status: 'interview' }",
-              "jobCard": "Module Card: Frontend Dev at Infosys [interview]",
-              "sampleJob": "Company preserved: Infosys"
+              "n_mod": "Frontend Dev",
+              "n_make": "{\"title\":\"Frontend Dev\",\"company\":\"Infosys\",\"…",
+              "n_card": "Module Card: Frontend Dev at Infosys [interview]",
+              "n_sample": "Company preserved: Infosys"
             },
-            "tones": { "jobHelpersModule": "ok", "makeJob": "ok", "jobCard": "ok", "sampleJob": "ok" },
-            "arrows": [["jobHelpersModule", "makeJob"], ["makeJob", "jobCard"], ["jobCard", "sampleJob"]]
+            "badges": {
+              "n_mod": "2 exports",
+              "n_sample": "Infosys"
+            },
+            "tones": {
+              "n_mod": "ok",
+              "n_make": "ok",
+              "n_card": "ok",
+              "n_sample": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -134,70 +475,89 @@
       "codeHash": "d0e8dcb1b81d529327e950da9ed7304a7a00ed1b36c0ee99d477454e89767a11",
       "spec": {
         "template": "compare",
-        "title": "Mutating .push(job) vs Non-Mutating [...jobs, job]",
-        "leftLabel": "Mutating .push() (Bug Trap)",
-        "rightLabel": "Immutable [...jobs, job]",
+        "title": "Mutating Push vs Immutable Spread Array Action",
+        "leftLabel": "Mutating Push",
+        "rightLabel": "Immutable Spread",
         "steps": [
           {
             "at": "say3",
-            "caption": "Copy existing cards via spread before placing new job last.",
+            "caption": "Copy initialList via spread into a fresh array before appending job.",
             "left": {
-              "code": "jobs.push(job); return jobs;",
-              "result": { "text": "r1 === list1" },
-              "tone": "error",
+              "code": "const initialList = [{ id: 1, title: 'Dev' }];",
+              "result": {
+                "var": "initialList",
+                "line": 6
+              },
+              "tone": "data",
               "checks": []
             },
             "right": {
               "code": "return [...jobs, job];",
-              "result": { "text": "[...jobs, job]" },
+              "result": {
+                "var": "afterOne",
+                "line": 7
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say4",
-            "caption": "Notice original array box identity decides whether UI updates.",
+            "caption": "Avoid mutating callers with push so React detects a fresh array box.",
             "left": {
-              "code": "jobs.push(job)",
-              "result": { "text": ".push()" },
+              "code": "jobs.push(job); return jobs;",
+              "result": {
+                "text": "afterOne === initialList"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "afterOne !== initialList",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say5",
-            "caption": "Confirm original length stays safe and empty array works cleanly.",
+            "caption": "Keep initialList untouched while building fromEmpty without extra ifs.",
             "left": {
-              "code": "addJob([], { id: 10, title: 'PM' })",
-              "result": { "out": 5 },
+              "code": "const fromEmpty = addJob([], { id: 10, title: 'PM' });",
+              "result": {
+                "var": "fromEmpty",
+                "line": 8
+              },
               "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "addJob(initialList, { id: 2, title: 'QA' })",
-              "result": { "out": 1 },
+              "code": "console.log('Original length untouched:', initialList.length);",
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say8",
-            "caption": "Trace initialList staying unchanged while afterOne grows cleanly.",
+            "caption": "Verify updated length and preserved order across afterOne and fromEmpty.",
             "left": {
-              "code": "initialList.length vs afterOne.length",
-              "result": { "out": 2 },
-              "tone": "idle",
+              "code": "console.log('Updated length:', afterOne.length);\nconsole.log('Empty start result:', fromEmpty.length, '| id:', fromEmpty[0].id);",
+              "result": {
+                "out": 5
+              },
+              "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "afterOne[0].id -> afterOne[1].id",
-              "result": { "out": 4 },
+              "code": "console.log('First kept & second added:', afterOne[0].id, '->', afterOne[1].id);",
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
               "checks": []
             }
@@ -206,32 +566,32 @@
       },
       "filled": {
         "template": "compare",
-        "title": "Mutating .push(job) vs Non-Mutating [...jobs, job]",
-        "leftLabel": "Mutating .push() (Bug Trap)",
-        "rightLabel": "Immutable [...jobs, job]",
+        "title": "Mutating Push vs Immutable Spread Array Action",
+        "leftLabel": "Mutating Push",
+        "rightLabel": "Immutable Spread",
         "steps": [
           {
             "at": "say3",
-            "caption": "Copy existing cards via spread before placing new job last.",
+            "caption": "Copy initialList via spread into a fresh array before appending job.",
             "left": {
-              "code": "jobs.push(job); return jobs;",
-              "result": "Same array reference (r1 === list1 true!)",
-              "tone": "error",
+              "code": "const initialList = [{ id: 1, title: 'Dev' }];",
+              "result": "[{\"id\":1,\"title\":\"Dev\"}]",
+              "tone": "data",
               "checks": []
             },
             "right": {
               "code": "return [...jobs, job];",
-              "result": "Brand-new array box created cleanly",
+              "result": "[{\"id\":1,\"title\":\"Dev\"},{\"id\":2,\"title\":\"QA\"}]",
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say4",
-            "caption": "Notice original array box identity decides whether UI updates.",
+            "caption": "Avoid mutating callers with push so React detects a fresh array box.",
             "left": {
-              "code": "jobs.push(job)",
-              "result": "Mutates caller list via .push() in place!",
+              "code": "jobs.push(job); return jobs;",
+              "result": "afterOne === initialList",
               "tone": "error",
               "checks": []
             },
@@ -244,15 +604,15 @@
           },
           {
             "at": "say5",
-            "caption": "Confirm original length stays safe and empty array works cleanly.",
+            "caption": "Keep initialList untouched while building fromEmpty without extra ifs.",
             "left": {
-              "code": "addJob([], { id: 10, title: 'PM' })",
-              "result": "Empty start result: 1 | id: 10",
+              "code": "const fromEmpty = addJob([], { id: 10, title: 'PM' });",
+              "result": "[{\"id\":10,\"title\":\"PM\"}]",
               "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "addJob(initialList, { id: 2, title: 'QA' })",
+              "code": "console.log('Original length untouched:', initialList.length);",
               "result": "Original length untouched: 1",
               "tone": "ok",
               "checks": []
@@ -260,15 +620,15 @@
           },
           {
             "at": "say8",
-            "caption": "Trace initialList staying unchanged while afterOne grows cleanly.",
+            "caption": "Verify updated length and preserved order across afterOne and fromEmpty.",
             "left": {
-              "code": "initialList.length vs afterOne.length",
-              "result": "Updated length: 2 (original kept safe)",
-              "tone": "idle",
+              "code": "console.log('Updated length:', afterOne.length);\nconsole.log('Empty start result:', fromEmpty.length, '| id:', fromEmpty[0].id);",
+              "result": "Empty start result: 1 | id: 10",
+              "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "afterOne[0].id -> afterOne[1].id",
+              "code": "console.log('First kept & second added:', afterOne[0].id, '->', afterOne[1].id);",
               "result": "First kept & second added: 1 -> 2",
               "tone": "ok",
               "checks": []
@@ -282,114 +642,443 @@
       "partTitle": "Counting & Grouping Records Dynamically: countByStatus(jobs)",
       "codeHash": "b12c923db2276704a79a02ae591647dec2f4b16386f205430c606f29e0f47ab5",
       "spec": {
-        "template": "boxes",
-        "title": "Dynamic Status Tally & NaN Guard",
-        "boxes": [
-          { "id": "board", "label": "board", "tappable": true },
-          { "id": "counts", "label": "counts", "tappable": true },
-          { "id": "job", "label": "job", "tappable": true },
-          { "id": "summary", "label": "summary", "tappable": true }
+        "template": "decision-flow",
+        "title": "Dynamic Status Tally: Defined Check vs || 0 Guard",
+        "nodes": [
+          {
+            "id": "n_board",
+            "label": "board",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_seen",
+            "label": "status",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_fallback",
+            "label": "counts",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_inc",
+            "label": "applied",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_summary",
+            "label": "summary",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_empty",
+            "label": "emptySummary",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_board",
+            "to": "d_seen",
+            "label": "for...of"
+          },
+          {
+            "from": "d_seen",
+            "to": "n_fallback",
+            "label": "No || 0"
+          },
+          {
+            "from": "d_seen",
+            "to": "n_inc",
+            "label": "Yes + 1"
+          },
+          {
+            "from": "n_fallback",
+            "to": "n_summary",
+            "label": "set key"
+          },
+          {
+            "from": "n_inc",
+            "to": "n_summary",
+            "label": "increment"
+          },
+          {
+            "from": "n_board",
+            "to": "n_empty",
+            "label": "[] empty"
+          }
         ],
         "steps": [
           {
-            "at": "say3",
-            "caption": "Start empty tally object and loop through every job.",
-            "values": {
-              "board": { "var": "board", "line": 10 },
-              "counts": { "text": "{}" },
-              "job": { "text": "" },
-              "summary": { "text": "" }
-            },
-            "tones": { "board": "data", "counts": "data", "job": "idle", "summary": "idle" }
-          },
-          {
             "at": "say4",
-            "caption": "Avoid adding one directly to undefined where NaN happens.",
-            "values": {
-              "board": { "var": "board", "line": 10 },
-              "counts": { "text": "undefined + 1" },
-              "job": { "text": "'applied'" },
-              "summary": { "text": "NaN" }
+            "caption": "Catch unseen status keys before undefined plus one turns into NaN.",
+            "activeNodeId": "d_seen",
+            "activeEdge": [
+              "d_seen",
+              "n_fallback"
+            ],
+            "visitedNodeIds": [
+              "n_board"
+            ],
+            "branchLabel": {
+              "text": "undefined + 1"
             },
-            "tones": { "board": "data", "counts": "error", "job": "data", "summary": "error" }
+            "tone": "error",
+            "values": {
+              "n_board": {
+                "var": "board",
+                "line": 10
+              },
+              "d_seen": {
+                "text": "counts['applied']"
+              },
+              "n_fallback": {
+                "text": "NaN"
+              }
+            },
+            "tones": {
+              "n_board": "data",
+              "d_seen": "error",
+              "n_fallback": "error",
+              "n_inc": "idle",
+              "n_summary": "idle",
+              "n_empty": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Trace counts safely starting unseen statuses at zero.",
-            "values": {
-              "board": { "var": "board", "line": 10 },
-              "counts": { "text": "(counts[job.status] || 0) + 1" },
-              "job": { "text": "job.status" },
-              "summary": { "out": 1 }
+            "caption": "Fall back to zero for unseen statuses so the tally starts safely.",
+            "activeNodeId": "n_fallback",
+            "activeEdge": [
+              "d_seen",
+              "n_fallback"
+            ],
+            "visitedNodeIds": [
+              "n_board",
+              "d_seen"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "board": "data", "counts": "ok", "job": "data", "summary": "ok" }
+            "tone": "data",
+            "values": {
+              "n_board": {
+                "var": "board",
+                "line": 10
+              },
+              "d_seen": {
+                "text": "(counts[job.status] || 0) + 1"
+              },
+              "n_fallback": {
+                "var": "counts",
+                "line": 5,
+                "hit": 2
+              },
+              "n_summary": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_board": "ok",
+              "d_seen": "data",
+              "n_fallback": "ok",
+              "n_inc": "idle",
+              "n_summary": "data",
+              "n_empty": "idle"
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Increment existing applied status on repeat visits cleanly.",
+            "activeNodeId": "n_inc",
+            "activeEdge": [
+              "d_seen",
+              "n_inc"
+            ],
+            "visitedNodeIds": [
+              "n_board",
+              "d_seen",
+              "n_fallback",
+              "n_inc"
+            ],
+            "branchLabel": {
+              "out": 1
+            },
+            "tone": "ok",
+            "values": {
+              "n_board": {
+                "var": "board",
+                "line": 10
+              },
+              "n_fallback": {
+                "var": "counts",
+                "line": 5,
+                "hit": 1
+              },
+              "n_inc": {
+                "var": "counts",
+                "line": 5,
+                "hit": 3
+              },
+              "n_summary": {
+                "var": "summary",
+                "line": 16
+              }
+            },
+            "tones": {
+              "n_board": "ok",
+              "d_seen": "ok",
+              "n_fallback": "ok",
+              "n_inc": "ok",
+              "n_summary": "ok",
+              "n_empty": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Return clean empty object when empty array arrives.",
-            "values": {
-              "board": { "text": "[]" },
-              "counts": { "var": "summary", "line": 16 },
-              "job": { "out": 3 },
-              "summary": { "out": 4 }
+            "caption": "Return an empty summary dictionary cleanly when an empty array arrives.",
+            "activeNodeId": "n_empty",
+            "activeEdge": [
+              "n_board",
+              "n_empty"
+            ],
+            "visitedNodeIds": [
+              "n_board",
+              "d_seen",
+              "n_fallback",
+              "n_inc",
+              "n_summary"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "board": "ok", "counts": "ok", "job": "ok", "summary": "ok" }
+            "tone": "ok",
+            "values": {
+              "n_board": {
+                "var": "board",
+                "line": 10
+              },
+              "n_inc": {
+                "out": 3
+              },
+              "n_summary": {
+                "var": "summary",
+                "line": 16
+              },
+              "n_empty": {
+                "var": "emptySummary",
+                "line": 17
+              }
+            },
+            "tones": {
+              "n_board": "ok",
+              "d_seen": "ok",
+              "n_fallback": "ok",
+              "n_inc": "ok",
+              "n_summary": "ok",
+              "n_empty": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Dynamic Status Tally & NaN Guard",
-        "boxes": [
-          { "id": "board", "label": "board", "tappable": true },
-          { "id": "counts", "label": "counts", "tappable": true },
-          { "id": "job", "label": "job", "tappable": true },
-          { "id": "summary", "label": "summary", "tappable": true }
+        "template": "decision-flow",
+        "title": "Dynamic Status Tally: Defined Check vs || 0 Guard",
+        "nodes": [
+          {
+            "id": "n_board",
+            "label": "board",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_seen",
+            "label": "status",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_fallback",
+            "label": "counts",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_inc",
+            "label": "applied",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_summary",
+            "label": "summary",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_empty",
+            "label": "emptySummary",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_board",
+            "to": "d_seen",
+            "label": "for...of"
+          },
+          {
+            "from": "d_seen",
+            "to": "n_fallback",
+            "label": "No || 0"
+          },
+          {
+            "from": "d_seen",
+            "to": "n_inc",
+            "label": "Yes + 1"
+          },
+          {
+            "from": "n_fallback",
+            "to": "n_summary",
+            "label": "set key"
+          },
+          {
+            "from": "n_inc",
+            "to": "n_summary",
+            "label": "increment"
+          },
+          {
+            "from": "n_board",
+            "to": "n_empty",
+            "label": "[] empty"
+          }
         ],
         "steps": [
           {
-            "at": "say3",
-            "caption": "Start empty tally object and loop through every job.",
-            "values": {
-              "board": "[applied, offer, applied]",
-              "counts": "{} (starts completely empty)",
-              "job": "(waiting for loop)",
-              "summary": "(building...)"
-            },
-            "tones": { "board": "data", "counts": "data", "job": "idle", "summary": "idle" }
-          },
-          {
             "at": "say4",
-            "caption": "Avoid adding one directly to undefined where NaN happens.",
+            "caption": "Catch unseen status keys before undefined plus one turns into NaN.",
+            "activeNodeId": "d_seen",
+            "activeEdge": [
+              "d_seen",
+              "n_fallback"
+            ],
+            "visitedNodeIds": [
+              "n_board"
+            ],
+            "branchLabel": "undefined + 1",
+            "tone": "error",
             "values": {
-              "board": "First item status: 'applied'",
-              "counts": "undefined + 1 breaks tally!",
-              "job": "'applied'",
-              "summary": "Produces NaN without || 0 guard"
+              "n_board": "[3 items]",
+              "d_seen": "counts['applied']",
+              "n_fallback": "NaN"
             },
-            "tones": { "board": "data", "counts": "error", "job": "data", "summary": "error" }
+            "tones": {
+              "n_board": "data",
+              "d_seen": "error",
+              "n_fallback": "error",
+              "n_inc": "idle",
+              "n_summary": "idle",
+              "n_empty": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Trace counts safely starting unseen statuses at zero.",
+            "caption": "Fall back to zero for unseen statuses so the tally starts safely.",
+            "activeNodeId": "n_fallback",
+            "activeEdge": [
+              "d_seen",
+              "n_fallback"
+            ],
+            "visitedNodeIds": [
+              "n_board",
+              "d_seen"
+            ],
+            "branchLabel": "Offer count: 1",
+            "tone": "data",
             "values": {
-              "board": "Counts dynamic status keys",
-              "counts": "(counts[job.status] || 0) + 1",
-              "job": "applied -> offer -> applied",
-              "summary": "Applied count: 2 (Offer count: 1)"
+              "n_board": "[3 items]",
+              "d_seen": "(counts[job.status] || 0) + 1",
+              "n_fallback": "{\"applied\":1,\"offer\":1}",
+              "n_summary": "Offer count: 1"
             },
-            "tones": { "board": "data", "counts": "ok", "job": "data", "summary": "ok" }
+            "tones": {
+              "n_board": "ok",
+              "d_seen": "data",
+              "n_fallback": "ok",
+              "n_inc": "idle",
+              "n_summary": "data",
+              "n_empty": "idle"
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Increment existing applied status on repeat visits cleanly.",
+            "activeNodeId": "n_inc",
+            "activeEdge": [
+              "d_seen",
+              "n_inc"
+            ],
+            "visitedNodeIds": [
+              "n_board",
+              "d_seen",
+              "n_fallback",
+              "n_inc"
+            ],
+            "branchLabel": "Applied count: 2",
+            "tone": "ok",
+            "values": {
+              "n_board": "[3 items]",
+              "n_fallback": "{\"applied\":1}",
+              "n_inc": "{\"applied\":2,\"offer\":1}",
+              "n_summary": "{\"applied\":2,\"offer\":1}"
+            },
+            "tones": {
+              "n_board": "ok",
+              "d_seen": "ok",
+              "n_fallback": "ok",
+              "n_inc": "ok",
+              "n_summary": "ok",
+              "n_empty": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Return clean empty object when empty array arrives.",
+            "caption": "Return an empty summary dictionary cleanly when an empty array arrives.",
+            "activeNodeId": "n_empty",
+            "activeEdge": [
+              "n_board",
+              "n_empty"
+            ],
+            "visitedNodeIds": [
+              "n_board",
+              "d_seen",
+              "n_fallback",
+              "n_inc",
+              "n_summary"
+            ],
+            "branchLabel": "Empty input key count: 0",
+            "tone": "ok",
             "values": {
-              "board": "countByStatus([]) -> {}",
-              "counts": "{ applied: 2, offer: 1 }",
-              "job": "Exact key count: 2",
-              "summary": "Empty input key count: 0"
+              "n_board": "[3 items]",
+              "n_inc": "Exact key count: 2",
+              "n_summary": "{\"applied\":2,\"offer\":1}",
+              "n_empty": "{}"
             },
-            "tones": { "board": "ok", "counts": "ok", "job": "ok", "summary": "ok" }
+            "tones": {
+              "n_board": "ok",
+              "d_seen": "ok",
+              "n_fallback": "ok",
+              "n_inc": "ok",
+              "n_summary": "ok",
+              "n_empty": "ok"
+            }
           }
         ]
       }
@@ -399,122 +1088,319 @@
       "partTitle": "Saving & Sharing Data Safely Across Modules and Storage with JSON",
       "codeHash": "3cd1bdb28ec20e8d1c444267c82ae5d0a59977e75f130feafb4de038d64e0bee",
       "spec": {
-        "template": "flow",
-        "title": "JSON Serialize & Safe Parse Recovery Flow",
-        "nodes": [
-          { "id": "savedJobs", "label": "savedJobs", "tappable": true },
-          { "id": "serializedText", "label": "serializedText", "tappable": true },
-          { "id": "loadJobsSafely", "label": "loadJobsSafely", "tappable": true },
-          { "id": "restored", "label": "restored", "tappable": true }
+        "template": "analogy-scene",
+        "title": "JSON Security Gate: Safe Parse & Array.isArray Guard",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "a_saved",
+            "label": "savedJobs",
+            "role": "Source",
+            "tappable": true
+          },
+          {
+            "id": "a_text",
+            "label": "serializedText",
+            "role": "JSON Text",
+            "tappable": true
+          },
+          {
+            "id": "a_restored",
+            "label": "restored",
+            "role": "Verified",
+            "tappable": true
+          },
+          {
+            "id": "a_fallback",
+            "label": "brokenFallback",
+            "role": "Safe Catch",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Pack array objects into double quoted JSON text safely.",
-            "values": {
-              "savedJobs": { "var": "savedJobs", "line": 2 },
-              "serializedText": { "out": 1 },
-              "loadJobsSafely": { "text": "" },
-              "restored": { "text": "" }
+            "caption": "Pack savedJobs into double quoted JSON text before passing storage.",
+            "activeId": "a_text",
+            "activeIds": [
+              "a_saved",
+              "a_text"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "savedJobs": "data", "serializedText": "ok", "loadJobsSafely": "idle", "restored": "idle" },
-            "arrows": [["savedJobs", "serializedText"]]
+            "statusBadge": {
+              "var": "serializedText",
+              "line": 6
+            },
+            "tone": "data",
+            "values": {
+              "a_saved": {
+                "var": "savedJobs",
+                "line": 2
+              },
+              "a_text": {
+                "var": "serializedText",
+                "line": 6
+              },
+              "a_restored": {
+                "text": "JSON.parse"
+              },
+              "a_fallback": {
+                "text": "[]"
+              }
+            },
+            "tones": {
+              "a_saved": "data",
+              "a_text": "ok",
+              "a_restored": "idle",
+              "a_fallback": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Drop functions and undefined keys during stringify pass.",
-            "values": {
-              "savedJobs": { "text": "undefined" },
-              "serializedText": { "var": "serializedText", "line": 6 },
-              "loadJobsSafely": { "text": "JSON.parse" },
-              "restored": { "out": 3 }
+            "caption": "Drop functions during stringify so pure JSON data passes the gate.",
+            "activeId": "a_restored",
+            "activeIds": [
+              "a_text",
+              "a_restored"
+            ],
+            "callout": {
+              "out": 3
             },
-            "tones": { "savedJobs": "idle", "serializedText": "data", "loadJobsSafely": "data", "restored": "ok" },
-            "arrows": [["serializedText", "loadJobsSafely"], ["loadJobsSafely", "restored"]]
+            "statusBadge": {
+              "out": 2
+            },
+            "tone": "ok",
+            "values": {
+              "a_saved": {
+                "var": "savedJobs",
+                "line": 2
+              },
+              "a_text": {
+                "var": "serializedText",
+                "line": 6
+              },
+              "a_restored": {
+                "var": "restored",
+                "line": 17
+              },
+              "a_fallback": {
+                "text": "[]"
+              }
+            },
+            "tones": {
+              "a_saved": "ok",
+              "a_text": "data",
+              "a_restored": "ok",
+              "a_fallback": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Guard broken text inside try catch returning empty array.",
-            "values": {
-              "savedJobs": { "text": "{ broken text" },
-              "serializedText": { "text": "SyntaxError" },
-              "loadJobsSafely": { "var": "brokenFallback", "line": 18 },
-              "restored": { "out": 4 }
+            "caption": "Block broken JSON text at the gate so catch returns an empty array.",
+            "activeId": "a_fallback",
+            "activeIds": [
+              "a_text",
+              "a_fallback"
+            ],
+            "callout": {
+              "out": 4
             },
-            "tones": { "savedJobs": "error", "serializedText": "error", "loadJobsSafely": "ok", "restored": "ok" },
-            "arrows": [["loadJobsSafely", "restored"]]
+            "statusBadge": "BLOCK: SyntaxError -> []",
+            "tone": "error",
+            "values": {
+              "a_saved": {
+                "text": "{ broken text"
+              },
+              "a_text": {
+                "text": "SyntaxError"
+              },
+              "a_restored": {
+                "var": "restored",
+                "line": 17
+              },
+              "a_fallback": {
+                "var": "brokenFallback",
+                "line": 18
+              }
+            },
+            "tones": {
+              "a_saved": "error",
+              "a_text": "error",
+              "a_restored": "idle",
+              "a_fallback": "ok"
+            }
           },
           {
             "at": "say8",
-            "caption": "Check Array type after parsing valid JSON objects safely.",
-            "values": {
-              "savedJobs": { "var": "savedJobs", "line": 2 },
-              "serializedText": { "out": 1 },
-              "loadJobsSafely": { "text": "Array.isArray" },
-              "restored": { "out": 2 }
+            "caption": "Verify Array.isArray at the security gate so restored stays a real array.",
+            "activeId": "a_restored",
+            "activeIds": [
+              "a_saved",
+              "a_text",
+              "a_restored",
+              "a_fallback"
+            ],
+            "callout": {
+              "out": 2
             },
-            "tones": { "savedJobs": "ok", "serializedText": "ok", "loadJobsSafely": "ok", "restored": "ok" },
-            "arrows": [["savedJobs", "serializedText"], ["serializedText", "loadJobsSafely"], ["loadJobsSafely", "restored"]]
+            "statusBadge": "ALLOW: Array.isArray(parsed)",
+            "tone": "ok",
+            "values": {
+              "a_saved": {
+                "var": "savedJobs",
+                "line": 2
+              },
+              "a_text": {
+                "out": 1
+              },
+              "a_restored": {
+                "var": "restored",
+                "line": 17
+              },
+              "a_fallback": {
+                "var": "brokenFallback",
+                "line": 18
+              }
+            },
+            "tones": {
+              "a_saved": "ok",
+              "a_text": "ok",
+              "a_restored": "ok",
+              "a_fallback": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "JSON Serialize & Safe Parse Recovery Flow",
-        "nodes": [
-          { "id": "savedJobs", "label": "savedJobs", "tappable": true },
-          { "id": "serializedText", "label": "serializedText", "tappable": true },
-          { "id": "loadJobsSafely", "label": "loadJobsSafely", "tappable": true },
-          { "id": "restored", "label": "restored", "tappable": true }
+        "template": "analogy-scene",
+        "title": "JSON Security Gate: Safe Parse & Array.isArray Guard",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "a_saved",
+            "label": "savedJobs",
+            "role": "Source",
+            "tappable": true
+          },
+          {
+            "id": "a_text",
+            "label": "serializedText",
+            "role": "JSON Text",
+            "tappable": true
+          },
+          {
+            "id": "a_restored",
+            "label": "restored",
+            "role": "Verified",
+            "tappable": true
+          },
+          {
+            "id": "a_fallback",
+            "label": "brokenFallback",
+            "role": "Safe Catch",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Pack array objects into double quoted JSON text safely.",
+            "caption": "Pack savedJobs into double quoted JSON text before passing storage.",
+            "activeId": "a_text",
+            "activeIds": [
+              "a_saved",
+              "a_text"
+            ],
+            "callout": "Serialized string check: true",
+            "statusBadge": "[{\"id\":1,\"title\":\"Dev\",\"status\":\"applied\"}]",
+            "tone": "data",
             "values": {
-              "savedJobs": "[{ id: 1, title: 'Dev', status: 'applied' }]",
-              "serializedText": "Serialized string check: true",
-              "loadJobsSafely": "Ready",
-              "restored": "[]"
+              "a_saved": "[1 items]",
+              "a_text": "[{\"id\":1,\"title\":\"Dev\",\"status\":\"applied\"}]",
+              "a_restored": "JSON.parse",
+              "a_fallback": "[]"
             },
-            "tones": { "savedJobs": "data", "serializedText": "ok", "loadJobsSafely": "idle", "restored": "idle" },
-            "arrows": [["savedJobs", "serializedText"]]
+            "tones": {
+              "a_saved": "data",
+              "a_text": "ok",
+              "a_restored": "idle",
+              "a_fallback": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Drop functions and undefined keys during stringify pass.",
+            "caption": "Drop functions during stringify so pure JSON data passes the gate.",
+            "activeId": "a_restored",
+            "activeIds": [
+              "a_text",
+              "a_restored"
+            ],
+            "callout": "Function skipped by JSON: true",
+            "statusBadge": "Restored title: Dev",
+            "tone": "ok",
             "values": {
-              "savedJobs": "Functions & undefined skipped in JSON",
-              "serializedText": "\"[{\\\"id\\\":1,\\\"title\\\":\\\"Dev\\\"...}]\"",
-              "loadJobsSafely": "Parsing valid double-quoted string",
-              "restored": "Function skipped by JSON: true"
+              "a_saved": "[1 items]",
+              "a_text": "[{\"id\":1,\"title\":\"Dev\",\"status\":\"applied\"}]",
+              "a_restored": "[{\"id\":1,\"title\":\"Dev\",\"status\":\"applied\"}]",
+              "a_fallback": "[]"
             },
-            "tones": { "savedJobs": "idle", "serializedText": "data", "loadJobsSafely": "data", "restored": "ok" },
-            "arrows": [["serializedText", "loadJobsSafely"], ["loadJobsSafely", "restored"]]
+            "tones": {
+              "a_saved": "ok",
+              "a_text": "data",
+              "a_restored": "ok",
+              "a_fallback": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Guard broken text inside try catch returning empty array.",
+            "caption": "Block broken JSON text at the gate so catch returns an empty array.",
+            "activeId": "a_fallback",
+            "activeIds": [
+              "a_text",
+              "a_fallback"
+            ],
+            "callout": "Corrupted JSON fallback length: 0",
+            "statusBadge": "BLOCK: SyntaxError -> []",
+            "tone": "error",
             "values": {
-              "savedJobs": "Corrupted text: '{ broken text'",
-              "serializedText": "JSON.parse throws caught SyntaxError",
-              "loadJobsSafely": "catch block returns [] safely",
-              "restored": "Corrupted JSON fallback length: 0"
+              "a_saved": "{ broken text",
+              "a_text": "SyntaxError",
+              "a_restored": "[{\"id\":1,\"title\":\"Dev\",\"status\":\"applied\"}]",
+              "a_fallback": "[]"
             },
-            "tones": { "savedJobs": "error", "serializedText": "error", "loadJobsSafely": "ok", "restored": "ok" },
-            "arrows": [["loadJobsSafely", "restored"]]
+            "tones": {
+              "a_saved": "error",
+              "a_text": "error",
+              "a_restored": "idle",
+              "a_fallback": "ok"
+            }
           },
           {
             "at": "say8",
-            "caption": "Check Array type after parsing valid JSON objects safely.",
+            "caption": "Verify Array.isArray at the security gate so restored stays a real array.",
+            "activeId": "a_restored",
+            "activeIds": [
+              "a_saved",
+              "a_text",
+              "a_restored",
+              "a_fallback"
+            ],
+            "callout": "Restored title: Dev",
+            "statusBadge": "ALLOW: Array.isArray(parsed)",
+            "tone": "ok",
             "values": {
-              "savedJobs": "Original savedJobs intact",
-              "serializedText": "Round-trip stringified safely",
-              "loadJobsSafely": "Array.isArray(parsed) guard passes",
-              "restored": "Restored title: Dev"
+              "a_saved": "[1 items]",
+              "a_text": "Serialized string check: true",
+              "a_restored": "[{\"id\":1,\"title\":\"Dev\",\"status\":\"applied\"}]",
+              "a_fallback": "[]"
             },
-            "tones": { "savedJobs": "ok", "serializedText": "ok", "loadJobsSafely": "ok", "restored": "ok" },
-            "arrows": [["savedJobs", "serializedText"], ["serializedText", "loadJobsSafely"], ["loadJobsSafely", "restored"]]
+            "tones": {
+              "a_saved": "ok",
+              "a_text": "ok",
+              "a_restored": "ok",
+              "a_fallback": "ok"
+            }
           }
         ]
       }
@@ -527,54 +1413,105 @@
         "template": "states",
         "title": "Week 1 Modular Data Pipeline State Flow",
         "states": [
-          { "id": "savedRaw", "label": "savedRaw" },
-          { "id": "loadedBoard", "label": "loadedBoard" },
-          { "id": "updatedBoard", "label": "updatedBoard" },
-          { "id": "counts", "label": "counts" }
+          {
+            "id": "savedRaw",
+            "label": "savedRaw",
+            "summary": "JSON text string"
+          },
+          {
+            "id": "loadedBoard",
+            "label": "loadedBoard",
+            "summary": "Parsed 2 cards"
+          },
+          {
+            "id": "updatedBoard",
+            "label": "updatedBoard",
+            "summary": "Spread copy (3)"
+          },
+          {
+            "id": "counts",
+            "label": "counts",
+            "summary": "Dynamic tally"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Parse saved JSON text back into live job cards.",
+            "caption": "Parse saved JSON text back into loadedBoard with two live cards.",
             "currentState": "loadedBoard",
             "tone": "data",
             "transition": {
               "from": "savedRaw",
               "to": "loadedBoard",
-              "label": { "out": 1 }
+              "label": {
+                "var": "loadedBoard",
+                "line": 19
+              }
+            },
+            "summaries": {
+              "savedRaw": "JSON text ready",
+              "loadedBoard": "Loaded length: 2",
+              "updatedBoard": "Waiting for addJob",
+              "counts": "Waiting for tally"
             }
           },
           {
             "at": "say6",
-            "caption": "Append Designer card cleanly leaving loadedBoard length untouched.",
+            "caption": "Append Designer into updatedBoard while loadedBoard stays untouched.",
             "currentState": "updatedBoard",
             "tone": "ok",
             "transition": {
               "from": "loadedBoard",
               "to": "updatedBoard",
-              "label": { "out": 1 }
+              "label": {
+                "var": "updatedBoard",
+                "line": 20
+              }
+            },
+            "summaries": {
+              "savedRaw": "JSON text intact",
+              "loadedBoard": "Length stays 2",
+              "updatedBoard": "Updated length: 3",
+              "counts": "Ready to count"
             }
           },
           {
             "at": "say7",
-            "caption": "Count status keys dynamically inside counts object automatically.",
+            "caption": "Tally every dynamic status automatically inside the counts object.",
             "currentState": "counts",
             "tone": "ok",
             "transition": {
               "from": "updatedBoard",
               "to": "counts",
-              "label": { "out": 2 }
+              "label": {
+                "var": "counts",
+                "line": 21
+              }
+            },
+            "summaries": {
+              "savedRaw": "JSON serialized",
+              "loadedBoard": "Length intact: 2",
+              "updatedBoard": "3 cards piped in",
+              "counts": "Interview: 2 | Applied: 1"
             }
           },
           {
             "at": "say11",
-            "caption": "Carry clean module data functions directly into React components.",
+            "caption": "Carry clean modular data layers smoothly into future React views.",
             "currentState": "counts",
             "tone": "ok",
             "transition": {
-              "from": "counts",
-              "to": "updatedBoard",
-              "label": { "out": 3 }
+              "from": "updatedBoard",
+              "to": "counts",
+              "label": {
+                "out": 3
+              }
+            },
+            "summaries": {
+              "savedRaw": "Safe JSON storage",
+              "loadedBoard": "Loaded length: 2",
+              "updatedBoard": "Updated length: 3",
+              "counts": "Keys counted: 2"
             }
           }
         ]
@@ -583,54 +1520,94 @@
         "template": "states",
         "title": "Week 1 Modular Data Pipeline State Flow",
         "states": [
-          { "id": "savedRaw", "label": "savedRaw" },
-          { "id": "loadedBoard", "label": "loadedBoard" },
-          { "id": "updatedBoard", "label": "updatedBoard" },
-          { "id": "counts", "label": "counts" }
+          {
+            "id": "savedRaw",
+            "label": "savedRaw",
+            "summary": "JSON text string"
+          },
+          {
+            "id": "loadedBoard",
+            "label": "loadedBoard",
+            "summary": "Parsed 2 cards"
+          },
+          {
+            "id": "updatedBoard",
+            "label": "updatedBoard",
+            "summary": "Spread copy (3)"
+          },
+          {
+            "id": "counts",
+            "label": "counts",
+            "summary": "Dynamic tally"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Parse saved JSON text back into live job cards.",
+            "caption": "Parse saved JSON text back into loadedBoard with two live cards.",
             "currentState": "loadedBoard",
             "tone": "data",
             "transition": {
               "from": "savedRaw",
               "to": "loadedBoard",
-              "label": "Loaded length: 2 | Updated length: 3"
+              "label": "[2 items]"
+            },
+            "summaries": {
+              "savedRaw": "JSON text ready",
+              "loadedBoard": "Loaded length: 2",
+              "updatedBoard": "Waiting for addJob",
+              "counts": "Waiting for tally"
             }
           },
           {
             "at": "say6",
-            "caption": "Append Designer card cleanly leaving loadedBoard length untouched.",
+            "caption": "Append Designer into updatedBoard while loadedBoard stays untouched.",
             "currentState": "updatedBoard",
             "tone": "ok",
             "transition": {
               "from": "loadedBoard",
               "to": "updatedBoard",
-              "label": "addJob keeps loadedBoard length 2 intact"
+              "label": "[3 items]"
+            },
+            "summaries": {
+              "savedRaw": "JSON text intact",
+              "loadedBoard": "Length stays 2",
+              "updatedBoard": "Updated length: 3",
+              "counts": "Ready to count"
             }
           },
           {
             "at": "say7",
-            "caption": "Count status keys dynamically inside counts object automatically.",
+            "caption": "Tally every dynamic status automatically inside the counts object.",
             "currentState": "counts",
             "tone": "ok",
             "transition": {
               "from": "updatedBoard",
               "to": "counts",
-              "label": "Interview count: 2 | Applied count: 1"
+              "label": "{\"applied\":1,\"interview\":2}"
+            },
+            "summaries": {
+              "savedRaw": "JSON serialized",
+              "loadedBoard": "Length intact: 2",
+              "updatedBoard": "3 cards piped in",
+              "counts": "Interview: 2 | Applied: 1"
             }
           },
           {
             "at": "say11",
-            "caption": "Carry clean module data functions directly into React components.",
+            "caption": "Carry clean modular data layers smoothly into future React views.",
             "currentState": "counts",
             "tone": "ok",
             "transition": {
-              "from": "counts",
-              "to": "updatedBoard",
+              "from": "updatedBoard",
+              "to": "counts",
               "label": "Keys counted: 2"
+            },
+            "summaries": {
+              "savedRaw": "Safe JSON storage",
+              "loadedBoard": "Loaded length: 2",
+              "updatedBoard": "Updated length: 3",
+              "counts": "Keys counted: 2"
             }
           }
         ]

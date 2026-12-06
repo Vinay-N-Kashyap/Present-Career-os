@@ -1,5 +1,5 @@
-export { VisualStage, isInteractiveTemplate } from './VisualStage';
-export type { VisualStageProps } from './VisualStage';
+export { VisualStage, isInteractiveTemplate, applyJsTraceToVisual } from './VisualStage';
+export type { VisualStageProps, ApplyJsTraceResult, JsTraceResult } from './VisualStage';
 export { FlowTemplate } from './FlowTemplate';
 export { BoxesTemplate } from './BoxesTemplate';
 export { TableTemplate } from './TableTemplate';
@@ -17,6 +17,9 @@ export { WireframeTemplate } from './WireframeTemplate';
 export { RegisterBitsTemplate } from './RegisterBitsTemplate';
 export { LedgerSheetTemplate } from './LedgerSheetTemplate';
 export { FunnelTemplate } from './FunnelTemplate';
+export { DecisionFlowTemplate } from './DecisionFlowTemplate';
+export { ArchitectureMapTemplate } from './ArchitectureMapTemplate';
+export { AnalogySceneTemplate } from './AnalogySceneTemplate';
 export {
   getToneColor,
   getToneBg,

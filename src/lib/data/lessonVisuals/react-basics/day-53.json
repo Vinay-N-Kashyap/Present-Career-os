@@ -1,123 +1,249 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 53,
+  "generatedAt": "2026-12-06T14:24:38.020Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "The Rendering Spectrum: SSG, SSR, ISR vs Partial Prerendering (PPR)",
       "codeHash": "38802f78fe4c2702a665fc728595862da5c5dde2d814b269b0fd2d660643d9fb",
       "spec": {
-        "template": "boxes",
-        "title": "Rendering Spectrum Comparison",
-        "boxes": [
-          { "id": "ssg", "label": "SSG", "tappable": true },
-          { "id": "ssr", "label": "SSR", "tappable": true },
-          { "id": "isr", "label": "ISR", "tappable": true },
-          { "id": "ppr", "label": "PPR", "tappable": true }
+        "template": "decision-flow",
+        "title": "Rendering Spectrum Tradeoffs: Static TTFB vs Dynamic Personalization",
+        "nodes": [
+          {
+            "id": "req",
+            "label": "SSG / SSR / ISR / PPR",
+            "shape": "start",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "fast",
+            "label": "fastShell",
+            "shape": "decision",
+            "tone": "data"
+          },
+          {
+            "id": "ssr",
+            "label": "SSR",
+            "shape": "end",
+            "tone": "error"
+          },
+          {
+            "id": "ppr",
+            "label": "PPR",
+            "shape": "end",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "req",
+            "to": "fast",
+            "label": "TTFB <= 35ms?"
+          },
+          {
+            "from": "fast",
+            "to": "ssr",
+            "label": "No (Blocking SSR)"
+          },
+          {
+            "from": "fast",
+            "to": "ppr",
+            "label": "Yes + Dynamic Hole"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Static Site Generation caches HTML at the edge without per-user data.",
+            "activeNodeId": "req",
             "values": {
-              "ssg": { "out": 1 },
-              "ssr": { "text": "SSR" },
-              "isr": { "text": "ISR" },
-              "ppr": { "text": "PPR" }
+              "req": {
+                "var": "totalMs",
+                "line": 2,
+                "hit": 1
+              }
             },
-            "tones": { "ssg": "ok", "ssr": "idle", "isr": "idle", "ppr": "idle" }
+            "tones": {
+              "req": "data"
+            }
           },
           {
             "at": "say4",
             "caption": "Blocking server rendering supports personalization at high latency cost.",
+            "activeNodeId": "ssr",
+            "activeEdge": [
+              "fast",
+              "ssr"
+            ],
             "values": {
-              "ssg": { "out": 1 },
-              "ssr": { "out": 2 },
-              "isr": { "text": "ISR" },
-              "ppr": { "text": "PPR" }
+              "ssr": {
+                "var": "totalMs",
+                "line": 2,
+                "hit": 2
+              }
             },
-            "tones": { "ssg": "idle", "ssr": "error", "isr": "idle", "ppr": "idle" }
+            "tones": {
+              "ssr": "error"
+            },
+            "branchLabel": "310ms Blocked TTFB"
           },
           {
             "at": "say5",
             "caption": "Incremental regeneration refreshes whole pages without private badges.",
+            "activeNodeId": "fast",
+            "activeEdge": [
+              "req",
+              "fast"
+            ],
             "values": {
-              "ssg": { "out": 1 },
-              "ssr": { "out": 2 },
-              "isr": { "out": 3 },
-              "ppr": { "text": "PPR" }
+              "fast": {
+                "var": "totalMs",
+                "line": 2,
+                "hit": 3
+              }
             },
-            "tones": { "ssg": "idle", "ssr": "error", "isr": "data", "ppr": "idle" }
+            "tones": {
+              "fast": "data"
+            },
+            "branchLabel": "ISR Lacks Private Shell"
           },
           {
             "at": "say7",
             "caption": "Partial Prerendering combines an instant static shell with live holes.",
+            "activeNodeId": "ppr",
+            "activeEdge": [
+              "fast",
+              "ppr"
+            ],
             "values": {
-              "ssg": { "out": 1 },
-              "ssr": { "out": 2 },
-              "isr": { "out": 3 },
-              "ppr": { "out": 4 }
+              "ppr": {
+                "var": "winners",
+                "line": 24
+              }
             },
-            "tones": { "ssg": "idle", "ssr": "error", "isr": "data", "ppr": "ok" }
+            "tones": {
+              "ppr": "ok"
+            },
+            "branchLabel": "PPR Hybrid Winner"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Rendering Spectrum Comparison",
-        "boxes": [
-          { "id": "ssg", "label": "SSG", "tappable": true },
-          { "id": "ssr", "label": "SSR", "tappable": true },
-          { "id": "isr", "label": "ISR", "tappable": true },
-          { "id": "ppr", "label": "PPR", "tappable": true }
+        "template": "decision-flow",
+        "title": "Rendering Spectrum Tradeoffs: Static TTFB vs Dynamic Personalization",
+        "nodes": [
+          {
+            "id": "req",
+            "label": "SSG / SSR / ISR / PPR",
+            "shape": "start",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "fast",
+            "label": "fastShell",
+            "shape": "decision",
+            "tone": "data"
+          },
+          {
+            "id": "ssr",
+            "label": "SSR",
+            "shape": "end",
+            "tone": "error"
+          },
+          {
+            "id": "ppr",
+            "label": "PPR",
+            "shape": "end",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "req",
+            "to": "fast",
+            "label": "TTFB <= 35ms?"
+          },
+          {
+            "from": "fast",
+            "to": "ssr",
+            "label": "No (Blocking SSR)"
+          },
+          {
+            "from": "fast",
+            "to": "ppr",
+            "label": "Yes + Dynamic Hole"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Static Site Generation caches HTML at the edge without per-user data.",
+            "activeNodeId": "req",
             "values": {
-              "ssg": "SSG -> ttfb=12ms | total=12ms | personalized=false | serverWork=0%",
-              "ssr": "SSR",
-              "isr": "ISR",
-              "ppr": "PPR"
+              "req": "12"
             },
-            "tones": { "ssg": "ok", "ssr": "idle", "isr": "idle", "ppr": "idle" }
+            "tones": {
+              "req": "data"
+            }
           },
           {
             "at": "say4",
             "caption": "Blocking server rendering supports personalization at high latency cost.",
+            "activeNodeId": "ssr",
+            "activeEdge": [
+              "fast",
+              "ssr"
+            ],
             "values": {
-              "ssg": "SSG -> ttfb=12ms | total=12ms | personalized=false | serverWork=0%",
-              "ssr": "SSR -> ttfb=310ms | total=310ms | personalized=true | serverWork=100%",
-              "isr": "ISR",
-              "ppr": "PPR"
+              "ssr": "310"
             },
-            "tones": { "ssg": "idle", "ssr": "error", "isr": "idle", "ppr": "idle" }
+            "tones": {
+              "ssr": "error"
+            },
+            "branchLabel": "310ms Blocked TTFB"
           },
           {
             "at": "say5",
             "caption": "Incremental regeneration refreshes whole pages without private badges.",
+            "activeNodeId": "fast",
+            "activeEdge": [
+              "req",
+              "fast"
+            ],
             "values": {
-              "ssg": "SSG -> ttfb=12ms | total=12ms | personalized=false | serverWork=0%",
-              "ssr": "SSR -> ttfb=310ms | total=310ms | personalized=true | serverWork=100%",
-              "isr": "ISR -> ttfb=15ms | total=15ms | personalized=false | serverWork=0%",
-              "ppr": "PPR"
+              "fast": "15"
             },
-            "tones": { "ssg": "idle", "ssr": "error", "isr": "data", "ppr": "idle" }
+            "tones": {
+              "fast": "data"
+            },
+            "branchLabel": "ISR Lacks Private Shell"
           },
           {
             "at": "say7",
             "caption": "Partial Prerendering combines an instant static shell with live holes.",
+            "activeNodeId": "ppr",
+            "activeEdge": [
+              "fast",
+              "ppr"
+            ],
             "values": {
-              "ssg": "SSG -> ttfb=12ms | total=12ms | personalized=false | serverWork=0%",
-              "ssr": "SSR -> ttfb=310ms | total=310ms | personalized=true | serverWork=100%",
-              "isr": "ISR -> ttfb=15ms | total=15ms | personalized=false | serverWork=0%",
-              "ppr": "PPR -> ttfb=12ms | total=88ms | personalized=true | serverWork=20%"
+              "ppr": "[\"PPR\"]"
             },
-            "tones": { "ssg": "idle", "ssr": "error", "isr": "data", "ppr": "ok" }
+            "tones": {
+              "ppr": "ok"
+            },
+            "branchLabel": "PPR Hybrid Winner"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -125,124 +251,146 @@
       "partTitle": "Static Shells, Dynamic Holes, Async Request APIs & $RC Streaming Swaps",
       "codeHash": "c25f56186aa8053a95996843f6fc1dee6dc0ac32d30c1fd89a6c05e8a5472e9a",
       "spec": {
-        "template": "flow",
-        "title": "PPR Static Shell to $RC Swap Flow",
-        "nodes": [
-          { "id": "shell", "label": "Shell", "tappable": true },
-          { "id": "suspense", "label": "Suspense", "tappable": true },
-          { "id": "chunk", "label": "Chunk", "tappable": true },
-          { "id": "cls", "label": "CLS", "tappable": true }
+        "template": "sequence",
+        "title": "PPR Static Shell Flush, Async Suspense Hole & Inline $RC DOM Swap",
+        "actors": [
+          "CDN",
+          "Browser",
+          "Suspense",
+          "MatchSkeleton"
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Wrapping personalized panels in Suspense isolates dynamic holes cleanly.",
-            "values": {
-              "shell": { "text": "Static Shell" },
-              "suspense": { "text": "Dynamic Hole" },
-              "chunk": { "text": "S:0" },
-              "cls": { "text": "CLS = 0.000" }
-            },
-            "tones": { "shell": "data", "suspense": "ok", "chunk": "idle", "cls": "idle" },
-            "arrows": [["shell", "suspense"]]
+            "activeActor": "Suspense",
+            "messages": [
+              {
+                "from": "CDN",
+                "to": "Suspense",
+                "label": {
+                  "text": "LiveMatchPanel"
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "The browser receives the static layout and skeleton marker right away.",
-            "values": {
-              "shell": { "out": 1 },
-              "suspense": { "text": "B:0" },
-              "chunk": { "text": "S:0" },
-              "cls": { "text": "CLS = 0.000" }
-            },
-            "tones": { "shell": "ok", "suspense": "data", "chunk": "idle", "cls": "idle" },
-            "arrows": [["shell", "suspense"]]
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "CDN",
+                "to": "Browser",
+                "label": {
+                  "var": "bId",
+                  "line": 8,
+                  "hit": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
             "caption": "React streams the hidden resolved payload chunk once queries finish.",
-            "values": {
-              "shell": { "out": 1 },
-              "suspense": { "text": "B:0" },
-              "chunk": { "out": 2 },
-              "cls": { "text": "CLS = 0.000" }
-            },
-            "tones": { "shell": "ok", "suspense": "ok", "chunk": "ok", "cls": "idle" },
-            "arrows": [["suspense", "chunk"]]
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "Suspense",
+                "to": "Browser",
+                "label": {
+                  "var": "sId",
+                  "line": 9,
+                  "hit": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say9",
             "caption": "Matching skeleton and card heights keeps layout shift strictly zero.",
-            "values": {
-              "shell": { "out": 1 },
-              "suspense": { "text": "B:0" },
-              "chunk": { "out": 2 },
-              "cls": { "out": 3 }
-            },
-            "tones": { "shell": "ok", "suspense": "ok", "chunk": "ok", "cls": "ok" },
-            "arrows": [["chunk", "cls"]]
+            "activeActor": "MatchSkeleton",
+            "messages": [
+              {
+                "from": "MatchSkeleton",
+                "to": "Browser",
+                "label": {
+                  "var": "maxShiftPx",
+                  "line": 4
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "PPR Static Shell to $RC Swap Flow",
-        "nodes": [
-          { "id": "shell", "label": "Shell", "tappable": true },
-          { "id": "suspense", "label": "Suspense", "tappable": true },
-          { "id": "chunk", "label": "Chunk", "tappable": true },
-          { "id": "cls", "label": "CLS", "tappable": true }
+        "template": "sequence",
+        "title": "PPR Static Shell Flush, Async Suspense Hole & Inline $RC DOM Swap",
+        "actors": [
+          "CDN",
+          "Browser",
+          "Suspense",
+          "MatchSkeleton"
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Wrapping personalized panels in Suspense isolates dynamic holes cleanly.",
-            "values": {
-              "shell": "Static Shell",
-              "suspense": "Dynamic Hole",
-              "chunk": "S:0",
-              "cls": "CLS = 0.000"
-            },
-            "tones": { "shell": "data", "suspense": "ok", "chunk": "idle", "cls": "idle" },
-            "arrows": [["shell", "suspense"]]
+            "activeActor": "Suspense",
+            "messages": [
+              {
+                "from": "CDN",
+                "to": "Suspense",
+                "label": "LiveMatchPanel",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "The browser receives the static layout and skeleton marker right away.",
-            "values": {
-              "shell": "Shell[0] -> <!--$?--><template id=\"B:0\"></template><div style=\"height:128px\">Loading Match...</div><!--/$-->",
-              "suspense": "B:0",
-              "chunk": "S:0",
-              "cls": "CLS = 0.000"
-            },
-            "tones": { "shell": "ok", "suspense": "data", "chunk": "idle", "cls": "idle" },
-            "arrows": [["shell", "suspense"]]
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "CDN",
+                "to": "Browser",
+                "label": "B:0",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
             "caption": "React streams the hidden resolved payload chunk once queries finish.",
-            "values": {
-              "shell": "Shell[0] -> <!--$?--><template id=\"B:0\"></template><div style=\"height:128px\">Loading Match...</div><!--/$-->",
-              "suspense": "B:0",
-              "chunk": "Chunk[0] -> <div hidden id=\"S:0\"><span>94% Match</span></div><script>$RC(\"B:0\",\"S:0\")</script>",
-              "cls": "CLS = 0.000"
-            },
-            "tones": { "shell": "ok", "suspense": "ok", "chunk": "ok", "cls": "idle" },
-            "arrows": [["suspense", "chunk"]]
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "Suspense",
+                "to": "Browser",
+                "label": "S:0",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say9",
             "caption": "Matching skeleton and card heights keeps layout shift strictly zero.",
-            "values": {
-              "shell": "Shell[0] -> <!--$?--><template id=\"B:0\"></template><div style=\"height:128px\">Loading Match...</div><!--/$-->",
-              "suspense": "B:0",
-              "chunk": "Chunk[0] -> <div hidden id=\"S:0\"><span>94% Match</span></div><script>$RC(\"B:0\",\"S:0\")</script>",
-              "cls": "CLS Audit -> maxShiftPx=0 | clsZero=true"
-            },
-            "tones": { "shell": "ok", "suspense": "ok", "chunk": "ok", "cls": "ok" },
-            "arrows": [["chunk", "cls"]]
+            "activeActor": "MatchSkeleton",
+            "messages": [
+              {
+                "from": "MatchSkeleton",
+                "to": "Browser",
+                "label": "0",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -250,148 +398,238 @@
       "partTitle": "Request-Scoped Memoization with React.cache() & Isolation Boundaries",
       "codeHash": "d1c5ae18c0ce23bfa34d68971f32d3441e49dfd2ce0646e9057c27b0c24a168c",
       "spec": {
-        "template": "compare",
-        "title": "Request-Scoped Cache Isolation",
-        "leftLabel": "Request One",
-        "rightLabel": "Request Two",
+        "template": "analogy-scene",
+        "title": "Request-Scoped React.cache() Analogized as Concierge Check-In Pad",
+        "sceneType": "locker-room",
+        "nodes": [
+          {
+            "id": "mod",
+            "label": "createRequestCache",
+            "role": "Shared module wrapper",
+            "value": "Object.is key",
+            "tone": "data"
+          },
+          {
+            "id": "req1",
+            "label": "req1Get",
+            "role": "Request 1 check-in pad",
+            "value": "2 hits / 1 query",
+            "tone": "ok"
+          },
+          {
+            "id": "req2",
+            "label": "req2Get",
+            "role": "Isolated Request 2 pad",
+            "value": "Fresh lookup",
+            "tone": "ok"
+          }
+        ],
         "steps": [
           {
             "at": "say3",
             "caption": "Module scope creates one shared memo table per server render.",
-            "left": {
-              "code": "const req1Get = bindGetCandidate(new Map());",
-              "result": { "text": "usr_maya" },
-              "tone": "data",
-              "checks": ["Module scope"]
+            "activeIds": [
+              "mod"
+            ],
+            "callout": {
+              "out": 1
             },
-            "right": {
-              "code": "const req2Get = bindGetCandidate(new Map());",
-              "result": { "text": "Request 2" },
-              "tone": "idle",
-              "checks": ["Isolated map"]
-            }
+            "calloutTargetId": "mod",
+            "values": {
+              "mod": {
+                "text": "bindGetCandidate"
+              }
+            },
+            "tones": {
+              "mod": "data"
+            },
+            "statusBadge": "MODULE SCOPE"
           },
           {
             "at": "say4",
             "caption": "Primitive keys match via strict identity without reference misses.",
-            "left": {
-              "code": "Object.is(k, arg)",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["2 cache hits"]
+            "activeIds": [
+              "mod",
+              "req1"
+            ],
+            "activePath": [
+              "mod",
+              "req1"
+            ],
+            "callout": {
+              "out": 1
             },
-            "right": {
-              "code": "new Map()",
-              "result": { "text": "Request 2" },
-              "tone": "idle",
-              "checks": ["Fresh scope"]
-            }
+            "calloutTargetId": "req1",
+            "values": {
+              "req1": {
+                "text": "usr_maya"
+              }
+            },
+            "tones": {
+              "req1": "ok"
+            },
+            "statusBadge": "OBJECT.IS HIT"
           },
           {
             "at": "say6",
             "caption": "Request isolation discards the memo table before the next user arrives.",
-            "left": {
-              "code": "req1Get('usr_maya')",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["queryNum=1"]
+            "activeIds": [
+              "req2"
+            ],
+            "callout": {
+              "out": 2
             },
-            "right": {
-              "code": "req2Get('usr_maya')",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": ["Zero leakage"]
-            }
+            "calloutTargetId": "req2",
+            "values": {
+              "req2": {
+                "text": "requestStore"
+              }
+            },
+            "tones": {
+              "req2": "data"
+            },
+            "statusBadge": "USER ISOLATION"
           },
           {
             "at": "say8",
             "caption": "Repeated calls reuse one query while a new request fetches fresh data.",
-            "left": {
-              "code": "c1, c2, c3 -> 1 DB hit",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Deduplicated"]
+            "activeIds": [
+              "req1",
+              "req2"
+            ],
+            "activePath": [
+              "req1",
+              "req2"
+            ],
+            "callout": {
+              "out": 2
             },
-            "right": {
-              "code": "c4 -> fresh DB hit",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": ["totalDbCalls=2"]
+            "calloutTargetId": "req2",
+            "values": {
+              "req1": {
+                "out": 1
+              },
+              "req2": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "req1": "ok",
+              "req2": "ok"
+            },
+            "statusBadge": {
+              "var": "dbCalls",
+              "line": 13
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Request-Scoped Cache Isolation",
-        "leftLabel": "Request One",
-        "rightLabel": "Request Two",
+        "template": "analogy-scene",
+        "title": "Request-Scoped React.cache() Analogized as Concierge Check-In Pad",
+        "sceneType": "locker-room",
+        "nodes": [
+          {
+            "id": "mod",
+            "label": "createRequestCache",
+            "role": "Shared module wrapper",
+            "value": "Object.is key",
+            "tone": "data"
+          },
+          {
+            "id": "req1",
+            "label": "req1Get",
+            "role": "Request 1 check-in pad",
+            "value": "2 hits / 1 query",
+            "tone": "ok"
+          },
+          {
+            "id": "req2",
+            "label": "req2Get",
+            "role": "Isolated Request 2 pad",
+            "value": "Fresh lookup",
+            "tone": "ok"
+          }
+        ],
         "steps": [
           {
             "at": "say3",
             "caption": "Module scope creates one shared memo table per server render.",
-            "left": {
-              "code": "const req1Get = bindGetCandidate(new Map());",
-              "result": "usr_maya",
-              "tone": "data",
-              "checks": ["Module scope"]
+            "activeIds": [
+              "mod"
+            ],
+            "callout": "Req1 -> hits=false,true,true | queryNum=1",
+            "calloutTargetId": "mod",
+            "values": {
+              "mod": "bindGetCandidate"
             },
-            "right": {
-              "code": "const req2Get = bindGetCandidate(new Map());",
-              "result": "Request 2",
-              "tone": "idle",
-              "checks": ["Isolated map"]
-            }
+            "tones": {
+              "mod": "data"
+            },
+            "statusBadge": "MODULE SCOPE"
           },
           {
             "at": "say4",
             "caption": "Primitive keys match via strict identity without reference misses.",
-            "left": {
-              "code": "Object.is(k, arg)",
-              "result": "Req1 -> hits=false,true,true | queryNum=1",
-              "tone": "ok",
-              "checks": ["2 cache hits"]
+            "activeIds": [
+              "mod",
+              "req1"
+            ],
+            "activePath": [
+              "mod",
+              "req1"
+            ],
+            "callout": "Req1 -> hits=false,true,true | queryNum=1",
+            "calloutTargetId": "req1",
+            "values": {
+              "req1": "usr_maya"
             },
-            "right": {
-              "code": "new Map()",
-              "result": "Request 2",
-              "tone": "idle",
-              "checks": ["Fresh scope"]
-            }
+            "tones": {
+              "req1": "ok"
+            },
+            "statusBadge": "OBJECT.IS HIT"
           },
           {
             "at": "say6",
             "caption": "Request isolation discards the memo table before the next user arrives.",
-            "left": {
-              "code": "req1Get('usr_maya')",
-              "result": "Req1 -> hits=false,true,true | queryNum=1",
-              "tone": "ok",
-              "checks": ["queryNum=1"]
+            "activeIds": [
+              "req2"
+            ],
+            "callout": "Req2 -> hit=false | queryNum=2 | totalDbCalls=2",
+            "calloutTargetId": "req2",
+            "values": {
+              "req2": "requestStore"
             },
-            "right": {
-              "code": "req2Get('usr_maya')",
-              "result": "Req2 -> hit=false | queryNum=2 | totalDbCalls=2",
-              "tone": "ok",
-              "checks": ["Zero leakage"]
-            }
+            "tones": {
+              "req2": "data"
+            },
+            "statusBadge": "USER ISOLATION"
           },
           {
             "at": "say8",
             "caption": "Repeated calls reuse one query while a new request fetches fresh data.",
-            "left": {
-              "code": "c1, c2, c3 -> 1 DB hit",
-              "result": "Req1 -> hits=false,true,true | queryNum=1",
-              "tone": "ok",
-              "checks": ["Deduplicated"]
+            "activeIds": [
+              "req1",
+              "req2"
+            ],
+            "activePath": [
+              "req1",
+              "req2"
+            ],
+            "callout": "Req2 -> hit=false | queryNum=2 | totalDbCalls=2",
+            "calloutTargetId": "req2",
+            "values": {
+              "req1": "Req1 -> hits=false,true,true | queryNum=1",
+              "req2": "Req2 -> hit=false | queryNum=2 | totalDbCalls=2"
             },
-            "right": {
-              "code": "c4 -> fresh DB hit",
-              "result": "Req2 -> hit=false | queryNum=2 | totalDbCalls=2",
-              "tone": "ok",
-              "checks": ["totalDbCalls=2"]
-            }
+            "tones": {
+              "req1": "ok",
+              "req2": "ok"
+            },
+            "statusBadge": "0"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -399,124 +637,218 @@
       "partTitle": "Granular Tag Revalidation (revalidateTag) & Building filterCacheEntriesByTag()",
       "codeHash": "67ff1d6c7fb729bbfe1df7a1c7b78a8c98089ee3db3e86e8afef582cc62cc015",
       "spec": {
-        "template": "flow",
-        "title": "Surgical Tag Cache Purge Pipeline",
+        "template": "architecture-map",
+        "title": "Exact Tag Filtering & Cross-Bucket revalidateTag() Eviction Store",
+        "groups": [
+          {
+            "id": "storeGrp",
+            "label": "TagCacheStore",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "entries", "label": "entries", "tappable": true },
-          { "id": "tags", "label": "tags", "tappable": true },
-          { "id": "filter", "label": "filter", "tappable": true },
-          { "id": "store", "label": "store", "tappable": true }
+          {
+            "id": "filt",
+            "label": "filterCacheEntriesByTag",
+            "groupId": "storeGrp",
+            "subtitle": "Array.isArray + includes",
+            "tone": "data"
+          },
+          {
+            "id": "idx",
+            "label": "tagIndex",
+            "groupId": "storeGrp",
+            "subtitle": "Inverted tag buckets",
+            "tone": "data"
+          },
+          {
+            "id": "reval",
+            "label": "revalidateTag",
+            "groupId": "storeGrp",
+            "subtitle": "Cross-bucket key purge",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "filt",
+            "to": "idx",
+            "label": "exact match"
+          },
+          {
+            "from": "idx",
+            "to": "reval",
+            "label": "evict keys"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Semantic tags mark related cache entries for surgical invalidation.",
+            "activeNodeId": "idx",
             "values": {
-              "entries": { "text": "catalog" },
-              "tags": { "text": "electronics" },
-              "filter": { "text": "filterCacheEntriesByTag" },
-              "store": { "text": "revalidateTag" }
+              "idx": {
+                "text": "TagCacheStore"
+              }
             },
-            "tones": { "entries": "data", "tags": "ok", "filter": "idle", "store": "idle" },
-            "arrows": [["entries", "tags"]]
+            "tones": {
+              "idx": "data"
+            }
           },
           {
             "at": "say6",
             "caption": "Guarding untagged entries prevents crashes on missing tag arrays.",
+            "activeNodeId": "filt",
             "values": {
-              "entries": { "text": "p4" },
-              "tags": { "text": "Array.isArray(e.tags)" },
-              "filter": { "out": 1 },
-              "store": { "text": "revalidateTag" }
+              "filt": {
+                "out": 1
+              }
             },
-            "tones": { "entries": "data", "tags": "ok", "filter": "data", "store": "idle" },
-            "arrows": [["tags", "filter"]]
+            "tones": {
+              "filt": "ok"
+            }
           },
           {
             "at": "say7",
             "caption": "Exact array lookup avoids accidental partial substring tag matches.",
+            "activeNodeId": "filt",
+            "activeEdge": [
+              "filt",
+              "idx"
+            ],
             "values": {
-              "entries": { "text": "catalog-v2" },
-              "tags": { "text": "e.tags.includes(targetTag)" },
-              "filter": { "out": 1 },
-              "store": { "text": "revalidateTag" }
+              "filt": {
+                "out": 1
+              },
+              "idx": {
+                "text": "catalog-v2"
+              }
             },
-            "tones": { "entries": "idle", "tags": "ok", "filter": "ok", "store": "idle" },
-            "arrows": [["tags", "filter"]]
+            "tones": {
+              "filt": "ok"
+            }
           },
           {
             "at": "say11",
             "caption": "Purging a tag evicts matching entries while keeping unrelated keys warm.",
+            "activeNodeId": "reval",
+            "activeEdge": [
+              "idx",
+              "reval"
+            ],
             "values": {
-              "entries": { "text": "p1" },
-              "tags": { "text": "electronics" },
-              "filter": { "out": 1 },
-              "store": { "out": 2 }
+              "reval": {
+                "var": "purged",
+                "line": 48
+              }
             },
-            "tones": { "entries": "idle", "tags": "ok", "filter": "ok", "store": "ok" },
-            "arrows": [["filter", "store"]]
+            "tones": {
+              "reval": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Surgical Tag Cache Purge Pipeline",
+        "template": "architecture-map",
+        "title": "Exact Tag Filtering & Cross-Bucket revalidateTag() Eviction Store",
+        "groups": [
+          {
+            "id": "storeGrp",
+            "label": "TagCacheStore",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "entries", "label": "entries", "tappable": true },
-          { "id": "tags", "label": "tags", "tappable": true },
-          { "id": "filter", "label": "filter", "tappable": true },
-          { "id": "store", "label": "store", "tappable": true }
+          {
+            "id": "filt",
+            "label": "filterCacheEntriesByTag",
+            "groupId": "storeGrp",
+            "subtitle": "Array.isArray + includes",
+            "tone": "data"
+          },
+          {
+            "id": "idx",
+            "label": "tagIndex",
+            "groupId": "storeGrp",
+            "subtitle": "Inverted tag buckets",
+            "tone": "data"
+          },
+          {
+            "id": "reval",
+            "label": "revalidateTag",
+            "groupId": "storeGrp",
+            "subtitle": "Cross-bucket key purge",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "filt",
+            "to": "idx",
+            "label": "exact match"
+          },
+          {
+            "from": "idx",
+            "to": "reval",
+            "label": "evict keys"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Semantic tags mark related cache entries for surgical invalidation.",
+            "activeNodeId": "idx",
             "values": {
-              "entries": "catalog",
-              "tags": "electronics",
-              "filter": "filterCacheEntriesByTag",
-              "store": "revalidateTag"
+              "idx": "TagCacheStore"
             },
-            "tones": { "entries": "data", "tags": "ok", "filter": "idle", "store": "idle" },
-            "arrows": [["entries", "tags"]]
+            "tones": {
+              "idx": "data"
+            }
           },
           {
             "at": "say6",
             "caption": "Guarding untagged entries prevents crashes on missing tag arrays.",
+            "activeNodeId": "filt",
             "values": {
-              "entries": "p4",
-              "tags": "Array.isArray(e.tags)",
-              "filter": "Filter catalog -> [\"p1\",\"p2\"]",
-              "store": "revalidateTag"
+              "filt": "Filter catalog -> [\"p1\",\"p2\"]"
             },
-            "tones": { "entries": "data", "tags": "ok", "filter": "data", "store": "idle" },
-            "arrows": [["tags", "filter"]]
+            "tones": {
+              "filt": "ok"
+            }
           },
           {
             "at": "say7",
             "caption": "Exact array lookup avoids accidental partial substring tag matches.",
+            "activeNodeId": "filt",
+            "activeEdge": [
+              "filt",
+              "idx"
+            ],
             "values": {
-              "entries": "catalog-v2",
-              "tags": "e.tags.includes(targetTag)",
-              "filter": "Filter catalog -> [\"p1\",\"p2\"]",
-              "store": "revalidateTag"
+              "filt": "Filter catalog -> [\"p1\",\"p2\"]",
+              "idx": "catalog-v2"
             },
-            "tones": { "entries": "idle", "tags": "ok", "filter": "ok", "store": "idle" },
-            "arrows": [["tags", "filter"]]
+            "tones": {
+              "filt": "ok"
+            }
           },
           {
             "at": "say11",
             "caption": "Purging a tag evicts matching entries while keeping unrelated keys warm.",
+            "activeNodeId": "reval",
+            "activeEdge": [
+              "idx",
+              "reval"
+            ],
             "values": {
-              "entries": "p1",
-              "tags": "electronics",
-              "filter": "Filter catalog -> [\"p1\",\"p2\"]",
-              "store": "Purged -> [\"p1\"] | Remaining catalog -> [\"p2\"]"
+              "reval": "[\"p1\"]"
             },
-            "tones": { "entries": "idle", "tags": "ok", "filter": "ok", "store": "ok" },
-            "arrows": [["filter", "store"]]
+            "tones": {
+              "reval": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -527,38 +859,124 @@
         "template": "states",
         "title": "PPR SLA Grading States",
         "states": [
-          { "id": "optimal", "label": "Optimal A+" },
-          { "id": "split", "label": "Slow Hole" },
-          { "id": "needswork", "label": "Needs Work" }
+          {
+            "id": "optimal",
+            "label": "Optimal A+",
+            "summary": "Static shell and total stream both satisfy full PPR optimality."
+          },
+          {
+            "id": "split",
+            "label": "Slow Hole",
+            "summary": "Fast static shell earns top grade while slow stream drops optimality."
+          },
+          {
+            "id": "needswork",
+            "label": "Needs Work",
+            "summary": "Slow static shell signals dynamic bailout and needs work."
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Fast static shells immediately earn the top grade at the edge.",
             "currentState": "optimal",
-            "transition": { "from": "optimal", "to": "optimal", "label": { "out": 1 } },
-            "tone": "ok"
+            "transition": {
+              "from": "optimal",
+              "to": "optimal",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "ok",
+            "summary": "Static shell and total stream both satisfy full PPR optimality.",
+            "summaries": {
+              "optimal": "Static shell and total stream both satisfy full PPR optimality.",
+              "split": "Fast static shell earns top grade while slow stream drops optimality.",
+              "needswork": "Slow static shell signals dynamic bailout and needs work."
+            },
+            "stateValues": {
+              "rep": {
+                "var": "rep",
+                "line": 19,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say4",
             "caption": "Slow dynamic holes fail overall optimality despite fast initial bytes.",
             "currentState": "split",
-            "transition": { "from": "optimal", "to": "split", "label": { "out": 3 } },
-            "tone": "data"
+            "transition": {
+              "from": "optimal",
+              "to": "split",
+              "label": {
+                "out": 3
+              }
+            },
+            "tone": "data",
+            "summary": "Fast static shell earns top grade while slow stream drops optimality.",
+            "summaries": {
+              "optimal": "Static shell and total stream both satisfy full PPR optimality.",
+              "split": "Fast static shell earns top grade while slow stream drops optimality.",
+              "needswork": "Slow static shell signals dynamic bailout and needs work."
+            },
+            "stateValues": {
+              "rep": {
+                "var": "rep",
+                "line": 19,
+                "hit": 3
+              }
+            }
           },
           {
             "at": "say6",
             "caption": "Inclusive thresholds accept exact budget edges as fully optimal.",
             "currentState": "optimal",
-            "transition": { "from": "split", "to": "optimal", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "split",
+              "to": "optimal",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Static shell and total stream both satisfy full PPR optimality.",
+            "summaries": {
+              "optimal": "Static shell and total stream both satisfy full PPR optimality.",
+              "split": "Fast static shell earns top grade while slow stream drops optimality.",
+              "needswork": "Slow static shell signals dynamic bailout and needs work."
+            },
+            "stateValues": {
+              "rep": {
+                "var": "rep",
+                "line": 19,
+                "hit": 2
+              }
+            }
           },
           {
             "at": "say7",
             "caption": "Separating shell grade from stream optimality pinpoints regressions.",
             "currentState": "needswork",
-            "transition": { "from": "split", "to": "needswork", "label": { "out": 4 } },
-            "tone": "error"
+            "transition": {
+              "from": "split",
+              "to": "needswork",
+              "label": {
+                "out": 4
+              }
+            },
+            "tone": "error",
+            "summary": "Slow static shell signals dynamic bailout and needs work.",
+            "summaries": {
+              "optimal": "Static shell and total stream both satisfy full PPR optimality.",
+              "split": "Fast static shell earns top grade while slow stream drops optimality.",
+              "needswork": "Slow static shell signals dynamic bailout and needs work."
+            },
+            "stateValues": {
+              "rep": {
+                "out": 6
+              }
+            }
           }
         ]
       },
@@ -566,40 +984,119 @@
         "template": "states",
         "title": "PPR SLA Grading States",
         "states": [
-          { "id": "optimal", "label": "Optimal A+" },
-          { "id": "split", "label": "Slow Hole" },
-          { "id": "needswork", "label": "Needs Work" }
+          {
+            "id": "optimal",
+            "label": "Optimal A+",
+            "summary": "Static shell and total stream both satisfy full PPR optimality."
+          },
+          {
+            "id": "split",
+            "label": "Slow Hole",
+            "summary": "Fast static shell earns top grade while slow stream drops optimality."
+          },
+          {
+            "id": "needswork",
+            "label": "Needs Work",
+            "summary": "Slow static shell signals dynamic bailout and needs work."
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Fast static shells immediately earn the top grade at the edge.",
             "currentState": "optimal",
-            "transition": { "from": "optimal", "to": "optimal", "label": "/jobs/react -> optimal=true | grade=A+" },
-            "tone": "ok"
+            "transition": {
+              "from": "optimal",
+              "to": "optimal",
+              "label": "/jobs/react -> optimal=true | grade=A+"
+            },
+            "tone": "ok",
+            "summary": "Static shell and total stream both satisfy full PPR optimality.",
+            "summaries": {
+              "optimal": "Static shell and total stream both satisfy full PPR optimality.",
+              "split": "Fast static shell earns top grade while slow stream drops optimality.",
+              "needswork": "Slow static shell signals dynamic bailout and needs work."
+            },
+            "stateValues": {
+              "rep": {
+                "var": "rep",
+                "line": 19,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say4",
             "caption": "Slow dynamic holes fail overall optimality despite fast initial bytes.",
             "currentState": "split",
-            "transition": { "from": "optimal", "to": "split", "label": "/jobs/slow-hole -> optimal=false | grade=A+" },
-            "tone": "data"
+            "transition": {
+              "from": "optimal",
+              "to": "split",
+              "label": "/jobs/slow-hole -> optimal=false | grade=A+"
+            },
+            "tone": "data",
+            "summary": "Fast static shell earns top grade while slow stream drops optimality.",
+            "summaries": {
+              "optimal": "Static shell and total stream both satisfy full PPR optimality.",
+              "split": "Fast static shell earns top grade while slow stream drops optimality.",
+              "needswork": "Slow static shell signals dynamic bailout and needs work."
+            },
+            "stateValues": {
+              "rep": {
+                "var": "rep",
+                "line": 19,
+                "hit": 3
+              }
+            }
           },
           {
             "at": "say6",
             "caption": "Inclusive thresholds accept exact budget edges as fully optimal.",
             "currentState": "optimal",
-            "transition": { "from": "split", "to": "optimal", "label": "/jobs/boundary -> optimal=true | grade=A+" },
-            "tone": "ok"
+            "transition": {
+              "from": "split",
+              "to": "optimal",
+              "label": "/jobs/boundary -> optimal=true | grade=A+"
+            },
+            "tone": "ok",
+            "summary": "Static shell and total stream both satisfy full PPR optimality.",
+            "summaries": {
+              "optimal": "Static shell and total stream both satisfy full PPR optimality.",
+              "split": "Fast static shell earns top grade while slow stream drops optimality.",
+              "needswork": "Slow static shell signals dynamic bailout and needs work."
+            },
+            "stateValues": {
+              "rep": {
+                "var": "rep",
+                "line": 19,
+                "hit": 2
+              }
+            }
           },
           {
             "at": "say7",
             "caption": "Separating shell grade from stream optimality pinpoints regressions.",
             "currentState": "needswork",
-            "transition": { "from": "split", "to": "needswork", "label": "/jobs/no-suspense -> optimal=false | grade=NEEDS_WORK" },
-            "tone": "error"
+            "transition": {
+              "from": "split",
+              "to": "needswork",
+              "label": "/jobs/no-suspense -> optimal=false | grade=NEEDS_WORK"
+            },
+            "tone": "error",
+            "summary": "Slow static shell signals dynamic bailout and needs work.",
+            "summaries": {
+              "optimal": "Static shell and total stream both satisfy full PPR optimality.",
+              "split": "Fast static shell earns top grade while slow stream drops optimality.",
+              "needswork": "Slow static shell signals dynamic bailout and needs work."
+            },
+            "stateValues": {
+              "rep": {
+                "out": 6
+              }
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

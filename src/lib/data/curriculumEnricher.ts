@@ -1,10 +1,15 @@
 import type { CodeLanguage } from '../code/types';
+import type { CourseQuest, NonCodingExamSpec } from './coursesData';
 
 export interface DayConfig {
   day?: number;
   title?: string;
   desc?: string;
   syllabus?: string[];
+  examFormat?: 'coding' | 'three-page';
+  nonCodingExam?: NonCodingExamSpec;
+  hasCodingLesson?: boolean;
+  omitAssignment?: boolean;
   eTitle?: string;
   eDesc?: string;
   eStarter?: string;
@@ -22,8 +27,7 @@ export interface DayConfig {
   [key: string]: any;
 }
 
-export type { CourseQuest } from './coursesData';
-import { CourseQuest } from './coursesData';
+export type { CourseQuest, NonCodingExamSpec } from './coursesData';
 import { JAVA_PILOT_DAYS } from './javaPilotDays';
 import { PYTHON_PILOT_DAYS } from './pythonPilotDays';
 import { DATABASE_PILOT_DAYS } from './databasePilotDays';
@@ -182,22 +186,37 @@ export function buildEnrichedDayQuests(prefix: string, dayNum: number, cfg: DayC
     pins: 5
   };
 
-  // ── 2. Practice 1 (guided). Tests come after every 5 days (courseTests.ts), not after one lesson.
+  const omitAssignment = prefix === 'react-basics' || Boolean(cfg.omitAssignment);
+  const isExamTrack = omitAssignment || cfg.examFormat !== undefined;
+  const examFormat: 'coding' | 'three-page' | undefined = isExamTrack
+    ? (cfg.examFormat || 'coding')
+    : undefined;
+  const isThreePageExam = examFormat === 'three-page';
+
+  // ── 2. Exam (for react-basics / examFormat courses) or Practice 1 (other courses). ──
   const examTask: CourseQuest = {
     id: `${prefix}-exam-day-${dayNum}`,
-    title: `Day ${dayNum} Practice 1: ${practiceTitle(cfg.eTitle)}`,
+    title: isExamTrack
+      ? `Day ${dayNum} Exam: ${practiceTitle(cfg.eTitle)}`
+      : `Day ${dayNum} Practice 1: ${practiceTitle(cfg.eTitle)}`,
     desc: cfg.eDesc || '',
-    type: 'coding',
-    category: 'assignment',
+    type: isThreePageExam ? 'interactive' : 'coding',
+    category: isExamTrack ? 'exam' : 'assignment',
+    ...(examFormat ? { examFormat } : {}),
+    ...(cfg.nonCodingExam ? { nonCodingExam: cfg.nonCodingExam } : {}),
     requiresAvatar: false,
-    starterCode: cfg.eStarter || '',
-    hint: cfg.eHint || '',
-    testSuite: cfg.eTest || '',
+    starterCode: isThreePageExam ? '' : (cfg.eStarter || ''),
+    hint: isThreePageExam ? '' : (cfg.eHint || ''),
+    testSuite: isThreePageExam ? '' : (cfg.eTest || ''),
     language: cfg.eLanguage,
-    skillCategory: 'programming',
+    skillCategory: isThreePageExam ? 'theory' : 'programming',
     xp: 120,
     pins: 6
   };
+
+  if (omitAssignment) {
+    return [lessonTask, examTask];
+  }
 
   // ── 3. Practice 2 (on your own) ──────────────────────────────────────────
   const assignmentTask: CourseQuest = {

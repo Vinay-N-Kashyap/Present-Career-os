@@ -6,7 +6,8 @@ import crypto from 'node:crypto';
 import vm from 'node:vm';
 
 import { REACT_LONG_LESSONS } from '../src/lib/data/reactLongLessons';
-import { REACT_30_DAYS_CONFIGS } from '../src/lib/data/react30DayData';
+import { REACT_30_DAYS_CONFIGS, REACT_30_DAYS_QUESTS } from '../src/lib/data/react30DayData';
+import { gradeNonCodingExam } from '../src/lib/courses/gradeTest';
 import { getLongLesson } from '../src/lib/data/longLessons';
 import { loadDayFile, getVisual, clearDayFileCache } from '../src/lib/visuals/loadVisuals';
 import { checkDayFile } from '../src/lib/visuals/gate';
@@ -166,9 +167,20 @@ test('Block 2 (Days 6–10) React Modernization: Gate v2 Visual Envelopes, Schem
       const visual = getVisual('react-basics', day, i);
       assert.ok(visual, `getVisual must resolve for Day ${day} Part ${i + 1}`);
       assert.ok(
-        ['flow', 'boxes', 'compare', 'states', 'component-tree', 'wireframe'].includes(
-          visual.template
-        ),
+        [
+          'component-tree',
+          'wireframe',
+          'flow',
+          'boxes',
+          'compare',
+          'states',
+          'decision-flow',
+          'architecture-map',
+          'analogy-scene',
+          'sequence',
+          'workflow',
+          'tree-graph',
+        ].includes(visual.template),
         `Day ${day} Part ${i + 1} template "${visual.template}" is invalid`
       );
       assert.ok(
@@ -206,7 +218,7 @@ test('Block 2 (Days 6–10) React Modernization: Gate v2 Visual Envelopes, Schem
   }
 });
 
-test('Block 2 (Days 6–10) React Modernization: Course Configs, Titles & Exam/Assignment Sandbox Tests', async () => {
+test('Block 2 (Days 6–10) React Modernization: Course Configs, Titles & Exam Sandbox/Three-Page Tests', async () => {
   for (let day = 6; day <= 10; day++) {
     const lesson = REACT_LONG_LESSONS.find((l) => l.day === day)!;
     const config = REACT_30_DAYS_CONFIGS[day - 1];
@@ -216,7 +228,28 @@ test('Block 2 (Days 6–10) React Modernization: Course Configs, Titles & Exam/A
       lesson.title,
       `Day ${day} title mismatch between config ("${config.title}") and lesson ("${lesson.title}")`
     );
-    assert.ok(config.syllabus.length >= 3, `Day ${day} syllabus must have >= 3 points`);
+    assert.ok((config.syllabus || []).length >= 3, `Day ${day} syllabus must have >= 3 points`);
+
+    assert.equal(
+      REACT_30_DAYS_QUESTS.some((q) => q.id === `react-basics-assign-day-${day}`),
+      false,
+      `Day ${day} assignment quest must be omitted`
+    );
+    const examQuest = REACT_30_DAYS_QUESTS.find((q) => q.id === `react-basics-exam-day-${day}`);
+    assert.ok(examQuest, `Day ${day} exam quest must exist`);
+    assert.equal(examQuest.category, 'exam', `Day ${day} exam quest must have category 'exam'`);
+    assert.match(examQuest.title, new RegExp(`^Day ${day} Exam:`));
+
+    if (config.examFormat === 'three-page') {
+      assert.ok(config.nonCodingExam, `Day ${day} three-page exam missing nonCodingExam spec`);
+      const passGrade = gradeNonCodingExam(`react-basics-exam-day-${day}`, {
+        page1Answers: config.nonCodingExam.page1Mcqs.map((q) => q.answerIndex),
+        page2Matches: Object.fromEntries(config.nonCodingExam.page2Match.pairs.map((p) => [p.id, p.right])),
+        page3Blanks: config.nonCodingExam.page3Blanks.blanks.map((b) => b.answer),
+      });
+      assert.ok(passGrade.ok && passGrade.passed, `Day ${day} three-page exam reference submission must pass`);
+      continue;
+    }
 
     function buildRunnable(starter: string, hint: string): string {
       const lastBrace = starter.lastIndexOf('}');
@@ -232,16 +265,6 @@ test('Block 2 (Days 6–10) React Modernization: Course Configs, Titles & Exam/A
         assert.equal(res.allPassed, true, `Day ${day} TSX Exam failed: ${res.error}`);
       } else {
         vm.runInNewContext(`${runExamBody}\n${config.eTest}`, { console });
-      }
-    }
-
-    if (config.aStarter && config.aHint && config.aTest) {
-      const runAssignBody = buildRunnable(config.aStarter, config.aHint);
-      if (config.aLanguage === 'tsx') {
-        const res = await executeTypeScriptTask(runAssignBody, config.aTest, 3000, 'tsx');
-        assert.equal(res.allPassed, true, `Day ${day} TSX Assignment failed: ${res.error}`);
-      } else {
-        vm.runInNewContext(`${runAssignBody}\n${config.aTest}`, { console });
       }
     }
   }

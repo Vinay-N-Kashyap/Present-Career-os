@@ -1,131 +1,264 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 57,
+  "generatedAt": "2026-12-06T14:37:27.600Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Thundering Herds, Edge Cache Directives & Building evaluateTokenBucket()",
       "codeHash": "b650780166722dfced5774588b31db0af36ad2602178e56d8557bd322185b565",
       "spec": {
-        "template": "flow",
-        "title": "Edge Shield & Token Bucket Admission",
+        "template": "decision-flow",
+        "title": "Token Bucket Admission Control & Origin Shield Load Shedding",
         "nodes": [
-          { "id": "traffic", "label": "totalRps", "tappable": true },
-          { "id": "shield", "label": "originRps", "tappable": true },
-          { "id": "bucket", "label": "currentTokens", "tappable": true },
-          { "id": "decision", "label": "newBalance", "tappable": true }
+          {
+            "id": "req",
+            "label": "originRps",
+            "shape": "start",
+            "tone": "data"
+          },
+          {
+            "id": "tok",
+            "label": "allowed",
+            "shape": "decision",
+            "tone": "data"
+          },
+          {
+            "id": "admit",
+            "label": "b1",
+            "shape": "end",
+            "tone": "ok"
+          },
+          {
+            "id": "shed",
+            "label": "bDeny",
+            "shape": "end",
+            "tone": "error"
+          }
+        ],
+        "edges": [
+          {
+            "from": "req",
+            "to": "tok",
+            "label": "Check tokens"
+          },
+          {
+            "from": "tok",
+            "to": "admit",
+            "label": "currentTokens >= cost"
+          },
+          {
+            "from": "tok",
+            "to": "shed",
+            "label": "Insufficient tokens"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Regional edge shielding and stale error directives absorb read surges cleanly.",
+            "caption": "Edge shielding and stale error directives absorb read traffic surges.",
+            "activeNodeId": "req",
             "values": {
-              "traffic": { "text": "500000" },
-              "shield": { "text": "stale-if-error" },
-              "bucket": { "text": "cost" },
-              "decision": { "text": "ORIGIN_SAFE" }
+              "req": {
+                "var": "originRps",
+                "line": 10,
+                "hit": 1
+              }
             },
-            "tones": { "traffic": "data", "shield": "ok", "bucket": "idle", "decision": "idle" },
-            "arrows": [["traffic", "shield"]]
+            "tones": {
+              "req": "ok"
+            }
           },
           {
-            "at": "say4",
+            "at": "say5",
             "caption": "Token buckets admit burst traffic when enough tokens remain available.",
+            "activeNodeId": "admit",
+            "activeEdge": [
+              "tok",
+              "admit"
+            ],
             "values": {
-              "traffic": { "text": "500000" },
-              "shield": { "text": "ORIGIN_SAFE" },
-              "bucket": { "text": "currentTokens >= cost" },
-              "decision": { "out": 1 }
+              "admit": {
+                "var": "b1",
+                "line": 14,
+                "hit": 1
+              }
             },
-            "tones": { "traffic": "ok", "shield": "ok", "bucket": "ok", "decision": "data" },
-            "arrows": [["bucket", "decision"]]
+            "tones": {
+              "admit": "ok"
+            },
+            "branchLabel": "Admit Burst"
           },
           {
             "at": "say6",
-            "caption": "Inclusive equality allows exact token matches to drop balance cleanly to zero.",
+            "caption": "Inclusive equality allows exact token matches to spend down to zero.",
+            "activeNodeId": "tok",
+            "activeEdge": [
+              "tok",
+              "admit"
+            ],
             "values": {
-              "traffic": { "text": "500000" },
-              "shield": { "text": "ORIGIN_SAFE" },
-              "bucket": { "text": "currentTokens >= cost" },
-              "decision": { "out": 1 }
+              "tok": {
+                "var": "allowed",
+                "line": 2,
+                "hit": 1
+              },
+              "admit": {
+                "var": "bEdge",
+                "line": 15,
+                "hit": 1
+              }
             },
-            "tones": { "traffic": "ok", "shield": "ok", "bucket": "ok", "decision": "ok" },
-            "arrows": [["bucket", "decision"]]
+            "tones": {
+              "tok": "ok",
+              "admit": "ok"
+            },
+            "branchLabel": "Exact Boundary 0"
           },
           {
-            "at": "say10",
+            "at": "say13",
             "caption": "High edge cache hit rates keep origin databases safely within capacity.",
+            "activeNodeId": "shed",
+            "activeEdge": [
+              "tok",
+              "shed"
+            ],
             "values": {
-              "traffic": { "text": "500000" },
-              "shield": { "out": 2 },
-              "bucket": { "text": "evaluateTokenBucket" },
-              "decision": { "out": 1 }
+              "req": {
+                "var": "originRps",
+                "line": 10,
+                "hit": 2
+              },
+              "shed": {
+                "var": "bDeny",
+                "line": 16,
+                "hit": 1
+              }
             },
-            "tones": { "traffic": "ok", "shield": "ok", "bucket": "ok", "decision": "ok" },
-            "arrows": [["shield", "bucket"]]
+            "tones": {
+              "req": "ok",
+              "shed": "error"
+            },
+            "branchLabel": "Shield Origin"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Edge Shield & Token Bucket Admission",
+        "template": "decision-flow",
+        "title": "Token Bucket Admission Control & Origin Shield Load Shedding",
         "nodes": [
-          { "id": "traffic", "label": "totalRps", "tappable": true },
-          { "id": "shield", "label": "originRps", "tappable": true },
-          { "id": "bucket", "label": "currentTokens", "tappable": true },
-          { "id": "decision", "label": "newBalance", "tappable": true }
+          {
+            "id": "req",
+            "label": "originRps",
+            "shape": "start",
+            "tone": "data"
+          },
+          {
+            "id": "tok",
+            "label": "allowed",
+            "shape": "decision",
+            "tone": "data"
+          },
+          {
+            "id": "admit",
+            "label": "b1",
+            "shape": "end",
+            "tone": "ok"
+          },
+          {
+            "id": "shed",
+            "label": "bDeny",
+            "shape": "end",
+            "tone": "error"
+          }
+        ],
+        "edges": [
+          {
+            "from": "req",
+            "to": "tok",
+            "label": "Check tokens"
+          },
+          {
+            "from": "tok",
+            "to": "admit",
+            "label": "currentTokens >= cost"
+          },
+          {
+            "from": "tok",
+            "to": "shed",
+            "label": "Insufficient tokens"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Regional edge shielding and stale error directives absorb read surges cleanly.",
+            "caption": "Edge shielding and stale error directives absorb read traffic surges.",
+            "activeNodeId": "req",
             "values": {
-              "traffic": "500000",
-              "shield": "stale-if-error",
-              "bucket": "cost",
-              "decision": "ORIGIN_SAFE"
+              "req": "5000"
             },
-            "tones": { "traffic": "data", "shield": "ok", "bucket": "idle", "decision": "idle" },
-            "arrows": [["traffic", "shield"]]
+            "tones": {
+              "req": "ok"
+            }
           },
           {
-            "at": "say4",
+            "at": "say5",
             "caption": "Token buckets admit burst traffic when enough tokens remain available.",
+            "activeNodeId": "admit",
+            "activeEdge": [
+              "tok",
+              "admit"
+            ],
             "values": {
-              "traffic": "500000",
-              "shield": "ORIGIN_SAFE",
-              "bucket": "currentTokens >= cost",
-              "decision": "Buckets -> b1=true:8 | edge=true:0 | deny=false:1"
+              "admit": "{\"allowed\":true,\"newBalance\":8}"
             },
-            "tones": { "traffic": "ok", "shield": "ok", "bucket": "ok", "decision": "data" },
-            "arrows": [["bucket", "decision"]]
+            "tones": {
+              "admit": "ok"
+            },
+            "branchLabel": "Admit Burst"
           },
           {
             "at": "say6",
-            "caption": "Inclusive equality allows exact token matches to drop balance cleanly to zero.",
+            "caption": "Inclusive equality allows exact token matches to spend down to zero.",
+            "activeNodeId": "tok",
+            "activeEdge": [
+              "tok",
+              "admit"
+            ],
             "values": {
-              "traffic": "500000",
-              "shield": "ORIGIN_SAFE",
-              "bucket": "currentTokens >= cost",
-              "decision": "Buckets -> b1=true:8 | edge=true:0 | deny=false:1"
+              "tok": "true",
+              "admit": "{\"allowed\":true,\"newBalance\":0}"
             },
-            "tones": { "traffic": "ok", "shield": "ok", "bucket": "ok", "decision": "ok" },
-            "arrows": [["bucket", "decision"]]
+            "tones": {
+              "tok": "ok",
+              "admit": "ok"
+            },
+            "branchLabel": "Exact Boundary 0"
           },
           {
-            "at": "say10",
+            "at": "say13",
             "caption": "High edge cache hit rates keep origin databases safely within capacity.",
+            "activeNodeId": "shed",
+            "activeEdge": [
+              "tok",
+              "shed"
+            ],
             "values": {
-              "traffic": "500000",
-              "shield": "Shield  -> 99%=5000(ORIGIN_SAFE) | 95%=25000(ORIGIN_OVERLOADED)",
-              "bucket": "evaluateTokenBucket",
-              "decision": "Buckets -> b1=true:8 | edge=true:0 | deny=false:1"
+              "req": "25000",
+              "shed": "{\"allowed\":false,\"newBalance\":1}"
             },
-            "tones": { "traffic": "ok", "shield": "ok", "bucket": "ok", "decision": "ok" },
-            "arrows": [["shield", "bucket"]]
+            "tones": {
+              "req": "ok",
+              "shed": "error"
+            },
+            "branchLabel": "Shield Origin"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -134,147 +267,158 @@
       "codeHash": "e0db435e065e2e8fbf3fa43667fca95b919d542e6487aa4b3411f9abb93feb90",
       "spec": {
         "template": "compare",
-        "title": "Zero-CLS Streaming vs Float Layout Shifts",
-        "leftLabel": "Zero-CLS Shell",
-        "rightLabel": "Shifting Layout",
+        "title": "Zero-CLS PPR Skeleton Reservations vs Floating-Point Shift Sum",
+        "leftLabel": "Clean / Audited Path",
+        "rightLabel": "Drift / Late Shift Trap",
         "steps": [
           {
             "at": "say4",
-            "caption": "Initial PPR navigation streams the shell and flight scripts in one response.",
+            "caption": "Initial PPR loads stream the static shell and flight data in one response.",
             "left": {
-              "code": "Static Shell + self.__next_f.push()",
-              "result": { "text": "Static Shell" },
-              "tone": "ok",
-              "checks": ["Single HTTP response"]
+              "code": "self.__next_f.push(...); // static shell",
+              "result": {
+                "text": "1 HTTP stream"
+              },
+              "tone": "ok"
             },
             "right": {
-              "code": "Unmatched Skeleton Height",
-              "result": { "text": "CLS" },
-              "tone": "error",
-              "checks": ["Jumping buttons"]
+              "code": "Blocking SSR TTFB wait...",
+              "result": {
+                "text": "Slow flush"
+              },
+              "tone": "data"
             }
           },
           {
             "at": "say5",
-            "caption": "Explicit box heights lock skeleton dimensions so cumulative shift stays zero.",
+            "caption": "Explicit heights lock skeleton dimensions so cumulative shift stays zero.",
             "left": {
               "code": "auditCumulativeLayoutShift([0, 0, 0])",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["passesSla=true"]
+              "result": {
+                "var": "aClean",
+                "line": 6,
+                "hit": 1
+              },
+              "tone": "ok"
             },
             "right": {
               "code": "auditCumulativeLayoutShift([0, 0, 0.005])",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["Late shift caught"]
+              "result": {
+                "var": "aLate",
+                "line": 8,
+                "hit": 1
+              },
+              "tone": "error"
             }
           },
           {
             "at": "say8",
-            "caption": "Rounding to four decimals fixes binary floating-point addition drift cleanly.",
+            "caption": "Rounding to four decimals fixes binary floating-point addition drift.",
             "left": {
-              "code": "Number(sum.toFixed(4))",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Exact numeric type"]
+              "code": "Number((0.1 + 0.2).toFixed(4))",
+              "result": {
+                "var": "total",
+                "line": 2,
+                "hit": 2
+              },
+              "tone": "ok"
             },
             "right": {
-              "code": "0.1 + 0.2 -> 0.3",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["Drift eliminated"]
+              "code": "auditCumulativeLayoutShift([0.1, 0.2])",
+              "result": {
+                "var": "aFloat",
+                "line": 7,
+                "hit": 1
+              },
+              "tone": "error"
             }
           },
           {
             "at": "say11",
-            "caption": "The auditor checks clean arrays, float sums, and late shifts without mutation.",
+            "caption": "The auditor checks arrays, float sums, and late shifts without mutation.",
             "left": {
               "code": "auditCumulativeLayoutShift([])",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Empty passes"]
+              "result": {
+                "var": "aEmpty",
+                "line": 9,
+                "hit": 1
+              },
+              "tone": "ok"
             },
             "right": {
-              "code": "auditCumulativeLayoutShift([0.1, 0.2])",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["totalCls=0.3"]
+              "code": "stdout check",
+              "result": {
+                "out": 2
+              },
+              "tone": "data"
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Zero-CLS Streaming vs Float Layout Shifts",
-        "leftLabel": "Zero-CLS Shell",
-        "rightLabel": "Shifting Layout",
+        "title": "Zero-CLS PPR Skeleton Reservations vs Floating-Point Shift Sum",
+        "leftLabel": "Clean / Audited Path",
+        "rightLabel": "Drift / Late Shift Trap",
         "steps": [
           {
             "at": "say4",
-            "caption": "Initial PPR navigation streams the shell and flight scripts in one response.",
+            "caption": "Initial PPR loads stream the static shell and flight data in one response.",
             "left": {
-              "code": "Static Shell + self.__next_f.push()",
-              "result": "Static Shell",
-              "tone": "ok",
-              "checks": ["Single HTTP response"]
+              "code": "self.__next_f.push(...); // static shell",
+              "result": "1 HTTP stream",
+              "tone": "ok"
             },
             "right": {
-              "code": "Unmatched Skeleton Height",
-              "result": "CLS",
-              "tone": "error",
-              "checks": ["Jumping buttons"]
+              "code": "Blocking SSR TTFB wait...",
+              "result": "Slow flush",
+              "tone": "data"
             }
           },
           {
             "at": "say5",
-            "caption": "Explicit box heights lock skeleton dimensions so cumulative shift stays zero.",
+            "caption": "Explicit heights lock skeleton dimensions so cumulative shift stays zero.",
             "left": {
               "code": "auditCumulativeLayoutShift([0, 0, 0])",
-              "result": "Clean -> total=0 | pass=true | emptyPass=true",
-              "tone": "ok",
-              "checks": ["passesSla=true"]
+              "result": "{\"totalCls\":0,\"passesSla\":true}",
+              "tone": "ok"
             },
             "right": {
               "code": "auditCumulativeLayoutShift([0, 0, 0.005])",
-              "result": "Shifts -> float=0.3(false) | late=0.005(false)",
-              "tone": "error",
-              "checks": ["Late shift caught"]
+              "result": "{\"totalCls\":0.005,\"passesSla\":false}",
+              "tone": "error"
             }
           },
           {
             "at": "say8",
-            "caption": "Rounding to four decimals fixes binary floating-point addition drift cleanly.",
+            "caption": "Rounding to four decimals fixes binary floating-point addition drift.",
             "left": {
-              "code": "Number(sum.toFixed(4))",
-              "result": "Clean -> total=0 | pass=true | emptyPass=true",
-              "tone": "ok",
-              "checks": ["Exact numeric type"]
+              "code": "Number((0.1 + 0.2).toFixed(4))",
+              "result": "0.3",
+              "tone": "ok"
             },
             "right": {
-              "code": "0.1 + 0.2 -> 0.3",
-              "result": "Shifts -> float=0.3(false) | late=0.005(false)",
-              "tone": "error",
-              "checks": ["Drift eliminated"]
+              "code": "auditCumulativeLayoutShift([0.1, 0.2])",
+              "result": "{\"totalCls\":0.3,\"passesSla\":false}",
+              "tone": "error"
             }
           },
           {
             "at": "say11",
-            "caption": "The auditor checks clean arrays, float sums, and late shifts without mutation.",
+            "caption": "The auditor checks arrays, float sums, and late shifts without mutation.",
             "left": {
               "code": "auditCumulativeLayoutShift([])",
-              "result": "Clean -> total=0 | pass=true | emptyPass=true",
-              "tone": "ok",
-              "checks": ["Empty passes"]
+              "result": "{\"totalCls\":0,\"passesSla\":true}",
+              "tone": "ok"
             },
             "right": {
-              "code": "auditCumulativeLayoutShift([0.1, 0.2])",
+              "code": "stdout check",
               "result": "Shifts -> float=0.3(false) | late=0.005(false)",
-              "tone": "error",
-              "checks": ["totalCls=0.3"]
+              "tone": "data"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -282,124 +426,241 @@
       "partTitle": "O(1) Inverted-Index Tag Meshes & Honest Speed-of-Light CDN Propagation",
       "codeHash": "5520491650746ed4626cf2e59e3efcf5cf6973fc29ee5e3c74ea66990d02f6f3",
       "spec": {
-        "template": "flow",
-        "title": "Inverted Tag Index Surgical Purge",
+        "template": "architecture-map",
+        "title": "O(1) Inverted Tag Index Purge & Global Propagation Physics",
+        "groups": [
+          {
+            "id": "cdnGrp",
+            "label": "Edge Tag Purge Mesh",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "entries", "label": "entries", "tappable": true },
-          { "id": "index", "label": "tagIndex", "tappable": true },
-          { "id": "purge", "label": "purgeTag", "tappable": true },
-          { "id": "warm", "label": "audioLeft", "tappable": true }
+          {
+            "id": "pops",
+            "label": "EdgePoPs",
+            "groupId": "cdnGrp",
+            "subtitle": "Cached PDP HTML shells",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "index",
+            "label": "InvertedTagIndex",
+            "groupId": "cdnGrp",
+            "subtitle": "Tag Set to URL keys",
+            "tone": "ok",
+            "tappable": false
+          },
+          {
+            "id": "origin",
+            "label": "OriginStockDB",
+            "groupId": "cdnGrp",
+            "subtitle": "Authoritative checkout inventory",
+            "tone": "ok",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "index",
+            "to": "pops",
+            "label": "Purge matched keys"
+          },
+          {
+            "from": "pops",
+            "to": "origin",
+            "label": "Checkout stock truth"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Semantic tags target one sold-out product while leaving other SKUs warm.",
+            "activeNodeId": "pops",
             "values": {
-              "entries": { "text": "/p/991" },
-              "index": { "text": "sku:991" },
-              "purge": { "text": "purgeTag" },
-              "warm": { "text": "/p/992" }
+              "pops": {
+                "var": "rec",
+                "line": 16,
+                "hit": 1
+              }
             },
-            "tones": { "entries": "data", "index": "ok", "purge": "idle", "warm": "idle" },
-            "arrows": [["entries", "index"]]
+            "tones": {
+              "pops": "data"
+            }
           },
           {
             "at": "say4",
-            "caption": "An inverted index jumps straight to matching keys without scanning all entries.",
+            "caption": "An inverted index jumps straight to matching keys without full scans.",
+            "activeNodeId": "index",
+            "activeEdge": [
+              "index",
+              "pops"
+            ],
             "values": {
-              "entries": { "text": "/p/991" },
-              "index": { "text": "tagIndex.get(tag)" },
-              "purge": { "out": 1 },
-              "warm": { "text": "/p/992" }
+              "index": {
+                "var": "keys",
+                "line": 14,
+                "hit": 1
+              }
             },
-            "tones": { "entries": "ok", "index": "ok", "purge": "ok", "warm": "idle" },
-            "arrows": [["index", "purge"]]
+            "tones": {
+              "index": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Global purges propagate eventually across fiber while checkout checks stock.",
+            "caption": "Global purges propagate across fiber while checkout checks live stock.",
+            "activeNodeId": "origin",
+            "activeEdge": [
+              "pops",
+              "origin"
+            ],
             "values": {
-              "entries": { "text": "/p/991" },
-              "index": { "text": "sku:991" },
-              "purge": { "out": 1 },
-              "warm": { "text": "/p/993" }
+              "pops": {
+                "var": "purged",
+                "line": 35,
+                "hit": 1
+              },
+              "origin": {
+                "out": 1
+              }
             },
-            "tones": { "entries": "idle", "index": "ok", "purge": "ok", "warm": "data" },
-            "arrows": [["purge", "warm"]]
+            "tones": {
+              "pops": "data",
+              "origin": "ok"
+            }
           },
           {
             "at": "say8",
-            "caption": "Cleaning sibling buckets leaves remaining entries warm with zero stale keys.",
+            "caption": "Cleaning sibling buckets leaves remaining entries warm without stale keys.",
+            "activeNodeId": "index",
             "values": {
-              "entries": { "text": "/p/991" },
-              "index": { "text": "cat:audio" },
-              "purge": { "out": 1 },
-              "warm": { "out": 2 }
+              "index": {
+                "var": "audioLeft",
+                "line": 36,
+                "hit": 1
+              },
+              "pops": {
+                "var": "purged",
+                "line": 35,
+                "hit": 1
+              }
             },
-            "tones": { "entries": "idle", "index": "ok", "purge": "ok", "warm": "ok" },
-            "arrows": [["purge", "warm"]]
+            "tones": {
+              "index": "ok",
+              "pops": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Inverted Tag Index Surgical Purge",
+        "template": "architecture-map",
+        "title": "O(1) Inverted Tag Index Purge & Global Propagation Physics",
+        "groups": [
+          {
+            "id": "cdnGrp",
+            "label": "Edge Tag Purge Mesh",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "entries", "label": "entries", "tappable": true },
-          { "id": "index", "label": "tagIndex", "tappable": true },
-          { "id": "purge", "label": "purgeTag", "tappable": true },
-          { "id": "warm", "label": "audioLeft", "tappable": true }
+          {
+            "id": "pops",
+            "label": "EdgePoPs",
+            "groupId": "cdnGrp",
+            "subtitle": "Cached PDP HTML shells",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "index",
+            "label": "InvertedTagIndex",
+            "groupId": "cdnGrp",
+            "subtitle": "Tag Set to URL keys",
+            "tone": "ok",
+            "tappable": false
+          },
+          {
+            "id": "origin",
+            "label": "OriginStockDB",
+            "groupId": "cdnGrp",
+            "subtitle": "Authoritative checkout inventory",
+            "tone": "ok",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "index",
+            "to": "pops",
+            "label": "Purge matched keys"
+          },
+          {
+            "from": "pops",
+            "to": "origin",
+            "label": "Checkout stock truth"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Semantic tags target one sold-out product while leaving other SKUs warm.",
+            "activeNodeId": "pops",
             "values": {
-              "entries": "/p/991",
-              "index": "sku:991",
-              "purge": "purgeTag",
-              "warm": "/p/992"
+              "pops": "{\"payload\":\"Headphones Stock: 0\",\"tags\":[\"cat…"
             },
-            "tones": { "entries": "data", "index": "ok", "purge": "idle", "warm": "idle" },
-            "arrows": [["entries", "index"]]
+            "tones": {
+              "pops": "data"
+            }
           },
           {
             "at": "say4",
-            "caption": "An inverted index jumps straight to matching keys without scanning all entries.",
+            "caption": "An inverted index jumps straight to matching keys without full scans.",
+            "activeNodeId": "index",
+            "activeEdge": [
+              "index",
+              "pops"
+            ],
             "values": {
-              "entries": "/p/991",
-              "index": "tagIndex.get(tag)",
-              "purge": "Purged -> [\"/p/991\"] | warmCount=2",
-              "warm": "/p/992"
+              "index": "[\"/p/991\"]"
             },
-            "tones": { "entries": "ok", "index": "ok", "purge": "ok", "warm": "idle" },
-            "arrows": [["index", "purge"]]
+            "tones": {
+              "index": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Global purges propagate eventually across fiber while checkout checks stock.",
+            "caption": "Global purges propagate across fiber while checkout checks live stock.",
+            "activeNodeId": "origin",
+            "activeEdge": [
+              "pops",
+              "origin"
+            ],
             "values": {
-              "entries": "/p/991",
-              "index": "sku:991",
-              "purge": "Purged -> [\"/p/991\"] | warmCount=2",
-              "warm": "/p/993"
+              "pops": "[\"/p/991\"]",
+              "origin": "Purged -> [\"/p/991\"] | warmCount=2"
             },
-            "tones": { "entries": "idle", "index": "ok", "purge": "ok", "warm": "data" },
-            "arrows": [["purge", "warm"]]
+            "tones": {
+              "pops": "data",
+              "origin": "ok"
+            }
           },
           {
             "at": "say8",
-            "caption": "Cleaning sibling buckets leaves remaining entries warm with zero stale keys.",
+            "caption": "Cleaning sibling buckets leaves remaining entries warm without stale keys.",
+            "activeNodeId": "index",
             "values": {
-              "entries": "/p/991",
-              "index": "cat:audio",
-              "purge": "Purged -> [\"/p/991\"] | warmCount=2",
-              "warm": "IndexHygiene -> audioLeft=[\"/p/992\"] | has991=false"
+              "index": "[\"/p/992\"]",
+              "pops": "[\"/p/991\"]"
             },
-            "tones": { "entries": "idle", "index": "ok", "purge": "ok", "warm": "ok" },
-            "arrows": [["purge", "warm"]]
+            "tones": {
+              "index": "ok",
+              "pops": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -407,116 +668,335 @@
       "partTitle": "Penny-Exact Integer-Cents Pricing Previews & Server-Authoritative Checkout",
       "codeHash": "16220cb7f9fe23da3558d6955abce94b78abee608011294af33215a2a2026067",
       "spec": {
-        "template": "boxes",
-        "title": "Integer-Cents Preview & Billing Parity",
-        "boxes": [
-          { "id": "base", "label": "baseCents", "tappable": true },
-          { "id": "eff", "label": "effectiveCents", "tappable": true },
-          { "id": "sav", "label": "savingsCents", "tappable": true },
-          { "id": "exact", "label": "pennyExact", "tappable": true }
+        "template": "architecture-map",
+        "title": "Integer-Cents Preview Pipeline & Odd-Cent Floor Discipline",
+        "groups": [
+          {
+            "id": "main",
+            "label": "Penny-Precision Pricing",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "loyaltyDiscount",
+            "label": "loyaltyDiscount",
+            "groupId": "main",
+            "subtitle": "Integer tier discount",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "afterLoyalty",
+            "label": "afterLoyalty",
+            "groupId": "main",
+            "subtitle": "Post-loyalty subtotal",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "effectiveCents",
+            "label": "effectiveCents",
+            "groupId": "main",
+            "subtitle": "Final penny total",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "savingsCents",
+            "label": "savingsCents",
+            "groupId": "main",
+            "subtitle": "Total cents saved",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "loyaltyDiscount",
+            "to": "afterLoyalty"
+          },
+          {
+            "from": "afterLoyalty",
+            "to": "effectiveCents"
+          },
+          {
+            "from": "effectiveCents",
+            "to": "savingsCents"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Integer cents arithmetic avoids floating-point rounding drift across discounts.",
+            "caption": "Integer cents math prevents float drift across checkout discounts.",
+            "activeNodeId": "loyaltyDiscount",
+            "activeGroupId": "main",
             "values": {
-              "base": { "text": "20000" },
-              "eff": { "text": "15000" },
-              "sav": { "text": "5000" },
-              "exact": { "text": "pennyExact" }
+              "loyaltyDiscount": {
+                "var": "loyaltyDiscount",
+                "line": 2,
+                "hit": 1
+              },
+              "afterLoyalty": {
+                "var": "afterLoyalty",
+                "line": 3,
+                "hit": 1
+              },
+              "effectiveCents": {
+                "var": "effectiveCents",
+                "line": 4,
+                "hit": 1
+              },
+              "savingsCents": {
+                "var": "savingsCents",
+                "line": 5,
+                "hit": 1
+              }
             },
-            "tones": { "base": "data", "eff": "ok", "sav": "ok", "exact": "idle" }
+            "tones": {
+              "loyaltyDiscount": "data",
+              "afterLoyalty": "data",
+              "effectiveCents": "ok",
+              "savingsCents": "ok"
+            }
           },
           {
             "at": "say3",
-            "caption": "Server checkout recomputes authoritative totals from trusted catalog prices.",
+            "caption": "Server checkout recalculates totals cleanly from trusted catalog costs.",
+            "activeNodeId": "loyaltyDiscount",
+            "activeGroupId": "main",
             "values": {
-              "base": { "text": "20000" },
-              "eff": { "out": 1 },
-              "sav": { "text": "5000" },
-              "exact": { "text": "true" }
+              "loyaltyDiscount": {
+                "var": "vipOrder",
+                "line": 15,
+                "hit": 1
+              },
+              "afterLoyalty": {
+                "var": "afterLoyalty",
+                "line": 3,
+                "hit": 1
+              },
+              "effectiveCents": {
+                "var": "effectiveCents",
+                "line": 4,
+                "hit": 1
+              },
+              "savingsCents": {
+                "var": "savingsCents",
+                "line": 5,
+                "hit": 1
+              }
             },
-            "tones": { "base": "ok", "eff": "ok", "sav": "ok", "exact": "ok" }
+            "tones": {
+              "loyaltyDiscount": "ok",
+              "effectiveCents": "ok"
+            }
           },
           {
             "at": "say6",
             "caption": "Both loyalty and coupon discounts stay balanced to the exact penny.",
+            "activeNodeId": "effectiveCents",
+            "activeGroupId": "main",
             "values": {
-              "base": { "text": "20000" },
-              "eff": { "out": 1 },
-              "sav": { "out": 2 },
-              "exact": { "text": "true" }
+              "loyaltyDiscount": {
+                "var": "loyaltyDiscount",
+                "line": 2,
+                "hit": 1
+              },
+              "afterLoyalty": {
+                "var": "afterLoyalty",
+                "line": 3,
+                "hit": 1
+              },
+              "effectiveCents": {
+                "var": "effectiveCents",
+                "line": 4,
+                "hit": 1
+              },
+              "savingsCents": {
+                "var": "savingsCents",
+                "line": 5,
+                "hit": 1
+              }
             },
-            "tones": { "base": "ok", "eff": "ok", "sav": "ok", "exact": "ok" }
+            "tones": {
+              "effectiveCents": "ok",
+              "savingsCents": "ok"
+            },
+            "activeEdge": [
+              "afterLoyalty",
+              "effectiveCents"
+            ]
           },
           {
             "at": "say8",
             "caption": "Odd-cent discounts sum cleanly back to the base price with zero error.",
+            "activeNodeId": "loyaltyDiscount",
+            "activeGroupId": "main",
             "values": {
-              "base": { "text": "1005" },
-              "eff": { "out": 1 },
-              "sav": { "out": 2 },
-              "exact": { "text": "pennyExact" }
+              "loyaltyDiscount": {
+                "var": "loyaltyDiscount",
+                "line": 2,
+                "hit": 2
+              },
+              "afterLoyalty": {
+                "var": "afterLoyalty",
+                "line": 3,
+                "hit": 2
+              },
+              "effectiveCents": {
+                "var": "effectiveCents",
+                "line": 4,
+                "hit": 2
+              },
+              "savingsCents": {
+                "var": "oddOrder",
+                "line": 16,
+                "hit": 1
+              }
             },
-            "tones": { "base": "ok", "eff": "ok", "sav": "ok", "exact": "ok" }
+            "tones": {
+              "loyaltyDiscount": "ok",
+              "afterLoyalty": "ok",
+              "effectiveCents": "ok",
+              "savingsCents": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Integer-Cents Preview & Billing Parity",
-        "boxes": [
-          { "id": "base", "label": "baseCents", "tappable": true },
-          { "id": "eff", "label": "effectiveCents", "tappable": true },
-          { "id": "sav", "label": "savingsCents", "tappable": true },
-          { "id": "exact", "label": "pennyExact", "tappable": true }
+        "template": "architecture-map",
+        "title": "Integer-Cents Preview Pipeline & Odd-Cent Floor Discipline",
+        "groups": [
+          {
+            "id": "main",
+            "label": "Penny-Precision Pricing",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "loyaltyDiscount",
+            "label": "loyaltyDiscount",
+            "groupId": "main",
+            "subtitle": "Integer tier discount",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "afterLoyalty",
+            "label": "afterLoyalty",
+            "groupId": "main",
+            "subtitle": "Post-loyalty subtotal",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "effectiveCents",
+            "label": "effectiveCents",
+            "groupId": "main",
+            "subtitle": "Final penny total",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "savingsCents",
+            "label": "savingsCents",
+            "groupId": "main",
+            "subtitle": "Total cents saved",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "loyaltyDiscount",
+            "to": "afterLoyalty"
+          },
+          {
+            "from": "afterLoyalty",
+            "to": "effectiveCents"
+          },
+          {
+            "from": "effectiveCents",
+            "to": "savingsCents"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Integer cents arithmetic avoids floating-point rounding drift across discounts.",
+            "caption": "Integer cents math prevents float drift across checkout discounts.",
+            "activeNodeId": "loyaltyDiscount",
+            "activeGroupId": "main",
             "values": {
-              "base": "20000",
-              "eff": "15000",
-              "sav": "5000",
-              "exact": "pennyExact"
+              "loyaltyDiscount": "3000",
+              "afterLoyalty": "17000",
+              "effectiveCents": "15000",
+              "savingsCents": "5000"
             },
-            "tones": { "base": "data", "eff": "ok", "sav": "ok", "exact": "idle" }
+            "tones": {
+              "loyaltyDiscount": "data",
+              "afterLoyalty": "data",
+              "effectiveCents": "ok",
+              "savingsCents": "ok"
+            }
           },
           {
             "at": "say3",
-            "caption": "Server checkout recomputes authoritative totals from trusted catalog prices.",
+            "caption": "Server checkout recalculates totals cleanly from trusted catalog costs.",
+            "activeNodeId": "loyaltyDiscount",
+            "activeGroupId": "main",
             "values": {
-              "base": "20000",
-              "eff": "VIP -> USD 150.00 | savingsCents=5000 | pennyExact=true",
-              "sav": "5000",
-              "exact": "true"
+              "loyaltyDiscount": "{\"baseCents\":20000,\"effectiveCents\":15000,\"sa…",
+              "afterLoyalty": "17000",
+              "effectiveCents": "15000",
+              "savingsCents": "5000"
             },
-            "tones": { "base": "ok", "eff": "ok", "sav": "ok", "exact": "ok" }
+            "tones": {
+              "loyaltyDiscount": "ok",
+              "effectiveCents": "ok"
+            }
           },
           {
             "at": "say6",
             "caption": "Both loyalty and coupon discounts stay balanced to the exact penny.",
+            "activeNodeId": "effectiveCents",
+            "activeGroupId": "main",
             "values": {
-              "base": "20000",
-              "eff": "VIP -> USD 150.00 | savingsCents=5000 | pennyExact=true",
-              "sav": "Odd -> USD 9.04 | eff=904 | sav=101 | pennyExact=true",
-              "exact": "true"
+              "loyaltyDiscount": "3000",
+              "afterLoyalty": "17000",
+              "effectiveCents": "15000",
+              "savingsCents": "5000"
             },
-            "tones": { "base": "ok", "eff": "ok", "sav": "ok", "exact": "ok" }
+            "tones": {
+              "effectiveCents": "ok",
+              "savingsCents": "ok"
+            },
+            "activeEdge": [
+              "afterLoyalty",
+              "effectiveCents"
+            ]
           },
           {
             "at": "say8",
             "caption": "Odd-cent discounts sum cleanly back to the base price with zero error.",
+            "activeNodeId": "loyaltyDiscount",
+            "activeGroupId": "main",
             "values": {
-              "base": "1005",
-              "eff": "VIP -> USD 150.00 | savingsCents=5000 | pennyExact=true",
-              "sav": "Odd -> USD 9.04 | eff=904 | sav=101 | pennyExact=true",
-              "exact": "pennyExact"
+              "loyaltyDiscount": "101",
+              "afterLoyalty": "904",
+              "effectiveCents": "904",
+              "savingsCents": "{\"baseCents\":1005,\"effectiveCents\":904,\"savin…"
             },
-            "tones": { "base": "ok", "eff": "ok", "sav": "ok", "exact": "ok" }
+            "tones": {
+              "loyaltyDiscount": "ok",
+              "afterLoyalty": "ok",
+              "effectiveCents": "ok",
+              "savingsCents": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -527,38 +1007,131 @@
         "template": "states",
         "title": "Flash-Sale Launch Readiness Gate",
         "states": [
-          { "id": "ready", "label": "Grade A+ Ready" },
-          { "id": "shed", "label": "Load Shedding" },
-          { "id": "blocked", "label": "Blocked Risk" }
+          {
+            "id": "ready",
+            "label": "Grade A+ Ready",
+            "summary": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready."
+          },
+          {
+            "id": "shed",
+            "label": "Load Shedding",
+            "summary": "Token balance below cost sheds excess burst traffic at the edge shield."
+          },
+          {
+            "id": "blocked",
+            "label": "Blocked Risk",
+            "summary": "Layout shift above zero or under-warmed capacity blocks retail launch."
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Auto-scaling lag caused launch outage pages until engineers added servers.",
             "currentState": "blocked",
-            "transition": { "from": "ready", "to": "blocked", "label": { "text": "BLOCKED_LAUNCH_RISK" } },
-            "tone": "error"
+            "transition": {
+              "from": "ready",
+              "to": "blocked",
+              "label": {
+                "text": "BLOCKED_LAUNCH_RISK"
+              }
+            },
+            "tone": "error",
+            "summary": "Layout shift above zero or under-warmed capacity blocks retail launch.",
+            "summaries": {
+              "ready": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready.",
+              "shed": "Token balance below cost sheds excess burst traffic at the edge shield.",
+              "blocked": "Layout shift above zero or under-warmed capacity blocks retail launch."
+            },
+            "stateValues": {
+              "bucket": {
+                "var": "bucket",
+                "line": 12,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say6",
-            "caption": "Pre-warmed capacity and token buckets shed excess flash-sale traffic safely.",
+            "caption": "Pre-warmed capacity and token buckets shed excess flash-sale traffic.",
             "currentState": "shed",
-            "transition": { "from": "blocked", "to": "shed", "label": { "text": "evaluateTokenBucket" } },
-            "tone": "data"
+            "transition": {
+              "from": "blocked",
+              "to": "shed",
+              "label": {
+                "text": "evaluateTokenBucket"
+              }
+            },
+            "tone": "data",
+            "summary": "Token balance below cost sheds excess burst traffic at the edge shield.",
+            "summaries": {
+              "ready": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready.",
+              "shed": "Token balance below cost sheds excess burst traffic at the edge shield.",
+              "blocked": "Layout shift above zero or under-warmed capacity blocks retail launch."
+            },
+            "stateValues": {
+              "capacityReady": {
+                "var": "capacityReady",
+                "line": 14,
+                "hit": 1
+              },
+              "pass": {
+                "var": "pass",
+                "line": 15,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say10",
             "caption": "The launch gate combines token buckets, layout checks, and warm capacity.",
             "currentState": "ready",
-            "transition": { "from": "shed", "to": "ready", "label": { "out": 1 } },
-            "tone": "ok"
+            "transition": {
+              "from": "shed",
+              "to": "ready",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "ok",
+            "summary": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready.",
+            "summaries": {
+              "ready": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready.",
+              "shed": "Token balance below cost sheds excess burst traffic at the edge shield.",
+              "blocked": "Layout shift above zero or under-warmed capacity blocks retail launch."
+            },
+            "stateValues": {
+              "ready": {
+                "var": "ready",
+                "line": 24,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say12",
             "caption": "Under-provisioned builds with layout shifts fail certification immediately.",
             "currentState": "blocked",
-            "transition": { "from": "ready", "to": "blocked", "label": { "out": 2 } },
-            "tone": "error"
+            "transition": {
+              "from": "ready",
+              "to": "blocked",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "error",
+            "summary": "Layout shift above zero or under-warmed capacity blocks retail launch.",
+            "summaries": {
+              "ready": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready.",
+              "shed": "Token balance below cost sheds excess burst traffic at the edge shield.",
+              "blocked": "Layout shift above zero or under-warmed capacity blocks retail launch."
+            },
+            "stateValues": {
+              "risky": {
+                "var": "risky",
+                "line": 25,
+                "hit": 1
+              }
+            }
           }
         ]
       },
@@ -566,40 +1139,126 @@
         "template": "states",
         "title": "Flash-Sale Launch Readiness Gate",
         "states": [
-          { "id": "ready", "label": "Grade A+ Ready" },
-          { "id": "shed", "label": "Load Shedding" },
-          { "id": "blocked", "label": "Blocked Risk" }
+          {
+            "id": "ready",
+            "label": "Grade A+ Ready",
+            "summary": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready."
+          },
+          {
+            "id": "shed",
+            "label": "Load Shedding",
+            "summary": "Token balance below cost sheds excess burst traffic at the edge shield."
+          },
+          {
+            "id": "blocked",
+            "label": "Blocked Risk",
+            "summary": "Layout shift above zero or under-warmed capacity blocks retail launch."
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Auto-scaling lag caused launch outage pages until engineers added servers.",
             "currentState": "blocked",
-            "transition": { "from": "ready", "to": "blocked", "label": "BLOCKED_LAUNCH_RISK" },
-            "tone": "error"
+            "transition": {
+              "from": "ready",
+              "to": "blocked",
+              "label": "BLOCKED_LAUNCH_RISK"
+            },
+            "tone": "error",
+            "summary": "Layout shift above zero or under-warmed capacity blocks retail launch.",
+            "summaries": {
+              "ready": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready.",
+              "shed": "Token balance below cost sheds excess burst traffic at the edge shield.",
+              "blocked": "Layout shift above zero or under-warmed capacity blocks retail launch."
+            },
+            "stateValues": {
+              "bucket": {
+                "var": "bucket",
+                "line": 12,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say6",
-            "caption": "Pre-warmed capacity and token buckets shed excess flash-sale traffic safely.",
+            "caption": "Pre-warmed capacity and token buckets shed excess flash-sale traffic.",
             "currentState": "shed",
-            "transition": { "from": "blocked", "to": "shed", "label": "evaluateTokenBucket" },
-            "tone": "data"
+            "transition": {
+              "from": "blocked",
+              "to": "shed",
+              "label": "evaluateTokenBucket"
+            },
+            "tone": "data",
+            "summary": "Token balance below cost sheds excess burst traffic at the edge shield.",
+            "summaries": {
+              "ready": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready.",
+              "shed": "Token balance below cost sheds excess burst traffic at the edge shield.",
+              "blocked": "Layout shift above zero or under-warmed capacity blocks retail launch."
+            },
+            "stateValues": {
+              "capacityReady": {
+                "var": "capacityReady",
+                "line": 14,
+                "hit": 1
+              },
+              "pass": {
+                "var": "pass",
+                "line": 15,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say10",
             "caption": "The launch gate combines token buckets, layout checks, and warm capacity.",
             "currentState": "ready",
-            "transition": { "from": "shed", "to": "ready", "label": "ReadyLaunch      -> GRADE A+ RETAIL READY | balance=8 | cls=0" },
-            "tone": "ok"
+            "transition": {
+              "from": "shed",
+              "to": "ready",
+              "label": "ReadyLaunch      -> GRADE A+ RETAIL READY | balance=8 | cls=0"
+            },
+            "tone": "ok",
+            "summary": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready.",
+            "summaries": {
+              "ready": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready.",
+              "shed": "Token balance below cost sheds excess burst traffic at the edge shield.",
+              "blocked": "Layout shift above zero or under-warmed capacity blocks retail launch."
+            },
+            "stateValues": {
+              "ready": {
+                "var": "ready",
+                "line": 24,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say12",
             "caption": "Under-provisioned builds with layout shifts fail certification immediately.",
             "currentState": "blocked",
-            "transition": { "from": "ready", "to": "blocked", "label": "UnderProvisioned -> BLOCKED_LAUNCH_RISK | balance=1 | cls=0.03" },
-            "tone": "error"
+            "transition": {
+              "from": "ready",
+              "to": "blocked",
+              "label": "UnderProvisioned -> BLOCKED_LAUNCH_RISK | balance=1 | cls=0.03"
+            },
+            "tone": "error",
+            "summary": "Layout shift above zero or under-warmed capacity blocks retail launch.",
+            "summaries": {
+              "ready": "Allowed tokens, zero CLS, and full prewarmed capacity certify retail ready.",
+              "shed": "Token balance below cost sheds excess burst traffic at the edge shield.",
+              "blocked": "Layout shift above zero or under-warmed capacity blocks retail launch."
+            },
+            "stateValues": {
+              "risky": {
+                "var": "risky",
+                "line": 25,
+                "hit": 1
+              }
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

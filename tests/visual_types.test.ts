@@ -15,6 +15,9 @@ import {
   componentTreeSpecSchema,
   workflowSpecSchema,
   wireframeSpecSchema,
+  decisionFlowSpecSchema,
+  architectureMapSpecSchema,
+  analogySceneSpecSchema,
 } from '../src/lib/visuals/schema';
 import {
   TEMPLATE_REGISTRY,
@@ -316,7 +319,14 @@ test('wireframe spec passes schema validation', () => {
 });
 
 test('registry maps new web templates', () => {
-  const webTemplates = ['component-tree', 'workflow', 'wireframe'] as const;
+  const webTemplates = [
+    'component-tree',
+    'workflow',
+    'wireframe',
+    'decision-flow',
+    'architecture-map',
+    'analogy-scene',
+  ] as const;
   for (const name of webTemplates) {
     assert.ok(isRegisteredTemplate(name), `${name} should be registered`);
     const entry = getTemplateRegistryEntry(name);
@@ -324,5 +334,65 @@ test('registry maps new web templates', () => {
     assert.strictEqual(entry.name, name);
     assert.ok(entry.specSchema, `Schema for ${name} should exist`);
   }
+  assert.strictEqual(Object.keys(TEMPLATE_REGISTRY).length, 5);
+});
+
+test('decision-flow, architecture-map, and analogy-scene specs pass schema validation', () => {
+  const dfSpec = {
+    template: 'decision-flow',
+    title: 'Branch Guard',
+    nodes: [
+      { id: 'd1', label: 'isValid', shape: 'decision' },
+      { id: 'y', label: 'Save', shape: 'end' },
+      { id: 'n', label: 'Retry', shape: 'connector' },
+    ],
+    edges: [
+      { from: 'd1', to: 'y', label: 'Yes' },
+      { from: 'd1', to: 'n', label: 'No' },
+      { from: 'n', to: 'd1', label: 'Loop', isLoop: true },
+    ],
+    steps: [
+      { at: 'say1', caption: 'Check condition.', activeNodeId: 'd1', values: { d1: { var: 'ok', line: 1 } } },
+      { at: 'say2', caption: 'Follow Yes branch.', activeEdge: ['d1', 'y'], branchLabel: { out: 1 } },
+    ],
+  };
+  assert.strictEqual(visualSpecSchema.safeParse(dfSpec).success, true);
+  assert.strictEqual(decisionFlowSpecSchema.safeParse(dfSpec).success, true);
+
+  const archSpec = {
+    template: 'architecture-map',
+    title: 'Edge to DB',
+    groups: [
+      { id: 'edge', label: 'Edge' },
+      { id: 'db', label: 'Database' },
+    ],
+    nodes: [
+      { id: 'gw', label: 'Gateway', groupId: 'edge', subtitle: 'Auth' },
+      { id: 'pg', label: 'Postgres', groupId: 'db', subtitle: 'Primary' },
+    ],
+    edges: [{ from: 'gw', to: 'pg', label: 'SQL', dashed: true }],
+    steps: [
+      { at: 'say1', caption: 'Request hits edge.', activeGroupId: 'edge', activeNodeId: 'gw' },
+      { at: 'say2', caption: 'Query executes.', activeEdge: ['gw', 'pg'], packetLabel: { text: 'SELECT' } },
+    ],
+  };
+  assert.strictEqual(visualSpecSchema.safeParse(archSpec).success, true);
+  assert.strictEqual(architectureMapSpecSchema.safeParse(archSpec).success, true);
+
+  const analogySpec = {
+    template: 'analogy-scene',
+    title: 'Hook Lockers',
+    sceneType: 'locker-room',
+    slots: [
+      { id: 's0', label: 'count', role: 'Hook[0]' },
+      { id: 's1', label: 'filter', role: 'Hook[1]' },
+    ],
+    steps: [
+      { at: 'say1', caption: 'Read first hook slot.', activeId: 's0', callout: { text: 'Slot 0' } },
+      { at: 'say2', caption: 'Update second slot.', activeId: 's1', statusBadge: { out: 1 } },
+    ],
+  };
+  assert.strictEqual(visualSpecSchema.safeParse(analogySpec).success, true);
+  assert.strictEqual(analogySceneSpecSchema.safeParse(analogySpec).success, true);
 });
 

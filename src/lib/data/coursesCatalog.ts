@@ -24,7 +24,7 @@ export const COURSES_CATALOG: CourseCatalogItem[] = [
     title: 'Full-Stack React Web Development',
     desc: 'Deep dive into JSX, functional components, hooks, custom state managers, and Server-Side Rendering.',
     difficulty: 'Intermediate',
-    durationWeeks: 6,
+    durationWeeks: 12,
     icon: '⚛️',
   },
   {

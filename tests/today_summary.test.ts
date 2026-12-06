@@ -15,27 +15,27 @@ function summaryAfter(doneCount: number) {
   return getTodaySummary(progress, COURSES_REGISTRY, done, curriculum);
 }
 
-test('a new student starts with Day 1\'s lesson, and the first test comes after 15 tasks', () => {
+test('a new student starts with Day 1\'s lesson, and the first test comes after 10 tasks', () => {
   const s = summaryAfter(0);
   assert.equal(s.next?.kind, 'Lesson');
   assert.equal(s.day, 1);
-  assert.ok(s.totalDays === 30 || s.totalDays === 60);
-  assert.ok(s.tasksTotal === 96 || s.tasksTotal === 192);
+  assert.equal(s.totalDays, 60);
+  assert.equal(s.tasksTotal, 132);
   assert.equal(s.nextTest?.title, 'Test: Days 1–5');
-  assert.equal(s.nextTest?.tasksBefore, 15);
+  assert.equal(s.nextTest?.tasksBefore, 10);
   assert.equal(s.project, 'locked');
-  assert.ok(s.tasksLeftBeforeProject === 96 || s.tasksLeftBeforeProject === 192);
+  assert.equal(s.tasksLeftBeforeProject, 132);
 });
 
-test('after the lesson, the next task is practice on the same day', () => {
+test('after the lesson, the next task is the Day 1 exam on the same day', () => {
   const s = summaryAfter(1);
   assert.equal(s.next?.kind, 'Practice');
   assert.equal(s.day, 1);
-  assert.ok(s.next?.title.startsWith('Day 1 Practice 1'));
+  assert.ok(s.next?.title.startsWith('Day 1 Exam'));
 });
 
 test('after Day 5 the test is next and ready now', () => {
-  const s = summaryAfter(15);
+  const s = summaryAfter(10);
   assert.equal(s.next?.kind, 'Test');
   assert.equal(s.day, 5);
   assert.equal(s.nextTest?.tasksBefore, 0);

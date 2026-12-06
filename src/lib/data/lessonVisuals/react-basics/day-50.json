@@ -1,129 +1,259 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 50,
+  "generatedAt": "2026-12-06T14:11:24.338Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Milestone 9 Trading Desk Topology & Building isTradingDeskTopologyValid()",
       "codeHash": "50b80883053e69d8ed25f12d7c6b48095a7708926e17b4e2842435d7b726360f",
       "spec": {
-        "template": "boxes",
-        "title": "Trading Desk Topology Validator",
-        "boxes": [
-          { "id": "remotes", "label": "remotesCount", "tappable": true },
-          { "id": "symbols", "label": "instrumentsCount", "tappable": true },
-          { "id": "single", "label": "hasSharedSingleton", "tappable": true },
-          { "id": "valid", "label": "isTradingDeskTopologyValid", "tappable": true }
+        "template": "architecture-map",
+        "title": "Milestone 9 Trading Desk Federation & Singleton Topology Gate",
+        "groups": [
+          {
+            "id": "rem",
+            "label": "Federated Remotes",
+            "tone": "data"
+          },
+          {
+            "id": "core",
+            "label": "Trading Desk Core",
+            "tone": "ok"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "depth",
+            "label": "MarketDepthRemote",
+            "groupId": "rem",
+            "subtitle": "useSyncExternalStore",
+            "tone": "ok"
+          },
+          {
+            "id": "order",
+            "label": "OrderExecutionRemote",
+            "groupId": "rem",
+            "subtitle": "Statechart Actor",
+            "tone": "ok"
+          },
+          {
+            "id": "risk",
+            "label": "RiskAnalyticsRemote",
+            "groupId": "rem",
+            "subtitle": "HostConfig CLI",
+            "tone": "ok"
+          },
+          {
+            "id": "desk",
+            "label": "hasSharedSingleton",
+            "groupId": "core",
+            "subtitle": "Strict lock",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "depth",
+            "to": "desk",
+            "label": "Symbols"
+          },
+          {
+            "from": "order",
+            "to": "desk",
+            "label": "Guard"
+          },
+          {
+            "from": "risk",
+            "to": "desk",
+            "label": "Diff"
+          }
         ],
         "steps": [
           {
-            "at": "say4",
-            "caption": "Federated trading desk requires isolated remotes across core modules.",
-            "values": {
-              "remotes": { "text": "remotesCount >= 3" },
-              "symbols": { "text": "instrumentsCount >= 5" },
-              "single": { "text": "hasSharedSingleton === true" },
-              "valid": { "out": 1 }
-            },
-            "tones": { "remotes": "data", "symbols": "data", "single": "data", "valid": "ok" }
-          },
-          {
             "at": "say5",
-            "caption": "Tracked instruments scale cleanly above minimum concurrent symbol floor.",
+            "caption": "Federated trading desk requires isolated remotes across core modules.",
+            "activeNodeId": "depth",
+            "activeGroupId": "rem",
             "values": {
-              "remotes": { "text": "Scaled Desk" },
-              "symbols": { "text": "AAPL" },
-              "single": { "text": "true" },
-              "valid": { "out": 2 }
+              "depth": {
+                "out": 1
+              }
             },
-            "tones": { "remotes": "ok", "symbols": "ok", "single": "ok", "valid": "ok" }
+            "tones": {
+              "depth": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Missing shared React singleton immediately fails trading desk validation.",
+            "caption": "Tracked instruments scale cleanly above minimum concurrent symbol floor.",
+            "activeNodeId": "order",
+            "activeGroupId": "rem",
             "values": {
-              "remotes": { "text": "No Singleton" },
-              "symbols": { "text": "instrumentsCount" },
-              "single": { "text": "false" },
-              "valid": { "out": 5 }
+              "order": {
+                "out": 2
+              }
             },
-            "tones": { "remotes": "idle", "symbols": "idle", "single": "error", "valid": "error" }
+            "tones": {
+              "order": "ok"
+            }
           },
           {
-            "at": "say16",
-            "caption": "Strict boolean check rejects non-boolean truthy inputs without leakage.",
+            "at": "say7",
+            "caption": "Missing shared React singleton immediately fails trading desk validation.",
+            "activeNodeId": "desk",
+            "activeGroupId": "core",
             "values": {
-              "remotes": { "text": "NonBool 1 Trap" },
-              "symbols": { "text": "instrumentsCount" },
-              "single": { "text": "hasSharedSingleton === true" },
-              "valid": { "out": 6 }
+              "desk": {
+                "out": 5
+              }
             },
-            "tones": { "remotes": "idle", "symbols": "idle", "single": "error", "valid": "error" }
+            "tones": {
+              "desk": "error"
+            }
+          },
+          {
+            "at": "say17",
+            "caption": "Strict boolean check rejects non-boolean truthy inputs without leakage.",
+            "activeNodeId": "desk",
+            "values": {
+              "desk": {
+                "out": 6
+              }
+            },
+            "tones": {
+              "desk": "error"
+            },
+            "packetLabel": {
+              "var": "desks",
+              "line": 4
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Trading Desk Topology Validator",
-        "boxes": [
-          { "id": "remotes", "label": "remotesCount", "tappable": true },
-          { "id": "symbols", "label": "instrumentsCount", "tappable": true },
-          { "id": "single", "label": "hasSharedSingleton", "tappable": true },
-          { "id": "valid", "label": "isTradingDeskTopologyValid", "tappable": true }
+        "template": "architecture-map",
+        "title": "Milestone 9 Trading Desk Federation & Singleton Topology Gate",
+        "groups": [
+          {
+            "id": "rem",
+            "label": "Federated Remotes",
+            "tone": "data"
+          },
+          {
+            "id": "core",
+            "label": "Trading Desk Core",
+            "tone": "ok"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "depth",
+            "label": "MarketDepthRemote",
+            "groupId": "rem",
+            "subtitle": "useSyncExternalStore",
+            "tone": "ok"
+          },
+          {
+            "id": "order",
+            "label": "OrderExecutionRemote",
+            "groupId": "rem",
+            "subtitle": "Statechart Actor",
+            "tone": "ok"
+          },
+          {
+            "id": "risk",
+            "label": "RiskAnalyticsRemote",
+            "groupId": "rem",
+            "subtitle": "HostConfig CLI",
+            "tone": "ok"
+          },
+          {
+            "id": "desk",
+            "label": "hasSharedSingleton",
+            "groupId": "core",
+            "subtitle": "Strict lock",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "depth",
+            "to": "desk",
+            "label": "Symbols"
+          },
+          {
+            "from": "order",
+            "to": "desk",
+            "label": "Guard"
+          },
+          {
+            "from": "risk",
+            "to": "desk",
+            "label": "Diff"
+          }
         ],
         "steps": [
           {
-            "at": "say4",
-            "caption": "Federated trading desk requires isolated remotes across core modules.",
-            "values": {
-              "remotes": "3 remotes (>= 3)",
-              "symbols": "5 instruments (>= 5)",
-              "single": "true (strict === true)",
-              "valid": "Minimum Valid (3,5,true) -> true"
-            },
-            "tones": { "remotes": "data", "symbols": "data", "single": "data", "valid": "ok" }
-          },
-          {
             "at": "say5",
-            "caption": "Tracked instruments scale cleanly above minimum concurrent symbol floor.",
+            "caption": "Federated trading desk requires isolated remotes across core modules.",
+            "activeNodeId": "depth",
+            "activeGroupId": "rem",
             "values": {
-              "remotes": "4 remotes",
-              "symbols": "10 instruments",
-              "single": "true",
-              "valid": "Scaled Desk (4,10,true) -> true"
+              "depth": "Minimum Valid (3,5,true) -> true"
             },
-            "tones": { "remotes": "ok", "symbols": "ok", "single": "ok", "valid": "ok" }
+            "tones": {
+              "depth": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Missing shared React singleton immediately fails trading desk validation.",
+            "caption": "Tracked instruments scale cleanly above minimum concurrent symbol floor.",
+            "activeNodeId": "order",
+            "activeGroupId": "rem",
             "values": {
-              "remotes": "3 remotes",
-              "symbols": "5 instruments",
-              "single": "false (FAIL)",
-              "valid": "No Singleton (3,5,false) -> false"
+              "order": "Scaled Desk (4,10,true) -> true"
             },
-            "tones": { "remotes": "idle", "symbols": "idle", "single": "error", "valid": "error" }
+            "tones": {
+              "order": "ok"
+            }
           },
           {
-            "at": "say16",
-            "caption": "Strict boolean check rejects non-boolean truthy inputs without leakage.",
+            "at": "say7",
+            "caption": "Missing shared React singleton immediately fails trading desk validation.",
+            "activeNodeId": "desk",
+            "activeGroupId": "core",
             "values": {
-              "remotes": "3 remotes",
-              "symbols": "5 instruments",
-              "single": "1 !== true (FAIL)",
-              "valid": "NonBool 1 Trap (3,5,1) -> false"
+              "desk": "No Singleton (3,5,false) -> false"
             },
-            "tones": { "remotes": "idle", "symbols": "idle", "single": "error", "valid": "error" }
+            "tones": {
+              "desk": "error"
+            }
+          },
+          {
+            "at": "say17",
+            "caption": "Strict boolean check rejects non-boolean truthy inputs without leakage.",
+            "activeNodeId": "desk",
+            "values": {
+              "desk": "NonBool 1 Trap (3,5,1) -> false"
+            },
+            "tones": {
+              "desk": "error"
+            },
+            "packetLabel": "[7 items]"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
       "partIndex": 1,
       "partTitle": "Tear-Free Market Feed Engine with useSyncExternalStore (Day 46 Synthesis)",
-      "codeHash": "f1a9f6a41d6ebc0d431c8748ce78069db92025a01deb3b502743e27e1324dc9d",
+      "codeHash": "fa62294572b91a0b9106a88b2695306218d99bd9220e50ad1ec4d023aa897ff0",
       "spec": {
         "template": "compare",
         "title": "Naive Market Reader vs useSyncExternalStore",
@@ -132,18 +262,27 @@
         "steps": [
           {
             "at": "say3",
-            "caption": "Immutable root replacement keeps untouched symbol references completely stable.",
+            "caption": "Immutable root updates keep untouched symbol references completely stable.",
             "left": {
               "code": "quotes.AAPL = next (mutated!)",
-              "result": { "text": "AAPL" },
+              "result": {
+                "var": "orderBookStart",
+                "line": 18
+              },
               "tone": "error",
-              "checks": ["Hides root change"]
+              "checks": [
+                "Hides root change"
+              ]
             },
             "right": {
               "code": "quotes = { ...quotes, AAPL }",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": ["Immutable root map"]
+              "checks": [
+                "Immutable root map"
+              ]
             }
           },
           {
@@ -151,15 +290,24 @@
             "caption": "Memoized slice selector skips wasted renders on untouched symbols.",
             "left": {
               "code": "Re-renders MSFT on AAPL tick",
-              "result": { "text": "MSFT" },
+              "result": {
+                "var": "msftRenders",
+                "line": 15
+              },
               "tone": "error",
-              "checks": ["Wastes frame budget"]
+              "checks": [
+                "Wastes frame budget"
+              ]
             },
             "right": {
               "code": "memoizeSliceSelector(msft, next)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": ["0 wasted MSFT renders"]
+              "checks": [
+                "0 wasted MSFT renders"
+              ]
             }
           },
           {
@@ -167,15 +315,25 @@
             "caption": "Pre-commit snapshot guard catches mid-yield ticks for zero torn frames.",
             "left": {
               "code": "Naive concurrent tick read",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": ["50 torn frames"]
+              "checks": [
+                "50 torn frames"
+              ]
             },
             "right": {
               "code": "isSnapshotTorn + SyncLane",
-              "result": { "out": 1 },
+              "result": {
+                "var": "recoveries",
+                "line": 28,
+                "hit": 5
+              },
               "tone": "ok",
-              "checks": ["0 torn frames"]
+              "checks": [
+                "0 torn frames"
+              ]
             }
           },
           {
@@ -183,15 +341,23 @@
             "caption": "Concurrent market benchmark confirms zero torn frames across live ticks.",
             "left": {
               "code": "Unguarded external quotes",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": ["50% torn frames"]
+              "checks": [
+                "50% torn frames"
+              ]
             },
             "right": {
               "code": "useMarketPriceSlice hook",
-              "result": { "out": 2 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
-              "checks": ["100% tear-free integrity"]
+              "checks": [
+                "100% tear-free integrity"
+              ]
             }
           }
         ]
@@ -204,18 +370,22 @@
         "steps": [
           {
             "at": "say3",
-            "caption": "Immutable root replacement keeps untouched symbol references completely stable.",
+            "caption": "Immutable root updates keep untouched symbol references completely stable.",
             "left": {
               "code": "quotes.AAPL = next (mutated!)",
-              "result": "Breaks Object.is detection",
+              "result": "150",
               "tone": "error",
-              "checks": ["Hides root change"]
+              "checks": [
+                "Hides root change"
+              ]
             },
             "right": {
               "code": "quotes = { ...quotes, AAPL }",
-              "result": "Final AAPL=175.00 | MSFT wasted renders=0",
+              "result": "Final AAPL=152.50 | MSFT wasted renders=0",
               "tone": "ok",
-              "checks": ["Immutable root map"]
+              "checks": [
+                "Immutable root map"
+              ]
             }
           },
           {
@@ -223,15 +393,19 @@
             "caption": "Memoized slice selector skips wasted renders on untouched symbols.",
             "left": {
               "code": "Re-renders MSFT on AAPL tick",
-              "result": "50 unnecessary renders",
+              "result": "0",
               "tone": "error",
-              "checks": ["Wastes frame budget"]
+              "checks": [
+                "Wastes frame budget"
+              ]
             },
             "right": {
               "code": "memoizeSliceSelector(msft, next)",
-              "result": "Final AAPL=175.00 | MSFT wasted renders=0",
+              "result": "Final AAPL=152.50 | MSFT wasted renders=0",
               "tone": "ok",
-              "checks": ["0 wasted MSFT renders"]
+              "checks": [
+                "0 wasted MSFT renders"
+              ]
             }
           },
           {
@@ -239,15 +413,19 @@
             "caption": "Pre-commit snapshot guard catches mid-yield ticks for zero torn frames.",
             "left": {
               "code": "Naive concurrent tick read",
-              "result": "naiveTears=50 contradictory frames",
+              "result": "10-Tick Feed -> naiveTears=5 | syncTears=0 | recoveries=5",
               "tone": "error",
-              "checks": ["50 torn frames"]
+              "checks": [
+                "50 torn frames"
+              ]
             },
             "right": {
               "code": "isSnapshotTorn + SyncLane",
-              "result": "100-Tick Feed -> naiveTears=50 | syncTears=0 | recoveries=50",
+              "result": "5",
               "tone": "ok",
-              "checks": ["0 torn frames"]
+              "checks": [
+                "0 torn frames"
+              ]
             }
           },
           {
@@ -255,18 +433,23 @@
             "caption": "Concurrent market benchmark confirms zero torn frames across live ticks.",
             "left": {
               "code": "Unguarded external quotes",
-              "result": "naiveTears=50 out of 100",
+              "result": "10-Tick Feed -> naiveTears=5 | syncTears=0 | recoveries=5",
               "tone": "error",
-              "checks": ["50% torn frames"]
+              "checks": [
+                "50% torn frames"
+              ]
             },
             "right": {
               "code": "useMarketPriceSlice hook",
-              "result": "Final AAPL=175.00 | MSFT wasted renders=0 (syncTears=0)",
+              "result": "10-Tick Feed -> naiveTears=5 | syncTears=0 | recoveries=5",
               "tone": "ok",
-              "checks": ["100% tear-free integrity"]
+              "checks": [
+                "100% tear-free integrity"
+              ]
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -277,39 +460,108 @@
         "template": "states",
         "title": "Order Execution Statechart Actor",
         "states": [
-          { "id": "idle", "label": "IDLE" },
-          { "id": "submitting", "label": "SUBMITTING_EXCHANGE" },
-          { "id": "partial", "label": "PARTIALLY_FILLED" },
-          { "id": "filled", "label": "FILLED" }
+          {
+            "id": "idle",
+            "label": "IDLE",
+            "summary": "Valid price collar moves order cleanly while fat fingers stay blocked."
+          },
+          {
+            "id": "submitting",
+            "label": "SUBMITTING_EXCHANGE",
+            "summary": "Pausing in submitting rejects duplicate clicks while exchange processes."
+          },
+          {
+            "id": "partial",
+            "label": "PARTIALLY_FILLED",
+            "summary": "Partial exchange reply records filled quantity ahead of final settlement."
+          },
+          {
+            "id": "filled",
+            "label": "FILLED",
+            "summary": "Final exchange confirmation settles full order volume accurately."
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Immutable FIFO actor mailbox stamps every incoming trading event cleanly.",
             "currentState": "idle",
-            "transition": { "from": "idle", "to": "idle", "label": { "text": "enqueueActorMessage" } },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": {
+                "text": "enqueueActorMessage"
+              }
+            },
+            "tone": "data",
+            "summary": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+            "summaries": {
+              "idle": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+              "submitting": "Pausing in submitting rejects duplicate clicks while exchange processes.",
+              "partial": "Partial exchange reply records filled quantity ahead of final settlement.",
+              "filled": "Final exchange confirmation settles full order volume accurately."
+            }
           },
           {
             "at": "say4",
             "caption": "Pre-trade price collar guard blocks fat-finger orders before submission.",
             "currentState": "idle",
-            "transition": { "from": "idle", "to": "idle", "label": { "out": 2 } },
-            "tone": "error"
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "error",
+            "summary": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+            "summaries": {
+              "idle": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+              "submitting": "Pausing in submitting rejects duplicate clicks while exchange processes.",
+              "partial": "Partial exchange reply records filled quantity ahead of final settlement.",
+              "filled": "Final exchange confirmation settles full order volume accurately."
+            }
           },
           {
             "at": "say5",
             "caption": "Pausing in submitting state blocks duplicate trader clicks cleanly.",
             "currentState": "submitting",
-            "transition": { "from": "idle", "to": "submitting", "label": { "out": 2 } },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "submitting",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "data",
+            "summary": "Pausing in submitting rejects duplicate clicks while exchange processes.",
+            "summaries": {
+              "idle": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+              "submitting": "Pausing in submitting rejects duplicate clicks while exchange processes.",
+              "partial": "Partial exchange reply records filled quantity ahead of final settlement.",
+              "filled": "Final exchange confirmation settles full order volume accurately."
+            }
           },
           {
             "at": "say6",
-            "caption": "Exchange replies advance through partial fill cleanly into final settled state.",
+            "caption": "Exchange replies move cleanly through partial fill into filled state.",
             "currentState": "filled",
-            "transition": { "from": "partial", "to": "filled", "label": { "out": 1 } },
-            "tone": "ok"
+            "transition": {
+              "from": "partial",
+              "to": "filled",
+              "label": {
+                "var": "filledQty",
+                "line": 13
+              }
+            },
+            "tone": "ok",
+            "summary": "Final exchange confirmation settles full order volume accurately.",
+            "summaries": {
+              "idle": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+              "submitting": "Pausing in submitting rejects duplicate clicks while exchange processes.",
+              "partial": "Partial exchange reply records filled quantity ahead of final settlement.",
+              "filled": "Final exchange confirmation settles full order volume accurately."
+            }
           }
         ]
       },
@@ -317,41 +569,102 @@
         "template": "states",
         "title": "Order Execution Statechart Actor",
         "states": [
-          { "id": "idle", "label": "IDLE" },
-          { "id": "submitting", "label": "SUBMITTING_EXCHANGE" },
-          { "id": "partial", "label": "PARTIALLY_FILLED" },
-          { "id": "filled", "label": "FILLED" }
+          {
+            "id": "idle",
+            "label": "IDLE",
+            "summary": "Valid price collar moves order cleanly while fat fingers stay blocked."
+          },
+          {
+            "id": "submitting",
+            "label": "SUBMITTING_EXCHANGE",
+            "summary": "Pausing in submitting rejects duplicate clicks while exchange processes."
+          },
+          {
+            "id": "partial",
+            "label": "PARTIALLY_FILLED",
+            "summary": "Partial exchange reply records filled quantity ahead of final settlement."
+          },
+          {
+            "id": "filled",
+            "label": "FILLED",
+            "summary": "Final exchange confirmation settles full order volume accurately."
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Immutable FIFO actor mailbox stamps every incoming trading event cleanly.",
             "currentState": "idle",
-            "transition": { "from": "idle", "to": "idle", "label": "5 events stamped via enqueueActorMessage" },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": "enqueueActorMessage"
+            },
+            "tone": "data",
+            "summary": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+            "summaries": {
+              "idle": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+              "submitting": "Pausing in submitting rejects duplicate clicks while exchange processes.",
+              "partial": "Partial exchange reply records filled quantity ahead of final settlement.",
+              "filled": "Final exchange confirmation settles full order volume accurately."
+            }
           },
           {
             "at": "say4",
             "caption": "Pre-trade price collar guard blocks fat-finger orders before submission.",
             "currentState": "idle",
-            "transition": { "from": "idle", "to": "idle", "label": "Guards -> fatFingerBlocked=1, duplicateBlocked=1" },
-            "tone": "error"
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": "Guards -> fatFingerBlocked=1, duplicateBlocked=1"
+            },
+            "tone": "error",
+            "summary": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+            "summaries": {
+              "idle": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+              "submitting": "Pausing in submitting rejects duplicate clicks while exchange processes.",
+              "partial": "Partial exchange reply records filled quantity ahead of final settlement.",
+              "filled": "Final exchange confirmation settles full order volume accurately."
+            }
           },
           {
             "at": "say5",
             "caption": "Pausing in submitting state blocks duplicate trader clicks cleanly.",
             "currentState": "submitting",
-            "transition": { "from": "idle", "to": "submitting", "label": "SUBMIT (USD 151) -> paused; dup click blocked" },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "submitting",
+              "label": "Guards -> fatFingerBlocked=1, duplicateBlocked=1"
+            },
+            "tone": "data",
+            "summary": "Pausing in submitting rejects duplicate clicks while exchange processes.",
+            "summaries": {
+              "idle": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+              "submitting": "Pausing in submitting rejects duplicate clicks while exchange processes.",
+              "partial": "Partial exchange reply records filled quantity ahead of final settlement.",
+              "filled": "Final exchange confirmation settles full order volume accurately."
+            }
           },
           {
             "at": "say6",
-            "caption": "Exchange replies advance through partial fill cleanly into final settled state.",
+            "caption": "Exchange replies move cleanly through partial fill into filled state.",
             "currentState": "filled",
-            "transition": { "from": "partial", "to": "filled", "label": "Order Actor -> state=FILLED, filledQty=100, sawPartial=true" },
-            "tone": "ok"
+            "transition": {
+              "from": "partial",
+              "to": "filled",
+              "label": "0"
+            },
+            "tone": "ok",
+            "summary": "Final exchange confirmation settles full order volume accurately.",
+            "summaries": {
+              "idle": "Valid price collar moves order cleanly while fat fingers stay blocked.",
+              "submitting": "Pausing in submitting rejects duplicate clicks while exchange processes.",
+              "partial": "Partial exchange reply records filled quantity ahead of final settlement.",
+              "filled": "Final exchange confirmation settles full order volume accurately."
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -359,124 +672,144 @@
       "partTitle": "3-Remote Federation Shell, Event Bus & Headless HostConfig Renderer (Days 48–49)",
       "codeHash": "353f562618fe023dfed4168a2d60037f25d9d02fd2e33ae053fb25b7cdc24fd7",
       "spec": {
-        "template": "flow",
-        "title": "Federated Shell & Headless Telemetry",
-        "nodes": [
-          { "id": "single", "label": "sharedReact", "tappable": true },
-          { "id": "guard", "label": "shouldAbortRemoteLoad", "tappable": true },
-          { "id": "bus", "label": "ORDER_EXECUTED", "tappable": true },
-          { "id": "host", "label": "headlessCommits", "tappable": true }
+        "template": "sequence",
+        "title": "3-Remote Order Execution Bus & Minimal Headless Telemetry Diff",
+        "actors": [
+          "OrderRemote",
+          "EventBus",
+          "RiskRemote",
+          "HeadlessCLI"
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Host locks every trading remote onto one shared React singleton version.",
-            "values": {
-              "single": { "text": "18.3.1" },
-              "guard": { "text": "MarketDepthRemote" },
-              "bus": { "text": "ORDER_EXECUTED" },
-              "host": { "text": "computePropDiff" }
-            },
-            "tones": { "single": "ok", "guard": "idle", "bus": "idle", "host": "idle" },
-            "arrows": [["single", "guard"]]
+            "activeActor": "OrderRemote",
+            "messages": [
+              {
+                "from": "OrderRemote",
+                "to": "EventBus",
+                "label": {
+                  "var": "sharedReact",
+                  "line": 17
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say4",
             "caption": "Timeout guard mounts healthy remotes while isolating slow news cleanly.",
-            "values": {
-              "single": { "text": "18.3.1" },
-              "guard": { "out": 1 },
-              "bus": { "text": "ORDER_EXECUTED" },
-              "host": { "text": "nodes" }
-            },
-            "tones": { "single": "ok", "guard": "ok", "bus": "idle", "host": "idle" },
-            "arrows": [["guard", "bus"]]
+            "activeActor": "RiskRemote",
+            "messages": [
+              {
+                "from": "OrderRemote",
+                "to": "RiskRemote",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Active event bus broadcasts executed orders so risk analytics updates cleanly.",
-            "values": {
-              "single": { "text": "18.3.1" },
-              "guard": { "text": "RiskAnalyticsRemote" },
-              "bus": { "text": "riskVarUsd" },
-              "host": { "out": 2 }
-            },
-            "tones": { "single": "ok", "guard": "ok", "bus": "data", "host": "ok" },
-            "arrows": [["bus", "host"]]
+            "caption": "Active event bus broadcasts executed orders so risk updates cleanly.",
+            "activeActor": "EventBus",
+            "messages": [
+              {
+                "from": "EventBus",
+                "to": "RiskRemote",
+                "label": {
+                  "out": 2
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "Headless reconciler diffs virtual rows committing only the updated risk strip.",
-            "values": {
-              "single": { "text": "18.3.1" },
-              "guard": { "out": 1 },
-              "bus": { "text": "ORDER_EXECUTED" },
-              "host": { "out": 2 }
-            },
-            "tones": { "single": "ok", "guard": "ok", "bus": "ok", "host": "ok" },
-            "arrows": [["single", "guard"], ["guard", "bus"], ["bus", "host"]]
+            "caption": "Headless reconciler diffs virtual rows committing only updated strip.",
+            "activeActor": "HeadlessCLI",
+            "messages": [
+              {
+                "from": "RiskRemote",
+                "to": "HeadlessCLI",
+                "label": {
+                  "var": "headlessCommits",
+                  "line": 38,
+                  "hit": 1
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Federated Shell & Headless Telemetry",
-        "nodes": [
-          { "id": "single", "label": "sharedReact", "tappable": true },
-          { "id": "guard", "label": "shouldAbortRemoteLoad", "tappable": true },
-          { "id": "bus", "label": "ORDER_EXECUTED", "tappable": true },
-          { "id": "host", "label": "headlessCommits", "tappable": true }
+        "template": "sequence",
+        "title": "3-Remote Order Execution Bus & Minimal Headless Telemetry Diff",
+        "actors": [
+          "OrderRemote",
+          "EventBus",
+          "RiskRemote",
+          "HeadlessCLI"
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Host locks every trading remote onto one shared React singleton version.",
-            "values": {
-              "single": "Negotiated '18.3.1'",
-              "guard": "Checking 4 remotes",
-              "bus": "Idle",
-              "host": "3 virtual rows mounted"
-            },
-            "tones": { "single": "ok", "guard": "idle", "bus": "idle", "host": "idle" },
-            "arrows": [["single", "guard"]]
+            "activeActor": "OrderRemote",
+            "messages": [
+              {
+                "from": "OrderRemote",
+                "to": "EventBus",
+                "label": "18.3.1",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say4",
             "caption": "Timeout guard mounts healthy remotes while isolating slow news cleanly.",
-            "values": {
-              "single": "18.3.1 locked",
-              "guard": "Singleton=18.3.1 | Mounted=3 | Isolated=NewsFeedRemote",
-              "bus": "Risk subscribed",
-              "host": "Ready for diff"
-            },
-            "tones": { "single": "ok", "guard": "ok", "bus": "idle", "host": "idle" },
-            "arrows": [["guard", "bus"]]
+            "activeActor": "RiskRemote",
+            "messages": [
+              {
+                "from": "OrderRemote",
+                "to": "RiskRemote",
+                "label": "Singleton=18.3.1 | Mounted=3 | Isolated=NewsFeedRemote",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Active event bus broadcasts executed orders so risk analytics updates cleanly.",
-            "values": {
-              "single": "18.3.1",
-              "guard": "3 core remotes mounted",
-              "bus": "VaR -> USD 302.00",
-              "host": "EventBus VaR=USD 302.00 | Headless HostConfig commits=1/3 -> VaR: USD 302.00"
-            },
-            "tones": { "single": "ok", "guard": "ok", "bus": "data", "host": "ok" },
-            "arrows": [["bus", "host"]]
+            "caption": "Active event bus broadcasts executed orders so risk updates cleanly.",
+            "activeActor": "EventBus",
+            "messages": [
+              {
+                "from": "EventBus",
+                "to": "RiskRemote",
+                "label": "EventBus VaR=USD 302.00 | Headless HostConfig commits=1/3 -> VaR: USD 302.00",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "Headless reconciler diffs virtual rows committing only the updated risk strip.",
-            "values": {
-              "single": "18.3.1 singleton",
-              "guard": "Singleton=18.3.1 | Mounted=3 | Isolated=NewsFeedRemote",
-              "bus": "ORDER_EXECUTED delivered",
-              "host": "EventBus VaR=USD 302.00 | Headless HostConfig commits=1/3 -> VaR: USD 302.00"
-            },
-            "tones": { "single": "ok", "guard": "ok", "bus": "ok", "host": "ok" },
-            "arrows": [["single", "guard"], ["guard", "bus"], ["bus", "host"]]
+            "caption": "Headless reconciler diffs virtual rows committing only updated strip.",
+            "activeActor": "HeadlessCLI",
+            "messages": [
+              {
+                "from": "RiskRemote",
+                "to": "HeadlessCLI",
+                "label": "0",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -484,116 +817,249 @@
       "partTitle": "Milestone 9 Production Certification & Building auditMilestone9Compliance()",
       "codeHash": "c5471655e353b26219be7759f467a051403d9fd3e8c7cd9f1fed91f148bdd836",
       "spec": {
-        "template": "boxes",
-        "title": "Milestone 9 Three-Key SLO Gate",
-        "boxes": [
-          { "id": "torn", "label": "tornFrames", "tappable": true },
-          { "id": "lat", "label": "renderLatencyMs", "tappable": true },
-          { "id": "dup", "label": "duplicateOrdersBlocked", "tappable": true },
-          { "id": "grade", "label": "grade", "tappable": true }
+        "template": "decision-flow",
+        "title": "Milestone 9 Three-Lock Production Readiness Certification Gate",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "runs",
+            "shape": "start",
+            "tone": "data"
+          },
+          {
+            "id": "gate",
+            "label": "Zero Tear & Latency & Blocked?",
+            "shape": "decision",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "pass",
+            "label": "GRADE A+ PRODUCTION READY",
+            "shape": "end",
+            "tone": "ok",
+            "tappable": false
+          },
+          {
+            "id": "fail",
+            "label": "NON-COMPLIANT",
+            "shape": "end",
+            "tone": "error",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "in",
+            "to": "gate",
+            "label": "Inspect"
+          },
+          {
+            "from": "gate",
+            "to": "pass",
+            "label": "All Pass"
+          },
+          {
+            "from": "gate",
+            "to": "fail",
+            "label": "Any Breach"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Zero torn frames unlocks the first strict production compliance key.",
+            "activeNodeId": "gate",
+            "activeEdge": [
+              "in",
+              "gate"
+            ],
             "values": {
-              "torn": { "text": "tornFrames === 0" },
-              "lat": { "text": "renderLatencyMs <= 5" },
-              "dup": { "text": "duplicateOrdersBlocked === true" },
-              "grade": { "out": 2 }
+              "gate": {
+                "out": 2
+              }
             },
-            "tones": { "torn": "ok", "lat": "ok", "dup": "ok", "grade": "ok" }
+            "tones": {
+              "gate": "data",
+              "pass": "ok"
+            }
           },
           {
             "at": "say3",
             "caption": "Exact inclusive render latency boundary passes while exceeding limit fails.",
+            "activeNodeId": "pass",
+            "activeEdge": [
+              "gate",
+              "pass"
+            ],
             "values": {
-              "torn": { "text": "tornFrames === 0" },
-              "lat": { "text": "Exact 5ms" },
-              "dup": { "text": "duplicateOrdersBlocked === true" },
-              "grade": { "out": 3 }
+              "pass": {
+                "out": 3
+              }
             },
-            "tones": { "torn": "ok", "lat": "data", "dup": "ok", "grade": "ok" }
+            "tones": {
+              "pass": "ok",
+              "fail": "error"
+            },
+            "branchLabel": "Inclusive Boundary Passes"
           },
           {
             "at": "say4",
-            "caption": "Unblocked duplicate orders immediately downgrade desk status to non-compliant.",
+            "caption": "Unblocked duplicate orders immediately mark desk status non-compliant.",
+            "activeNodeId": "fail",
+            "activeEdge": [
+              "gate",
+              "fail"
+            ],
             "values": {
-              "torn": { "text": "tornFrames === 0" },
-              "lat": { "text": "renderLatencyMs <= 5" },
-              "dup": { "text": "Dup Unblocked" },
-              "grade": { "out": 7 }
+              "fail": {
+                "out": 7
+              }
             },
-            "tones": { "torn": "ok", "lat": "ok", "dup": "error", "grade": "error" }
+            "tones": {
+              "fail": "error"
+            },
+            "branchLabel": "Strict Duplicate Lock Failed"
           },
           {
             "at": "say17",
             "caption": "Launch console unlocks production readiness only when all three keys pass.",
+            "activeNodeId": "pass",
+            "activeEdge": [
+              "gate",
+              "pass"
+            ],
             "values": {
-              "torn": { "text": "Torn Frame" },
-              "lat": { "text": "renderLatencyMs <= 5" },
-              "dup": { "text": "duplicateOrdersBlocked === true" },
-              "grade": { "out": 6 }
+              "pass": {
+                "var": "ok",
+                "line": 6,
+                "hit": 1
+              }
             },
-            "tones": { "torn": "error", "lat": "ok", "dup": "ok", "grade": "error" }
+            "tones": {
+              "pass": "ok"
+            },
+            "branchLabel": "Three Locks Verified"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Milestone 9 Three-Key SLO Gate",
-        "boxes": [
-          { "id": "torn", "label": "tornFrames", "tappable": true },
-          { "id": "lat", "label": "renderLatencyMs", "tappable": true },
-          { "id": "dup", "label": "duplicateOrdersBlocked", "tappable": true },
-          { "id": "grade", "label": "grade", "tappable": true }
+        "template": "decision-flow",
+        "title": "Milestone 9 Three-Lock Production Readiness Certification Gate",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "runs",
+            "shape": "start",
+            "tone": "data"
+          },
+          {
+            "id": "gate",
+            "label": "Zero Tear & Latency & Blocked?",
+            "shape": "decision",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "pass",
+            "label": "GRADE A+ PRODUCTION READY",
+            "shape": "end",
+            "tone": "ok",
+            "tappable": false
+          },
+          {
+            "id": "fail",
+            "label": "NON-COMPLIANT",
+            "shape": "end",
+            "tone": "error",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "in",
+            "to": "gate",
+            "label": "Inspect"
+          },
+          {
+            "from": "gate",
+            "to": "pass",
+            "label": "All Pass"
+          },
+          {
+            "from": "gate",
+            "to": "fail",
+            "label": "Any Breach"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Zero torn frames unlocks the first strict production compliance key.",
+            "activeNodeId": "gate",
+            "activeEdge": [
+              "in",
+              "gate"
+            ],
             "values": {
-              "torn": "tornFrames = 0 (PASS)",
-              "lat": "renderLatencyMs = 3.2 (PASS)",
-              "dup": "duplicateOrdersBlocked = true (PASS)",
-              "grade": "PinIT Desk (0,3.2,true) -> GRADE A+ PRODUCTION READY (compliant=true)"
+              "gate": "PinIT Desk (0,3.2,true) -> GRADE A+ PRODUCTION READY (compliant=true)"
             },
-            "tones": { "torn": "ok", "lat": "ok", "dup": "ok", "grade": "ok" }
+            "tones": {
+              "gate": "data",
+              "pass": "ok"
+            }
           },
           {
             "at": "say3",
             "caption": "Exact inclusive render latency boundary passes while exceeding limit fails.",
+            "activeNodeId": "pass",
+            "activeEdge": [
+              "gate",
+              "pass"
+            ],
             "values": {
-              "torn": "tornFrames = 0 (PASS)",
-              "lat": "renderLatencyMs = 5 (PASS)",
-              "dup": "duplicateOrdersBlocked = true (PASS)",
-              "grade": "Exact 5ms (0,5,true) -> GRADE A+ PRODUCTION READY (compliant=true)"
+              "pass": "Exact 5ms (0,5,true) -> GRADE A+ PRODUCTION READY (compliant=true)"
             },
-            "tones": { "torn": "ok", "lat": "data", "dup": "ok", "grade": "ok" }
+            "tones": {
+              "pass": "ok",
+              "fail": "error"
+            },
+            "branchLabel": "Inclusive Boundary Passes"
           },
           {
             "at": "say4",
-            "caption": "Unblocked duplicate orders immediately downgrade desk status to non-compliant.",
+            "caption": "Unblocked duplicate orders immediately mark desk status non-compliant.",
+            "activeNodeId": "fail",
+            "activeEdge": [
+              "gate",
+              "fail"
+            ],
             "values": {
-              "torn": "tornFrames = 0 (PASS)",
-              "lat": "renderLatencyMs = 3.2 (PASS)",
-              "dup": "duplicateOrdersBlocked = false (FAIL)",
-              "grade": "Dup Unblocked (0,3.2,false) -> NON-COMPLIANT (compliant=false)"
+              "fail": "Dup Unblocked (0,3.2,false) -> NON-COMPLIANT (compliant=false)"
             },
-            "tones": { "torn": "ok", "lat": "ok", "dup": "error", "grade": "error" }
+            "tones": {
+              "fail": "error"
+            },
+            "branchLabel": "Strict Duplicate Lock Failed"
           },
           {
             "at": "say17",
             "caption": "Launch console unlocks production readiness only when all three keys pass.",
+            "activeNodeId": "pass",
+            "activeEdge": [
+              "gate",
+              "pass"
+            ],
             "values": {
-              "torn": "tornFrames = 1 (FAIL)",
-              "lat": "renderLatencyMs = 3.2 (PASS)",
-              "dup": "duplicateOrdersBlocked = true (PASS)",
-              "grade": "Torn Frame (1,3.2,true) -> NON-COMPLIANT (compliant=false)"
+              "pass": "true"
             },
-            "tones": { "torn": "error", "lat": "ok", "dup": "ok", "grade": "error" }
+            "tones": {
+              "pass": "ok"
+            },
+            "branchLabel": "Three Locks Verified"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

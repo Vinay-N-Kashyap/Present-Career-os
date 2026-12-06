@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 17,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -15,66 +17,105 @@
         "steps": [
           {
             "at": "say4",
-            "caption": "Avoid async effect callbacks that always return a JavaScript Promise.",
+            "caption": "Avoid async effect callbacks that return a JavaScript Promise.",
             "left": {
               "code": "useEffect(async () => await fetch(...), [])",
-              "result": { "var": "badEffect", "line": 8 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Outer async callback returns Promise"
+              ]
             },
             "right": {
               "code": "useEffect(() => { loadJobs(); }, [])",
-              "result": { "var": "goodEffect", "line": 9 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Outer effect stays synchronous"
+              ]
             }
           },
           {
             "at": "say6",
-            "caption": "Define inner async loadJobs helper inside synchronous useEffect callback.",
+            "caption": "Define inner async loadJobs helper inside synchronous useEffect.",
             "left": {
-              "code": "Outer callback returns Promise",
-              "result": { "text": "Promise" },
+              "code": "const returned = badEffect()",
+              "result": {
+                "var": "returned",
+                "line": 2,
+                "hit": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Returned value is a Promise object"
+              ]
             },
             "right": {
-              "code": "async function loadJobs() { ... } loadJobs();",
-              "result": { "text": "loadJobs" },
+              "code": "const returned = goodEffect()",
+              "result": {
+                "var": "isPromise",
+                "line": 3
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Returned value is a cleanup function"
+              ]
             }
           },
           {
-            "at": "say8",
-            "caption": "Pass empty dependency brackets so mount fetch runs strictly once.",
+            "at": "say10",
+            "caption": "Check returned value for a Promise before accepting effect cleanup.",
             "left": {
-              "code": "Missing [] -> re-fetches every render!",
-              "result": { "text": "mount" },
+              "code": "isPromise = Boolean(returned?.then)",
+              "result": {
+                "var": "isPromise",
+                "line": 3,
+                "hit": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "isPromise flags invalid Promise"
+              ]
             },
             "right": {
-              "code": "}, []); // fetches once on mount",
-              "result": { "out": 2 },
+              "code": "isPromise = Boolean(returned?.then)",
+              "result": {
+                "var": "isPromise",
+                "line": 3,
+                "hit": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "isPromise false allows cleanup"
+              ]
             }
           },
           {
             "at": "say11",
-            "caption": "Compare invalid Promise return against clean inner async helper output.",
+            "caption": "Compare invalid Promise return against clean inner helper output.",
             "left": {
               "code": "checkEffectReturn(badEffect, ...)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "INVALID Promise rejected"
+              ]
             },
             "right": {
               "code": "checkEffectReturn(goodEffect, ...)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "VALID cleanup accepted"
+              ]
             }
           }
         ]
@@ -87,69 +128,86 @@
         "steps": [
           {
             "at": "say4",
-            "caption": "Avoid async effect callbacks that always return a JavaScript Promise.",
+            "caption": "Avoid async effect callbacks that return a JavaScript Promise.",
             "left": {
               "code": "useEffect(async () => await fetch(...), [])",
-              "result": "Returns Promise instead of undefined or cleanup!",
+              "result": "useEffect(async () => ...) -> INVALID (returned a Promise instead of cleanup!)",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Outer async callback returns Promise"
+              ]
             },
             "right": {
               "code": "useEffect(() => { loadJobs(); }, [])",
-              "result": "Outer effect stays sync & returns cleanup cleanly",
+              "result": "Inner async loadJobs() -> VALID (returns undefined or cleanup function)",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Outer effect stays synchronous"
+              ]
             }
           },
           {
             "at": "say6",
-            "caption": "Define inner async loadJobs helper inside synchronous useEffect callback.",
+            "caption": "Define inner async loadJobs helper inside synchronous useEffect.",
             "left": {
-              "code": "Outer callback returns Promise",
-              "result": "Triggers React console warning on teardown",
+              "code": "const returned = badEffect()",
+              "result": "{}",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Returned value is a Promise object"
+              ]
             },
             "right": {
-              "code": "async function loadJobs() { ... } loadJobs();",
-              "result": "Clean async/await inside without breaking React",
+              "code": "const returned = goodEffect()",
+              "result": "true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Returned value is a cleanup function"
+              ]
             }
           },
           {
-            "at": "say8",
-            "caption": "Pass empty dependency brackets so mount fetch runs strictly once.",
+            "at": "say10",
+            "caption": "Check returned value for a Promise before accepting effect cleanup.",
             "left": {
-              "code": "Missing [] -> re-fetches every render!",
-              "result": "Infinite API flood after setJobs()",
+              "code": "isPromise = Boolean(returned?.then)",
+              "result": "true",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "isPromise flags invalid Promise"
+              ]
             },
             "right": {
-              "code": "}, []); // fetches once on mount",
-              "result": "Valid single mount fetch -> sets initial jobs",
+              "code": "isPromise = Boolean(returned?.then)",
+              "result": "false",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "isPromise false allows cleanup"
+              ]
             }
           },
           {
             "at": "say11",
-            "caption": "Compare invalid Promise return against clean inner async helper output.",
+            "caption": "Compare invalid Promise return against clean inner helper output.",
             "left": {
               "code": "checkEffectReturn(badEffect, ...)",
-              "result": "INVALID (returned a Promise instead of cleanup!)",
+              "result": "useEffect(async () => ...) -> INVALID (returned a Promise instead of cleanup!)",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "INVALID Promise rejected"
+              ]
             },
             "right": {
               "code": "checkEffectReturn(goodEffect, ...)",
-              "result": "VALID (returns undefined or cleanup function)",
+              "result": "Inner async loadJobs() -> VALID (returns undefined or cleanup function)",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "VALID cleanup accepted"
+              ]
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -157,112 +215,384 @@
       "partTitle": "Reading Server JSON Safely (res.ok, res.json(), and parseJobsResponse)",
       "codeHash": "2cf46fbf21ccc7fb4956a7489eafb17c08c5d88ca6a121d6f78a953b9754118d",
       "spec": {
-        "template": "flow",
-        "title": "Defensive Fetch Pipeline: Check res.ok -> parseJobsResponse(json)",
+        "template": "decision-flow",
+        "title": "Defensive Fetch Pipeline: response -> okCheck -> arrayCheck -> jobsOut",
         "nodes": [
-          { "id": "json", "label": "json", "tappable": true },
-          { "id": "parseJobsResponse", "label": "parseJobsResponse", "tappable": true },
-          { "id": "handleApiPayload", "label": "handleApiPayload", "tappable": true }
+          {
+            "id": "n_response",
+            "label": "response",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_ok",
+            "label": "okCheck",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_http_err",
+            "label": "HTTP error",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_array",
+            "label": "arrayCheck",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_jobs_out",
+            "label": "jobsOut",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_response",
+            "to": "d_ok",
+            "label": "check"
+          },
+          {
+            "from": "d_ok",
+            "to": "n_http_err",
+            "label": "Error !ok"
+          },
+          {
+            "from": "d_ok",
+            "to": "d_array",
+            "label": "OK res.ok"
+          },
+          {
+            "from": "d_array",
+            "to": "n_jobs_out",
+            "label": "Pass array"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Check response status before parsing JSON so HTTP errors throw cleanly.",
-            "values": {
-              "json": { "text": "res.ok" },
-              "parseJobsResponse": { "text": "JSON" },
-              "handleApiPayload": { "var": "handleApiPayload", "line": 5 }
+            "caption": "Check response status before parsing JSON so HTTP errors fail cleanly.",
+            "activeNodeId": "d_ok",
+            "activeEdge": [
+              "n_response",
+              "d_ok"
+            ],
+            "visitedNodeIds": [
+              "n_response",
+              "d_ok"
+            ],
+            "branchLabel": {
+              "text": "res.ok"
             },
-            "tones": { "json": "data", "parseJobsResponse": "idle", "handleApiPayload": "data" },
-            "arrows": [["json", "handleApiPayload"]]
+            "tone": "data",
+            "values": {
+              "n_response": {
+                "text": "res.ok"
+              },
+              "d_ok": {
+                "text": "res.json()"
+              },
+              "n_http_err": {
+                "text": "HTTP error"
+              }
+            },
+            "tones": {
+              "n_response": "data",
+              "d_ok": "data",
+              "n_http_err": "idle",
+              "d_array": "idle",
+              "n_jobs_out": "idle"
+            }
           },
           {
-            "at": "say5",
-            "caption": "Guard missing payloads with pure parseJobsResponse array validation.",
-            "values": {
-              "json": { "text": "Array.isArray" },
-              "parseJobsResponse": { "var": "parseJobsResponse", "line": 1 },
-              "handleApiPayload": { "out": 1 }
+            "at": "say6",
+            "caption": "Validate server payload with Array.isArray before reading job entries.",
+            "activeNodeId": "d_array",
+            "activeEdge": [
+              "d_ok",
+              "d_array"
+            ],
+            "visitedNodeIds": [
+              "n_response",
+              "d_ok",
+              "d_array"
+            ],
+            "branchLabel": {
+              "text": "Array.isArray"
             },
-            "tones": { "json": "data", "parseJobsResponse": "ok", "handleApiPayload": "ok" },
-            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
+            "tone": "ok",
+            "values": {
+              "d_ok": {
+                "text": "res.ok"
+              },
+              "d_array": {
+                "text": "Array.isArray"
+              },
+              "n_jobs_out": {
+                "var": "jobs",
+                "line": 7,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "n_response": "ok",
+              "d_ok": "ok",
+              "n_http_err": "idle",
+              "d_array": "data",
+              "n_jobs_out": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "Verify valid envelopes load jobs while missing keys safely return empty.",
-            "values": {
-              "json": { "text": "{}" },
-              "parseJobsResponse": { "out": 2 },
-              "handleApiPayload": { "out": 1 }
+            "caption": "Return empty jobs array for missing keys while loading valid envelopes.",
+            "activeNodeId": "n_jobs_out",
+            "activeEdge": [
+              "d_array",
+              "n_jobs_out"
+            ],
+            "visitedNodeIds": [
+              "n_response",
+              "d_ok",
+              "d_array",
+              "n_jobs_out"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "json": "ok", "parseJobsResponse": "ok", "handleApiPayload": "ok" },
-            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
+            "tone": "ok",
+            "values": {
+              "n_response": {
+                "out": 1
+              },
+              "d_array": {
+                "text": "{}"
+              },
+              "n_jobs_out": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_response": "ok",
+              "d_ok": "ok",
+              "n_http_err": "idle",
+              "d_array": "ok",
+              "n_jobs_out": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Handle null payloads and HTTP failures cleanly without crashing.",
-            "values": {
-              "json": { "text": "null" },
-              "parseJobsResponse": { "out": 3 },
-              "handleApiPayload": { "out": 4 }
+            "caption": "Handle null payloads and failed responses safely without crashing.",
+            "activeNodeId": "n_http_err",
+            "activeEdge": [
+              "d_ok",
+              "n_http_err"
+            ],
+            "visitedNodeIds": [
+              "n_response",
+              "d_ok",
+              "n_http_err",
+              "d_array",
+              "n_jobs_out"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "json": "idle", "parseJobsResponse": "ok", "handleApiPayload": "error" },
-            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
+            "tone": "error",
+            "values": {
+              "n_http_err": {
+                "out": 4
+              },
+              "d_array": {
+                "text": "null"
+              },
+              "n_jobs_out": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_response": "data",
+              "d_ok": "data",
+              "n_http_err": "error",
+              "d_array": "ok",
+              "n_jobs_out": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Defensive Fetch Pipeline: Check res.ok -> parseJobsResponse(json)",
+        "template": "decision-flow",
+        "title": "Defensive Fetch Pipeline: response -> okCheck -> arrayCheck -> jobsOut",
         "nodes": [
-          { "id": "json", "label": "json", "tappable": true },
-          { "id": "parseJobsResponse", "label": "parseJobsResponse", "tappable": true },
-          { "id": "handleApiPayload", "label": "handleApiPayload", "tappable": true }
+          {
+            "id": "n_response",
+            "label": "response",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_ok",
+            "label": "okCheck",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_http_err",
+            "label": "HTTP error",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_array",
+            "label": "arrayCheck",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_jobs_out",
+            "label": "jobsOut",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_response",
+            "to": "d_ok",
+            "label": "check"
+          },
+          {
+            "from": "d_ok",
+            "to": "n_http_err",
+            "label": "Error !ok"
+          },
+          {
+            "from": "d_ok",
+            "to": "d_array",
+            "label": "OK res.ok"
+          },
+          {
+            "from": "d_array",
+            "to": "n_jobs_out",
+            "label": "Pass array"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Check response status before parsing JSON so HTTP errors throw cleanly.",
+            "caption": "Check response status before parsing JSON so HTTP errors fail cleanly.",
+            "activeNodeId": "d_ok",
+            "activeEdge": [
+              "n_response",
+              "d_ok"
+            ],
+            "visitedNodeIds": [
+              "n_response",
+              "d_ok"
+            ],
+            "branchLabel": "res.ok",
+            "tone": "data",
             "values": {
-              "json": "if (!res.ok) throw new Error('HTTP ' + status)",
-              "parseJobsResponse": "(runs only when res.ok is true)",
-              "handleApiPayload": "Catches 404/500 before res.json()"
+              "n_response": "res.ok",
+              "d_ok": "res.json()",
+              "n_http_err": "HTTP error"
             },
-            "tones": { "json": "data", "parseJobsResponse": "idle", "handleApiPayload": "data" },
-            "arrows": [["json", "handleApiPayload"]]
+            "tones": {
+              "n_response": "data",
+              "d_ok": "data",
+              "n_http_err": "idle",
+              "d_array": "idle",
+              "n_jobs_out": "idle"
+            }
           },
           {
-            "at": "say5",
-            "caption": "Guard missing payloads with pure parseJobsResponse array validation.",
+            "at": "say6",
+            "caption": "Validate server payload with Array.isArray before reading job entries.",
+            "activeNodeId": "d_array",
+            "activeEdge": [
+              "d_ok",
+              "d_array"
+            ],
+            "visitedNodeIds": [
+              "n_response",
+              "d_ok",
+              "d_array"
+            ],
+            "branchLabel": "Array.isArray",
+            "tone": "ok",
             "values": {
-              "json": "{ data: [{ title: 'FE' }, { title: 'BE' }] }",
-              "parseJobsResponse": "(json && Array.isArray(json.data)) ? json.data : []",
-              "handleApiPayload": "Valid envelope: Loaded 2 jobs"
+              "d_ok": "res.ok",
+              "d_array": "Array.isArray",
+              "n_jobs_out": "[{\"title\":\"FE\"},{\"title\":\"BE\"}]"
             },
-            "tones": { "json": "data", "parseJobsResponse": "ok", "handleApiPayload": "ok" },
-            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
+            "tones": {
+              "n_response": "ok",
+              "d_ok": "ok",
+              "n_http_err": "idle",
+              "d_array": "data",
+              "n_jobs_out": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "Verify valid envelopes load jobs while missing keys safely return empty.",
+            "caption": "Return empty jobs array for missing keys while loading valid envelopes.",
+            "activeNodeId": "n_jobs_out",
+            "activeEdge": [
+              "d_array",
+              "n_jobs_out"
+            ],
+            "visitedNodeIds": [
+              "n_response",
+              "d_ok",
+              "d_array",
+              "n_jobs_out"
+            ],
+            "branchLabel": "Valid envelope: Loaded 2 jobs",
+            "tone": "ok",
             "values": {
-              "json": "{} (missing data key)",
-              "parseJobsResponse": "Missing data key: Loaded 0 jobs ([])",
-              "handleApiPayload": "Valid envelope: Loaded 2 jobs"
+              "n_response": "Valid envelope: Loaded 2 jobs",
+              "d_array": "{}",
+              "n_jobs_out": "Missing data key: Loaded 0 jobs"
             },
-            "tones": { "json": "ok", "parseJobsResponse": "ok", "handleApiPayload": "ok" },
-            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
+            "tones": {
+              "n_response": "ok",
+              "d_ok": "ok",
+              "n_http_err": "idle",
+              "d_array": "ok",
+              "n_jobs_out": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Handle null payloads and HTTP failures cleanly without crashing.",
+            "caption": "Handle null payloads and failed responses safely without crashing.",
+            "activeNodeId": "n_http_err",
+            "activeEdge": [
+              "d_ok",
+              "n_http_err"
+            ],
+            "visitedNodeIds": [
+              "n_response",
+              "d_ok",
+              "n_http_err",
+              "d_array",
+              "n_jobs_out"
+            ],
+            "branchLabel": "HTTP 404 response: HTTP error 404",
+            "tone": "error",
             "values": {
-              "json": "null or HTTP 404 response",
-              "parseJobsResponse": "Null payload: 0 (returns [] safely)",
-              "handleApiPayload": "HTTP 404 response: HTTP error 404"
+              "n_http_err": "HTTP 404 response: HTTP error 404",
+              "d_array": "null",
+              "n_jobs_out": "Null payload: 0"
             },
-            "tones": { "json": "idle", "parseJobsResponse": "ok", "handleApiPayload": "error" },
-            "arrows": [["json", "parseJobsResponse"], ["parseJobsResponse", "handleApiPayload"]]
+            "tones": {
+              "n_response": "data",
+              "d_ok": "data",
+              "n_http_err": "error",
+              "d_array": "ok",
+              "n_jobs_out": "ok"
+            }
           }
         ]
       }
@@ -275,54 +605,94 @@
         "template": "states",
         "title": "Mutually Exclusive 3-State RequestView Transitions",
         "states": [
-          { "id": "loading", "label": "loading (Loading...)" },
-          { "id": "error", "label": "error (Something went wrong)" },
-          { "id": "success", "label": "success (Done)" }
+          {
+            "id": "loading",
+            "label": "loading",
+            "summary": "<div>Loading...</div>"
+          },
+          {
+            "id": "error",
+            "label": "error",
+            "summary": "<div>Something went wrong</div>"
+          },
+          {
+            "id": "success",
+            "label": "success",
+            "summary": "<div>Done</div>"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Track one mutually exclusive status across loading, error, and success.",
+            "caption": "Model one mutually exclusive request status starting at loading.",
             "currentState": "loading",
             "transition": {
               "from": "loading",
               "to": "success",
-              "label": { "var": "renderRequestView", "line": 1 }
+              "label": {
+                "text": "'loading' | 'error' | 'success'"
+              }
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "loading": "Request in flight",
+              "error": "Inactive until failure",
+              "success": "Awaiting JSON payload"
+            }
           },
           {
-            "at": "say5",
-            "caption": "Return distinct div markup per stage inside RequestView component.",
+            "at": "say7",
+            "caption": "Render distinct branch markup for every network request stage.",
             "currentState": "error",
             "transition": {
               "from": "loading",
               "to": "error",
-              "label": { "out": 2 }
+              "label": {
+                "out": 2
+              }
             },
-            "tone": "error"
+            "tone": "error",
+            "summaries": {
+              "loading": "Spinner replaced cleanly",
+              "error": "<div>Something went wrong</div>",
+              "success": "Skipped on error"
+            }
           },
           {
             "at": "say10",
-            "caption": "Output loading indicator, error message, and done element cleanly.",
+            "caption": "Output loading indicator, error message, and done view cleanly.",
             "currentState": "success",
             "transition": {
-              "from": "loading",
+              "from": "error",
               "to": "success",
-              "label": { "out": 3 }
+              "label": {
+                "out": 3
+              }
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "loading": "<div>Loading...</div>",
+              "error": "<div>Something went wrong</div>",
+              "success": "<div>Done</div>"
+            }
           },
           {
             "at": "say12",
-            "caption": "Clear previous error banners automatically by switching back to loading.",
+            "caption": "Switch status back to loading to clear any old error state.",
             "currentState": "loading",
             "transition": {
               "from": "error",
               "to": "loading",
-              "label": { "out": 1 }
+              "label": {
+                "out": 1
+              }
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "loading": "<div>Loading...</div>",
+              "error": "Old banner cleared",
+              "success": "Waiting for retry"
+            }
           }
         ]
       },
@@ -330,56 +700,89 @@
         "template": "states",
         "title": "Mutually Exclusive 3-State RequestView Transitions",
         "states": [
-          { "id": "loading", "label": "loading (Loading...)" },
-          { "id": "error", "label": "error (Something went wrong)" },
-          { "id": "success", "label": "success (Done)" }
+          {
+            "id": "loading",
+            "label": "loading",
+            "summary": "<div>Loading...</div>"
+          },
+          {
+            "id": "error",
+            "label": "error",
+            "summary": "<div>Something went wrong</div>"
+          },
+          {
+            "id": "success",
+            "label": "success",
+            "summary": "<div>Done</div>"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Track one mutually exclusive status across loading, error, and success.",
+            "caption": "Model one mutually exclusive request status starting at loading.",
             "currentState": "loading",
             "transition": {
               "from": "loading",
               "to": "success",
-              "label": "useState<'loading' | 'error' | 'success'>('loading')"
+              "label": "'loading' | 'error' | 'success'"
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "loading": "Request in flight",
+              "error": "Inactive until failure",
+              "success": "Awaiting JSON payload"
+            }
           },
           {
-            "at": "say5",
-            "caption": "Return distinct div markup per stage inside RequestView component.",
+            "at": "say7",
+            "caption": "Render distinct branch markup for every network request stage.",
             "currentState": "error",
             "transition": {
               "from": "loading",
               "to": "error",
-              "label": "error -> <div>Something went wrong</div>"
+              "label": "error   -> <div>Something went wrong</div>"
             },
-            "tone": "error"
+            "tone": "error",
+            "summaries": {
+              "loading": "Spinner replaced cleanly",
+              "error": "<div>Something went wrong</div>",
+              "success": "Skipped on error"
+            }
           },
           {
             "at": "say10",
-            "caption": "Output loading indicator, error message, and done element cleanly.",
+            "caption": "Output loading indicator, error message, and done view cleanly.",
             "currentState": "success",
             "transition": {
-              "from": "loading",
+              "from": "error",
               "to": "success",
               "label": "success -> <div>Done</div>"
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "loading": "<div>Loading...</div>",
+              "error": "<div>Something went wrong</div>",
+              "success": "<div>Done</div>"
+            }
           },
           {
             "at": "say12",
-            "caption": "Clear previous error banners automatically by switching back to loading.",
+            "caption": "Switch status back to loading to clear any old error state.",
             "currentState": "loading",
             "transition": {
               "from": "error",
               "to": "loading",
-              "label": "loading -> <div>Loading...</div> (error cleared)"
+              "label": "loading -> <div>Loading...</div>"
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "loading": "<div>Loading...</div>",
+              "error": "Old banner cleared",
+              "success": "Waiting for retry"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -387,146 +790,224 @@
       "partTitle": "Refetching on [search] & Ignoring Stale Responses with a Cleanup Flag",
       "codeHash": "092c057297d1c1b86cedc3776ef3380cff4d49771632843631f89e75fd764998",
       "spec": {
-        "template": "compare",
-        "title": "Unguarded Fetch Race vs Cleanup Flag (let cancelled = false)",
-        "leftLabel": "No Cleanup Guard (Stale Overwrite)",
-        "rightLabel": "With Cleanup Guard (cancelled = true)",
+        "template": "sequence",
+        "title": "Race Guard: Cleanup Flag Cancels Stale 'react' Reply Before 'node'",
+        "actors": [
+          "SearchBox",
+          "ReqReact",
+          "ReqNode",
+          "Screen"
+        ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Spot slow earlier search replies overwriting fresher screen results.",
-            "left": {
-              "code": "Slow 'react' finishes AFTER fast 'node'",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "Fast 'node' response sets screen first",
-              "result": { "out": 2 },
-              "tone": "data",
-              "checks": []
-            }
+            "caption": "Watch slow react reply overwrite fresh node screen results.",
+            "activeActor": "Screen",
+            "messages": [
+              {
+                "from": "SearchBox",
+                "to": "ReqReact",
+                "label": {
+                  "text": "'react'"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ReqNode",
+                "to": "Screen",
+                "label": {
+                  "var": "shown",
+                  "line": 2
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ReqReact",
+                "to": "Screen",
+                "label": {
+                  "out": 1
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Flip local cancelled flag inside cleanup before invoking state setters.",
-            "left": {
-              "code": "No return () => { cancelled = true; }",
-              "result": { "var": "req1Cancelled", "line": 3 },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "return () => { cancelled = true; };",
-              "result": { "text": "cancelled" },
-              "tone": "ok",
-              "checks": []
-            }
+            "caption": "Flip cancelled flag inside cleanup before new search runs.",
+            "activeActor": "ReqReact",
+            "messages": [
+              {
+                "from": "SearchBox",
+                "to": "ReqReact",
+                "label": {
+                  "text": "cancelled = true"
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "ReqReact",
+                "to": "ReqReact",
+                "label": {
+                  "var": "req1Cancelled",
+                  "line": 3
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Keep fresh node results safe while ignoring late stale react reply.",
-            "left": {
-              "code": "Late 'react' overwrites screen!",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "if (!cancelled) setJobs(data);",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
-            }
+            "caption": "Ignore stale react payload so fresh node jobs stay on screen.",
+            "activeActor": "ReqNode",
+            "messages": [
+              {
+                "from": "SearchBox",
+                "to": "ReqNode",
+                "label": {
+                  "text": "'node'"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ReqNode",
+                "to": "Screen",
+                "label": {
+                  "text": "'node jobs'"
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "ReqReact",
+                "to": "Screen",
+                "label": {
+                  "text": "cancelled"
+                },
+                "tone": "idle"
+              }
+            ]
           },
           {
             "at": "say10",
-            "caption": "Compare stale overwrite failure against guarded latest search output.",
-            "left": {
-              "code": "simulateSearchRace(false)",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "simulateSearchRace(true)",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
-            }
+            "caption": "Compare unguarded stale overwrite against guarded node output.",
+            "activeActor": "Screen",
+            "messages": [
+              {
+                "from": "ReqReact",
+                "to": "Screen",
+                "label": {
+                  "out": 1
+                },
+                "tone": "error"
+              },
+              {
+                "from": "ReqNode",
+                "to": "Screen",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Unguarded Fetch Race vs Cleanup Flag (let cancelled = false)",
-        "leftLabel": "No Cleanup Guard (Stale Overwrite)",
-        "rightLabel": "With Cleanup Guard (cancelled = true)",
+        "template": "sequence",
+        "title": "Race Guard: Cleanup Flag Cancels Stale 'react' Reply Before 'node'",
+        "actors": [
+          "SearchBox",
+          "ReqReact",
+          "ReqNode",
+          "Screen"
+        ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Spot slow earlier search replies overwriting fresher screen results.",
-            "left": {
-              "code": "Slow 'react' finishes AFTER fast 'node'",
-              "result": "Shows react jobs even while box says 'node'!",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "Fast 'node' response sets screen first",
-              "result": "Screen displays fresh node jobs cleanly",
-              "tone": "data",
-              "checks": []
-            }
+            "caption": "Watch slow react reply overwrite fresh node screen results.",
+            "activeActor": "Screen",
+            "messages": [
+              {
+                "from": "SearchBox",
+                "to": "ReqReact",
+                "label": "'react'",
+                "tone": "data"
+              },
+              {
+                "from": "ReqNode",
+                "to": "Screen",
+                "label": "empty",
+                "tone": "data"
+              },
+              {
+                "from": "ReqReact",
+                "to": "Screen",
+                "label": "Without cleanup flag: react jobs (STALE!)",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Flip local cancelled flag inside cleanup before invoking state setters.",
-            "left": {
-              "code": "No return () => { cancelled = true; }",
-              "result": "req1Cancelled stays false forever",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "return () => { cancelled = true; };",
-              "result": "Cleanup marks superseded Request 1 cancelled",
-              "tone": "ok",
-              "checks": []
-            }
+            "caption": "Flip cancelled flag inside cleanup before new search runs.",
+            "activeActor": "ReqReact",
+            "messages": [
+              {
+                "from": "SearchBox",
+                "to": "ReqReact",
+                "label": "cancelled = true",
+                "tone": "ok"
+              },
+              {
+                "from": "ReqReact",
+                "to": "ReqReact",
+                "label": "false",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Keep fresh node results safe while ignoring late stale react reply.",
-            "left": {
-              "code": "Late 'react' overwrites screen!",
-              "result": "Without cleanup flag: react jobs (STALE!)",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "if (!cancelled) setJobs(data);",
-              "result": "With cleanup flag: node jobs (stale reply ignored)",
-              "tone": "ok",
-              "checks": []
-            }
+            "caption": "Ignore stale react payload so fresh node jobs stay on screen.",
+            "activeActor": "ReqNode",
+            "messages": [
+              {
+                "from": "SearchBox",
+                "to": "ReqNode",
+                "label": "'node'",
+                "tone": "data"
+              },
+              {
+                "from": "ReqNode",
+                "to": "Screen",
+                "label": "'node jobs'",
+                "tone": "ok"
+              },
+              {
+                "from": "ReqReact",
+                "to": "Screen",
+                "label": "cancelled",
+                "tone": "idle"
+              }
+            ]
           },
           {
             "at": "say10",
-            "caption": "Compare stale overwrite failure against guarded latest search output.",
-            "left": {
-              "code": "simulateSearchRace(false)",
-              "result": "react jobs (STALE!)",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "simulateSearchRace(true)",
-              "result": "node jobs (always matches latest search)",
-              "tone": "ok",
-              "checks": []
-            }
+            "caption": "Compare unguarded stale overwrite against guarded node output.",
+            "activeActor": "Screen",
+            "messages": [
+              {
+                "from": "ReqReact",
+                "to": "Screen",
+                "label": "Without cleanup flag: react jobs (STALE!)",
+                "tone": "error"
+              },
+              {
+                "from": "ReqNode",
+                "to": "Screen",
+                "label": "With cleanup flag:    node jobs",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -536,104 +1017,446 @@
       "partTitle": "Putting It Together: PinIT Live Job Feed with Retry Button",
       "codeHash": "28165134337be50eb2ffb39672da207f6adcb209110b9547af68dfc6b2e07505",
       "spec": {
-        "template": "boxes",
-        "title": "PinIT Live Job Feed: Failed Attempt -> Retry Counter -> Success",
-        "boxes": [
-          { "id": "firstTry", "label": "firstTry", "tappable": true },
-          { "id": "runFeedAttempt", "label": "runFeedAttempt", "tappable": true },
-          { "id": "retryTry", "label": "retryTry", "tappable": true }
+        "template": "architecture-map",
+        "title": "PinIT Live Job Feed: RetryState -> FetchGuard -> JobFeed",
+        "groups": [
+          {
+            "id": "g_retry",
+            "label": "RetryState",
+            "tone": "data"
+          },
+          {
+            "id": "g_guard",
+            "label": "FetchGuard",
+            "tone": "ok"
+          },
+          {
+            "id": "g_feed",
+            "label": "JobFeed",
+            "tone": "ok"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n_attempt",
+            "label": "attempt",
+            "groupId": "g_retry",
+            "subtitle": "Retry Counter",
+            "tappable": true
+          },
+          {
+            "id": "n_cancelled",
+            "label": "cancelled",
+            "groupId": "g_guard",
+            "subtitle": "Cleanup Guard",
+            "tappable": true
+          },
+          {
+            "id": "n_parser",
+            "label": "parseJobsResponse",
+            "groupId": "g_guard",
+            "subtitle": "Safe JSON Parser",
+            "tappable": true
+          },
+          {
+            "id": "n_view",
+            "label": "RequestView",
+            "groupId": "g_feed",
+            "subtitle": "Status & Cards",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_attempt",
+            "to": "n_cancelled",
+            "label": "useEffect"
+          },
+          {
+            "from": "n_cancelled",
+            "to": "n_parser",
+            "label": "res.ok"
+          },
+          {
+            "from": "n_parser",
+            "to": "n_view",
+            "label": "setJobs"
+          },
+          {
+            "from": "n_view",
+            "to": "n_attempt",
+            "label": "Retry",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Increment attempt counter state inside effect dependencies on retry click.",
-            "values": {
-              "firstTry": { "text": "attempt" },
-              "runFeedAttempt": { "var": "runFeedAttempt", "line": 5 },
-              "retryTry": { "text": "" }
+            "caption": "Increment attempt counter state on retry button click.",
+            "activeGroupId": "g_retry",
+            "activeNodeId": "n_attempt",
+            "activeEdge": [
+              "n_attempt",
+              "n_cancelled"
+            ],
+            "packetLabel": {
+              "text": "[attempt]"
             },
-            "tones": { "firstTry": "data", "runFeedAttempt": "data", "retryTry": "idle" }
+            "tone": "data",
+            "values": {
+              "n_attempt": {
+                "text": "attempt"
+              },
+              "n_cancelled": {
+                "text": "useEffect"
+              },
+              "n_parser": {
+                "text": "res.ok"
+              },
+              "n_view": {
+                "text": "error"
+              }
+            },
+            "badges": {
+              "n_attempt": "trigger",
+              "n_view": "Try Again"
+            },
+            "tones": {
+              "n_attempt": "data",
+              "n_cancelled": "idle",
+              "n_parser": "idle",
+              "n_view": "idle"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Route failed first fetch safely into RequestView error view.",
+            "activeGroupId": "g_feed",
+            "activeNodeId": "n_view",
+            "activeEdges": [
+              [
+                "n_parser",
+                "n_view"
+              ],
+              [
+                "n_view",
+                "n_attempt"
+              ]
+            ],
+            "packetLabel": {
+              "out": 1
+            },
+            "tone": "error",
+            "values": {
+              "n_attempt": {
+                "var": "firstTry",
+                "line": 10
+              },
+              "n_cancelled": {
+                "text": "cancelled"
+              },
+              "n_parser": {
+                "out": 1
+              },
+              "n_view": {
+                "text": "Something went wrong"
+              }
+            },
+            "badges": {
+              "n_attempt": "failed",
+              "n_view": "Retry"
+            },
+            "tones": {
+              "n_attempt": "error",
+              "n_cancelled": "data",
+              "n_parser": "error",
+              "n_view": "error"
+            }
           },
           {
             "at": "say6",
-            "caption": "Recover from failure cleanly when retry parses valid job arrays.",
-            "values": {
-              "firstTry": { "var": "firstTry", "line": 10 },
-              "runFeedAttempt": { "var": "parseJobsResponse", "line": 1 },
-              "retryTry": { "var": "retryTry", "line": 11 }
+            "caption": "Run retry fetch and parse valid job array on recovery.",
+            "activeGroupId": "g_guard",
+            "activeNodeId": "n_parser",
+            "activeEdges": [
+              [
+                "n_attempt",
+                "n_cancelled"
+              ],
+              [
+                "n_cancelled",
+                "n_parser"
+              ]
+            ],
+            "packetLabel": {
+              "out": 2
             },
-            "tones": { "firstTry": "error", "runFeedAttempt": "ok", "retryTry": "ok" }
-          },
-          {
-            "at": "say7",
-            "caption": "Simulate failed first fetch followed by clean successful retry attempt.",
+            "tone": "ok",
             "values": {
-              "firstTry": { "out": 1 },
-              "runFeedAttempt": { "out": 2 },
-              "retryTry": { "out": 3 }
+              "n_attempt": {
+                "var": "retryTry",
+                "line": 11
+              },
+              "n_cancelled": {
+                "text": "cancelled"
+              },
+              "n_parser": {
+                "out": 2
+              },
+              "n_view": {
+                "text": "Done"
+              }
             },
-            "tones": { "firstTry": "error", "runFeedAttempt": "ok", "retryTry": "ok" }
+            "badges": {
+              "n_cancelled": "guarded",
+              "n_parser": "parsed"
+            },
+            "tones": {
+              "n_attempt": "ok",
+              "n_cancelled": "ok",
+              "n_parser": "ok",
+              "n_view": "data"
+            }
           },
           {
             "at": "say8",
-            "caption": "Confirm graceful error handling and populated frontend role after retry.",
-            "values": {
-              "firstTry": { "out": 1 },
-              "runFeedAttempt": { "out": 2 },
-              "retryTry": { "out": 3 }
+            "caption": "Confirm retry succeeds and displays populated Frontend role.",
+            "activeGroupId": "g_feed",
+            "activeNodeId": "n_view",
+            "activeEdge": [
+              "n_parser",
+              "n_view"
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "firstTry": "idle", "runFeedAttempt": "ok", "retryTry": "ok" }
+            "tone": "ok",
+            "values": {
+              "n_attempt": {
+                "out": 1
+              },
+              "n_cancelled": {
+                "text": "cancelled"
+              },
+              "n_parser": {
+                "out": 2
+              },
+              "n_view": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "n_parser": "live roles",
+              "n_view": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_attempt": "ok",
+              "n_cancelled": "ok",
+              "n_parser": "ok",
+              "n_view": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "PinIT Live Job Feed: Failed Attempt -> Retry Counter -> Success",
-        "boxes": [
-          { "id": "firstTry", "label": "firstTry", "tappable": true },
-          { "id": "runFeedAttempt", "label": "runFeedAttempt", "tappable": true },
-          { "id": "retryTry", "label": "retryTry", "tappable": true }
+        "template": "architecture-map",
+        "title": "PinIT Live Job Feed: RetryState -> FetchGuard -> JobFeed",
+        "groups": [
+          {
+            "id": "g_retry",
+            "label": "RetryState",
+            "tone": "data"
+          },
+          {
+            "id": "g_guard",
+            "label": "FetchGuard",
+            "tone": "ok"
+          },
+          {
+            "id": "g_feed",
+            "label": "JobFeed",
+            "tone": "ok"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n_attempt",
+            "label": "attempt",
+            "groupId": "g_retry",
+            "subtitle": "Retry Counter",
+            "tappable": true
+          },
+          {
+            "id": "n_cancelled",
+            "label": "cancelled",
+            "groupId": "g_guard",
+            "subtitle": "Cleanup Guard",
+            "tappable": true
+          },
+          {
+            "id": "n_parser",
+            "label": "parseJobsResponse",
+            "groupId": "g_guard",
+            "subtitle": "Safe JSON Parser",
+            "tappable": true
+          },
+          {
+            "id": "n_view",
+            "label": "RequestView",
+            "groupId": "g_feed",
+            "subtitle": "Status & Cards",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_attempt",
+            "to": "n_cancelled",
+            "label": "useEffect"
+          },
+          {
+            "from": "n_cancelled",
+            "to": "n_parser",
+            "label": "res.ok"
+          },
+          {
+            "from": "n_parser",
+            "to": "n_view",
+            "label": "setJobs"
+          },
+          {
+            "from": "n_view",
+            "to": "n_attempt",
+            "label": "Retry",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Increment attempt counter state inside effect dependencies on retry click.",
+            "caption": "Increment attempt counter state on retry button click.",
+            "activeGroupId": "g_retry",
+            "activeNodeId": "n_attempt",
+            "activeEdge": [
+              "n_attempt",
+              "n_cancelled"
+            ],
+            "packetLabel": "[attempt]",
+            "tone": "data",
             "values": {
-              "firstTry": "attempt = 0 -> clicks Retry -> attempt = 1",
-              "runFeedAttempt": "useEffect watches [attempt] to re-fetch",
-              "retryTry": "(awaiting retry response)"
+              "n_attempt": "attempt",
+              "n_cancelled": "useEffect",
+              "n_parser": "res.ok",
+              "n_view": "error"
             },
-            "tones": { "firstTry": "data", "runFeedAttempt": "data", "retryTry": "idle" }
+            "badges": {
+              "n_attempt": "trigger",
+              "n_view": "Try Again"
+            },
+            "tones": {
+              "n_attempt": "data",
+              "n_cancelled": "idle",
+              "n_parser": "idle",
+              "n_view": "idle"
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Route failed first fetch safely into RequestView error view.",
+            "activeGroupId": "g_feed",
+            "activeNodeId": "n_view",
+            "activeEdges": [
+              [
+                "n_parser",
+                "n_view"
+              ],
+              [
+                "n_view",
+                "n_attempt"
+              ]
+            ],
+            "packetLabel": "Attempt 1: error | jobs: 0",
+            "tone": "error",
+            "values": {
+              "n_attempt": "{\"attempt\":1,\"status\":\"error\",\"jobs\":[]}",
+              "n_cancelled": "cancelled",
+              "n_parser": "Attempt 1: error | jobs: 0",
+              "n_view": "Something went wrong"
+            },
+            "badges": {
+              "n_attempt": "failed",
+              "n_view": "Retry"
+            },
+            "tones": {
+              "n_attempt": "error",
+              "n_cancelled": "data",
+              "n_parser": "error",
+              "n_view": "error"
+            }
           },
           {
             "at": "say6",
-            "caption": "Recover from failure cleanly when retry parses valid job arrays.",
+            "caption": "Run retry fetch and parse valid job array on recovery.",
+            "activeGroupId": "g_guard",
+            "activeNodeId": "n_parser",
+            "activeEdges": [
+              [
+                "n_attempt",
+                "n_cancelled"
+              ],
+              [
+                "n_cancelled",
+                "n_parser"
+              ]
+            ],
+            "packetLabel": "Attempt 2: success | jobs: 2",
+            "tone": "ok",
             "values": {
-              "firstTry": "Initial server failure -> status: 'error'",
-              "runFeedAttempt": "parseJobsResponse extracts 2 live roles",
-              "retryTry": "Retry succeeds -> status: 'success'"
+              "n_attempt": "{\"attempt\":2,\"status\":\"success\",\"jobs\":[{\"id\":…",
+              "n_cancelled": "cancelled",
+              "n_parser": "Attempt 2: success | jobs: 2",
+              "n_view": "Done"
             },
-            "tones": { "firstTry": "error", "runFeedAttempt": "ok", "retryTry": "ok" }
-          },
-          {
-            "at": "say7",
-            "caption": "Simulate failed first fetch followed by clean successful retry attempt.",
-            "values": {
-              "firstTry": "Attempt 1: error | jobs: 0",
-              "runFeedAttempt": "Attempt 2: success | jobs: 2",
-              "retryTry": "First role: Frontend"
+            "badges": {
+              "n_cancelled": "guarded",
+              "n_parser": "parsed"
             },
-            "tones": { "firstTry": "error", "runFeedAttempt": "ok", "retryTry": "ok" }
+            "tones": {
+              "n_attempt": "ok",
+              "n_cancelled": "ok",
+              "n_parser": "ok",
+              "n_view": "data"
+            }
           },
           {
             "at": "say8",
-            "caption": "Confirm graceful error handling and populated frontend role after retry.",
+            "caption": "Confirm retry succeeds and displays populated Frontend role.",
+            "activeGroupId": "g_feed",
+            "activeNodeId": "n_view",
+            "activeEdge": [
+              "n_parser",
+              "n_view"
+            ],
+            "packetLabel": "First role: Frontend",
+            "tone": "ok",
             "values": {
-              "firstTry": "Attempt 1 failed cleanly with 0 crashes",
-              "runFeedAttempt": "Attempt 2 populated 2 live PinIT jobs",
-              "retryTry": "First role: Frontend ready on screen"
+              "n_attempt": "Attempt 1: error | jobs: 0",
+              "n_cancelled": "cancelled",
+              "n_parser": "Attempt 2: success | jobs: 2",
+              "n_view": "First role: Frontend"
             },
-            "tones": { "firstTry": "idle", "runFeedAttempt": "ok", "retryTry": "ok" }
+            "badges": {
+              "n_parser": "live roles",
+              "n_view": "First role: Frontend"
+            },
+            "tones": {
+              "n_attempt": "ok",
+              "n_cancelled": "ok",
+              "n_parser": "ok",
+              "n_view": "ok"
+            }
           }
         ]
       }

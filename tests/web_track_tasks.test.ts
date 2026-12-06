@@ -24,6 +24,8 @@ import { findForbiddenJs } from '../src/lib/code/js/jsGuard';
 import { compileTsSync } from '../src/lib/code/ts/compileTs';
 import { executeTypeScriptTask, executeHtmlCssTask } from '../src/lib/code/runners/webTaskRunner';
 import { buildJsTaskScript } from '../src/lib/code/runners/jsTaskScript';
+import { COURSES_REGISTRY } from '../src/lib/data/coursesData';
+import { evaluateNonCodingExam } from '../src/lib/courses/gradeTest';
 import { KNOWN_CONSTANT_TASKS } from './known_constant_tasks';
 import { KNOWN_LOW_INPUT_TASKS } from './known_low_input_tasks';
 
@@ -590,13 +592,14 @@ test('task checks with fewer than 3 distinct inputs fail gate unless in KNOWN_LO
   const detectedLow: string[] = [];
   for (const course of WEB_COURSES) {
     const checkDays = course.courseId === 'course-fullstack-js' ? 120 : 30;
+    const isReactCourse = course.courseId === 'course-react-web';
     for (let i = 0; i < checkDays; i++) {
       const cfg = course.configs[i];
-      if (cfg.eLanguage !== 'html' && cfg.eLanguage !== 'css') {
+      if (cfg.examFormat !== 'three-page' && cfg.eLanguage !== 'html' && cfg.eLanguage !== 'css') {
         const id = `${course.prefix}-exam-day-${i + 1}`;
         if (countDistinctInputs(cfg.eTest || '') < 3) detectedLow.push(id);
       }
-      if (cfg.aLanguage !== 'html' && cfg.aLanguage !== 'css') {
+      if (!isReactCourse && !cfg.omitAssignment && cfg.aLanguage !== 'html' && cfg.aLanguage !== 'css') {
         const id = `${course.prefix}-assign-day-${i + 1}`;
         if (countDistinctInputs(cfg.aTest || '') < 3) detectedLow.push(id);
       }
@@ -612,16 +615,32 @@ test('task checks with fewer than 3 distinct inputs fail gate unless in KNOWN_LO
 
 for (const course of WEB_COURSES) {
   const solutions = loadSolutions(course.solutions);
+  const isReactCourse = course.courseId === 'course-react-web';
 
   test(`${course.name}: expected days, practice tasks and reference answers`, () => {
     const expectedDays = course.courseId === 'course-fullstack-js' ? 120 : (course.courseId === 'course-react-web' || course.courseId === 'course-node-web' ? 60 : 30);
     assert.equal(course.configs.length, expectedDays, `${course.name} must have ${expectedDays} day configs`);
+    if (isReactCourse) {
+      const reg = COURSES_REGISTRY.find((c) => c.id === 'course-react-web')!;
+      assert.equal(reg.quests.filter((q) => /-exam-day-\d+$/.test(q.id)).length, 60, 'course-react-web must have 60 exams');
+      assert.equal(reg.quests.filter((q) => /-assign-day-\d+$/.test(q.id)).length, 0, 'course-react-web must have 0 assignments');
+    }
     const checkDays = course.courseId === 'course-fullstack-js' ? 120 : 30;
     for (let i = 0; i < checkDays; i++) {
-      const solE = solutions[`${course.prefix}-exam-day-${i + 1}`];
-      const solA = solutions[`${course.prefix}-assign-day-${i + 1}`];
-      assert.ok(solE && solE.trim().length > 0, `Day ${i + 1} Practice 1 (exam) missing reference answer`);
-      assert.ok(solA && solA.trim().length > 0, `Day ${i + 1} Practice 2 (assign) missing reference answer`);
+      const cfg = course.configs[i];
+      if (cfg.examFormat === 'three-page') {
+        assert.ok(cfg.nonCodingExam, `Day ${i + 1} three-page exam missing nonCodingExam spec`);
+        assert.equal(cfg.nonCodingExam.page1Mcqs.length, 3, `Day ${i + 1} three-page exam must have 3 MCQs`);
+        assert.ok(cfg.nonCodingExam.page2Match.pairs.length >= 4, `Day ${i + 1} three-page exam must have >= 4 match pairs`);
+        assert.ok(cfg.nonCodingExam.page3Blanks.blanks.length >= 3, `Day ${i + 1} three-page exam must have >= 3 blanks`);
+      } else {
+        const solE = solutions[`${course.prefix}-exam-day-${i + 1}`];
+        assert.ok(solE && solE.trim().length > 0, `Day ${i + 1} Practice 1 (exam) missing reference answer`);
+      }
+      if (!isReactCourse && !cfg.omitAssignment) {
+        const solA = solutions[`${course.prefix}-assign-day-${i + 1}`];
+        assert.ok(solA && solA.trim().length > 0, `Day ${i + 1} Practice 2 (assign) missing reference answer`);
+      }
     }
   });
 
@@ -629,23 +648,49 @@ for (const course of WEB_COURSES) {
     const checkDays = course.courseId === 'course-fullstack-js' ? 120 : 30;
     for (let i = 0; i < checkDays; i++) {
       const cfg = course.configs[i];
+      if (cfg.examFormat === 'three-page' && cfg.nonCodingExam) {
+        const spec = cfg.nonCodingExam;
+        const passSub = {
+          page1Answers: spec.page1Mcqs.map((q) => q.answerIndex),
+          page2Matches: Object.fromEntries(spec.page2Match.pairs.map((p) => [p.id, p.right])),
+          page3Blanks: spec.page3Blanks.blanks.map((b) => b.answer),
+        };
+        const passGrade = evaluateNonCodingExam(spec, passSub);
+        assert.ok(passGrade.ok && passGrade.passed, `Day ${i + 1} three-page exam reference submission must pass`);
+        const failSub = {
+          page1Answers: spec.page1Mcqs.map((q) => (q.answerIndex + 1) % q.options.length),
+          page2Matches: Object.fromEntries(spec.page2Match.pairs.map((p) => [p.id, ''])),
+          page3Blanks: spec.page3Blanks.blanks.map(() => 'wrong_answer'),
+        };
+        const failGrade = evaluateNonCodingExam(spec, failSub);
+        assert.ok(failGrade.ok && !failGrade.passed, `Day ${i + 1} three-page exam wrong submission must fail`);
+      }
+
       const tasks = [
-        {
-          name: 'Practice 1',
-          id: `${course.prefix}-exam-day-${i + 1}`,
-          starter: cfg.eStarter || '',
-          check: cfg.eTest || '',
-          lang: cfg.eLanguage || 'typescript',
-          solution: solutions[`${course.prefix}-exam-day-${i + 1}`]!,
-        },
-        {
-          name: 'Practice 2',
-          id: `${course.prefix}-assign-day-${i + 1}`,
-          starter: cfg.aStarter || '',
-          check: cfg.aTest || '',
-          lang: cfg.aLanguage || 'typescript',
-          solution: solutions[`${course.prefix}-assign-day-${i + 1}`]!,
-        },
+        ...(cfg.examFormat === 'three-page'
+          ? []
+          : [
+              {
+                name: isReactCourse ? 'Exam' : 'Practice 1',
+                id: `${course.prefix}-exam-day-${i + 1}`,
+                starter: cfg.eStarter || '',
+                check: cfg.eTest || '',
+                lang: cfg.eLanguage || 'typescript',
+                solution: solutions[`${course.prefix}-exam-day-${i + 1}`]!,
+              },
+            ]),
+        ...(!isReactCourse && !cfg.omitAssignment
+          ? [
+              {
+                name: 'Practice 2',
+                id: `${course.prefix}-assign-day-${i + 1}`,
+                starter: cfg.aStarter || '',
+                check: cfg.aTest || '',
+                lang: cfg.aLanguage || 'typescript',
+                solution: solutions[`${course.prefix}-assign-day-${i + 1}`]!,
+              },
+            ]
+          : []),
       ];
 
       for (const t of tasks) {

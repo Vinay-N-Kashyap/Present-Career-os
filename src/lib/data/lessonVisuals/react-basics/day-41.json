@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 41,
+  "generatedAt": "2026-12-06T13:47:49.362Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -16,26 +20,102 @@
           {
             "at": "say2",
             "caption": "Avoid shipping heavy formatting libraries to browsers for read-only views.",
-            "left": { "code": "All libraries shipped to client", "result": { "text": "traditionalKb" }, "tone": "error", "checks": ["Bloats phone download"] },
-            "right": { "code": "Keep parsers strictly on server", "result": { "text": "serverOnlyKb" }, "tone": "ok", "checks": ["Zero parser bytes"] }
+            "left": {
+              "code": "All libraries shipped to client",
+              "result": {
+                "text": "traditionalKb"
+              },
+              "tone": "error",
+              "checks": [
+                "Bloats phone download"
+              ]
+            },
+            "right": {
+              "code": "Keep parsers strictly on server",
+              "result": {
+                "text": "serverOnlyKb"
+              },
+              "tone": "ok",
+              "checks": [
+                "Zero parser bytes"
+              ]
+            }
           },
           {
             "at": "say11",
             "caption": "Calculate exact bundle savings and numeric percentage cleanly for PinIT.",
-            "left": { "code": "1000KB client JS download", "result": { "text": "traditionalKb" }, "tone": "error", "checks": ["Slow initial parse"] },
-            "right": { "code": "calculateBundleSavings(1000, 700)", "result": { "out": 1 }, "tone": "ok", "checks": ["Seventy percent cut"] }
+            "left": {
+              "code": "1000KB client JS download",
+              "result": {
+                "text": "traditionalKb"
+              },
+              "tone": "error",
+              "checks": [
+                "Slow initial parse"
+              ]
+            },
+            "right": {
+              "code": "calculateBundleSavings(1000, 700)",
+              "result": {
+                "out": 1
+              },
+              "tone": "ok",
+              "checks": [
+                "Seventy percent cut"
+              ]
+            }
           },
           {
             "at": "say12",
             "caption": "Round fractional savings ratios cleanly to one decimal as a number.",
-            "left": { "code": "String from .toFixed(1)", "result": { "text": "percentage" }, "tone": "error", "checks": ["Fails strict === check"] },
-            "right": { "code": "+((server / total) * 100).toFixed(1)", "result": { "out": 2 }, "tone": "ok", "checks": ["Exact numeric value"] }
+            "left": {
+              "code": "String from .toFixed(1)",
+              "result": {
+                "text": "percentage"
+              },
+              "tone": "error",
+              "checks": [
+                "Fails strict === check"
+              ]
+            },
+            "right": {
+              "code": "+((server / total) * 100).toFixed(1)",
+              "result": {
+                "var": "percentage",
+                "line": 2,
+                "hit": 2
+              },
+              "tone": "ok",
+              "checks": [
+                "Exact numeric value"
+              ]
+            }
           },
           {
             "at": "say15",
-            "caption": "Eliminate client JavaScript completely on pure static Server Component pages.",
-            "left": { "code": "400KB unnecessary JS", "result": { "out": 4 }, "tone": "idle", "checks": ["Pure client tool baseline"] },
-            "right": { "code": "calculateBundleSavings(400, 400)", "result": { "out": 5 }, "tone": "ok", "checks": ["Full server offload"] }
+            "caption": "Reach full bundle savings on pure static article pages.",
+            "left": {
+              "code": "Pure client tool baseline",
+              "result": {
+                "out": 4
+              },
+              "tone": "idle",
+              "checks": [
+                "Zero server offload"
+              ]
+            },
+            "right": {
+              "code": "calculateBundleSavings(400, 400)",
+              "result": {
+                "var": "percentage",
+                "line": 2,
+                "hit": 5
+              },
+              "tone": "ok",
+              "checks": [
+                "Full server offload"
+              ]
+            }
           }
         ]
       },
@@ -48,26 +128,82 @@
           {
             "at": "say2",
             "caption": "Avoid shipping heavy formatting libraries to browsers for read-only views.",
-            "left": { "code": "All libraries shipped to client", "result": "1,000 KB total browser JS", "tone": "error", "checks": ["Bloats phone download"] },
-            "right": { "code": "Keep parsers strictly on server", "result": "700 KB stays strictly on server", "tone": "ok", "checks": ["Zero parser bytes"] }
+            "left": {
+              "code": "All libraries shipped to client",
+              "result": "1,000 KB total browser JS",
+              "tone": "error",
+              "checks": [
+                "Bloats phone download"
+              ]
+            },
+            "right": {
+              "code": "Keep parsers strictly on server",
+              "result": "700 KB stays strictly on server",
+              "tone": "ok",
+              "checks": [
+                "Zero parser bytes"
+              ]
+            }
           },
           {
             "at": "say11",
             "caption": "Calculate exact bundle savings and numeric percentage cleanly for PinIT.",
-            "left": { "code": "1000KB client JS download", "result": "Ships Markdown + highlighter JS", "tone": "error", "checks": ["Slow initial parse"] },
-            "right": { "code": "calculateBundleSavings(1000, 700)", "result": "PinIT Job Page (700/1000KB) -> savedKb=700, percentage=70% (number)", "tone": "ok", "checks": ["Seventy percent cut"] }
+            "left": {
+              "code": "1000KB client JS download",
+              "result": "Ships Markdown + highlighter JS",
+              "tone": "error",
+              "checks": [
+                "Slow initial parse"
+              ]
+            },
+            "right": {
+              "code": "calculateBundleSavings(1000, 700)",
+              "result": "PinIT Job Page (700/1000KB) -> savedKb=700, percentage=70% (number)",
+              "tone": "ok",
+              "checks": [
+                "Seventy percent cut"
+              ]
+            }
           },
           {
             "at": "say12",
             "caption": "Round fractional savings ratios cleanly to one decimal as a number.",
-            "left": { "code": "String from .toFixed(1)", "result": "'33.3' (wrong string type!)", "tone": "error", "checks": ["Fails strict === check"] },
-            "right": { "code": "+((server / total) * 100).toFixed(1)", "result": "Fractional Split (100/300KB) -> savedKb=100, percentage=33.3% (number)", "tone": "ok", "checks": ["Exact numeric value"] }
+            "left": {
+              "code": "String from .toFixed(1)",
+              "result": "'33.3' (wrong string type!)",
+              "tone": "error",
+              "checks": [
+                "Fails strict === check"
+              ]
+            },
+            "right": {
+              "code": "+((server / total) * 100).toFixed(1)",
+              "result": "33.3 (number)",
+              "tone": "ok",
+              "checks": [
+                "Exact numeric value"
+              ]
+            }
           },
           {
             "at": "say15",
-            "caption": "Eliminate client JavaScript completely on pure static Server Component pages.",
-            "left": { "code": "400KB unnecessary JS", "result": "Pure Client Tool (0/500KB) -> savedKb=0, percentage=0% (number)", "tone": "idle", "checks": ["Pure client tool baseline"] },
-            "right": { "code": "calculateBundleSavings(400, 400)", "result": "Static Guide (400/400KB) -> savedKb=400, percentage=100% (number)", "tone": "ok", "checks": ["Full server offload"] }
+            "caption": "Reach full bundle savings on pure static article pages.",
+            "left": {
+              "code": "Pure client tool baseline",
+              "result": "Pure Client Tool (0/500KB) -> savedKb=0, percentage=0% (number)",
+              "tone": "idle",
+              "checks": [
+                "Zero server offload"
+              ]
+            },
+            "right": {
+              "code": "calculateBundleSavings(400, 400)",
+              "result": "100 (Static Guide 400/400KB)",
+              "tone": "ok",
+              "checks": [
+                "Full server offload"
+              ]
+            }
           }
         ]
       }
@@ -77,104 +213,356 @@
       "partTitle": "The 'use client' Module Boundary & Building isSerializableRSCProp(value)",
       "codeHash": "4629aeb474bf17772b9c8c7e4688937f8ffd9f79ef577df77ce58231a5805b84",
       "spec": {
-        "template": "boxes",
+        "template": "decision-flow",
         "title": "Server-to-Client Boundary Guard: isSerializableRSCProp(value)",
-        "boxes": [
-          { "id": "value", "label": "value", "tappable": true },
-          { "id": "guard", "label": "isSerializableRSCProp", "tappable": true },
-          { "id": "verdict", "label": "typeof", "tappable": true }
+        "nodes": [
+          {
+            "id": "val",
+            "label": "value",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "typeofCheck",
+            "label": "typeof",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "nullish",
+            "label": "null",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "allow",
+            "label": "true",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "reject",
+            "label": "false",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "val",
+            "to": "typeofCheck",
+            "label": "Inspect"
+          },
+          {
+            "from": "typeofCheck",
+            "to": "allow",
+            "label": "Primitive"
+          },
+          {
+            "from": "typeofCheck",
+            "to": "nullish",
+            "label": "Other"
+          },
+          {
+            "from": "nullish",
+            "to": "allow",
+            "label": "Yes"
+          },
+          {
+            "from": "nullish",
+            "to": "reject",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Allow primitive strings, numbers, booleans, null, and undefined across HTTP.",
-            "values": {
-              "value": { "out": 1 },
-              "guard": { "out": 2 },
-              "verdict": { "out": 3 }
+            "caption": "Allow primitive strings, numbers, booleans, null, and undefined props.",
+            "activeNodeId": "allow",
+            "activeEdge": [
+              "typeofCheck",
+              "allow"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "value": "ok", "guard": "ok", "verdict": "ok" }
+            "values": {
+              "val": {
+                "out": 1
+              },
+              "typeofCheck": {
+                "var": "t",
+                "line": 2,
+                "hit": 1
+              },
+              "allow": {
+                "text": "true"
+              }
+            },
+            "tones": {
+              "val": "data",
+              "typeofCheck": "ok",
+              "nullish": "idle",
+              "allow": "ok",
+              "reject": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say11",
-            "caption": "Verify every allowed primitive type returns true cleanly across the boundary.",
-            "values": {
-              "value": { "out": 4 },
-              "guard": { "out": 5 },
-              "verdict": { "out": 6 }
+            "caption": "Verify every allowed primitive returns true cleanly across the wire.",
+            "activeNodeId": "allow",
+            "activeEdge": [
+              "nullish",
+              "allow"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "value": "ok", "guard": "ok", "verdict": "ok" }
+            "values": {
+              "val": {
+                "out": 5
+              },
+              "typeofCheck": {
+                "var": "t",
+                "line": 2,
+                "hit": 5
+              },
+              "allow": {
+                "out": 6
+              }
+            },
+            "tones": {
+              "val": "ok",
+              "typeofCheck": "data",
+              "nullish": "ok",
+              "allow": "ok",
+              "reject": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say12",
-            "caption": "Reject live function closures and symbols immediately at the client boundary.",
-            "values": {
-              "value": { "out": 7 },
-              "guard": { "out": 8 },
-              "verdict": { "text": "false" }
+            "caption": "Reject live function closures and symbols cleanly at the boundary.",
+            "activeNodeId": "reject",
+            "activeEdge": [
+              "nullish",
+              "reject"
+            ],
+            "branchLabel": {
+              "out": 7
             },
-            "tones": { "value": "error", "guard": "error", "verdict": "error" }
+            "values": {
+              "val": {
+                "out": 7
+              },
+              "typeofCheck": {
+                "var": "t",
+                "line": 2,
+                "hit": 7
+              },
+              "reject": {
+                "out": 8
+              }
+            },
+            "tones": {
+              "val": "error",
+              "typeofCheck": "error",
+              "nullish": "error",
+              "allow": "idle",
+              "reject": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say15",
             "caption": "Block non-primitive class instances using an explicit positive allowlist.",
-            "values": {
-              "value": { "out": 9 },
-              "guard": { "out": 9 },
-              "verdict": { "text": "false" }
+            "activeNodeId": "reject",
+            "activeEdge": [
+              "nullish",
+              "reject"
+            ],
+            "branchLabel": {
+              "out": 9
             },
-            "tones": { "value": "error", "guard": "error", "verdict": "ok" }
+            "values": {
+              "val": {
+                "out": 9
+              },
+              "typeofCheck": {
+                "var": "t",
+                "line": 2,
+                "hit": 9
+              },
+              "reject": {
+                "text": "false"
+              }
+            },
+            "tones": {
+              "val": "error",
+              "typeofCheck": "error",
+              "nullish": "error",
+              "allow": "idle",
+              "reject": "error"
+            },
+            "tone": "error"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "decision-flow",
         "title": "Server-to-Client Boundary Guard: isSerializableRSCProp(value)",
-        "boxes": [
-          { "id": "value", "label": "value", "tappable": true },
-          { "id": "guard", "label": "isSerializableRSCProp", "tappable": true },
-          { "id": "verdict", "label": "typeof", "tappable": true }
+        "nodes": [
+          {
+            "id": "val",
+            "label": "value",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "typeofCheck",
+            "label": "typeof",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "nullish",
+            "label": "null",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "allow",
+            "label": "true",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "reject",
+            "label": "false",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "val",
+            "to": "typeofCheck",
+            "label": "Inspect"
+          },
+          {
+            "from": "typeofCheck",
+            "to": "allow",
+            "label": "Primitive"
+          },
+          {
+            "from": "typeofCheck",
+            "to": "nullish",
+            "label": "Other"
+          },
+          {
+            "from": "nullish",
+            "to": "allow",
+            "label": "Yes"
+          },
+          {
+            "from": "nullish",
+            "to": "reject",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Allow primitive strings, numbers, booleans, null, and undefined across HTTP.",
+            "caption": "Allow primitive strings, numbers, booleans, null, and undefined props.",
+            "activeNodeId": "allow",
+            "activeEdge": [
+              "typeofCheck",
+              "allow"
+            ],
+            "branchLabel": "string \"hello\" -> true",
             "values": {
-              "value": "string \"hello\" -> true",
-              "guard": "number 42 -> true",
-              "verdict": "boolean true -> true"
+              "val": "\"hello\"",
+              "typeofCheck": "string",
+              "allow": "true"
             },
-            "tones": { "value": "ok", "guard": "ok", "verdict": "ok" }
+            "tones": {
+              "val": "data",
+              "typeofCheck": "ok",
+              "nullish": "idle",
+              "allow": "ok",
+              "reject": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say11",
-            "caption": "Verify every allowed primitive type returns true cleanly across the boundary.",
+            "caption": "Verify every allowed primitive returns true cleanly across the wire.",
+            "activeNodeId": "allow",
+            "activeEdge": [
+              "nullish",
+              "allow"
+            ],
+            "branchLabel": "null -> true",
             "values": {
-              "value": "boolean false -> true",
-              "guard": "null -> true",
-              "verdict": "undefined -> true"
+              "val": "null",
+              "typeofCheck": "object",
+              "allow": "undefined -> true"
             },
-            "tones": { "value": "ok", "guard": "ok", "verdict": "ok" }
+            "tones": {
+              "val": "ok",
+              "typeofCheck": "data",
+              "nullish": "ok",
+              "allow": "ok",
+              "reject": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say12",
-            "caption": "Reject live function closures and symbols immediately at the client boundary.",
+            "caption": "Reject live function closures and symbols cleanly at the boundary.",
+            "activeNodeId": "reject",
+            "activeEdge": [
+              "nullish",
+              "reject"
+            ],
+            "branchLabel": "function () => {} -> false",
             "values": {
-              "value": "function () => {} -> false",
-              "guard": "Symbol(\"react\") -> false",
-              "verdict": "Blocked before wire serialization"
+              "val": "() => {}",
+              "typeofCheck": "function",
+              "reject": "Symbol(\"react\") -> false"
             },
-            "tones": { "value": "error", "guard": "error", "verdict": "error" }
+            "tones": {
+              "val": "error",
+              "typeofCheck": "error",
+              "nullish": "error",
+              "allow": "idle",
+              "reject": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say15",
             "caption": "Block non-primitive class instances using an explicit positive allowlist.",
+            "activeNodeId": "reject",
+            "activeEdge": [
+              "nullish",
+              "reject"
+            ],
+            "branchLabel": "new Map() -> false",
             "values": {
-              "value": "new Map() -> false",
-              "guard": "Positive allowlist rejects non-primitives",
-              "verdict": "Strict false returned"
+              "val": "new Map()",
+              "typeofCheck": "object",
+              "reject": "false"
             },
-            "tones": { "value": "error", "guard": "error", "verdict": "ok" }
+            "tones": {
+              "val": "error",
+              "typeofCheck": "error",
+              "nullish": "error",
+              "allow": "idle",
+              "reject": "error"
+            },
+            "tone": "error"
           }
         ]
       }
@@ -184,114 +572,366 @@
       "partTitle": "Zero-Bundle-Size Dependencies: Server-Only Markdown & Syntax Highlighting",
       "codeHash": "9b90a44acdf955c1d2590fa70f9dd03454aa1575b69dec1971f51878e073c8f0",
       "spec": {
-        "template": "flow",
-        "title": "Zero-Bundle Pipeline: rawMarkdown -> renderMarkdownOnServer -> elements",
+        "template": "architecture-map",
+        "title": "Zero-Bundle Architecture: Server Parsers -> Lightweight Elements",
+        "groups": [
+          {
+            "id": "server",
+            "label": "Server Runtime",
+            "tone": "ok"
+          },
+          {
+            "id": "client",
+            "label": "Browser DOM",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "md", "label": "rawMarkdown", "tappable": true },
-          { "id": "server", "label": "renderMarkdownOnServer", "tappable": true },
-          { "id": "elements", "label": "elements", "tappable": true }
+          {
+            "id": "md",
+            "label": "rawMarkdown",
+            "groupId": "server",
+            "subtitle": "Job spec text",
+            "tappable": true
+          },
+          {
+            "id": "parser",
+            "label": "renderMarkdownOnServer",
+            "groupId": "server",
+            "subtitle": "700KB libs",
+            "tappable": true
+          },
+          {
+            "id": "elems",
+            "label": "elements",
+            "groupId": "server",
+            "subtitle": "Light tuples",
+            "tappable": true
+          },
+          {
+            "id": "dom",
+            "label": "clientParserBundleKb",
+            "groupId": "client",
+            "subtitle": "0KB parser JS",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "md",
+            "to": "parser",
+            "label": "Parse"
+          },
+          {
+            "from": "parser",
+            "to": "elems",
+            "label": "Map"
+          },
+          {
+            "from": "elems",
+            "to": "dom",
+            "label": "Stream",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Fetch job documents directly on the server without exposing secrets.",
-            "values": {
-              "md": { "text": "jobDoc" },
-              "server": { "text": "serverLibrariesKb" },
-              "elements": { "text": "elements" }
+            "activeGroupId": "server",
+            "activeNodeId": "md",
+            "activeEdge": [
+              "md",
+              "parser"
+            ],
+            "packetLabel": {
+              "text": "jobDoc"
             },
-            "tones": { "md": "data", "server": "idle", "elements": "idle" },
-            "arrows": [["md", "server"]]
+            "values": {
+              "md": {
+                "text": "jobDoc"
+              },
+              "parser": {
+                "text": "serverLibrariesKb"
+              },
+              "dom": {
+                "text": "clientParserBundleKb"
+              }
+            },
+            "badges": {
+              "parser": {
+                "text": "700 KB"
+              }
+            },
+            "tone": "data"
           },
           {
             "at": "say5",
             "caption": "Execute heavy Markdown libraries strictly inside the fast server runtime.",
-            "values": {
-              "md": { "text": "rawMarkdown" },
-              "server": { "out": 1 },
-              "elements": { "out": 2 }
+            "activeGroupId": "server",
+            "activeNodeId": "parser",
+            "activeEdges": [
+              [
+                "md",
+                "parser"
+              ],
+              [
+                "parser",
+                "elems"
+              ]
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "md": "ok", "server": "ok", "elements": "data" },
-            "arrows": [["md", "server"], ["server", "elements"]]
+            "values": {
+              "md": {
+                "text": "rawMarkdown"
+              },
+              "parser": {
+                "out": 1
+              },
+              "elems": {
+                "out": 2
+              }
+            },
+            "badges": {
+              "parser": {
+                "text": "Node.js"
+              },
+              "elems": {
+                "out": 2
+              }
+            },
+            "tone": "ok"
           },
           {
             "at": "say6",
-            "caption": "Stream lightweight structured elements while shipping zero parser JavaScript.",
-            "values": {
-              "md": { "text": "clientParserBundleKb" },
-              "server": { "out": 1 },
-              "elements": { "out": 3 }
+            "caption": "Stream lightweight structured elements while shipping zero parser code.",
+            "activeGroupId": "client",
+            "activeNodeId": "dom",
+            "activeEdge": [
+              "elems",
+              "dom"
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "md": "ok", "server": "ok", "elements": "ok" },
-            "arrows": [["server", "elements"]]
+            "values": {
+              "elems": {
+                "out": 3
+              },
+              "dom": {
+                "out": 1
+              }
+            },
+            "badges": {
+              "dom": {
+                "text": "0 KB"
+              }
+            },
+            "tone": "ok"
           },
           {
             "at": "say8",
             "caption": "Trace deterministic renderMarkdownOnServer with zero client bundle weight.",
-            "values": {
-              "md": { "out": 1 },
-              "server": { "out": 4 },
-              "elements": { "out": 5 }
+            "activeGroupId": "client",
+            "activeNodeId": "dom",
+            "activeEdges": [
+              [
+                "parser",
+                "elems"
+              ],
+              [
+                "elems",
+                "dom"
+              ]
+            ],
+            "packetLabel": {
+              "var": "jobDoc",
+              "line": 14
             },
-            "tones": { "md": "ok", "server": "ok", "elements": "ok" },
-            "arrows": [["md", "server"], ["server", "elements"]]
+            "values": {
+              "parser": {
+                "out": 1
+              },
+              "elems": {
+                "out": 4
+              },
+              "dom": {
+                "out": 5
+              }
+            },
+            "badges": {
+              "elems": {
+                "out": 4
+              },
+              "dom": {
+                "text": "0 KB"
+              }
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Zero-Bundle Pipeline: rawMarkdown -> renderMarkdownOnServer -> elements",
+        "template": "architecture-map",
+        "title": "Zero-Bundle Architecture: Server Parsers -> Lightweight Elements",
+        "groups": [
+          {
+            "id": "server",
+            "label": "Server Runtime",
+            "tone": "ok"
+          },
+          {
+            "id": "client",
+            "label": "Browser DOM",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "md", "label": "rawMarkdown", "tappable": true },
-          { "id": "server", "label": "renderMarkdownOnServer", "tappable": true },
-          { "id": "elements", "label": "elements", "tappable": true }
+          {
+            "id": "md",
+            "label": "rawMarkdown",
+            "groupId": "server",
+            "subtitle": "Job spec text",
+            "tappable": true
+          },
+          {
+            "id": "parser",
+            "label": "renderMarkdownOnServer",
+            "groupId": "server",
+            "subtitle": "700KB libs",
+            "tappable": true
+          },
+          {
+            "id": "elems",
+            "label": "elements",
+            "groupId": "server",
+            "subtitle": "Light tuples",
+            "tappable": true
+          },
+          {
+            "id": "dom",
+            "label": "clientParserBundleKb",
+            "groupId": "client",
+            "subtitle": "0KB parser JS",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "md",
+            "to": "parser",
+            "label": "Parse"
+          },
+          {
+            "from": "parser",
+            "to": "elems",
+            "label": "Map"
+          },
+          {
+            "from": "elems",
+            "to": "dom",
+            "label": "Stream",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Fetch job documents directly on the server without exposing secrets.",
+            "activeGroupId": "server",
+            "activeNodeId": "md",
+            "activeEdge": [
+              "md",
+              "parser"
+            ],
+            "packetLabel": "jobDoc",
             "values": {
-              "md": "# Staff Frontend Engineer + bullets",
-              "server": "700 KB server-only libraries ready",
-              "elements": "awaiting parse"
+              "md": "jobDoc",
+              "parser": "serverLibrariesKb",
+              "dom": "clientParserBundleKb"
             },
-            "tones": { "md": "data", "server": "idle", "elements": "idle" },
-            "arrows": [["md", "server"]]
+            "badges": {
+              "parser": "700 KB"
+            },
+            "tone": "data"
           },
           {
             "at": "say5",
             "caption": "Execute heavy Markdown libraries strictly inside the fast server runtime.",
+            "activeGroupId": "server",
+            "activeNodeId": "parser",
+            "activeEdges": [
+              [
+                "md",
+                "parser"
+              ],
+              [
+                "parser",
+                "elems"
+              ]
+            ],
+            "packetLabel": "elements=4, serverLibs=700KB, clientParserBundle=0KB",
             "values": {
-              "md": "4 Markdown lines parsed",
-              "server": "elements=4, serverLibs=700KB, clientParserBundle=0KB",
-              "elements": "<h1>Staff Frontend Engineer</h1>"
+              "md": "rawMarkdown",
+              "parser": "elements=4, serverLibs=700KB, clientParserBundle=0KB",
+              "elems": "<h1>Staff Frontend Engineer</h1>"
             },
-            "tones": { "md": "ok", "server": "ok", "elements": "data" },
-            "arrows": [["md", "server"], ["server", "elements"]]
+            "badges": {
+              "parser": "Node.js",
+              "elems": "<h1>Staff Frontend Engineer</h1>"
+            },
+            "tone": "ok"
           },
           {
             "at": "say6",
-            "caption": "Stream lightweight structured elements while shipping zero parser JavaScript.",
+            "caption": "Stream lightweight structured elements while shipping zero parser code.",
+            "activeGroupId": "client",
+            "activeNodeId": "dom",
+            "activeEdge": [
+              "elems",
+              "dom"
+            ],
+            "packetLabel": "<p>Build PinIT Career OS.</p>",
             "values": {
-              "md": "0 KB parser code downloaded",
-              "server": "elements=4, serverLibs=700KB, clientParserBundle=0KB",
-              "elements": "<p>Build PinIT Career OS.</p>"
+              "elems": "<p>Build PinIT Career OS.</p>",
+              "dom": "elements=4, serverLibs=700KB, clientParserBundle=0KB"
             },
-            "tones": { "md": "ok", "server": "ok", "elements": "ok" },
-            "arrows": [["server", "elements"]]
+            "badges": {
+              "dom": "0 KB"
+            },
+            "tone": "ok"
           },
           {
             "at": "say8",
             "caption": "Trace deterministic renderMarkdownOnServer with zero client bundle weight.",
+            "activeGroupId": "client",
+            "activeNodeId": "dom",
+            "activeEdges": [
+              [
+                "parser",
+                "elems"
+              ],
+              [
+                "elems",
+                "dom"
+              ]
+            ],
+            "packetLabel": "# Staff Frontend Engineer\nBuild PinIT Career OS.…",
             "values": {
-              "md": "elements=4, serverLibs=700KB, clientParserBundle=0KB",
-              "server": "<li>React Server Components</li>",
-              "elements": "<li>TypeScript Architecture</li>"
+              "parser": "elements=4, serverLibs=700KB, clientParserBundle=0KB",
+              "elems": "<li>React Server Components</li>",
+              "dom": "<li>TypeScript Architecture</li>"
             },
-            "tones": { "md": "ok", "server": "ok", "elements": "ok" },
-            "arrows": [["md", "server"], ["server", "elements"]]
+            "badges": {
+              "elems": "<li>React Server Components</li>",
+              "dom": "0 KB"
+            },
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -302,39 +942,108 @@
         "template": "states",
         "title": "React Flight Decoder Lifecycle: Receiving -> Module -> Tree -> Resolved",
         "states": [
-          { "id": "receiving", "label": "Receiving" },
-          { "id": "module", "label": "Module Line" },
-          { "id": "tree", "label": "Tree Line" },
-          { "id": "resolved", "label": "Resolved" }
+          {
+            "id": "receiving",
+            "label": "Receiving",
+            "summary": "Reading newline-delimited Flight chunks"
+          },
+          {
+            "id": "module",
+            "label": "Module Line",
+            "summary": "Registers 1:I client chunk metadata"
+          },
+          {
+            "id": "tree",
+            "label": "Tree Line",
+            "summary": "Decodes 0:[...] element tuple tree"
+          },
+          {
+            "id": "resolved",
+            "label": "Resolved",
+            "summary": "Mounts $L1 island with preserved props"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Register Client Component chunk metadata from each Flight import line.",
             "currentState": "module",
-            "transition": { "from": "receiving", "to": "module", "label": { "out": 1 } },
-            "tone": "data"
+            "transition": {
+              "from": "receiving",
+              "to": "module",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "data",
+            "summary": "Line 1:I registers BookmarkButton from bookmark.js into clientModules.",
+            "summaries": {
+              "receiving": "Parsed chunk ID 1 with I-tag prefix",
+              "module": "Active: MODULE #1 -> BookmarkButton",
+              "tree": "Awaiting root element line 0:[...]",
+              "resolved": "Chunk #1 ready for $L1 lookup"
+            }
           },
           {
             "at": "say5",
-            "caption": "Decode compact serialized React element tuples referencing lazy client chunks.",
+            "caption": "Decode compact React element tuples referencing lazy client chunks.",
             "currentState": "tree",
-            "transition": { "from": "module", "to": "tree", "label": { "out": 2 } },
-            "tone": "data"
+            "transition": {
+              "from": "module",
+              "to": "tree",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "data",
+            "summary": "Line 0:[...] decodes 4-tuple [marker, type, key, props] for article.",
+            "summaries": {
+              "receiving": "Both Flight lines ingested",
+              "module": "BookmarkButton cached under ID \"1\"",
+              "tree": "Active: TREE #0 -> root=article, children=2",
+              "resolved": "Found lazy child tuple [\"$\",\"$L1\",...]"
+            }
           },
           {
             "at": "say6",
-            "caption": "Preserve live client state by reconciling structured tuples instead of raw HTML.",
+            "caption": "Preserve live client state by reconciling structured Flight trees cleanly.",
             "currentState": "tree",
-            "transition": { "from": "tree", "to": "resolved", "label": { "out": 3 } },
-            "tone": "ok"
+            "transition": {
+              "from": "tree",
+              "to": "resolved",
+              "label": {
+                "text": "decodeFlightStream"
+              }
+            },
+            "tone": "ok",
+            "summary": "Structured tuples reconcile in place without wiping client state.",
+            "summaries": {
+              "receiving": "Zero full-page HTML reload needed",
+              "module": "Existing client module cache reused",
+              "tree": "Active: Reconciling structured element tree",
+              "resolved": "Inputs and scroll remain intact"
+            }
           },
           {
             "at": "say11",
-            "caption": "Resolve BookmarkButton with exact serialized props and zero undefined values.",
+            "caption": "Resolve BookmarkButton with exact props and zero undefined values.",
             "currentState": "resolved",
-            "transition": { "from": "tree", "to": "resolved", "label": { "out": 3 } },
-            "tone": "ok"
+            "transition": {
+              "from": "tree",
+              "to": "resolved",
+              "label": {
+                "var": "colon",
+                "line": 5
+              }
+            },
+            "tone": "ok",
+            "summary": "Reference $L1 resolves to BookmarkButton with jobId=\"job-42\" and saved=false.",
+            "summaries": {
+              "receiving": "Flight stream decoded cleanly",
+              "module": "clientModules[\"1\"] -> ./BookmarkButton.tsx",
+              "tree": "islandTuple[3] preserves all primitive props",
+              "resolved": "Active: <BookmarkButton jobId=\"job-42\" saved=false />"
+            }
           }
         ]
       },
@@ -342,41 +1051,102 @@
         "template": "states",
         "title": "React Flight Decoder Lifecycle: Receiving -> Module -> Tree -> Resolved",
         "states": [
-          { "id": "receiving", "label": "Receiving" },
-          { "id": "module", "label": "Module Line" },
-          { "id": "tree", "label": "Tree Line" },
-          { "id": "resolved", "label": "Resolved" }
+          {
+            "id": "receiving",
+            "label": "Receiving",
+            "summary": "Reading newline-delimited Flight chunks"
+          },
+          {
+            "id": "module",
+            "label": "Module Line",
+            "summary": "Registers 1:I client chunk metadata"
+          },
+          {
+            "id": "tree",
+            "label": "Tree Line",
+            "summary": "Decodes 0:[...] element tuple tree"
+          },
+          {
+            "id": "resolved",
+            "label": "Resolved",
+            "summary": "Mounts $L1 island with preserved props"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Register Client Component chunk metadata from each Flight import line.",
             "currentState": "module",
-            "transition": { "from": "receiving", "to": "module", "label": "MODULE #1 -> BookmarkButton (bookmark.js)" },
-            "tone": "data"
+            "transition": {
+              "from": "receiving",
+              "to": "module",
+              "label": "MODULE #1 -> BookmarkButton (bookmark.js)"
+            },
+            "tone": "data",
+            "summary": "Line 1:I registers BookmarkButton from bookmark.js into clientModules.",
+            "summaries": {
+              "receiving": "Parsed chunk ID 1 with I-tag prefix",
+              "module": "Active: MODULE #1 -> BookmarkButton",
+              "tree": "Awaiting root element line 0:[...]",
+              "resolved": "Chunk #1 ready for $L1 lookup"
+            }
           },
           {
             "at": "say5",
-            "caption": "Decode compact serialized React element tuples referencing lazy client chunks.",
+            "caption": "Decode compact React element tuples referencing lazy client chunks.",
             "currentState": "tree",
-            "transition": { "from": "module", "to": "tree", "label": "TREE #0 -> root=article, children=2" },
-            "tone": "data"
+            "transition": {
+              "from": "module",
+              "to": "tree",
+              "label": "TREE #0 -> root=article, children=2"
+            },
+            "tone": "data",
+            "summary": "Line 0:[...] decodes 4-tuple [marker, type, key, props] for article.",
+            "summaries": {
+              "receiving": "Both Flight lines ingested",
+              "module": "BookmarkButton cached under ID \"1\"",
+              "tree": "Active: TREE #0 -> root=article, children=2",
+              "resolved": "Found lazy child tuple [\"$\",\"$L1\",...]"
+            }
           },
           {
             "at": "say6",
-            "caption": "Preserve live client state by reconciling structured tuples instead of raw HTML.",
+            "caption": "Preserve live client state by reconciling structured Flight trees cleanly.",
             "currentState": "tree",
-            "transition": { "from": "tree", "to": "resolved", "label": "Structured Fiber merge preserves inputs" },
-            "tone": "ok"
+            "transition": {
+              "from": "tree",
+              "to": "resolved",
+              "label": "decodeFlightStream"
+            },
+            "tone": "ok",
+            "summary": "Structured tuples reconcile in place without wiping client state.",
+            "summaries": {
+              "receiving": "Zero full-page HTML reload needed",
+              "module": "Existing client module cache reused",
+              "tree": "Active: Reconciling structured element tree",
+              "resolved": "Inputs and scroll remain intact"
+            }
           },
           {
             "at": "say11",
-            "caption": "Resolve BookmarkButton with exact serialized props and zero undefined values.",
+            "caption": "Resolve BookmarkButton with exact props and zero undefined values.",
             "currentState": "resolved",
-            "transition": { "from": "tree", "to": "resolved", "label": "RESOLVED -> <BookmarkButton jobId=\"job-42\" saved=false />" },
-            "tone": "ok"
+            "transition": {
+              "from": "tree",
+              "to": "resolved",
+              "label": "1"
+            },
+            "tone": "ok",
+            "summary": "Reference $L1 resolves to BookmarkButton with jobId=\"job-42\" and saved=false.",
+            "summaries": {
+              "receiving": "Flight stream decoded cleanly",
+              "module": "clientModules[\"1\"] -> ./BookmarkButton.tsx",
+              "tree": "islandTuple[3] preserves all primitive props",
+              "resolved": "Active: <BookmarkButton jobId=\"job-42\" saved=false />"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -384,104 +1154,256 @@
       "partTitle": "PinIT's End-to-End RSC Runtime: Validating Props, Streaming Flight & Mounting Islands",
       "codeHash": "b0c832a8f562760d45bd46aff3a88eccfb05a1ddfd09b32b3bb80b0d1c899647",
       "spec": {
-        "template": "boxes",
-        "title": "PinIT End-to-End RSC Runtime: Savings, Flight Stream & Client Island",
-        "boxes": [
-          { "id": "savings", "label": "savings", "tappable": true },
-          { "id": "stream", "label": "stream", "tappable": true },
-          { "id": "island", "label": "hydrateFromFlight", "tappable": true }
+        "template": "analogy-scene",
+        "title": "PinIT RSC Boarding Pipeline: Cargo -> Customs Gate -> Flight -> Island",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "cargo",
+            "label": "calculateBundleSavings",
+            "role": "70% offloaded",
+            "tappable": true
+          },
+          {
+            "id": "gate",
+            "label": "isSerializableRSCProp",
+            "role": "Prop customs",
+            "tappable": true
+          },
+          {
+            "id": "flight",
+            "label": "renderServerToFlight",
+            "role": "Flight stream",
+            "tappable": true
+          },
+          {
+            "id": "island",
+            "label": "hydrateFromFlight",
+            "role": "Mount island",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Audit server-only savings proving heavy libraries never leave the server.",
-            "values": {
-              "savings": { "out": 1 },
-              "stream": { "text": "stream" },
-              "island": { "text": "hydrateFromFlight" }
+            "activeId": "cargo",
+            "callout": {
+              "out": 1
             },
-            "tones": { "savings": "ok", "stream": "idle", "island": "idle" }
+            "statusBadge": {
+              "text": "calculateBundleSavings"
+            },
+            "values": {
+              "cargo": {
+                "out": 1
+              },
+              "gate": {
+                "text": "isSerializableRSCProp"
+              }
+            },
+            "tones": {
+              "cargo": "ok",
+              "gate": "idle",
+              "flight": "idle",
+              "island": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say4",
             "caption": "Validate every client island prop strictly before emitting Flight lines.",
-            "values": {
-              "savings": { "out": 1 },
-              "stream": { "out": 2 },
-              "island": { "text": "isSerializableRSCProp" }
+            "activeId": "gate",
+            "callout": {
+              "out": 2
             },
-            "tones": { "savings": "ok", "stream": "data", "island": "data" }
+            "statusBadge": {
+              "text": "isSerializableRSCProp"
+            },
+            "values": {
+              "gate": {
+                "var": "t",
+                "line": 6,
+                "hit": 1
+              },
+              "flight": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "cargo": "ok",
+              "gate": "ok",
+              "flight": "data",
+              "island": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say5",
             "caption": "Keep plain primitive props intact cleanly without dropping any keys.",
-            "values": {
-              "savings": { "out": 1 },
-              "stream": { "out": 2 },
-              "island": { "out": 3 }
+            "activeId": "flight",
+            "callout": {
+              "out": 3
             },
-            "tones": { "savings": "ok", "stream": "ok", "island": "ok" }
+            "statusBadge": {
+              "text": "Flight Lines"
+            },
+            "values": {
+              "gate": {
+                "var": "t",
+                "line": 6,
+                "hit": 3
+              },
+              "flight": {
+                "out": 2
+              },
+              "island": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "cargo": "ok",
+              "gate": "ok",
+              "flight": "ok",
+              "island": "data"
+            },
+            "tone": "data"
           },
           {
             "at": "say6",
             "caption": "Resolve the client module map and mount BookmarkButton with intact props.",
-            "values": {
-              "savings": { "out": 1 },
-              "stream": { "out": 2 },
-              "island": { "out": 3 }
+            "activeId": "island",
+            "callout": {
+              "out": 3
             },
-            "tones": { "savings": "ok", "stream": "ok", "island": "ok" }
+            "statusBadge": {
+              "out": 1
+            },
+            "values": {
+              "cargo": {
+                "out": 1
+              },
+              "flight": {
+                "out": 2
+              },
+              "island": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "cargo": "ok",
+              "gate": "ok",
+              "flight": "ok",
+              "island": "ok"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "PinIT End-to-End RSC Runtime: Savings, Flight Stream & Client Island",
-        "boxes": [
-          { "id": "savings", "label": "savings", "tappable": true },
-          { "id": "stream", "label": "stream", "tappable": true },
-          { "id": "island", "label": "hydrateFromFlight", "tappable": true }
+        "template": "analogy-scene",
+        "title": "PinIT RSC Boarding Pipeline: Cargo -> Customs Gate -> Flight -> Island",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "cargo",
+            "label": "calculateBundleSavings",
+            "role": "70% offloaded",
+            "tappable": true
+          },
+          {
+            "id": "gate",
+            "label": "isSerializableRSCProp",
+            "role": "Prop customs",
+            "tappable": true
+          },
+          {
+            "id": "flight",
+            "label": "renderServerToFlight",
+            "role": "Flight stream",
+            "tappable": true
+          },
+          {
+            "id": "island",
+            "label": "hydrateFromFlight",
+            "role": "Mount island",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Audit server-only savings proving heavy libraries never leave the server.",
+            "activeId": "cargo",
+            "callout": "Bundle Savings -> savedKb=700KB (70%)",
+            "statusBadge": "700KB saved (70%)",
             "values": {
-              "savings": "Bundle Savings -> savedKb=700KB (70%)",
-              "stream": "preparing Flight lines",
-              "island": "awaiting stream"
+              "cargo": "700KB (70%)",
+              "gate": "ready"
             },
-            "tones": { "savings": "ok", "stream": "idle", "island": "idle" }
+            "tones": {
+              "cargo": "ok",
+              "gate": "idle",
+              "flight": "idle",
+              "island": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say4",
             "caption": "Validate every client island prop strictly before emitting Flight lines.",
+            "activeId": "gate",
+            "callout": "Flight Lines -> 2",
+            "statusBadge": "ALLOW (valid props)",
             "values": {
-              "savings": "Bundle Savings -> savedKb=700KB (70%)",
-              "stream": "Flight Lines -> 2",
-              "island": "all primitive props validated"
+              "gate": "string",
+              "flight": "2 Flight lines"
             },
-            "tones": { "savings": "ok", "stream": "data", "island": "data" }
+            "tones": {
+              "cargo": "ok",
+              "gate": "ok",
+              "flight": "data",
+              "island": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say5",
             "caption": "Keep plain primitive props intact cleanly without dropping any keys.",
+            "activeId": "flight",
+            "callout": "Staff Frontend Engineer (185k)",
+            "statusBadge": "Props preserved intact",
             "values": {
-              "savings": "Bundle Savings -> savedKb=700KB (70%)",
-              "stream": "1:I + 0:[...] emitted cleanly",
-              "island": "Client Island: Bookmark \"Staff Frontend Engineer\" (185k, saved=false)"
+              "gate": "boolean",
+              "flight": "1:I + 0:[...]",
+              "island": "jobTitle, salaryK, saved"
             },
-            "tones": { "savings": "ok", "stream": "ok", "island": "ok" }
+            "tones": {
+              "cargo": "ok",
+              "gate": "ok",
+              "flight": "ok",
+              "island": "data"
+            },
+            "tone": "data"
           },
           {
             "at": "say6",
             "caption": "Resolve the client module map and mount BookmarkButton with intact props.",
+            "activeId": "island",
+            "callout": "Client Island mounted cleanly",
+            "statusBadge": "Bundle Savings -> 700KB (70%)",
             "values": {
-              "savings": "700KB saved (70%)",
-              "stream": "modules.get('1') -> ./BookmarkButton.tsx",
-              "island": "Client Island: Bookmark \"Staff Frontend Engineer\" (185k, saved=false)"
+              "cargo": "700KB",
+              "flight": "2 lines",
+              "island": "Bookmark (185k, saved=false)"
             },
-            "tones": { "savings": "ok", "stream": "ok", "island": "ok" }
+            "tones": {
+              "cargo": "ok",
+              "gate": "ok",
+              "flight": "ok",
+              "island": "ok"
+            },
+            "tone": "ok"
           }
         ]
       }

@@ -17,6 +17,17 @@ import { WireframeTemplate } from './WireframeTemplate';
 import { RegisterBitsTemplate } from './RegisterBitsTemplate';
 import { LedgerSheetTemplate } from './LedgerSheetTemplate';
 import { FunnelTemplate } from './FunnelTemplate';
+import { DecisionFlowTemplate } from './DecisionFlowTemplate';
+import { ArchitectureMapTemplate } from './ArchitectureMapTemplate';
+import { AnalogySceneTemplate } from './AnalogySceneTemplate';
+import {
+  applyJsTraceToVisual,
+  type ApplyJsTraceResult,
+  type JsTraceResult,
+} from '@/lib/visuals/trace/jsTracer';
+
+export { applyJsTraceToVisual };
+export type { ApplyJsTraceResult, JsTraceResult };
 
 export interface VisualStageProps {
   visual: LessonVisual;
@@ -43,6 +54,9 @@ export function isInteractiveTemplate(template?: string): boolean {
     'funnel',
     'flow',
     'boxes',
+    'decision-flow',
+    'architecture-map',
+    'analogy-scene',
   ].includes(template);
 }
 
@@ -319,6 +333,43 @@ export function VisualStage({
             showSpaces={visual.showSpaces}
           />
         );
+      case 'decision-flow':
+        return (
+          <DecisionFlowTemplate
+            nodes={(visual as any).nodes || []}
+            edges={(visual as any).edges || []}
+            step={visual.steps[safeStepIndex] as any}
+            highlightedLabel={highlightedLabel}
+            onShapeTap={onShapeTap}
+            showSpaces={visual.showSpaces}
+          />
+        );
+      case 'architecture-map':
+        return (
+          <ArchitectureMapTemplate
+            groups={(visual as any).groups || []}
+            nodes={(visual as any).nodes || []}
+            edges={(visual as any).edges || []}
+            step={visual.steps[safeStepIndex] as any}
+            highlightedLabel={highlightedLabel}
+            onShapeTap={onShapeTap}
+            showSpaces={visual.showSpaces}
+          />
+        );
+      case 'analogy-scene':
+        return (
+          <AnalogySceneTemplate
+            sceneType={(visual as any).sceneType || 'family-tree'}
+            nodes={(visual as any).nodes}
+            actors={(visual as any).actors}
+            slots={(visual as any).slots}
+            edges={(visual as any).edges}
+            step={visual.steps[safeStepIndex] as any}
+            highlightedLabel={highlightedLabel}
+            onShapeTap={onShapeTap}
+            showSpaces={visual.showSpaces}
+          />
+        );
       default:
         return null;
     }
@@ -345,6 +396,14 @@ export function VisualStage({
       }}
     >
       <style>{`
+        @keyframes visualStepEnter {
+          from { opacity: 0.85; transform: translateY(4px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .visual-stage-step-frame {
+          width: 100%;
+          animation: visualStepEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
         .visual-stage-root * {
           box-sizing: border-box;
         }
@@ -551,7 +610,15 @@ export function VisualStage({
           padding: '8px 0',
         }}
       >
-        {renderTemplate()}
+        {renderTemplate() && (
+          <div
+            key={`${visual.template}-${safeStepIndex}`}
+            className="visual-stage-step-frame"
+            data-visual-step={safeStepIndex}
+          >
+            {renderTemplate()}
+          </div>
+        )}
       </div>
 
       {/* Footer: One-line Caption & Navigation Controls */}

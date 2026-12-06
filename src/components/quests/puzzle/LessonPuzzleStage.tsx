@@ -23,7 +23,11 @@ export function LessonPuzzleStage({
   launchConfetti,
 }: LessonPuzzleStageProps) {
   const [placedOrder, setPlacedOrder] = useState<string[]>([]);
-  const [availableBlocks, setAvailableBlocks] = useState<PuzzleBlock[]>([]);
+  const initialScrambled = useMemo(
+    () => seededScramble(puzzle.blocks, puzzle.id, puzzle.correctOrder),
+    [puzzle]
+  );
+  const [availableBlocks, setAvailableBlocks] = useState<PuzzleBlock[]>(initialScrambled);
   const [isEvaluated, setIsEvaluated] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -32,7 +36,7 @@ export function LessonPuzzleStage({
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('isometric');
   const [rotX, setRotX] = useState<number>(28);
   const [rotZ, setRotZ] = useState<number>(-14);
-  const [inspectedBlockId, setInspectedBlockId] = useState<string | null>(null);
+  const [inspectedBlockId, setInspectedBlockId] = useState<string | null>(initialScrambled[0]?.id || null);
 
   useEffect(() => {
     const scrambled = seededScramble(puzzle.blocks, puzzle.id, puzzle.correctOrder);
@@ -183,10 +187,45 @@ export function LessonPuzzleStage({
     }
   };
 
+  const isSpoilerHidden = !isEvaluated && !isSuccess;
+  const isSpoilerBadgeText = (badge?: string) =>
+    Boolean(badge && /^(TRAP|MYTH|DECOY|ANTI-PATTERN|BUG)$/i.test(badge.trim()));
+  const visibleMissionPrompt = isSpoilerHidden
+    ? (puzzle.missionPrompt || '')
+        .replace(/\bTRAP!?\b/gi, 'unsafe step')
+        .replace(/\bANTI-PATTERN\b/gi, 'flawed step')
+        .replace(/\bdecoy\b/gi, 'incorrect block')
+    : puzzle.missionPrompt;
+  const getVisibleBlockPresentation = (block: PuzzleBlock) => {
+    const isDecoy = Boolean(puzzle.decoyBlockIds?.includes(block.id) || block.category === 'decoy');
+    const neutralPool: PuzzleBlock['color'][] = ['cyan', 'indigo', 'blue', 'amber', 'emerald', 'purple'];
+    let colorKey: PuzzleBlock['color'] = block.color;
+    if (isSpoilerHidden && (isDecoy || block.color === 'rose')) {
+      const hash = block.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      colorKey = neutralPool[hash % neutralPool.length];
+    }
+    const visibleBadge =
+      isSpoilerHidden && (isDecoy || isSpoilerBadgeText(block.badge))
+        ? undefined
+        : block.badge;
+    const rawSubtext = block.subtext || '';
+    const visibleSubtext =
+      isSpoilerHidden && isDecoy
+        ? rawSubtext.replace(/^\s*(decoy|trap|myth|anti-pattern)\s*:\s*/i, '').trim()
+        : rawSubtext;
+    return {
+      isDecoy,
+      cStyle: getColorStyle(colorKey),
+      visibleBadge,
+      visibleSubtext,
+    };
+  };
+
   const inspectedBlock = useMemo(
     () => puzzle.blocks.find((b) => b.id === inspectedBlockId) || puzzle.blocks[0] || null,
     [puzzle.blocks, inspectedBlockId]
   );
+  const inspectedPres = inspectedBlock ? getVisibleBlockPresentation(inspectedBlock) : null;
 
   return (
     <div
@@ -278,7 +317,7 @@ export function LessonPuzzleStage({
           </div>
 
           <h3 style={{ fontSize: 17.5, fontWeight: 900, margin: 0, color: '#ffffff' }}>{puzzle.title}</h3>
-          <p style={{ fontSize: 13, color: '#94a3b8', margin: '4px 0 0 0', lineHeight: 1.5 }}>{puzzle.missionPrompt}</p>
+          <p style={{ fontSize: 13, color: '#94a3b8', margin: '4px 0 0 0', lineHeight: 1.5 }}>{visibleMissionPrompt}</p>
         </div>
 
         {/* Reader Speed Mode Toggle + Hint */}
@@ -483,8 +522,9 @@ export function LessonPuzzleStage({
             {puzzle.correctOrder.map((_, slotIdx) => {
               const placedId = placedOrder[slotIdx];
               const block = placedId ? puzzle.blocks.find((b) => b.id === placedId) : null;
-              const isDecoy = block && puzzle.decoyBlockIds?.includes(block.id);
-              const cStyle = block ? getColorStyle(block.color) : null;
+              const pres = block ? getVisibleBlockPresentation(block) : null;
+              const isDecoy = pres?.isDecoy ?? false;
+              const cStyle = pres ? pres.cStyle : null;
               const isInspected = block && block.id === inspectedBlock?.id;
 
               return (
@@ -540,7 +580,7 @@ export function LessonPuzzleStage({
                       >
                         NODE {slotIdx + 1}
                       </span>
-                      {block?.badge && (
+                      {pres?.visibleBadge && (
                         <span
                           style={{
                             fontSize: 9,
@@ -552,7 +592,7 @@ export function LessonPuzzleStage({
                             border: `1px solid ${cStyle!.border}`,
                           }}
                         >
-                          {block.badge}
+                          {pres?.visibleBadge}
                         </span>
                       )}
                     </div>
@@ -576,7 +616,7 @@ export function LessonPuzzleStage({
                         <div
                           style={{
                             fontSize: 10,
-                            color: isDecoy ? '#fda4af' : '#94a3b8',
+                            color: (!isSpoilerHidden && isDecoy) ? '#fda4af' : '#94a3b8',
                             marginTop: 3,
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
@@ -584,7 +624,7 @@ export function LessonPuzzleStage({
                             fontFamily: 'var(--font-mono)',
                           }}
                         >
-                          {block.subtext}
+                          {pres?.visibleSubtext}
                         </div>
                       </div>
                     ) : (
@@ -643,7 +683,7 @@ export function LessonPuzzleStage({
                 <span style={{ fontSize: 12, fontWeight: 900, color: '#38bdf8' }}>
                   🔍 3D Cube Inspector: {displayPuzzleLabel(inspectedBlock.label)}
                 </span>
-                {inspectedBlock.badge && (
+                {inspectedPres?.visibleBadge && (
                   <span
                     style={{
                       fontSize: 10,
@@ -654,7 +694,7 @@ export function LessonPuzzleStage({
                       color: '#38bdf8',
                     }}
                   >
-                    {inspectedBlock.badge}
+                    {inspectedPres?.visibleBadge}
                   </span>
                 )}
               </div>
@@ -683,26 +723,26 @@ export function LessonPuzzleStage({
 
             {readerMode === 'guided' ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12.5, lineHeight: 1.5, color: '#e2e8f0' }}>
-                {inspectedBlock.analogy && (
+                {inspectedBlock.analogy && !(isSpoilerHidden && inspectedPres?.isDecoy) && (
                   <div>
                     <strong style={{ color: '#38bdf8' }}>🌍 Everyday Analogy:</strong> {inspectedBlock.analogy}
                   </div>
                 )}
-                {inspectedBlock.explanation && (
+                {inspectedBlock.explanation && !(isSpoilerHidden && inspectedPres?.isDecoy) && (
                   <div>
                     <strong style={{ color: '#34d399' }}>📖 Why This Matters:</strong> {inspectedBlock.explanation}
                   </div>
                 )}
-                {!inspectedBlock.analogy && !inspectedBlock.explanation && (
+                {((!inspectedBlock.analogy && !inspectedBlock.explanation) || (isSpoilerHidden && inspectedPres?.isDecoy)) && (
                   <div>
-                    <strong style={{ color: '#34d399' }}>📖 Stage Summary:</strong> {inspectedBlock.subtext}
+                    <strong style={{ color: '#34d399' }}>📖 Stage Summary:</strong> {inspectedPres?.visibleSubtext || 'Step block in the execution pipeline.'}
                   </div>
                 )}
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 <div style={{ fontSize: 12, color: '#cbd5e1', fontFamily: 'var(--font-mono)' }}>
-                  <strong style={{ color: '#38bdf8' }}>⚡ Signature:</strong> {inspectedBlock.subtext}
+                  <strong style={{ color: '#38bdf8' }}>⚡ Signature:</strong> {inspectedPres?.visibleSubtext || inspectedBlock.label}
                 </div>
                 {inspectedBlock.codeSnippet && (
                   <pre
@@ -800,7 +840,8 @@ export function LessonPuzzleStage({
               placedOrder.map((blockId, idx) => {
                 const block = puzzle.blocks.find((b) => b.id === blockId);
                 if (!block) return null;
-                const cStyle = getColorStyle(block.color);
+                const pres = getVisibleBlockPresentation(block);
+                const cStyle = pres.cStyle;
                 return (
                   <div
                     key={block.id}
@@ -850,7 +891,7 @@ export function LessonPuzzleStage({
                           >
                             {displayPuzzleLabel(block.label)}
                           </span>
-                          {block.badge && (
+                          {pres.visibleBadge && (
                             <span
                               style={{
                                 fontSize: 9.5,
@@ -863,11 +904,11 @@ export function LessonPuzzleStage({
                                 flexShrink: 0,
                               }}
                             >
-                              {block.badge}
+                              {pres.visibleBadge}
                             </span>
                           )}
                         </div>
-                        {block.subtext && (
+                        {pres.visibleSubtext && (
                           <div
                             style={{
                               fontSize: 11.5,
@@ -879,7 +920,7 @@ export function LessonPuzzleStage({
                               textOverflow: 'ellipsis',
                             }}
                           >
-                            {block.subtext}
+                            {pres.visibleSubtext}
                           </div>
                         )}
                       </div>
@@ -984,7 +1025,8 @@ export function LessonPuzzleStage({
               </div>
             ) : (
               availableBlocks.map((block) => {
-                const cStyle = getColorStyle(block.color);
+                const pres = getVisibleBlockPresentation(block);
+                const cStyle = pres.cStyle;
                 return (
                   <button
                     key={block.id}
@@ -1009,7 +1051,7 @@ export function LessonPuzzleStage({
                     <div style={{ minWidth: 0, flex: 1 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <span style={{ fontSize: 12.5, fontWeight: 800, color: cStyle.text }}>{displayPuzzleLabel(block.label)}</span>
-                        {block.badge && (
+                        {pres.visibleBadge && (
                           <span
                             style={{
                               fontSize: 9.5,
@@ -1021,11 +1063,11 @@ export function LessonPuzzleStage({
                               border: `1px solid ${cStyle.border}`,
                             }}
                           >
-                            {block.badge}
+                            {pres.visibleBadge}
                           </span>
                         )}
                       </div>
-                      {block.subtext && (
+                      {pres.visibleSubtext && (
                         <div
                           style={{
                             fontSize: 11.5,
@@ -1037,7 +1079,7 @@ export function LessonPuzzleStage({
                             textOverflow: 'ellipsis',
                           }}
                         >
-                          {block.subtext}
+                          {pres.visibleSubtext}
                         </div>
                       )}
                       {readerMode === 'guided' && block.analogy && (

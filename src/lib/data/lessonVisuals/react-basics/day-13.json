@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 13,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -18,15 +20,23 @@
             "caption": "Replace lowercase string attributes with camelCase function props.",
             "left": {
               "code": "onclick=\"handleSave()\"",
-              "result": { "text": "string" },
+              "result": {
+                "text": "string"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "HTML string attribute ignored"
+              ]
             },
             "right": {
               "code": "onClick={handleSave}",
-              "result": { "var": "handleSave", "line": 1 },
+              "result": {
+                "text": "function"
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "CamelCase prop holds function"
+              ]
             }
           },
           {
@@ -34,15 +44,23 @@
             "caption": "Avoid invoking handleSave right away during JSX render evaluation.",
             "left": {
               "code": "<button onClick={handleSave()}>",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Parentheses run during render"
+              ]
             },
             "right": {
               "code": "<button onClick={handleSave}>",
-              "result": { "var": "simulateRender", "line": 5 },
+              "result": {
+                "text": "Saved job to PinIT"
+              },
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Waits patiently until click"
+              ]
             }
           },
           {
@@ -50,15 +68,23 @@
             "caption": "Pass callable function reference so React waits until user clicks.",
             "left": {
               "code": "typeof propValue === 'string'",
-              "result": { "text": "undefined" },
+              "result": {
+                "text": "undefined"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Clicking does nothing later"
+              ]
             },
             "right": {
               "code": "typeof propValue === 'function'",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "React calls pointer on click"
+              ]
             }
           },
           {
@@ -66,15 +92,23 @@
             "caption": "Compare premature render string against deferred handleSave click.",
             "left": {
               "code": "simulateRender(handleSave(), ...)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Wrong: ran during render"
+              ]
             },
             "right": {
               "code": "simulateRender(handleSave, ...)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Right: waited for click"
+              ]
             }
           }
         ]
@@ -90,15 +124,19 @@
             "caption": "Replace lowercase string attributes with camelCase function props.",
             "left": {
               "code": "onclick=\"handleSave()\"",
-              "result": "HTML string attribute ignored by React JSX",
+              "result": "string",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "HTML string attribute ignored"
+              ]
             },
             "right": {
               "code": "onClick={handleSave}",
-              "result": "Real JS function attached via camelCase prop",
+              "result": "function",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "CamelCase prop holds function"
+              ]
             }
           },
           {
@@ -106,15 +144,19 @@
             "caption": "Avoid invoking handleSave right away during JSX render evaluation.",
             "left": {
               "code": "<button onClick={handleSave()}>",
-              "result": "Runs during render -> passes return string instead!",
+              "result": "Wrong: handleSave() -> ran during render! Got: Saved job to PinIT",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Parentheses run during render"
+              ]
             },
             "right": {
               "code": "<button onClick={handleSave}>",
-              "result": "Stores function pointer safely until click time",
+              "result": "Saved job to PinIT",
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Waits patiently until click"
+              ]
             }
           },
           {
@@ -122,15 +164,19 @@
             "caption": "Pass callable function reference so React waits until user clicks.",
             "left": {
               "code": "typeof propValue === 'string'",
-              "result": "Clicking later does nothing (not a function)",
+              "result": "undefined",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Clicking does nothing later"
+              ]
             },
             "right": {
               "code": "typeof propValue === 'function'",
-              "result": "Right: handleSave -> waited for click -> Saved job",
+              "result": "Right: handleSave -> waited for click -> Saved job to PinIT",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "React calls pointer on click"
+              ]
             }
           },
           {
@@ -138,18 +184,23 @@
             "caption": "Compare premature render string against deferred handleSave click.",
             "left": {
               "code": "simulateRender(handleSave(), ...)",
-              "result": "Wrong: handleSave() -> ran during render!",
+              "result": "Wrong: handleSave() -> ran during render! Got: Saved job to PinIT",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Wrong: ran during render"
+              ]
             },
             "right": {
               "code": "simulateRender(handleSave, ...)",
               "result": "Right: handleSave -> waited for click -> Saved job to PinIT",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Right: waited for click"
+              ]
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -157,112 +208,210 @@
       "partTitle": "Passing Arguments to Handlers & Reading the Event Object (e)",
       "codeHash": "3bffd147df3aef29c176fbe4610ea23cce53e602aa7d67af91614c1c1c6a07d4",
       "spec": {
-        "template": "flow",
+        "template": "sequence",
         "title": "Arrow Wrapper Capturing job.id & Forwarding Event Object",
-        "nodes": [
-          { "id": "jobs", "label": "jobs", "tappable": true },
-          { "id": "handlers", "label": "handlers", "tappable": true },
-          { "id": "selectJob", "label": "selectJob", "tappable": true }
+        "actors": [
+          "RenderLoop",
+          "ClosureWrapper",
+          "UserClick",
+          "selectJob"
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Wrap custom arguments inside inline arrow function waiting for click.",
-            "values": {
-              "jobs": { "var": "jobs", "line": 5 },
-              "handlers": { "text": "arrow" },
-              "selectJob": { "var": "selectJob", "line": 1 }
-            },
-            "tones": { "jobs": "data", "handlers": "data", "selectJob": "idle" },
-            "arrows": [["jobs", "handlers"]]
+            "caption": "Wrap custom arguments inside an arrow function waiting for click.",
+            "activeActor": "ClosureWrapper",
+            "messages": [
+              {
+                "from": "RenderLoop",
+                "to": "ClosureWrapper",
+                "label": {
+                  "var": "jobs",
+                  "line": 5
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ClosureWrapper",
+                "to": "selectJob",
+                "label": {
+                  "text": "(e) => selectJob(job.id, e.type)"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Read normalized event properties like type and target across browsers.",
-            "values": {
-              "jobs": { "text": "SyntheticEvent" },
-              "handlers": { "var": "handlers", "line": 10 },
-              "selectJob": { "text": "click" }
-            },
-            "tones": { "jobs": "data", "handlers": "ok", "selectJob": "data" },
-            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
+            "caption": "Forward SyntheticEvent properties like type across browsers.",
+            "activeActor": "UserClick",
+            "messages": [
+              {
+                "from": "UserClick",
+                "to": "ClosureWrapper",
+                "label": {
+                  "text": "SyntheticEvent"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ClosureWrapper",
+                "to": "selectJob",
+                "label": {
+                  "text": "e.type"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Map tracked jobs into separate arrow wrappers holding each identifier.",
-            "values": {
-              "jobs": { "text": "Frontend" },
-              "handlers": { "out": 3 },
-              "selectJob": { "out": 1 }
-            },
-            "tones": { "jobs": "data", "handlers": "ok", "selectJob": "ok" },
-            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
+            "caption": "Map tracked jobs into separate arrow wrappers holding each id.",
+            "activeActor": "ClosureWrapper",
+            "messages": [
+              {
+                "from": "RenderLoop",
+                "to": "ClosureWrapper",
+                "label": {
+                  "var": "handlers",
+                  "line": 10
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ClosureWrapper",
+                "to": "selectJob",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "Invoke each card wrapper cleanly without mixing job entries.",
-            "values": {
-              "jobs": { "text": "Backend" },
-              "handlers": { "out": 1 },
-              "selectJob": { "out": 2 }
-            },
-            "tones": { "jobs": "ok", "handlers": "ok", "selectJob": "ok" },
-            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
+            "caption": "Invoke each card wrapper cleanly without mixing job cards.",
+            "activeActor": "selectJob",
+            "messages": [
+              {
+                "from": "UserClick",
+                "to": "ClosureWrapper",
+                "label": {
+                  "text": "{ type: 'click' }"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ClosureWrapper",
+                "to": "selectJob",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "ClosureWrapper",
+                "to": "selectJob",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
+        "template": "sequence",
         "title": "Arrow Wrapper Capturing job.id & Forwarding Event Object",
-        "nodes": [
-          { "id": "jobs", "label": "jobs", "tappable": true },
-          { "id": "handlers", "label": "handlers", "tappable": true },
-          { "id": "selectJob", "label": "selectJob", "tappable": true }
+        "actors": [
+          "RenderLoop",
+          "ClosureWrapper",
+          "UserClick",
+          "selectJob"
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Wrap custom arguments inside inline arrow function waiting for click.",
-            "values": {
-              "jobs": "[{ id: 101, Frontend }, { id: 102, Backend }]",
-              "handlers": "() => onSelectJob(job.id) waits safely",
-              "selectJob": "(not called yet during render)"
-            },
-            "tones": { "jobs": "data", "handlers": "data", "selectJob": "idle" },
-            "arrows": [["jobs", "handlers"]]
+            "caption": "Wrap custom arguments inside an arrow function waiting for click.",
+            "activeActor": "ClosureWrapper",
+            "messages": [
+              {
+                "from": "RenderLoop",
+                "to": "ClosureWrapper",
+                "label": "[2 items]",
+                "tone": "data"
+              },
+              {
+                "from": "ClosureWrapper",
+                "to": "selectJob",
+                "label": "(e) => selectJob(job.id, e.type)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Read normalized event properties like type and target across browsers.",
-            "values": {
-              "jobs": "SyntheticEvent passes e.type & e.currentTarget",
-              "handlers": "(e) => selectJob(job.id, e.type)",
-              "selectJob": "Receives exact job.id + 'click'"
-            },
-            "tones": { "jobs": "data", "handlers": "ok", "selectJob": "data" },
-            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
+            "caption": "Forward SyntheticEvent properties like type across browsers.",
+            "activeActor": "UserClick",
+            "messages": [
+              {
+                "from": "UserClick",
+                "to": "ClosureWrapper",
+                "label": "SyntheticEvent",
+                "tone": "data"
+              },
+              {
+                "from": "ClosureWrapper",
+                "to": "selectJob",
+                "label": "e.type",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Map tracked jobs into separate arrow wrappers holding each identifier.",
-            "values": {
-              "jobs": "Card 1 -> id: 101 (Frontend)",
-              "handlers": "Handler count: 2 waiting closures built",
-              "selectJob": "Click card 1: Opened job #101 via click"
-            },
-            "tones": { "jobs": "data", "handlers": "ok", "selectJob": "ok" },
-            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
+            "caption": "Map tracked jobs into separate arrow wrappers holding each id.",
+            "activeActor": "ClosureWrapper",
+            "messages": [
+              {
+                "from": "RenderLoop",
+                "to": "ClosureWrapper",
+                "label": "[2 items]",
+                "tone": "data"
+              },
+              {
+                "from": "ClosureWrapper",
+                "to": "selectJob",
+                "label": "Handler count: 2",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "Invoke each card wrapper cleanly without mixing job entries.",
-            "values": {
-              "jobs": "Card 2 -> id: 102 (Backend)",
-              "handlers": "Card 1 selects #101 independently",
-              "selectJob": "Click card 2: Opened job #102 via click"
-            },
-            "tones": { "jobs": "ok", "handlers": "ok", "selectJob": "ok" },
-            "arrows": [["jobs", "handlers"], ["handlers", "selectJob"]]
+            "caption": "Invoke each card wrapper cleanly without mixing job cards.",
+            "activeActor": "selectJob",
+            "messages": [
+              {
+                "from": "UserClick",
+                "to": "ClosureWrapper",
+                "label": "{ type: 'click' }",
+                "tone": "data"
+              },
+              {
+                "from": "ClosureWrapper",
+                "to": "selectJob",
+                "label": "Click card 1: Opened job #101 via click",
+                "tone": "ok"
+              },
+              {
+                "from": "ClosureWrapper",
+                "to": "selectJob",
+                "label": "Click card 2: Opened job #102 via click",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -272,116 +421,413 @@
       "partTitle": "Keyboard Events (onKeyDown), Enter Key Checks & Native Buttons",
       "codeHash": "11f6d5a2d1e9d4998ffad430b2ef40b114909e4d06280260187db62e6bf11ad2",
       "spec": {
-        "template": "states",
+        "template": "decision-flow",
         "title": "Keyboard Shortcut Routing via Strict event.key Checks",
-        "states": [
-          { "id": "typing", "label": "Typing Input" },
-          { "id": "enter", "label": "Submit Search" },
-          { "id": "escape", "label": "Clear Search" },
-          { "id": "ignored", "label": "Non-Enter Key" }
+        "nodes": [
+          {
+            "id": "n_start",
+            "label": "onKeyDown",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_enter",
+            "label": "isEnterKey",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_submit",
+            "label": "Submit search",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_escape",
+            "label": "Escape",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_clear",
+            "label": "Clear search",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_type",
+            "label": "Keep typing",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_start",
+            "to": "d_enter",
+            "label": "key press"
+          },
+          {
+            "from": "d_enter",
+            "to": "n_submit",
+            "label": "Yes Enter"
+          },
+          {
+            "from": "d_enter",
+            "to": "d_escape",
+            "label": "No other"
+          },
+          {
+            "from": "d_escape",
+            "to": "n_clear",
+            "label": "Yes Escape"
+          },
+          {
+            "from": "d_escape",
+            "to": "n_type",
+            "label": "No keep"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Listen for key presses cleanly via onKeyDown and event key string.",
-            "currentState": "typing",
-            "transition": {
-              "from": "typing",
-              "to": "enter",
-              "label": { "var": "isEnterKey", "line": 1 }
+            "activeNodeId": "d_enter",
+            "activeEdge": [
+              "n_start",
+              "d_enter"
+            ],
+            "visitedNodeIds": [
+              "n_start",
+              "d_enter"
+            ],
+            "branchLabel": {
+              "text": "event.key === 'Enter'"
             },
-            "tone": "data"
+            "tone": "data",
+            "values": {
+              "n_start": {
+                "text": "onKeyDown"
+              },
+              "d_enter": {
+                "text": "event.key === 'Enter'"
+              },
+              "n_type": {
+                "text": "Keep typing"
+              }
+            },
+            "tones": {
+              "n_start": "data",
+              "d_enter": "data",
+              "n_submit": "idle",
+              "d_escape": "idle",
+              "n_clear": "idle",
+              "n_type": "idle"
+            }
           },
           {
             "at": "say4",
             "caption": "Match exact capitalized Enter string across modern browsers.",
-            "currentState": "ignored",
-            "transition": {
-              "from": "typing",
-              "to": "ignored",
-              "label": { "out": 2 }
+            "activeNodeId": "d_escape",
+            "activeEdge": [
+              "d_enter",
+              "d_escape"
+            ],
+            "visitedNodeIds": [
+              "n_start",
+              "d_enter",
+              "d_escape"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tone": "error"
+            "tone": "error",
+            "values": {
+              "n_start": {
+                "text": "'enter'"
+              },
+              "d_enter": {
+                "out": 2
+              },
+              "d_escape": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_start": "data",
+              "d_enter": "error",
+              "n_submit": "idle",
+              "d_escape": "data",
+              "n_clear": "idle",
+              "n_type": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Choose native button elements for automatic keyboard focus and activation.",
-            "currentState": "enter",
-            "transition": {
-              "from": "typing",
-              "to": "enter",
-              "label": { "out": 1 }
+            "caption": "Choose native button elements for automatic keyboard activation.",
+            "activeNodeId": "n_submit",
+            "activeEdge": [
+              "d_enter",
+              "n_submit"
+            ],
+            "visitedNodeIds": [
+              "n_start",
+              "d_enter",
+              "n_submit"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tone": "ok"
+            "tone": "ok",
+            "values": {
+              "n_start": {
+                "text": "'Enter'"
+              },
+              "d_enter": {
+                "out": 1
+              },
+              "n_submit": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_start": "ok",
+              "d_enter": "ok",
+              "n_submit": "ok",
+              "d_escape": "idle",
+              "n_clear": "idle",
+              "n_type": "idle"
+            }
           },
           {
             "at": "say11",
             "caption": "Route Enter and Escape keys cleanly into separate shortcut actions.",
-            "currentState": "escape",
-            "transition": {
-              "from": "typing",
-              "to": "escape",
-              "label": { "out": 5 }
+            "activeNodeId": "n_clear",
+            "activeEdge": [
+              "d_escape",
+              "n_clear"
+            ],
+            "visitedNodeIds": [
+              "n_start",
+              "d_enter",
+              "d_escape",
+              "n_clear"
+            ],
+            "branchLabel": "Yes Escape",
+            "tone": "ok",
+            "values": {
+              "n_start": {
+                "text": "'Escape'"
+              },
+              "d_escape": {
+                "out": 3
+              },
+              "n_clear": {
+                "out": 5
+              },
+              "n_type": {
+                "text": "Keep typing"
+              }
             },
-            "tone": "ok"
+            "tones": {
+              "n_start": "ok",
+              "d_enter": "data",
+              "n_submit": "ok",
+              "d_escape": "data",
+              "n_clear": "ok",
+              "n_type": "idle"
+            }
           }
         ]
       },
       "filled": {
-        "template": "states",
+        "template": "decision-flow",
         "title": "Keyboard Shortcut Routing via Strict event.key Checks",
-        "states": [
-          { "id": "typing", "label": "Typing Input" },
-          { "id": "enter", "label": "Submit Search" },
-          { "id": "escape", "label": "Clear Search" },
-          { "id": "ignored", "label": "Non-Enter Key" }
+        "nodes": [
+          {
+            "id": "n_start",
+            "label": "onKeyDown",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_enter",
+            "label": "isEnterKey",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_submit",
+            "label": "Submit search",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_escape",
+            "label": "Escape",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_clear",
+            "label": "Clear search",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_type",
+            "label": "Keep typing",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_start",
+            "to": "d_enter",
+            "label": "key press"
+          },
+          {
+            "from": "d_enter",
+            "to": "n_submit",
+            "label": "Yes Enter"
+          },
+          {
+            "from": "d_enter",
+            "to": "d_escape",
+            "label": "No other"
+          },
+          {
+            "from": "d_escape",
+            "to": "n_clear",
+            "label": "Yes Escape"
+          },
+          {
+            "from": "d_escape",
+            "to": "n_type",
+            "label": "No keep"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Listen for key presses cleanly via onKeyDown and event key string.",
-            "currentState": "typing",
-            "transition": {
-              "from": "typing",
-              "to": "enter",
-              "label": "onKeyDown checks event.key === 'Enter'"
+            "activeNodeId": "d_enter",
+            "activeEdge": [
+              "n_start",
+              "d_enter"
+            ],
+            "visitedNodeIds": [
+              "n_start",
+              "d_enter"
+            ],
+            "branchLabel": "event.key === 'Enter'",
+            "tone": "data",
+            "values": {
+              "n_start": "onKeyDown",
+              "d_enter": "event.key === 'Enter'",
+              "n_type": "Keep typing"
             },
-            "tone": "data"
+            "tones": {
+              "n_start": "data",
+              "d_enter": "data",
+              "n_submit": "idle",
+              "d_escape": "idle",
+              "n_clear": "idle",
+              "n_type": "idle"
+            }
           },
           {
             "at": "say4",
             "caption": "Match exact capitalized Enter string across modern browsers.",
-            "currentState": "ignored",
-            "transition": {
-              "from": "typing",
-              "to": "ignored",
-              "label": "enter -> isEnterKey: false (case-sensitive)"
+            "activeNodeId": "d_escape",
+            "activeEdge": [
+              "d_enter",
+              "d_escape"
+            ],
+            "visitedNodeIds": [
+              "n_start",
+              "d_enter",
+              "d_escape"
+            ],
+            "branchLabel": "enter -> isEnterKey: false",
+            "tone": "error",
+            "values": {
+              "n_start": "'enter'",
+              "d_enter": "enter -> isEnterKey: false",
+              "d_escape": "Escape -> isEnterKey: false"
             },
-            "tone": "error"
+            "tones": {
+              "n_start": "data",
+              "d_enter": "error",
+              "n_submit": "idle",
+              "d_escape": "data",
+              "n_clear": "idle",
+              "n_type": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Choose native button elements for automatic keyboard focus and activation.",
-            "currentState": "enter",
-            "transition": {
-              "from": "typing",
-              "to": "enter",
-              "label": "Enter -> isEnterKey: true (Submit search)"
+            "caption": "Choose native button elements for automatic keyboard activation.",
+            "activeNodeId": "n_submit",
+            "activeEdge": [
+              "d_enter",
+              "n_submit"
+            ],
+            "visitedNodeIds": [
+              "n_start",
+              "d_enter",
+              "n_submit"
+            ],
+            "branchLabel": "Enter -> isEnterKey: true",
+            "tone": "ok",
+            "values": {
+              "n_start": "'Enter'",
+              "d_enter": "Enter -> isEnterKey: true",
+              "n_submit": "Action (Enter): Submit search"
             },
-            "tone": "ok"
+            "tones": {
+              "n_start": "ok",
+              "d_enter": "ok",
+              "n_submit": "ok",
+              "d_escape": "idle",
+              "n_clear": "idle",
+              "n_type": "idle"
+            }
           },
           {
             "at": "say11",
             "caption": "Route Enter and Escape keys cleanly into separate shortcut actions.",
-            "currentState": "escape",
-            "transition": {
-              "from": "typing",
-              "to": "escape",
-              "label": "Action (Escape): Clear search cleanly"
+            "activeNodeId": "n_clear",
+            "activeEdge": [
+              "d_escape",
+              "n_clear"
+            ],
+            "visitedNodeIds": [
+              "n_start",
+              "d_enter",
+              "d_escape",
+              "n_clear"
+            ],
+            "branchLabel": "Yes Escape",
+            "tone": "ok",
+            "values": {
+              "n_start": "'Escape'",
+              "d_escape": "Escape -> isEnterKey: false",
+              "n_clear": "Action (Escape): Clear search",
+              "n_type": "Keep typing"
             },
-            "tone": "ok"
+            "tones": {
+              "n_start": "ok",
+              "d_enter": "data",
+              "n_submit": "ok",
+              "d_escape": "data",
+              "n_clear": "ok",
+              "n_type": "idle"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -389,104 +835,314 @@
       "partTitle": "Event Bubbling & Stopping Unwanted Clicks with e.stopPropagation()",
       "codeHash": "f3504a5b1d3e98d1c2e603ae334252be0ccab8c83bf96a641dd483c0e6974422",
       "spec": {
-        "template": "boxes",
+        "template": "component-tree",
         "title": "Child Button Bubbling vs Isolated e.stopPropagation()",
-        "boxes": [
-          { "id": "stopped", "label": "stopped", "tappable": true },
-          { "id": "log", "label": "log", "tappable": true },
-          { "id": "simulateCardClick", "label": "simulateCardClick", "tappable": true }
+        "nodes": [
+          {
+            "id": "Article",
+            "name": "<article onClick>",
+            "props": {
+              "onClick": "openDetails"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "Heading",
+            "name": "<h3>{title}</h3>",
+            "tone": "idle"
+          },
+          {
+            "id": "SaveBtn",
+            "name": "<button onClick>",
+            "props": {
+              "stopPropagation": "true"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Watch inner click events bubble upward through ancestor elements.",
-            "values": {
-              "stopped": { "var": "stopped", "line": 3 },
-              "log": { "var": "log", "line": 2 },
-              "simulateCardClick": { "out": 1 }
+            "activeId": "Article",
+            "reRenderingIds": [
+              "SaveBtn",
+              "Article"
+            ],
+            "propsPassed": {
+              "from": "Article",
+              "to": "SaveBtn",
+              "propName": "bubbled",
+              "value": {
+                "out": 1
+              }
             },
-            "tones": { "stopped": "error", "log": "data", "simulateCardClick": "error" }
+            "eventFired": {
+              "from": "SaveBtn",
+              "to": "Article",
+              "eventName": "Click"
+            },
+            "tone": "error"
           },
           {
             "at": "say6",
             "caption": "Call stopPropagation inside child handler to isolate card click.",
-            "values": {
-              "stopped": { "text": "stopPropagation" },
-              "log": { "text": "Saved bookmark" },
-              "simulateCardClick": { "var": "simulateCardClick", "line": 1 }
+            "activeId": "SaveBtn",
+            "reRenderingIds": [
+              "SaveBtn"
+            ],
+            "propsPassed": {
+              "from": "SaveBtn",
+              "to": "Article",
+              "propName": "stopped",
+              "value": {
+                "var": "stopped",
+                "line": 4
+              }
             },
-            "tones": { "stopped": "ok", "log": "ok", "simulateCardClick": "data" }
+            "eventFired": {
+              "from": "SaveBtn",
+              "to": "SaveBtn",
+              "eventName": "Save"
+            },
+            "tone": "ok"
           },
           {
             "at": "say7",
             "caption": "Separate bubbling control cleanly from default browser behavior.",
-            "values": {
-              "stopped": { "text": "preventDefault" },
-              "log": { "text": "bubbling" },
-              "simulateCardClick": { "out": 2 }
+            "activeId": "SaveBtn",
+            "reRenderingIds": [
+              "SaveBtn"
+            ],
+            "propsPassed": {
+              "from": "Article",
+              "to": "SaveBtn",
+              "propName": "log",
+              "value": {
+                "var": "log",
+                "line": 2
+              }
             },
-            "tones": { "stopped": "data", "log": "data", "simulateCardClick": "ok" }
+            "tone": "data"
           },
           {
             "at": "say10",
             "caption": "Compare double action bubble output against isolated bookmark save.",
-            "values": {
-              "stopped": { "out": 1 },
-              "log": { "out": 2 },
-              "simulateCardClick": { "out": 2 }
+            "activeId": "SaveBtn",
+            "reRenderingIds": [
+              "SaveBtn"
+            ],
+            "propsPassed": {
+              "from": "Article",
+              "to": "SaveBtn",
+              "propName": "isolated",
+              "value": {
+                "out": 2
+              }
             },
-            "tones": { "stopped": "error", "log": "ok", "simulateCardClick": "ok" }
+            "eventFired": {
+              "from": "SaveBtn",
+              "to": "SaveBtn",
+              "eventName": "Save"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "component-tree",
         "title": "Child Button Bubbling vs Isolated e.stopPropagation()",
-        "boxes": [
-          { "id": "stopped", "label": "stopped", "tappable": true },
-          { "id": "log", "label": "log", "tappable": true },
-          { "id": "simulateCardClick", "label": "simulateCardClick", "tappable": true }
+        "nodes": [
+          {
+            "id": "Article",
+            "name": "<article onClick>",
+            "props": {
+              "onClick": "openDetails"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "Heading",
+            "name": "<h3>{title}</h3>",
+            "tone": "idle"
+          },
+          {
+            "id": "SaveBtn",
+            "name": "<button onClick>",
+            "props": {
+              "stopPropagation": "true"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Watch inner click events bubble upward through ancestor elements.",
-            "values": {
-              "stopped": "stopped = false (bubbles to parent <article>)",
-              "log": "['Saved bookmark', 'Opened job details']",
-              "simulateCardClick": "Accidental double fire on outer card!"
+            "activeId": "Article",
+            "reRenderingIds": [
+              "SaveBtn",
+              "Article"
+            ],
+            "propsPassed": {
+              "from": "Article",
+              "to": "SaveBtn",
+              "propName": "bubbled",
+              "value": "Without stopPropagation: Saved bookmark -> Opened job details"
             },
-            "tones": { "stopped": "error", "log": "data", "simulateCardClick": "error" }
+            "eventFired": {
+              "from": "SaveBtn",
+              "to": "Article",
+              "eventName": "Click"
+            },
+            "tone": "error",
+            "nodes": [
+              {
+                "id": "Article",
+                "name": "<article onClick>",
+                "props": {
+                  "onClick": "openDetails"
+                },
+                "tone": "data"
+              },
+              {
+                "id": "Heading",
+                "name": "<h3>{title}</h3>",
+                "tone": "idle"
+              },
+              {
+                "id": "SaveBtn",
+                "name": "<button onClick>",
+                "props": {
+                  "stopPropagation": "true"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "Call stopPropagation inside child handler to isolate card click.",
-            "values": {
-              "stopped": "e.stopPropagation() flips stopped = true",
-              "log": "['Saved bookmark'] only",
-              "simulateCardClick": "Parent card onClick skipped cleanly"
+            "activeId": "SaveBtn",
+            "reRenderingIds": [
+              "SaveBtn"
+            ],
+            "propsPassed": {
+              "from": "SaveBtn",
+              "to": "Article",
+              "propName": "stopped",
+              "value": "true"
             },
-            "tones": { "stopped": "ok", "log": "ok", "simulateCardClick": "data" }
+            "eventFired": {
+              "from": "SaveBtn",
+              "to": "SaveBtn",
+              "eventName": "Save"
+            },
+            "tone": "ok",
+            "nodes": [
+              {
+                "id": "Article",
+                "name": "<article onClick>",
+                "props": {
+                  "onClick": "openDetails"
+                },
+                "tone": "data"
+              },
+              {
+                "id": "Heading",
+                "name": "<h3>{title}</h3>",
+                "tone": "idle"
+              },
+              {
+                "id": "SaveBtn",
+                "name": "<button onClick>",
+                "props": {
+                  "stopPropagation": "true"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
             "caption": "Separate bubbling control cleanly from default browser behavior.",
-            "values": {
-              "stopped": "stopPropagation = stops parent handlers",
-              "log": "preventDefault = stops browser page reload",
-              "simulateCardClick": "Two distinct tools for two distinct jobs"
+            "activeId": "SaveBtn",
+            "reRenderingIds": [
+              "SaveBtn"
+            ],
+            "propsPassed": {
+              "from": "Article",
+              "to": "SaveBtn",
+              "propName": "log",
+              "value": "[]"
             },
-            "tones": { "stopped": "data", "log": "data", "simulateCardClick": "ok" }
+            "tone": "data",
+            "nodes": [
+              {
+                "id": "Article",
+                "name": "<article onClick>",
+                "props": {
+                  "onClick": "openDetails"
+                },
+                "tone": "data"
+              },
+              {
+                "id": "Heading",
+                "name": "<h3>{title}</h3>",
+                "tone": "idle"
+              },
+              {
+                "id": "SaveBtn",
+                "name": "<button onClick>",
+                "props": {
+                  "stopPropagation": "true"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say10",
             "caption": "Compare double action bubble output against isolated bookmark save.",
-            "values": {
-              "stopped": "Without: Saved bookmark -> Opened job details",
-              "log": "With: Saved bookmark",
-              "simulateCardClick": "Nested Save button stays 100% isolated"
+            "activeId": "SaveBtn",
+            "reRenderingIds": [
+              "SaveBtn"
+            ],
+            "propsPassed": {
+              "from": "Article",
+              "to": "SaveBtn",
+              "propName": "isolated",
+              "value": "With stopPropagation:    Saved bookmark"
             },
-            "tones": { "stopped": "error", "log": "ok", "simulateCardClick": "ok" }
+            "eventFired": {
+              "from": "SaveBtn",
+              "to": "SaveBtn",
+              "eventName": "Save"
+            },
+            "tone": "ok",
+            "nodes": [
+              {
+                "id": "Article",
+                "name": "<article onClick>",
+                "props": {
+                  "onClick": "openDetails"
+                },
+                "tone": "data"
+              },
+              {
+                "id": "Heading",
+                "name": "<h3>{title}</h3>",
+                "tone": "idle"
+              },
+              {
+                "id": "SaveBtn",
+                "name": "<button onClick>",
+                "props": {
+                  "stopPropagation": "true"
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -499,54 +1155,170 @@
         "template": "flow",
         "title": "Immutable clickLike Copy Pipeline on Button Click",
         "nodes": [
-          { "id": "post1", "label": "post1", "tappable": true },
-          { "id": "liked1", "label": "liked1", "tappable": true },
-          { "id": "unliked1", "label": "unliked1", "tappable": true }
+          {
+            "id": "post1",
+            "label": "post1",
+            "tappable": true
+          },
+          {
+            "id": "liked1",
+            "label": "liked1",
+            "tappable": true
+          },
+          {
+            "id": "unliked1",
+            "label": "unliked1",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Avoid mutating post object in place so React detects changes.",
             "values": {
-              "post1": { "var": "post1", "line": 7 },
-              "liked1": { "text": "Object.is" },
-              "unliked1": { "text": "" }
+              "post1": {
+                "var": "post1",
+                "line": 7
+              },
+              "liked1": {
+                "text": "Object.is"
+              },
+              "unliked1": {
+                "text": "clickLike"
+              }
             },
-            "tones": { "post1": "data", "liked1": "data", "unliked1": "idle" },
-            "arrows": [["post1", "liked1"]]
+            "tones": {
+              "post1": "data",
+              "liked1": "data",
+              "unliked1": "idle"
+            },
+            "arrows": [
+              [
+                "post1",
+                "liked1"
+              ]
+            ],
+            "activeArrow": [
+              "post1",
+              "liked1"
+            ],
+            "highlights": [
+              "post1"
+            ]
           },
           {
             "at": "say5",
             "caption": "Spread existing fields first to preserve title on fresh object.",
             "values": {
-              "post1": { "text": "Frontend Tips" },
-              "liked1": { "var": "liked1", "line": 8 },
-              "unliked1": { "out": 4 }
+              "post1": {
+                "text": "Frontend Tips"
+              },
+              "liked1": {
+                "var": "liked1",
+                "line": 8
+              },
+              "unliked1": {
+                "out": 4
+              }
             },
-            "tones": { "post1": "data", "liked1": "ok", "unliked1": "ok" },
-            "arrows": [["post1", "liked1"]]
+            "tones": {
+              "post1": "data",
+              "liked1": "ok",
+              "unliked1": "ok"
+            },
+            "arrows": [
+              [
+                "post1",
+                "liked1"
+              ]
+            ],
+            "activeArrow": [
+              "post1",
+              "liked1"
+            ],
+            "highlights": [
+              "liked1"
+            ]
           },
           {
             "at": "say9",
             "caption": "Verify liked flag and original count stay clean after clicks.",
             "values": {
-              "post1": { "out": 3 },
-              "liked1": { "out": 1 },
-              "unliked1": { "out": 2 }
+              "post1": {
+                "out": 3
+              },
+              "liked1": {
+                "out": 1
+              },
+              "unliked1": {
+                "out": 2
+              }
             },
-            "tones": { "post1": "ok", "liked1": "ok", "unliked1": "ok" },
-            "arrows": [["post1", "liked1"], ["liked1", "unliked1"]]
+            "tones": {
+              "post1": "ok",
+              "liked1": "ok",
+              "unliked1": "ok"
+            },
+            "arrows": [
+              [
+                "post1",
+                "liked1"
+              ],
+              [
+                "liked1",
+                "unliked1"
+              ]
+            ],
+            "activeArrow": [
+              "liked1",
+              "unliked1"
+            ],
+            "highlights": [
+              "liked1",
+              "unliked1"
+            ]
           },
           {
             "at": "say10",
             "caption": "Wire pure clickLike helper directly into React state updater.",
             "values": {
-              "post1": { "var": "clickLike", "line": 1 },
-              "liked1": { "out": 1 },
-              "unliked1": { "var": "unliked1", "line": 9 }
+              "post1": {
+                "var": "post1",
+                "line": 7
+              },
+              "liked1": {
+                "var": "liked1",
+                "line": 8
+              },
+              "unliked1": {
+                "var": "unliked1",
+                "line": 9
+              }
             },
-            "tones": { "post1": "ok", "liked1": "ok", "unliked1": "ok" },
-            "arrows": [["post1", "liked1"], ["liked1", "unliked1"]]
+            "tones": {
+              "post1": "ok",
+              "liked1": "ok",
+              "unliked1": "ok"
+            },
+            "arrows": [
+              [
+                "post1",
+                "liked1"
+              ],
+              [
+                "liked1",
+                "unliked1"
+              ]
+            ],
+            "activeArrow": [
+              "post1",
+              "liked1"
+            ],
+            "highlights": [
+              "post1",
+              "liked1",
+              "unliked1"
+            ]
           }
         ]
       },
@@ -554,54 +1326,141 @@
         "template": "flow",
         "title": "Immutable clickLike Copy Pipeline on Button Click",
         "nodes": [
-          { "id": "post1", "label": "post1", "tappable": true },
-          { "id": "liked1", "label": "liked1", "tappable": true },
-          { "id": "unliked1", "label": "unliked1", "tappable": true }
+          {
+            "id": "post1",
+            "label": "post1",
+            "tappable": true
+          },
+          {
+            "id": "liked1",
+            "label": "liked1",
+            "tappable": true
+          },
+          {
+            "id": "unliked1",
+            "label": "unliked1",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Avoid mutating post object in place so React detects changes.",
             "values": {
-              "post1": "{ id: 1, title: 'Frontend Tips', liked: false, likes: 5 }",
-              "liked1": "New reference needed for React Object.is check",
-              "unliked1": "(awaiting second click)"
+              "post1": "{\"id\":1,\"title\":\"Frontend Tips\",\"liked\":false,…",
+              "liked1": "Object.is",
+              "unliked1": "clickLike"
             },
-            "tones": { "post1": "data", "liked1": "data", "unliked1": "idle" },
-            "arrows": [["post1", "liked1"]]
+            "tones": {
+              "post1": "data",
+              "liked1": "data",
+              "unliked1": "idle"
+            },
+            "arrows": [
+              [
+                "post1",
+                "liked1"
+              ]
+            ],
+            "activeArrow": [
+              "post1",
+              "liked1"
+            ],
+            "highlights": [
+              "post1"
+            ]
           },
           {
             "at": "say5",
             "caption": "Spread existing fields first to preserve title on fresh object.",
             "values": {
-              "post1": "...post keeps id: 1 & title: 'Frontend Tips'",
-              "liked1": "{ ...post1, liked: true, likes: 6 }",
+              "post1": "Frontend Tips",
+              "liked1": "{\"id\":1,\"title\":\"Frontend Tips\",\"liked\":true,…",
               "unliked1": "Kept title? true"
             },
-            "tones": { "post1": "data", "liked1": "ok", "unliked1": "ok" },
-            "arrows": [["post1", "liked1"]]
+            "tones": {
+              "post1": "data",
+              "liked1": "ok",
+              "unliked1": "ok"
+            },
+            "arrows": [
+              [
+                "post1",
+                "liked1"
+              ]
+            ],
+            "activeArrow": [
+              "post1",
+              "liked1"
+            ],
+            "highlights": [
+              "liked1"
+            ]
           },
           {
             "at": "say9",
             "caption": "Verify liked flag and original count stay clean after clicks.",
             "values": {
-              "post1": "Fresh ref? true | Original intact? true (likes: 5)",
+              "post1": "Fresh object ref? true | Original intact? true",
               "liked1": "After like: true 6",
               "unliked1": "After unlike: false 5"
             },
-            "tones": { "post1": "ok", "liked1": "ok", "unliked1": "ok" },
-            "arrows": [["post1", "liked1"], ["liked1", "unliked1"]]
+            "tones": {
+              "post1": "ok",
+              "liked1": "ok",
+              "unliked1": "ok"
+            },
+            "arrows": [
+              [
+                "post1",
+                "liked1"
+              ],
+              [
+                "liked1",
+                "unliked1"
+              ]
+            ],
+            "activeArrow": [
+              "liked1",
+              "unliked1"
+            ],
+            "highlights": [
+              "liked1",
+              "unliked1"
+            ]
           },
           {
             "at": "say10",
             "caption": "Wire pure clickLike helper directly into React state updater.",
             "values": {
-              "post1": "setPost((prev) => clickLike(prev))",
-              "liked1": "Like click -> 6",
-              "unliked1": "Unlike click -> 5 (pure & testable)"
+              "post1": "{\"id\":1,\"title\":\"Frontend Tips\",\"liked\":false,…",
+              "liked1": "{\"id\":1,\"title\":\"Frontend Tips\",\"liked\":true,…",
+              "unliked1": "{\"id\":1,\"title\":\"Frontend Tips\",\"liked\":false,…"
             },
-            "tones": { "post1": "ok", "liked1": "ok", "unliked1": "ok" },
-            "arrows": [["post1", "liked1"], ["liked1", "unliked1"]]
+            "tones": {
+              "post1": "ok",
+              "liked1": "ok",
+              "unliked1": "ok"
+            },
+            "arrows": [
+              [
+                "post1",
+                "liked1"
+              ],
+              [
+                "liked1",
+                "unliked1"
+              ]
+            ],
+            "activeArrow": [
+              "post1",
+              "liked1"
+            ],
+            "highlights": [
+              "post1",
+              "liked1",
+              "unliked1"
+            ]
           }
         ]
       }

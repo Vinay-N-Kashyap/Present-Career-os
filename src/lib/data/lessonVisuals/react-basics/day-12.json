@@ -2,151 +2,337 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 12,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Why Local Variables Reset and How useState Remembers",
       "codeHash": "5fba2304c5ed3f609f3d1a0dc6c385edf26d1576b505713d747332786d47d848",
       "spec": {
-        "template": "compare",
-        "title": "Resetting Local Variable vs Persistent useState Memory",
-        "leftLabel": "Plain Local Variable (let count = 0)",
-        "rightLabel": "React State Slot (useState(0))",
+        "template": "analogy-scene",
+        "title": "Whiteboard Reset vs Persistent React State Locker Slots",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "s_local",
+            "label": "count",
+            "role": "Local let",
+            "tappable": true
+          },
+          {
+            "id": "s_slot",
+            "label": "remembered",
+            "role": "State Slot",
+            "tappable": true
+          },
+          {
+            "id": "s_get",
+            "label": "getCount",
+            "role": "Reader",
+            "tappable": true
+          },
+          {
+            "id": "s_set",
+            "label": "setCount",
+            "role": "Setter",
+            "tappable": true
+          }
+        ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Show local variable resetting straight back on every render pass.",
-            "left": {
-              "code": "let count = 0; count = count + 1;",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": []
+            "caption": "Watch a local variable reset straight back on every render.",
+            "activeId": "s_local",
+            "activeIds": [
+              "s_local"
+            ],
+            "callout": {
+              "out": 1
             },
-            "right": {
-              "code": "const [rounds, setRounds] = useState(0);",
-              "result": { "out": 3 },
-              "tone": "data",
-              "checks": []
+            "calloutTargetId": "s_local",
+            "statusBadge": {
+              "out": 2
+            },
+            "tone": "error",
+            "values": {
+              "s_local": {
+                "var": "count",
+                "line": 2,
+                "hit": 1
+              },
+              "s_slot": {
+                "var": "remembered",
+                "line": 8
+              },
+              "s_get": {
+                "text": "getCount()"
+              },
+              "s_set": {
+                "text": "setCount"
+              }
+            },
+            "tones": {
+              "s_local": "error",
+              "s_slot": "idle",
+              "s_get": "idle",
+              "s_set": "idle"
             }
           },
           {
             "at": "say4",
-            "caption": "Allocate persistent state slot and setter with React hook.",
-            "left": {
-              "code": "brokenLocalCounter()",
-              "result": { "var": "count", "line": 2 },
-              "tone": "error",
-              "checks": []
+            "caption": "Allocate a persistent state slot and setter with the hook.",
+            "activeId": "s_slot",
+            "activeIds": [
+              "s_slot",
+              "s_get",
+              "s_set"
+            ],
+            "callout": {
+              "out": 3
             },
-            "right": {
-              "code": "useState(0) -> [count, setCount]",
-              "result": { "out": 4 },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "s_slot",
+            "statusBadge": {
+              "text": "useState(0)"
+            },
+            "tone": "data",
+            "values": {
+              "s_local": {
+                "var": "count",
+                "line": 3,
+                "hit": 1
+              },
+              "s_slot": {
+                "var": "remembered",
+                "line": 8
+              },
+              "s_get": {
+                "out": 3
+              },
+              "s_set": {
+                "text": "setValue"
+              }
+            },
+            "tones": {
+              "s_local": "error",
+              "s_slot": "data",
+              "s_get": "data",
+              "s_set": "data"
             }
           },
           {
             "at": "say8",
-            "caption": "Remember stored count safely outside function body cleanly.",
-            "left": {
-              "code": "let remembered = initialValue;",
-              "result": { "var": "remembered", "line": 8 },
-              "tone": "data",
-              "checks": []
+            "caption": "Store remembered memory safely outside the function call body.",
+            "activeId": "s_slot",
+            "activeIds": [
+              "s_slot",
+              "s_set"
+            ],
+            "callout": {
+              "out": 4
             },
-            "right": {
-              "code": "setCount(getCount() + 1);",
-              "result": { "out": 5 },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "s_slot",
+            "statusBadge": {
+              "out": 5
+            },
+            "tone": "ok",
+            "values": {
+              "s_local": {
+                "var": "count",
+                "line": 2,
+                "hit": 2
+              },
+              "s_slot": {
+                "var": "remembered",
+                "line": 9,
+                "hit": 2
+              },
+              "s_get": {
+                "out": 4
+              },
+              "s_set": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "s_local": "idle",
+              "s_slot": "ok",
+              "s_get": "ok",
+              "s_set": "ok"
             }
           },
           {
             "at": "say13",
-            "caption": "Schedule fresh render where updated state appears on screen.",
-            "left": {
-              "code": "No re-render scheduled",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
+            "caption": "Schedule a fresh component render where updated state appears.",
+            "activeId": "s_set",
+            "activeIds": [
+              "s_slot",
+              "s_get",
+              "s_set"
+            ],
+            "callout": {
+              "out": 5
             },
-            "right": {
-              "code": "setRounds(1) schedules fresh render",
-              "result": { "out": 4 },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "s_set",
+            "statusBadge": {
+              "text": "setRounds(1)"
+            },
+            "tone": "ok",
+            "values": {
+              "s_local": {
+                "out": 2
+              },
+              "s_slot": {
+                "var": "remembered",
+                "line": 9,
+                "hit": 2
+              },
+              "s_get": {
+                "out": 5
+              },
+              "s_set": {
+                "text": "setRounds(1)"
+              }
+            },
+            "tones": {
+              "s_local": "error",
+              "s_slot": "ok",
+              "s_get": "ok",
+              "s_set": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Resetting Local Variable vs Persistent useState Memory",
-        "leftLabel": "Plain Local Variable (let count = 0)",
-        "rightLabel": "React State Slot (useState(0))",
+        "template": "analogy-scene",
+        "title": "Whiteboard Reset vs Persistent React State Locker Slots",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "s_local",
+            "label": "count",
+            "role": "Local let",
+            "tappable": true
+          },
+          {
+            "id": "s_slot",
+            "label": "remembered",
+            "role": "State Slot",
+            "tappable": true
+          },
+          {
+            "id": "s_get",
+            "label": "getCount",
+            "role": "Reader",
+            "tappable": true
+          },
+          {
+            "id": "s_set",
+            "label": "setCount",
+            "role": "Setter",
+            "tappable": true
+          }
+        ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Show local variable resetting straight back on every render pass.",
-            "left": {
-              "code": "let count = 0; count = count + 1;",
-              "result": "Resets back to 0 -> stuck printing 1 forever",
-              "tone": "error",
-              "checks": []
+            "caption": "Watch a local variable reset straight back on every render.",
+            "activeId": "s_local",
+            "activeIds": [
+              "s_local"
+            ],
+            "callout": "Local let reset 1: 1",
+            "calloutTargetId": "s_local",
+            "statusBadge": "Local let reset 2: 1",
+            "tone": "error",
+            "values": {
+              "s_local": "0",
+              "s_slot": "0",
+              "s_get": "getCount()",
+              "s_set": "setCount"
             },
-            "right": {
-              "code": "const [rounds, setRounds] = useState(0);",
-              "result": "Initial: 0 stored safely on React slot",
-              "tone": "data",
-              "checks": []
+            "tones": {
+              "s_local": "error",
+              "s_slot": "idle",
+              "s_get": "idle",
+              "s_set": "idle"
             }
           },
           {
             "at": "say4",
-            "caption": "Allocate persistent state slot and setter with React hook.",
-            "left": {
-              "code": "brokenLocalCounter()",
-              "result": "Local variable forgotten once function returns",
-              "tone": "error",
-              "checks": []
+            "caption": "Allocate a persistent state slot and setter with the hook.",
+            "activeId": "s_slot",
+            "activeIds": [
+              "s_slot",
+              "s_get",
+              "s_set"
+            ],
+            "callout": "Initial: 0",
+            "calloutTargetId": "s_slot",
+            "statusBadge": "useState(0)",
+            "tone": "data",
+            "values": {
+              "s_local": "1",
+              "s_slot": "0",
+              "s_get": "Initial: 0",
+              "s_set": "setValue"
             },
-            "right": {
-              "code": "useState(0) -> [count, setCount]",
-              "result": "First click: 1 (persists and triggers render)",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "s_local": "error",
+              "s_slot": "data",
+              "s_get": "data",
+              "s_set": "data"
             }
           },
           {
             "at": "say8",
-            "caption": "Remember stored count safely outside function body cleanly.",
-            "left": {
-              "code": "let remembered = initialValue;",
-              "result": "Memory lives outside render call frame",
-              "tone": "data",
-              "checks": []
+            "caption": "Store remembered memory safely outside the function call body.",
+            "activeId": "s_slot",
+            "activeIds": [
+              "s_slot",
+              "s_set"
+            ],
+            "callout": "First click: 1",
+            "calloutTargetId": "s_slot",
+            "statusBadge": "Second click: 2",
+            "tone": "ok",
+            "values": {
+              "s_local": "0",
+              "s_slot": "2",
+              "s_get": "First click: 1",
+              "s_set": "Second click: 2"
             },
-            "right": {
-              "code": "setCount(getCount() + 1);",
-              "result": "Second click: 2 (builds on remembered 1)",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "s_local": "idle",
+              "s_slot": "ok",
+              "s_get": "ok",
+              "s_set": "ok"
             }
           },
           {
             "at": "say13",
-            "caption": "Schedule fresh render where updated state appears on screen.",
-            "left": {
-              "code": "No re-render scheduled",
-              "result": "Screen stays frozen at stale UI",
-              "tone": "error",
-              "checks": []
+            "caption": "Schedule a fresh component render where updated state appears.",
+            "activeId": "s_set",
+            "activeIds": [
+              "s_slot",
+              "s_get",
+              "s_set"
+            ],
+            "callout": "Second click: 2",
+            "calloutTargetId": "s_set",
+            "statusBadge": "setRounds(1)",
+            "tone": "ok",
+            "values": {
+              "s_local": "Local let reset 2: 1",
+              "s_slot": "2",
+              "s_get": "Second click: 2",
+              "s_set": "setRounds(1)"
             },
-            "right": {
-              "code": "setRounds(1) schedules fresh render",
-              "result": "React calls component again with rounds = 1",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "s_local": "error",
+              "s_slot": "ok",
+              "s_get": "ok",
+              "s_set": "ok"
             }
           }
         ]
@@ -157,104 +343,253 @@
       "partTitle": "Updating State Safely with Previous Value (prev => ...)",
       "codeHash": "53037e7259f7f3a71810ce43ea941dd834a2835261ecf0ad6c17b3511b991148",
       "spec": {
-        "template": "boxes",
+        "template": "sequence",
         "title": "Render Snapshot vs Functional Updater (prev => ...) Queue",
-        "boxes": [
-          { "id": "snapshot", "label": "snapshot", "tappable": true },
-          { "id": "pending", "label": "pending", "tappable": true },
-          { "id": "nextCount", "label": "nextCount", "tappable": true }
+        "actors": [
+          "UserClick",
+          "SnapshotCount",
+          "UpdaterQueue",
+          "ReactSlot"
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Freeze render snapshot value so repeating writes compute identical target.",
-            "values": {
-              "snapshot": { "var": "snapshot", "line": 2 },
-              "pending": { "var": "pending", "line": 3 },
-              "nextCount": { "text": "snapshot" }
-            },
-            "tones": { "snapshot": "data", "pending": "idle", "nextCount": "idle" }
+            "caption": "Freeze the render snapshot so repeated writes compute the same sum.",
+            "activeActor": "SnapshotCount",
+            "messages": [
+              {
+                "from": "UserClick",
+                "to": "SnapshotCount",
+                "label": {
+                  "var": "snapshot",
+                  "line": 2
+                },
+                "tone": "data"
+              },
+              {
+                "from": "SnapshotCount",
+                "to": "UpdaterQueue",
+                "label": {
+                  "text": "snapshot + 1"
+                },
+                "tone": "error"
+              },
+              {
+                "from": "UpdaterQueue",
+                "to": "ReactSlot",
+                "label": {
+                  "out": 1
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say4",
-            "caption": "Chain functional updater cleanly onto latest previous total.",
-            "values": {
-              "snapshot": { "out": 1 },
-              "pending": { "out": 2 },
-              "nextCount": { "var": "nextCount", "line": 10 }
-            },
-            "tones": { "snapshot": "error", "pending": "ok", "nextCount": "data" }
+            "caption": "Chain functional updater callbacks onto the newest queued value.",
+            "activeActor": "UpdaterQueue",
+            "messages": [
+              {
+                "from": "UserClick",
+                "to": "UpdaterQueue",
+                "label": {
+                  "text": "(prev) => prev + 1"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "UpdaterQueue",
+                "to": "ReactSlot",
+                "label": {
+                  "var": "pending",
+                  "line": 5,
+                  "hit": 4
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "ReactSlot",
+                "to": "UserClick",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Compare two snapshot additions against sequential callback updater mode.",
-            "values": {
-              "snapshot": { "out": 1 },
-              "pending": { "out": 2 },
-              "nextCount": { "out": 3 }
-            },
-            "tones": { "snapshot": "error", "pending": "ok", "nextCount": "ok" }
+            "caption": "Compare snapshot writes against sequential callback updater mode.",
+            "activeActor": "ReactSlot",
+            "messages": [
+              {
+                "from": "SnapshotCount",
+                "to": "ReactSlot",
+                "label": {
+                  "out": 1
+                },
+                "tone": "error"
+              },
+              {
+                "from": "UpdaterQueue",
+                "to": "ReactSlot",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "ReactSlot",
+                "to": "UserClick",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
             "caption": "Enforce zero floor clamp on minus and fallback on unknown actions.",
-            "values": {
-              "snapshot": { "text": "minus" },
-              "pending": { "out": 4 },
-              "nextCount": { "out": 5 }
-            },
-            "tones": { "snapshot": "data", "pending": "ok", "nextCount": "ok" }
+            "activeActor": "UpdaterQueue",
+            "messages": [
+              {
+                "from": "UserClick",
+                "to": "UpdaterQueue",
+                "label": {
+                  "text": "Math.max(0, count - 1)"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "UpdaterQueue",
+                "to": "ReactSlot",
+                "label": {
+                  "out": 4
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "ReactSlot",
+                "to": "UserClick",
+                "label": {
+                  "out": 5
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "sequence",
         "title": "Render Snapshot vs Functional Updater (prev => ...) Queue",
-        "boxes": [
-          { "id": "snapshot", "label": "snapshot", "tappable": true },
-          { "id": "pending", "label": "pending", "tappable": true },
-          { "id": "nextCount", "label": "nextCount", "tappable": true }
+        "actors": [
+          "UserClick",
+          "SnapshotCount",
+          "UpdaterQueue",
+          "ReactSlot"
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Freeze render snapshot value so repeating writes compute identical target.",
-            "values": {
-              "snapshot": "count stays frozen at 2 in this render",
-              "pending": "awaiting next setter callback",
-              "nextCount": "2 + 1 runs twice -> lands at 3"
-            },
-            "tones": { "snapshot": "data", "pending": "idle", "nextCount": "idle" }
+            "caption": "Freeze the render snapshot so repeated writes compute the same sum.",
+            "activeActor": "SnapshotCount",
+            "messages": [
+              {
+                "from": "UserClick",
+                "to": "SnapshotCount",
+                "label": "2",
+                "tone": "data"
+              },
+              {
+                "from": "SnapshotCount",
+                "to": "UpdaterQueue",
+                "label": "snapshot + 1",
+                "tone": "error"
+              },
+              {
+                "from": "UpdaterQueue",
+                "to": "ReactSlot",
+                "label": "Two snapshot updates from 2: 3",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say4",
-            "caption": "Chain functional updater cleanly onto latest previous total.",
-            "values": {
-              "snapshot": "Two snapshot updates: 3",
-              "pending": "Two prev=> updates: 4 (2 -> 3 -> 4)",
-              "nextCount": "function nextCount(count, action)"
-            },
-            "tones": { "snapshot": "error", "pending": "ok", "nextCount": "data" }
+            "caption": "Chain functional updater callbacks onto the newest queued value.",
+            "activeActor": "UpdaterQueue",
+            "messages": [
+              {
+                "from": "UserClick",
+                "to": "UpdaterQueue",
+                "label": "(prev) => prev + 1",
+                "tone": "data"
+              },
+              {
+                "from": "UpdaterQueue",
+                "to": "ReactSlot",
+                "label": "4",
+                "tone": "ok"
+              },
+              {
+                "from": "ReactSlot",
+                "to": "UserClick",
+                "label": "Two prev=> updates from 2: 4",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Compare two snapshot additions against sequential callback updater mode.",
-            "values": {
-              "snapshot": "Fixed value ignores intermediate step",
-              "pending": "Updater passes newest pending value forward",
-              "nextCount": "nextCount(2, 'plus') === 3"
-            },
-            "tones": { "snapshot": "error", "pending": "ok", "nextCount": "ok" }
+            "caption": "Compare snapshot writes against sequential callback updater mode.",
+            "activeActor": "ReactSlot",
+            "messages": [
+              {
+                "from": "SnapshotCount",
+                "to": "ReactSlot",
+                "label": "Two snapshot updates from 2: 3",
+                "tone": "error"
+              },
+              {
+                "from": "UpdaterQueue",
+                "to": "ReactSlot",
+                "label": "Two prev=> updates from 2: 4",
+                "tone": "ok"
+              },
+              {
+                "from": "ReactSlot",
+                "to": "UserClick",
+                "label": "plus (2): 3",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
             "caption": "Enforce zero floor clamp on minus and fallback on unknown actions.",
-            "values": {
-              "snapshot": "Math.max(0, count - 1) stops at zero",
-              "pending": "minus (0 floor): 0",
-              "nextCount": "unknown (5): 5 (returns count unchanged)"
-            },
-            "tones": { "snapshot": "data", "pending": "ok", "nextCount": "ok" }
+            "activeActor": "UpdaterQueue",
+            "messages": [
+              {
+                "from": "UserClick",
+                "to": "UpdaterQueue",
+                "label": "Math.max(0, count - 1)",
+                "tone": "data"
+              },
+              {
+                "from": "UpdaterQueue",
+                "to": "ReactSlot",
+                "label": "minus (0 floor): 0",
+                "tone": "ok"
+              },
+              {
+                "from": "ReactSlot",
+                "to": "UserClick",
+                "label": "unknown (5): 5",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -267,56 +602,116 @@
         "template": "states",
         "title": "Boolean Drawer Toggle & Object.is Tab Bailout States",
         "states": [
-          { "id": "hidden", "label": "Notes Hidden" },
-          { "id": "shown", "label": "Notes Visible" },
-          { "id": "tabAll", "label": "Tab: all" },
-          { "id": "tabInterview", "label": "Tab: interview" },
-          { "id": "skipped", "label": "Same Tab Skip" }
+          {
+            "id": "hidden",
+            "label": "Notes Hidden",
+            "summary": "showNotes is false"
+          },
+          {
+            "id": "shown",
+            "label": "Notes Visible",
+            "summary": "showNotes is true"
+          },
+          {
+            "id": "tabAll",
+            "label": "Tab: all",
+            "summary": "Default tab filter"
+          },
+          {
+            "id": "tabInterview",
+            "label": "Tab: interview",
+            "summary": "Active tab changed"
+          },
+          {
+            "id": "skipped",
+            "label": "Same Tab Skip",
+            "summary": "Object.is bails out"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Flip boolean notes flag cleanly between true and false.",
+            "caption": "Flip boolean notes state cleanly between false and true.",
             "currentState": "shown",
             "transition": {
               "from": "hidden",
               "to": "shown",
-              "label": { "var": "showNotes", "line": 12 }
+              "label": {
+                "var": "showNotes",
+                "line": 11
+              }
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "hidden": "Initial false",
+              "shown": "Flipped to true",
+              "tabAll": "Tab starts all",
+              "tabInterview": "Awaiting click",
+              "skipped": "No bailout yet"
+            }
           },
           {
             "at": "say5",
-            "caption": "Skip unnecessary render work when next tab matches identically.",
+            "caption": "Skip unnecessary work when Object.is matches the current tab.",
             "currentState": "skipped",
             "transition": {
               "from": "tabInterview",
               "to": "skipped",
-              "label": { "out": 4 }
+              "label": {
+                "var": "tabMove2",
+                "line": 18
+              }
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "hidden": "Drawer idle",
+              "shown": "Drawer open",
+              "tabAll": "Previous tab",
+              "tabInterview": "Already interview",
+              "skipped": "shouldRerender: false"
+            }
           },
           {
             "at": "say7",
-            "caption": "Toggle drawer visibility from hidden false up to visible true.",
+            "caption": "Toggle drawer visibility from shown true back down to false.",
             "currentState": "hidden",
             "transition": {
               "from": "shown",
               "to": "hidden",
-              "label": { "out": 2 }
+              "label": {
+                "var": "showNotes",
+                "line": 13
+              }
             },
-            "tone": "idle"
+            "tone": "idle",
+            "summaries": {
+              "hidden": "Hide panel: false",
+              "shown": "Was true",
+              "tabAll": "Default filter",
+              "tabInterview": "Saved filter",
+              "skipped": "Object.is check"
+            }
           },
           {
-            "at": "say11",
-            "caption": "Compute visible filtered rows during render without duplicate state.",
+            "at": "say8",
+            "caption": "Detect a genuine tab change to interview and update the view.",
             "currentState": "tabInterview",
             "transition": {
               "from": "tabAll",
               "to": "tabInterview",
-              "label": { "out": 3 }
+              "label": {
+                "var": "tabMove1",
+                "line": 16
+              }
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "hidden": "Show panel: false",
+              "shown": "Ready to toggle",
+              "tabAll": "Left tab all",
+              "tabInterview": "shouldRerender: true",
+              "skipped": "Bailout ready"
+            }
           }
         ]
       },
@@ -324,56 +719,104 @@
         "template": "states",
         "title": "Boolean Drawer Toggle & Object.is Tab Bailout States",
         "states": [
-          { "id": "hidden", "label": "Notes Hidden" },
-          { "id": "shown", "label": "Notes Visible" },
-          { "id": "tabAll", "label": "Tab: all" },
-          { "id": "tabInterview", "label": "Tab: interview" },
-          { "id": "skipped", "label": "Same Tab Skip" }
+          {
+            "id": "hidden",
+            "label": "Notes Hidden",
+            "summary": "showNotes is false"
+          },
+          {
+            "id": "shown",
+            "label": "Notes Visible",
+            "summary": "showNotes is true"
+          },
+          {
+            "id": "tabAll",
+            "label": "Tab: all",
+            "summary": "Default tab filter"
+          },
+          {
+            "id": "tabInterview",
+            "label": "Tab: interview",
+            "summary": "Active tab changed"
+          },
+          {
+            "id": "skipped",
+            "label": "Same Tab Skip",
+            "summary": "Object.is bails out"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Flip boolean notes flag cleanly between true and false.",
+            "caption": "Flip boolean notes state cleanly between false and true.",
             "currentState": "shown",
             "transition": {
               "from": "hidden",
               "to": "shown",
-              "label": "setShowNotes(prev => !prev) flips false -> true"
+              "label": "true"
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "hidden": "Initial false",
+              "shown": "Flipped to true",
+              "tabAll": "Tab starts all",
+              "tabInterview": "Awaiting click",
+              "skipped": "No bailout yet"
+            }
           },
           {
             "at": "say5",
-            "caption": "Skip unnecessary render work when next tab matches identically.",
+            "caption": "Skip unnecessary work when Object.is matches the current tab.",
             "currentState": "skipped",
             "transition": {
               "from": "tabInterview",
               "to": "skipped",
-              "label": "Object.is('interview', 'interview') -> skip render"
+              "label": "{\"nextTab\":\"interview\",\"shouldRerender\":false}"
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "hidden": "Drawer idle",
+              "shown": "Drawer open",
+              "tabAll": "Previous tab",
+              "tabInterview": "Already interview",
+              "skipped": "shouldRerender: false"
+            }
           },
           {
             "at": "say7",
-            "caption": "Toggle drawer visibility from hidden false up to visible true.",
+            "caption": "Toggle drawer visibility from shown true back down to false.",
             "currentState": "hidden",
             "transition": {
               "from": "shown",
               "to": "hidden",
-              "label": "Hide panel: false (toggles cleanly back)"
+              "label": "false"
             },
-            "tone": "idle"
+            "tone": "idle",
+            "summaries": {
+              "hidden": "Hide panel: false",
+              "shown": "Was true",
+              "tabAll": "Default filter",
+              "tabInterview": "Saved filter",
+              "skipped": "Object.is check"
+            }
           },
           {
-            "at": "say11",
-            "caption": "Compute visible filtered rows during render without duplicate state.",
+            "at": "say8",
+            "caption": "Detect a genuine tab change to interview and update the view.",
             "currentState": "tabInterview",
             "transition": {
               "from": "tabAll",
               "to": "tabInterview",
-              "label": "Derive visibleJobs from activeTab during render"
+              "label": "{\"nextTab\":\"interview\",\"shouldRerender\":true}"
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "hidden": "Show panel: false",
+              "shown": "Ready to toggle",
+              "tabAll": "Left tab all",
+              "tabInterview": "shouldRerender: true",
+              "skipped": "Bailout ready"
+            }
           }
         ]
       }
@@ -384,144 +827,196 @@
       "codeHash": "526a6505823b8383a7d9af1c153b0345850addabd84444ecee797ae95a8cbded",
       "spec": {
         "template": "compare",
-        "title": "Mutating Same Box Reference vs Fresh Immutable Copy",
-        "leftLabel": "Direct Mutation (Same Memory Box)",
-        "rightLabel": "Spread Copy (Fresh Object / Array)",
+        "title": "Mutating Same Box Reference vs Fresh Immutable Spread Copy",
+        "leftLabel": "Mutable Edit (Same Reference)",
+        "rightLabel": "Immutable Spread (Fresh Copy)",
         "steps": [
           {
             "at": "say3",
-            "caption": "Compare box memory reference instead of mutated inner sticky note.",
+            "caption": "Compare box reference so React always spots a brand-new copy.",
             "left": {
               "code": "job.saved = true; setJob(job);",
-              "result": { "text": "Object.is" },
+              "result": {
+                "var": "job1",
+                "line": 5
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Object.is sees same box"
+              ]
             },
             "right": {
-              "code": "setJob({ ...job, saved: !job.saved });",
-              "result": { "var": "updated1", "line": 6 },
+              "code": "const updated1 = toggleSaved(job1);",
+              "result": {
+                "var": "updated1",
+                "line": 6
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh object reference"
+              ]
             }
           },
           {
-            "at": "say4",
-            "caption": "Copy object properties with spread before flipping saved status.",
+            "at": "say5",
+            "caption": "Spread into a new array cleanly instead of mutating state.",
             "left": {
-              "code": "jobs.push(newJob); setJobs(jobs);",
-              "result": { "text": "mutating" },
+              "code": "jobsList.push(newJob);",
+              "result": {
+                "var": "jobsList",
+                "line": 10
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Same array reference"
+              ]
             },
             "right": {
-              "code": "[...jobsList, newJob]",
-              "result": { "var": "nextList", "line": 11 },
+              "code": "const nextList = [...jobsList, newJob];",
+              "result": {
+                "var": "nextList",
+                "line": 11
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh array reference"
+              ]
             }
           },
           {
-            "at": "say6",
-            "caption": "Preserve untouched fields while returning brand-new saved object.",
+            "at": "say7",
+            "caption": "Keep original fields untouched while flipping saved to true.",
             "left": {
-              "code": "Mutating job1 in place",
-              "result": { "out": 1 },
+              "code": "job1.saved === false",
+              "result": {
+                "out": 1
+              },
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Original remains false"
+              ]
             },
             "right": {
-              "code": "return { ...job, saved: !job.saved };",
-              "result": { "out": 2 },
+              "code": "updated1 !== job1",
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh object ref verified"
+              ]
             }
           },
           {
             "at": "say8",
-            "caption": "Create fresh array copy instead of mutating original jobs list.",
+            "caption": "Append new role into a fresh array while old list stays safe.",
             "left": {
-              "code": "Same length on old list",
-              "result": { "out": 3 },
+              "code": "jobsList.length === 1",
+              "result": {
+                "out": 3
+              },
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Old length stays one"
+              ]
             },
             "right": {
               "code": "nextList !== jobsList",
-              "result": { "out": 4 },
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh array ref true"
+              ]
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Mutating Same Box Reference vs Fresh Immutable Copy",
-        "leftLabel": "Direct Mutation (Same Memory Box)",
-        "rightLabel": "Spread Copy (Fresh Object / Array)",
+        "title": "Mutating Same Box Reference vs Fresh Immutable Spread Copy",
+        "leftLabel": "Mutable Edit (Same Reference)",
+        "rightLabel": "Immutable Spread (Fresh Copy)",
         "steps": [
           {
             "at": "say3",
-            "caption": "Compare box memory reference instead of mutated inner sticky note.",
+            "caption": "Compare box reference so React always spots a brand-new copy.",
             "left": {
               "code": "job.saved = true; setJob(job);",
-              "result": "Object.is(job, job) is true -> React skips render!",
+              "result": "{\"id\":1,\"title\":\"Frontend\",\"saved\":false}",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Object.is sees same box"
+              ]
             },
             "right": {
-              "code": "setJob({ ...job, saved: !job.saved });",
-              "result": "New box reference triggers immediate UI redraw",
+              "code": "const updated1 = toggleSaved(job1);",
+              "result": "{\"id\":1,\"title\":\"Frontend\",\"saved\":true}",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh object reference"
+              ]
             }
           },
           {
-            "at": "say4",
-            "caption": "Copy object properties with spread before flipping saved status.",
+            "at": "say5",
+            "caption": "Spread into a new array cleanly instead of mutating state.",
             "left": {
-              "code": "jobs.push(newJob); setJobs(jobs);",
-              "result": "Direct array mutation leaves ref unchanged",
+              "code": "jobsList.push(newJob);",
+              "result": "[{\"id\":1,\"title\":\"Frontend\"}]",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Same array reference"
+              ]
             },
             "right": {
-              "code": "[...jobsList, newJob]",
-              "result": "Builds fresh array preserving old list untouched",
+              "code": "const nextList = [...jobsList, newJob];",
+              "result": "[2 items]",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh array reference"
+              ]
             }
           },
           {
-            "at": "say6",
-            "caption": "Preserve untouched fields while returning brand-new saved object.",
+            "at": "say7",
+            "caption": "Keep original fields untouched while flipping saved to true.",
             "left": {
-              "code": "Mutating job1 in place",
-              "result": "Original untouched: false vs New saved flag: true",
+              "code": "job1.saved === false",
+              "result": "New saved flag: true | Original untouched: false",
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Original remains false"
+              ]
             },
             "right": {
-              "code": "return { ...job, saved: !job.saved };",
+              "code": "updated1 !== job1",
               "result": "Created fresh object ref? true | Kept title? true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh object ref verified"
+              ]
             }
           },
           {
             "at": "say8",
-            "caption": "Create fresh array copy instead of mutating original jobs list.",
+            "caption": "Append new role into a fresh array while old list stays safe.",
             "left": {
-              "code": "Same length on old list",
+              "code": "jobsList.length === 1",
               "result": "Array lengths -> old: 1 | new: 2",
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Old length stays one"
+              ]
             },
             "right": {
               "code": "nextList !== jobsList",
               "result": "Created fresh array ref? true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh array ref true"
+              ]
             }
           }
         ]
@@ -532,112 +1027,431 @@
       "partTitle": "Lazy State Initializers & PinIT Job Tracker Toolbar",
       "codeHash": "66e861f339714d9ebd2a02ad858c78e64f2da8b2d2f101dc1f7118322059b717",
       "spec": {
-        "template": "flow",
-        "title": "Eager Call Every Render vs Lazy Initializer Once on Mount",
+        "template": "decision-flow",
+        "title": "Initializer Gate: useLazy? -> render === 1? -> Run Once vs Re-Run",
         "nodes": [
-          { "id": "buildRuns", "label": "buildRuns", "tappable": true },
-          { "id": "eager", "label": "eager", "tappable": true },
-          { "id": "lazy", "label": "lazy", "tappable": true }
+          {
+            "id": "n_in",
+            "label": "useLazy",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_lazy",
+            "label": "buildStarterJobs",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_eager",
+            "label": "eager",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_mount",
+            "label": "render",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_once",
+            "label": "lazy",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_skip",
+            "label": "storedState",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_in",
+            "to": "d_lazy",
+            "label": "useState"
+          },
+          {
+            "from": "d_lazy",
+            "to": "n_eager",
+            "label": "No ()"
+          },
+          {
+            "from": "d_lazy",
+            "to": "d_mount",
+            "label": "Yes () =>"
+          },
+          {
+            "from": "d_mount",
+            "to": "n_once",
+            "label": "Yes mount"
+          },
+          {
+            "from": "d_mount",
+            "to": "n_skip",
+            "label": "No skip"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Evaluate eager setup call on every render even when ignored.",
-            "values": {
-              "buildRuns": { "text": "render" },
-              "eager": { "var": "eager", "line": 19 },
-              "lazy": { "text": "" }
+            "caption": "Call eager setup on every render even when React ignores it.",
+            "activeNodeId": "n_eager",
+            "activeEdge": [
+              "d_lazy",
+              "n_eager"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_lazy",
+              "n_eager"
+            ],
+            "branchLabel": {
+              "var": "eager",
+              "line": 19
             },
-            "tones": { "buildRuns": "data", "eager": "error", "lazy": "idle" },
-            "arrows": [["buildRuns", "eager"]]
+            "tone": "error",
+            "values": {
+              "n_in": {
+                "text": "false"
+              },
+              "d_lazy": {
+                "text": "eager"
+              },
+              "n_eager": {
+                "out": 1
+              },
+              "n_once": {
+                "text": "lazy"
+              }
+            },
+            "tones": {
+              "n_in": "data",
+              "d_lazy": "error",
+              "n_eager": "error",
+              "d_mount": "idle",
+              "n_once": "idle",
+              "n_skip": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Pass arrow recipe function so React executes setup only once.",
-            "values": {
-              "buildRuns": { "text": "function" },
-              "eager": { "text": "eager" },
-              "lazy": { "var": "lazy", "line": 20 }
+            "caption": "Pass a recipe function so React executes setup only on mount.",
+            "activeNodeId": "d_mount",
+            "activeEdge": [
+              "d_lazy",
+              "d_mount"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_lazy",
+              "d_mount"
+            ],
+            "branchLabel": {
+              "text": "render === 1"
             },
-            "tones": { "buildRuns": "data", "eager": "idle", "lazy": "ok" },
-            "arrows": [["buildRuns", "lazy"]]
+            "tone": "data",
+            "values": {
+              "n_in": {
+                "text": "true"
+              },
+              "d_lazy": {
+                "text": "useLazy"
+              },
+              "d_mount": {
+                "text": "render === 1"
+              },
+              "n_once": {
+                "var": "lazy",
+                "line": 20
+              }
+            },
+            "tones": {
+              "n_in": "data",
+              "d_lazy": "ok",
+              "d_mount": "data",
+              "n_eager": "idle",
+              "n_once": "ok",
+              "n_skip": "idle"
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Run the lazy initializer strictly once while eager repeats.",
+            "activeNodeId": "n_once",
+            "activeEdge": [
+              "d_mount",
+              "n_once"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_lazy",
+              "d_mount",
+              "n_once"
+            ],
+            "branchLabel": {
+              "out": 2
+            },
+            "tone": "ok",
+            "values": {
+              "n_eager": {
+                "out": 1
+              },
+              "d_mount": {
+                "text": "true"
+              },
+              "n_once": {
+                "out": 2
+              },
+              "n_skip": {
+                "var": "lazy",
+                "line": 20
+              }
+            },
+            "tones": {
+              "n_in": "ok",
+              "d_lazy": "ok",
+              "d_mount": "ok",
+              "n_eager": "error",
+              "n_once": "ok",
+              "n_skip": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Compare repeated eager initializer work against single lazy mount.",
+            "caption": "Reuse stored starter jobs on later renders without extra calls.",
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_mount",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_lazy",
+              "d_mount",
+              "n_once",
+              "n_skip"
+            ],
+            "branchLabel": "No skip",
+            "tone": "ok",
             "values": {
-              "buildRuns": { "text": "setup" },
-              "eager": { "out": 1 },
-              "lazy": { "out": 2 }
+              "n_eager": {
+                "out": 1
+              },
+              "n_once": {
+                "out": 2
+              },
+              "d_mount": {
+                "text": "false"
+              },
+              "n_skip": {
+                "out": 3
+              }
             },
-            "tones": { "buildRuns": "data", "eager": "error", "lazy": "ok" },
-            "arrows": [["buildRuns", "eager"], ["buildRuns", "lazy"]]
-          },
-          {
-            "at": "say8",
-            "caption": "Combine lazy jobs state, tab filter, and saved toggle toolbar.",
-            "values": {
-              "buildRuns": { "text": "TrackerToolbar" },
-              "eager": { "out": 2 },
-              "lazy": { "out": 3 }
-            },
-            "tones": { "buildRuns": "ok", "eager": "ok", "lazy": "ok" },
-            "arrows": [["buildRuns", "lazy"]]
+            "tones": {
+              "n_in": "ok",
+              "d_lazy": "ok",
+              "d_mount": "data",
+              "n_eager": "idle",
+              "n_once": "ok",
+              "n_skip": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Eager Call Every Render vs Lazy Initializer Once on Mount",
+        "template": "decision-flow",
+        "title": "Initializer Gate: useLazy? -> render === 1? -> Run Once vs Re-Run",
         "nodes": [
-          { "id": "buildRuns", "label": "buildRuns", "tappable": true },
-          { "id": "eager", "label": "eager", "tappable": true },
-          { "id": "lazy", "label": "lazy", "tappable": true }
+          {
+            "id": "n_in",
+            "label": "useLazy",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_lazy",
+            "label": "buildStarterJobs",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_eager",
+            "label": "eager",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_mount",
+            "label": "render",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_once",
+            "label": "lazy",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_skip",
+            "label": "storedState",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_in",
+            "to": "d_lazy",
+            "label": "useState"
+          },
+          {
+            "from": "d_lazy",
+            "to": "n_eager",
+            "label": "No ()"
+          },
+          {
+            "from": "d_lazy",
+            "to": "d_mount",
+            "label": "Yes () =>"
+          },
+          {
+            "from": "d_mount",
+            "to": "n_once",
+            "label": "Yes mount"
+          },
+          {
+            "from": "d_mount",
+            "to": "n_skip",
+            "label": "No skip"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Evaluate eager setup call on every render even when ignored.",
+            "caption": "Call eager setup on every render even when React ignores it.",
+            "activeNodeId": "n_eager",
+            "activeEdge": [
+              "d_lazy",
+              "n_eager"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_lazy",
+              "n_eager"
+            ],
+            "branchLabel": "{\"buildRuns\":3,\"jobCount\":2}",
+            "tone": "error",
             "values": {
-              "buildRuns": "Parentheses () invoke helper every render",
-              "eager": "useState(buildStarter()) discards value on renders 2, 3",
-              "lazy": "(waiting)"
+              "n_in": "false",
+              "d_lazy": "eager",
+              "n_eager": "Eager initializer calls across 3 renders: 3",
+              "n_once": "lazy"
             },
-            "tones": { "buildRuns": "data", "eager": "error", "lazy": "idle" },
-            "arrows": [["buildRuns", "eager"]]
+            "tones": {
+              "n_in": "data",
+              "d_lazy": "error",
+              "n_eager": "error",
+              "d_mount": "idle",
+              "n_once": "idle",
+              "n_skip": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Pass arrow recipe function so React executes setup only once.",
+            "caption": "Pass a recipe function so React executes setup only on mount.",
+            "activeNodeId": "d_mount",
+            "activeEdge": [
+              "d_lazy",
+              "d_mount"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_lazy",
+              "d_mount"
+            ],
+            "branchLabel": "render === 1",
+            "tone": "data",
             "values": {
-              "buildRuns": "Pass function reference () => buildStarter()",
-              "eager": "Re-runs on every state click",
-              "lazy": "Runs strictly once on initial mount"
+              "n_in": "true",
+              "d_lazy": "useLazy",
+              "d_mount": "render === 1",
+              "n_once": "{\"buildRuns\":1,\"jobCount\":2}"
             },
-            "tones": { "buildRuns": "data", "eager": "idle", "lazy": "ok" },
-            "arrows": [["buildRuns", "lazy"]]
+            "tones": {
+              "n_in": "data",
+              "d_lazy": "ok",
+              "d_mount": "data",
+              "n_eager": "idle",
+              "n_once": "ok",
+              "n_skip": "idle"
+            }
+          },
+          {
+            "at": "say6",
+            "caption": "Run the lazy initializer strictly once while eager repeats.",
+            "activeNodeId": "n_once",
+            "activeEdge": [
+              "d_mount",
+              "n_once"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_lazy",
+              "d_mount",
+              "n_once"
+            ],
+            "branchLabel": "Lazy initializer calls across 3 renders: 1",
+            "tone": "ok",
+            "values": {
+              "n_eager": "Eager initializer calls across 3 renders: 3",
+              "d_mount": "true",
+              "n_once": "Lazy initializer calls across 3 renders: 1",
+              "n_skip": "{\"buildRuns\":1,\"jobCount\":2}"
+            },
+            "tones": {
+              "n_in": "ok",
+              "d_lazy": "ok",
+              "d_mount": "ok",
+              "n_eager": "error",
+              "n_once": "ok",
+              "n_skip": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Compare repeated eager initializer work against single lazy mount.",
+            "caption": "Reuse stored starter jobs on later renders without extra calls.",
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_mount",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "n_in",
+              "d_lazy",
+              "d_mount",
+              "n_once",
+              "n_skip"
+            ],
+            "branchLabel": "No skip",
+            "tone": "ok",
             "values": {
-              "buildRuns": "Measured over 3 simulated renders",
-              "eager": "Eager initializer calls across 3 renders: 3",
-              "lazy": "Lazy initializer calls across 3 renders: 1"
+              "n_eager": "Eager initializer calls across 3 renders: 3",
+              "n_once": "Lazy initializer calls across 3 renders: 1",
+              "d_mount": "false",
+              "n_skip": "Starter jobs stored safely: 2"
             },
-            "tones": { "buildRuns": "data", "eager": "error", "lazy": "ok" },
-            "arrows": [["buildRuns", "eager"], ["buildRuns", "lazy"]]
-          },
-          {
-            "at": "say8",
-            "caption": "Combine lazy jobs state, tab filter, and saved toggle toolbar.",
-            "values": {
-              "buildRuns": "TrackerToolbar pairs jobs + activeTab + savedOnly",
-              "eager": "buildRuns stays 1 across all clicks",
-              "lazy": "Starter jobs stored safely: 2"
-            },
-            "tones": { "buildRuns": "ok", "eager": "ok", "lazy": "ok" },
-            "arrows": [["buildRuns", "lazy"]]
+            "tones": {
+              "n_in": "ok",
+              "d_lazy": "ok",
+              "d_mount": "data",
+              "n_eager": "idle",
+              "n_once": "ok",
+              "n_skip": "ok"
+            }
           }
         ]
       }

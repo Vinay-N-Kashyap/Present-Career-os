@@ -1,155 +1,268 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 52,
+  "generatedAt": "2026-12-06T14:24:38.020Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Edge V8 Isolates, Edge Caching & Regional Latency Modeling",
       "codeHash": "dd1775a9e3cd7e657d3e73877c30c651deb43f28b029137d768e48636df3bd95",
       "spec": {
-        "template": "compare",
-        "title": "Regional Origin Container vs Edge V8 Isolate",
-        "leftLabel": "Origin Node.js",
-        "rightLabel": "Edge V8 Isolate",
+        "template": "architecture-map",
+        "title": "Global Edge V8 Isolates, Edge Cache & Origin Fiber RTT Topology",
+        "groups": [
+          {
+            "id": "edgeGrp",
+            "label": "Edge",
+            "tone": "ok"
+          },
+          {
+            "id": "originGrp",
+            "label": "ORIGIN_RTT_MS",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "user",
+            "label": "clientRegion",
+            "groupId": "edgeGrp",
+            "subtitle": "Tokyo / London / Frankfurt",
+            "tone": "data"
+          },
+          {
+            "id": "pop",
+            "label": "V8",
+            "groupId": "edgeGrp",
+            "subtitle": "Isolate cache PoP",
+            "tone": "ok"
+          },
+          {
+            "id": "node",
+            "label": "Node.js",
+            "groupId": "originGrp",
+            "subtitle": "Regional serverless container",
+            "tone": "idle"
+          }
+        ],
+        "edges": [
+          {
+            "from": "user",
+            "to": "pop",
+            "label": "edgeWarmHit"
+          },
+          {
+            "from": "user",
+            "to": "node",
+            "label": "Undersea fiber RTT"
+          }
+        ],
         "steps": [
           {
             "at": "say1",
             "caption": "Undersea fiber transit adds steep round-trip latency for distant regions.",
-            "left": {
-              "code": "Tokyo -> us-east-1 origin",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": ["180ms ocean RTT"]
+            "activeNodeId": "node",
+            "activeEdge": [
+              "user",
+              "node"
+            ],
+            "values": {
+              "node": {
+                "var": "originWarm",
+                "line": 18,
+                "hit": 1
+              }
             },
-            "right": {
-              "code": "Tokyo local Edge PoP",
-              "result": { "text": "tokyo" },
-              "tone": "ok",
-              "checks": ["9ms local PoP RTT"]
+            "tones": {
+              "node": "error"
             }
           },
           {
             "at": "say4",
-            "caption": "Lightweight isolates boot sandboxes far faster than full serverless containers.",
-            "left": {
-              "code": "Cold container boot (240ms)",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": ["430ms total cold Tokyo"]
+            "caption": "Lightweight isolates boot far faster than full serverless containers.",
+            "activeNodeId": "pop",
+            "activeEdge": [
+              "user",
+              "pop"
+            ],
+            "values": {
+              "pop": {
+                "var": "edgeColdHit",
+                "line": 21,
+                "hit": 1
+              },
+              "node": {
+                "var": "originCold",
+                "line": 19,
+                "hit": 1
+              }
             },
-            "right": {
-              "code": "Cold isolate boot (~4ms)",
-              "result": { "text": "isolateBootMs" },
-              "tone": "ok",
-              "checks": ["14ms total cold Tokyo"]
+            "tones": {
+              "pop": "ok",
+              "node": "error"
             }
           },
           {
             "at": "say6",
             "caption": "Edge caching serves repeat public catalog reads locally across Europe.",
-            "left": {
-              "code": "London -> us-east-1 (95ms)",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["Crosses Atlantic"]
+            "activeNodeId": "pop",
+            "activeEdge": [
+              "user",
+              "pop"
+            ],
+            "values": {
+              "pop": {
+                "var": "edgeWarmHit",
+                "line": 20,
+                "hit": 2
+              }
             },
-            "right": {
-              "code": "London Edge Cache (8ms)",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": ["91.6% warm reduction"]
+            "tones": {
+              "pop": "ok"
             }
           },
           {
             "at": "say8",
-            "caption": "Regional latency model accurately reflects distinct fiber routes across cities.",
-            "left": {
-              "code": "Frankfurt -> us-east-1 (108ms)",
-              "result": { "out": 3 },
-              "tone": "error",
-              "checks": ["348ms cold origin"]
+            "caption": "Regional latency model reflects distinct fiber routes across global cities.",
+            "activeNodeId": "user",
+            "values": {
+              "user": {
+                "var": "savedPct",
+                "line": 22,
+                "hit": 1
+              },
+              "pop": {
+                "out": 1
+              },
+              "node": {
+                "out": 3
+              }
             },
-            "right": {
-              "code": "Frankfurt Edge Cache (9ms)",
-              "result": { "out": 3 },
-              "tone": "ok",
-              "checks": ["91.7% warm reduction"]
+            "tones": {
+              "user": "ok",
+              "pop": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Regional Origin Container vs Edge V8 Isolate",
-        "leftLabel": "Origin Node.js",
-        "rightLabel": "Edge V8 Isolate",
+        "template": "architecture-map",
+        "title": "Global Edge V8 Isolates, Edge Cache & Origin Fiber RTT Topology",
+        "groups": [
+          {
+            "id": "edgeGrp",
+            "label": "Edge",
+            "tone": "ok"
+          },
+          {
+            "id": "originGrp",
+            "label": "ORIGIN_RTT_MS",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "user",
+            "label": "clientRegion",
+            "groupId": "edgeGrp",
+            "subtitle": "Tokyo / London / Frankfurt",
+            "tone": "data"
+          },
+          {
+            "id": "pop",
+            "label": "V8",
+            "groupId": "edgeGrp",
+            "subtitle": "Isolate cache PoP",
+            "tone": "ok"
+          },
+          {
+            "id": "node",
+            "label": "Node.js",
+            "groupId": "originGrp",
+            "subtitle": "Regional serverless container",
+            "tone": "idle"
+          }
+        ],
+        "edges": [
+          {
+            "from": "user",
+            "to": "pop",
+            "label": "edgeWarmHit"
+          },
+          {
+            "from": "user",
+            "to": "node",
+            "label": "Undersea fiber RTT"
+          }
+        ],
         "steps": [
           {
             "at": "say1",
             "caption": "Undersea fiber transit adds steep round-trip latency for distant regions.",
-            "left": {
-              "code": "Tokyo -> us-east-1 origin",
-              "result": "tokyo -> originWarm=190ms, originCold=430ms | edgeWarmHit=10ms, edgeCold=14ms (saved 94.7%)",
-              "tone": "error",
-              "checks": ["180ms ocean RTT"]
+            "activeNodeId": "node",
+            "activeEdge": [
+              "user",
+              "node"
+            ],
+            "values": {
+              "node": "190"
             },
-            "right": {
-              "code": "Tokyo local Edge PoP",
-              "result": "10ms warm hit (94.7% saved)",
-              "tone": "ok",
-              "checks": ["9ms local PoP RTT"]
+            "tones": {
+              "node": "error"
             }
           },
           {
             "at": "say4",
-            "caption": "Lightweight isolates boot sandboxes far faster than full serverless containers.",
-            "left": {
-              "code": "Cold container boot (240ms)",
-              "result": "430ms cold origin in Tokyo",
-              "tone": "error",
-              "checks": ["430ms total cold Tokyo"]
+            "caption": "Lightweight isolates boot far faster than full serverless containers.",
+            "activeNodeId": "pop",
+            "activeEdge": [
+              "user",
+              "pop"
+            ],
+            "values": {
+              "pop": "14",
+              "node": "430"
             },
-            "right": {
-              "code": "Cold isolate boot (~4ms)",
-              "result": "14ms cold isolate in Tokyo",
-              "tone": "ok",
-              "checks": ["14ms total cold Tokyo"]
+            "tones": {
+              "pop": "ok",
+              "node": "error"
             }
           },
           {
             "at": "say6",
             "caption": "Edge caching serves repeat public catalog reads locally across Europe.",
-            "left": {
-              "code": "London -> us-east-1 (95ms)",
-              "result": "95ms warm / 335ms cold",
-              "tone": "error",
-              "checks": ["Crosses Atlantic"]
+            "activeNodeId": "pop",
+            "activeEdge": [
+              "user",
+              "pop"
+            ],
+            "values": {
+              "pop": "8"
             },
-            "right": {
-              "code": "London Edge Cache (8ms)",
-              "result": "london -> originWarm=95ms, originCold=335ms | edgeWarmHit=8ms, edgeCold=12ms (saved 91.6%)",
-              "tone": "ok",
-              "checks": ["91.6% warm reduction"]
+            "tones": {
+              "pop": "ok"
             }
           },
           {
             "at": "say8",
-            "caption": "Regional latency model accurately reflects distinct fiber routes across cities.",
-            "left": {
-              "code": "Frankfurt -> us-east-1 (108ms)",
-              "result": "108ms warm / 348ms cold",
-              "tone": "error",
-              "checks": ["348ms cold origin"]
+            "caption": "Regional latency model reflects distinct fiber routes across global cities.",
+            "activeNodeId": "user",
+            "values": {
+              "user": "94.7",
+              "pop": "tokyo -> originWarm=190ms, originCold=430ms | edgeWarmHit=10ms, edgeCold=14ms (saved 94.7%)",
+              "node": "frankfurt -> originWarm=108ms, originCold=348ms | edgeWarmHit=9ms, edgeCold=13ms (saved 91.7%)"
             },
-            "right": {
-              "code": "Frankfurt Edge Cache (9ms)",
-              "result": "frankfurt -> originWarm=108ms, originCold=348ms | edgeWarmHit=9ms, edgeCold=13ms (saved 91.7%)",
-              "tone": "ok",
-              "checks": ["91.7% warm reduction"]
+            "tones": {
+              "user": "ok",
+              "pop": "ok"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -157,124 +270,143 @@
       "partTitle": "Async Next.js 15 Middleware Pipelines: Auth-Before-Rewrite & Header Forwarding",
       "codeHash": "eec04217184a9c5dcf6e41c6bcea8b06f6019ec5d4bb6382ca0a1b3b2eff527d",
       "spec": {
-        "template": "flow",
-        "title": "Auth-Before-Rewrite Middleware Pipeline",
-        "nodes": [
-          { "id": "geo", "label": "country", "tappable": true },
-          { "id": "auth", "label": "authenticated", "tappable": true },
-          { "id": "tenant", "label": "REWRITE", "tappable": true },
-          { "id": "next", "label": "forwarded", "tappable": true }
+        "template": "sequence",
+        "title": "Async Next.js 15 Middleware: Auth Guard Before Tenant Rewrites",
+        "actors": [
+          "Client",
+          "runEdgeMiddleware",
+          "ServerComponent"
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Auth guard runs before tenant rewrites to block unauthenticated bypasses.",
-            "values": {
-              "geo": { "text": "DE" },
-              "auth": { "out": 1 },
-              "tenant": { "text": "acme" },
-              "next": { "text": "forwarded" }
-            },
-            "tones": { "geo": "data", "auth": "error", "tenant": "idle", "next": "idle" },
-            "arrows": [["geo", "auth"]]
+            "activeActor": "runEdgeMiddleware",
+            "messages": [
+              {
+                "from": "runEdgeMiddleware",
+                "to": "Client",
+                "label": {
+                  "out": 1
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say3",
             "caption": "Middleware clones headers so Server Components read verified geo tags.",
-            "values": {
-              "geo": { "text": "FR" },
-              "auth": { "text": "NEXT" },
-              "tenant": { "text": "pinit" },
-              "next": { "out": 3 }
-            },
-            "tones": { "geo": "ok", "auth": "ok", "tenant": "idle", "next": "ok" },
-            "arrows": [["geo", "auth"], ["tenant", "next"]]
+            "activeActor": "runEdgeMiddleware",
+            "messages": [
+              {
+                "from": "runEdgeMiddleware",
+                "to": "ServerComponent",
+                "label": {
+                  "var": "country",
+                  "line": 2,
+                  "hit": 1
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say4",
-            "caption": "Authenticated tenant requests rewrite cleanly using full absolute target URLs.",
-            "values": {
-              "geo": { "text": "DE" },
-              "auth": { "text": "true" },
-              "tenant": { "out": 2 },
-              "next": { "text": "x-user-tenant" }
-            },
-            "tones": { "geo": "ok", "auth": "ok", "tenant": "ok", "next": "data" },
-            "arrows": [["auth", "tenant"], ["tenant", "next"]]
+            "caption": "Authenticated tenant requests rewrite cleanly using absolute target URLs.",
+            "activeActor": "ServerComponent",
+            "messages": [
+              {
+                "from": "runEdgeMiddleware",
+                "to": "ServerComponent",
+                "label": {
+                  "var": "sub",
+                  "line": 9,
+                  "hit": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Ordered middleware blocks unauthenticated tenants and forwards headers cleanly.",
-            "values": {
-              "geo": { "text": "cf-ipcountry" },
-              "auth": { "out": 1 },
-              "tenant": { "out": 2 },
-              "next": { "out": 3 }
-            },
-            "tones": { "geo": "ok", "auth": "error", "tenant": "ok", "next": "ok" },
-            "arrows": [["geo", "auth"], ["auth", "tenant"], ["tenant", "next"]]
+            "caption": "Ordered middleware blocks unauthenticated tenants and forwards headers.",
+            "activeActor": "ServerComponent",
+            "messages": [
+              {
+                "from": "runEdgeMiddleware",
+                "to": "ServerComponent",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Auth-Before-Rewrite Middleware Pipeline",
-        "nodes": [
-          { "id": "geo", "label": "country", "tappable": true },
-          { "id": "auth", "label": "authenticated", "tappable": true },
-          { "id": "tenant", "label": "REWRITE", "tappable": true },
-          { "id": "next", "label": "forwarded", "tappable": true }
+        "template": "sequence",
+        "title": "Async Next.js 15 Middleware: Auth Guard Before Tenant Rewrites",
+        "actors": [
+          "Client",
+          "runEdgeMiddleware",
+          "ServerComponent"
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Auth guard runs before tenant rewrites to block unauthenticated bypasses.",
-            "values": {
-              "geo": "cf-ipcountry = 'DE'",
-              "auth": "Unauth tenant -> REDIRECT 307 -> https://acme.pinit.io/login",
-              "tenant": "Blocked before rewrite",
-              "next": "Short-circuited"
-            },
-            "tones": { "geo": "data", "auth": "error", "tenant": "idle", "next": "idle" },
-            "arrows": [["geo", "auth"]]
+            "activeActor": "runEdgeMiddleware",
+            "messages": [
+              {
+                "from": "runEdgeMiddleware",
+                "to": "Client",
+                "label": "Unauth tenant -> REDIRECT 307 -> https://acme.pinit.io/login",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say3",
             "caption": "Middleware clones headers so Server Components read verified geo tags.",
-            "values": {
-              "geo": "x-vercel-ip-country = 'FR'",
-              "auth": "Public /pricing allowed",
-              "tenant": "No subdomain rewrite",
-              "next": "Public FR -> NEXT | headers={\"x-vercel-ip-country\":\"FR\",\"x-geo-country\":\"FR\"}"
-            },
-            "tones": { "geo": "ok", "auth": "ok", "tenant": "idle", "next": "ok" },
-            "arrows": [["geo", "auth"], ["tenant", "next"]]
+            "activeActor": "runEdgeMiddleware",
+            "messages": [
+              {
+                "from": "runEdgeMiddleware",
+                "to": "ServerComponent",
+                "label": "DE",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say4",
-            "caption": "Authenticated tenant requests rewrite cleanly using full absolute target URLs.",
-            "values": {
-              "geo": "DE",
-              "auth": "authenticated = true",
-              "tenant": "Auth tenant -> REWRITE -> https://acme.pinit.io/tenants/acme/dashboard | tenant=acme",
-              "next": "x-user-tenant = 'acme'"
-            },
-            "tones": { "geo": "ok", "auth": "ok", "tenant": "ok", "next": "data" },
-            "arrows": [["auth", "tenant"], ["tenant", "next"]]
+            "caption": "Authenticated tenant requests rewrite cleanly using absolute target URLs.",
+            "activeActor": "ServerComponent",
+            "messages": [
+              {
+                "from": "runEdgeMiddleware",
+                "to": "ServerComponent",
+                "label": "acme",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Ordered middleware blocks unauthenticated tenants and forwards headers cleanly.",
-            "values": {
-              "geo": "GeoIP headers read",
-              "auth": "307 redirect on unauth",
-              "tenant": "Auth tenant -> REWRITE -> https://acme.pinit.io/tenants/acme/dashboard | tenant=acme",
-              "next": "Public FR -> NEXT | headers={\"x-vercel-ip-country\":\"FR\",\"x-geo-country\":\"FR\"}"
-            },
-            "tones": { "geo": "ok", "auth": "error", "tenant": "ok", "next": "ok" },
-            "arrows": [["geo", "auth"], ["auth", "tenant"], ["tenant", "next"]]
+            "caption": "Ordered middleware blocks unauthenticated tenants and forwards headers.",
+            "activeActor": "ServerComponent",
+            "messages": [
+              {
+                "from": "runEdgeMiddleware",
+                "to": "ServerComponent",
+                "label": "Public FR -> NEXT | headers={\"x-vercel-ip-country\":\"FR\",\"x-geo-country\":\"FR\"}",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -282,124 +414,258 @@
       "partTitle": "Cryptographic JWT Verification at the Edge & Building formatEdgeAuthHeader()",
       "codeHash": "324746bf907cdd4fd11dd87792cc4a870ee63622d00c73307ae1bc02935f25fe",
       "spec": {
-        "template": "flow",
-        "title": "Edge JWT Verification & Header Formatting",
+        "template": "analogy-scene",
+        "title": "JWT Wax-Seal Notary Verification & Edge Header Badge Stamping",
+        "sceneType": "security-gate",
         "nodes": [
-          { "id": "alg", "label": "HS256", "tappable": true },
-          { "id": "xor", "label": "timingSafeEqual", "tappable": true },
-          { "id": "exp", "label": "EXPIRED", "tappable": true },
-          { "id": "hdr", "label": "formatEdgeAuthHeader", "tappable": true }
+          {
+            "id": "hdr",
+            "label": "hdr",
+            "role": "HS256 allowlist check",
+            "value": "Block none",
+            "tone": "data"
+          },
+          {
+            "id": "xor",
+            "label": "timingSafeEqual",
+            "role": "Constant-time XOR seal",
+            "value": "Verify mac",
+            "tone": "data"
+          },
+          {
+            "id": "badge",
+            "label": "formatEdgeAuthHeader",
+            "role": "Fresh 4-key header slip",
+            "value": "verified=true",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Strict algorithm check rejects downgrade tokens before checking signatures.",
-            "values": {
-              "alg": { "text": "INVALID_ALG" },
-              "xor": { "text": "timingSafeEqual" },
-              "exp": { "text": "exp" },
-              "hdr": { "out": 2 }
+            "activeIds": [
+              "hdr"
+            ],
+            "activePath": [
+              "hdr",
+              "xor"
+            ],
+            "callout": {
+              "out": 2
             },
-            "tones": { "alg": "error", "xor": "idle", "exp": "idle", "hdr": "error" },
-            "arrows": [["alg", "xor"]]
+            "calloutTargetId": "hdr",
+            "values": {
+              "hdr": {
+                "var": "hdr",
+                "line": 27,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "hdr": "error"
+            },
+            "statusBadge": "ALG ALLOWLIST"
           },
           {
             "at": "say3",
-            "caption": "Constant-time XOR check catches tampered roles without timing side channels.",
-            "values": {
-              "alg": { "text": "HS256" },
-              "xor": { "text": "BAD_SIGNATURE" },
-              "exp": { "text": "exp" },
-              "hdr": { "out": 2 }
+            "caption": "Constant-time XOR check catches tampered roles without timing leaks.",
+            "activeIds": [
+              "xor"
+            ],
+            "activePath": [
+              "hdr",
+              "xor"
+            ],
+            "callout": {
+              "var": "validSig",
+              "line": 29
             },
-            "tones": { "alg": "ok", "xor": "error", "exp": "idle", "hdr": "error" },
-            "arrows": [["xor", "exp"]]
+            "calloutTargetId": "xor",
+            "values": {
+              "xor": {
+                "var": "expected",
+                "line": 21,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "xor": "ok"
+            },
+            "statusBadge": "XOR SEAL CHECK"
           },
           {
             "at": "say8",
             "caption": "Header formatter emits exact lowercase keys with string true verification.",
-            "values": {
-              "alg": { "text": "HS256" },
-              "xor": { "text": "timingSafeEqual" },
-              "exp": { "text": "1700003600" },
-              "hdr": { "out": 1 }
+            "activeIds": [
+              "badge"
+            ],
+            "activePath": [
+              "xor",
+              "badge"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "alg": "ok", "xor": "ok", "exp": "ok", "hdr": "ok" },
-            "arrows": [["exp", "hdr"]]
+            "calloutTargetId": "badge",
+            "values": {
+              "badge": {
+                "text": "TRADER"
+              }
+            },
+            "tones": {
+              "badge": "ok"
+            },
+            "statusBadge": "STAMP HEADERS"
           },
           {
             "at": "say13",
             "caption": "Verified edge token emits identity headers while blocking forged payloads.",
-            "values": {
-              "alg": { "text": "HS256" },
-              "xor": { "text": "timingSafeEqual" },
-              "exp": { "text": "1700000000" },
-              "hdr": { "out": 1 }
+            "activeIds": [
+              "hdr",
+              "xor",
+              "badge"
+            ],
+            "activePath": [
+              "hdr",
+              "badge"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "alg": "ok", "xor": "ok", "exp": "ok", "hdr": "ok" },
-            "arrows": [["alg", "xor"], ["xor", "exp"], ["exp", "hdr"]]
+            "calloutTargetId": "badge",
+            "values": {
+              "hdr": {
+                "text": "JWT"
+              },
+              "badge": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "hdr": "ok",
+              "xor": "ok",
+              "badge": "ok"
+            },
+            "statusBadge": "VERIFIED PASS"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Edge JWT Verification & Header Formatting",
+        "template": "analogy-scene",
+        "title": "JWT Wax-Seal Notary Verification & Edge Header Badge Stamping",
+        "sceneType": "security-gate",
         "nodes": [
-          { "id": "alg", "label": "HS256", "tappable": true },
-          { "id": "xor", "label": "timingSafeEqual", "tappable": true },
-          { "id": "exp", "label": "EXPIRED", "tappable": true },
-          { "id": "hdr", "label": "formatEdgeAuthHeader", "tappable": true }
+          {
+            "id": "hdr",
+            "label": "hdr",
+            "role": "HS256 allowlist check",
+            "value": "Block none",
+            "tone": "data"
+          },
+          {
+            "id": "xor",
+            "label": "timingSafeEqual",
+            "role": "Constant-time XOR seal",
+            "value": "Verify mac",
+            "tone": "data"
+          },
+          {
+            "id": "badge",
+            "label": "formatEdgeAuthHeader",
+            "role": "Fresh 4-key header slip",
+            "value": "verified=true",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Strict algorithm check rejects downgrade tokens before checking signatures.",
+            "activeIds": [
+              "hdr"
+            ],
+            "activePath": [
+              "hdr",
+              "xor"
+            ],
+            "callout": "AlgNone -> ok=false (INVALID_ALG) | Tampered -> ok=false (BAD_SIGNATURE)",
+            "calloutTargetId": "hdr",
             "values": {
-              "alg": "alg:'none' -> INVALID_ALG",
-              "xor": "Skipped",
-              "exp": "Skipped",
-              "hdr": "AlgNone -> ok=false (INVALID_ALG) | Tampered -> ok=false (BAD_SIGNATURE)"
+              "hdr": "{\"alg\":\"HS256\",\"typ\":\"JWT\"}"
             },
-            "tones": { "alg": "error", "xor": "idle", "exp": "idle", "hdr": "error" },
-            "arrows": [["alg", "xor"]]
+            "tones": {
+              "hdr": "error"
+            },
+            "statusBadge": "ALG ALLOWLIST"
           },
           {
             "at": "say3",
-            "caption": "Constant-time XOR check catches tampered roles without timing side channels.",
+            "caption": "Constant-time XOR check catches tampered roles without timing leaks.",
+            "activeIds": [
+              "xor"
+            ],
+            "activePath": [
+              "hdr",
+              "xor"
+            ],
+            "callout": "8b07159f",
+            "calloutTargetId": "xor",
             "values": {
-              "alg": "HS256 allowed",
-              "xor": "Tampered ADMIN -> BAD_SIGNATURE",
-              "exp": "Blocked",
-              "hdr": "AlgNone -> ok=false (INVALID_ALG) | Tampered -> ok=false (BAD_SIGNATURE)"
+              "xor": "8b07159f"
             },
-            "tones": { "alg": "ok", "xor": "error", "exp": "idle", "hdr": "error" },
-            "arrows": [["xor", "exp"]]
+            "tones": {
+              "xor": "ok"
+            },
+            "statusBadge": "XOR SEAL CHECK"
           },
           {
             "at": "say8",
             "caption": "Header formatter emits exact lowercase keys with string true verification.",
+            "activeIds": [
+              "badge"
+            ],
+            "activePath": [
+              "xor",
+              "badge"
+            ],
+            "callout": "Valid -> ok=true | headers={\"x-edge-user\":\"u_101\",\"x-edge-role\":\"TRADER\",\"x-edge-geo\":\"US-NYC\",\"x-edge-verified\":\"true\"}",
+            "calloutTargetId": "badge",
             "values": {
-              "alg": "HS256 verified",
-              "xor": "Digest matched",
-              "exp": "Valid until 1700003600",
-              "hdr": "Valid -> ok=true | headers={\"x-edge-user\":\"u_101\",\"x-edge-role\":\"TRADER\",\"x-edge-geo\":\"US-NYC\",\"x-edge-verified\":\"true\"}"
+              "badge": "TRADER"
             },
-            "tones": { "alg": "ok", "xor": "ok", "exp": "ok", "hdr": "ok" },
-            "arrows": [["exp", "hdr"]]
+            "tones": {
+              "badge": "ok"
+            },
+            "statusBadge": "STAMP HEADERS"
           },
           {
             "at": "say13",
             "caption": "Verified edge token emits identity headers while blocking forged payloads.",
+            "activeIds": [
+              "hdr",
+              "xor",
+              "badge"
+            ],
+            "activePath": [
+              "hdr",
+              "badge"
+            ],
+            "callout": "Valid -> ok=true | headers={\"x-edge-user\":\"u_101\",\"x-edge-role\":\"TRADER\",\"x-edge-geo\":\"US-NYC\",\"x-edge-verified\":\"true\"}",
+            "calloutTargetId": "badge",
             "values": {
-              "alg": "HS256 allowlist",
-              "xor": "Constant-time XOR pass",
-              "exp": "nowSec < exp",
-              "hdr": "Valid -> ok=true | headers={\"x-edge-user\":\"u_101\",\"x-edge-role\":\"TRADER\",\"x-edge-geo\":\"US-NYC\",\"x-edge-verified\":\"true\"}"
+              "hdr": "JWT",
+              "badge": "Valid -> ok=true | headers={\"x-edge-user\":\"u_101\",\"x-edge-role\":\"TRADER\",\"x-edge-geo\":\"US-NYC\",\"x-edge-verified\":\"true\"}"
             },
-            "tones": { "alg": "ok", "xor": "ok", "exp": "ok", "hdr": "ok" },
-            "arrows": [["alg", "xor"], ["xor", "exp"], ["exp", "hdr"]]
+            "tones": {
+              "hdr": "ok",
+              "xor": "ok",
+              "badge": "ok"
+            },
+            "statusBadge": "VERIFIED PASS"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -410,38 +676,122 @@
         "template": "states",
         "title": "Edge Rate Limit Quota Lifecycle",
         "states": [
-          { "id": "open", "label": "Within Quota (200)" },
-          { "id": "edge", "label": "Exact Limit (200)" },
-          { "id": "blocked", "label": "Rate Limited (429)" }
+          {
+            "id": "open",
+            "label": "Within Quota (200)",
+            "summary": "Requests at or under maxAllowed pass with remaining balance non-negative."
+          },
+          {
+            "id": "edge",
+            "label": "Exact Limit (200)",
+            "summary": "Exact boundary requestCount equality passes with zero remaining quota."
+          },
+          {
+            "id": "blocked",
+            "label": "Rate Limited (429)",
+            "summary": "Requests exceeding maxAllowed return HTTP status code and clamp zero."
+          }
         ],
         "steps": [
           {
             "at": "say9",
             "caption": "Requests within quota pass cleanly with remaining tokens decremented.",
             "currentState": "open",
-            "transition": { "from": "open", "to": "open", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "open",
+              "to": "open",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Requests at or under maxAllowed pass with remaining balance non-negative.",
+            "summaries": {
+              "open": "Requests at or under maxAllowed pass with remaining balance non-negative.",
+              "edge": "Exact boundary requestCount equality passes with zero remaining quota.",
+              "blocked": "Requests exceeding maxAllowed return HTTP status code and clamp zero."
+            },
+            "stateValues": {
+              "r": {
+                "var": "r",
+                "line": 10,
+                "hit": 2
+              }
+            }
           },
           {
             "at": "say10",
             "caption": "Exact inclusive quota boundary still passes with zero remaining balance.",
             "currentState": "edge",
-            "transition": { "from": "open", "to": "edge", "label": { "out": 3 } },
-            "tone": "data"
+            "transition": {
+              "from": "open",
+              "to": "edge",
+              "label": {
+                "out": 3
+              }
+            },
+            "tone": "data",
+            "summary": "Exact boundary requestCount equality passes with zero remaining quota.",
+            "summaries": {
+              "open": "Requests at or under maxAllowed pass with remaining balance non-negative.",
+              "edge": "Exact boundary requestCount equality passes with zero remaining quota.",
+              "blocked": "Requests exceeding maxAllowed return HTTP status code and clamp zero."
+            },
+            "stateValues": {
+              "r": {
+                "var": "r",
+                "line": 10,
+                "hit": 3
+              }
+            }
           },
           {
             "at": "say11",
             "caption": "Exceeded bursts lock the gate and clamp remaining count cleanly at zero.",
             "currentState": "blocked",
-            "transition": { "from": "edge", "to": "blocked", "label": { "out": 4 } },
-            "tone": "error"
+            "transition": {
+              "from": "edge",
+              "to": "blocked",
+              "label": {
+                "out": 4
+              }
+            },
+            "tone": "error",
+            "summary": "Requests exceeding maxAllowed return HTTP status code and clamp zero.",
+            "summaries": {
+              "open": "Requests at or under maxAllowed pass with remaining balance non-negative.",
+              "edge": "Exact boundary requestCount equality passes with zero remaining quota.",
+              "blocked": "Requests exceeding maxAllowed return HTTP status code and clamp zero."
+            },
+            "stateValues": {
+              "r": {
+                "out": 4
+              }
+            }
           },
           {
             "at": "say13",
             "caption": "Zero quota lock rejects bursts while clamping large overshoots safely.",
             "currentState": "blocked",
-            "transition": { "from": "blocked", "to": "blocked", "label": { "out": 7 } },
-            "tone": "error"
+            "transition": {
+              "from": "blocked",
+              "to": "blocked",
+              "label": {
+                "out": 7
+              }
+            },
+            "tone": "error",
+            "summary": "Requests exceeding maxAllowed return HTTP status code and clamp zero.",
+            "summaries": {
+              "open": "Requests at or under maxAllowed pass with remaining balance non-negative.",
+              "edge": "Exact boundary requestCount equality passes with zero remaining quota.",
+              "blocked": "Requests exceeding maxAllowed return HTTP status code and clamp zero."
+            },
+            "stateValues": {
+              "r": {
+                "out": 7
+              }
+            }
           }
         ]
       },
@@ -449,40 +799,117 @@
         "template": "states",
         "title": "Edge Rate Limit Quota Lifecycle",
         "states": [
-          { "id": "open", "label": "Within Quota (200)" },
-          { "id": "edge", "label": "Exact Limit (200)" },
-          { "id": "blocked", "label": "Rate Limited (429)" }
+          {
+            "id": "open",
+            "label": "Within Quota (200)",
+            "summary": "Requests at or under maxAllowed pass with remaining balance non-negative."
+          },
+          {
+            "id": "edge",
+            "label": "Exact Limit (200)",
+            "summary": "Exact boundary requestCount equality passes with zero remaining quota."
+          },
+          {
+            "id": "blocked",
+            "label": "Rate Limited (429)",
+            "summary": "Requests exceeding maxAllowed return HTTP status code and clamp zero."
+          }
         ],
         "steps": [
           {
             "at": "say9",
             "caption": "Requests within quota pass cleanly with remaining tokens decremented.",
             "currentState": "open",
-            "transition": { "from": "open", "to": "open", "label": "(3,5) -> allowed=true, remaining=2 (200)" },
-            "tone": "ok"
+            "transition": {
+              "from": "open",
+              "to": "open",
+              "label": "(3,5) -> allowed=true, remaining=2 (200)"
+            },
+            "tone": "ok",
+            "summary": "Requests at or under maxAllowed pass with remaining balance non-negative.",
+            "summaries": {
+              "open": "Requests at or under maxAllowed pass with remaining balance non-negative.",
+              "edge": "Exact boundary requestCount equality passes with zero remaining quota.",
+              "blocked": "Requests exceeding maxAllowed return HTTP status code and clamp zero."
+            },
+            "stateValues": {
+              "r": {
+                "var": "r",
+                "line": 10,
+                "hit": 2
+              }
+            }
           },
           {
             "at": "say10",
             "caption": "Exact inclusive quota boundary still passes with zero remaining balance.",
             "currentState": "edge",
-            "transition": { "from": "open", "to": "edge", "label": "(5,5) -> allowed=true, remaining=0 (200)" },
-            "tone": "data"
+            "transition": {
+              "from": "open",
+              "to": "edge",
+              "label": "(5,5) -> allowed=true, remaining=0 (200)"
+            },
+            "tone": "data",
+            "summary": "Exact boundary requestCount equality passes with zero remaining quota.",
+            "summaries": {
+              "open": "Requests at or under maxAllowed pass with remaining balance non-negative.",
+              "edge": "Exact boundary requestCount equality passes with zero remaining quota.",
+              "blocked": "Requests exceeding maxAllowed return HTTP status code and clamp zero."
+            },
+            "stateValues": {
+              "r": {
+                "var": "r",
+                "line": 10,
+                "hit": 3
+              }
+            }
           },
           {
             "at": "say11",
             "caption": "Exceeded bursts lock the gate and clamp remaining count cleanly at zero.",
             "currentState": "blocked",
-            "transition": { "from": "edge", "to": "blocked", "label": "(6,5) -> allowed=false, remaining=0 (429)" },
-            "tone": "error"
+            "transition": {
+              "from": "edge",
+              "to": "blocked",
+              "label": "(6,5) -> allowed=false, remaining=0 (429)"
+            },
+            "tone": "error",
+            "summary": "Requests exceeding maxAllowed return HTTP status code and clamp zero.",
+            "summaries": {
+              "open": "Requests at or under maxAllowed pass with remaining balance non-negative.",
+              "edge": "Exact boundary requestCount equality passes with zero remaining quota.",
+              "blocked": "Requests exceeding maxAllowed return HTTP status code and clamp zero."
+            },
+            "stateValues": {
+              "r": {
+                "out": 4
+              }
+            }
           },
           {
             "at": "say13",
             "caption": "Zero quota lock rejects bursts while clamping large overshoots safely.",
             "currentState": "blocked",
-            "transition": { "from": "blocked", "to": "blocked", "label": "(100,10) -> allowed=false, remaining=0 (429)" },
-            "tone": "error"
+            "transition": {
+              "from": "blocked",
+              "to": "blocked",
+              "label": "(100,10) -> allowed=false, remaining=0 (429)"
+            },
+            "tone": "error",
+            "summary": "Requests exceeding maxAllowed return HTTP status code and clamp zero.",
+            "summaries": {
+              "open": "Requests at or under maxAllowed pass with remaining balance non-negative.",
+              "edge": "Exact boundary requestCount equality passes with zero remaining quota.",
+              "blocked": "Requests exceeding maxAllowed return HTTP status code and clamp zero."
+            },
+            "stateValues": {
+              "r": {
+                "out": 7
+              }
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -490,124 +917,161 @@
       "partTitle": "PinIT's End-to-End Edge Perimeter: Geo-Fencing, Fail-Open/Closed Resilience & Audit",
       "codeHash": "85a4c02588697ed988c3a5e6129b5f114d065786db9f8b2866dafbcfa5c75849",
       "spec": {
-        "template": "flow",
-        "title": "PinIT Global Edge Perimeter Stages",
-        "nodes": [
-          { "id": "geo", "label": "geoRegion", "tappable": true },
-          { "id": "circuit", "label": "rateStoreHealthy", "tappable": true },
-          { "id": "rate", "label": "evaluateEdgeRateLimit", "tappable": true },
-          { "id": "auth", "label": "formatEdgeAuthHeader", "tappable": true }
+        "template": "workflow",
+        "title": "Four-Stage Edge Perimeter: Geo-Fence, Resilience, Rate Limit & Headers",
+        "stages": [
+          {
+            "id": "geo",
+            "name": "Geo-Fencing",
+            "subtext": "403 restricted regions",
+            "tone": "error",
+            "badge": "STAGE 1"
+          },
+          {
+            "id": "store",
+            "name": "Fail-Open / Fail-Closed",
+            "subtext": "Public 200 vs admin 503",
+            "tone": "data",
+            "badge": "STAGE 2"
+          },
+          {
+            "id": "rate",
+            "name": "evaluateEdgeRateLimit",
+            "subtext": "Inclusive quota check",
+            "tone": "data",
+            "badge": "STAGE 3"
+          },
+          {
+            "id": "hdrs",
+            "name": "formatEdgeAuthHeader",
+            "subtext": "Verified identity stamp",
+            "tone": "ok",
+            "badge": "STAGE 4"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Geo-fencing rejects compliance-restricted regions immediately at the local node.",
-            "values": {
-              "geo": { "text": "XX-BLOCKED" },
-              "circuit": { "text": "GEO_RESTRICTED" },
-              "rate": { "text": "429" },
-              "auth": { "out": 2 }
+            "caption": "Geo-fencing rejects restricted regions immediately at the local edge node.",
+            "activeStageId": "geo",
+            "statusBadge": {
+              "text": "GEO_RESTRICTED"
             },
-            "tones": { "geo": "error", "circuit": "idle", "rate": "idle", "auth": "idle" },
-            "arrows": [["geo", "circuit"]]
+            "throughput": {
+              "out": 2
+            },
+            "tone": "error"
           },
           {
             "at": "say4",
             "caption": "Store outages fail open on public routes and fail closed on admin routes.",
-            "values": {
-              "geo": { "text": "EU-FRA" },
-              "circuit": { "out": 3 },
-              "rate": { "text": "isSensitive" },
-              "auth": { "text": "FAIL_OPEN_PUBLIC" }
+            "activeStageId": "store",
+            "statusBadge": {
+              "text": "FAIL_CLOSED_ADMIN"
             },
-            "tones": { "geo": "ok", "circuit": "data", "rate": "error", "auth": "ok" },
-            "arrows": [["circuit", "rate"]]
+            "throughput": {
+              "out": 3
+            },
+            "tone": "data"
           },
           {
             "at": "say5",
-            "caption": "Healthy rate store enforces inclusive quotas and rejects excess bursts cleanly.",
-            "values": {
-              "geo": { "text": "US-NYC" },
-              "circuit": { "text": "true" },
-              "rate": { "out": 2 },
-              "auth": { "text": "u_101" }
+            "caption": "Healthy rate store enforces inclusive quotas and rejects excess bursts.",
+            "activeStageId": "rate",
+            "statusBadge": {
+              "text": "RATE_LIMITED"
             },
-            "tones": { "geo": "ok", "circuit": "ok", "rate": "error", "auth": "idle" },
-            "arrows": [["rate", "auth"]]
+            "throughput": {
+              "var": "limit",
+              "line": 20,
+              "hit": 1
+            },
+            "tone": "error"
           },
           {
             "at": "say6",
             "caption": "Passing verified requests inject edge identity headers downstream cleanly.",
-            "values": {
-              "geo": { "text": "US-NYC" },
-              "circuit": { "text": "true" },
-              "rate": { "text": "ALLOWED" },
-              "auth": { "out": 1 }
+            "activeStageId": "hdrs",
+            "statusBadge": {
+              "out": 1
             },
-            "tones": { "geo": "ok", "circuit": "ok", "rate": "ok", "auth": "ok" },
-            "arrows": [["geo", "circuit"], ["circuit", "rate"], ["rate", "auth"]]
+            "throughput": {
+              "var": "limit",
+              "line": 20,
+              "hit": 1
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "PinIT Global Edge Perimeter Stages",
-        "nodes": [
-          { "id": "geo", "label": "geoRegion", "tappable": true },
-          { "id": "circuit", "label": "rateStoreHealthy", "tappable": true },
-          { "id": "rate", "label": "evaluateEdgeRateLimit", "tappable": true },
-          { "id": "auth", "label": "formatEdgeAuthHeader", "tappable": true }
+        "template": "workflow",
+        "title": "Four-Stage Edge Perimeter: Geo-Fence, Resilience, Rate Limit & Headers",
+        "stages": [
+          {
+            "id": "geo",
+            "name": "Geo-Fencing",
+            "subtext": "403 restricted regions",
+            "tone": "error",
+            "badge": "STAGE 1"
+          },
+          {
+            "id": "store",
+            "name": "Fail-Open / Fail-Closed",
+            "subtext": "Public 200 vs admin 503",
+            "tone": "data",
+            "badge": "STAGE 2"
+          },
+          {
+            "id": "rate",
+            "name": "evaluateEdgeRateLimit",
+            "subtext": "Inclusive quota check",
+            "tone": "data",
+            "badge": "STAGE 3"
+          },
+          {
+            "id": "hdrs",
+            "name": "formatEdgeAuthHeader",
+            "subtext": "Verified identity stamp",
+            "tone": "ok",
+            "badge": "STAGE 4"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Geo-fencing rejects compliance-restricted regions immediately at the local node.",
-            "values": {
-              "geo": "XX-BLOCKED -> 403",
-              "circuit": "Short-circuited",
-              "rate": "Skipped",
-              "auth": "Burst(6/5) -> 429 RATE_LIMITED | Geo -> 403 GEO_RESTRICTED"
-            },
-            "tones": { "geo": "error", "circuit": "idle", "rate": "idle", "auth": "idle" },
-            "arrows": [["geo", "circuit"]]
+            "caption": "Geo-fencing rejects restricted regions immediately at the local edge node.",
+            "activeStageId": "geo",
+            "statusBadge": "GEO_RESTRICTED",
+            "throughput": "Burst(6/5) -> 429 RATE_LIMITED | Geo -> 403 GEO_RESTRICTED",
+            "tone": "error"
           },
           {
             "at": "say4",
             "caption": "Store outages fail open on public routes and fail closed on admin routes.",
-            "values": {
-              "geo": "EU-FRA allowed",
-              "circuit": "Outage -> public=200 FAIL_OPEN_PUBLIC | admin=503 FAIL_CLOSED_ADMIN",
-              "rate": "Admin blocked (503)",
-              "auth": "Public fails open (200)"
-            },
-            "tones": { "geo": "ok", "circuit": "data", "rate": "error", "auth": "ok" },
-            "arrows": [["circuit", "rate"]]
+            "activeStageId": "store",
+            "statusBadge": "FAIL_CLOSED_ADMIN",
+            "throughput": "Outage -> public=200 FAIL_OPEN_PUBLIC | admin=503 FAIL_CLOSED_ADMIN",
+            "tone": "data"
           },
           {
             "at": "say5",
-            "caption": "Healthy rate store enforces inclusive quotas and rejects excess bursts cleanly.",
-            "values": {
-              "geo": "US-NYC allowed",
-              "circuit": "Redis store healthy",
-              "rate": "Burst(6/5) -> 429 RATE_LIMITED | Geo -> 403 GEO_RESTRICTED",
-              "auth": "Stopped before origin"
-            },
-            "tones": { "geo": "ok", "circuit": "ok", "rate": "error", "auth": "idle" },
-            "arrows": [["rate", "auth"]]
+            "caption": "Healthy rate store enforces inclusive quotas and rejects excess bursts.",
+            "activeStageId": "rate",
+            "statusBadge": "RATE_LIMITED",
+            "throughput": "{\"allowed\":true,\"remaining\":0}",
+            "tone": "error"
           },
           {
             "at": "say6",
             "caption": "Passing verified requests inject edge identity headers downstream cleanly.",
-            "values": {
-              "geo": "US-NYC allowed",
-              "circuit": "Redis store healthy",
-              "rate": "5/5 inclusive ALLOWED",
-              "auth": "Valid(5/5) -> 200 ALLOWED rem=0 user=u_101"
-            },
-            "tones": { "geo": "ok", "circuit": "ok", "rate": "ok", "auth": "ok" },
-            "arrows": [["geo", "circuit"], ["circuit", "rate"], ["rate", "auth"]]
+            "activeStageId": "hdrs",
+            "statusBadge": "Valid(5/5) -> 200 ALLOWED rem=0 user=u_101",
+            "throughput": "{\"allowed\":true,\"remaining\":0}",
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

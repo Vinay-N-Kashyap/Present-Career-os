@@ -2,151 +2,329 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 23,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Why One Giant Bundle Slows First Load & Calculating calculateBundleReduction()",
       "codeHash": "161f3a30985d95e59be8b389f2d15bef87c55dac32f71239e63d343e01e93f1a",
       "spec": {
-        "template": "compare",
-        "title": "Monolithic main.js Bundle vs Code-Split Chunks",
-        "leftLabel": "One Monolithic Bundle (1,000 KB)",
-        "rightLabel": "Code-Split Chunks (300 KB Initial)",
+        "template": "analogy-scene",
+        "title": "Carry-On Initial Chunk vs Deferred Closet Chunks",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "slot_main",
+            "label": "initial",
+            "role": "Carry-On",
+            "tappable": true
+          },
+          {
+            "id": "slot_chart",
+            "label": "charts",
+            "role": "Deferred",
+            "tappable": true
+          },
+          {
+            "id": "slot_pdf",
+            "label": "PDF",
+            "role": "Deferred",
+            "tappable": true
+          },
+          {
+            "id": "slot_guard",
+            "label": "guard",
+            "role": "Safe Math",
+            "tappable": true
+          }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Bundlers pack every screen into one giant monolithic bundle by default.",
-            "left": {
-              "code": "main.js = Jobs + Charts + PDF",
-              "result": { "text": "monolithic" },
-              "tone": "error",
-              "checks": []
+            "at": "say3",
+            "caption": "Packing every chart and exporter into one bundle delays first load.",
+            "activeId": "slot_main",
+            "activeIds": [
+              "slot_main",
+              "slot_chart",
+              "slot_pdf"
+            ],
+            "callout": {
+              "text": "monolithic"
             },
-            "right": {
-              "code": "Split Charts & PDF out of initial load",
-              "result": { "text": "bundle" },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "slot_main",
+            "statusBadge": {
+              "text": "1,000 KB"
+            },
+            "tone": "error",
+            "values": {
+              "slot_main": {
+                "text": "1,000 KB"
+              },
+              "slot_chart": {
+                "text": "350 KB"
+              },
+              "slot_pdf": {
+                "text": "450 KB"
+              },
+              "slot_guard": {
+                "text": "monolithic"
+              }
+            },
+            "tones": {
+              "slot_main": "error",
+              "slot_chart": "error",
+              "slot_pdf": "error",
+              "slot_guard": "idle"
             }
           },
           {
-            "at": "say6",
-            "caption": "Code splitting breaks one bundle into smaller chunks loaded on demand.",
-            "left": {
-              "code": "Download 1,000 KB before seeing /jobs",
-              "result": { "text": "chunks" },
-              "tone": "error",
-              "checks": []
+            "at": "say5",
+            "caption": "Code splitting packs a light carry-on instead of the entire closet.",
+            "activeId": "slot_main",
+            "activeIds": [
+              "slot_main"
+            ],
+            "callout": {
+              "out": 1
             },
-            "right": {
-              "code": "calculateBundleReduction(1000, 300)",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "slot_main",
+            "statusBadge": {
+              "text": "carry-on"
+            },
+            "tone": "ok",
+            "values": {
+              "slot_main": {
+                "text": "300 KB"
+              },
+              "slot_chart": {
+                "var": "deferred",
+                "line": 4,
+                "hit": 1
+              },
+              "slot_pdf": {
+                "text": "closet"
+              },
+              "slot_guard": {
+                "text": "deferred"
+              }
+            },
+            "tones": {
+              "slot_main": "ok",
+              "slot_chart": "idle",
+              "slot_pdf": "idle",
+              "slot_guard": "data"
             }
           },
           {
             "at": "say9",
             "caption": "Guard zero monolithic size so division never produces broken math.",
-            "left": {
-              "code": "calculateBundleReduction(0, 100)",
-              "result": { "out": 4 },
-              "tone": "data",
-              "checks": []
+            "activeId": "slot_guard",
+            "activeIds": [
+              "slot_guard"
+            ],
+            "callout": {
+              "out": 4
             },
-            "right": {
-              "code": "calculateBundleReduction(800, 800)",
-              "result": { "out": 3 },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "slot_guard",
+            "statusBadge": {
+              "text": "0%"
+            },
+            "tone": "data",
+            "values": {
+              "slot_main": {
+                "text": "300 KB"
+              },
+              "slot_chart": {
+                "var": "deferred",
+                "line": 4,
+                "hit": 2
+              },
+              "slot_pdf": {
+                "out": 3
+              },
+              "slot_guard": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "slot_main": "ok",
+              "slot_chart": "data",
+              "slot_pdf": "data",
+              "slot_guard": "ok"
             }
           },
           {
             "at": "say12",
             "caption": "Trace trustworthy percentages across splits and the zero-division guard.",
-            "left": {
-              "code": "calculateBundleReduction(1200, 400)",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
+            "activeId": "slot_main",
+            "activeIds": [
+              "slot_main",
+              "slot_chart",
+              "slot_pdf",
+              "slot_guard"
+            ],
+            "callout": {
+              "out": 2
             },
-            "right": {
-              "code": "calculateBundleReduction(1000, 300)",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "slot_main",
+            "statusBadge": {
+              "out": 1
+            },
+            "tone": "ok",
+            "values": {
+              "slot_main": {
+                "out": 1
+              },
+              "slot_chart": {
+                "out": 2
+              },
+              "slot_pdf": {
+                "out": 3
+              },
+              "slot_guard": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "slot_main": "ok",
+              "slot_chart": "ok",
+              "slot_pdf": "data",
+              "slot_guard": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Monolithic main.js Bundle vs Code-Split Chunks",
-        "leftLabel": "One Monolithic Bundle (1,000 KB)",
-        "rightLabel": "Code-Split Chunks (300 KB Initial)",
+        "template": "analogy-scene",
+        "title": "Carry-On Initial Chunk vs Deferred Closet Chunks",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "slot_main",
+            "label": "initial",
+            "role": "Carry-On",
+            "tappable": true
+          },
+          {
+            "id": "slot_chart",
+            "label": "charts",
+            "role": "Deferred",
+            "tappable": true
+          },
+          {
+            "id": "slot_pdf",
+            "label": "PDF",
+            "role": "Deferred",
+            "tappable": true
+          },
+          {
+            "id": "slot_guard",
+            "label": "guard",
+            "role": "Safe Math",
+            "tappable": true
+          }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Bundlers pack every screen into one giant monolithic bundle by default.",
-            "left": {
-              "code": "main.js = Jobs + Charts + PDF",
-              "result": "Visitors download unused screens upfront",
-              "tone": "error",
-              "checks": []
+            "at": "say3",
+            "caption": "Packing every chart and exporter into one bundle delays first load.",
+            "activeId": "slot_main",
+            "activeIds": [
+              "slot_main",
+              "slot_chart",
+              "slot_pdf"
+            ],
+            "callout": "monolithic",
+            "calloutTargetId": "slot_main",
+            "statusBadge": "1,000 KB",
+            "tone": "error",
+            "values": {
+              "slot_main": "1,000 KB",
+              "slot_chart": "350 KB",
+              "slot_pdf": "450 KB",
+              "slot_guard": "monolithic"
             },
-            "right": {
-              "code": "Split Charts & PDF out of initial load",
-              "result": "Only core landing code downloads first",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "slot_main": "error",
+              "slot_chart": "error",
+              "slot_pdf": "error",
+              "slot_guard": "idle"
             }
           },
           {
-            "at": "say6",
-            "caption": "Code splitting breaks one bundle into smaller chunks loaded on demand.",
-            "left": {
-              "code": "Download 1,000 KB before seeing /jobs",
-              "result": "Slow first paint on mobile connections",
-              "tone": "error",
-              "checks": []
+            "at": "say5",
+            "caption": "Code splitting packs a light carry-on instead of the entire closet.",
+            "activeId": "slot_main",
+            "activeIds": [
+              "slot_main"
+            ],
+            "callout": "1000 -> 300 KB saves: 70%",
+            "calloutTargetId": "slot_main",
+            "statusBadge": "carry-on",
+            "tone": "ok",
+            "values": {
+              "slot_main": "300 KB",
+              "slot_chart": "700",
+              "slot_pdf": "closet",
+              "slot_guard": "deferred"
             },
-            "right": {
-              "code": "calculateBundleReduction(1000, 300)",
-              "result": "1000 -> 300 KB saves: 70%",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "slot_main": "ok",
+              "slot_chart": "idle",
+              "slot_pdf": "idle",
+              "slot_guard": "data"
             }
           },
           {
             "at": "say9",
             "caption": "Guard zero monolithic size so division never produces broken math.",
-            "left": {
-              "code": "calculateBundleReduction(0, 100)",
-              "result": "0 -> 100 KB safe guard: 0%",
-              "tone": "data",
-              "checks": []
+            "activeId": "slot_guard",
+            "activeIds": [
+              "slot_guard"
+            ],
+            "callout": "0 -> 100 KB safe guard: 0%",
+            "calloutTargetId": "slot_guard",
+            "statusBadge": "0%",
+            "tone": "data",
+            "values": {
+              "slot_main": "300 KB",
+              "slot_chart": "800",
+              "slot_pdf": "800 -> 800 KB saves: 0%",
+              "slot_guard": "0 -> 100 KB safe guard: 0%"
             },
-            "right": {
-              "code": "calculateBundleReduction(800, 800)",
-              "result": "800 -> 800 KB saves: 0%",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "slot_main": "ok",
+              "slot_chart": "data",
+              "slot_pdf": "data",
+              "slot_guard": "ok"
             }
           },
           {
             "at": "say12",
             "caption": "Trace trustworthy percentages across splits and the zero-division guard.",
-            "left": {
-              "code": "calculateBundleReduction(1200, 400)",
-              "result": "1200 -> 400 KB saves: 67%",
-              "tone": "ok",
-              "checks": []
+            "activeId": "slot_main",
+            "activeIds": [
+              "slot_main",
+              "slot_chart",
+              "slot_pdf",
+              "slot_guard"
+            ],
+            "callout": "1200 -> 400 KB saves: 67%",
+            "calloutTargetId": "slot_main",
+            "statusBadge": "1000 -> 300 KB saves: 70%",
+            "tone": "ok",
+            "values": {
+              "slot_main": "1000 -> 300 KB saves: 70%",
+              "slot_chart": "1200 -> 400 KB saves: 67%",
+              "slot_pdf": "800 -> 800 KB saves: 0%",
+              "slot_guard": "0 -> 100 KB safe guard: 0%"
             },
-            "right": {
-              "code": "calculateBundleReduction(1000, 300)",
-              "result": "1000 -> 300 KB saves: 70%",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "slot_main": "ok",
+              "slot_chart": "ok",
+              "slot_pdf": "data",
+              "slot_guard": "ok"
             }
           }
         ]
@@ -157,112 +335,208 @@
       "partTitle": "Downloading Code On Demand with Dynamic import()",
       "codeHash": "0de65d94775eee6e3d5db0cd55095aec41eb242ab20fa36dcd4325ea9e3b1e86",
       "spec": {
-        "template": "flow",
-        "title": "Dynamic import() Lifecycle: Click -> Download Once -> Module Cache Hit",
-        "nodes": [
-          { "id": "chunks", "label": "chunks", "tappable": true },
-          { "id": "createChunkLoader", "label": "createChunkLoader", "tappable": true },
-          { "id": "loader", "label": "loader", "tappable": true }
+        "template": "sequence",
+        "title": "Dynamic import() Sequence: First Click Download vs Cache Hit",
+        "actors": [
+          "Browser",
+          "ModuleCache",
+          "ChunkServer"
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Dynamic import downloads a heavy feature file only when users click it.",
-            "values": {
-              "chunks": { "text": "pdf-export" },
-              "createChunkLoader": { "var": "createChunkLoader", "line": 1 },
-              "loader": { "text": "" }
-            },
-            "tones": { "chunks": "data", "createChunkLoader": "data", "loader": "idle" },
-            "arrows": [["chunks", "createChunkLoader"]]
+            "caption": "Dynamic import keeps heavy feature files separate until users click.",
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "ModuleCache",
+                "label": {
+                  "var": "totalDownloadedKb",
+                  "line": 3
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ModuleCache",
+                "to": "ChunkServer",
+                "label": {
+                  "text": "pdf-export"
+                },
+                "tone": "idle"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "Dynamic import returns a Promise resolving to the loaded module exports.",
-            "values": {
-              "chunks": { "text": "450" },
-              "createChunkLoader": { "var": "cache", "line": 2 },
-              "loader": { "out": 1 }
-            },
-            "tones": { "chunks": "data", "createChunkLoader": "ok", "loader": "ok" },
-            "arrows": [["chunks", "createChunkLoader"], ["createChunkLoader", "loader"]]
+            "activeActor": "ChunkServer",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "ChunkServer",
+                "label": {
+                  "text": "await import('./pdfExporter')"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ChunkServer",
+                "to": "ModuleCache",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "Module caches remember downloaded chunks so repeat clicks reuse instantly.",
-            "values": {
-              "chunks": { "text": "CACHED" },
-              "createChunkLoader": { "out": 2 },
-              "loader": { "out": 3 }
-            },
-            "tones": { "chunks": "ok", "createChunkLoader": "ok", "loader": "ok" },
-            "arrows": [["createChunkLoader", "loader"]]
+            "caption": "Module caches remember downloaded chunks so repeat clicks reuse cleanly.",
+            "activeActor": "ModuleCache",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "ModuleCache",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "ModuleCache",
+                "to": "ModuleCache",
+                "label": {
+                  "var": "totalDownloadedKb",
+                  "line": 9
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say11",
             "caption": "First export click downloads once while second click hits module cache.",
-            "values": {
-              "chunks": { "out": 1 },
-              "createChunkLoader": { "out": 2 },
-              "loader": { "out": 3 }
-            },
-            "tones": { "chunks": "data", "createChunkLoader": "ok", "loader": "ok" },
-            "arrows": [["chunks", "createChunkLoader"], ["createChunkLoader", "loader"]]
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "ChunkServer",
+                "to": "Browser",
+                "label": {
+                  "out": 1
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ModuleCache",
+                "to": "Browser",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "ModuleCache",
+                "to": "Browser",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Dynamic import() Lifecycle: Click -> Download Once -> Module Cache Hit",
-        "nodes": [
-          { "id": "chunks", "label": "chunks", "tappable": true },
-          { "id": "createChunkLoader", "label": "createChunkLoader", "tappable": true },
-          { "id": "loader", "label": "loader", "tappable": true }
+        "template": "sequence",
+        "title": "Dynamic import() Sequence: First Click Download vs Cache Hit",
+        "actors": [
+          "Browser",
+          "ModuleCache",
+          "ChunkServer"
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Dynamic import downloads a heavy feature file only when users click it.",
-            "values": {
-              "chunks": "{ 'pdf-export': 450 KB, 'charts': 320 KB }",
-              "createChunkLoader": "Separates chunks on server until needed",
-              "loader": "(0 KB downloaded before click)"
-            },
-            "tones": { "chunks": "data", "createChunkLoader": "data", "loader": "idle" },
-            "arrows": [["chunks", "createChunkLoader"]]
+            "caption": "Dynamic import keeps heavy feature files separate until users click.",
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "ModuleCache",
+                "label": "0",
+                "tone": "data"
+              },
+              {
+                "from": "ModuleCache",
+                "to": "ChunkServer",
+                "label": "pdf-export",
+                "tone": "idle"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "Dynamic import returns a Promise resolving to the loaded module exports.",
-            "values": {
-              "chunks": "pdf-export.chunk.js (450 KB)",
-              "createChunkLoader": "Adds 'pdf-export' into session cache Set",
-              "loader": "first export click: DOWNLOADED (450 KB)"
-            },
-            "tones": { "chunks": "data", "createChunkLoader": "ok", "loader": "ok" },
-            "arrows": [["chunks", "createChunkLoader"], ["createChunkLoader", "loader"]]
+            "activeActor": "ChunkServer",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "ChunkServer",
+                "label": "await import('./pdfExporter')",
+                "tone": "data"
+              },
+              {
+                "from": "ChunkServer",
+                "to": "ModuleCache",
+                "label": "first export click: DOWNLOADED (450 KB)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "Module caches remember downloaded chunks so repeat clicks reuse instantly.",
-            "values": {
-              "chunks": "Cache hit skips network completely",
-              "createChunkLoader": "second export click: CACHED (0 KB)",
-              "loader": "total downloaded KB: 450"
-            },
-            "tones": { "chunks": "ok", "createChunkLoader": "ok", "loader": "ok" },
-            "arrows": [["createChunkLoader", "loader"]]
+            "caption": "Module caches remember downloaded chunks so repeat clicks reuse cleanly.",
+            "activeActor": "ModuleCache",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "ModuleCache",
+                "label": "second export click: CACHED (0 KB)",
+                "tone": "ok"
+              },
+              {
+                "from": "ModuleCache",
+                "to": "ModuleCache",
+                "label": "450",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say11",
             "caption": "First export click downloads once while second click hits module cache.",
-            "values": {
-              "chunks": "first export click: DOWNLOADED (450 KB)",
-              "createChunkLoader": "second export click: CACHED (0 KB)",
-              "loader": "total downloaded KB: 450"
-            },
-            "tones": { "chunks": "data", "createChunkLoader": "ok", "loader": "ok" },
-            "arrows": [["chunks", "createChunkLoader"], ["createChunkLoader", "loader"]]
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "ChunkServer",
+                "to": "Browser",
+                "label": "first export click: DOWNLOADED (450 KB)",
+                "tone": "data"
+              },
+              {
+                "from": "ModuleCache",
+                "to": "Browser",
+                "label": "second export click: CACHED (0 KB)",
+                "tone": "ok"
+              },
+              {
+                "from": "ModuleCache",
+                "to": "Browser",
+                "label": "total downloaded KB: 450",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -272,106 +546,195 @@
       "partTitle": "Lazy-Loading React Components with React.lazy & <Suspense>",
       "codeHash": "3069b675307fcade98ea23d96072a2e40f4cf228312236c47ba46d74470ef4de",
       "spec": {
-        "template": "boxes",
-        "title": "React.lazy + <Suspense> States: Idle -> Loading Fallback -> Ready",
-        "boxes": [
-          { "id": "renderLazyBoundary", "label": "renderLazyBoundary", "tappable": true },
-          { "id": "AnalyticsPanel", "label": "AnalyticsPanel", "tappable": true },
-          { "id": "Suspense", "label": "Suspense", "tappable": true }
+        "template": "states",
+        "title": "React.lazy + <Suspense> Lifecycle: idle -> loading -> ready",
+        "states": [
+          {
+            "id": "idle",
+            "label": "idle",
+            "summary": "Not opened yet (0 KB downloaded)"
+          },
+          {
+            "id": "loading",
+            "label": "loading",
+            "summary": "Suspense renders fallback skeleton"
+          },
+          {
+            "id": "ready",
+            "label": "ready",
+            "summary": "Real AnalyticsPanel renders now"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Declare React.lazy at file top level outside any component body.",
-            "values": {
-              "renderLazyBoundary": { "var": "renderLazyBoundary", "line": 1 },
-              "AnalyticsPanel": { "text": "AnalyticsPanel" },
-              "Suspense": { "out": 1 }
+            "currentState": "idle",
+            "tone": "idle",
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": {
+                "out": 1
+              }
             },
-            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "ok", "Suspense": "idle" }
+            "summary": "Top-level lazy() registered before user clicks open.",
+            "summaries": {
+              "idle": "idle -> Not opened yet",
+              "loading": "Awaiting click trigger",
+              "ready": "Chunk sits on server"
+            }
           },
           {
             "at": "say6",
-            "caption": "Suspense pauses pending lazy components and displays your fallback UI.",
-            "values": {
-              "renderLazyBoundary": { "out": 2 },
-              "AnalyticsPanel": { "text": "loading" },
-              "Suspense": { "text": "Loading analytics..." }
+            "caption": "Suspense pauses pending lazy components and displays your fallback.",
+            "currentState": "loading",
+            "tone": "data",
+            "transition": {
+              "from": "idle",
+              "to": "loading",
+              "label": {
+                "out": 2
+              }
             },
-            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "data", "Suspense": "ok" }
+            "summary": "Suspense shows Loading analytics... while fetching.",
+            "summaries": {
+              "idle": "User clicked Analytics",
+              "loading": "loading -> Loading analytics...",
+              "ready": "Waiting on chunk Promise"
+            }
           },
           {
-            "at": "say9",
-            "caption": "Calling lazy inside render creates a new component and wipes state.",
-            "values": {
-              "renderLazyBoundary": { "text": "idle" },
-              "AnalyticsPanel": { "text": "lazy" },
-              "Suspense": { "out": 2 }
+            "at": "say7",
+            "caption": "Suspense swaps out the fallback and renders AnalyticsPanel once ready.",
+            "currentState": "ready",
+            "tone": "ok",
+            "transition": {
+              "from": "loading",
+              "to": "ready",
+              "label": {
+                "out": 3
+              }
             },
-            "tones": { "renderLazyBoundary": "error", "AnalyticsPanel": "error", "Suspense": "idle" }
+            "summary": "Chunk resolved and cached for instant re-opens.",
+            "summaries": {
+              "idle": "Initial mount bypassed",
+              "loading": "Fallback cleared cleanly",
+              "ready": "ready -> Analytics Chart (12 jobs)"
+            }
           },
           {
             "at": "say12",
             "caption": "Trace idle, loading fallback, and ready chart states cleanly.",
-            "values": {
-              "renderLazyBoundary": { "out": 1 },
-              "AnalyticsPanel": { "out": 3 },
-              "Suspense": { "out": 2 }
+            "currentState": "ready",
+            "tone": "ok",
+            "transition": {
+              "from": "loading",
+              "to": "ready",
+              "label": {
+                "out": 3
+              }
             },
-            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "ok", "Suspense": "ok" }
+            "summary": "Three boundary states replace messy boolean flags.",
+            "summaries": {
+              "idle": "idle -> Not opened yet",
+              "loading": "loading -> Loading analytics...",
+              "ready": "ready -> Analytics Chart (12 jobs)"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "React.lazy + <Suspense> States: Idle -> Loading Fallback -> Ready",
-        "boxes": [
-          { "id": "renderLazyBoundary", "label": "renderLazyBoundary", "tappable": true },
-          { "id": "AnalyticsPanel", "label": "AnalyticsPanel", "tappable": true },
-          { "id": "Suspense", "label": "Suspense", "tappable": true }
+        "template": "states",
+        "title": "React.lazy + <Suspense> Lifecycle: idle -> loading -> ready",
+        "states": [
+          {
+            "id": "idle",
+            "label": "idle",
+            "summary": "Not opened yet (0 KB downloaded)"
+          },
+          {
+            "id": "loading",
+            "label": "loading",
+            "summary": "Suspense renders fallback skeleton"
+          },
+          {
+            "id": "ready",
+            "label": "ready",
+            "summary": "Real AnalyticsPanel renders now"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Declare React.lazy at file top level outside any component body.",
-            "values": {
-              "renderLazyBoundary": "Models idle / loading / ready states",
-              "AnalyticsPanel": "const AnalyticsPanel = lazy(() => import(...))",
-              "Suspense": "idle -> Not opened yet (0 KB downloaded)"
+            "currentState": "idle",
+            "tone": "idle",
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": "idle -> Not opened yet"
             },
-            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "ok", "Suspense": "idle" }
+            "summary": "Top-level lazy() registered before user clicks open.",
+            "summaries": {
+              "idle": "idle -> Not opened yet",
+              "loading": "Awaiting click trigger",
+              "ready": "Chunk sits on server"
+            }
           },
           {
             "at": "say6",
-            "caption": "Suspense pauses pending lazy components and displays your fallback UI.",
-            "values": {
-              "renderLazyBoundary": "loading -> Loading analytics...",
-              "AnalyticsPanel": "Chunk downloading asynchronously",
-              "Suspense": "Shows fallback placeholder smoothly"
+            "caption": "Suspense pauses pending lazy components and displays your fallback.",
+            "currentState": "loading",
+            "tone": "data",
+            "transition": {
+              "from": "idle",
+              "to": "loading",
+              "label": "loading -> Loading analytics..."
             },
-            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "data", "Suspense": "ok" }
+            "summary": "Suspense shows Loading analytics... while fetching.",
+            "summaries": {
+              "idle": "User clicked Analytics",
+              "loading": "loading -> Loading analytics...",
+              "ready": "Waiting on chunk Promise"
+            }
           },
           {
-            "at": "say9",
-            "caption": "Calling lazy inside render creates a new component and wipes state.",
-            "values": {
-              "renderLazyBoundary": "Anti-pattern: calling lazy() inside render()",
-              "AnalyticsPanel": "Remounts & resets state every parent render",
-              "Suspense": "Flashes fallback spinner repeatedly!"
+            "at": "say7",
+            "caption": "Suspense swaps out the fallback and renders AnalyticsPanel once ready.",
+            "currentState": "ready",
+            "tone": "ok",
+            "transition": {
+              "from": "loading",
+              "to": "ready",
+              "label": "ready -> Analytics Chart (12 jobs)"
             },
-            "tones": { "renderLazyBoundary": "error", "AnalyticsPanel": "error", "Suspense": "idle" }
+            "summary": "Chunk resolved and cached for instant re-opens.",
+            "summaries": {
+              "idle": "Initial mount bypassed",
+              "loading": "Fallback cleared cleanly",
+              "ready": "ready -> Analytics Chart (12 jobs)"
+            }
           },
           {
             "at": "say12",
             "caption": "Trace idle, loading fallback, and ready chart states cleanly.",
-            "values": {
-              "renderLazyBoundary": "idle -> Not opened yet",
-              "AnalyticsPanel": "ready -> Analytics Chart (12 jobs)",
-              "Suspense": "loading -> Loading analytics..."
+            "currentState": "ready",
+            "tone": "ok",
+            "transition": {
+              "from": "loading",
+              "to": "ready",
+              "label": "ready -> Analytics Chart (12 jobs)"
             },
-            "tones": { "renderLazyBoundary": "data", "AnalyticsPanel": "ok", "Suspense": "ok" }
+            "summary": "Three boundary states replace messy boolean flags.",
+            "summaries": {
+              "idle": "idle -> Not opened yet",
+              "loading": "loading -> Loading analytics...",
+              "ready": "ready -> Analytics Chart (12 jobs)"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -379,112 +742,442 @@
       "partTitle": "Route-Based Code Splitting, Hover Prefetching & planSplitPayload()",
       "codeHash": "2f443310c949cc41b0c1803e97560c0f97aa9db95f2360efd9f947de33880b0d",
       "spec": {
-        "template": "flow",
-        "title": "planSplitPayload(chunks, activeRoute): Initial vs Active vs Deferred KB",
+        "template": "architecture-map",
+        "title": "planSplitPayload: Eager Shell | Active Route Chunk | Deferred Lazy Chunks",
+        "groups": [
+          {
+            "id": "g_eager",
+            "label": "Eager Shell",
+            "tone": "ok"
+          },
+          {
+            "id": "g_active",
+            "label": "Active Route Chunk",
+            "tone": "data"
+          },
+          {
+            "id": "g_deferred",
+            "label": "Deferred Lazy Chunks",
+            "tone": "idle"
+          }
+        ],
         "nodes": [
-          { "id": "chunks", "label": "chunks", "tappable": true },
-          { "id": "planSplitPayload", "label": "planSplitPayload", "tappable": true },
-          { "id": "activeRoute", "label": "activeRoute", "tappable": true }
+          {
+            "id": "n_main",
+            "label": "main",
+            "groupId": "g_eager",
+            "subtitle": "Always Loaded Shell",
+            "tappable": true
+          },
+          {
+            "id": "n_jobs",
+            "label": "jobs",
+            "groupId": "g_active",
+            "subtitle": "Active /jobs Route",
+            "tappable": true
+          },
+          {
+            "id": "n_analytics",
+            "label": "analytics",
+            "groupId": "g_deferred",
+            "subtitle": "Lazy /analytics",
+            "tappable": true
+          },
+          {
+            "id": "n_resume",
+            "label": "resume",
+            "groupId": "g_deferred",
+            "subtitle": "Lazy /resume",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_main",
+            "to": "n_jobs",
+            "label": "activeRoute"
+          },
+          {
+            "from": "n_main",
+            "to": "n_analytics",
+            "label": "prefetch",
+            "dashed": true
+          },
+          {
+            "from": "n_main",
+            "to": "n_resume",
+            "label": "deferred",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Route splitting keeps unvisited pages out of the initial load.",
-            "values": {
-              "chunks": { "var": "chunks", "line": 17 },
-              "planSplitPayload": { "var": "planSplitPayload", "line": 1 },
-              "activeRoute": { "text": "/jobs" }
+            "activeGroupId": "g_active",
+            "activeNodeId": "n_jobs",
+            "activeEdge": [
+              "n_main",
+              "n_jobs"
+            ],
+            "packetLabel": {
+              "text": "/jobs"
             },
-            "tones": { "chunks": "data", "planSplitPayload": "data", "activeRoute": "data" },
-            "arrows": [["chunks", "planSplitPayload"], ["activeRoute", "planSplitPayload"]]
+            "tone": "data",
+            "values": {
+              "n_main": {
+                "var": "initialKb",
+                "line": 7
+              },
+              "n_jobs": {
+                "var": "p1",
+                "line": 24
+              },
+              "n_analytics": {
+                "text": "/analytics"
+              },
+              "n_resume": {
+                "text": "/resume"
+              }
+            },
+            "badges": {
+              "n_main": {
+                "text": "eager"
+              }
+            },
+            "tones": {
+              "n_main": "ok",
+              "n_jobs": "data",
+              "n_analytics": "idle",
+              "n_resume": "idle"
+            }
           },
           {
             "at": "say6",
             "caption": "Eager core chunks always download immediately inside initialKb.",
-            "values": {
-              "chunks": { "text": "eager" },
-              "planSplitPayload": { "var": "initialKb", "line": 2 },
-              "activeRoute": { "text": "main" }
+            "activeGroupId": "g_eager",
+            "activeNodeId": "n_main",
+            "activeEdge": [
+              "n_main",
+              "n_jobs"
+            ],
+            "packetLabel": {
+              "var": "initialKb",
+              "line": 7
             },
-            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "data" },
-            "arrows": [["chunks", "planSplitPayload"]]
+            "tone": "ok",
+            "values": {
+              "n_main": {
+                "var": "initialKb",
+                "line": 7
+              },
+              "n_jobs": {
+                "out": 1
+              },
+              "n_analytics": {
+                "var": "p2",
+                "line": 25
+              },
+              "n_resume": {
+                "var": "p3",
+                "line": 26
+              }
+            },
+            "badges": {
+              "n_main": {
+                "var": "initialKb",
+                "line": 7
+              }
+            },
+            "tones": {
+              "n_main": "ok",
+              "n_jobs": "ok",
+              "n_analytics": "idle",
+              "n_resume": "idle"
+            }
           },
           {
             "at": "say10",
             "caption": "Visiting jobs defers heavy analytics and resume chunks off initial load.",
-            "values": {
-              "chunks": { "out": 1 },
-              "planSplitPayload": { "out": 2 },
-              "activeRoute": { "out": 3 }
+            "activeGroupId": "g_deferred",
+            "activeNodeId": "n_analytics",
+            "activeEdges": [
+              [
+                "n_main",
+                "n_analytics"
+              ],
+              [
+                "n_main",
+                "n_resume"
+              ]
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "data" },
-            "arrows": [["chunks", "planSplitPayload"], ["activeRoute", "planSplitPayload"]]
+            "tone": "ok",
+            "values": {
+              "n_main": {
+                "var": "initialKb",
+                "line": 7
+              },
+              "n_jobs": {
+                "out": 1
+              },
+              "n_analytics": {
+                "out": 2
+              },
+              "n_resume": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "n_jobs": {
+                "var": "p1",
+                "line": 24
+              },
+              "n_analytics": {
+                "var": "p2",
+                "line": 25
+              },
+              "n_resume": {
+                "var": "p3",
+                "line": 26
+              }
+            },
+            "tones": {
+              "n_main": "ok",
+              "n_jobs": "ok",
+              "n_analytics": "data",
+              "n_resume": "data"
+            }
           },
           {
             "at": "say12",
             "caption": "Hover prefetching starts downloading the next route before click ends.",
-            "values": {
-              "chunks": { "text": "analytics" },
-              "planSplitPayload": { "out": 2 },
-              "activeRoute": { "text": "/analytics" }
+            "activeGroupId": "g_deferred",
+            "activeNodeId": "n_analytics",
+            "activeEdge": [
+              "n_main",
+              "n_analytics"
+            ],
+            "packetLabel": {
+              "out": 2
             },
-            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "ok" },
-            "arrows": [["activeRoute", "planSplitPayload"]]
+            "tone": "ok",
+            "values": {
+              "n_main": {
+                "var": "initialKb",
+                "line": 7
+              },
+              "n_jobs": {
+                "out": 1
+              },
+              "n_analytics": {
+                "out": 2
+              },
+              "n_resume": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "n_analytics": {
+                "text": "/analytics"
+              }
+            },
+            "tones": {
+              "n_main": "ok",
+              "n_jobs": "ok",
+              "n_analytics": "ok",
+              "n_resume": "idle"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "planSplitPayload(chunks, activeRoute): Initial vs Active vs Deferred KB",
+        "template": "architecture-map",
+        "title": "planSplitPayload: Eager Shell | Active Route Chunk | Deferred Lazy Chunks",
+        "groups": [
+          {
+            "id": "g_eager",
+            "label": "Eager Shell",
+            "tone": "ok"
+          },
+          {
+            "id": "g_active",
+            "label": "Active Route Chunk",
+            "tone": "data"
+          },
+          {
+            "id": "g_deferred",
+            "label": "Deferred Lazy Chunks",
+            "tone": "idle"
+          }
+        ],
         "nodes": [
-          { "id": "chunks", "label": "chunks", "tappable": true },
-          { "id": "planSplitPayload", "label": "planSplitPayload", "tappable": true },
-          { "id": "activeRoute", "label": "activeRoute", "tappable": true }
+          {
+            "id": "n_main",
+            "label": "main",
+            "groupId": "g_eager",
+            "subtitle": "Always Loaded Shell",
+            "tappable": true
+          },
+          {
+            "id": "n_jobs",
+            "label": "jobs",
+            "groupId": "g_active",
+            "subtitle": "Active /jobs Route",
+            "tappable": true
+          },
+          {
+            "id": "n_analytics",
+            "label": "analytics",
+            "groupId": "g_deferred",
+            "subtitle": "Lazy /analytics",
+            "tappable": true
+          },
+          {
+            "id": "n_resume",
+            "label": "resume",
+            "groupId": "g_deferred",
+            "subtitle": "Lazy /resume",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_main",
+            "to": "n_jobs",
+            "label": "activeRoute"
+          },
+          {
+            "from": "n_main",
+            "to": "n_analytics",
+            "label": "prefetch",
+            "dashed": true
+          },
+          {
+            "from": "n_main",
+            "to": "n_resume",
+            "label": "deferred",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Route splitting keeps unvisited pages out of the initial load.",
+            "activeGroupId": "g_active",
+            "activeNodeId": "n_jobs",
+            "activeEdge": [
+              "n_main",
+              "n_jobs"
+            ],
+            "packetLabel": "/jobs",
+            "tone": "data",
             "values": {
-              "chunks": "main (180), jobs (90), analytics (320), resume (240)",
-              "planSplitPayload": "Classifies each chunk into 3 KB buckets",
-              "activeRoute": "User lands on '/jobs'"
+              "n_main": "180",
+              "n_jobs": "{\"initialKb\":180,\"activeRouteKb\":90,\"deferred…",
+              "n_analytics": "/analytics",
+              "n_resume": "/resume"
             },
-            "tones": { "chunks": "data", "planSplitPayload": "data", "activeRoute": "data" },
-            "arrows": [["chunks", "planSplitPayload"], ["activeRoute", "planSplitPayload"]]
+            "badges": {
+              "n_main": "eager"
+            },
+            "tones": {
+              "n_main": "ok",
+              "n_jobs": "data",
+              "n_analytics": "idle",
+              "n_resume": "idle"
+            }
           },
           {
             "at": "say6",
             "caption": "Eager core chunks always download immediately inside initialKb.",
+            "activeGroupId": "g_eager",
+            "activeNodeId": "n_main",
+            "activeEdge": [
+              "n_main",
+              "n_jobs"
+            ],
+            "packetLabel": "180",
+            "tone": "ok",
             "values": {
-              "chunks": "eager: true -> always loaded first",
-              "planSplitPayload": "initialKb = 180 KB (app shell)",
-              "activeRoute": "main.js loads on every route"
+              "n_main": "180",
+              "n_jobs": "/jobs -> initial=180 active=90 deferred=560",
+              "n_analytics": "{\"initialKb\":180,\"activeRouteKb\":320,\"deferre…",
+              "n_resume": "{\"initialKb\":180,\"activeRouteKb\":0,\"deferredK…"
             },
-            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "data" },
-            "arrows": [["chunks", "planSplitPayload"]]
+            "badges": {
+              "n_main": "180"
+            },
+            "tones": {
+              "n_main": "ok",
+              "n_jobs": "ok",
+              "n_analytics": "idle",
+              "n_resume": "idle"
+            }
           },
           {
             "at": "say10",
             "caption": "Visiting jobs defers heavy analytics and resume chunks off initial load.",
+            "activeGroupId": "g_deferred",
+            "activeNodeId": "n_analytics",
+            "activeEdges": [
+              [
+                "n_main",
+                "n_analytics"
+              ],
+              [
+                "n_main",
+                "n_resume"
+              ]
+            ],
+            "packetLabel": "/jobs -> initial=180 active=90 deferred=560",
+            "tone": "ok",
             "values": {
-              "chunks": "/jobs -> initial=180 active=90 deferred=560",
-              "planSplitPayload": "/analytics -> initial=180 active=320 deferred=330",
-              "activeRoute": "/unknown -> initial=180 active=0 deferred=650"
+              "n_main": "180",
+              "n_jobs": "/jobs -> initial=180 active=90 deferred=560",
+              "n_analytics": "/analytics -> initial=180 active=320 deferred=330",
+              "n_resume": "/unknown -> initial=180 active=0 deferred=650"
             },
-            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "data" },
-            "arrows": [["chunks", "planSplitPayload"], ["activeRoute", "planSplitPayload"]]
+            "badges": {
+              "n_jobs": "{\"initialKb\":180,\"activeRouteKb\":90,\"deferred…",
+              "n_analytics": "{\"initialKb\":180,\"activeRouteKb\":320,\"deferre…",
+              "n_resume": "{\"initialKb\":180,\"activeRouteKb\":0,\"deferredK…"
+            },
+            "tones": {
+              "n_main": "ok",
+              "n_jobs": "ok",
+              "n_analytics": "data",
+              "n_resume": "data"
+            }
           },
           {
             "at": "say12",
             "caption": "Hover prefetching starts downloading the next route before click ends.",
+            "activeGroupId": "g_deferred",
+            "activeNodeId": "n_analytics",
+            "activeEdge": [
+              "n_main",
+              "n_analytics"
+            ],
+            "packetLabel": "/analytics -> initial=180 active=320 deferred=330",
+            "tone": "ok",
             "values": {
-              "chunks": "onMouseEnter pre-warms analytics chunk",
-              "planSplitPayload": "/analytics -> initial=180 active=320 deferred=330",
-              "activeRoute": "Navigating to '/analytics' feels instant!"
+              "n_main": "180",
+              "n_jobs": "/jobs -> initial=180 active=90 deferred=560",
+              "n_analytics": "/analytics -> initial=180 active=320 deferred=330",
+              "n_resume": "/unknown -> initial=180 active=0 deferred=650"
             },
-            "tones": { "chunks": "ok", "planSplitPayload": "ok", "activeRoute": "ok" },
-            "arrows": [["activeRoute", "planSplitPayload"]]
+            "badges": {
+              "n_analytics": "/analytics"
+            },
+            "tones": {
+              "n_main": "ok",
+              "n_jobs": "ok",
+              "n_analytics": "ok",
+              "n_resume": "idle"
+            }
           }
         ]
       }
@@ -504,13 +1197,17 @@
             "caption": "Tree-shaking deletes unused exports so dead code never ships to phones.",
             "left": {
               "code": "Ship 1,500 unused icons in main.js",
-              "result": { "text": "dead" },
+              "result": {
+                "text": "dead"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Vite strips unused ES Module exports",
-              "result": { "text": "tree-shaking" },
+              "result": {
+                "text": "tree-shaking"
+              },
               "tone": "ok",
               "checks": []
             }
@@ -520,13 +1217,18 @@
             "caption": "Use targeted named imports to bundle only the icons your page uses.",
             "left": {
               "code": "import * as AllIcons from 'icon-lib'",
-              "result": { "text": "icons" },
+              "result": {
+                "text": "icons"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "import { Search, Bookmark } from './icons'",
-              "result": { "var": "leanBuild", "line": 9 },
+              "result": {
+                "var": "leanBuild",
+                "line": 9
+              },
               "tone": "ok",
               "checks": []
             }
@@ -536,13 +1238,18 @@
             "caption": "Avoid wildcard namespace imports that pull unused library code along.",
             "left": {
               "code": "bloatedBuild adds 120 KB eager chart",
-              "result": { "var": "bloatedBuild", "line": 15 },
+              "result": {
+                "var": "bloatedBuild",
+                "line": 15
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Keep analytics eager: false (lazy)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
               "checks": []
             }
@@ -552,13 +1259,17 @@
             "caption": "Bundle budgets pass lean builds and flag oversized eager imports.",
             "left": {
               "code": "checkBundleBudget(bloatedBuild, 250)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "checkBundleBudget(leanBuild, 250)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
               "checks": []
             }
@@ -598,9 +1309,11 @@
             },
             "right": {
               "code": "import { Search, Bookmark } from './icons'",
-              "result": "Eager total stays lean at 220 KB",
+              "result": "[3 items]",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Eager total stays lean at 220 KB"
+              ]
             }
           },
           {
@@ -608,9 +1321,11 @@
             "caption": "Avoid wildcard namespace imports that pull unused library code along.",
             "left": {
               "code": "bloatedBuild adds 120 KB eager chart",
-              "result": "Pushes initial load to 340 KB (> 250 KB limit)",
+              "result": "[4 items]",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Pushes initial load to 340 KB (> 250 KB limit)"
+              ]
             },
             "right": {
               "code": "Keep analytics eager: false (lazy)",

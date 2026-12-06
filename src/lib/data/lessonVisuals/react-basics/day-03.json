@@ -10,113 +10,297 @@
       "partTitle": "Functions as Reusable Recipes: Inputs, Return Values, and Local Scope",
       "codeHash": "e52ce97216adeef13ee35b5601b761b108601d4e41587a661902dea86209e89a",
       "spec": {
-        "template": "flow",
+        "template": "architecture-map",
         "title": "Function Inputs, Local Scope & Return",
-        "direction": "horizontal",
-        "nodes": [
-          { "id": "n1", "label": "arguments", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "parameters", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "local scope", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "return", "kind": "sink", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Function Pipeline",
+            "tone": "data"
+          }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "pass into" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "run helper" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "send back" }
+        "nodes": [
+          {
+            "id": "args",
+            "label": "arguments",
+            "groupId": "main",
+            "subtitle": "Input parameters",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "tag",
+            "label": "buildSalaryTag",
+            "groupId": "main",
+            "subtitle": "Format currency",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "summary",
+            "label": "formatJobSummary",
+            "groupId": "main",
+            "subtitle": "Compose card text",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "out",
+            "label": "return",
+            "groupId": "main",
+            "subtitle": "Returned string",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "args",
+            "to": "tag"
+          },
+          {
+            "from": "tag",
+            "to": "summary"
+          },
+          {
+            "from": "summary",
+            "to": "out"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Every recipe accepts inputs in parentheses and returns a clean answer.",
-            "highlights": ["n2"],
+            "caption": "Every recipe wraps parameters in parentheses and returns a clean answer.",
+            "activeNodeId": "args",
+            "activeGroupId": "main",
             "values": {
-              "n2": { "text": "formatJobSummary" }
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Passing fresh arguments fills the recipe blanks for each call cleanly.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
-            "values": {
-              "n1": { "text": "Frontend Developer" },
-              "n2": { "text": "salary" }
+              "args": {
+                "text": "title"
+              },
+              "summary": {
+                "text": "formatJobSummary"
+              }
+            },
+            "tones": {
+              "args": "data",
+              "tag": "idle",
+              "summary": "data",
+              "out": "idle"
             }
           },
           {
             "at": "say6",
-            "caption": "Temporary variables stay private inside their own local scope.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "caption": "Local variables like currency and salaryText stay inside function scope.",
+            "activeNodeId": "args",
+            "activeGroupId": "main",
             "values": {
-              "n3": { "text": "local scope" }
+              "args": {
+                "text": "Frontend Developer"
+              },
+              "tag": {
+                "var": "currency",
+                "line": 3
+              },
+              "summary": {
+                "var": "salaryText",
+                "line": 8,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "args": "ok",
+              "tag": "data",
+              "summary": "data",
+              "out": "idle"
             }
           },
           {
             "at": "say8",
-            "caption": "The return keyword exits cleanly and hands the finished string outward.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "caption": "Each call returns a tidy string back to firstCard and secondCard.",
+            "activeNodeId": "args",
+            "activeGroupId": "main",
             "values": {
-              "n4": { "text": "buildSalaryTag" }
+              "tag": {
+                "var": "salaryText",
+                "line": 8,
+                "hit": 2
+              },
+              "summary": {
+                "var": "firstCard",
+                "line": 12
+              },
+              "out": {
+                "var": "secondCard",
+                "line": 13
+              }
+            },
+            "tones": {
+              "args": "ok",
+              "tag": "ok",
+              "summary": "ok",
+              "out": "data"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Update secondCard salary and add a third call to watch live output.",
+            "activeNodeId": "args",
+            "activeGroupId": "main",
+            "values": {
+              "args": {
+                "var": "currency",
+                "line": 3
+              },
+              "tag": {
+                "var": "salaryText",
+                "line": 8,
+                "hit": 2
+              },
+              "summary": {
+                "out": 1
+              },
+              "out": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "args": "ok",
+              "tag": "ok",
+              "summary": "ok",
+              "out": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "flow",
+        "template": "architecture-map",
         "title": "Function Inputs, Local Scope & Return",
-        "direction": "horizontal",
-        "nodes": [
-          { "id": "n1", "label": "arguments", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "parameters", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "local scope", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "return", "kind": "sink", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Function Pipeline",
+            "tone": "data"
+          }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "pass into" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "run helper" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "send back" }
+        "nodes": [
+          {
+            "id": "args",
+            "label": "arguments",
+            "groupId": "main",
+            "subtitle": "Input parameters",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "tag",
+            "label": "buildSalaryTag",
+            "groupId": "main",
+            "subtitle": "Format currency",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "summary",
+            "label": "formatJobSummary",
+            "groupId": "main",
+            "subtitle": "Compose card text",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "out",
+            "label": "return",
+            "groupId": "main",
+            "subtitle": "Returned string",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "args",
+            "to": "tag"
+          },
+          {
+            "from": "tag",
+            "to": "summary"
+          },
+          {
+            "from": "summary",
+            "to": "out"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Every recipe accepts inputs in parentheses and returns a clean answer.",
-            "highlights": ["n2"],
+            "caption": "Every recipe wraps parameters in parentheses and returns a clean answer.",
+            "activeNodeId": "args",
+            "activeGroupId": "main",
             "values": {
-              "n2": "(title, salary)"
-            }
-          },
-          {
-            "at": "say3",
-            "caption": "Passing fresh arguments fills the recipe blanks for each call cleanly.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
-            "values": {
-              "n1": "'Frontend Developer', 550000",
-              "n2": "title + salary"
+              "args": "title",
+              "summary": "formatJobSummary"
+            },
+            "tones": {
+              "args": "data",
+              "tag": "idle",
+              "summary": "data",
+              "out": "idle"
             }
           },
           {
             "at": "say6",
-            "caption": "Temporary variables stay private inside their own local scope.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "caption": "Local variables like currency and salaryText stay inside function scope.",
+            "activeNodeId": "args",
+            "activeGroupId": "main",
             "values": {
-              "n3": "salaryText = 'Rs 550000'"
+              "args": "Frontend Developer",
+              "tag": "Rs ",
+              "summary": "Rs 550000"
+            },
+            "tones": {
+              "args": "ok",
+              "tag": "data",
+              "summary": "data",
+              "out": "idle"
             }
           },
           {
             "at": "say8",
-            "caption": "The return keyword exits cleanly and hands the finished string outward.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "caption": "Each call returns a tidy string back to firstCard and secondCard.",
+            "activeNodeId": "args",
+            "activeGroupId": "main",
             "values": {
-              "n3": "Helper done",
-              "n4": "'Frontend Developer -> Rs 550000'"
+              "tag": "Rs 420000",
+              "summary": "Frontend Developer -> Rs 550000",
+              "out": "QA Engineer -> Rs 420000"
+            },
+            "tones": {
+              "args": "ok",
+              "tag": "ok",
+              "summary": "ok",
+              "out": "data"
+            }
+          },
+          {
+            "at": "tryIt",
+            "caption": "Update secondCard salary and add a third call to watch live output.",
+            "activeNodeId": "args",
+            "activeGroupId": "main",
+            "values": {
+              "args": "Rs ",
+              "tag": "Rs 420000",
+              "summary": "Card 1: Frontend Developer -> Rs 550000",
+              "out": "Card 2: QA Engineer -> Rs 420000"
+            },
+            "tones": {
+              "args": "ok",
+              "tag": "ok",
+              "summary": "ok",
+              "out": "ok"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -124,115 +308,387 @@
       "partTitle": "Making Decisions with if, else, and else if Boundaries",
       "codeHash": "d99d28715931d1c4aec646102362beff78d4a7d90228b2ab10da224b9fc48dc3",
       "spec": {
-        "template": "boxes",
-        "title": "Decision Branches: if / else if / else",
-        "layout": "row",
-        "boxes": [
-          { "id": "b1", "label": "score", "accent": "sky", "tappable": true },
-          { "id": "b2", "label": "Pass", "accent": "emerald", "tappable": true },
-          { "id": "b3", "label": "Fail", "accent": "amber", "tappable": true },
-          { "id": "b4", "label": "rateOffer", "accent": "violet", "tappable": true }
+        "template": "decision-flow",
+        "title": "Boundary Decisions: if / else if / else",
+        "nodes": [
+          {
+            "id": "d_score",
+            "label": "score",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_pass",
+            "label": "Pass",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_fail",
+            "label": "Fail",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_salary",
+            "label": "salary",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_offer",
+            "label": "rateOffer",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_keep",
+            "label": "Keep Looking",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_score",
+            "to": "n_pass",
+            "label": "Yes >= 40"
+          },
+          {
+            "from": "d_score",
+            "to": "n_fail",
+            "label": "No < 40"
+          },
+          {
+            "from": "d_salary",
+            "to": "n_offer",
+            "label": "Yes >= 500k"
+          },
+          {
+            "from": "d_salary",
+            "to": "n_keep",
+            "label": "No < 500k"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "An if branch runs when the question in parentheses is true.",
-            "highlights": ["b1", "b2"],
-            "activeBox": "b2",
-            "tones": { "b1": "data", "b2": "ok" },
+            "activeNodeId": "n_pass",
+            "activeEdge": [
+              "d_score",
+              "n_pass"
+            ],
+            "visitedNodeIds": [
+              "d_score"
+            ],
+            "branchLabel": {
+              "out": 1
+            },
+            "tone": "ok",
             "values": {
-              "b1": { "text": "score" },
-              "b2": { "text": "Pass" }
+              "d_score": {
+                "text": "score >= 40"
+              },
+              "n_pass": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "d_score": "data",
+              "n_pass": "ok",
+              "n_fail": "idle",
+              "d_salary": "idle",
+              "n_offer": "idle",
+              "n_keep": "idle"
             }
           },
           {
             "at": "say3",
             "caption": "Testing boundary values confirms score below threshold returns fail.",
-            "highlights": ["b1", "b3"],
-            "activeBox": "b3",
-            "tones": { "b1": "data", "b3": "error" },
+            "activeNodeId": "n_fail",
+            "activeEdge": [
+              "d_score",
+              "n_fail"
+            ],
+            "visitedNodeIds": [
+              "d_score"
+            ],
+            "branchLabel": {
+              "out": 2
+            },
+            "tone": "error",
             "values": {
-              "b3": { "text": "Fail" }
+              "d_score": {
+                "text": "score >= 40"
+              },
+              "n_pass": {
+                "out": 1
+              },
+              "n_fail": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "d_score": "data",
+              "n_pass": "ok",
+              "n_fail": "error",
+              "d_salary": "idle",
+              "n_offer": "idle",
+              "n_keep": "idle"
             }
           },
           {
             "at": "say5",
             "caption": "Order chained checks from highest tier downward so top matches win.",
-            "highlights": ["b4"],
-            "activeBox": "b4",
-            "tones": { "b4": "ok" },
+            "activeNodeId": "n_offer",
+            "activeEdge": [
+              "d_salary",
+              "n_offer"
+            ],
+            "visitedNodeIds": [
+              "d_salary"
+            ],
+            "branchLabel": {
+              "out": 3
+            },
+            "tone": "ok",
             "values": {
-              "b4": { "text": "Target Match" }
+              "d_salary": {
+                "text": "salary >= 500000"
+              },
+              "n_offer": {
+                "out": 3
+              },
+              "n_keep": {
+                "text": "Keep Looking"
+              }
+            },
+            "tones": {
+              "d_score": "ok",
+              "n_pass": "ok",
+              "n_fail": "error",
+              "d_salary": "data",
+              "n_offer": "ok",
+              "n_keep": "idle"
             }
           },
           {
             "at": "tryIt",
             "caption": "Test higher values to confirm both functions take their top branch.",
-            "highlights": ["b2", "b4"],
-            "activeBox": "b4",
-            "tones": { "b2": "ok", "b4": "ok" },
+            "activeNodeId": "n_offer",
+            "activeEdge": [
+              "d_salary",
+              "n_offer"
+            ],
+            "visitedNodeIds": [
+              "d_score",
+              "d_salary"
+            ],
+            "branchLabel": {
+              "out": 3
+            },
+            "tone": "ok",
             "values": {
-              "b2": { "text": "Pass" },
-              "b4": { "text": "Great Offer" }
+              "d_score": {
+                "text": "score >= 40"
+              },
+              "n_pass": {
+                "out": 1
+              },
+              "d_salary": {
+                "text": "salary >= 700000"
+              },
+              "n_offer": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "d_score": "ok",
+              "n_pass": "ok",
+              "n_fail": "idle",
+              "d_salary": "data",
+              "n_offer": "ok",
+              "n_keep": "idle"
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Decision Branches: if / else if / else",
-        "layout": "row",
-        "boxes": [
-          { "id": "b1", "label": "score", "accent": "sky", "tappable": true },
-          { "id": "b2", "label": "Pass", "accent": "emerald", "tappable": true },
-          { "id": "b3", "label": "Fail", "accent": "amber", "tappable": true },
-          { "id": "b4", "label": "rateOffer", "accent": "violet", "tappable": true }
+        "template": "decision-flow",
+        "title": "Boundary Decisions: if / else if / else",
+        "nodes": [
+          {
+            "id": "d_score",
+            "label": "score",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_pass",
+            "label": "Pass",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_fail",
+            "label": "Fail",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_salary",
+            "label": "salary",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_offer",
+            "label": "rateOffer",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_keep",
+            "label": "Keep Looking",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_score",
+            "to": "n_pass",
+            "label": "Yes >= 40"
+          },
+          {
+            "from": "d_score",
+            "to": "n_fail",
+            "label": "No < 40"
+          },
+          {
+            "from": "d_salary",
+            "to": "n_offer",
+            "label": "Yes >= 500k"
+          },
+          {
+            "from": "d_salary",
+            "to": "n_keep",
+            "label": "No < 500k"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "An if branch runs when the question in parentheses is true.",
-            "highlights": ["b1", "b2"],
-            "activeBox": "b2",
-            "tones": { "b1": "data", "b2": "ok" },
+            "activeNodeId": "n_pass",
+            "activeEdge": [
+              "d_score",
+              "n_pass"
+            ],
+            "visitedNodeIds": [
+              "d_score"
+            ],
+            "branchLabel": "Score 40: Pass",
+            "tone": "ok",
             "values": {
-              "b1": "score = 40 (>= 40 is true)",
-              "b2": "'Pass'"
+              "d_score": "score >= 40",
+              "n_pass": "Score 40: Pass"
+            },
+            "tones": {
+              "d_score": "data",
+              "n_pass": "ok",
+              "n_fail": "idle",
+              "d_salary": "idle",
+              "n_offer": "idle",
+              "n_keep": "idle"
             }
           },
           {
             "at": "say3",
             "caption": "Testing boundary values confirms score below threshold returns fail.",
-            "highlights": ["b1", "b3"],
-            "activeBox": "b3",
-            "tones": { "b1": "data", "b3": "error" },
+            "activeNodeId": "n_fail",
+            "activeEdge": [
+              "d_score",
+              "n_fail"
+            ],
+            "visitedNodeIds": [
+              "d_score"
+            ],
+            "branchLabel": "Score 39: Fail",
+            "tone": "error",
             "values": {
-              "b1": "score = 39 (>= 40 is false)",
-              "b3": "'Fail'"
+              "d_score": "score >= 40",
+              "n_pass": "Score 40: Pass",
+              "n_fail": "Score 39: Fail"
+            },
+            "tones": {
+              "d_score": "data",
+              "n_pass": "ok",
+              "n_fail": "error",
+              "d_salary": "idle",
+              "n_offer": "idle",
+              "n_keep": "idle"
             }
           },
           {
             "at": "say5",
             "caption": "Order chained checks from highest tier downward so top matches win.",
-            "highlights": ["b4"],
-            "activeBox": "b4",
-            "tones": { "b4": "ok" },
+            "activeNodeId": "n_offer",
+            "activeEdge": [
+              "d_salary",
+              "n_offer"
+            ],
+            "visitedNodeIds": [
+              "d_salary"
+            ],
+            "branchLabel": "Salary 600000: Target Match",
+            "tone": "ok",
             "values": {
-              "b4": "600000 -> 'Target Match'"
+              "d_salary": "salary >= 500000",
+              "n_offer": "Salary 600000: Target Match",
+              "n_keep": "Keep Looking"
+            },
+            "tones": {
+              "d_score": "ok",
+              "n_pass": "ok",
+              "n_fail": "error",
+              "d_salary": "data",
+              "n_offer": "ok",
+              "n_keep": "idle"
             }
           },
           {
             "at": "tryIt",
             "caption": "Test higher values to confirm both functions take their top branch.",
-            "highlights": ["b2", "b4"],
-            "activeBox": "b4",
-            "tones": { "b2": "ok", "b4": "ok" },
+            "activeNodeId": "n_offer",
+            "activeEdge": [
+              "d_salary",
+              "n_offer"
+            ],
+            "visitedNodeIds": [
+              "d_score",
+              "d_salary"
+            ],
+            "branchLabel": "Yes >= 500k",
+            "tone": "ok",
             "values": {
-              "b2": "75 -> 'Pass'",
-              "b4": "750000 -> 'Great Offer'"
+              "d_score": "score >= 40",
+              "n_pass": "Score 40: Pass",
+              "d_salary": "salary >= 700000",
+              "n_offer": "Salary 600000: Target Match"
+            },
+            "tones": {
+              "d_score": "data",
+              "n_pass": "ok",
+              "n_fail": "idle",
+              "d_salary": "data",
+              "n_offer": "ok",
+              "n_keep": "idle"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -240,111 +696,389 @@
       "partTitle": "Combining Conditions (&&, ||, !), Guard Returns, and the Ternary (? :)",
       "codeHash": "8696914d0b17f3d45fb54f6dd269b9a7bec66317397faf8294a854238f84f15d",
       "spec": {
-        "template": "flow",
-        "title": "Guard Checks -> Combined Rule -> Result",
-        "direction": "horizontal",
+        "template": "decision-flow",
+        "title": "Guard Clauses -> && Rule -> Ternary Badge",
         "nodes": [
-          { "id": "n1", "label": "role", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "guard", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "isRemote", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "badge", "kind": "sink", "tappable": true }
+          {
+            "id": "d_role",
+            "label": "role",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_missing",
+            "label": "Missing",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_min",
+            "label": "salary",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_skip",
+            "label": "Skipped",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_pick",
+            "label": "isRemote",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_badge",
+            "label": "badge",
+            "shape": "end",
+            "tappable": true
+          }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "check !" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "check &&" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "ternary ? :" }
+        "edges": [
+          {
+            "from": "d_role",
+            "to": "n_missing",
+            "label": "Yes !role"
+          },
+          {
+            "from": "d_role",
+            "to": "d_min",
+            "label": "No -> salary"
+          },
+          {
+            "from": "d_min",
+            "to": "n_skip",
+            "label": "Yes < 300k"
+          },
+          {
+            "from": "d_min",
+            "to": "d_pick",
+            "label": "No -> &&"
+          },
+          {
+            "from": "d_pick",
+            "to": "n_badge",
+            "label": "ternary ? :"
+          }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Logical AND stays false unless both salary and remote conditions hold.",
-            "highlights": ["n3"],
-            "values": {
-              "n3": { "text": "isRemote" }
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Flip booleans with NOT to check missing or empty text safely.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "caption": "Flip booleans with NOT to guard missing or empty role text safely.",
+            "activeNodeId": "n_missing",
+            "activeEdge": [
+              "d_role",
+              "n_missing"
+            ],
+            "visitedNodeIds": [
+              "d_role"
+            ],
+            "branchLabel": {
+              "out": 1
+            },
+            "tone": "error",
             "values": {
-              "n1": { "text": "role" },
-              "n2": { "text": "Missing job role title" }
+              "d_role": {
+                "text": "!role"
+              },
+              "n_missing": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "d_role": "data",
+              "n_missing": "error",
+              "d_min": "idle",
+              "n_skip": "idle",
+              "d_pick": "idle",
+              "n_badge": "idle"
             }
           },
           {
             "at": "say6",
-            "caption": "Missing roles return early so remaining code stays safe cleanly.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "caption": "Early guard returns stop low salaries before the main path runs.",
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_min",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "d_role",
+              "d_min"
+            ],
+            "branchLabel": {
+              "out": 2
+            },
+            "tone": "error",
             "values": {
-              "n2": { "text": "guard clauses" },
-              "n3": { "text": "isRemote" }
+              "d_min": {
+                "text": "salary < 300000"
+              },
+              "n_skip": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "d_role": "ok",
+              "n_missing": "idle",
+              "d_min": "data",
+              "n_skip": "error",
+              "d_pick": "idle",
+              "n_badge": "idle"
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Flat guard clauses keep combined checks clean without nested braces.",
+            "activeNodeId": "n_badge",
+            "activeEdge": [
+              "d_pick",
+              "n_badge"
+            ],
+            "visitedNodeIds": [
+              "d_role",
+              "d_min",
+              "d_pick"
+            ],
+            "branchLabel": {
+              "out": 3
+            },
+            "tone": "ok",
+            "values": {
+              "d_pick": {
+                "var": "badge",
+                "line": 9,
+                "hit": 1
+              },
+              "n_badge": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "d_role": "ok",
+              "n_missing": "idle",
+              "d_min": "ok",
+              "n_skip": "idle",
+              "d_pick": "ok",
+              "n_badge": "ok"
             }
           },
           {
             "at": "say9",
             "caption": "The ternary picks the matching badge label cleanly inside one line.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "activeNodeId": "n_badge",
+            "activeEdge": [
+              "d_pick",
+              "n_badge"
+            ],
+            "visitedNodeIds": [
+              "d_role",
+              "d_min",
+              "d_pick"
+            ],
+            "branchLabel": {
+              "out": 4
+            },
+            "tone": "data",
             "values": {
-              "n4": { "text": "Top Remote Pick" }
+              "d_pick": {
+                "var": "badge",
+                "line": 9,
+                "hit": 2
+              },
+              "n_badge": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "d_role": "ok",
+              "n_missing": "idle",
+              "d_min": "ok",
+              "n_skip": "idle",
+              "d_pick": "data",
+              "n_badge": "data"
             }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Guard Checks -> Combined Rule -> Result",
-        "direction": "horizontal",
+        "template": "decision-flow",
+        "title": "Guard Clauses -> && Rule -> Ternary Badge",
         "nodes": [
-          { "id": "n1", "label": "role", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "guard", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "isRemote", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "badge", "kind": "sink", "tappable": true }
+          {
+            "id": "d_role",
+            "label": "role",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_missing",
+            "label": "Missing",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_min",
+            "label": "salary",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_skip",
+            "label": "Skipped",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_pick",
+            "label": "isRemote",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_badge",
+            "label": "badge",
+            "shape": "end",
+            "tappable": true
+          }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "check !" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "check &&" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "ternary ? :" }
+        "edges": [
+          {
+            "from": "d_role",
+            "to": "n_missing",
+            "label": "Yes !role"
+          },
+          {
+            "from": "d_role",
+            "to": "d_min",
+            "label": "No -> salary"
+          },
+          {
+            "from": "d_min",
+            "to": "n_skip",
+            "label": "Yes < 300k"
+          },
+          {
+            "from": "d_min",
+            "to": "d_pick",
+            "label": "No -> &&"
+          },
+          {
+            "from": "d_pick",
+            "to": "n_badge",
+            "label": "ternary ? :"
+          }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Logical AND stays false unless both salary and remote conditions hold.",
-            "highlights": ["n3"],
-            "values": {
-              "n3": "true && true"
-            }
-          },
-          {
             "at": "say4",
-            "caption": "Flip booleans with NOT to check missing or empty text safely.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "caption": "Flip booleans with NOT to guard missing or empty role text safely.",
+            "activeNodeId": "n_missing",
+            "activeEdge": [
+              "d_role",
+              "n_missing"
+            ],
+            "visitedNodeIds": [
+              "d_role"
+            ],
+            "branchLabel": "Missing job role title",
+            "tone": "error",
             "values": {
-              "n1": "'' (empty)",
-              "n2": "Missing job role title"
+              "d_role": "'' -> !role is true",
+              "n_missing": "Missing job role title"
+            },
+            "tones": {
+              "d_role": "data",
+              "n_missing": "error",
+              "d_min": "idle",
+              "n_skip": "idle",
+              "d_pick": "idle",
+              "n_badge": "idle"
             }
           },
           {
             "at": "say6",
-            "caption": "Missing roles return early so remaining code stays safe cleanly.",
-            "highlights": ["n2", "n3"],
-            "activeArrow": ["n2", "n3"],
+            "caption": "Early guard returns stop low salaries before the main path runs.",
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_min",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "d_role",
+              "d_min"
+            ],
+            "branchLabel": "Skipped: below minimum range",
+            "tone": "error",
             "values": {
-              "n2": "Valid role & pay >= 300k",
-              "n3": "650000 >= 500000 && true"
+              "d_min": "250000 < 300000 (true)",
+              "n_skip": "Skipped: below minimum range"
+            },
+            "tones": {
+              "d_role": "ok",
+              "n_missing": "idle",
+              "d_min": "data",
+              "n_skip": "error",
+              "d_pick": "idle",
+              "n_badge": "idle"
+            }
+          },
+          {
+            "at": "say8",
+            "caption": "Flat guard clauses keep combined checks clean without nested braces.",
+            "activeNodeId": "n_badge",
+            "activeEdge": [
+              "d_pick",
+              "n_badge"
+            ],
+            "visitedNodeIds": [
+              "d_role",
+              "d_min",
+              "d_pick"
+            ],
+            "branchLabel": "React Dev -> Top Remote Pick",
+            "tone": "ok",
+            "values": {
+              "d_pick": "Top Remote Pick",
+              "n_badge": "React Dev -> Top Remote Pick"
+            },
+            "tones": {
+              "d_role": "ok",
+              "n_missing": "idle",
+              "d_min": "ok",
+              "n_skip": "idle",
+              "d_pick": "ok",
+              "n_badge": "ok"
             }
           },
           {
             "at": "say9",
             "caption": "The ternary picks the matching badge label cleanly inside one line.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "activeNodeId": "n_badge",
+            "activeEdge": [
+              "d_pick",
+              "n_badge"
+            ],
+            "visitedNodeIds": [
+              "d_role",
+              "d_min",
+              "d_pick"
+            ],
+            "branchLabel": "React Dev -> Standard Match",
+            "tone": "data",
             "values": {
-              "n4": "React Dev -> Top Remote Pick"
+              "d_pick": "Standard Match",
+              "n_badge": "React Dev -> Standard Match"
+            },
+            "tones": {
+              "d_role": "ok",
+              "n_missing": "idle",
+              "d_min": "ok",
+              "n_skip": "idle",
+              "d_pick": "data",
+              "n_badge": "data"
             }
           }
         ]
@@ -365,26 +1099,34 @@
             "caption": "Arrow syntax stores your function cleanly inside a const variable.",
             "left": {
               "code": "function fullName(first, last) {\n  return first + ' ' + last;\n}",
-              "result": { "text": "function" },
+              "result": {
+                "out": 1
+              },
               "tone": "idle"
             },
             "right": {
               "code": "const fullName = (first, last) => {\n  return first + ' ' + last;\n};",
-              "result": { "text": "const fullName" },
+              "result": {
+                "out": 1
+              },
               "tone": "ok"
             }
           },
           {
             "at": "say4",
-            "caption": "Single expressions without braces return their finished result cleanly.",
+            "caption": "Dropping curly braces lets single-line arrows return values directly.",
             "left": {
               "code": "(label, prefix) => {\n  return prefix + ': ' + label;\n}",
-              "result": { "text": "return" },
+              "result": {
+                "out": 2
+              },
               "tone": "data"
             },
             "right": {
               "code": "const formatBadge = (label, prefix = 'Role') => prefix + ': ' + label;",
-              "result": { "text": "formatBadge" },
+              "result": {
+                "out": 3
+              },
               "tone": "ok"
             }
           },
@@ -393,12 +1135,16 @@
             "caption": "Forgetting return inside curly braces silently sends undefined back.",
             "left": {
               "code": "const bad = (a, b) => {\n  a + ' ' + b;\n};",
-              "result": { "text": "undefined" },
+              "result": {
+                "text": "undefined"
+              },
               "tone": "error"
             },
             "right": {
-              "code": "const good = (first, last) => {\n  return first + ' ' + last;\n};",
-              "result": { "text": "return first + ' ' + last;" },
+              "code": "const formatBadge = (label, prefix = 'Role') => prefix + ': ' + label;",
+              "result": {
+                "out": 3
+              },
               "tone": "ok"
             }
           },
@@ -407,12 +1153,16 @@
             "caption": "Add another candidate call and pass custom badge prefixes cleanly.",
             "left": {
               "code": "formatBadge('Frontend Dev')",
-              "result": { "text": "Role" },
+              "result": {
+                "out": 3
+              },
               "tone": "data"
             },
             "right": {
-              "code": "fullName('Meera', 'Nair')",
-              "result": { "text": "Meera" },
+              "code": "formatBadge('Applied', 'Status')",
+              "result": {
+                "out": 4
+              },
               "tone": "ok"
             }
           }
@@ -429,26 +1179,26 @@
             "caption": "Arrow syntax stores your function cleanly inside a const variable.",
             "left": {
               "code": "function fullName(first, last) {\n  return first + ' ' + last;\n}",
-              "result": "Can be overwritten if reassigned",
+              "result": "Candidate 1: Asha Rao",
               "tone": "idle"
             },
             "right": {
               "code": "const fullName = (first, last) => {\n  return first + ' ' + last;\n};",
-              "result": "Locked in const -> 'Asha Rao'",
+              "result": "Candidate 1: Asha Rao",
               "tone": "ok"
             }
           },
           {
             "at": "say4",
-            "caption": "Single expressions without braces return their finished result cleanly.",
+            "caption": "Dropping curly braces lets single-line arrows return values directly.",
             "left": {
               "code": "(label, prefix) => {\n  return prefix + ': ' + label;\n}",
-              "result": "Block body requires return",
+              "result": "Candidate 2: Ravi Kumar",
               "tone": "data"
             },
             "right": {
               "code": "const formatBadge = (label, prefix = 'Role') => prefix + ': ' + label;",
-              "result": "'Role: Frontend Dev' (implicit)",
+              "result": "Role: Frontend Dev",
               "tone": "ok"
             }
           },
@@ -457,12 +1207,12 @@
             "caption": "Forgetting return inside curly braces silently sends undefined back.",
             "left": {
               "code": "const bad = (a, b) => {\n  a + ' ' + b;\n};",
-              "result": "undefined (bug!)",
+              "result": "undefined",
               "tone": "error"
             },
             "right": {
-              "code": "const good = (first, last) => {\n  return first + ' ' + last;\n};",
-              "result": "'Ravi Kumar' (explicit return)",
+              "code": "const formatBadge = (label, prefix = 'Role') => prefix + ': ' + label;",
+              "result": "Role: Frontend Dev",
               "tone": "ok"
             }
           },
@@ -471,16 +1221,17 @@
             "caption": "Add another candidate call and pass custom badge prefixes cleanly.",
             "left": {
               "code": "formatBadge('Frontend Dev')",
-              "result": "'Role: Frontend Dev' (default)",
+              "result": "Role: Frontend Dev",
               "tone": "data"
             },
             "right": {
-              "code": "fullName('Meera', 'Nair')",
-              "result": "'Meera Nair'",
+              "code": "formatBadge('Applied', 'Status')",
+              "result": "Status: Applied",
               "tone": "ok"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -491,10 +1242,26 @@
         "template": "states",
         "title": "Safe Helper Check States",
         "states": [
-          { "id": "input", "label": "Type Check", "summary": "Verify numbers cleanly", "tone": "data" },
-          { "id": "invalid", "label": "Type Guard", "summary": "Reject bad text safely", "tone": "error" },
-          { "id": "zero", "label": "Zero Safe", "summary": "Zero bonus valid", "tone": "ok" },
-          { "id": "pure", "label": "Pure Result", "summary": "Same inputs, same answer", "tone": "ok" }
+          {
+            "id": "input",
+            "label": "Type Check",
+            "summary": "Verify numbers cleanly"
+          },
+          {
+            "id": "invalid",
+            "label": "Type Guard",
+            "summary": "Reject bad text safely"
+          },
+          {
+            "id": "zero",
+            "label": "Zero Safe",
+            "summary": "Zero bonus valid"
+          },
+          {
+            "id": "pure",
+            "label": "Pure Result",
+            "summary": "Same inputs, same answer"
+          }
         ],
         "steps": [
           {
@@ -502,28 +1269,85 @@
             "caption": "Same parameter values give identical results without outside surprises.",
             "currentState": "pure",
             "tone": "ok",
-            "transition": { "from": "input", "to": "pure", "label": "calcCompensation" }
+            "transition": {
+              "from": "input",
+              "to": "pure",
+              "label": {
+                "var": "baseBonus",
+                "line": 2
+              }
+            },
+            "summary": "Same inputs, same answer",
+            "summaries": {
+              "input": "Verify numbers cleanly",
+              "invalid": "Reject bad text safely",
+              "zero": "Zero bonus valid",
+              "pure": "Same inputs, same answer"
+            }
           },
           {
             "at": "say4",
             "caption": "Explicit type checks keep valid zero numbers working smoothly.",
             "currentState": "zero",
             "tone": "ok",
-            "transition": { "from": "input", "to": "zero", "label": "typeof bonus === 'number'" }
+            "transition": {
+              "from": "input",
+              "to": "zero",
+              "label": {
+                "var": "total",
+                "line": 8,
+                "hit": 3
+              }
+            },
+            "summary": "Zero bonus valid",
+            "summaries": {
+              "input": "Verify numbers cleanly",
+              "invalid": "Reject bad text safely",
+              "zero": "Zero bonus valid",
+              "pure": "Same inputs, same answer"
+            }
           },
           {
             "at": "say6",
             "caption": "Inspect incoming inputs first when output surprises you unexpectedly.",
             "currentState": "invalid",
             "tone": "error",
-            "transition": { "from": "input", "to": "invalid", "label": "Invalid salary input" }
+            "transition": {
+              "from": "input",
+              "to": "invalid",
+              "label": {
+                "var": "tier",
+                "line": 9,
+                "hit": 1
+              }
+            },
+            "summary": "Reject bad text safely",
+            "summaries": {
+              "input": "Verify numbers cleanly",
+              "invalid": "Reject bad text safely",
+              "zero": "Zero bonus valid",
+              "pure": "Same inputs, same answer"
+            }
           },
           {
             "at": "tryIt",
             "caption": "Verify the typeof guard catches bad text instead of broken totals.",
-            "currentState": "invalid",
-            "tone": "error",
-            "transition": { "from": "zero", "to": "invalid", "label": "bad string caught" }
+            "currentState": "zero",
+            "tone": "ok",
+            "transition": {
+              "from": "pure",
+              "to": "zero",
+              "label": {
+                "out": 3
+              }
+            },
+            "summary": "Zero bonus valid",
+            "summaries": {
+              "input": "Verify numbers cleanly",
+              "invalid": "Reject bad text safely",
+              "zero": "Zero bonus valid",
+              "pure": "Same inputs, same answer"
+            }
           }
         ]
       },
@@ -531,10 +1355,26 @@
         "template": "states",
         "title": "Safe Helper Check States",
         "states": [
-          { "id": "input", "label": "Type Check", "summary": "typeof baseSalary === 'number'", "tone": "data" },
-          { "id": "invalid", "label": "Type Guard", "summary": "Returns 'Invalid salary input'", "tone": "error" },
-          { "id": "zero", "label": "Zero Safe", "summary": "bonus = 0 -> 'Core Band -> 450000'", "tone": "ok" },
-          { "id": "pure", "label": "Pure Result", "summary": "Repeat calls match: 'Senior Band -> 600000'", "tone": "ok" }
+          {
+            "id": "input",
+            "label": "Type Check",
+            "summary": "Verify numbers cleanly"
+          },
+          {
+            "id": "invalid",
+            "label": "Type Guard",
+            "summary": "Reject bad text safely"
+          },
+          {
+            "id": "zero",
+            "label": "Zero Safe",
+            "summary": "Zero bonus valid"
+          },
+          {
+            "id": "pure",
+            "label": "Pure Result",
+            "summary": "Same inputs, same answer"
+          }
         ],
         "steps": [
           {
@@ -542,30 +1382,75 @@
             "caption": "Same parameter values give identical results without outside surprises.",
             "currentState": "pure",
             "tone": "ok",
-            "transition": { "from": "input", "to": "pure", "label": "(550000, 50000) -> Senior Band -> 600000" }
+            "transition": {
+              "from": "input",
+              "to": "pure",
+              "label": "50000"
+            },
+            "summary": "Same inputs, same answer",
+            "summaries": {
+              "input": "Verify numbers cleanly",
+              "invalid": "Reject bad text safely",
+              "zero": "Zero bonus valid",
+              "pure": "Same inputs, same answer"
+            }
           },
           {
             "at": "say4",
             "caption": "Explicit type checks keep valid zero numbers working smoothly.",
             "currentState": "zero",
             "tone": "ok",
-            "transition": { "from": "input", "to": "zero", "label": "(450000, 0) -> Core Band -> 450000" }
+            "transition": {
+              "from": "input",
+              "to": "zero",
+              "label": "450000"
+            },
+            "summary": "Zero bonus valid",
+            "summaries": {
+              "input": "Verify numbers cleanly",
+              "invalid": "Reject bad text safely",
+              "zero": "Zero bonus valid",
+              "pure": "Same inputs, same answer"
+            }
           },
           {
             "at": "say6",
             "caption": "Inspect incoming inputs first when output surprises you unexpectedly.",
             "currentState": "invalid",
             "tone": "error",
-            "transition": { "from": "input", "to": "invalid", "label": "Check typeof + return branches" }
+            "transition": {
+              "from": "input",
+              "to": "invalid",
+              "label": "Senior Band"
+            },
+            "summary": "Reject bad text safely",
+            "summaries": {
+              "input": "Verify numbers cleanly",
+              "invalid": "Reject bad text safely",
+              "zero": "Zero bonus valid",
+              "pure": "Same inputs, same answer"
+            }
           },
           {
             "at": "tryIt",
             "caption": "Verify the typeof guard catches bad text instead of broken totals.",
-            "currentState": "invalid",
-            "tone": "error",
-            "transition": { "from": "zero", "to": "invalid", "label": "calcCompensation(600000, 'bad') -> guarded" }
+            "currentState": "zero",
+            "tone": "ok",
+            "transition": {
+              "from": "pure",
+              "to": "zero",
+              "label": "Zero bonus allowed: Core Band -> 450000"
+            },
+            "summary": "Zero bonus valid",
+            "summaries": {
+              "input": "Verify numbers cleanly",
+              "invalid": "Reject bad text safely",
+              "zero": "Zero bonus valid",
+              "pure": "Same inputs, same answer"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

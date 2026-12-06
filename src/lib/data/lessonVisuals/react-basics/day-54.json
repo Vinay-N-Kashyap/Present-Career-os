@@ -1,131 +1,191 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 54,
+  "generatedAt": "2026-12-06T14:24:38.020Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Declarative JSON Wire Schemas, Safe Registries & Building countSduiNodes()",
       "codeHash": "33e3c465c7da3440192c6d9c3cd48f1dfe69a3742fc965d4a18d93d68980daf1",
       "spec": {
-        "template": "flow",
-        "title": "Safe SDUI Registry & Tree Counter",
+        "template": "component-tree",
+        "title": "Declarative SDUI Wire Tree, Safe Map Registry & Node Counting",
         "nodes": [
-          { "id": "tree", "label": "tree", "tappable": true },
-          { "id": "registry", "label": "REGISTRY", "tappable": true },
-          { "id": "vdom", "label": "vdom", "tappable": true },
-          { "id": "count", "label": "count", "tappable": true }
+          {
+            "id": "page",
+            "label": "Page",
+            "name": "Page",
+            "props": {
+              "tree": "Page"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "hero",
+            "label": "Hero",
+            "name": "Hero",
+            "props": {
+              "escaped": "XSS safe"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "grid",
+            "label": "Grid",
+            "name": "FallbackBoundary",
+            "props": {
+              "depth": "max"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "A declarative wire tree maps trusted component strings to React views.",
-            "values": {
-              "tree": { "text": "Page" },
-              "registry": { "text": "REGISTRY" },
-              "vdom": { "text": "Hero" },
-              "count": { "text": "countSduiNodes" }
+            "activeId": "page",
+            "propsPassed": {
+              "from": "page",
+              "to": "hero",
+              "propName": "safeProps",
+              "value": {
+                "text": "Hiring Week"
+              }
             },
-            "tones": { "tree": "data", "registry": "ok", "vdom": "idle", "count": "idle" },
-            "arrows": [["tree", "registry"]]
+            "tone": "data"
           },
           {
             "at": "say5",
             "caption": "A Map registry blocks prototype keys from resolving as components.",
-            "values": {
-              "tree": { "text": "constructor" },
-              "registry": { "text": "REGISTRY.get(node.type)" },
-              "vdom": { "out": 2 },
-              "count": { "text": "countSduiNodes" }
+            "activeId": "grid",
+            "propsPassed": {
+              "from": "page",
+              "to": "grid",
+              "propName": "REGISTRY",
+              "value": {
+                "text": "constructor"
+              }
             },
-            "tones": { "tree": "error", "registry": "ok", "vdom": "ok", "count": "idle" },
-            "arrows": [["registry", "vdom"]]
+            "tone": "error"
           },
           {
             "at": "say6",
             "caption": "Unknown widget types fall back gracefully without crashing the page.",
-            "values": {
-              "tree": { "text": "FutureWidget" },
-              "registry": { "text": "maxDepth" },
-              "vdom": { "out": 2 },
-              "count": { "text": "countSduiNodes" }
+            "activeId": "grid",
+            "propsPassed": {
+              "from": "page",
+              "to": "grid",
+              "propName": "fallback",
+              "value": {
+                "out": 2
+              }
             },
-            "tones": { "tree": "data", "registry": "ok", "vdom": "ok", "count": "idle" },
-            "arrows": [["registry", "vdom"]]
+            "tone": "ok"
           },
           {
             "at": "say9",
             "caption": "Recursive traversal totals the current node plus every nested child.",
-            "values": {
-              "tree": { "text": "Page" },
-              "registry": { "text": "REGISTRY" },
-              "vdom": { "out": 2 },
-              "count": { "out": 1 }
+            "activeId": "page",
+            "propsPassed": {
+              "from": "page",
+              "to": "grid",
+              "propName": "countSduiNodes",
+              "value": {
+                "var": "count",
+                "line": 3
+              }
             },
-            "tones": { "tree": "ok", "registry": "ok", "vdom": "ok", "count": "ok" },
-            "arrows": [["vdom", "count"]]
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Safe SDUI Registry & Tree Counter",
+        "template": "component-tree",
+        "title": "Declarative SDUI Wire Tree, Safe Map Registry & Node Counting",
         "nodes": [
-          { "id": "tree", "label": "tree", "tappable": true },
-          { "id": "registry", "label": "REGISTRY", "tappable": true },
-          { "id": "vdom", "label": "vdom", "tappable": true },
-          { "id": "count", "label": "count", "tappable": true }
+          {
+            "id": "page",
+            "label": "Page",
+            "name": "Page",
+            "props": {
+              "tree": "Page"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "hero",
+            "label": "Hero",
+            "name": "Hero",
+            "props": {
+              "escaped": "XSS safe"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "grid",
+            "label": "Grid",
+            "name": "FallbackBoundary",
+            "props": {
+              "depth": "max"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "A declarative wire tree maps trusted component strings to React views.",
-            "values": {
-              "tree": "Page",
-              "registry": "REGISTRY",
-              "vdom": "Hero",
-              "count": "countSduiNodes"
+            "activeId": "page",
+            "propsPassed": {
+              "from": "page",
+              "to": "hero",
+              "propName": "safeProps",
+              "value": "Hiring Week"
             },
-            "tones": { "tree": "data", "registry": "ok", "vdom": "idle", "count": "idle" },
-            "arrows": [["tree", "registry"]]
+            "tone": "data"
           },
           {
             "at": "say5",
             "caption": "A Map registry blocks prototype keys from resolving as components.",
-            "values": {
-              "tree": "constructor",
-              "registry": "REGISTRY.get(node.type)",
-              "vdom": "SafeFallback -> fallback:constructor, fallback:FutureWidget",
-              "count": "countSduiNodes"
+            "activeId": "grid",
+            "propsPassed": {
+              "from": "page",
+              "to": "grid",
+              "propName": "REGISTRY",
+              "value": "constructor"
             },
-            "tones": { "tree": "error", "registry": "ok", "vdom": "ok", "count": "idle" },
-            "arrows": [["registry", "vdom"]]
+            "tone": "error"
           },
           {
             "at": "say6",
             "caption": "Unknown widget types fall back gracefully without crashing the page.",
-            "values": {
-              "tree": "FutureWidget",
-              "registry": "maxDepth",
-              "vdom": "SafeFallback -> fallback:constructor, fallback:FutureWidget",
-              "count": "countSduiNodes"
+            "activeId": "grid",
+            "propsPassed": {
+              "from": "page",
+              "to": "grid",
+              "propName": "fallback",
+              "value": "SafeFallback -> fallback:constructor, fallback:FutureWidget"
             },
-            "tones": { "tree": "data", "registry": "ok", "vdom": "ok", "count": "idle" },
-            "arrows": [["registry", "vdom"]]
+            "tone": "ok"
           },
           {
             "at": "say9",
             "caption": "Recursive traversal totals the current node plus every nested child.",
-            "values": {
-              "tree": "Page",
-              "registry": "REGISTRY",
-              "vdom": "SafeFallback -> fallback:constructor, fallback:FutureWidget",
-              "count": "NodeCount -> tree=5 | leaf=1 | null=0"
+            "activeId": "page",
+            "propsPassed": {
+              "from": "page",
+              "to": "grid",
+              "propName": "countSduiNodes",
+              "value": "1"
             },
-            "tones": { "tree": "ok", "registry": "ok", "vdom": "ok", "count": "ok" },
-            "arrows": [["vdom", "count"]]
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -136,38 +196,118 @@
         "template": "states",
         "title": "Action Bus Dispatch Guard",
         "states": [
-          { "id": "intent", "label": "Action Intent" },
-          { "id": "allowed", "label": "Allowed" },
-          { "id": "blocked", "label": "Blocked" }
+          {
+            "id": "intent",
+            "label": "Action Intent",
+            "summary": "User click emits declarative pure-data action payload to the central bus."
+          },
+          {
+            "id": "allowed",
+            "label": "Allowed",
+            "summary": "Allowlisted relative path or trusted origin executes and logs telemetry."
+          },
+          {
+            "id": "blocked",
+            "label": "Blocked",
+            "summary": "Dangerous schemes, double slashes, and unknown actions reject."
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Button clicks dispatch pure data intents to the centralized action bus.",
             "currentState": "intent",
-            "transition": { "from": "intent", "to": "allowed", "label": { "text": "NAVIGATE" } },
-            "tone": "data"
+            "transition": {
+              "from": "intent",
+              "to": "allowed",
+              "label": {
+                "text": "NAVIGATE"
+              }
+            },
+            "tone": "data",
+            "summary": "User click emits declarative pure-data action payload to the central bus.",
+            "summaries": {
+              "intent": "User click emits declarative pure-data action payload to the central bus.",
+              "allowed": "Allowlisted relative path or trusted origin executes and logs telemetry.",
+              "blocked": "Dangerous schemes, double slashes, and unknown actions reject."
+            },
+            "stateValues": {
+              "log": {
+                "text": "NAVIGATE"
+              }
+            }
           },
           {
             "at": "say4",
             "caption": "URL allowlists block dangerous script schemes and open redirects.",
             "currentState": "blocked",
-            "transition": { "from": "intent", "to": "blocked", "label": { "text": "UNSAFE_URL" } },
-            "tone": "error"
+            "transition": {
+              "from": "intent",
+              "to": "blocked",
+              "label": {
+                "text": "UNSAFE_URL"
+              }
+            },
+            "tone": "error",
+            "summary": "Dangerous schemes, double slashes, and unknown actions reject.",
+            "summaries": {
+              "intent": "User click emits declarative pure-data action payload to the central bus.",
+              "allowed": "Allowlisted relative path or trusted origin executes and logs telemetry.",
+              "blocked": "Dangerous schemes, double slashes, and unknown actions reject."
+            },
+            "stateValues": {
+              "log": {
+                "out": 2
+              }
+            }
           },
           {
             "at": "say5",
             "caption": "Backend API routes enforce authorization independently on the server.",
             "currentState": "allowed",
-            "transition": { "from": "intent", "to": "allowed", "label": { "out": 1 } },
-            "tone": "ok"
+            "transition": {
+              "from": "intent",
+              "to": "allowed",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "ok",
+            "summary": "Allowlisted relative path or trusted origin executes and logs telemetry.",
+            "summaries": {
+              "intent": "User click emits declarative pure-data action payload to the central bus.",
+              "allowed": "Allowlisted relative path or trusted origin executes and logs telemetry.",
+              "blocked": "Dangerous schemes, double slashes, and unknown actions reject."
+            },
+            "stateValues": {
+              "log": {
+                "text": "APPLY_JOB"
+              }
+            }
           },
           {
             "at": "say8",
             "caption": "The bus executes safe links while blocking unsafe URLs and unknown actions.",
             "currentState": "blocked",
-            "transition": { "from": "intent", "to": "blocked", "label": { "out": 2 } },
-            "tone": "error"
+            "transition": {
+              "from": "intent",
+              "to": "blocked",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "error",
+            "summary": "Dangerous schemes, double slashes, and unknown actions reject.",
+            "summaries": {
+              "intent": "User click emits declarative pure-data action payload to the central bus.",
+              "allowed": "Allowlisted relative path or trusted origin executes and logs telemetry.",
+              "blocked": "Dangerous schemes, double slashes, and unknown actions reject."
+            },
+            "stateValues": {
+              "log": {
+                "out": 1
+              }
+            }
           }
         ]
       },
@@ -175,40 +315,109 @@
         "template": "states",
         "title": "Action Bus Dispatch Guard",
         "states": [
-          { "id": "intent", "label": "Action Intent" },
-          { "id": "allowed", "label": "Allowed" },
-          { "id": "blocked", "label": "Blocked" }
+          {
+            "id": "intent",
+            "label": "Action Intent",
+            "summary": "User click emits declarative pure-data action payload to the central bus."
+          },
+          {
+            "id": "allowed",
+            "label": "Allowed",
+            "summary": "Allowlisted relative path or trusted origin executes and logs telemetry."
+          },
+          {
+            "id": "blocked",
+            "label": "Blocked",
+            "summary": "Dangerous schemes, double slashes, and unknown actions reject."
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Button clicks dispatch pure data intents to the centralized action bus.",
             "currentState": "intent",
-            "transition": { "from": "intent", "to": "allowed", "label": "NAVIGATE" },
-            "tone": "data"
+            "transition": {
+              "from": "intent",
+              "to": "allowed",
+              "label": "NAVIGATE"
+            },
+            "tone": "data",
+            "summary": "User click emits declarative pure-data action payload to the central bus.",
+            "summaries": {
+              "intent": "User click emits declarative pure-data action payload to the central bus.",
+              "allowed": "Allowlisted relative path or trusted origin executes and logs telemetry.",
+              "blocked": "Dangerous schemes, double slashes, and unknown actions reject."
+            },
+            "stateValues": {
+              "log": "NAVIGATE"
+            }
           },
           {
             "at": "say4",
             "caption": "URL allowlists block dangerous script schemes and open redirects.",
             "currentState": "blocked",
-            "transition": { "from": "intent", "to": "blocked", "label": "UNSAFE_URL" },
-            "tone": "error"
+            "transition": {
+              "from": "intent",
+              "to": "blocked",
+              "label": "UNSAFE_URL"
+            },
+            "tone": "error",
+            "summary": "Dangerous schemes, double slashes, and unknown actions reject.",
+            "summaries": {
+              "intent": "User click emits declarative pure-data action payload to the central bus.",
+              "allowed": "Allowlisted relative path or trusted origin executes and logs telemetry.",
+              "blocked": "Dangerous schemes, double slashes, and unknown actions reject."
+            },
+            "stateValues": {
+              "log": {
+                "out": 2
+              }
+            }
           },
           {
             "at": "say5",
             "caption": "Backend API routes enforce authorization independently on the server.",
             "currentState": "allowed",
-            "transition": { "from": "intent", "to": "allowed", "label": "Allowed -> NAVIGATE:/jobs/staff-react | TRACK_EVENT:salary_cta" },
-            "tone": "ok"
+            "transition": {
+              "from": "intent",
+              "to": "allowed",
+              "label": "Allowed -> NAVIGATE:/jobs/staff-react | TRACK_EVENT:salary_cta"
+            },
+            "tone": "ok",
+            "summary": "Allowlisted relative path or trusted origin executes and logs telemetry.",
+            "summaries": {
+              "intent": "User click emits declarative pure-data action payload to the central bus.",
+              "allowed": "Allowlisted relative path or trusted origin executes and logs telemetry.",
+              "blocked": "Dangerous schemes, double slashes, and unknown actions reject."
+            },
+            "stateValues": {
+              "log": "APPLY_JOB"
+            }
           },
           {
             "at": "say8",
             "caption": "The bus executes safe links while blocking unsafe URLs and unknown actions.",
             "currentState": "blocked",
-            "transition": { "from": "intent", "to": "blocked", "label": "Blocked -> UNSAFE_URL, UNSAFE_URL, UNKNOWN_ACTION" },
-            "tone": "error"
+            "transition": {
+              "from": "intent",
+              "to": "blocked",
+              "label": "Allowed -> NAVIGATE:/jobs/staff-react | TRACK_EVENT:salary_cta"
+            },
+            "tone": "error",
+            "summary": "Dangerous schemes, double slashes, and unknown actions reject.",
+            "summaries": {
+              "intent": "User click emits declarative pure-data action payload to the central bus.",
+              "allowed": "Allowlisted relative path or trusted origin executes and logs telemetry.",
+              "blocked": "Dangerous schemes, double slashes, and unknown actions reject."
+            },
+            "stateValues": {
+              "log": {
+                "out": 1
+              }
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -216,148 +425,162 @@
       "partTitle": "Zero-Eval Expression Sandboxes & Building evaluateSimplePredicate()",
       "codeHash": "48e3e63102f43a2a23840fcf1e4c3fb941f5f74953956771fe270ba4a782f60c",
       "spec": {
-        "template": "compare",
-        "title": "Zero-Eval Sandbox vs Blocked Risks",
-        "leftLabel": "Safe Sandbox",
-        "rightLabel": "Blocked Risks",
+        "template": "workflow",
+        "title": "Zero-Eval Expression Sandbox: Path Guard & Allowlisted Predicate Switch",
+        "stages": [
+          {
+            "id": "path",
+            "name": "resolveSafePath",
+            "subtext": "Object.hasOwn + blocked keys",
+            "tone": "data",
+            "badge": "PATH"
+          },
+          {
+            "id": "strict",
+            "name": "evaluateSimplePredicate",
+            "subtext": "Strict === and !==",
+            "tone": "ok",
+            "badge": "STRICT"
+          },
+          {
+            "id": "num",
+            "name": "Number",
+            "subtext": "Numeric > and <",
+            "tone": "data",
+            "badge": "ORDER"
+          },
+          {
+            "id": "block",
+            "name": "FORBIDDEN_KEYS",
+            "subtext": "Default false rejection",
+            "tone": "error",
+            "badge": "GUARD"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
             "caption": "Allowlisted evaluators avoid browser script execution and server risks.",
-            "left": {
-              "code": "evaluateSimplePredicate(valA, op, valB)",
-              "result": { "text": "===, !==, >, <" },
-              "tone": "ok",
-              "checks": ["Zero eval"]
+            "activeStageId": "strict",
+            "statusBadge": {
+              "text": "Zero-Eval"
             },
-            "right": {
-              "code": "eval(node.visibleIf)",
-              "result": { "text": "unsafe-eval" },
-              "tone": "error",
-              "checks": ["XSS and RCE"]
-            }
+            "throughput": {
+              "var": "isVip",
+              "line": 25
+            },
+            "tone": "ok"
           },
           {
             "at": "say4",
             "caption": "Own-property lookups reject prototype escapes and keep real booleans.",
-            "left": {
-              "code": "Object.hasOwn(curr, key)",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Strict booleans"]
+            "activeStageId": "path",
+            "statusBadge": {
+              "var": "isVerified",
+              "line": 26
             },
-            "right": {
-              "code": "user.__proto__.toString",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["Proto blocked"]
-            }
+            "throughput": {
+              "var": "protoBlocked",
+              "line": 28
+            },
+            "tone": "ok"
           },
           {
             "at": "say9",
             "caption": "Numeric comparison with Number avoids wrong string ordering cleanly.",
-            "left": {
-              "code": "Number(valA) < Number(valB)",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["numericLt=true"]
+            "activeStageId": "num",
+            "statusBadge": {
+              "text": "Number"
             },
-            "right": {
-              "code": "'9' < '10' (raw string)",
-              "result": { "text": "false" },
-              "tone": "error",
-              "checks": ["String trap"]
-            }
+            "throughput": {
+              "var": "numericLt",
+              "line": 27
+            },
+            "tone": "ok"
           },
           {
             "at": "say10",
             "caption": "Unrecognized or injection operators always return false cleanly.",
-            "left": {
-              "code": "switch (op) { default: return false; }",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Allowlist only"]
+            "activeStageId": "block",
+            "statusBadge": {
+              "text": "false"
             },
-            "right": {
-              "code": "evaluateSimplePredicate(1, '&& true', 1)",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["unsafeOp=false"]
-            }
+            "throughput": {
+              "var": "unsafeOp",
+              "line": 29
+            },
+            "tone": "error"
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Zero-Eval Sandbox vs Blocked Risks",
-        "leftLabel": "Safe Sandbox",
-        "rightLabel": "Blocked Risks",
+        "template": "workflow",
+        "title": "Zero-Eval Expression Sandbox: Path Guard & Allowlisted Predicate Switch",
+        "stages": [
+          {
+            "id": "path",
+            "name": "resolveSafePath",
+            "subtext": "Object.hasOwn + blocked keys",
+            "tone": "data",
+            "badge": "PATH"
+          },
+          {
+            "id": "strict",
+            "name": "evaluateSimplePredicate",
+            "subtext": "Strict === and !==",
+            "tone": "ok",
+            "badge": "STRICT"
+          },
+          {
+            "id": "num",
+            "name": "Number",
+            "subtext": "Numeric > and <",
+            "tone": "data",
+            "badge": "ORDER"
+          },
+          {
+            "id": "block",
+            "name": "FORBIDDEN_KEYS",
+            "subtext": "Default false rejection",
+            "tone": "error",
+            "badge": "GUARD"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
             "caption": "Allowlisted evaluators avoid browser script execution and server risks.",
-            "left": {
-              "code": "evaluateSimplePredicate(valA, op, valB)",
-              "result": "===, !==, >, <",
-              "tone": "ok",
-              "checks": ["Zero eval"]
-            },
-            "right": {
-              "code": "eval(node.visibleIf)",
-              "result": "unsafe-eval",
-              "tone": "error",
-              "checks": ["XSS and RCE"]
-            }
+            "activeStageId": "strict",
+            "statusBadge": "Zero-Eval",
+            "throughput": "true",
+            "tone": "ok"
           },
           {
             "at": "say4",
             "caption": "Own-property lookups reject prototype escapes and keep real booleans.",
-            "left": {
-              "code": "Object.hasOwn(curr, key)",
-              "result": "Predicates -> isVip=true | isVerified=true | numericLt=true",
-              "tone": "ok",
-              "checks": ["Strict booleans"]
-            },
-            "right": {
-              "code": "user.__proto__.toString",
-              "result": "Guards -> protoBlocked=true | unsafeOp=false",
-              "tone": "error",
-              "checks": ["Proto blocked"]
-            }
+            "activeStageId": "path",
+            "statusBadge": "true",
+            "throughput": "true",
+            "tone": "ok"
           },
           {
             "at": "say9",
             "caption": "Numeric comparison with Number avoids wrong string ordering cleanly.",
-            "left": {
-              "code": "Number(valA) < Number(valB)",
-              "result": "Predicates -> isVip=true | isVerified=true | numericLt=true",
-              "tone": "ok",
-              "checks": ["numericLt=true"]
-            },
-            "right": {
-              "code": "'9' < '10' (raw string)",
-              "result": "false",
-              "tone": "error",
-              "checks": ["String trap"]
-            }
+            "activeStageId": "num",
+            "statusBadge": "Number",
+            "throughput": "true",
+            "tone": "ok"
           },
           {
             "at": "say10",
             "caption": "Unrecognized or injection operators always return false cleanly.",
-            "left": {
-              "code": "switch (op) { default: return false; }",
-              "result": "Predicates -> isVip=true | isVerified=true | numericLt=true",
-              "tone": "ok",
-              "checks": ["Allowlist only"]
-            },
-            "right": {
-              "code": "evaluateSimplePredicate(1, '&& true', 1)",
-              "result": "Guards -> protoBlocked=true | unsafeOp=false",
-              "tone": "error",
-              "checks": ["unsafeOp=false"]
-            }
+            "activeStageId": "block",
+            "statusBadge": "false",
+            "throughput": "false",
+            "tone": "error"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -365,124 +588,143 @@
       "partTitle": "Bidirectional Recursive Schema Migrations (Forward & Backward Compatibility)",
       "codeHash": "d80b49ffab596974f4baf13a575f8f6276c504917a09e28215ca826b5940b9cd",
       "spec": {
-        "template": "flow",
-        "title": "Bidirectional Recursive Tree Migration",
-        "nodes": [
-          { "id": "v1", "label": "v1Tree", "tappable": true },
-          { "id": "up", "label": "UP_STEPS", "tappable": true },
-          { "id": "v3", "label": "v3Tree", "tappable": true },
-          { "id": "down", "label": "DOWN_STEPS", "tappable": true }
+        "template": "sequence",
+        "title": "Bidirectional Recursive SDUI Schema Migration (Up & Down Adapters)",
+        "actors": [
+          "v1Tree",
+          "UP_STEPS",
+          "DOWN_STEPS"
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Forward upgraders chain clean single steps for cached payloads.",
-            "values": {
-              "v1": { "text": "HeroBanner" },
-              "up": { "text": "UP_STEPS" },
-              "v3": { "text": "Hero" },
-              "down": { "text": "DOWN_STEPS" }
-            },
-            "tones": { "v1": "data", "up": "ok", "v3": "idle", "down": "idle" },
-            "arrows": [["v1", "up"]]
+            "activeActor": "UP_STEPS",
+            "messages": [
+              {
+                "from": "v1Tree",
+                "to": "UP_STEPS",
+                "label": {
+                  "var": "v",
+                  "line": 31,
+                  "hit": 2
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Backward downgraders keep older clients working after backend upgrades.",
-            "values": {
-              "v1": { "text": "HeroBanner" },
-              "up": { "text": "UP_STEPS" },
-              "v3": { "out": 1 },
-              "down": { "out": 2 }
-            },
-            "tones": { "v1": "idle", "up": "idle", "v3": "data", "down": "ok" },
-            "arrows": [["v3", "down"]]
+            "activeActor": "DOWN_STEPS",
+            "messages": [
+              {
+                "from": "UP_STEPS",
+                "to": "DOWN_STEPS",
+                "label": {
+                  "var": "v",
+                  "line": 31,
+                  "hit": 3
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "Recursive mapping transforms nested children without mutating originals.",
-            "values": {
-              "v1": { "text": "HeroBanner" },
-              "up": { "text": "mapNodeRecursive" },
-              "v3": { "out": 1 },
-              "down": { "text": "DOWN_STEPS" }
-            },
-            "tones": { "v1": "data", "up": "ok", "v3": "ok", "down": "idle" },
-            "arrows": [["up", "v3"]]
+            "activeActor": "UP_STEPS",
+            "messages": [
+              {
+                "from": "v1Tree",
+                "to": "UP_STEPS",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
             "caption": "Round-trip migration upgrades and downgrades nested children cleanly.",
-            "values": {
-              "v1": { "text": "HeroBanner" },
-              "up": { "text": "UP_STEPS" },
-              "v3": { "out": 1 },
-              "down": { "out": 2 }
-            },
-            "tones": { "v1": "ok", "up": "ok", "v3": "ok", "down": "ok" },
-            "arrows": [["v3", "down"]]
+            "activeActor": "DOWN_STEPS",
+            "messages": [
+              {
+                "from": "DOWN_STEPS",
+                "to": "v1Tree",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Bidirectional Recursive Tree Migration",
-        "nodes": [
-          { "id": "v1", "label": "v1Tree", "tappable": true },
-          { "id": "up", "label": "UP_STEPS", "tappable": true },
-          { "id": "v3", "label": "v3Tree", "tappable": true },
-          { "id": "down", "label": "DOWN_STEPS", "tappable": true }
+        "template": "sequence",
+        "title": "Bidirectional Recursive SDUI Schema Migration (Up & Down Adapters)",
+        "actors": [
+          "v1Tree",
+          "UP_STEPS",
+          "DOWN_STEPS"
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Forward upgraders chain clean single steps for cached payloads.",
-            "values": {
-              "v1": "HeroBanner",
-              "up": "UP_STEPS",
-              "v3": "Hero",
-              "down": "DOWN_STEPS"
-            },
-            "tones": { "v1": "data", "up": "ok", "v3": "idle", "down": "idle" },
-            "arrows": [["v1", "up"]]
+            "activeActor": "UP_STEPS",
+            "messages": [
+              {
+                "from": "v1Tree",
+                "to": "UP_STEPS",
+                "label": "3",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Backward downgraders keep older clients working after backend upgrades.",
-            "values": {
-              "v1": "HeroBanner",
-              "up": "UP_STEPS",
-              "v3": "Up v1->v3 -> child=Hero | label=Explore | ver=3",
-              "down": "Down v3->v1 -> child=HeroBanner | headline=Hiring Week | origChild=HeroBanner"
-            },
-            "tones": { "v1": "idle", "up": "idle", "v3": "data", "down": "ok" },
-            "arrows": [["v3", "down"]]
+            "activeActor": "DOWN_STEPS",
+            "messages": [
+              {
+                "from": "UP_STEPS",
+                "to": "DOWN_STEPS",
+                "label": "3",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "Recursive mapping transforms nested children without mutating originals.",
-            "values": {
-              "v1": "HeroBanner",
-              "up": "mapNodeRecursive",
-              "v3": "Up v1->v3 -> child=Hero | label=Explore | ver=3",
-              "down": "DOWN_STEPS"
-            },
-            "tones": { "v1": "data", "up": "ok", "v3": "ok", "down": "idle" },
-            "arrows": [["up", "v3"]]
+            "activeActor": "UP_STEPS",
+            "messages": [
+              {
+                "from": "v1Tree",
+                "to": "UP_STEPS",
+                "label": "Up v1->v3 -> child=Hero | label=Explore | ver=3",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
             "caption": "Round-trip migration upgrades and downgrades nested children cleanly.",
-            "values": {
-              "v1": "HeroBanner",
-              "up": "UP_STEPS",
-              "v3": "Up v1->v3 -> child=Hero | label=Explore | ver=3",
-              "down": "Down v3->v1 -> child=HeroBanner | headline=Hiring Week | origChild=HeroBanner"
-            },
-            "tones": { "v1": "ok", "up": "ok", "v3": "ok", "down": "ok" },
-            "arrows": [["v3", "down"]]
+            "activeActor": "DOWN_STEPS",
+            "messages": [
+              {
+                "from": "DOWN_STEPS",
+                "to": "v1Tree",
+                "label": "Down v3->v1 -> child=HeroBanner | headline=Hiring Week | origChild=HeroBanner",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -490,116 +732,223 @@
       "partTitle": "Progressive SDUI Streaming, Frame Protocols & Good CLS (< 0.1) Telemetry",
       "codeHash": "580061241249236a47847e1dbf182c7e8c61ba87a3fca1fb538b2584c8aca00b",
       "spec": {
-        "template": "boxes",
-        "title": "SDUI Streaming & CLS Telemetry",
-        "boxes": [
-          { "id": "nodes", "label": "totalNodes", "tappable": true },
-          { "id": "visible", "label": "visibleNodes", "tappable": true },
-          { "id": "fallbacks", "label": "fallbackCount", "tappable": true },
-          { "id": "cls", "label": "clsGood", "tappable": true }
+        "template": "architecture-map",
+        "title": "End-to-End SDUI Stream Transport, Complexity Count & CLS Gate",
+        "groups": [
+          {
+            "id": "sduiGrp",
+            "label": "auditSduiPayload",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "cnt",
+            "label": "countSduiNodes",
+            "groupId": "sduiGrp",
+            "subtitle": "Total tree size check",
+            "tone": "data"
+          },
+          {
+            "id": "vis",
+            "label": "evaluateSimplePredicate",
+            "groupId": "sduiGrp",
+            "subtitle": "Subtree pruning rule",
+            "tone": "ok"
+          },
+          {
+            "id": "cls",
+            "label": "clsGood",
+            "groupId": "sduiGrp",
+            "subtitle": "Reserved section heights",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "cnt",
+            "to": "vis",
+            "label": "totalNodes"
+          },
+          {
+            "from": "vis",
+            "to": "cls",
+            "label": "visibleNodes"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Modern HTTP streams multiplexed binary frames for fast first paint.",
+            "activeNodeId": "cnt",
             "values": {
-              "nodes": { "text": "countSduiNodes" },
-              "visible": { "text": "evaluateSimplePredicate" },
-              "fallbacks": { "text": "KNOWN_TYPES" },
-              "cls": { "text": "DATA" }
+              "cnt": {
+                "text": "HTTP/2"
+              }
             },
-            "tones": { "nodes": "data", "visible": "idle", "fallbacks": "idle", "cls": "data" }
+            "tones": {
+              "cnt": "data"
+            }
           },
           {
             "at": "say3",
             "caption": "Reserved section heights keep layout shift well inside the good threshold.",
+            "activeNodeId": "cls",
             "values": {
-              "nodes": { "text": "countSduiNodes" },
-              "visible": { "text": "evaluateSimplePredicate" },
-              "fallbacks": { "text": "KNOWN_TYPES" },
-              "cls": { "text": "estimatedCls < 0.1" }
+              "cls": {
+                "text": "minHeightPx"
+              }
             },
-            "tones": { "nodes": "idle", "visible": "idle", "fallbacks": "idle", "cls": "ok" }
+            "tones": {
+              "cls": "ok"
+            }
           },
           {
             "at": "say5",
             "caption": "Counting every node verifies tree complexity before streaming payloads.",
+            "activeNodeId": "cnt",
+            "activeEdge": [
+              "cnt",
+              "vis"
+            ],
             "values": {
-              "nodes": { "out": 1 },
-              "visible": { "text": "visibleNodes" },
-              "fallbacks": { "text": "fallbackCount" },
-              "cls": { "text": "clsGood" }
+              "cnt": {
+                "var": "totalNodes",
+                "line": 23,
+                "hit": 1
+              }
             },
-            "tones": { "nodes": "ok", "visible": "data", "fallbacks": "idle", "cls": "ok" }
+            "tones": {
+              "cnt": "ok"
+            }
           },
           {
             "at": "say6",
             "caption": "Zero-eval predicates prune hidden nodes cleanly for free viewers.",
+            "activeNodeId": "vis",
+            "activeEdge": [
+              "vis",
+              "cls"
+            ],
             "values": {
-              "nodes": { "out": 1 },
-              "visible": { "out": 2 },
-              "fallbacks": { "text": "fallbackCount" },
-              "cls": { "text": "estimatedCls < 0.1" }
+              "vis": {
+                "var": "visibleNodes",
+                "line": 33,
+                "hit": 3
+              },
+              "cls": {
+                "out": 1
+              }
             },
-            "tones": { "nodes": "ok", "visible": "ok", "fallbacks": "ok", "cls": "ok" }
+            "tones": {
+              "vis": "ok",
+              "cls": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "SDUI Streaming & CLS Telemetry",
-        "boxes": [
-          { "id": "nodes", "label": "totalNodes", "tappable": true },
-          { "id": "visible", "label": "visibleNodes", "tappable": true },
-          { "id": "fallbacks", "label": "fallbackCount", "tappable": true },
-          { "id": "cls", "label": "clsGood", "tappable": true }
+        "template": "architecture-map",
+        "title": "End-to-End SDUI Stream Transport, Complexity Count & CLS Gate",
+        "groups": [
+          {
+            "id": "sduiGrp",
+            "label": "auditSduiPayload",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "cnt",
+            "label": "countSduiNodes",
+            "groupId": "sduiGrp",
+            "subtitle": "Total tree size check",
+            "tone": "data"
+          },
+          {
+            "id": "vis",
+            "label": "evaluateSimplePredicate",
+            "groupId": "sduiGrp",
+            "subtitle": "Subtree pruning rule",
+            "tone": "ok"
+          },
+          {
+            "id": "cls",
+            "label": "clsGood",
+            "groupId": "sduiGrp",
+            "subtitle": "Reserved section heights",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "cnt",
+            "to": "vis",
+            "label": "totalNodes"
+          },
+          {
+            "from": "vis",
+            "to": "cls",
+            "label": "visibleNodes"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Modern HTTP streams multiplexed binary frames for fast first paint.",
+            "activeNodeId": "cnt",
             "values": {
-              "nodes": "countSduiNodes",
-              "visible": "evaluateSimplePredicate",
-              "fallbacks": "KNOWN_TYPES",
-              "cls": "DATA"
+              "cnt": "HTTP/2"
             },
-            "tones": { "nodes": "data", "visible": "idle", "fallbacks": "idle", "cls": "data" }
+            "tones": {
+              "cnt": "data"
+            }
           },
           {
             "at": "say3",
             "caption": "Reserved section heights keep layout shift well inside the good threshold.",
+            "activeNodeId": "cls",
             "values": {
-              "nodes": "countSduiNodes",
-              "visible": "evaluateSimplePredicate",
-              "fallbacks": "KNOWN_TYPES",
-              "cls": "estimatedCls < 0.1"
+              "cls": "minHeightPx"
             },
-            "tones": { "nodes": "idle", "visible": "idle", "fallbacks": "idle", "cls": "ok" }
+            "tones": {
+              "cls": "ok"
+            }
           },
           {
             "at": "say5",
             "caption": "Counting every node verifies tree complexity before streaming payloads.",
+            "activeNodeId": "cnt",
+            "activeEdge": [
+              "cnt",
+              "vis"
+            ],
             "values": {
-              "nodes": "FREE -> total=6 | visible=5 | fallbacks=0 | clsGood=true",
-              "visible": "visibleNodes",
-              "fallbacks": "fallbackCount",
-              "cls": "clsGood"
+              "cnt": "6"
             },
-            "tones": { "nodes": "ok", "visible": "data", "fallbacks": "idle", "cls": "ok" }
+            "tones": {
+              "cnt": "ok"
+            }
           },
           {
             "at": "say6",
             "caption": "Zero-eval predicates prune hidden nodes cleanly for free viewers.",
+            "activeNodeId": "vis",
+            "activeEdge": [
+              "vis",
+              "cls"
+            ],
             "values": {
-              "nodes": "FREE -> total=6 | visible=5 | fallbacks=0 | clsGood=true",
-              "visible": "VIP  -> total=6 | visible=6 | fallbacks=0 | clsGood=true",
-              "fallbacks": "fallbackCount",
-              "cls": "estimatedCls < 0.1"
+              "vis": "2",
+              "cls": "FREE -> total=6 | visible=5 | fallbacks=0 | clsGood=true"
             },
-            "tones": { "nodes": "ok", "visible": "ok", "fallbacks": "ok", "cls": "ok" }
+            "tones": {
+              "vis": "ok",
+              "cls": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

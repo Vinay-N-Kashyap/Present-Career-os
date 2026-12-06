@@ -6,7 +6,8 @@ import crypto from 'node:crypto';
 import vm from 'node:vm';
 
 import { REACT_LONG_LESSONS } from '../src/lib/data/reactLongLessons';
-import { REACT_30_DAYS_CONFIGS } from '../src/lib/data/react30DayData';
+import { REACT_30_DAYS_CONFIGS, REACT_30_DAYS_QUESTS } from '../src/lib/data/react30DayData';
+import { gradeNonCodingExam } from '../src/lib/courses/gradeTest';
 import { getLongLesson } from '../src/lib/data/longLessons';
 import { loadDayFile, getVisual, clearDayFileCache } from '../src/lib/visuals/loadVisuals';
 import { isCourseVisualsEnabled } from '../src/lib/visuals/enabledCourses';
@@ -48,17 +49,22 @@ test('Block 1 (Days 1–5) React Modernization: Invariants, Word Counts & Pedago
         partWords >= 580,
         `Day ${day} Part ${partIdx + 1} (${part.title}) has ${partWords} words; expected >= 580`
       );
-      assert.ok(part.code, `Day ${day} Part ${partIdx + 1} must have code snippet`);
-      assert.ok(part.output !== undefined, `Day ${day} Part ${partIdx + 1} must have expected output`);
-      assert.equal(
-        runLikeSandbox(part.code),
-        part.output,
-        `Day ${day} Part ${partIdx + 1} code output mismatch`
-      );
-      assert.ok(
-        part.codeNotes && part.codeNotes.length >= 1,
-        `Day ${day} Part ${partIdx + 1} must have codeNotes`
-      );
+      if (REACT_30_DAYS_CONFIGS[day - 1]?.hasCodingLesson === false) {
+        assert.ok(!part.code && !part.output, `Day ${day} Part ${partIdx + 1} must not have code/output when hasCodingLesson is false`);
+        assert.ok(!part.codeNotes || part.codeNotes.length === 0, `Day ${day} Part ${partIdx + 1} must not have codeNotes when hasCodingLesson is false`);
+      } else {
+        assert.ok(part.code, `Day ${day} Part ${partIdx + 1} must have code snippet`);
+        assert.ok(part.output !== undefined, `Day ${day} Part ${partIdx + 1} must have expected output`);
+        assert.equal(
+          runLikeSandbox(part.code),
+          part.output,
+          `Day ${day} Part ${partIdx + 1} code output mismatch`
+        );
+        assert.ok(
+          part.codeNotes && part.codeNotes.length >= 1,
+          `Day ${day} Part ${partIdx + 1} must have codeNotes`
+        );
+      }
       assert.ok(part.tryIt, `Day ${day} Part ${partIdx + 1} must have tryIt`);
 
       // Socratic 4-option check assertions
@@ -135,9 +141,20 @@ test('Block 1 (Days 1–5) React Modernization: On-Disk Visuals and Gate Contrac
       const visual = getVisual('react-basics', day, i);
       assert.ok(visual, `getVisual must resolve for Day ${day} Part ${i + 1}`);
       assert.ok(
-        ['component-tree', 'wireframe', 'flow', 'boxes', 'compare', 'states'].includes(
-          visual.template
-        ),
+        [
+          'component-tree',
+          'wireframe',
+          'flow',
+          'boxes',
+          'compare',
+          'states',
+          'decision-flow',
+          'architecture-map',
+          'analogy-scene',
+          'sequence',
+          'workflow',
+          'tree-graph',
+        ].includes(visual.template),
         `Template "${visual.template}" must be allowed`
       );
       assert.equal(
@@ -166,7 +183,7 @@ test('Block 1 (Days 1–5) React Modernization: On-Disk Visuals and Gate Contrac
   }
 });
 
-test('Block 1 (Days 1–5) React Modernization: Course Configs, Titles & Exam/Assignment Sandbox Tests', () => {
+test('Block 1 (Days 1–5) React Modernization: Course Configs, Titles & Exam Sandbox/Three-Page Tests', () => {
   for (let day = 1; day <= 5; day++) {
     const lesson = REACT_LONG_LESSONS.find((l) => l.day === day)!;
     const config = REACT_30_DAYS_CONFIGS[day - 1];
@@ -176,7 +193,33 @@ test('Block 1 (Days 1–5) React Modernization: Course Configs, Titles & Exam/As
       lesson.title,
       `Day ${day} title mismatch between config ("${config.title}") and lesson ("${lesson.title}")`
     );
-    assert.ok(config.syllabus.length >= 3, `Day ${day} syllabus must have >= 3 points`);
+    assert.ok((config.syllabus || []).length >= 3, `Day ${day} syllabus must have >= 3 points`);
+
+    assert.equal(
+      REACT_30_DAYS_QUESTS.some((q) => q.id === `react-basics-assign-day-${day}`),
+      false,
+      `Day ${day} assignment quest must be omitted`
+    );
+    const examQuest = REACT_30_DAYS_QUESTS.find((q) => q.id === `react-basics-exam-day-${day}`);
+    assert.ok(examQuest, `Day ${day} exam quest must exist`);
+    assert.equal(examQuest.category, 'exam', `Day ${day} exam quest must have category 'exam'`);
+    assert.match(examQuest.title, new RegExp(`^Day ${day} Exam:`), `Day ${day} exam quest title must begin with Day ${day} Exam:`);
+
+    if (config.examFormat === 'three-page') {
+      assert.ok(config.nonCodingExam, `Day ${day} three-page exam missing nonCodingExam spec`);
+      assert.equal(config.nonCodingExam.page1Mcqs.length, 3, `Day ${day} must have 3 MCQs on Page 1`);
+      assert.ok(config.nonCodingExam.page2Match.pairs.length >= 4, `Day ${day} must have >= 4 match pairs on Page 2`);
+      assert.ok(config.nonCodingExam.page3Blanks.blanks.length >= 3, `Day ${day} must have >= 3 blanks on Page 3`);
+
+      const rightSubmission = {
+        page1Answers: config.nonCodingExam.page1Mcqs.map((q) => q.answerIndex),
+        page2Matches: Object.fromEntries(config.nonCodingExam.page2Match.pairs.map((p) => [p.id, p.right])),
+        page3Blanks: config.nonCodingExam.page3Blanks.blanks.map((b) => b.answer),
+      };
+      const passGrade = gradeNonCodingExam(`react-basics-exam-day-${day}`, rightSubmission);
+      assert.ok(passGrade.ok && passGrade.passed, `Day ${day} three-page reference submission must pass`);
+      continue;
+    }
 
     function buildRunnable(starter: string, hint: string): string {
       const lastBrace = starter.lastIndexOf('}');
@@ -185,11 +228,7 @@ test('Block 1 (Days 1–5) React Modernization: Course Configs, Titles & Exam/As
       return `${cleaned}\n  ${hint}\n}\n`;
     }
 
-    // Verify exam and assignment tests execute cleanly against hints
-    const runExam = `${buildRunnable(config.eStarter, config.eHint)}\n${config.eTest}`;
+    const runExam = `${buildRunnable(config.eStarter!, config.eHint!)}\n${config.eTest!}`;
     vm.runInNewContext(runExam, { console });
-
-    const runAssign = `${buildRunnable(config.aStarter, config.aHint)}\n${config.aTest}`;
-    vm.runInNewContext(runAssign, { console });
   }
 });

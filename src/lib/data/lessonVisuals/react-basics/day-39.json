@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T13:35:00.000Z",
   "day": 39,
   "entries": [
     {
@@ -8,114 +12,198 @@
       "partTitle": "How useDeferredValue Works: Dual-Render Lifecycle When You Do Not Own setState",
       "codeHash": "eb4a5dbc6974ac6c33f3ba532add1a04e3390578f643b5a4024654c4b921960f",
       "spec": {
-        "template": "flow",
-        "title": "Dual-Render Lifecycle: rawQuery -> useDeferredValue -> deferredQuery",
-        "nodes": [
-          { "id": "raw", "label": "latestRaw", "tappable": true },
-          { "id": "defer", "label": "useDeferredValue", "tappable": true },
-          { "id": "committed", "label": "committedValue", "tappable": true }
+        "template": "sequence",
+        "title": "Dual-Render Lifecycle: Pass 1 Urgent vs Pass 2 Background",
+        "actors": [
+          "Parent",
+          "Pass 1",
+          "Hook",
+          "Pass 2"
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Return the previous committed value during urgent synchronous Pass One.",
-            "values": {
-              "raw": { "out": 1 },
-              "defer": { "text": "useDeferredValue" },
-              "committed": { "text": "committedValue" }
-            },
-            "tones": { "raw": "ok", "defer": "data", "committed": "idle" },
-            "arrows": [["raw", "defer"]]
+            "activeActor": "Pass 1",
+            "messages": [
+              {
+                "from": "Parent",
+                "to": "Pass 1",
+                "label": {
+                  "text": "R"
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "Hook",
+                "to": "Pass 1",
+                "label": {
+                  "out": 1
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Abort superseded background passes automatically whenever rapid typing arrives.",
-            "values": {
-              "raw": { "out": 2 },
-              "defer": { "out": 3 },
-              "committed": { "text": "committedValue" }
-            },
-            "tones": { "raw": "ok", "defer": "error", "committed": "idle" },
-            "arrows": [["raw", "defer"]]
+            "caption": "Abort superseded background passes automatically during rapid typing.",
+            "activeActor": "Pass 2",
+            "messages": [
+              {
+                "from": "Parent",
+                "to": "Pass 1",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "Hook",
+                "to": "Pass 2",
+                "label": {
+                  "out": 3
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "Commit the latest deferred value cleanly once background rendering finishes.",
-            "values": {
-              "raw": { "out": 4 },
-              "defer": { "text": "flushDeferredPass" },
-              "committed": { "out": 4 }
-            },
-            "tones": { "raw": "ok", "defer": "ok", "committed": "ok" },
-            "arrows": [["defer", "committed"]]
+            "caption": "Commit the latest deferred value cleanly once background pass finishes.",
+            "activeActor": "Pass 2",
+            "messages": [
+              {
+                "from": "Hook",
+                "to": "Pass 2",
+                "label": {
+                  "text": "flushDeferredPass"
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "Pass 2",
+                "to": "Parent",
+                "label": {
+                  "out": 4
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say12",
-            "caption": "Keep Pass One snappy while Pass Two catches up cleanly in the background.",
-            "values": {
-              "raw": { "out": 5 },
-              "defer": { "text": "useDeferredValue" },
-              "committed": { "out": 6 }
-            },
-            "tones": { "raw": "ok", "defer": "ok", "committed": "ok" },
-            "arrows": [["raw", "defer"], ["defer", "committed"]]
+            "caption": "Keep Pass One snappy while Pass Two catches up cleanly in background.",
+            "activeActor": "Hook",
+            "messages": [
+              {
+                "from": "Parent",
+                "to": "Pass 1",
+                "label": {
+                  "out": 5
+                },
+                "tone": "data"
+              },
+              {
+                "from": "Pass 2",
+                "to": "Parent",
+                "label": {
+                  "var": "committedValue",
+                  "line": 2
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Dual-Render Lifecycle: rawQuery -> useDeferredValue -> deferredQuery",
-        "nodes": [
-          { "id": "raw", "label": "latestRaw", "tappable": true },
-          { "id": "defer", "label": "useDeferredValue", "tappable": true },
-          { "id": "committed", "label": "committedValue", "tappable": true }
+        "template": "sequence",
+        "title": "Dual-Render Lifecycle: Pass 1 Urgent vs Pass 2 Background",
+        "actors": [
+          "Parent",
+          "Pass 1",
+          "Hook",
+          "Pass 2"
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Return the previous committed value during urgent synchronous Pass One.",
-            "values": {
-              "raw": "Pass 1 (Urgent): raw=\"R\", deferred=\"\" (stale=true)",
-              "defer": "holds previous '' during Pass 1",
-              "committed": "'' (unchanged, non-blocking)"
-            },
-            "tones": { "raw": "ok", "defer": "data", "committed": "idle" },
-            "arrows": [["raw", "defer"]]
+            "activeActor": "Pass 1",
+            "messages": [
+              {
+                "from": "Parent",
+                "to": "Pass 1",
+                "label": "R",
+                "tone": "ok"
+              },
+              {
+                "from": "Hook",
+                "to": "Pass 1",
+                "label": "Pass 1 (Urgent): raw=\"R\", deferred=\"\" (stale=true)",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Abort superseded background passes automatically whenever rapid typing arrives.",
-            "values": {
-              "raw": "Pass 1 (Urgent): raw=\"Re\", deferred=\"\" (stale=true)",
-              "defer": "-> aborted stale Pass 2 for \"R\"",
-              "committed": "'' (skips obsolete 'R' render)"
-            },
-            "tones": { "raw": "ok", "defer": "error", "committed": "idle" },
-            "arrows": [["raw", "defer"]]
+            "caption": "Abort superseded background passes automatically during rapid typing.",
+            "activeActor": "Pass 2",
+            "messages": [
+              {
+                "from": "Parent",
+                "to": "Pass 1",
+                "label": "Pass 1 (Urgent): raw=\"Re\", deferred=\"\" (stale=true)",
+                "tone": "ok"
+              },
+              {
+                "from": "Hook",
+                "to": "Pass 2",
+                "label": "  -> aborted stale Pass 2 for \"R\"",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "Commit the latest deferred value cleanly once background rendering finishes.",
-            "values": {
-              "raw": "Pass 2 (Deferred Commit): raw=\"Re\", deferred=\"Re\" (stale=false)",
-              "defer": "flushDeferredPass()",
-              "committed": "committedValue=\"Re\" (stale=false)"
-            },
-            "tones": { "raw": "ok", "defer": "ok", "committed": "ok" },
-            "arrows": [["defer", "committed"]]
+            "caption": "Commit the latest deferred value cleanly once background pass finishes.",
+            "activeActor": "Pass 2",
+            "messages": [
+              {
+                "from": "Hook",
+                "to": "Pass 2",
+                "label": "flushDeferredPass",
+                "tone": "ok"
+              },
+              {
+                "from": "Pass 2",
+                "to": "Parent",
+                "label": "Pass 2 (Deferred Commit): raw=\"Re\", deferred=\"Re\" (stale=false)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say12",
-            "caption": "Keep Pass One snappy while Pass Two catches up cleanly in the background.",
-            "values": {
-              "raw": "Pass 1 (Urgent): raw=\"React\", deferred=\"Re\" (stale=true)",
-              "defer": "interruptible Pass 2 scheduled",
-              "committed": "Pass 2 (Deferred Commit): raw=\"React\", deferred=\"React\" (stale=false)"
-            },
-            "tones": { "raw": "ok", "defer": "ok", "committed": "ok" },
-            "arrows": [["raw", "defer"], ["defer", "committed"]]
+            "caption": "Keep Pass One snappy while Pass Two catches up cleanly in background.",
+            "activeActor": "Hook",
+            "messages": [
+              {
+                "from": "Parent",
+                "to": "Pass 1",
+                "label": "Pass 1 (Urgent): raw=\"React\", deferred=\"Re\" (stale=true)",
+                "tone": "data"
+              },
+              {
+                "from": "Pass 2",
+                "to": "Parent",
+                "label": "",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -131,26 +219,99 @@
           {
             "at": "say3",
             "caption": "Use debouncing when throttling remote network requests over the wire.",
-            "left": { "code": "debounce(fetchJobs, 300)", "result": { "text": "debounceWaitMs" }, "tone": "ok", "checks": ["Limits API calls"] },
-            "right": { "code": "useDeferredValue(query)", "result": { "text": "deferredTotalMs" }, "tone": "data", "checks": ["For CPU rendering"] }
+            "left": {
+              "code": "debounce(fetchJobs, 300)",
+              "result": {
+                "text": "debounceWaitMs"
+              },
+              "tone": "ok",
+              "checks": [
+                "Limits API calls"
+              ]
+            },
+            "right": {
+              "code": "useDeferredValue(query)",
+              "result": {
+                "var": "debounceTotalMs",
+                "line": 2
+              },
+              "tone": "data",
+              "checks": [
+                "For CPU rendering"
+              ]
+            }
           },
           {
             "at": "say5",
             "caption": "Avoid arbitrary idle waits on fast laptops during local list filtering.",
-            "left": { "code": "300ms wait + 15ms render", "result": { "out": 1 }, "tone": "error", "checks": ["Wasted idle delay"] },
-            "right": { "code": "0ms wait + 15ms render", "result": { "out": 1 }, "tone": "ok", "checks": ["Starts immediately"] }
+            "left": {
+              "code": "300ms wait + 15ms render",
+              "result": {
+                "out": 1
+              },
+              "tone": "error",
+              "checks": [
+                "Wasted idle delay"
+              ]
+            },
+            "right": {
+              "code": "0ms wait + 15ms render",
+              "result": {
+                "out": 1
+              },
+              "tone": "ok",
+              "checks": [
+                "Starts immediately"
+              ]
+            }
           },
           {
             "at": "say6",
             "caption": "Prevent dropped frames on slower budget phones via interruptible slicing.",
-            "left": { "code": "300ms wait + 140ms sync", "result": { "out": 2 }, "tone": "error", "checks": ["Eight dropped frames"] },
-            "right": { "code": "0ms wait + 5ms slices", "result": { "out": 2 }, "tone": "ok", "checks": ["Zero dropped frames"] }
+            "left": {
+              "code": "300ms wait + 140ms sync",
+              "result": {
+                "out": 2
+              },
+              "tone": "error",
+              "checks": [
+                "Eight dropped frames"
+              ]
+            },
+            "right": {
+              "code": "0ms wait + 5ms slices",
+              "result": {
+                "out": 2
+              },
+              "tone": "ok",
+              "checks": [
+                "Zero dropped frames"
+              ]
+            }
           },
           {
             "at": "say13",
             "caption": "Combine network debouncing with deferred local UI rendering cleanly.",
-            "left": { "code": "debounceTotalMs = 440ms", "result": { "out": 2 }, "tone": "error", "checks": ["Fixed delay constant"] },
-            "right": { "code": "deferredTotalMs = 140ms", "result": { "out": 1 }, "tone": "ok", "checks": ["Adapts to CPU speed"] }
+            "left": {
+              "code": "debounceTotalMs = 440ms",
+              "result": {
+                "text": "debounceTotalMs"
+              },
+              "tone": "error",
+              "checks": [
+                "Fixed delay constant"
+              ]
+            },
+            "right": {
+              "code": "deferredTotalMs = 140ms",
+              "result": {
+                "text": "deferredTotalMs"
+              },
+              "tone": "ok",
+              "checks": [
+                "Adapts to CPU speed"
+              ]
+            }
           }
         ]
       },
@@ -163,28 +324,85 @@
           {
             "at": "say3",
             "caption": "Use debouncing when throttling remote network requests over the wire.",
-            "left": { "code": "debounce(fetchJobs, 300)", "result": "Saves backend HTTP calls", "tone": "ok", "checks": ["Limits API calls"] },
-            "right": { "code": "useDeferredValue(query)", "result": "Optimizes local CPU rendering", "tone": "data", "checks": ["For CPU rendering"] }
+            "left": {
+              "code": "debounce(fetchJobs, 300)",
+              "result": "debounceWaitMs",
+              "tone": "ok",
+              "checks": [
+                "Limits API calls"
+              ]
+            },
+            "right": {
+              "code": "useDeferredValue(query)",
+              "result": "315",
+              "tone": "data",
+              "checks": [
+                "For CPU rendering"
+              ]
+            }
           },
           {
             "at": "say5",
             "caption": "Avoid arbitrary idle waits on fast laptops during local list filtering.",
-            "left": { "code": "300ms wait + 15ms render", "result": "Fast Laptop: Debounce=315ms", "tone": "error", "checks": ["Wasted idle delay"] },
-            "right": { "code": "0ms wait + 15ms render", "result": "Fast Laptop -> Deferred=15ms (saved 300ms)", "tone": "ok", "checks": ["Starts immediately"] }
+            "left": {
+              "code": "300ms wait + 15ms render",
+              "result": "Fast Laptop -> Debounce=315ms (drops=0) vs Deferred=15ms (saved 300ms)",
+              "tone": "error",
+              "checks": [
+                "Wasted idle delay"
+              ]
+            },
+            "right": {
+              "code": "0ms wait + 15ms render",
+              "result": "Fast Laptop -> Debounce=315ms (drops=0) vs Deferred=15ms (saved 300ms)",
+              "tone": "ok",
+              "checks": [
+                "Starts immediately"
+              ]
+            }
           },
           {
             "at": "say6",
             "caption": "Prevent dropped frames on slower budget phones via interruptible slicing.",
-            "left": { "code": "300ms wait + 140ms sync", "result": "Budget Phone: Debounce=440ms (drops=8)", "tone": "error", "checks": ["Eight dropped frames"] },
-            "right": { "code": "0ms wait + 5ms slices", "result": "Budget Phone -> Deferred=140ms (drops=0, saved 300ms)", "tone": "ok", "checks": ["Zero dropped frames"] }
+            "left": {
+              "code": "300ms wait + 140ms sync",
+              "result": "Budget Phone -> Debounce=440ms (drops=8) vs Deferred=140ms (drops=0, saved 300ms)",
+              "tone": "error",
+              "checks": [
+                "Eight dropped frames"
+              ]
+            },
+            "right": {
+              "code": "0ms wait + 5ms slices",
+              "result": "Budget Phone -> Debounce=440ms (drops=8) vs Deferred=140ms (drops=0, saved 300ms)",
+              "tone": "ok",
+              "checks": [
+                "Zero dropped frames"
+              ]
+            }
           },
           {
             "at": "say13",
             "caption": "Combine network debouncing with deferred local UI rendering cleanly.",
-            "left": { "code": "debounceTotalMs = 440ms", "result": "Fixed timer lags laptops & drops phone frames", "tone": "error", "checks": ["Fixed delay constant"] },
-            "right": { "code": "deferredTotalMs = 140ms", "result": "Hardware-adaptive: 15ms laptop, 0 drops phone", "tone": "ok", "checks": ["Adapts to CPU speed"] }
+            "left": {
+              "code": "debounceTotalMs = 440ms",
+              "result": "debounceTotalMs",
+              "tone": "error",
+              "checks": [
+                "Fixed delay constant"
+              ]
+            },
+            "right": {
+              "code": "deferredTotalMs = 140ms",
+              "result": "deferredTotalMs",
+              "tone": "ok",
+              "checks": [
+                "Adapts to CPU speed"
+              ]
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -195,37 +413,90 @@
         "template": "states",
         "title": "Visual Staleness Lifecycle: Synced <-> Updating",
         "states": [
-          { "id": "synced", "label": "Synced" },
-          { "id": "updating", "label": "Updating..." }
+          {
+            "id": "synced",
+            "label": "Synced",
+            "summary": "rawQuery === deferredQuery (opacity 1.0)"
+          },
+          {
+            "id": "updating",
+            "label": "Updating...",
+            "summary": "rawQuery !== deferredQuery (opacity 0.6)"
+          }
         ],
         "steps": [
           {
             "at": "say10",
             "caption": "Flag typing ahead as stale with Updating badge and gentle dimming.",
             "currentState": "updating",
-            "transition": { "from": "synced", "to": "updating", "label": { "out": 1 } },
-            "tone": "data"
+            "transition": {
+              "from": "synced",
+              "to": "updating",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "data",
+            "summary": "\"React\" vs \"Rea\" flags stale UI with calm opacity 0.6.",
+            "summaries": {
+              "synced": "Wait until background Pass 2 commits",
+              "updating": "Active: badge=\"Updating...\", opacity=0.6"
+            }
           },
           {
             "at": "say11",
-            "caption": "Detect same-length differing words strictly rather than checking length alone.",
+            "caption": "Detect same-length differing words strictly instead of checking length.",
             "currentState": "updating",
-            "transition": { "from": "updating", "to": "updating", "label": { "out": 2 } },
-            "tone": "data"
+            "transition": {
+              "from": "updating",
+              "to": "updating",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "data",
+            "summary": "\"React\" vs \"Redux\" has equal length yet differs strictly.",
+            "summaries": {
+              "synced": "Length shortcut would misfire here",
+              "updating": "Active: strict !== detects mismatch"
+            }
           },
           {
             "at": "say12",
             "caption": "Flip cleanly back to Synced once rawQuery and deferredQuery match.",
             "currentState": "synced",
-            "transition": { "from": "updating", "to": "synced", "label": { "out": 3 } },
-            "tone": "ok"
+            "transition": {
+              "from": "updating",
+              "to": "synced",
+              "label": {
+                "out": 3
+              }
+            },
+            "tone": "ok",
+            "summary": "\"React\" === \"React\" restores Synced badge and full opacity 1.0.",
+            "summaries": {
+              "synced": "Active: badge=\"Synced\", opacity=1",
+              "updating": "Cleared once Pass 2 matches rawQuery"
+            }
           },
           {
             "at": "say15",
-            "caption": "Use strict inequality so string and number mismatches flag Updating properly.",
+            "caption": "Use strict inequality so string and number mismatches flag Updating.",
             "currentState": "updating",
-            "transition": { "from": "synced", "to": "updating", "label": { "out": 6 } },
-            "tone": "error"
+            "transition": {
+              "from": "synced",
+              "to": "updating",
+              "label": {
+                "var": "isStale",
+                "line": 2
+              }
+            },
+            "tone": "error",
+            "summary": "\"1\" !== 1 catches cross-type staleness that loose != misses.",
+            "summaries": {
+              "synced": "Rejected by strict !== check",
+              "updating": "Active: \"1\" !== 1 -> isStale=true"
+            }
           }
         ]
       },
@@ -233,39 +504,84 @@
         "template": "states",
         "title": "Visual Staleness Lifecycle: Synced <-> Updating",
         "states": [
-          { "id": "synced", "label": "Synced" },
-          { "id": "updating", "label": "Updating..." }
+          {
+            "id": "synced",
+            "label": "Synced",
+            "summary": "rawQuery === deferredQuery (opacity 1.0)"
+          },
+          {
+            "id": "updating",
+            "label": "Updating...",
+            "summary": "rawQuery !== deferredQuery (opacity 0.6)"
+          }
         ],
         "steps": [
           {
             "at": "say10",
             "caption": "Flag typing ahead as stale with Updating badge and gentle dimming.",
             "currentState": "updating",
-            "transition": { "from": "synced", "to": "updating", "label": "\"React\" vs \"Rea\" -> isStale=true, badge=\"Updating...\", opacity=0.6" },
-            "tone": "data"
+            "transition": {
+              "from": "synced",
+              "to": "updating",
+              "label": "\"React\" vs \"Rea\" -> isStale=true, badge=\"Updating...\", opacity=0.6"
+            },
+            "tone": "data",
+            "summary": "\"React\" vs \"Rea\" flags stale UI with calm opacity 0.6.",
+            "summaries": {
+              "synced": "Wait until background Pass 2 commits",
+              "updating": "Active: badge=\"Updating...\", opacity=0.6"
+            }
           },
           {
             "at": "say11",
-            "caption": "Detect same-length differing words strictly rather than checking length alone.",
+            "caption": "Detect same-length differing words strictly instead of checking length.",
             "currentState": "updating",
-            "transition": { "from": "updating", "to": "updating", "label": "\"React\" vs \"Redux\" -> isStale=true, badge=\"Updating...\", opacity=0.6" },
-            "tone": "data"
+            "transition": {
+              "from": "updating",
+              "to": "updating",
+              "label": "\"React\" vs \"Redux\" -> isStale=true, badge=\"Updating...\", opacity=0.6"
+            },
+            "tone": "data",
+            "summary": "\"React\" vs \"Redux\" has equal length yet differs strictly.",
+            "summaries": {
+              "synced": "Length shortcut would misfire here",
+              "updating": "Active: strict !== detects mismatch"
+            }
           },
           {
             "at": "say12",
             "caption": "Flip cleanly back to Synced once rawQuery and deferredQuery match.",
             "currentState": "synced",
-            "transition": { "from": "updating", "to": "synced", "label": "\"React\" vs \"React\" -> isStale=false, badge=\"Synced\", opacity=1" },
-            "tone": "ok"
+            "transition": {
+              "from": "updating",
+              "to": "synced",
+              "label": "\"React\" vs \"React\" -> isStale=false, badge=\"Synced\", opacity=1"
+            },
+            "tone": "ok",
+            "summary": "\"React\" === \"React\" restores Synced badge and full opacity 1.0.",
+            "summaries": {
+              "synced": "Active: badge=\"Synced\", opacity=1",
+              "updating": "Cleared once Pass 2 matches rawQuery"
+            }
           },
           {
             "at": "say15",
-            "caption": "Use strict inequality so string and number mismatches flag Updating properly.",
+            "caption": "Use strict inequality so string and number mismatches flag Updating.",
             "currentState": "updating",
-            "transition": { "from": "synced", "to": "updating", "label": "\"1\" vs 1 -> isStale=true, badge=\"Updating...\", opacity=0.6" },
-            "tone": "error"
+            "transition": {
+              "from": "synced",
+              "to": "updating",
+              "label": "true"
+            },
+            "tone": "error",
+            "summary": "\"1\" !== 1 catches cross-type staleness that loose != misses.",
+            "summaries": {
+              "synced": "Rejected by strict !== check",
+              "updating": "Active: \"1\" !== 1 -> isStale=true"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -273,106 +589,244 @@
       "partTitle": "Why useDeferredValue Needs React.memo & Building shouldMemoBailout()",
       "codeHash": "fb7e41e63f45d9a6f8585645e32751128616b9fd9ca8cbece16191d8dbb38a0d",
       "spec": {
-        "template": "boxes",
-        "title": "Strict Identity Bailout Guard: shouldMemoBailout(prevProp, nextProp)",
-        "boxes": [
-          { "id": "prev", "label": "prevProp", "tappable": true },
-          { "id": "next", "label": "nextProp", "tappable": true },
-          { "id": "bailout", "label": "shouldMemoBailout", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Vault Badge Gate: Strict Identity via shouldMemoBailout()",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "prev",
+            "label": "prevProp",
+            "role": "Badge A",
+            "tappable": true
+          },
+          {
+            "id": "guard",
+            "label": "shouldMemoBailout",
+            "role": "=== Gate",
+            "tappable": true
+          },
+          {
+            "id": "next",
+            "label": "nextProp",
+            "role": "Badge B",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say7",
-            "caption": "Skip heavy child renders during Pass One when deferredQuery stays identical.",
-            "values": {
-              "prev": { "out": 1 },
-              "next": { "out": 7 },
-              "bailout": { "out": 1 }
+            "caption": "Skip heavy child renders on Pass One when deferredQuery stays equal.",
+            "activeId": "guard",
+            "callout": {
+              "out": 1
             },
-            "tones": { "prev": "ok", "next": "ok", "bailout": "ok" }
+            "statusBadge": {
+              "text": "true"
+            },
+            "values": {
+              "prev": {
+                "text": "Rea"
+              },
+              "guard": {
+                "out": 7
+              },
+              "next": {
+                "text": "Rea"
+              }
+            },
+            "tones": {
+              "prev": "ok",
+              "guard": "ok",
+              "next": "ok"
+            },
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Run heavy child rendering during Pass Two once deferredQuery actually changes.",
-            "values": {
-              "prev": { "out": 2 },
-              "next": { "out": 8 },
-              "bailout": { "out": 2 }
+            "caption": "Run heavy child rendering during Pass Two once deferredQuery changes.",
+            "activeId": "next",
+            "callout": {
+              "out": 2
             },
-            "tones": { "prev": "data", "next": "ok", "bailout": "data" }
+            "statusBadge": {
+              "text": "false"
+            },
+            "values": {
+              "prev": {
+                "text": "Rea"
+              },
+              "guard": {
+                "out": 8
+              },
+              "next": {
+                "text": "React"
+              }
+            },
+            "tones": {
+              "prev": "data",
+              "guard": "data",
+              "next": "ok"
+            },
+            "tone": "data"
           },
           {
             "at": "say14",
             "caption": "Reject loose type coercion strictly by comparing with triple equals.",
-            "values": {
-              "prev": { "out": 3 },
-              "next": { "out": 4 },
-              "bailout": { "out": 4 }
+            "activeId": "guard",
+            "callout": {
+              "out": 4
             },
-            "tones": { "prev": "data", "next": "error", "bailout": "error" }
+            "statusBadge": {
+              "text": "false"
+            },
+            "values": {
+              "prev": {
+                "text": "1"
+              },
+              "guard": {
+                "out": 4
+              },
+              "next": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "prev": "data",
+              "guard": "error",
+              "next": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say15",
-            "caption": "Avoid fresh inline object literals because distinct references break bailout.",
-            "values": {
-              "prev": { "out": 5 },
-              "next": { "out": 6 },
-              "bailout": { "out": 6 }
+            "caption": "Avoid inline object literals since distinct references break bailout.",
+            "activeId": "guard",
+            "callout": {
+              "out": 6
             },
-            "tones": { "prev": "ok", "next": "error", "bailout": "error" }
+            "statusBadge": {
+              "var": "heavyRenders",
+              "line": 13
+            },
+            "values": {
+              "prev": {
+                "out": 5
+              },
+              "guard": {
+                "out": 6
+              },
+              "next": {
+                "out": 6
+              }
+            },
+            "tones": {
+              "prev": "ok",
+              "guard": "error",
+              "next": "error"
+            },
+            "tone": "error"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Strict Identity Bailout Guard: shouldMemoBailout(prevProp, nextProp)",
-        "boxes": [
-          { "id": "prev", "label": "prevProp", "tappable": true },
-          { "id": "next", "label": "nextProp", "tappable": true },
-          { "id": "bailout", "label": "shouldMemoBailout", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Vault Badge Gate: Strict Identity via shouldMemoBailout()",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "prev",
+            "label": "prevProp",
+            "role": "Badge A",
+            "tappable": true
+          },
+          {
+            "id": "guard",
+            "label": "shouldMemoBailout",
+            "role": "=== Gate",
+            "tappable": true
+          },
+          {
+            "id": "next",
+            "label": "nextProp",
+            "role": "Badge B",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say7",
-            "caption": "Skip heavy child renders during Pass One when deferredQuery stays identical.",
+            "caption": "Skip heavy child renders on Pass One when deferredQuery stays equal.",
+            "activeId": "guard",
+            "callout": "same string (Rea, Rea) -> true",
+            "statusBadge": "true",
             "values": {
-              "prev": "'Rea'",
-              "next": "after Pass 1 (bailout) -> heavyRenders=0",
-              "bailout": "same string (Rea, Rea) -> true"
+              "prev": "Rea",
+              "guard": "after Pass 1 (bailout) -> heavyRenders=0",
+              "next": "Rea"
             },
-            "tones": { "prev": "ok", "next": "ok", "bailout": "ok" }
+            "tones": {
+              "prev": "ok",
+              "guard": "ok",
+              "next": "ok"
+            },
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Run heavy child rendering during Pass Two once deferredQuery actually changes.",
+            "caption": "Run heavy child rendering during Pass Two once deferredQuery changes.",
+            "activeId": "next",
+            "callout": "diff string (Rea, React) -> false",
+            "statusBadge": "false",
             "values": {
-              "prev": "'Rea' -> 'React'",
-              "next": "after Pass 2 (commit) -> heavyRenders=1",
-              "bailout": "diff string (Rea, React) -> false"
+              "prev": "Rea",
+              "guard": "after Pass 2 (commit) -> heavyRenders=1",
+              "next": "React"
             },
-            "tones": { "prev": "data", "next": "ok", "bailout": "data" }
+            "tones": {
+              "prev": "data",
+              "guard": "data",
+              "next": "ok"
+            },
+            "tone": "data"
           },
           {
             "at": "say14",
             "caption": "Reject loose type coercion strictly by comparing with triple equals.",
+            "activeId": "guard",
+            "callout": "strict types (1, \"1\") -> false",
+            "statusBadge": "false",
             "values": {
-              "prev": "same length diff (Rea, Vue) -> false",
-              "next": "strict types (1, \"1\") -> false",
-              "bailout": "false (strict === required)"
+              "prev": "1",
+              "guard": "strict types (1, \"1\") -> false",
+              "next": "same length diff (Rea, Vue) -> false"
             },
-            "tones": { "prev": "data", "next": "error", "bailout": "error" }
+            "tones": {
+              "prev": "data",
+              "guard": "error",
+              "next": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say15",
-            "caption": "Avoid fresh inline object literals because distinct references break bailout.",
+            "caption": "Avoid inline object literals since distinct references break bailout.",
+            "activeId": "guard",
+            "callout": "new inline obj ref -> false",
+            "statusBadge": "0",
             "values": {
               "prev": "same obj ref -> true",
-              "next": "new inline obj ref -> false",
-              "bailout": "false ({} !== {})"
+              "guard": "new inline obj ref -> false",
+              "next": "new inline obj ref -> false"
             },
-            "tones": { "prev": "ok", "next": "error", "bailout": "error" }
+            "tones": {
+              "prev": "ok",
+              "guard": "error",
+              "next": "error"
+            },
+            "tone": "error"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -380,106 +834,384 @@
       "partTitle": "PinIT's Complete Consumer-Side Deferred Search Engine",
       "codeHash": "404c3d2eaa872174ad922723db06bfd456a9375be4e8f34cc5052007ca941916",
       "spec": {
-        "template": "boxes",
-        "title": "PinIT Deferred Search Engine: Pass 1 Bailout & Pass 2 Sync",
-        "boxes": [
-          { "id": "rawQuery", "label": "rawQuery", "tappable": true },
-          { "id": "deferredQuery", "label": "deferredQuery", "tappable": true },
-          { "id": "filterRuns", "label": "filterRuns", "tappable": true }
+        "template": "architecture-map",
+        "title": "PinIT Consumer Deferred Search: Query -> Hook -> Memoized Child",
+        "groups": [
+          {
+            "id": "parent",
+            "label": "Parent Input",
+            "tone": "data"
+          },
+          {
+            "id": "hook",
+            "label": "Deferred Layer",
+            "tone": "ok"
+          },
+          {
+            "id": "child",
+            "label": "Memoized Child",
+            "tone": "idle"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "raw",
+            "label": "rawQuery",
+            "groupId": "parent",
+            "subtitle": "Urgent keystrokes",
+            "tappable": true
+          },
+          {
+            "id": "stale",
+            "label": "evaluateStaleness",
+            "groupId": "hook",
+            "subtitle": "badge + opacity",
+            "tappable": true
+          },
+          {
+            "id": "bail",
+            "label": "shouldMemoBailout",
+            "groupId": "hook",
+            "subtitle": "Pass 1 guard",
+            "tappable": true
+          },
+          {
+            "id": "runs",
+            "label": "filterRuns",
+            "groupId": "child",
+            "subtitle": "Pass 2 count",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "raw",
+            "to": "stale",
+            "label": "!=="
+          },
+          {
+            "from": "stale",
+            "to": "bail",
+            "label": "==="
+          },
+          {
+            "from": "bail",
+            "to": "runs",
+            "label": "Pass 2",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Bail out on Pass One keystrokes so filterRuns stays zero while updating.",
-            "values": {
-              "rawQuery": { "out": 1 },
-              "deferredQuery": { "text": "deferredQuery" },
-              "filterRuns": { "out": 1 }
+            "activeGroupId": "hook",
+            "activeNodeId": "bail",
+            "activeEdges": [
+              [
+                "raw",
+                "stale"
+              ],
+              [
+                "stale",
+                "bail"
+              ]
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "rawQuery": "ok", "deferredQuery": "idle", "filterRuns": "ok" }
+            "values": {
+              "raw": {
+                "text": "R"
+              },
+              "stale": {
+                "text": "Updating..."
+              },
+              "runs": {
+                "out": 1
+              }
+            },
+            "badges": {
+              "stale": {
+                "text": "Updating..."
+              },
+              "bail": {
+                "text": "true"
+              }
+            },
+            "tone": "data"
           },
           {
             "at": "say4",
             "caption": "Bail out again on rapid typing while keeping filterRuns at zero.",
-            "values": {
-              "rawQuery": { "out": 2 },
-              "deferredQuery": { "text": "deferredQuery" },
-              "filterRuns": { "out": 2 }
+            "activeGroupId": "hook",
+            "activeNodeId": "bail",
+            "activeEdges": [
+              [
+                "raw",
+                "stale"
+              ],
+              [
+                "stale",
+                "bail"
+              ]
+            ],
+            "packetLabel": {
+              "out": 2
             },
-            "tones": { "rawQuery": "ok", "deferredQuery": "idle", "filterRuns": "ok" }
+            "values": {
+              "raw": {
+                "text": "Rea"
+              },
+              "runs": {
+                "out": 2
+              }
+            },
+            "badges": {
+              "bail": {
+                "text": "true"
+              }
+            },
+            "tone": "data"
           },
           {
             "at": "say5",
             "caption": "Flush Pass Two once to compute matches and restore Synced status.",
-            "values": {
-              "rawQuery": { "out": 3 },
-              "deferredQuery": { "out": 3 },
-              "filterRuns": { "out": 3 }
+            "activeGroupId": "child",
+            "activeNodeId": "runs",
+            "activeEdge": [
+              "bail",
+              "runs"
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "rawQuery": "ok", "deferredQuery": "ok", "filterRuns": "ok" }
+            "values": {
+              "stale": {
+                "text": "Synced"
+              },
+              "runs": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "stale": {
+                "text": "Synced"
+              },
+              "bail": {
+                "text": "false"
+              }
+            },
+            "tone": "ok"
           },
           {
             "at": "say6",
             "caption": "Bail out cleanly on final typing before committing exact React matches.",
-            "values": {
-              "rawQuery": { "out": 4 },
-              "deferredQuery": { "out": 5 },
-              "filterRuns": { "out": 5 }
+            "activeGroupId": "child",
+            "activeNodeId": "runs",
+            "activeEdges": [
+              [
+                "raw",
+                "stale"
+              ],
+              [
+                "bail",
+                "runs"
+              ]
+            ],
+            "packetLabel": {
+              "var": "filterRuns",
+              "line": 19
             },
-            "tones": { "rawQuery": "ok", "deferredQuery": "ok", "filterRuns": "ok" }
+            "values": {
+              "raw": {
+                "text": "React"
+              },
+              "runs": {
+                "out": 5
+              }
+            },
+            "badges": {
+              "stale": {
+                "text": "Synced"
+              },
+              "runs": {
+                "out": 5
+              }
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "PinIT Deferred Search Engine: Pass 1 Bailout & Pass 2 Sync",
-        "boxes": [
-          { "id": "rawQuery", "label": "rawQuery", "tappable": true },
-          { "id": "deferredQuery", "label": "deferredQuery", "tappable": true },
-          { "id": "filterRuns", "label": "filterRuns", "tappable": true }
+        "template": "architecture-map",
+        "title": "PinIT Consumer Deferred Search: Query -> Hook -> Memoized Child",
+        "groups": [
+          {
+            "id": "parent",
+            "label": "Parent Input",
+            "tone": "data"
+          },
+          {
+            "id": "hook",
+            "label": "Deferred Layer",
+            "tone": "ok"
+          },
+          {
+            "id": "child",
+            "label": "Memoized Child",
+            "tone": "idle"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "raw",
+            "label": "rawQuery",
+            "groupId": "parent",
+            "subtitle": "Urgent keystrokes",
+            "tappable": true
+          },
+          {
+            "id": "stale",
+            "label": "evaluateStaleness",
+            "groupId": "hook",
+            "subtitle": "badge + opacity",
+            "tappable": true
+          },
+          {
+            "id": "bail",
+            "label": "shouldMemoBailout",
+            "groupId": "hook",
+            "subtitle": "Pass 1 guard",
+            "tappable": true
+          },
+          {
+            "id": "runs",
+            "label": "filterRuns",
+            "groupId": "child",
+            "subtitle": "Pass 2 count",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "raw",
+            "to": "stale",
+            "label": "!=="
+          },
+          {
+            "from": "stale",
+            "to": "bail",
+            "label": "==="
+          },
+          {
+            "from": "bail",
+            "to": "runs",
+            "label": "Pass 2",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Bail out on Pass One keystrokes so filterRuns stays zero while updating.",
+            "activeGroupId": "hook",
+            "activeNodeId": "bail",
+            "activeEdges": [
+              [
+                "raw",
+                "stale"
+              ],
+              [
+                "stale",
+                "bail"
+              ]
+            ],
+            "packetLabel": "Pass 1 \"R\" -> bailout=true, badge=\"Updating...\", filterRuns=0",
             "values": {
-              "rawQuery": "Pass 1 \"R\" -> bailout=true, badge=\"Updating...\"",
-              "deferredQuery": "'' (still previous value)",
-              "filterRuns": "0 (skipped heavy filter!)"
+              "raw": "R",
+              "stale": "Updating...",
+              "runs": "Pass 1 \"R\" -> bailout=true, badge=\"Updating...\", filterRuns=0"
             },
-            "tones": { "rawQuery": "ok", "deferredQuery": "idle", "filterRuns": "ok" }
+            "badges": {
+              "stale": "Updating...",
+              "bail": "true"
+            },
+            "tone": "data"
           },
           {
             "at": "say4",
             "caption": "Bail out again on rapid typing while keeping filterRuns at zero.",
+            "activeGroupId": "hook",
+            "activeNodeId": "bail",
+            "activeEdges": [
+              [
+                "raw",
+                "stale"
+              ],
+              [
+                "stale",
+                "bail"
+              ]
+            ],
+            "packetLabel": "Pass 1 \"Rea\" -> bailout=true, badge=\"Updating...\", filterRuns=0",
             "values": {
-              "rawQuery": "Pass 1 \"Rea\" -> bailout=true, badge=\"Updating...\"",
-              "deferredQuery": "'' (skips obsolete 'R')",
-              "filterRuns": "0 (still zero work!)"
+              "raw": "Rea",
+              "runs": "Pass 1 \"Rea\" -> bailout=true, badge=\"Updating...\", filterRuns=0"
             },
-            "tones": { "rawQuery": "ok", "deferredQuery": "idle", "filterRuns": "ok" }
+            "badges": {
+              "bail": "true"
+            },
+            "tone": "data"
           },
           {
             "at": "say5",
             "caption": "Flush Pass Two once to compute matches and restore Synced status.",
+            "activeGroupId": "child",
+            "activeNodeId": "runs",
+            "activeEdge": [
+              "bail",
+              "runs"
+            ],
+            "packetLabel": "Pass 2 \"Rea\" -> matches=3, badge=\"Synced\", filterRuns=1",
             "values": {
-              "rawQuery": "\"Rea\" === \"Rea\"",
-              "deferredQuery": "Pass 2 \"Rea\" -> matches=3, badge=\"Synced\"",
-              "filterRuns": "1 (ran once cleanly)"
+              "stale": "Synced",
+              "runs": "Pass 2 \"Rea\" -> matches=3, badge=\"Synced\", filterRuns=1"
             },
-            "tones": { "rawQuery": "ok", "deferredQuery": "ok", "filterRuns": "ok" }
+            "badges": {
+              "stale": "Synced",
+              "bail": "false"
+            },
+            "tone": "ok"
           },
           {
             "at": "say6",
             "caption": "Bail out cleanly on final typing before committing exact React matches.",
+            "activeGroupId": "child",
+            "activeNodeId": "runs",
+            "activeEdges": [
+              [
+                "raw",
+                "stale"
+              ],
+              [
+                "bail",
+                "runs"
+              ]
+            ],
+            "packetLabel": "0",
             "values": {
-              "rawQuery": "Pass 1 \"React\" -> bailout=true, badge=\"Updating...\"",
-              "deferredQuery": "Pass 2 \"React\" -> matches=3, badge=\"Synced\"",
-              "filterRuns": "2 total passes across 3 keystrokes"
+              "raw": "React",
+              "runs": "Pass 2 \"React\" -> matches=3, badge=\"Synced\", filterRuns=2"
             },
-            "tones": { "rawQuery": "ok", "deferredQuery": "ok", "filterRuns": "ok" }
+            "badges": {
+              "stale": "Synced",
+              "runs": "Pass 2 \"React\" -> matches=3, badge=\"Synced\", filterRuns=2"
+            },
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

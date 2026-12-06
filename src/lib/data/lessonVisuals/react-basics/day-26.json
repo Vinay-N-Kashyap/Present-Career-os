@@ -2,118 +2,415 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 26,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "How REST APIs Work: HTTP Verbs (GET, POST, PUT, DELETE) & Status Codes",
       "codeHash": "abead2af5de9f04f0b7eeda51853ce9e116d38a6d788db53d7da68928dd15847",
       "spec": {
-        "template": "flow",
-        "title": "REST Request Flow: HTTP Verb -> dispatchJobApi -> Status Code",
+        "template": "decision-flow",
+        "title": "REST HTTP Verb Router: method? -> 200 OK | 201 Created | 404 Not Found",
         "nodes": [
-          { "id": "method", "label": "method", "tappable": true },
-          { "id": "dispatchJobApi", "label": "dispatchJobApi", "tappable": true },
-          { "id": "jobs", "label": "jobs", "tappable": true }
+          {
+            "id": "n_method",
+            "label": "method?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_get_ok",
+            "label": "GET 200 OK",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_post_ok",
+            "label": "POST 201 Created",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_id_check",
+            "label": "id exists?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_put_ok",
+            "label": "PUT 200 OK",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_not_found",
+            "label": "404 Not Found",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_method",
+            "to": "n_get_ok",
+            "label": "GET"
+          },
+          {
+            "from": "n_method",
+            "to": "n_post_ok",
+            "label": "POST"
+          },
+          {
+            "from": "n_method",
+            "to": "n_id_check",
+            "label": "PUT"
+          },
+          {
+            "from": "n_id_check",
+            "to": "n_put_ok",
+            "label": "Yes"
+          },
+          {
+            "from": "n_id_check",
+            "to": "n_not_found",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Use GET to read resources safely without modifying server records.",
-            "values": {
-              "method": { "text": "GET" },
-              "dispatchJobApi": { "out": 1 },
-              "jobs": { "var": "jobs", "line": 11 }
+            "activeNodeId": "n_get_ok",
+            "activeEdge": [
+              "n_method",
+              "n_get_ok"
+            ],
+            "visitedNodeIds": [
+              "n_method",
+              "n_get_ok"
+            ],
+            "branchLabel": {
+              "text": "GET"
             },
-            "tones": { "method": "ok", "dispatchJobApi": "ok", "jobs": "data" },
-            "arrows": [["method", "dispatchJobApi"], ["jobs", "dispatchJobApi"]]
+            "tone": "ok",
+            "values": {
+              "n_method": {
+                "var": "jobs",
+                "line": 11
+              },
+              "n_get_ok": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_method": "data",
+              "n_get_ok": "ok",
+              "n_post_ok": "idle",
+              "n_id_check": "idle",
+              "n_put_ok": "idle",
+              "n_not_found": "idle"
+            }
           },
           {
-            "at": "say6",
-            "caption": "Use PUT for idempotent updates that leave the same final server state.",
-            "values": {
-              "method": { "text": "PUT" },
-              "dispatchJobApi": { "out": 3 },
-              "jobs": { "text": "id" }
+            "at": "say5",
+            "caption": "Use POST to create a brand-new resource and return created status.",
+            "activeNodeId": "n_post_ok",
+            "activeEdge": [
+              "n_method",
+              "n_post_ok"
+            ],
+            "visitedNodeIds": [
+              "n_method",
+              "n_post_ok"
+            ],
+            "branchLabel": {
+              "text": "POST"
             },
-            "tones": { "method": "data", "dispatchJobApi": "ok", "jobs": "ok" },
-            "arrows": [["method", "dispatchJobApi"], ["jobs", "dispatchJobApi"]]
+            "tone": "data",
+            "values": {
+              "n_method": {
+                "text": "POST"
+              },
+              "n_post_ok": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_method": "data",
+              "n_get_ok": "idle",
+              "n_post_ok": "ok",
+              "n_id_check": "idle",
+              "n_put_ok": "idle",
+              "n_not_found": "idle"
+            }
           },
           {
             "at": "say12",
             "caption": "Check response.ok after fetch because error status codes do not reject.",
-            "values": {
-              "method": { "text": "PUT" },
-              "dispatchJobApi": { "out": 4 },
-              "jobs": { "text": "404" }
+            "activeNodeId": "n_not_found",
+            "activeEdge": [
+              "n_id_check",
+              "n_not_found"
+            ],
+            "visitedNodeIds": [
+              "n_method",
+              "n_id_check",
+              "n_not_found"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "method": "data", "dispatchJobApi": "error", "jobs": "error" },
-            "arrows": [["method", "dispatchJobApi"]]
+            "tone": "error",
+            "values": {
+              "n_method": {
+                "text": "PUT"
+              },
+              "n_id_check": {
+                "text": "id"
+              },
+              "n_not_found": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_method": "data",
+              "n_get_ok": "idle",
+              "n_post_ok": "idle",
+              "n_id_check": "data",
+              "n_put_ok": "idle",
+              "n_not_found": "error"
+            }
           },
           {
             "at": "say13",
-            "caption": "Trace GET, POST created, idempotent PUT, and missing id not found.",
-            "values": {
-              "method": { "out": 2 },
-              "dispatchJobApi": { "out": 3 },
-              "jobs": { "out": 4 }
+            "caption": "Verify GET reads, POST creations, and idempotent PUT job updates.",
+            "activeNodeId": "n_put_ok",
+            "activeEdge": [
+              "n_id_check",
+              "n_put_ok"
+            ],
+            "visitedNodeIds": [
+              "n_method",
+              "n_get_ok",
+              "n_post_ok",
+              "n_id_check",
+              "n_put_ok",
+              "n_not_found"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "method": "ok", "dispatchJobApi": "ok", "jobs": "error" },
-            "arrows": [["method", "dispatchJobApi"], ["jobs", "dispatchJobApi"]]
+            "tone": "ok",
+            "values": {
+              "n_get_ok": {
+                "out": 1
+              },
+              "n_post_ok": {
+                "out": 2
+              },
+              "n_put_ok": {
+                "out": 3
+              },
+              "n_not_found": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_method": "ok",
+              "n_get_ok": "ok",
+              "n_post_ok": "ok",
+              "n_id_check": "data",
+              "n_put_ok": "ok",
+              "n_not_found": "error"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "REST Request Flow: HTTP Verb -> dispatchJobApi -> Status Code",
+        "template": "decision-flow",
+        "title": "REST HTTP Verb Router: method? -> 200 OK | 201 Created | 404 Not Found",
         "nodes": [
-          { "id": "method", "label": "method", "tappable": true },
-          { "id": "dispatchJobApi", "label": "dispatchJobApi", "tappable": true },
-          { "id": "jobs", "label": "jobs", "tappable": true }
+          {
+            "id": "n_method",
+            "label": "method?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_get_ok",
+            "label": "GET 200 OK",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_post_ok",
+            "label": "POST 201 Created",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_id_check",
+            "label": "id exists?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_put_ok",
+            "label": "PUT 200 OK",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_not_found",
+            "label": "404 Not Found",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_method",
+            "to": "n_get_ok",
+            "label": "GET"
+          },
+          {
+            "from": "n_method",
+            "to": "n_post_ok",
+            "label": "POST"
+          },
+          {
+            "from": "n_method",
+            "to": "n_id_check",
+            "label": "PUT"
+          },
+          {
+            "from": "n_id_check",
+            "to": "n_put_ok",
+            "label": "Yes"
+          },
+          {
+            "from": "n_id_check",
+            "to": "n_not_found",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Use GET to read resources safely without modifying server records.",
+            "activeNodeId": "n_get_ok",
+            "activeEdge": [
+              "n_method",
+              "n_get_ok"
+            ],
+            "visitedNodeIds": [
+              "n_method",
+              "n_get_ok"
+            ],
+            "branchLabel": "GET /api/jobs",
+            "tone": "ok",
             "values": {
-              "method": "GET /api/jobs (read-only)",
-              "dispatchJobApi": "GET /api/jobs -> 200 OK (2 jobs)",
-              "jobs": "2 server records untouched"
+              "n_method": "2 jobs",
+              "n_get_ok": "GET /api/jobs -> 200 OK (2 jobs)"
             },
-            "tones": { "method": "ok", "dispatchJobApi": "ok", "jobs": "data" },
-            "arrows": [["method", "dispatchJobApi"], ["jobs", "dispatchJobApi"]]
+            "tones": {
+              "n_method": "data",
+              "n_get_ok": "ok",
+              "n_post_ok": "idle",
+              "n_id_check": "idle",
+              "n_put_ok": "idle",
+              "n_not_found": "idle"
+            }
           },
           {
-            "at": "say6",
-            "caption": "Use PUT for idempotent updates that leave the same final server state.",
+            "at": "say5",
+            "caption": "Use POST to create a brand-new resource and return created status.",
+            "activeNodeId": "n_post_ok",
+            "activeEdge": [
+              "n_method",
+              "n_post_ok"
+            ],
+            "visitedNodeIds": [
+              "n_method",
+              "n_post_ok"
+            ],
+            "branchLabel": "POST /api/jobs",
+            "tone": "data",
             "values": {
-              "method": "PUT /api/jobs/1 (safe to repeat)",
-              "dispatchJobApi": "PUT /api/jobs/1 -> 200 OK (idempotent update)",
-              "jobs": "Job #1 updated deterministically"
+              "n_method": "POST",
+              "n_post_ok": "POST /api/jobs -> 201 Created (count=3)"
             },
-            "tones": { "method": "data", "dispatchJobApi": "ok", "jobs": "ok" },
-            "arrows": [["method", "dispatchJobApi"], ["jobs", "dispatchJobApi"]]
+            "tones": {
+              "n_method": "data",
+              "n_get_ok": "idle",
+              "n_post_ok": "ok",
+              "n_id_check": "idle",
+              "n_put_ok": "idle",
+              "n_not_found": "idle"
+            }
           },
           {
             "at": "say12",
             "caption": "Check response.ok after fetch because error status codes do not reject.",
+            "activeNodeId": "n_not_found",
+            "activeEdge": [
+              "n_id_check",
+              "n_not_found"
+            ],
+            "visitedNodeIds": [
+              "n_method",
+              "n_id_check",
+              "n_not_found"
+            ],
+            "branchLabel": "PUT /api/jobs/99 -> 404 Not Found",
+            "tone": "error",
             "values": {
-              "method": "PUT /api/jobs/99",
-              "dispatchJobApi": "PUT /api/jobs/99 -> 404 Not Found",
-              "jobs": "if (!res.ok) catches 404/500 cleanly"
+              "n_method": "PUT",
+              "n_id_check": "id=99 missing",
+              "n_not_found": "PUT /api/jobs/99 -> 404 Not Found"
             },
-            "tones": { "method": "data", "dispatchJobApi": "error", "jobs": "error" },
-            "arrows": [["method", "dispatchJobApi"]]
+            "tones": {
+              "n_method": "data",
+              "n_get_ok": "idle",
+              "n_post_ok": "idle",
+              "n_id_check": "data",
+              "n_put_ok": "idle",
+              "n_not_found": "error"
+            }
           },
           {
             "at": "say13",
-            "caption": "Trace GET, POST created, idempotent PUT, and missing id not found.",
+            "caption": "Verify GET reads, POST creations, and idempotent PUT job updates.",
+            "activeNodeId": "n_put_ok",
+            "activeEdge": [
+              "n_id_check",
+              "n_put_ok"
+            ],
+            "visitedNodeIds": [
+              "n_method",
+              "n_get_ok",
+              "n_post_ok",
+              "n_id_check",
+              "n_put_ok",
+              "n_not_found"
+            ],
+            "branchLabel": "PUT /api/jobs/1 -> 200 OK (idempotent update)",
+            "tone": "ok",
             "values": {
-              "method": "POST /api/jobs -> 201 Created (count=3)",
-              "dispatchJobApi": "PUT /api/jobs/1 -> 200 OK (idempotent update)",
-              "jobs": "PUT /api/jobs/99 -> 404 Not Found"
+              "n_get_ok": "GET /api/jobs -> 200 OK (2 jobs)",
+              "n_post_ok": "POST /api/jobs -> 201 Created (count=3)",
+              "n_put_ok": "PUT /api/jobs/1 -> 200 OK (idempotent update)",
+              "n_not_found": "PUT /api/jobs/99 -> 404 Not Found"
             },
-            "tones": { "method": "ok", "dispatchJobApi": "ok", "jobs": "error" },
-            "arrows": [["method", "dispatchJobApi"], ["jobs", "dispatchJobApi"]]
+            "tones": {
+              "n_method": "ok",
+              "n_get_ok": "ok",
+              "n_post_ok": "ok",
+              "n_id_check": "data",
+              "n_put_ok": "ok",
+              "n_not_found": "error"
+            }
           }
         ]
       }
@@ -123,104 +420,164 @@
       "partTitle": "Smart Caching (SWR) & Deterministic Query Keys with serializeQueryKey()",
       "codeHash": "6fdfae5de5451232a0dbcf00f883cdb278e7fe7618b48241fda3e37bcb5b4fee",
       "spec": {
-        "template": "boxes",
-        "title": "Deterministic Query Key Serialization with serializeQueryKey(key)",
-        "boxes": [
-          { "id": "k1", "label": "k1", "tappable": true },
-          { "id": "k2", "label": "k2", "tappable": true },
-          { "id": "serializeQueryKey", "label": "serializeQueryKey", "tappable": true }
-        ],
+        "template": "compare",
+        "title": "Raw JSON.stringify vs Deterministic Sorted serializeQueryKey(key)",
+        "leftLabel": "Raw JSON.stringify(key)",
+        "rightLabel": "Sorted serializeQueryKey(key)",
         "steps": [
           {
             "at": "say3",
             "caption": "Show cached jobs immediately while quietly checking updates in background.",
-            "values": {
-              "k1": { "text": "jobs" },
-              "k2": { "text": "active" },
-              "serializeQueryKey": { "out": 1 }
+            "left": {
+              "code": "No cache -> blank spinner flashes",
+              "result": {
+                "text": "jobs"
+              },
+              "tone": "error",
+              "checks": []
             },
-            "tones": { "k1": "data", "k2": "data", "serializeQueryKey": "ok" }
+            "right": {
+              "code": "serializeQueryKey('jobs')",
+              "result": {
+                "out": 1
+              },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say8",
             "caption": "Unsorted JSON strings create cache misses for identical filter objects.",
-            "values": {
-              "k1": { "var": "k1", "line": 13 },
-              "k2": { "var": "k2", "line": 14 },
-              "serializeQueryKey": { "text": "JSON.stringify" }
+            "left": {
+              "code": "JSON.stringify(k1) !== JSON.stringify(k2)",
+              "result": {
+                "var": "k1",
+                "line": 13
+              },
+              "tone": "error",
+              "checks": []
             },
-            "tones": { "k1": "error", "k2": "error", "serializeQueryKey": "error" }
+            "right": {
+              "code": "serializeQueryKey(k2) normalizes order",
+              "result": {
+                "var": "k2",
+                "line": 14
+              },
+              "tone": "data",
+              "checks": []
+            }
           },
           {
             "at": "say12",
             "caption": "Sort object keys alphabetically before converting filter items to JSON.",
-            "values": {
-              "k1": { "text": "page" },
-              "k2": { "text": "status" },
-              "serializeQueryKey": { "out": 2 }
+            "left": {
+              "code": "Unsorted k1 vs k2 property order",
+              "result": {
+                "text": "JSON.stringify"
+              },
+              "tone": "error",
+              "checks": []
             },
-            "tones": { "k1": "ok", "k2": "ok", "serializeQueryKey": "ok" }
+            "right": {
+              "code": "Object.keys(item).sort() + '::'",
+              "result": {
+                "out": 2
+              },
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say14",
             "caption": "Reversed filter keys serialize to the exact same deterministic cache key.",
-            "values": {
-              "k1": { "out": 2 },
-              "k2": { "out": 3 },
-              "serializeQueryKey": { "out": 4 }
+            "left": {
+              "code": "serializeQueryKey(['users', 42])",
+              "result": {
+                "out": 4
+              },
+              "tone": "data",
+              "checks": []
             },
-            "tones": { "k1": "ok", "k2": "ok", "serializeQueryKey": "ok" }
+            "right": {
+              "code": "serializeQueryKey(k1) === serializeQueryKey(k2)",
+              "result": {
+                "out": 3
+              },
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Deterministic Query Key Serialization with serializeQueryKey(key)",
-        "boxes": [
-          { "id": "k1", "label": "k1", "tappable": true },
-          { "id": "k2", "label": "k2", "tappable": true },
-          { "id": "serializeQueryKey", "label": "serializeQueryKey", "tappable": true }
-        ],
+        "template": "compare",
+        "title": "Raw JSON.stringify vs Deterministic Sorted serializeQueryKey(key)",
+        "leftLabel": "Raw JSON.stringify(key)",
+        "rightLabel": "Sorted serializeQueryKey(key)",
         "steps": [
           {
             "at": "say3",
             "caption": "Show cached jobs immediately while quietly checking updates in background.",
-            "values": {
-              "k1": "SWR serves cached jobs at 0ms",
-              "k2": "Background check refreshes if changed",
-              "serializeQueryKey": "plain string -> jobs"
+            "left": {
+              "code": "No cache -> blank spinner flashes",
+              "result": "Re-downloads jobs on every tab switch",
+              "tone": "error",
+              "checks": []
             },
-            "tones": { "k1": "data", "k2": "data", "serializeQueryKey": "ok" }
+            "right": {
+              "code": "serializeQueryKey('jobs')",
+              "result": "plain string -> jobs",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say8",
             "caption": "Unsorted JSON strings create cache misses for identical filter objects.",
-            "values": {
-              "k1": "['jobs', { status: 'active', page: 1 }]",
-              "k2": "['jobs', { page: 1, status: 'active' }]",
-              "serializeQueryKey": "Raw JSON.stringify gives two mismatched strings!"
+            "left": {
+              "code": "JSON.stringify(k1) !== JSON.stringify(k2)",
+              "result": "[\"jobs\",{\"status\":\"active\",\"page\":1}]",
+              "tone": "error",
+              "checks": []
             },
-            "tones": { "k1": "error", "k2": "error", "serializeQueryKey": "error" }
+            "right": {
+              "code": "serializeQueryKey(k2) normalizes order",
+              "result": "[\"jobs\",{\"page\":1,\"status\":\"active\"}]",
+              "tone": "data",
+              "checks": []
+            }
           },
           {
             "at": "say12",
             "caption": "Sort object keys alphabetically before converting filter items to JSON.",
-            "values": {
-              "k1": "Sorted key 1: 'page'",
-              "k2": "Sorted key 2: 'status'",
-              "serializeQueryKey": "k1 -> jobs::{\"page\":1,\"status\":\"active\"}"
+            "left": {
+              "code": "Unsorted k1 vs k2 property order",
+              "result": "Raw JSON.stringify causes cache miss!",
+              "tone": "error",
+              "checks": []
             },
-            "tones": { "k1": "ok", "k2": "ok", "serializeQueryKey": "ok" }
+            "right": {
+              "code": "Object.keys(item).sort() + '::'",
+              "result": "k1 -> jobs::{\"page\":1,\"status\":\"active\"}",
+              "tone": "ok",
+              "checks": []
+            }
           },
           {
             "at": "say14",
             "caption": "Reversed filter keys serialize to the exact same deterministic cache key.",
-            "values": {
-              "k1": "k1 -> jobs::{\"page\":1,\"status\":\"active\"}",
-              "k2": "k1 === k2 -> true (100% cache hit!)",
-              "serializeQueryKey": "users array -> users::42"
+            "left": {
+              "code": "serializeQueryKey(['users', 42])",
+              "result": "users array -> users::42",
+              "tone": "data",
+              "checks": []
             },
-            "tones": { "k1": "ok", "k2": "ok", "serializeQueryKey": "ok" }
+            "right": {
+              "code": "serializeQueryKey(k1) === serializeQueryKey(k2)",
+              "result": "k1 === k2 -> true",
+              "tone": "ok",
+              "checks": []
+            }
           }
         ]
       }
@@ -230,112 +587,237 @@
       "partTitle": "Stopping Duplicate Requests: Sharing One In-Flight Fetch Across Components",
       "codeHash": "83f97f57d5e72b4369a914263f76c01a233366d04a9532d0ac7c92857e31604a",
       "spec": {
-        "template": "flow",
-        "title": "In-Flight Request Pool: 3 Mounting Components -> 1 Network Fetch",
-        "nodes": [
-          { "id": "pool", "label": "pool", "tappable": true },
-          { "id": "inFlight", "label": "inFlight", "tappable": true },
-          { "id": "networkFetches", "label": "networkFetches", "tappable": true }
+        "template": "sequence",
+        "title": "In-Flight RequestPool: 3 Mounting Components -> 1 Network Fetch",
+        "actors": [
+          "HeaderBadge",
+          "JobCount",
+          "JobList",
+          "RequestPool"
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Three mounting components without pooling fire identical fetches.",
-            "values": {
-              "pool": { "text": "HeaderBadge" },
-              "inFlight": { "text": "" },
-              "networkFetches": { "text": "3" }
-            },
-            "tones": { "pool": "error", "inFlight": "idle", "networkFetches": "error" },
-            "arrows": [["pool", "networkFetches"]]
+            "activeActor": "RequestPool",
+            "messages": [
+              {
+                "from": "HeaderBadge",
+                "to": "RequestPool",
+                "label": {
+                  "text": "fetch('/api/jobs')"
+                },
+                "tone": "error"
+              },
+              {
+                "from": "JobCount",
+                "to": "RequestPool",
+                "label": {
+                  "text": "fetch('/api/jobs')"
+                },
+                "tone": "error"
+              },
+              {
+                "from": "JobList",
+                "to": "RequestPool",
+                "label": {
+                  "text": "fetch('/api/jobs')"
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "First caller starts one network fetch and stores its active Promise.",
-            "values": {
-              "pool": { "out": 1 },
-              "inFlight": { "var": "inFlight", "line": 2 },
-              "networkFetches": { "out": 4 }
-            },
-            "tones": { "pool": "ok", "inFlight": "data", "networkFetches": "ok" },
-            "arrows": [["pool", "inFlight"], ["inFlight", "networkFetches"]]
+            "caption": "First caller starts one network fetch and stores its pending Promise.",
+            "activeActor": "HeaderBadge",
+            "messages": [
+              {
+                "from": "HeaderBadge",
+                "to": "RequestPool",
+                "label": {
+                  "var": "key",
+                  "line": 17
+                },
+                "tone": "data"
+              },
+              {
+                "from": "RequestPool",
+                "to": "HeaderBadge",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "All three mounting components share one response instead of refetching.",
-            "values": {
-              "pool": { "out": 2 },
-              "inFlight": { "out": 3 },
-              "networkFetches": { "out": 4 }
-            },
-            "tones": { "pool": "ok", "inFlight": "ok", "networkFetches": "ok" },
-            "arrows": [["pool", "inFlight"], ["inFlight", "networkFetches"]]
+            "caption": "All three components share the single network request and receive data.",
+            "activeActor": "JobCount",
+            "messages": [
+              {
+                "from": "JobCount",
+                "to": "RequestPool",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "JobList",
+                "to": "RequestPool",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say12",
-            "caption": "First caller fetches while later callers share in-flight with one fetch.",
-            "values": {
-              "pool": { "out": 1 },
-              "inFlight": { "out": 2 },
-              "networkFetches": { "out": 4 }
-            },
-            "tones": { "pool": "ok", "inFlight": "ok", "networkFetches": "ok" },
-            "arrows": [["pool", "inFlight"], ["inFlight", "networkFetches"]]
+            "caption": "All three callers share one response so total fetches stays at one.",
+            "activeActor": "RequestPool",
+            "messages": [
+              {
+                "from": "HeaderBadge",
+                "to": "RequestPool",
+                "label": {
+                  "out": 1
+                },
+                "tone": "data"
+              },
+              {
+                "from": "JobCount",
+                "to": "RequestPool",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "JobList",
+                "to": "RequestPool",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "RequestPool",
+                "to": "HeaderBadge",
+                "label": {
+                  "out": 4
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "In-Flight Request Pool: 3 Mounting Components -> 1 Network Fetch",
-        "nodes": [
-          { "id": "pool", "label": "pool", "tappable": true },
-          { "id": "inFlight", "label": "inFlight", "tappable": true },
-          { "id": "networkFetches", "label": "networkFetches", "tappable": true }
+        "template": "sequence",
+        "title": "In-Flight RequestPool: 3 Mounting Components -> 1 Network Fetch",
+        "actors": [
+          "HeaderBadge",
+          "JobCount",
+          "JobList",
+          "RequestPool"
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Three mounting components without pooling fire identical fetches.",
-            "values": {
-              "pool": "HeaderBadge + JobCount + JobList mount together",
-              "inFlight": "(no deduplication map yet)",
-              "networkFetches": "3 duplicate GET /api/jobs calls wasted!"
-            },
-            "tones": { "pool": "error", "inFlight": "idle", "networkFetches": "error" },
-            "arrows": [["pool", "networkFetches"]]
+            "activeActor": "RequestPool",
+            "messages": [
+              {
+                "from": "HeaderBadge",
+                "to": "RequestPool",
+                "label": "fetch('/api/jobs') #1",
+                "tone": "error"
+              },
+              {
+                "from": "JobCount",
+                "to": "RequestPool",
+                "label": "fetch('/api/jobs') #2",
+                "tone": "error"
+              },
+              {
+                "from": "JobList",
+                "to": "RequestPool",
+                "label": "fetch('/api/jobs') #3",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "First caller starts one network fetch and stores its active Promise.",
-            "values": {
-              "pool": "caller 1 (HeaderBadge): NETWORK_FETCH",
-              "inFlight": "Map stores 'jobs::active' -> pending Promise",
-              "networkFetches": "total network fetches: 1"
-            },
-            "tones": { "pool": "ok", "inFlight": "data", "networkFetches": "ok" },
-            "arrows": [["pool", "inFlight"], ["inFlight", "networkFetches"]]
+            "caption": "First caller starts one network fetch and stores its pending Promise.",
+            "activeActor": "HeaderBadge",
+            "messages": [
+              {
+                "from": "HeaderBadge",
+                "to": "RequestPool",
+                "label": "jobs::active",
+                "tone": "data"
+              },
+              {
+                "from": "RequestPool",
+                "to": "HeaderBadge",
+                "label": "caller 1 (HeaderBadge): NETWORK_FETCH",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say8",
-            "caption": "All three mounting components share one response instead of refetching.",
-            "values": {
-              "pool": "caller 2 (JobCount): SHARED_IN_FLIGHT",
-              "inFlight": "caller 3 (JobList): SHARED_IN_FLIGHT",
-              "networkFetches": "total network fetches: 1 (3x less traffic!)"
-            },
-            "tones": { "pool": "ok", "inFlight": "ok", "networkFetches": "ok" },
-            "arrows": [["pool", "inFlight"], ["inFlight", "networkFetches"]]
+            "caption": "All three components share the single network request and receive data.",
+            "activeActor": "JobCount",
+            "messages": [
+              {
+                "from": "JobCount",
+                "to": "RequestPool",
+                "label": "caller 2 (JobCount): SHARED_IN_FLIGHT",
+                "tone": "ok"
+              },
+              {
+                "from": "JobList",
+                "to": "RequestPool",
+                "label": "caller 3 (JobList): SHARED_IN_FLIGHT",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say12",
-            "caption": "First caller fetches while later callers share in-flight with one fetch.",
-            "values": {
-              "pool": "caller 1 (HeaderBadge): NETWORK_FETCH",
-              "inFlight": "caller 2 (JobCount): SHARED_IN_FLIGHT",
-              "networkFetches": "total network fetches: 1"
-            },
-            "tones": { "pool": "ok", "inFlight": "ok", "networkFetches": "ok" },
-            "arrows": [["pool", "inFlight"], ["inFlight", "networkFetches"]]
+            "caption": "All three callers share one response so total fetches stays at one.",
+            "activeActor": "RequestPool",
+            "messages": [
+              {
+                "from": "HeaderBadge",
+                "to": "RequestPool",
+                "label": "caller 1 (HeaderBadge): NETWORK_FETCH",
+                "tone": "data"
+              },
+              {
+                "from": "JobCount",
+                "to": "RequestPool",
+                "label": "caller 2 (JobCount): SHARED_IN_FLIGHT",
+                "tone": "ok"
+              },
+              {
+                "from": "JobList",
+                "to": "RequestPool",
+                "label": "caller 3 (JobList): SHARED_IN_FLIGHT",
+                "tone": "ok"
+              },
+              {
+                "from": "RequestPool",
+                "to": "HeaderBadge",
+                "label": "total network fetches: 1",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -346,22 +828,27 @@
       "codeHash": "6928d0acc1649624587ff9af5cab7bf19463c6a970476b11fe82e290fb4502f4",
       "spec": {
         "template": "compare",
-        "title": "Waiting on Server Spinner vs Optimistic UI with Rollback Snapshot",
-        "leftLabel": "Wait-for-Server UI",
-        "rightLabel": "Optimistic UI + Snapshot Rollback",
+        "title": "Server OK (Keep Optimistic) vs Server Fail (Rollback to snapshot)",
+        "leftLabel": "Server Fail (Rollback to snapshot)",
+        "rightLabel": "Server OK (Keep Optimistic Stage)",
         "steps": [
           {
             "at": "say3",
             "caption": "Optimistic UI updates screen right away while PUT runs in background.",
             "left": {
-              "code": "Show spinner for 400ms on every click",
-              "result": { "text": "spinner" },
-              "tone": "idle",
+              "code": "const snapshot = jobs;",
+              "result": {
+                "var": "jobs",
+                "line": 8
+              },
+              "tone": "data",
               "checks": []
             },
             "right": {
               "code": "Move card to 'interview' immediately",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
               "checks": []
             }
@@ -370,14 +857,19 @@
             "at": "say6",
             "caption": "Save an untouched immutable snapshot before applying any optimistic edit.",
             "left": {
-              "code": "No backup -> lies if server rejects!",
-              "result": { "text": "applied" },
-              "tone": "error",
+              "code": "const snapshot = jobs;",
+              "result": {
+                "text": "snapshot"
+              },
+              "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "const snapshot = jobs;",
-              "result": { "var": "snapshot", "line": 2 },
+              "code": "applyOptimisticStage(jobs, '1', 'interview', true)",
+              "result": {
+                "var": "okRun",
+                "line": 9
+              },
               "tone": "ok",
               "checks": []
             }
@@ -386,14 +878,19 @@
             "at": "say8",
             "caption": "Keep optimistic updates on success or restore the snapshot on failure.",
             "left": {
-              "code": "applyOptimisticStage(..., serverOk=false)",
-              "result": { "out": 3 },
-              "tone": "data",
+              "code": "applyOptimisticStage(jobs, '1', 'interview', false)",
+              "result": {
+                "var": "failRun",
+                "line": 10
+              },
+              "tone": "error",
               "checks": []
             },
             "right": {
-              "code": "applyOptimisticStage(..., serverOk=true)",
-              "result": { "out": 2 },
+              "code": "applyOptimisticStage(jobs, '1', 'interview', true)",
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
               "checks": []
             }
@@ -402,14 +899,18 @@
             "at": "say11",
             "caption": "Verify optimistic stage stays on success and rolls back on failure.",
             "left": {
-              "code": "failRun.finalStage",
-              "result": { "out": 3 },
+              "code": "failRun.finalStage (snapshot restored)",
+              "result": {
+                "out": 3
+              },
               "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "okRun.finalStage",
-              "result": { "out": 2 },
+              "code": "okRun.finalStage (optimistic kept)",
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
               "checks": []
             }
@@ -418,22 +919,22 @@
       },
       "filled": {
         "template": "compare",
-        "title": "Waiting on Server Spinner vs Optimistic UI with Rollback Snapshot",
-        "leftLabel": "Wait-for-Server UI",
-        "rightLabel": "Optimistic UI + Snapshot Rollback",
+        "title": "Server OK (Keep Optimistic) vs Server Fail (Rollback to snapshot)",
+        "leftLabel": "Server Fail (Rollback to snapshot)",
+        "rightLabel": "Server OK (Keep Optimistic Stage)",
         "steps": [
           {
             "at": "say3",
             "caption": "Optimistic UI updates screen right away while PUT runs in background.",
             "left": {
-              "code": "Show spinner for 400ms on every click",
-              "result": "Feels sluggish on mobile connections",
-              "tone": "idle",
+              "code": "const snapshot = jobs;",
+              "result": "[{ id: '1', status: 'applied' }] saved",
+              "tone": "data",
               "checks": []
             },
             "right": {
               "code": "Move card to 'interview' immediately",
-              "result": "optimistic stage: interview (0ms feel!)",
+              "result": "optimistic stage: interview",
               "tone": "ok",
               "checks": []
             }
@@ -442,14 +943,14 @@
             "at": "say6",
             "caption": "Save an untouched immutable snapshot before applying any optimistic edit.",
             "left": {
-              "code": "No backup -> lies if server rejects!",
-              "result": "UI stays out of sync with database",
-              "tone": "error",
+              "code": "const snapshot = jobs;",
+              "result": "Untouched snapshot ready for rollback",
+              "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "const snapshot = jobs;",
-              "result": "Pure untouched backup ready for rollback",
+              "code": "applyOptimisticStage(jobs, '1', 'interview', true)",
+              "result": "{\"optimisticStage\":\"interview\",\"finalStage\":\"interview\"}",
               "tone": "ok",
               "checks": []
             }
@@ -458,13 +959,13 @@
             "at": "say8",
             "caption": "Keep optimistic updates on success or restore the snapshot on failure.",
             "left": {
-              "code": "applyOptimisticStage(..., serverOk=false)",
-              "result": "server failed -> rolled back: applied",
-              "tone": "data",
+              "code": "applyOptimisticStage(jobs, '1', 'interview', false)",
+              "result": "{\"optimisticStage\":\"interview\",\"finalStage\":\"applied\"}",
+              "tone": "error",
               "checks": []
             },
             "right": {
-              "code": "applyOptimisticStage(..., serverOk=true)",
+              "code": "applyOptimisticStage(jobs, '1', 'interview', true)",
               "result": "server ok -> kept: interview",
               "tone": "ok",
               "checks": []
@@ -474,13 +975,13 @@
             "at": "say11",
             "caption": "Verify optimistic stage stays on success and rolls back on failure.",
             "left": {
-              "code": "failRun.finalStage",
+              "code": "failRun.finalStage (snapshot restored)",
               "result": "server failed -> rolled back: applied",
               "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "okRun.finalStage",
+              "code": "okRun.finalStage (optimistic kept)",
               "result": "server ok -> kept: interview",
               "tone": "ok",
               "checks": []
@@ -494,114 +995,387 @@
       "partTitle": "Handling Flaky Networks: calculateBackoff(), Smart Retries & AbortController",
       "codeHash": "58b85f7779621c0389c0cb3a8020dee28290f2af8f70450970ca404fcb6397b7",
       "spec": {
-        "template": "flow",
-        "title": "Network Resilience: Exponential Backoff Cap + Smart Status Filter",
+        "template": "decision-flow",
+        "title": "Smart Retry & Backoff Flow: status? -> 429 or >= 500? -> Backoff Cap",
         "nodes": [
-          { "id": "attempt", "label": "attempt", "tappable": true },
-          { "id": "calculateBackoff", "label": "calculateBackoff", "tappable": true },
-          { "id": "shouldRetryStatus", "label": "shouldRetryStatus", "tappable": true }
+          {
+            "id": "n_status",
+            "label": "status?",
+            "shape": "start",
+            "tappable": false
+          },
+          {
+            "id": "n_retry_check",
+            "label": "429 or >= 500?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_backoff",
+            "label": "calculateBackoff",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_capped",
+            "label": "capped at maxMs",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_stop",
+            "label": "Stop immediately",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_status",
+            "to": "n_retry_check",
+            "label": "shouldRetry"
+          },
+          {
+            "from": "n_retry_check",
+            "to": "n_backoff",
+            "label": "Yes"
+          },
+          {
+            "from": "n_backoff",
+            "to": "n_capped",
+            "label": "maxMs"
+          },
+          {
+            "from": "n_retry_check",
+            "to": "n_stop",
+            "label": "No (401/404)"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Exponential backoff doubles wait time per attempt and caps at maxMs.",
-            "values": {
-              "attempt": { "out": 1 },
-              "calculateBackoff": { "out": 2 },
-              "shouldRetryStatus": { "out": 3 }
+            "activeNodeId": "n_backoff",
+            "activeEdge": [
+              "n_retry_check",
+              "n_backoff"
+            ],
+            "visitedNodeIds": [
+              "n_status",
+              "n_retry_check",
+              "n_backoff"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "attempt": "data", "calculateBackoff": "ok", "shouldRetryStatus": "ok" },
-            "arrows": [["attempt", "calculateBackoff"]]
+            "tone": "data",
+            "values": {
+              "n_status": {
+                "out": 1
+              },
+              "n_backoff": {
+                "out": 2
+              },
+              "n_capped": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_status": "data",
+              "n_retry_check": "data",
+              "n_backoff": "ok",
+              "n_capped": "ok",
+              "n_stop": "idle"
+            }
           },
           {
             "at": "say11",
             "caption": "Different baseMs and maxMs values still double cleanly and obey the cap.",
-            "values": {
-              "attempt": { "text": "maxMs" },
-              "calculateBackoff": { "out": 4 },
-              "shouldRetryStatus": { "var": "calculateBackoff", "line": 1 }
+            "activeNodeId": "n_capped",
+            "activeEdge": [
+              "n_backoff",
+              "n_capped"
+            ],
+            "visitedNodeIds": [
+              "n_status",
+              "n_retry_check",
+              "n_backoff",
+              "n_capped"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "attempt": "data", "calculateBackoff": "ok", "shouldRetryStatus": "ok" },
-            "arrows": [["attempt", "calculateBackoff"]]
+            "tone": "ok",
+            "values": {
+              "n_backoff": {
+                "text": "maxMs"
+              },
+              "n_capped": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_status": "ok",
+              "n_retry_check": "ok",
+              "n_backoff": "ok",
+              "n_capped": "ok",
+              "n_stop": "idle"
+            }
           },
           {
             "at": "say12",
             "caption": "Retry transient server blips and stop immediately on client auth errors.",
-            "values": {
-              "attempt": { "text": "503" },
-              "calculateBackoff": { "text": "401" },
-              "shouldRetryStatus": { "out": 5 }
+            "activeNodeId": "n_stop",
+            "activeEdge": [
+              "n_retry_check",
+              "n_stop"
+            ],
+            "visitedNodeIds": [
+              "n_status",
+              "n_retry_check",
+              "n_stop"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "attempt": "ok", "calculateBackoff": "error", "shouldRetryStatus": "ok" },
-            "arrows": [["calculateBackoff", "shouldRetryStatus"]]
+            "tone": "error",
+            "values": {
+              "n_status": {
+                "text": "401"
+              },
+              "n_retry_check": {
+                "text": "503"
+              },
+              "n_stop": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "n_status": "data",
+              "n_retry_check": "data",
+              "n_backoff": "idle",
+              "n_capped": "idle",
+              "n_stop": "error"
+            }
           },
           {
-            "at": "say14",
-            "caption": "Cancel outdated search fetches inside useEffect with AbortController.",
-            "values": {
-              "attempt": { "text": "AbortController" },
-              "calculateBackoff": { "out": 4 },
-              "shouldRetryStatus": { "out": 5 }
+            "at": "say15",
+            "caption": "Trace backoff retries and status guards alongside AbortController cleanup.",
+            "activeNodeId": "n_capped",
+            "activeEdge": [
+              "n_backoff",
+              "n_capped"
+            ],
+            "visitedNodeIds": [
+              "n_status",
+              "n_retry_check",
+              "n_backoff",
+              "n_capped",
+              "n_stop"
+            ],
+            "branchLabel": {
+              "text": "AbortController"
             },
-            "tones": { "attempt": "ok", "calculateBackoff": "ok", "shouldRetryStatus": "ok" },
-            "arrows": [["attempt", "calculateBackoff"], ["calculateBackoff", "shouldRetryStatus"]]
+            "tone": "ok",
+            "values": {
+              "n_status": {
+                "out": 1
+              },
+              "n_backoff": {
+                "out": 3
+              },
+              "n_capped": {
+                "out": 4
+              },
+              "n_stop": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "n_status": "ok",
+              "n_retry_check": "ok",
+              "n_backoff": "ok",
+              "n_capped": "ok",
+              "n_stop": "error"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Network Resilience: Exponential Backoff Cap + Smart Status Filter",
+        "template": "decision-flow",
+        "title": "Smart Retry & Backoff Flow: status? -> 429 or >= 500? -> Backoff Cap",
         "nodes": [
-          { "id": "attempt", "label": "attempt", "tappable": true },
-          { "id": "calculateBackoff", "label": "calculateBackoff", "tappable": true },
-          { "id": "shouldRetryStatus", "label": "shouldRetryStatus", "tappable": true }
+          {
+            "id": "n_status",
+            "label": "status?",
+            "shape": "start",
+            "tappable": false
+          },
+          {
+            "id": "n_retry_check",
+            "label": "429 or >= 500?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_backoff",
+            "label": "calculateBackoff",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_capped",
+            "label": "capped at maxMs",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_stop",
+            "label": "Stop immediately",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_status",
+            "to": "n_retry_check",
+            "label": "shouldRetry"
+          },
+          {
+            "from": "n_retry_check",
+            "to": "n_backoff",
+            "label": "Yes"
+          },
+          {
+            "from": "n_backoff",
+            "to": "n_capped",
+            "label": "maxMs"
+          },
+          {
+            "from": "n_retry_check",
+            "to": "n_stop",
+            "label": "No (401/404)"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Exponential backoff doubles wait time per attempt and caps at maxMs.",
+            "activeNodeId": "n_backoff",
+            "activeEdge": [
+              "n_retry_check",
+              "n_backoff"
+            ],
+            "visitedNodeIds": [
+              "n_status",
+              "n_retry_check",
+              "n_backoff"
+            ],
+            "branchLabel": "attempt 0 (100/1000) -> 100ms",
+            "tone": "data",
             "values": {
-              "attempt": "attempt 0 (100/1000) -> 100ms",
-              "calculateBackoff": "attempt 1 (100/1000) -> 200ms",
-              "shouldRetryStatus": "attempt 2 (100/1000) -> 400ms"
+              "n_status": "attempt 0 (100/1000) -> 100ms",
+              "n_backoff": "attempt 1 (100/1000) -> 200ms",
+              "n_capped": "attempt 2 (100/1000) -> 400ms"
             },
-            "tones": { "attempt": "data", "calculateBackoff": "ok", "shouldRetryStatus": "ok" },
-            "arrows": [["attempt", "calculateBackoff"]]
+            "tones": {
+              "n_status": "data",
+              "n_retry_check": "data",
+              "n_backoff": "ok",
+              "n_capped": "ok",
+              "n_stop": "idle"
+            }
           },
           {
             "at": "say11",
             "caption": "Different baseMs and maxMs values still double cleanly and obey the cap.",
+            "activeNodeId": "n_capped",
+            "activeEdge": [
+              "n_backoff",
+              "n_capped"
+            ],
+            "visitedNodeIds": [
+              "n_status",
+              "n_retry_check",
+              "n_backoff",
+              "n_capped"
+            ],
+            "branchLabel": "attempt 4 (100/1000) -> 1000ms",
+            "tone": "ok",
             "values": {
-              "attempt": "Math.min(maxMs, baseMs * Math.pow(2, attempt))",
-              "calculateBackoff": "attempt 4 (100/1000) -> 1000ms (capped!)",
-              "shouldRetryStatus": "Caps cleanly for any baseMs / maxMs pair"
+              "n_backoff": "maxMs",
+              "n_capped": "attempt 4 (100/1000) -> 1000ms"
             },
-            "tones": { "attempt": "data", "calculateBackoff": "ok", "shouldRetryStatus": "ok" },
-            "arrows": [["attempt", "calculateBackoff"]]
+            "tones": {
+              "n_status": "ok",
+              "n_retry_check": "ok",
+              "n_backoff": "ok",
+              "n_capped": "ok",
+              "n_stop": "idle"
+            }
           },
           {
             "at": "say12",
             "caption": "Retry transient server blips and stop immediately on client auth errors.",
+            "activeNodeId": "n_stop",
+            "activeEdge": [
+              "n_retry_check",
+              "n_stop"
+            ],
+            "visitedNodeIds": [
+              "n_status",
+              "n_retry_check",
+              "n_stop"
+            ],
+            "branchLabel": "retry 503? true | retry 401? false",
+            "tone": "error",
             "values": {
-              "attempt": "503 / 429 -> worth retrying politely",
-              "calculateBackoff": "401 / 404 -> stop immediately!",
-              "shouldRetryStatus": "retry 503? true | retry 401? false"
+              "n_status": "401",
+              "n_retry_check": "503",
+              "n_stop": "retry 503? true | retry 401? false"
             },
-            "tones": { "attempt": "ok", "calculateBackoff": "error", "shouldRetryStatus": "ok" },
-            "arrows": [["calculateBackoff", "shouldRetryStatus"]]
+            "tones": {
+              "n_status": "data",
+              "n_retry_check": "data",
+              "n_backoff": "idle",
+              "n_capped": "idle",
+              "n_stop": "error"
+            }
           },
           {
-            "at": "say14",
-            "caption": "Cancel outdated search fetches inside useEffect with AbortController.",
+            "at": "say15",
+            "caption": "Trace backoff retries and status guards alongside AbortController cleanup.",
+            "activeNodeId": "n_capped",
+            "activeEdge": [
+              "n_backoff",
+              "n_capped"
+            ],
+            "visitedNodeIds": [
+              "n_status",
+              "n_retry_check",
+              "n_backoff",
+              "n_capped",
+              "n_stop"
+            ],
+            "branchLabel": "AbortController",
+            "tone": "ok",
             "values": {
-              "attempt": "return () => controller.abort() cleans stale searches",
-              "calculateBackoff": "attempt 4 (100/1000) -> 1000ms",
-              "shouldRetryStatus": "retry 503? true | retry 401? false"
+              "n_status": "attempt 0 (100/1000) -> 100ms",
+              "n_backoff": "attempt 2 (100/1000) -> 400ms",
+              "n_capped": "attempt 4 (100/1000) -> 1000ms",
+              "n_stop": "retry 503? true | retry 401? false"
             },
-            "tones": { "attempt": "ok", "calculateBackoff": "ok", "shouldRetryStatus": "ok" },
-            "arrows": [["attempt", "calculateBackoff"], ["calculateBackoff", "shouldRetryStatus"]]
+            "tones": {
+              "n_status": "ok",
+              "n_retry_check": "ok",
+              "n_backoff": "ok",
+              "n_capped": "ok",
+              "n_stop": "error"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

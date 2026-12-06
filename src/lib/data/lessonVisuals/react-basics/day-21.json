@@ -2,151 +2,444 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 21,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "The Prop Drilling Problem & Why React Context Exists",
       "codeHash": "ea6673162c7761dea0bf93ea6bbef555a4ea9b06ffb3f46a2020a9fdb697a5c2",
       "spec": {
-        "template": "compare",
-        "title": "Prop Drilling Through Middle Layers vs Direct React Context Channel",
-        "leftLabel": "Prop Drilling (4 Layers)",
-        "rightLabel": "React Context (Direct Read)",
+        "template": "analogy-scene",
+        "title": "Classroom Whiteboard (Provider) vs Passing Notes Down Every Row",
+        "sceneType": "family-tree",
+        "nodes": [
+          {
+            "id": "app",
+            "label": "App",
+            "role": "Prop Chain Root",
+            "tappable": true
+          },
+          {
+            "id": "provider",
+            "label": "Provider",
+            "role": "Whiteboard",
+            "tappable": true
+          },
+          {
+            "id": "sidebar",
+            "label": "Sidebar",
+            "parentId": "app",
+            "role": "Middle Layer",
+            "tappable": true
+          },
+          {
+            "id": "filter",
+            "label": "FilterPanel",
+            "parentId": "app",
+            "role": "Middle Layer",
+            "tappable": true
+          },
+          {
+            "id": "badge",
+            "label": "ThemeBadge",
+            "parentId": "provider",
+            "role": "Direct Consumer",
+            "tappable": true
+          },
+          {
+            "id": "chip",
+            "label": "UserChip",
+            "parentId": "provider",
+            "role": "Direct Consumer",
+            "tappable": true
+          }
+        ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Passing theme through DashboardLayout and Sidebar forwards unused props.",
-            "left": {
-              "code": "App -> Layout -> Sidebar -> Filter -> Badge",
-              "result": { "text": "Sidebar" },
-              "tone": "error",
-              "checks": []
+            "caption": "Forwarding theme through Sidebar and FilterPanel clutters middle layers.",
+            "activeId": "sidebar",
+            "activeIds": [
+              "app",
+              "sidebar",
+              "filter"
+            ],
+            "activePath": [
+              "app",
+              "sidebar"
+            ],
+            "callout": {
+              "text": "prop drilling"
             },
-            "right": {
-              "code": "Middle layers stay clean without theme prop",
-              "result": { "text": "ThemeBadge" },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "sidebar",
+            "statusBadge": {
+              "text": "DashboardLayout"
+            },
+            "tone": "error",
+            "values": {
+              "app": {
+                "text": "theme"
+              },
+              "provider": {
+                "text": "whiteboard"
+              },
+              "sidebar": {
+                "text": "middle"
+              },
+              "filter": {
+                "text": "paper note"
+              },
+              "badge": {
+                "text": "ThemeBadge"
+              },
+              "chip": {
+                "text": "UserChip"
+              }
+            },
+            "tones": {
+              "app": "data",
+              "provider": "idle",
+              "sidebar": "error",
+              "filter": "error",
+              "badge": "idle",
+              "chip": "idle"
             }
           },
           {
             "at": "say7",
-            "caption": "A classroom whiteboard lets any student read shared data directly.",
-            "left": {
-              "code": "Pass paper note down every row",
-              "result": { "text": "row" },
-              "tone": "idle",
-              "checks": []
+            "caption": "Posting on a shared classroom whiteboard lets students read directly.",
+            "activeId": "provider",
+            "activeIds": [
+              "provider",
+              "badge",
+              "chip"
+            ],
+            "activePath": [
+              "provider",
+              "badge"
+            ],
+            "callout": {
+              "text": "classroom whiteboard"
             },
-            "right": {
-              "code": "Post once on shared classroom whiteboard",
-              "result": { "text": "whiteboard" },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "provider",
+            "statusBadge": {
+              "text": "whiteboard"
+            },
+            "tone": "data",
+            "values": {
+              "app": {
+                "text": "App"
+              },
+              "provider": {
+                "var": "appProviders",
+                "line": 5
+              },
+              "sidebar": {
+                "text": "middle"
+              },
+              "filter": {
+                "text": "middle"
+              },
+              "badge": {
+                "text": "ThemeBadge"
+              },
+              "chip": {
+                "text": "UserChip"
+              }
+            },
+            "tones": {
+              "app": "idle",
+              "provider": "data",
+              "sidebar": "idle",
+              "filter": "idle",
+              "badge": "data",
+              "chip": "data"
             }
           },
           {
             "at": "say8",
-            "caption": "Place values in a Provider so deeply nested children use useContext.",
-            "left": {
-              "code": "Rewire 4 files when moving Badge",
-              "result": { "text": "prop" },
-              "tone": "error",
-              "checks": []
+            "caption": "Place shared data in a Provider so nested children call useContext.",
+            "activeId": "badge",
+            "activeIds": [
+              "provider",
+              "badge"
+            ],
+            "activePath": [
+              "provider",
+              "badge"
+            ],
+            "callout": {
+              "out": 1
             },
-            "right": {
-              "code": "const theme = useContext(ThemeContext)",
-              "result": { "var": "appProviders", "line": 5 },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "badge",
+            "statusBadge": {
+              "text": "useContext"
+            },
+            "tone": "ok",
+            "values": {
+              "app": {
+                "text": "App"
+              },
+              "provider": {
+                "var": "appProviders",
+                "line": 5
+              },
+              "sidebar": {
+                "text": "clean"
+              },
+              "filter": {
+                "text": "clean"
+              },
+              "badge": {
+                "out": 1
+              },
+              "chip": {
+                "text": "Maya"
+              }
+            },
+            "tones": {
+              "app": "idle",
+              "provider": "ok",
+              "sidebar": "ok",
+              "filter": "ok",
+              "badge": "ok",
+              "chip": "data"
             }
           },
           {
             "at": "say12",
-            "caption": "Read shared theme and user directly while missing keys use fallback.",
-            "left": {
-              "code": "readShared(appProviders, 'ctx_currency', 'USD')",
-              "result": { "out": 3 },
-              "tone": "data",
-              "checks": []
+            "caption": "Components read shared keys directly while missing keys use fallback.",
+            "activeId": "chip",
+            "activeIds": [
+              "provider",
+              "badge",
+              "chip"
+            ],
+            "activePath": [
+              "provider",
+              "chip"
+            ],
+            "callout": {
+              "out": 3
             },
-            "right": {
-              "code": "readShared(appProviders, 'ctx_theme', 'light')",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
+            "calloutTargetId": "chip",
+            "statusBadge": {
+              "out": 2
+            },
+            "tone": "ok",
+            "values": {
+              "app": {
+                "text": "App"
+              },
+              "provider": {
+                "var": "appProviders",
+                "line": 5
+              },
+              "sidebar": {
+                "text": "clean"
+              },
+              "filter": {
+                "text": "fallback"
+              },
+              "badge": {
+                "out": 1
+              },
+              "chip": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "app": "idle",
+              "provider": "ok",
+              "sidebar": "ok",
+              "filter": "data",
+              "badge": "ok",
+              "chip": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Prop Drilling Through Middle Layers vs Direct React Context Channel",
-        "leftLabel": "Prop Drilling (4 Layers)",
-        "rightLabel": "React Context (Direct Read)",
+        "template": "analogy-scene",
+        "title": "Classroom Whiteboard (Provider) vs Passing Notes Down Every Row",
+        "sceneType": "family-tree",
+        "nodes": [
+          {
+            "id": "app",
+            "label": "App",
+            "role": "Prop Chain Root",
+            "tappable": true
+          },
+          {
+            "id": "provider",
+            "label": "Provider",
+            "role": "Whiteboard",
+            "tappable": true
+          },
+          {
+            "id": "sidebar",
+            "label": "Sidebar",
+            "parentId": "app",
+            "role": "Middle Layer",
+            "tappable": true
+          },
+          {
+            "id": "filter",
+            "label": "FilterPanel",
+            "parentId": "app",
+            "role": "Middle Layer",
+            "tappable": true
+          },
+          {
+            "id": "badge",
+            "label": "ThemeBadge",
+            "parentId": "provider",
+            "role": "Direct Consumer",
+            "tappable": true
+          },
+          {
+            "id": "chip",
+            "label": "UserChip",
+            "parentId": "provider",
+            "role": "Direct Consumer",
+            "tappable": true
+          }
+        ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Passing theme through DashboardLayout and Sidebar forwards unused props.",
-            "left": {
-              "code": "App -> Layout -> Sidebar -> Filter -> Badge",
-              "result": "Layout, Sidebar, and FilterPanel never use theme",
-              "tone": "error",
-              "checks": []
+            "caption": "Forwarding theme through Sidebar and FilterPanel clutters middle layers.",
+            "activeId": "sidebar",
+            "activeIds": [
+              "app",
+              "sidebar",
+              "filter"
+            ],
+            "activePath": [
+              "app",
+              "sidebar"
+            ],
+            "callout": "prop drilling",
+            "calloutTargetId": "sidebar",
+            "statusBadge": "DashboardLayout",
+            "tone": "error",
+            "values": {
+              "app": "theme",
+              "provider": "whiteboard",
+              "sidebar": "middle",
+              "filter": "paper note",
+              "badge": "ThemeBadge",
+              "chip": "UserChip"
             },
-            "right": {
-              "code": "Middle layers stay clean without theme prop",
-              "result": "Only ThemeBadge subscribes to ThemeContext",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "app": "data",
+              "provider": "idle",
+              "sidebar": "error",
+              "filter": "error",
+              "badge": "idle",
+              "chip": "idle"
             }
           },
           {
             "at": "say7",
-            "caption": "A classroom whiteboard lets any student read shared data directly.",
-            "left": {
-              "code": "Pass paper note down every row",
-              "result": "Interrupts every middle classmate unnecessarily",
-              "tone": "idle",
-              "checks": []
+            "caption": "Posting on a shared classroom whiteboard lets students read directly.",
+            "activeId": "provider",
+            "activeIds": [
+              "provider",
+              "badge",
+              "chip"
+            ],
+            "activePath": [
+              "provider",
+              "badge"
+            ],
+            "callout": "classroom whiteboard",
+            "calloutTargetId": "provider",
+            "statusBadge": "whiteboard",
+            "tone": "data",
+            "values": {
+              "app": "App",
+              "provider": "{\"ctx_theme\":\"dark\",\"ctx_user\":\"Maya\"}",
+              "sidebar": "middle",
+              "filter": "middle",
+              "badge": "ThemeBadge",
+              "chip": "UserChip"
             },
-            "right": {
-              "code": "Post once on shared classroom whiteboard",
-              "result": "Any row glances up and reads directly",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "app": "idle",
+              "provider": "data",
+              "sidebar": "idle",
+              "filter": "idle",
+              "badge": "data",
+              "chip": "data"
             }
           },
           {
             "at": "say8",
-            "caption": "Place values in a Provider so deeply nested children use useContext.",
-            "left": {
-              "code": "Rewire 4 files when moving Badge",
-              "result": "Brittle prop chains break on layout moves",
-              "tone": "error",
-              "checks": []
+            "caption": "Place shared data in a Provider so nested children call useContext.",
+            "activeId": "badge",
+            "activeIds": [
+              "provider",
+              "badge"
+            ],
+            "activePath": [
+              "provider",
+              "badge"
+            ],
+            "callout": "ThemeBadge reads: dark",
+            "calloutTargetId": "badge",
+            "statusBadge": "useContext",
+            "tone": "ok",
+            "values": {
+              "app": "App",
+              "provider": "{\"ctx_theme\":\"dark\",\"ctx_user\":\"Maya\"}",
+              "sidebar": "clean",
+              "filter": "clean",
+              "badge": "ThemeBadge reads: dark",
+              "chip": "Maya"
             },
-            "right": {
-              "code": "const theme = useContext(ThemeContext)",
-              "result": "appProviders = { ctx_theme: 'dark', ctx_user: 'Maya' }",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "app": "idle",
+              "provider": "ok",
+              "sidebar": "ok",
+              "filter": "ok",
+              "badge": "ok",
+              "chip": "data"
             }
           },
           {
             "at": "say12",
-            "caption": "Read shared theme and user directly while missing keys use fallback.",
-            "left": {
-              "code": "readShared(appProviders, 'ctx_currency', 'USD')",
-              "result": "SalaryTag fallback: USD",
-              "tone": "data",
-              "checks": []
+            "caption": "Components read shared keys directly while missing keys use fallback.",
+            "activeId": "chip",
+            "activeIds": [
+              "provider",
+              "badge",
+              "chip"
+            ],
+            "activePath": [
+              "provider",
+              "chip"
+            ],
+            "callout": "SalaryTag fallback: USD",
+            "calloutTargetId": "chip",
+            "statusBadge": "UserChip reads: Maya",
+            "tone": "ok",
+            "values": {
+              "app": "App",
+              "provider": "{\"ctx_theme\":\"dark\",\"ctx_user\":\"Maya\"}",
+              "sidebar": "clean",
+              "filter": "fallback",
+              "badge": "ThemeBadge reads: dark",
+              "chip": "UserChip reads: Maya"
             },
-            "right": {
-              "code": "readShared(appProviders, 'ctx_theme', 'light')",
-              "result": "ThemeBadge reads: dark",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "app": "idle",
+              "provider": "ok",
+              "sidebar": "ok",
+              "filter": "data",
+              "badge": "ok",
+              "chip": "ok"
             }
           }
         ]
@@ -157,112 +450,406 @@
       "partTitle": "Creating a Context, Providers & Fallback Defaults with resolveContextValue()",
       "codeHash": "33b112c70a5eef32d96a0acf8ff7b3aedb967f39ff6a730ce5900f6e4f7603ea",
       "spec": {
-        "template": "flow",
-        "title": "resolveContextValue(providers, contextId, fallback): Preserving Falsy Values",
+        "template": "decision-flow",
+        "title": "resolveContextValue: providers[contextId] !== undefined? -> Preserves Falsy",
         "nodes": [
-          { "id": "providers", "label": "providers", "tappable": true },
-          { "id": "resolveContextValue", "label": "resolveContextValue", "tappable": true },
-          { "id": "fallback", "label": "fallback", "tappable": true }
+          {
+            "id": "n_providers",
+            "label": "providers",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "n_lookup",
+            "label": "providers[id]",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "d_defined",
+            "label": "!== undefined?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_keep",
+            "label": "Keep Value",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_fallback",
+            "label": "fallback",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_providers",
+            "to": "n_lookup",
+            "label": "read"
+          },
+          {
+            "from": "n_lookup",
+            "to": "d_defined",
+            "label": "check"
+          },
+          {
+            "from": "d_defined",
+            "to": "n_keep",
+            "label": "Yes defined"
+          },
+          {
+            "from": "d_defined",
+            "to": "n_fallback",
+            "label": "No missing"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Call createContext with a default value as your safety net fallback.",
-            "values": {
-              "providers": { "var": "providers", "line": 5 },
-              "resolveContextValue": { "var": "resolveContextValue", "line": 1 },
-              "fallback": { "text": "light" }
+            "caption": "Call createContext with a default safety net when no Provider exists.",
+            "activeNodeId": "n_fallback",
+            "activeEdge": [
+              "d_defined",
+              "n_fallback"
+            ],
+            "visitedNodeIds": [
+              "n_providers",
+              "n_lookup",
+              "d_defined",
+              "n_fallback"
+            ],
+            "branchLabel": {
+              "text": "safety net"
             },
-            "tones": { "providers": "data", "resolveContextValue": "data", "fallback": "idle" },
-            "arrows": [["providers", "resolveContextValue"]]
+            "tone": "data",
+            "values": {
+              "n_providers": {
+                "var": "providers",
+                "line": 5
+              },
+              "n_lookup": {
+                "text": "contextId"
+              },
+              "n_fallback": {
+                "text": "light"
+              }
+            },
+            "tones": {
+              "n_providers": "data",
+              "n_lookup": "data",
+              "d_defined": "data",
+              "n_keep": "idle",
+              "n_fallback": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Using logical OR throws away real falsy provider values silently.",
-            "values": {
-              "providers": { "text": "false" },
-              "resolveContextValue": { "text": "||" },
-              "fallback": { "text": "true" }
+            "caption": "Logical OR discards valid falsy provider values and triggers fallback.",
+            "activeNodeId": "n_fallback",
+            "activeEdge": [
+              "d_defined",
+              "n_fallback"
+            ],
+            "visitedNodeIds": [
+              "n_providers",
+              "n_lookup",
+              "d_defined",
+              "n_fallback"
+            ],
+            "branchLabel": {
+              "text": "|| fallback"
             },
-            "tones": { "providers": "data", "resolveContextValue": "error", "fallback": "error" },
-            "arrows": [["providers", "resolveContextValue"], ["fallback", "resolveContextValue"]]
+            "tone": "error",
+            "values": {
+              "n_providers": {
+                "text": "false"
+              },
+              "n_lookup": {
+                "text": "falsy"
+              },
+              "d_defined": {
+                "text": "||"
+              },
+              "n_fallback": {
+                "text": "fallback"
+              }
+            },
+            "tones": {
+              "n_providers": "data",
+              "n_lookup": "error",
+              "d_defined": "error",
+              "n_keep": "idle",
+              "n_fallback": "error"
+            }
           },
           {
             "at": "say9",
-            "caption": "Check not undefined so false, zero, and empty strings survive intact.",
-            "values": {
-              "providers": { "out": 3 },
-              "resolveContextValue": { "out": 4 },
-              "fallback": { "out": 5 }
+            "caption": "Checking not undefined preserves real provider values via fallback rule.",
+            "activeNodeId": "n_keep",
+            "activeEdge": [
+              "d_defined",
+              "n_keep"
+            ],
+            "visitedNodeIds": [
+              "n_providers",
+              "n_lookup",
+              "d_defined",
+              "n_keep"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "providers": "ok", "resolveContextValue": "ok", "fallback": "ok" },
-            "arrows": [["providers", "resolveContextValue"]]
+            "tone": "ok",
+            "values": {
+              "n_providers": {
+                "var": "providers",
+                "line": 5
+              },
+              "n_lookup": {
+                "out": 3
+              },
+              "d_defined": {
+                "text": "!== undefined"
+              },
+              "n_keep": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_providers": "ok",
+              "n_lookup": "ok",
+              "d_defined": "ok",
+              "n_keep": "ok",
+              "n_fallback": "idle"
+            }
           },
           {
             "at": "say14",
-            "caption": "Trace theme, missing locale, and falsy provider values step by step.",
-            "values": {
-              "providers": { "out": 1 },
-              "resolveContextValue": { "out": 3 },
-              "fallback": { "out": 2 }
+            "caption": "Trace existing keys, missing locale fallback, and preserved falsy values.",
+            "activeNodeId": "n_keep",
+            "activeEdge": [
+              "d_defined",
+              "n_keep"
+            ],
+            "visitedNodeIds": [
+              "n_providers",
+              "n_lookup",
+              "d_defined",
+              "n_keep",
+              "n_fallback"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "providers": "ok", "resolveContextValue": "ok", "fallback": "data" },
-            "arrows": [["providers", "resolveContextValue"], ["fallback", "resolveContextValue"]]
+            "tone": "ok",
+            "values": {
+              "n_providers": {
+                "out": 1
+              },
+              "n_lookup": {
+                "out": 3
+              },
+              "d_defined": {
+                "out": 4
+              },
+              "n_keep": {
+                "out": 5
+              },
+              "n_fallback": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_providers": "ok",
+              "n_lookup": "ok",
+              "d_defined": "ok",
+              "n_keep": "ok",
+              "n_fallback": "data"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "resolveContextValue(providers, contextId, fallback): Preserving Falsy Values",
+        "template": "decision-flow",
+        "title": "resolveContextValue: providers[contextId] !== undefined? -> Preserves Falsy",
         "nodes": [
-          { "id": "providers", "label": "providers", "tappable": true },
-          { "id": "resolveContextValue", "label": "resolveContextValue", "tappable": true },
-          { "id": "fallback", "label": "fallback", "tappable": true }
+          {
+            "id": "n_providers",
+            "label": "providers",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "n_lookup",
+            "label": "providers[id]",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "d_defined",
+            "label": "!== undefined?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_keep",
+            "label": "Keep Value",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_fallback",
+            "label": "fallback",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_providers",
+            "to": "n_lookup",
+            "label": "read"
+          },
+          {
+            "from": "n_lookup",
+            "to": "d_defined",
+            "label": "check"
+          },
+          {
+            "from": "d_defined",
+            "to": "n_keep",
+            "label": "Yes defined"
+          },
+          {
+            "from": "d_defined",
+            "to": "n_fallback",
+            "label": "No missing"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Call createContext with a default value as your safety net fallback.",
+            "caption": "Call createContext with a default safety net when no Provider exists.",
+            "activeNodeId": "n_fallback",
+            "activeEdge": [
+              "d_defined",
+              "n_fallback"
+            ],
+            "visitedNodeIds": [
+              "n_providers",
+              "n_lookup",
+              "d_defined",
+              "n_fallback"
+            ],
+            "branchLabel": "safety net",
+            "tone": "data",
             "values": {
-              "providers": "{ ctx_theme: 'dark', ctx_compact: false, ctx_count: 0 }",
-              "resolveContextValue": "Checks providers[contextId] !== undefined",
-              "fallback": "Safety net when key is missing"
+              "n_providers": "{\"ctx_theme\":\"dark\",\"ctx_compact\":false,\"…",
+              "n_lookup": "contextId",
+              "n_fallback": "light"
             },
-            "tones": { "providers": "data", "resolveContextValue": "data", "fallback": "idle" },
-            "arrows": [["providers", "resolveContextValue"]]
+            "tones": {
+              "n_providers": "data",
+              "n_lookup": "data",
+              "d_defined": "data",
+              "n_keep": "idle",
+              "n_fallback": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Using logical OR throws away real falsy provider values silently.",
+            "caption": "Logical OR discards valid falsy provider values and triggers fallback.",
+            "activeNodeId": "n_fallback",
+            "activeEdge": [
+              "d_defined",
+              "n_fallback"
+            ],
+            "visitedNodeIds": [
+              "n_providers",
+              "n_lookup",
+              "d_defined",
+              "n_fallback"
+            ],
+            "branchLabel": "|| fallback",
+            "tone": "error",
             "values": {
-              "providers": "ctx_compact is false (real value!)",
-              "resolveContextValue": "Buggy || treats false/0/'' as missing",
-              "fallback": "Wrongly overwrites false with true!"
+              "n_providers": "false",
+              "n_lookup": "falsy",
+              "d_defined": "||",
+              "n_fallback": "fallback"
             },
-            "tones": { "providers": "data", "resolveContextValue": "error", "fallback": "error" },
-            "arrows": [["providers", "resolveContextValue"], ["fallback", "resolveContextValue"]]
+            "tones": {
+              "n_providers": "data",
+              "n_lookup": "error",
+              "d_defined": "error",
+              "n_keep": "idle",
+              "n_fallback": "error"
+            }
           },
           {
             "at": "say9",
-            "caption": "Check not undefined so false, zero, and empty strings survive intact.",
+            "caption": "Checking not undefined preserves real provider values via fallback rule.",
+            "activeNodeId": "n_keep",
+            "activeEdge": [
+              "d_defined",
+              "n_keep"
+            ],
+            "visitedNodeIds": [
+              "n_providers",
+              "n_lookup",
+              "d_defined",
+              "n_keep"
+            ],
+            "branchLabel": "compact: false",
+            "tone": "ok",
             "values": {
-              "providers": "compact: false",
-              "resolveContextValue": "count: 0 (preserved!)",
-              "fallback": "query length: 0 (empty string kept!)"
+              "n_providers": "{\"ctx_theme\":\"dark\",\"ctx_compact\":false,\"…",
+              "n_lookup": "compact: false",
+              "d_defined": "!== undefined",
+              "n_keep": "count: 0"
             },
-            "tones": { "providers": "ok", "resolveContextValue": "ok", "fallback": "ok" },
-            "arrows": [["providers", "resolveContextValue"]]
+            "tones": {
+              "n_providers": "ok",
+              "n_lookup": "ok",
+              "d_defined": "ok",
+              "n_keep": "ok",
+              "n_fallback": "idle"
+            }
           },
           {
             "at": "say14",
-            "caption": "Trace theme, missing locale, and falsy provider values step by step.",
+            "caption": "Trace existing keys, missing locale fallback, and preserved falsy values.",
+            "activeNodeId": "n_keep",
+            "activeEdge": [
+              "d_defined",
+              "n_keep"
+            ],
+            "visitedNodeIds": [
+              "n_providers",
+              "n_lookup",
+              "d_defined",
+              "n_keep",
+              "n_fallback"
+            ],
+            "branchLabel": "query length: 0",
+            "tone": "ok",
             "values": {
-              "providers": "theme: dark",
-              "resolveContextValue": "compact: false",
-              "fallback": "locale: en-US (key missing -> fallback)"
+              "n_providers": "theme: dark",
+              "n_lookup": "compact: false",
+              "d_defined": "count: 0",
+              "n_keep": "query length: 0",
+              "n_fallback": "locale: en-US"
             },
-            "tones": { "providers": "ok", "resolveContextValue": "ok", "fallback": "data" },
-            "arrows": [["providers", "resolveContextValue"], ["fallback", "resolveContextValue"]]
+            "tones": {
+              "n_providers": "ok",
+              "n_lookup": "ok",
+              "d_defined": "ok",
+              "n_keep": "ok",
+              "n_fallback": "data"
+            }
           }
         ]
       }
@@ -272,104 +859,231 @@
       "partTitle": "Nested Providers, Scoped Overrides & Safe Custom Hooks like useTheme()",
       "codeHash": "bcdecace1bf6d49edacd7e41f35cd658fe8413db9c1a8403a3361262f249a72e",
       "spec": {
-        "template": "boxes",
-        "title": "Nested Provider Scopes: Nearest Override Wins + Guarded Custom Hooks",
-        "boxes": [
-          { "id": "scopes", "label": "scopes", "tappable": true },
-          { "id": "resolveNearest", "label": "resolveNearest", "tappable": true },
-          { "id": "AuthProvider", "label": "AuthProvider", "tappable": true }
+        "template": "component-tree",
+        "title": "Nested Providers: App (Theme: dark, User: Maya) -> PreviewModal (light) -> Badge",
+        "nodes": [
+          {
+            "id": "AppProvider",
+            "name": "<AppProvider />",
+            "props": {
+              "theme": "dark",
+              "user": "Maya"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "Header",
+            "name": "<Header />",
+            "props": {
+              "theme": "dark"
+            },
+            "tone": "idle"
+          },
+          {
+            "id": "PreviewModal",
+            "name": "<PreviewModal />",
+            "props": {
+              "theme": "light"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "Badge",
+            "name": "<Badge />",
+            "props": {
+              "theme": "light",
+              "user": "Maya"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "React walks upwards and stops at the nearest matching Provider above.",
-            "values": {
-              "scopes": { "var": "scopes", "line": 8 },
-              "resolveNearest": { "var": "resolveNearest", "line": 1 },
-              "AuthProvider": { "text": "" }
+            "caption": "React walks upward and stops at the nearest matching Provider above.",
+            "activeId": "AppProvider",
+            "reRenderingIds": [
+              "AppProvider"
+            ],
+            "propsPassed": {
+              "from": "AppProvider",
+              "to": "PreviewModal",
+              "propName": "scopes",
+              "value": {
+                "var": "scopes",
+                "line": 8
+              }
             },
-            "tones": { "scopes": "data", "resolveNearest": "data", "AuthProvider": "idle" }
+            "tone": "data"
           },
           {
             "at": "say5",
-            "caption": "Scan nested scopes from innermost modal to outermost app root.",
-            "values": {
-              "scopes": { "text": "light" },
-              "resolveNearest": { "out": 1 },
-              "AuthProvider": { "text": "" }
+            "caption": "Scanning nested scopes backwards lets the closest modal override win.",
+            "activeId": "PreviewModal",
+            "reRenderingIds": [
+              "PreviewModal",
+              "Badge"
+            ],
+            "propsPassed": {
+              "from": "PreviewModal",
+              "to": "Badge",
+              "propName": "theme",
+              "value": {
+                "out": 1
+              }
             },
-            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "idle" }
+            "tone": "ok"
           },
           {
             "at": "say6",
-            "caption": "Inner modal overrides theme to light while inheriting user Maya.",
-            "values": {
-              "scopes": { "out": 1 },
-              "resolveNearest": { "out": 2 },
-              "AuthProvider": { "out": 3 }
+            "caption": "Modal overrides theme to light while inheriting user Maya from outer root.",
+            "activeId": "Badge",
+            "reRenderingIds": [
+              "Badge"
+            ],
+            "propsPassed": {
+              "from": "AppProvider",
+              "to": "Badge",
+              "propName": "user",
+              "value": {
+                "out": 2
+              }
             },
-            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "data" }
+            "tone": "ok"
           },
           {
             "at": "say11",
-            "caption": "Guard custom hooks to throw a clear error when Provider is missing.",
-            "values": {
-              "scopes": { "text": "useAuth" },
-              "resolveNearest": { "out": 2 },
-              "AuthProvider": { "text": "AuthProvider" }
+            "caption": "Guarded custom hooks throw a clear error when called outside a Provider.",
+            "activeId": "Badge",
+            "reRenderingIds": [
+              "AppProvider",
+              "PreviewModal",
+              "Badge"
+            ],
+            "propsPassed": {
+              "from": "PreviewModal",
+              "to": "Badge",
+              "propName": "locale",
+              "value": {
+                "out": 3
+              }
             },
-            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "ok" }
+            "eventFired": {
+              "from": "Badge",
+              "to": "AppProvider",
+              "eventName": "UseTheme"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Nested Provider Scopes: Nearest Override Wins + Guarded Custom Hooks",
-        "boxes": [
-          { "id": "scopes", "label": "scopes", "tappable": true },
-          { "id": "resolveNearest", "label": "resolveNearest", "tappable": true },
-          { "id": "AuthProvider", "label": "AuthProvider", "tappable": true }
+        "template": "component-tree",
+        "title": "Nested Providers: App (Theme: dark, User: Maya) -> PreviewModal (light) -> Badge",
+        "nodes": [
+          {
+            "id": "AppProvider",
+            "name": "<AppProvider />",
+            "props": {
+              "theme": "dark",
+              "user": "Maya"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "Header",
+            "name": "<Header />",
+            "props": {
+              "theme": "dark"
+            },
+            "tone": "idle"
+          },
+          {
+            "id": "PreviewModal",
+            "name": "<PreviewModal />",
+            "props": {
+              "theme": "light"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "Badge",
+            "name": "<Badge />",
+            "props": {
+              "theme": "light",
+              "user": "Maya"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "React walks upwards and stops at the nearest matching Provider above.",
-            "values": {
-              "scopes": "Outer: { theme: 'dark', user: 'Maya' } -> Inner: { theme: 'light' }",
-              "resolveNearest": "Walks backwards from innermost to outermost",
-              "AuthProvider": "(custom hook wrapper ready)"
+            "caption": "React walks upward and stops at the nearest matching Provider above.",
+            "activeId": "AppProvider",
+            "reRenderingIds": [
+              "AppProvider"
+            ],
+            "propsPassed": {
+              "from": "AppProvider",
+              "to": "PreviewModal",
+              "propName": "scopes",
+              "value": "[{\"ctx_theme\":\"dark\",\"ctx_user\":\"Maya\"},{\"ctx_theme\":\"light\"}]"
             },
-            "tones": { "scopes": "data", "resolveNearest": "data", "AuthProvider": "idle" }
+            "tone": "data"
           },
           {
             "at": "say5",
-            "caption": "Scan nested scopes from innermost modal to outermost app root.",
-            "values": {
-              "scopes": "Inner PreviewModal overrides ctx_theme to 'light'",
-              "resolveNearest": "modal theme: light (nearest wins!)",
-              "AuthProvider": "(next: check outer user scope)"
+            "caption": "Scanning nested scopes backwards lets the closest modal override win.",
+            "activeId": "PreviewModal",
+            "reRenderingIds": [
+              "PreviewModal",
+              "Badge"
+            ],
+            "propsPassed": {
+              "from": "PreviewModal",
+              "to": "Badge",
+              "propName": "theme",
+              "value": "modal theme: light"
             },
-            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "idle" }
+            "tone": "ok"
           },
           {
             "at": "say6",
-            "caption": "Inner modal overrides theme to light while inheriting user Maya.",
-            "values": {
-              "scopes": "modal theme: light",
-              "resolveNearest": "modal user: Maya (inherited from root)",
-              "AuthProvider": "modal locale: en-US (fallback)"
+            "caption": "Modal overrides theme to light while inheriting user Maya from outer root.",
+            "activeId": "Badge",
+            "reRenderingIds": [
+              "Badge"
+            ],
+            "propsPassed": {
+              "from": "AppProvider",
+              "to": "Badge",
+              "propName": "user",
+              "value": "modal user: Maya"
             },
-            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "data" }
+            "tone": "ok"
           },
           {
             "at": "say11",
-            "caption": "Guard custom hooks to throw a clear error when Provider is missing.",
-            "values": {
-              "scopes": "useAuth() hides useContext + AuthContext boilerplate",
-              "resolveNearest": "modal user: Maya",
-              "AuthProvider": "if (!ctx) throw new Error('useAuth must be used inside AuthProvider')"
+            "caption": "Guarded custom hooks throw a clear error when called outside a Provider.",
+            "activeId": "Badge",
+            "reRenderingIds": [
+              "AppProvider",
+              "PreviewModal",
+              "Badge"
+            ],
+            "propsPassed": {
+              "from": "PreviewModal",
+              "to": "Badge",
+              "propName": "locale",
+              "value": "modal locale: en-US"
             },
-            "tones": { "scopes": "ok", "resolveNearest": "ok", "AuthProvider": "ok" }
+            "eventFired": {
+              "from": "Badge",
+              "to": "AppProvider",
+              "eventName": "UseTheme"
+            },
+            "tone": "ok"
           }
         ]
       }
@@ -380,147 +1094,196 @@
       "codeHash": "d5d0ab260f783e4288d939841d321f3fefc77ff2b62811d16cdd34b325bc008c",
       "spec": {
         "template": "compare",
-        "title": "Object.is Reference Stability: Fresh Inline Function vs Stable Reference",
+        "title": "Object.is Reference Stability: Fresh Inline () => {} vs Stable Reference",
         "leftLabel": "Fresh Inline () => {} (Re-Renders)",
         "rightLabel": "Stable Reference (Bypass Render)",
         "steps": [
           {
             "at": "say2",
-            "caption": "React compares old and next Provider values using Object.is checks.",
+            "caption": "React compares previous and next values using Object.is checks.",
             "left": {
               "code": "Object.is(prev, next) === false",
-              "result": { "text": "false" },
+              "result": {
+                "text": "false"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Wakes up every consumer to re-render"
+              ]
             },
             "right": {
               "code": "Object.is(prev, next) === true",
-              "result": { "var": "canDispatchBypassRender", "line": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Consumers safely skip re-rendering"
+              ]
             }
           },
           {
             "at": "say6",
-            "caption": "Two separate inline arrow functions have different identities in memory.",
+            "caption": "Two inline arrow functions create separate memory identities.",
             "left": {
               "code": "canDispatchBypassRender(d1, () => {})",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Fresh inline expression allocates new identity"
+              ]
             },
             "right": {
               "code": "canDispatchBypassRender(d1, d1)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Identical function reference matches cleanly"
+              ]
             }
           },
           {
             "at": "say9",
-            "caption": "Split changing state from stable updaters so action buttons stay calm.",
+            "caption": "Split changing state from stable updater functions into separate contexts.",
             "left": {
               "code": "One giant { status, setStatus } object",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "New wrapper object forces action buttons to re-render"
+              ]
             },
             "right": {
               "code": "FilterStateContext + FilterSetContext",
-              "result": { "out": 4 },
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Stable updater context keeps buttons calm"
+              ]
             }
           },
           {
             "at": "say13",
-            "caption": "Verify same references bypass rendering while fresh functions re-render.",
+            "caption": "Same references and NaN bypass while fresh inline functions re-render.",
             "left": {
               "code": "canDispatchBypassRender(d1, d2)",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Distinct arrow functions return false"
+              ]
             },
             "right": {
               "code": "canDispatchBypassRender(NaN, NaN)",
-              "result": { "out": 5 },
+              "result": {
+                "out": 5
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Object.is treats NaN vs NaN as equal"
+              ]
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Object.is Reference Stability: Fresh Inline Function vs Stable Reference",
+        "title": "Object.is Reference Stability: Fresh Inline () => {} vs Stable Reference",
         "leftLabel": "Fresh Inline () => {} (Re-Renders)",
         "rightLabel": "Stable Reference (Bypass Render)",
         "steps": [
           {
             "at": "say2",
-            "caption": "React compares old and next Provider values using Object.is checks.",
+            "caption": "React compares previous and next values using Object.is checks.",
             "left": {
               "code": "Object.is(prev, next) === false",
-              "result": "Wakes up every consumer to re-render",
+              "result": "false",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Wakes up every consumer to re-render"
+              ]
             },
             "right": {
               "code": "Object.is(prev, next) === true",
-              "result": "Value unchanged -> consumers skip work",
+              "result": "same ref d1, d1: true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Consumers safely skip re-rendering"
+              ]
             }
           },
           {
             "at": "say6",
-            "caption": "Two separate inline arrow functions have different identities in memory.",
+            "caption": "Two inline arrow functions create separate memory identities.",
             "left": {
               "code": "canDispatchBypassRender(d1, () => {})",
               "result": "fresh inline fn: false",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Fresh inline expression allocates new identity"
+              ]
             },
             "right": {
               "code": "canDispatchBypassRender(d1, d1)",
               "result": "same ref d1, d1: true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Identical function reference matches cleanly"
+              ]
             }
           },
           {
             "at": "say9",
-            "caption": "Split changing state from stable updaters so action buttons stay calm.",
+            "caption": "Split changing state from stable updater functions into separate contexts.",
             "left": {
               "code": "One giant { status, setStatus } object",
-              "result": "different fn d1, d2: false (extra re-renders)",
+              "result": "different fn d1, d2: false",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "New wrapper object forces action buttons to re-render"
+              ]
             },
             "right": {
               "code": "FilterStateContext + FilterSetContext",
-              "result": "same primitive: true (buttons stay calm)",
+              "result": "same primitive: true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Stable updater context keeps buttons calm"
+              ]
             }
           },
           {
             "at": "say13",
-            "caption": "Verify same references bypass rendering while fresh functions re-render.",
+            "caption": "Same references and NaN bypass while fresh inline functions re-render.",
             "left": {
               "code": "canDispatchBypassRender(d1, d2)",
               "result": "different fn d1, d2: false",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Distinct arrow functions return false"
+              ]
             },
             "right": {
               "code": "canDispatchBypassRender(NaN, NaN)",
-              "result": "NaN vs NaN: true (Object.is handles NaN!)",
+              "result": "NaN vs NaN: true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Object.is treats NaN vs NaN as equal"
+              ]
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -528,112 +1291,483 @@
       "partTitle": "Choosing the Right Tool in PinIT: Props vs Local State vs React Context",
       "codeHash": "8ec703207df340fc9e7295ecea0d370d9f3272ee3ab157c6809bcf535cbf265b",
       "spec": {
-        "template": "flow",
-        "title": "PinIT Provider Stack: Root Settings -> Scoped Modal -> Stable Setters",
+        "template": "architecture-map",
+        "title": "PinIT Data Architecture: Local useState | Direct Props | Context Providers",
+        "groups": [
+          {
+            "id": "g_local",
+            "label": "Local useState",
+            "tone": "data"
+          },
+          {
+            "id": "g_props",
+            "label": "Direct Props",
+            "tone": "ok"
+          },
+          {
+            "id": "g_ctx",
+            "label": "Context Providers",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "rootProviders", "label": "rootProviders", "tappable": true },
-          { "id": "modalProviders", "label": "modalProviders", "tappable": true },
-          { "id": "stableSetter", "label": "stableSetter", "tappable": true }
+          {
+            "id": "n_dropdown",
+            "label": "useState",
+            "groupId": "g_local",
+            "subtitle": "Single Widget UI",
+            "tappable": true
+          },
+          {
+            "id": "n_card",
+            "label": "JobCard",
+            "groupId": "g_props",
+            "subtitle": "Transparent Props",
+            "tappable": true
+          },
+          {
+            "id": "n_root",
+            "label": "rootProviders",
+            "groupId": "g_ctx",
+            "subtitle": "App Theme & Auth",
+            "tappable": true
+          },
+          {
+            "id": "n_modal",
+            "label": "modalProviders",
+            "groupId": "g_ctx",
+            "subtitle": "Scoped Override",
+            "tappable": true
+          },
+          {
+            "id": "n_setter",
+            "label": "stableSetter",
+            "groupId": "g_ctx",
+            "subtitle": "Object.is Stable",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_dropdown",
+            "to": "n_card",
+            "label": "local UI"
+          },
+          {
+            "from": "n_card",
+            "to": "n_root",
+            "label": "props"
+          },
+          {
+            "from": "n_root",
+            "to": "n_modal",
+            "label": "override",
+            "dashed": true
+          },
+          {
+            "from": "n_root",
+            "to": "n_setter",
+            "label": "Object.is"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Keep single-component UI state inside local useState right where used.",
-            "values": {
-              "rootProviders": { "var": "rootProviders", "line": 9 },
-              "modalProviders": { "text": "" },
-              "stableSetter": { "text": "" }
+            "caption": "Keep single-component dropdown state inside local useState.",
+            "activeGroupId": "g_local",
+            "activeNodeId": "n_dropdown",
+            "activeEdge": [
+              "n_dropdown",
+              "n_card"
+            ],
+            "packetLabel": {
+              "text": "local useState"
             },
-            "tones": { "rootProviders": "data", "modalProviders": "idle", "stableSetter": "idle" },
-            "arrows": [["rootProviders", "modalProviders"]]
+            "tone": "data",
+            "values": {
+              "n_dropdown": {
+                "text": "dropdown"
+              },
+              "n_card": {
+                "text": "JobCard"
+              },
+              "n_root": {
+                "var": "rootProviders",
+                "line": 9
+              },
+              "n_modal": {
+                "text": "modal"
+              },
+              "n_setter": {
+                "text": "Object.is"
+              }
+            },
+            "badges": {
+              "n_dropdown": "single widget"
+            },
+            "tones": {
+              "n_dropdown": "data",
+              "n_card": "idle",
+              "n_root": "idle",
+              "n_modal": "idle",
+              "n_setter": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Pass direct parent-to-child data through normal transparent props.",
-            "values": {
-              "rootProviders": { "out": 1 },
-              "modalProviders": { "var": "modalProviders", "line": 10 },
-              "stableSetter": { "text": "" }
+            "caption": "Pass parent data down to JobCard cleanly through normal props.",
+            "activeGroupId": "g_props",
+            "activeNodeId": "n_card",
+            "activeEdge": [
+              "n_card",
+              "n_root"
+            ],
+            "packetLabel": {
+              "text": "normal props"
             },
-            "tones": { "rootProviders": "ok", "modalProviders": "data", "stableSetter": "idle" },
-            "arrows": [["rootProviders", "modalProviders"]]
+            "tone": "ok",
+            "values": {
+              "n_dropdown": {
+                "text": "useState"
+              },
+              "n_card": {
+                "text": "title={job.title}"
+              },
+              "n_root": {
+                "var": "rootProviders",
+                "line": 9
+              },
+              "n_modal": {
+                "var": "modalProviders",
+                "line": 10
+              },
+              "n_setter": {
+                "text": "Object.is"
+              }
+            },
+            "badges": {
+              "n_card": "transparent"
+            },
+            "tones": {
+              "n_dropdown": "ok",
+              "n_card": "ok",
+              "n_root": "data",
+              "n_modal": "idle",
+              "n_setter": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Reserve React Context for app-wide settings shared across many screens.",
-            "values": {
-              "rootProviders": { "out": 1 },
-              "modalProviders": { "out": 2 },
-              "stableSetter": { "out": 3 }
+            "caption": "Reserve React Context for app-wide theme, user, and currency settings.",
+            "activeGroupId": "g_ctx",
+            "activeNodeId": "n_root",
+            "activeEdges": [
+              [
+                "n_root",
+                "n_modal"
+              ],
+              [
+                "n_root",
+                "n_setter"
+              ]
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "rootProviders": "ok", "modalProviders": "ok", "stableSetter": "data" },
-            "arrows": [["rootProviders", "modalProviders"], ["modalProviders", "stableSetter"]]
+            "tone": "ok",
+            "values": {
+              "n_dropdown": {
+                "text": "useState"
+              },
+              "n_card": {
+                "text": "JobCard"
+              },
+              "n_root": {
+                "out": 1
+              },
+              "n_modal": {
+                "out": 2
+              },
+              "n_setter": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "n_root": "dark",
+              "n_modal": "light"
+            },
+            "tones": {
+              "n_dropdown": "ok",
+              "n_card": "ok",
+              "n_root": "ok",
+              "n_modal": "ok",
+              "n_setter": "data"
+            }
           },
           {
             "at": "say12",
-            "caption": "Verify root dark theme, modal light override, fallback, and stability.",
-            "values": {
-              "rootProviders": { "out": 1 },
-              "modalProviders": { "out": 2 },
-              "stableSetter": { "out": 4 }
+            "caption": "Verify root dark theme, modal light override, fallback, and setter bypass.",
+            "activeGroupId": "g_ctx",
+            "activeNodeId": "n_setter",
+            "activeEdges": [
+              [
+                "n_root",
+                "n_modal"
+              ],
+              [
+                "n_root",
+                "n_setter"
+              ]
+            ],
+            "packetLabel": {
+              "out": 4
             },
-            "tones": { "rootProviders": "ok", "modalProviders": "ok", "stableSetter": "ok" },
-            "arrows": [["rootProviders", "modalProviders"], ["modalProviders", "stableSetter"]]
+            "tone": "ok",
+            "values": {
+              "n_dropdown": {
+                "text": "useState"
+              },
+              "n_card": {
+                "text": "JobCard"
+              },
+              "n_root": {
+                "out": 1
+              },
+              "n_modal": {
+                "out": 2
+              },
+              "n_setter": {
+                "out": 4
+              }
+            },
+            "badges": {
+              "n_root": {
+                "out": 3
+              },
+              "n_setter": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_dropdown": "ok",
+              "n_card": "ok",
+              "n_root": "ok",
+              "n_modal": "ok",
+              "n_setter": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "PinIT Provider Stack: Root Settings -> Scoped Modal -> Stable Setters",
+        "template": "architecture-map",
+        "title": "PinIT Data Architecture: Local useState | Direct Props | Context Providers",
+        "groups": [
+          {
+            "id": "g_local",
+            "label": "Local useState",
+            "tone": "data"
+          },
+          {
+            "id": "g_props",
+            "label": "Direct Props",
+            "tone": "ok"
+          },
+          {
+            "id": "g_ctx",
+            "label": "Context Providers",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "rootProviders", "label": "rootProviders", "tappable": true },
-          { "id": "modalProviders", "label": "modalProviders", "tappable": true },
-          { "id": "stableSetter", "label": "stableSetter", "tappable": true }
+          {
+            "id": "n_dropdown",
+            "label": "useState",
+            "groupId": "g_local",
+            "subtitle": "Single Widget UI",
+            "tappable": true
+          },
+          {
+            "id": "n_card",
+            "label": "JobCard",
+            "groupId": "g_props",
+            "subtitle": "Transparent Props",
+            "tappable": true
+          },
+          {
+            "id": "n_root",
+            "label": "rootProviders",
+            "groupId": "g_ctx",
+            "subtitle": "App Theme & Auth",
+            "tappable": true
+          },
+          {
+            "id": "n_modal",
+            "label": "modalProviders",
+            "groupId": "g_ctx",
+            "subtitle": "Scoped Override",
+            "tappable": true
+          },
+          {
+            "id": "n_setter",
+            "label": "stableSetter",
+            "groupId": "g_ctx",
+            "subtitle": "Object.is Stable",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_dropdown",
+            "to": "n_card",
+            "label": "local UI"
+          },
+          {
+            "from": "n_card",
+            "to": "n_root",
+            "label": "props"
+          },
+          {
+            "from": "n_root",
+            "to": "n_modal",
+            "label": "override",
+            "dashed": true
+          },
+          {
+            "from": "n_root",
+            "to": "n_setter",
+            "label": "Object.is"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Keep single-component UI state inside local useState right where used.",
+            "caption": "Keep single-component dropdown state inside local useState.",
+            "activeGroupId": "g_local",
+            "activeNodeId": "n_dropdown",
+            "activeEdge": [
+              "n_dropdown",
+              "n_card"
+            ],
+            "packetLabel": "local useState",
+            "tone": "data",
             "values": {
-              "rootProviders": "{ ctx_theme: 'dark', ctx_user: 'Maya' }",
-              "modalProviders": "(single dropdown stays in local useState)",
-              "stableSetter": "(waiting)"
+              "n_dropdown": "dropdown",
+              "n_card": "JobCard",
+              "n_root": "{\"ctx_theme\":\"dark\",\"ctx_user\":\"Maya\"}",
+              "n_modal": "modal",
+              "n_setter": "Object.is"
             },
-            "tones": { "rootProviders": "data", "modalProviders": "idle", "stableSetter": "idle" },
-            "arrows": [["rootProviders", "modalProviders"]]
+            "badges": {
+              "n_dropdown": "single widget"
+            },
+            "tones": {
+              "n_dropdown": "data",
+              "n_card": "idle",
+              "n_root": "idle",
+              "n_modal": "idle",
+              "n_setter": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Pass direct parent-to-child data through normal transparent props.",
+            "caption": "Pass parent data down to JobCard cleanly through normal props.",
+            "activeGroupId": "g_props",
+            "activeNodeId": "n_card",
+            "activeEdge": [
+              "n_card",
+              "n_root"
+            ],
+            "packetLabel": "normal props",
+            "tone": "ok",
             "values": {
-              "rootProviders": "root theme: dark",
-              "modalProviders": "JobCard takes direct props; modal overrides theme",
-              "stableSetter": "(ready)"
+              "n_dropdown": "useState",
+              "n_card": "title={job.title}",
+              "n_root": "{\"ctx_theme\":\"dark\",\"ctx_user\":\"Maya\"}",
+              "n_modal": "{\"ctx_theme\":\"light\",\"ctx_user\":\"Maya\"}",
+              "n_setter": "Object.is"
             },
-            "tones": { "rootProviders": "ok", "modalProviders": "data", "stableSetter": "idle" },
-            "arrows": [["rootProviders", "modalProviders"]]
+            "badges": {
+              "n_card": "transparent"
+            },
+            "tones": {
+              "n_dropdown": "ok",
+              "n_card": "ok",
+              "n_root": "data",
+              "n_modal": "idle",
+              "n_setter": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Reserve React Context for app-wide settings shared across many screens.",
+            "caption": "Reserve React Context for app-wide theme, user, and currency settings.",
+            "activeGroupId": "g_ctx",
+            "activeNodeId": "n_root",
+            "activeEdges": [
+              [
+                "n_root",
+                "n_modal"
+              ],
+              [
+                "n_root",
+                "n_setter"
+              ]
+            ],
+            "packetLabel": "root theme: dark",
+            "tone": "ok",
             "values": {
-              "rootProviders": "root theme: dark",
-              "modalProviders": "modal theme: light",
-              "stableSetter": "currency fallback: USD"
+              "n_dropdown": "useState",
+              "n_card": "JobCard",
+              "n_root": "root theme: dark",
+              "n_modal": "modal theme: light",
+              "n_setter": "currency fallback: USD"
             },
-            "tones": { "rootProviders": "ok", "modalProviders": "ok", "stableSetter": "data" },
-            "arrows": [["rootProviders", "modalProviders"], ["modalProviders", "stableSetter"]]
+            "badges": {
+              "n_root": "dark",
+              "n_modal": "light"
+            },
+            "tones": {
+              "n_dropdown": "ok",
+              "n_card": "ok",
+              "n_root": "ok",
+              "n_modal": "ok",
+              "n_setter": "data"
+            }
           },
           {
             "at": "say12",
-            "caption": "Verify root dark theme, modal light override, fallback, and stability.",
+            "caption": "Verify root dark theme, modal light override, fallback, and setter bypass.",
+            "activeGroupId": "g_ctx",
+            "activeNodeId": "n_setter",
+            "activeEdges": [
+              [
+                "n_root",
+                "n_modal"
+              ],
+              [
+                "n_root",
+                "n_setter"
+              ]
+            ],
+            "packetLabel": "setter stable bypass: true",
+            "tone": "ok",
             "values": {
-              "rootProviders": "root theme: dark",
-              "modalProviders": "modal theme: light",
-              "stableSetter": "setter stable bypass: true"
+              "n_dropdown": "useState",
+              "n_card": "JobCard",
+              "n_root": "root theme: dark",
+              "n_modal": "modal theme: light",
+              "n_setter": "setter stable bypass: true"
             },
-            "tones": { "rootProviders": "ok", "modalProviders": "ok", "stableSetter": "ok" },
-            "arrows": [["rootProviders", "modalProviders"], ["modalProviders", "stableSetter"]]
+            "badges": {
+              "n_root": "currency fallback: USD",
+              "n_setter": "setter stable bypass: true"
+            },
+            "tones": {
+              "n_dropdown": "ok",
+              "n_card": "ok",
+              "n_root": "ok",
+              "n_modal": "ok",
+              "n_setter": "ok"
+            }
           }
         ]
       }

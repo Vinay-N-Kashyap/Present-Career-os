@@ -2,118 +2,330 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 10,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Turning JavaScript Arrays into JSX Lists with .map()",
       "codeHash": "27248801af4cd94c38ac06bf51472154f1e78d1a98b1e0b0fbf1da853e3cbd0d",
       "spec": {
-        "template": "flow",
-        "title": "Mapping Data Arrays into JSX List Rows",
+        "template": "analogy-scene",
+        "title": "Array Conveyor Belt: Mapping items into <li> Rows",
+        "sceneType": "conveyor-belt",
         "nodes": [
-          { "id": "items", "label": "items", "tappable": true },
-          { "id": "rows", "label": "rows", "tappable": true },
-          { "id": "renderJobList", "label": "renderJobList", "tappable": true }
+          {
+            "id": "s_items",
+            "label": "items",
+            "role": "Input Array",
+            "tappable": true
+          },
+          {
+            "id": "s_map",
+            "label": "map",
+            "role": "Transform",
+            "tappable": true
+          },
+          {
+            "id": "s_rows",
+            "label": "rows",
+            "role": "<li> Items",
+            "tappable": true
+          },
+          {
+            "id": "s_ul",
+            "label": "renderJobList",
+            "role": "<ul> Output",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Transform JavaScript array items into matching list elements.",
-            "values": {
-              "items": { "text": "Frontend" },
-              "rows": { "text": "" },
-              "renderJobList": { "var": "renderJobList", "line": 1 }
+            "caption": "Feed JavaScript array items onto the map belt to stamp list elements.",
+            "activeId": "s_map",
+            "activeIds": [
+              "s_items",
+              "s_map"
+            ],
+            "callout": {
+              "text": "['Frontend', 'Backend']"
             },
-            "tones": { "items": "data", "rows": "idle", "renderJobList": "data" },
-            "arrows": [["items", "rows"]]
+            "statusBadge": {
+              "text": ".map()"
+            },
+            "tone": "data",
+            "values": {
+              "s_items": {
+                "text": "Frontend"
+              },
+              "s_map": {
+                "text": ".map()"
+              },
+              "s_rows": {
+                "var": "rows",
+                "line": 2,
+                "hit": 1
+              },
+              "s_ul": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "s_items": "data",
+              "s_map": "data",
+              "s_rows": "ok",
+              "s_ul": "ok"
+            }
           },
           {
             "at": "say4",
-            "caption": "Build a new array of elements inside unordered list tags.",
-            "values": {
-              "items": { "text": "Backend" },
-              "rows": { "var": "rows", "line": 2 },
-              "renderJobList": { "out": 1 }
+            "caption": "Build finished list rows cleanly inside one outer unordered list.",
+            "activeId": "s_rows",
+            "activeIds": [
+              "s_map",
+              "s_rows",
+              "s_ul"
+            ],
+            "callout": {
+              "var": "rows",
+              "line": 2,
+              "hit": 2
             },
-            "tones": { "items": "data", "rows": "ok", "renderJobList": "ok" },
-            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
+            "statusBadge": {
+              "out": 2
+            },
+            "tone": "ok",
+            "values": {
+              "s_items": {
+                "text": "DevOps"
+              },
+              "s_map": {
+                "text": "item"
+              },
+              "s_rows": {
+                "var": "rows",
+                "line": 2,
+                "hit": 2
+              },
+              "s_ul": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "s_items": "ok",
+              "s_map": "ok",
+              "s_rows": "ok",
+              "s_ul": "ok"
+            }
           },
           {
             "at": "say5",
-            "caption": "Return empty list tags cleanly when items array holds zero rows.",
-            "values": {
-              "items": { "text": "[]" },
-              "rows": { "text": "[]" },
-              "renderJobList": { "out": 3 }
+            "caption": "Return clean empty list tags when the items array holds zero rows.",
+            "activeId": "s_ul",
+            "activeIds": [
+              "s_items",
+              "s_ul"
+            ],
+            "callout": {
+              "out": 3
             },
-            "tones": { "items": "idle", "rows": "idle", "renderJobList": "ok" },
-            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
+            "statusBadge": {
+              "text": "[]"
+            },
+            "tone": "data",
+            "values": {
+              "s_items": {
+                "text": "[]"
+              },
+              "s_map": {
+                "text": "empty"
+              },
+              "s_rows": {
+                "text": "zero rows"
+              },
+              "s_ul": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "s_items": "idle",
+              "s_map": "idle",
+              "s_rows": "idle",
+              "s_ul": "ok"
+            }
           },
           {
             "at": "say7",
-            "caption": "Verify four example arrays render matching list item output.",
-            "values": {
-              "items": { "text": "Mobile" },
-              "rows": { "out": 2 },
-              "renderJobList": { "out": 4 }
+            "caption": "Produce matching list items cleanly for Design, Data, and Mobile roles.",
+            "activeId": "s_ul",
+            "activeIds": [
+              "s_items",
+              "s_map",
+              "s_rows",
+              "s_ul"
+            ],
+            "callout": {
+              "out": 4
             },
-            "tones": { "items": "ok", "rows": "ok", "renderJobList": "ok" },
-            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
+            "statusBadge": {
+              "text": "['Design', 'Data', 'Mobile']"
+            },
+            "tone": "ok",
+            "values": {
+              "s_items": {
+                "text": "['Design', 'Data', 'Mobile']"
+              },
+              "s_map": {
+                "text": ".map()"
+              },
+              "s_rows": {
+                "var": "rows",
+                "line": 2,
+                "hit": 4
+              },
+              "s_ul": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "s_items": "ok",
+              "s_map": "ok",
+              "s_rows": "ok",
+              "s_ul": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Mapping Data Arrays into JSX List Rows",
+        "template": "analogy-scene",
+        "title": "Array Conveyor Belt: Mapping items into <li> Rows",
+        "sceneType": "conveyor-belt",
         "nodes": [
-          { "id": "items", "label": "items", "tappable": true },
-          { "id": "rows", "label": "rows", "tappable": true },
-          { "id": "renderJobList", "label": "renderJobList", "tappable": true }
+          {
+            "id": "s_items",
+            "label": "items",
+            "role": "Input Array",
+            "tappable": true
+          },
+          {
+            "id": "s_map",
+            "label": "map",
+            "role": "Transform",
+            "tappable": true
+          },
+          {
+            "id": "s_rows",
+            "label": "rows",
+            "role": "<li> Items",
+            "tappable": true
+          },
+          {
+            "id": "s_ul",
+            "label": "renderJobList",
+            "role": "<ul> Output",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Transform JavaScript array items into matching list elements.",
+            "caption": "Feed JavaScript array items onto the map belt to stamp list elements.",
+            "activeId": "s_map",
+            "activeIds": [
+              "s_items",
+              "s_map"
+            ],
+            "callout": "['Frontend', 'Backend']",
+            "statusBadge": ".map()",
+            "tone": "data",
             "values": {
-              "items": "['Frontend', 'Backend']",
-              "rows": "(waiting for .map())",
-              "renderJobList": "function renderJobList({ items })"
+              "s_items": "Frontend",
+              "s_map": ".map()",
+              "s_rows": "<li>Frontend</li><li>Backend</li>",
+              "s_ul": "<ul><li>Frontend</li><li>Backend</li></ul>"
             },
-            "tones": { "items": "data", "rows": "idle", "renderJobList": "data" },
-            "arrows": [["items", "rows"]]
+            "tones": {
+              "s_items": "data",
+              "s_map": "data",
+              "s_rows": "ok",
+              "s_ul": "ok"
+            }
           },
           {
             "at": "say4",
-            "caption": "Build a new array of elements inside unordered list tags.",
+            "caption": "Build finished list rows cleanly inside one outer unordered list.",
+            "activeId": "s_rows",
+            "activeIds": [
+              "s_map",
+              "s_rows",
+              "s_ul"
+            ],
+            "callout": "<li>DevOps</li>",
+            "statusBadge": "<ul><li>DevOps</li></ul>",
+            "tone": "ok",
             "values": {
-              "items": "['Frontend', 'Backend']",
-              "rows": "['<li>Frontend</li>', '<li>Backend</li>']",
-              "renderJobList": "<ul><li>Frontend</li><li>Backend</li></ul>"
+              "s_items": "DevOps",
+              "s_map": "item",
+              "s_rows": "<li>DevOps</li>",
+              "s_ul": "<ul><li>DevOps</li></ul>"
             },
-            "tones": { "items": "data", "rows": "ok", "renderJobList": "ok" },
-            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
+            "tones": {
+              "s_items": "ok",
+              "s_map": "ok",
+              "s_rows": "ok",
+              "s_ul": "ok"
+            }
           },
           {
             "at": "say5",
-            "caption": "Return empty list tags cleanly when items array holds zero rows.",
+            "caption": "Return clean empty list tags when the items array holds zero rows.",
+            "activeId": "s_ul",
+            "activeIds": [
+              "s_items",
+              "s_ul"
+            ],
+            "callout": "<ul></ul>",
+            "statusBadge": "[]",
+            "tone": "data",
             "values": {
-              "items": "[] (0 items)",
-              "rows": "[] (map skips cleanly)",
-              "renderJobList": "<ul></ul>"
+              "s_items": "[]",
+              "s_map": "empty",
+              "s_rows": "zero rows",
+              "s_ul": "<ul></ul>"
             },
-            "tones": { "items": "idle", "rows": "idle", "renderJobList": "ok" },
-            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
+            "tones": {
+              "s_items": "idle",
+              "s_map": "idle",
+              "s_rows": "idle",
+              "s_ul": "ok"
+            }
           },
           {
             "at": "say7",
-            "caption": "Verify four example arrays render matching list item output.",
+            "caption": "Produce matching list items cleanly for Design, Data, and Mobile roles.",
+            "activeId": "s_ul",
+            "activeIds": [
+              "s_items",
+              "s_map",
+              "s_rows",
+              "s_ul"
+            ],
+            "callout": "<ul><li>Design</li><li>Data</li><li>Mobile</li></ul>",
+            "statusBadge": "['Design', 'Data', 'Mobile']",
+            "tone": "ok",
             "values": {
-              "items": "['Design', 'Data', 'Mobile']",
-              "rows": "Single: <ul><li>DevOps</li></ul>",
-              "renderJobList": "<ul><li>Design</li><li>Data</li><li>Mobile</li></ul>"
+              "s_items": "['Design', 'Data', 'Mobile']",
+              "s_map": ".map()",
+              "s_rows": "<li>Design</li><li>Data</li><li>Mobile</li>",
+              "s_ul": "<ul><li>Design</li><li>Data</li><li>Mobile</li></ul>"
             },
-            "tones": { "items": "ok", "rows": "ok", "renderJobList": "ok" },
-            "arrows": [["items", "rows"], ["rows", "renderJobList"]]
+            "tones": {
+              "s_items": "ok",
+              "s_map": "ok",
+              "s_rows": "ok",
+              "s_ul": "ok"
+            }
           }
         ]
       }
@@ -124,144 +336,194 @@
       "codeHash": "279730e47e365d4bb97c141670a7054f6061e3c148d7e94cd0dfdfd1affc3d83",
       "spec": {
         "template": "compare",
-        "title": "Index Key Mismatch vs Permanent ID Key",
-        "leftLabel": "Positional Key: key={idx}",
-        "rightLabel": "Entity Key: key={job.id}",
+        "title": "Index Key Mix-Up vs Stable ID Key",
+        "leftLabel": "Index Key Mix-Up",
+        "rightLabel": "Stable ID Key",
         "steps": [
           {
-            "at": "say4",
-            "caption": "Watch index zero keep Frontend note inside prepended Urgent row.",
+            "at": "say3",
+            "caption": "Watch key index reuse rows once a new job prepends onto the array.",
             "left": {
-              "code": "idx = 0 (was Frontend, now Urgent QA)",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": []
+              "code": "const before = [Frontend, Backend];",
+              "result": {
+                "var": "before",
+                "line": 2
+              },
+              "tone": "data",
+              "checks": [
+                "Two rows start in order"
+              ]
             },
             "right": {
-              "code": "job.id = 'job-0' (new record)",
-              "result": { "out": 5 },
+              "code": "const after = [Urgent QA, ...before];",
+              "result": {
+                "var": "after",
+                "line": 6
+              },
+              "tone": "data",
+              "checks": [
+                "Urgent QA prepends at top"
+              ]
+            }
+          },
+          {
+            "at": "say4",
+            "caption": "Watch positional keys strand the Frontend note inside Urgent QA.",
+            "left": {
+              "code": "key = 'key-' + idx // index 0 reused",
+              "result": {
+                "out": 2
+              },
+              "tone": "error",
+              "checks": [
+                "Wrong note glued to Urgent QA"
+              ]
+            },
+            "right": {
+              "code": "key = 'key-' + job.id // permanent id",
+              "result": {
+                "out": 5
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh row keeps Brand new note"
+              ]
             }
           },
           {
             "at": "say6",
-            "caption": "Avoid random keys that destroy focus and rebuild every list row.",
+            "caption": "Avoid random keys that destroy input focus on every render call.",
             "left": {
               "code": "key={Math.random()}",
-              "result": { "text": "random" },
+              "result": {
+                "text": "Math.random()"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Unmounts inputs every render"
+              ]
             },
             "right": {
               "code": "key={job.id}",
-              "result": { "text": "stable" },
+              "result": {
+                "text": "key={job.id}"
+              },
               "tone": "ok",
-              "checks": []
-            }
-          },
-          {
-            "at": "say7",
-            "caption": "Keep permanent identifiers paired cleanly with each job object.",
-            "left": {
-              "code": "[key-1] Frontend",
-              "result": { "out": 3 },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "[key-job-1] Frontend",
-              "result": { "out": 6 },
-              "tone": "ok",
-              "checks": []
+              "checks": [
+                "Preserves DOM node and focus"
+              ]
             }
           },
           {
             "at": "say9",
-            "caption": "Verify stable keys lock Check Vercel onto the Frontend item row.",
+            "caption": "Keep Check Vercel locked on Frontend with stable entity keys.",
             "left": {
-              "code": "simulatePrepend(true)",
-              "result": { "out": 2 },
+              "code": "simulatePrepend(true) // key-1",
+              "result": {
+                "out": 3
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Check Stripe jumped to Frontend"
+              ]
             },
             "right": {
-              "code": "simulatePrepend(false)",
-              "result": { "out": 6 },
+              "code": "simulatePrepend(false) // key-job-1",
+              "result": {
+                "out": 6
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Check Vercel stays on Frontend"
+              ]
             }
           }
         ]
       },
       "filled": {
         "template": "compare",
-        "title": "Index Key Mismatch vs Permanent ID Key",
-        "leftLabel": "Positional Key: key={idx}",
-        "rightLabel": "Entity Key: key={job.id}",
+        "title": "Index Key Mix-Up vs Stable ID Key",
+        "leftLabel": "Index Key Mix-Up",
+        "rightLabel": "Stable ID Key",
         "steps": [
           {
-            "at": "say4",
-            "caption": "Watch index zero keep Frontend note inside prepended Urgent row.",
+            "at": "say3",
+            "caption": "Watch key index reuse rows once a new job prepends onto the array.",
             "left": {
-              "code": "idx = 0 (was Frontend, now Urgent QA)",
-              "result": "[key-0] Urgent QA -> note: Check Vercel (WRONG!)",
-              "tone": "error",
-              "checks": []
+              "code": "const before = [Frontend, Backend];",
+              "result": "[2 items]",
+              "tone": "data",
+              "checks": [
+                "Two rows start in order"
+              ]
             },
             "right": {
-              "code": "job.id = 'job-0' (new record)",
+              "code": "const after = [Urgent QA, ...before];",
+              "result": "[3 items]",
+              "tone": "data",
+              "checks": [
+                "Urgent QA prepends at top"
+              ]
+            }
+          },
+          {
+            "at": "say4",
+            "caption": "Watch positional keys strand the Frontend note inside Urgent QA.",
+            "left": {
+              "code": "key = 'key-' + idx // index 0 reused",
+              "result": "[key-0] Urgent QA -> note: Check Vercel",
+              "tone": "error",
+              "checks": [
+                "Wrong note glued to Urgent QA"
+              ]
+            },
+            "right": {
+              "code": "key = 'key-' + job.id // permanent id",
               "result": "[key-job-0] Urgent QA -> note: Brand new note",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh row keeps Brand new note"
+              ]
             }
           },
           {
             "at": "say6",
-            "caption": "Avoid random keys that destroy focus and rebuild every list row.",
+            "caption": "Avoid random keys that destroy input focus on every render call.",
             "left": {
               "code": "key={Math.random()}",
-              "result": "New key every render -> unmounts input focus!",
+              "result": "Math.random()",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Unmounts inputs every render"
+              ]
             },
             "right": {
               "code": "key={job.id}",
-              "result": "Stable ID preserves DOM node & typed notes",
+              "result": "key={job.id}",
               "tone": "ok",
-              "checks": []
-            }
-          },
-          {
-            "at": "say7",
-            "caption": "Keep permanent identifiers paired cleanly with each job object.",
-            "left": {
-              "code": "[key-1] Frontend",
-              "result": "[key-1] Frontend -> note: Check Stripe (WRONG!)",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "[key-job-1] Frontend",
-              "result": "[key-job-1] Frontend -> note: Check Vercel",
-              "tone": "ok",
-              "checks": []
+              "checks": [
+                "Preserves DOM node and focus"
+              ]
             }
           },
           {
             "at": "say9",
-            "caption": "Verify stable keys lock Check Vercel onto the Frontend item row.",
+            "caption": "Keep Check Vercel locked on Frontend with stable entity keys.",
             "left": {
-              "code": "simulatePrepend(true)",
-              "result": "Positional keys shift state onto wrong jobs",
+              "code": "simulatePrepend(true) // key-1",
+              "result": "[key-1] Frontend -> note: Check Stripe",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Check Stripe jumped to Frontend"
+              ]
             },
             "right": {
-              "code": "simulatePrepend(false)",
-              "result": "Entity IDs keep every row note matched safely",
+              "code": "simulatePrepend(false) // key-job-1",
+              "result": "[key-job-1] Frontend -> note: Check Vercel",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Check Vercel stays on Frontend"
+              ]
             }
           }
         ]
@@ -272,104 +534,216 @@
       "partTitle": "Rules for Good Keys and Keyed React.Fragment Wrappers",
       "codeHash": "87ab7ca84fa69c5ab99b53a15575bdd6fea04ca4278d2a4d85ef920507bebc02",
       "spec": {
-        "template": "boxes",
-        "title": "Keyed Fragment Sibling Pairs in Mapped Lists",
-        "boxes": [
-          { "id": "sampleJobs", "label": "sampleJobs", "tappable": true },
-          { "id": "formatGlossaryRows", "label": "formatGlossaryRows", "tappable": true },
-          { "id": "rows", "label": "rows", "tappable": true }
+        "template": "component-tree",
+        "title": "Keyed Fragment Tree: <dl> -> <React.Fragment> -> <dt> & <dd>",
+        "nodes": [
+          {
+            "id": "DL",
+            "name": "<dl>",
+            "tone": "idle"
+          },
+          {
+            "id": "DT",
+            "name": "<dt>",
+            "props": {
+              "company": "Vercel"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "Fragment",
+            "name": "<Fragment />",
+            "props": {
+              "key": "j1"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "DD",
+            "name": "<dd>",
+            "props": {
+              "title": "Frontend"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Keep keys unique only among siblings inside the same mapped array.",
-            "values": {
-              "sampleJobs": { "var": "sampleJobs", "line": 9 },
-              "formatGlossaryRows": { "text": "unique" },
-              "rows": { "text": "" }
+            "caption": "Keep sibling keys unique inside each mapped array container.",
+            "activeId": "DL",
+            "reRenderingIds": [
+              "DL"
+            ],
+            "propsPassed": {
+              "from": "DL",
+              "to": "Fragment",
+              "propName": "sampleJobs",
+              "value": {
+                "var": "sampleJobs",
+                "line": 9
+              }
             },
-            "tones": { "sampleJobs": "data", "formatGlossaryRows": "data", "rows": "idle" }
+            "tone": "data"
           },
           {
             "at": "say6",
-            "caption": "Spell full Fragment tag cleanly to attach key prop on sibling pairs.",
-            "values": {
-              "sampleJobs": { "text": "Fragment" },
-              "formatGlossaryRows": { "var": "formatGlossaryRows", "line": 1 },
-              "rows": { "var": "rows", "line": 2 }
+            "caption": "Spell full React Fragment tags to attach key without wrapper divs.",
+            "activeId": "Fragment",
+            "reRenderingIds": [
+              "Fragment"
+            ],
+            "propsPassed": {
+              "from": "DL",
+              "to": "Fragment",
+              "propName": "key",
+              "value": {
+                "text": "<React.Fragment key={job.id}>"
+              }
             },
-            "tones": { "sampleJobs": "data", "formatGlossaryRows": "ok", "rows": "data" }
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Output paired term and detail rows for Vercel and Stripe companies.",
-            "values": {
-              "sampleJobs": { "text": "Vercel" },
-              "formatGlossaryRows": { "out": 1 },
-              "rows": { "out": 2 }
+            "caption": "Pair Vercel and Stripe terms with roles inside keyed glossary rows.",
+            "activeId": "DD",
+            "reRenderingIds": [
+              "Fragment",
+              "DT",
+              "DD"
+            ],
+            "propsPassed": {
+              "from": "Fragment",
+              "to": "DD",
+              "propName": "rows",
+              "value": {
+                "var": "rows",
+                "line": 2
+              }
             },
-            "tones": { "sampleJobs": "ok", "formatGlossaryRows": "ok", "rows": "ok" }
+            "tone": "ok"
           },
           {
             "at": "say9",
-            "caption": "Place key strictly on outermost returned element inside loops.",
-            "values": {
-              "sampleJobs": { "text": "Stripe" },
-              "formatGlossaryRows": { "out": 1 },
-              "rows": { "out": 2 }
+            "caption": "Place key strictly on the outermost element returned inside map.",
+            "activeId": "Fragment",
+            "reRenderingIds": [
+              "DL",
+              "Fragment",
+              "DT",
+              "DD"
+            ],
+            "propsPassed": {
+              "from": "DL",
+              "to": "Fragment",
+              "propName": "output",
+              "value": {
+                "out": 1
+              }
             },
-            "tones": { "sampleJobs": "ok", "formatGlossaryRows": "ok", "rows": "ok" }
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Keyed Fragment Sibling Pairs in Mapped Lists",
-        "boxes": [
-          { "id": "sampleJobs", "label": "sampleJobs", "tappable": true },
-          { "id": "formatGlossaryRows", "label": "formatGlossaryRows", "tappable": true },
-          { "id": "rows", "label": "rows", "tappable": true }
+        "template": "component-tree",
+        "title": "Keyed Fragment Tree: <dl> -> <React.Fragment> -> <dt> & <dd>",
+        "nodes": [
+          {
+            "id": "DL",
+            "name": "<dl>",
+            "tone": "idle"
+          },
+          {
+            "id": "DT",
+            "name": "<dt>",
+            "props": {
+              "company": "Vercel"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "Fragment",
+            "name": "<Fragment />",
+            "props": {
+              "key": "j1"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "DD",
+            "name": "<dd>",
+            "props": {
+              "title": "Frontend"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Keep keys unique only among siblings inside the same mapped array.",
-            "values": {
-              "sampleJobs": "[{ id: 'j1' }, { id: 'j2' }]",
-              "formatGlossaryRows": "Unique within each parent .map() list",
-              "rows": "(waiting)"
+            "caption": "Keep sibling keys unique inside each mapped array container.",
+            "activeId": "DL",
+            "reRenderingIds": [
+              "DL"
+            ],
+            "propsPassed": {
+              "from": "DL",
+              "to": "Fragment",
+              "propName": "sampleJobs",
+              "value": "[2 items]"
             },
-            "tones": { "sampleJobs": "data", "formatGlossaryRows": "data", "rows": "idle" }
+            "tone": "data"
           },
           {
             "at": "say6",
-            "caption": "Spell full Fragment tag cleanly to attach key prop on sibling pairs.",
-            "values": {
-              "sampleJobs": "<React.Fragment key={job.id}>",
-              "formatGlossaryRows": "Shorthand <>...</> rejects props cleanly",
-              "rows": "Pairs <dt> and <dd> with zero <div> wrapper"
+            "caption": "Spell full React Fragment tags to attach key without wrapper divs.",
+            "activeId": "Fragment",
+            "reRenderingIds": [
+              "Fragment"
+            ],
+            "propsPassed": {
+              "from": "DL",
+              "to": "Fragment",
+              "propName": "key",
+              "value": "<React.Fragment key={job.id}>"
             },
-            "tones": { "sampleJobs": "data", "formatGlossaryRows": "ok", "rows": "data" }
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Output paired term and detail rows for Vercel and Stripe companies.",
-            "values": {
-              "sampleJobs": "j1 -> Vercel | j2 -> Stripe",
-              "formatGlossaryRows": "[key=j1] <dt>Vercel</dt><dd>Frontend</dd>",
-              "rows": "[key=j2] <dt>Stripe</dt><dd>Backend</dd>"
+            "caption": "Pair Vercel and Stripe terms with roles inside keyed glossary rows.",
+            "activeId": "DD",
+            "reRenderingIds": [
+              "Fragment",
+              "DT",
+              "DD"
+            ],
+            "propsPassed": {
+              "from": "Fragment",
+              "to": "DD",
+              "propName": "rows",
+              "value": "[2 items]"
             },
-            "tones": { "sampleJobs": "ok", "formatGlossaryRows": "ok", "rows": "ok" }
+            "tone": "ok"
           },
           {
             "at": "say9",
-            "caption": "Place key strictly on outermost returned element inside loops.",
-            "values": {
-              "sampleJobs": "Outer loop tag owns key={job.id}",
-              "formatGlossaryRows": "Valid semantic <dl> children rendered",
-              "rows": "Zero duplicate sibling keys allowed"
+            "caption": "Place key strictly on the outermost element returned inside map.",
+            "activeId": "Fragment",
+            "reRenderingIds": [
+              "DL",
+              "Fragment",
+              "DT",
+              "DD"
+            ],
+            "propsPassed": {
+              "from": "DL",
+              "to": "Fragment",
+              "propName": "output",
+              "value": "[key=j1] <dt>Vercel</dt><dd>Frontend</dd>\n[key=j2] <dt>Stripe</dt><dd>Backend</dd>"
             },
-            "tones": { "sampleJobs": "ok", "formatGlossaryRows": "ok", "rows": "ok" }
+            "tone": "ok"
           }
         ]
       }
@@ -379,114 +753,390 @@
       "partTitle": "Validating Unique List IDs with JavaScript Set and hasUniqueIds",
       "codeHash": "d2671d4d3ab58fee07d569291fda2374d655e615eb54ea56255692e667ca4d62",
       "spec": {
-        "template": "states",
-        "title": "Single-Pass Set Duplicate Detection States",
-        "states": [
-          { "id": "init", "label": "Empty Set" },
-          { "id": "scan", "label": "Collecting IDs" },
-          { "id": "dup", "label": "Duplicate Found" },
-          { "id": "clean", "label": "All Unique" }
+        "template": "decision-flow",
+        "title": "Single-Pass Set Check: seen.has(job.id) Branch Flow",
+        "nodes": [
+          {
+            "id": "n_set",
+            "label": "seen",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_has",
+            "label": "has",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_dup",
+            "label": "false",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_add",
+            "label": "add",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_ok",
+            "label": "true",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_set",
+            "to": "d_has",
+            "label": "for...of"
+          },
+          {
+            "from": "d_has",
+            "to": "n_dup",
+            "label": "Yes dup"
+          },
+          {
+            "from": "d_has",
+            "to": "n_add",
+            "label": "No new"
+          },
+          {
+            "from": "n_add",
+            "to": "d_has",
+            "label": "next job",
+            "isLoop": true
+          },
+          {
+            "from": "n_add",
+            "to": "n_ok",
+            "label": "done"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Create empty seen Set clipboard before scanning job items.",
-            "currentState": "init",
-            "transition": {
-              "from": "init",
-              "to": "scan",
-              "label": { "var": "seen", "line": 2 }
+            "caption": "Create a fresh seen Set clipboard before scanning job identifiers.",
+            "activeNodeId": "n_set",
+            "activeEdge": [
+              "n_set",
+              "d_has"
+            ],
+            "visitedNodeIds": [
+              "n_set"
+            ],
+            "branchLabel": {
+              "text": "new Set()"
             },
-            "tone": "data"
+            "tone": "data",
+            "values": {
+              "n_set": {
+                "var": "seen",
+                "line": 2
+              },
+              "d_has": {
+                "text": "seen.has(job.id)"
+              },
+              "n_ok": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_set": "data",
+              "d_has": "data",
+              "n_dup": "idle",
+              "n_add": "idle",
+              "n_ok": "idle"
+            }
           },
           {
-            "at": "say9",
-            "caption": "Handle string IDs and empty arrays cleanly inside one Set loop.",
-            "currentState": "scan",
-            "transition": {
-              "from": "scan",
-              "to": "clean",
-              "label": { "out": 4 }
+            "at": "say5",
+            "caption": "Stop early and return false whenever seen already holds a duplicate.",
+            "activeNodeId": "n_dup",
+            "activeEdge": [
+              "d_has",
+              "n_dup"
+            ],
+            "visitedNodeIds": [
+              "n_set",
+              "d_has"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tone": "ok"
+            "tone": "error",
+            "values": {
+              "n_set": {
+                "var": "seen",
+                "line": 2
+              },
+              "d_has": {
+                "out": 2
+              },
+              "n_dup": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_set": "ok",
+              "d_has": "error",
+              "n_dup": "error",
+              "n_add": "idle",
+              "n_ok": "idle"
+            }
           },
           {
-            "at": "say12",
-            "caption": "Catch repeated identifier immediately and return false early.",
-            "currentState": "dup",
-            "transition": {
-              "from": "scan",
-              "to": "dup",
-              "label": { "out": 3 }
+            "at": "say6",
+            "caption": "Record each unseen ID with add and return true once the loop ends.",
+            "activeNodeId": "n_add",
+            "activeEdge": [
+              "d_has",
+              "n_add"
+            ],
+            "visitedNodeIds": [
+              "n_set",
+              "d_has",
+              "n_add"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tone": "error"
+            "tone": "ok",
+            "values": {
+              "n_set": {
+                "var": "seen",
+                "line": 2
+              },
+              "n_add": {
+                "text": "seen.add(job.id)"
+              },
+              "n_ok": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_set": "ok",
+              "d_has": "ok",
+              "n_dup": "idle",
+              "n_add": "ok",
+              "n_ok": "ok"
+            }
           },
           {
-            "at": "say13",
-            "caption": "Confirm unique feed identifiers safely before React builds keys.",
-            "currentState": "clean",
-            "transition": {
-              "from": "init",
-              "to": "clean",
-              "label": { "out": 5 }
+            "at": "say8",
+            "caption": "Return true safely for empty arrays because zero duplicate IDs exist.",
+            "activeNodeId": "n_ok",
+            "activeEdge": [
+              "n_add",
+              "n_ok"
+            ],
+            "visitedNodeIds": [
+              "n_set",
+              "d_has",
+              "n_add",
+              "n_ok"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tone": "ok"
+            "tone": "ok",
+            "values": {
+              "n_set": {
+                "var": "seen",
+                "line": 2
+              },
+              "d_has": {
+                "text": "[]"
+              },
+              "n_ok": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "n_set": "ok",
+              "d_has": "ok",
+              "n_dup": "idle",
+              "n_add": "ok",
+              "n_ok": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Single-Pass Set Duplicate Detection States",
-        "states": [
-          { "id": "init", "label": "Empty Set" },
-          { "id": "scan", "label": "Collecting IDs" },
-          { "id": "dup", "label": "Duplicate Found" },
-          { "id": "clean", "label": "All Unique" }
+        "template": "decision-flow",
+        "title": "Single-Pass Set Check: seen.has(job.id) Branch Flow",
+        "nodes": [
+          {
+            "id": "n_set",
+            "label": "seen",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_has",
+            "label": "has",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_dup",
+            "label": "false",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_add",
+            "label": "add",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "n_ok",
+            "label": "true",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_set",
+            "to": "d_has",
+            "label": "for...of"
+          },
+          {
+            "from": "d_has",
+            "to": "n_dup",
+            "label": "Yes dup"
+          },
+          {
+            "from": "d_has",
+            "to": "n_add",
+            "label": "No new"
+          },
+          {
+            "from": "n_add",
+            "to": "d_has",
+            "label": "next job",
+            "isLoop": true
+          },
+          {
+            "from": "n_add",
+            "to": "n_ok",
+            "label": "done"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Create empty seen Set clipboard before scanning job items.",
-            "currentState": "init",
-            "transition": {
-              "from": "init",
-              "to": "scan",
-              "label": "const seen = new Set() created inside call"
+            "caption": "Create a fresh seen Set clipboard before scanning job identifiers.",
+            "activeNodeId": "n_set",
+            "activeEdge": [
+              "n_set",
+              "d_has"
+            ],
+            "visitedNodeIds": [
+              "n_set"
+            ],
+            "branchLabel": "new Set()",
+            "tone": "data",
+            "values": {
+              "n_set": "{\"__set\":[]}",
+              "d_has": "seen.has(job.id)",
+              "n_ok": "Two unique: true"
             },
-            "tone": "data"
+            "tones": {
+              "n_set": "data",
+              "d_has": "data",
+              "n_dup": "idle",
+              "n_add": "idle",
+              "n_ok": "idle"
+            }
           },
           {
-            "at": "say9",
-            "caption": "Handle string IDs and empty arrays cleanly inside one Set loop.",
-            "currentState": "scan",
-            "transition": {
-              "from": "scan",
-              "to": "clean",
-              "label": "String IDs: true (seen={'a','b','c'})"
+            "at": "say5",
+            "caption": "Stop early and return false whenever seen already holds a duplicate.",
+            "activeNodeId": "n_dup",
+            "activeEdge": [
+              "d_has",
+              "n_dup"
+            ],
+            "visitedNodeIds": [
+              "n_set",
+              "d_has"
+            ],
+            "branchLabel": "Spread dup: false",
+            "tone": "error",
+            "values": {
+              "n_set": "{\"__set\":[]}",
+              "d_has": "Adjacent dup: false",
+              "n_dup": "Spread dup: false"
             },
-            "tone": "ok"
+            "tones": {
+              "n_set": "ok",
+              "d_has": "error",
+              "n_dup": "error",
+              "n_add": "idle",
+              "n_ok": "idle"
+            }
           },
           {
-            "at": "say12",
-            "caption": "Catch repeated identifier immediately and return false early.",
-            "currentState": "dup",
-            "transition": {
-              "from": "scan",
-              "to": "dup",
-              "label": "Spread dup: false (seen.has(10) === true)"
+            "at": "say6",
+            "caption": "Record each unseen ID with add and return true once the loop ends.",
+            "activeNodeId": "n_add",
+            "activeEdge": [
+              "d_has",
+              "n_add"
+            ],
+            "visitedNodeIds": [
+              "n_set",
+              "d_has",
+              "n_add"
+            ],
+            "branchLabel": "String IDs: true",
+            "tone": "ok",
+            "values": {
+              "n_set": "{\"__set\":[]}",
+              "n_add": "seen.add(job.id)",
+              "n_ok": "String IDs: true"
             },
-            "tone": "error"
+            "tones": {
+              "n_set": "ok",
+              "d_has": "ok",
+              "n_dup": "idle",
+              "n_add": "ok",
+              "n_ok": "ok"
+            }
           },
           {
-            "at": "say13",
-            "caption": "Confirm unique feed identifiers safely before React builds keys.",
-            "currentState": "clean",
-            "transition": {
-              "from": "init",
-              "to": "clean",
-              "label": "Empty list: true (returns true safely)"
+            "at": "say8",
+            "caption": "Return true safely for empty arrays because zero duplicate IDs exist.",
+            "activeNodeId": "n_ok",
+            "activeEdge": [
+              "n_add",
+              "n_ok"
+            ],
+            "visitedNodeIds": [
+              "n_set",
+              "d_has",
+              "n_add",
+              "n_ok"
+            ],
+            "branchLabel": "Empty list: true",
+            "tone": "ok",
+            "values": {
+              "n_set": "{\"__set\":[]}",
+              "d_has": "[]",
+              "n_ok": "Empty list: true"
             },
-            "tone": "ok"
+            "tones": {
+              "n_set": "ok",
+              "d_has": "ok",
+              "n_dup": "idle",
+              "n_add": "ok",
+              "n_ok": "ok"
+            }
           }
         ]
       }
@@ -496,112 +1146,392 @@
       "partTitle": "Filtering Lists, Empty States & Your PinIT Job Tracker Board",
       "codeHash": "833c27fd669bad3db70ae665bf1f61dfdd4dfa5415282855448d9a6291a0d450",
       "spec": {
-        "template": "flow",
-        "title": "Filter First -> Empty Fallback -> Keyed List Map",
+        "template": "decision-flow",
+        "title": "Filter -> Empty-State Check -> Keyed Job List",
         "nodes": [
-          { "id": "trackerJobs", "label": "trackerJobs", "tappable": true },
-          { "id": "matching", "label": "matching", "tappable": true },
-          { "id": "renderTrackerBoard", "label": "renderTrackerBoard", "tappable": true }
+          {
+            "id": "n_src",
+            "label": "trackerJobs",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "n_flt",
+            "label": "filter",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "d_len",
+            "label": "matching",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_empty",
+            "label": "empty",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_rows",
+            "label": "rows",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_src",
+            "to": "n_flt",
+            "label": "jobs"
+          },
+          {
+            "from": "n_flt",
+            "to": "d_len",
+            "label": "statusFilter"
+          },
+          {
+            "from": "d_len",
+            "to": "n_empty",
+            "label": "Yes empty"
+          },
+          {
+            "from": "d_len",
+            "to": "n_rows",
+            "label": "No map"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Filter immutable job array first then map surviving entries cleanly.",
-            "values": {
-              "trackerJobs": { "var": "trackerJobs", "line": 10 },
-              "matching": { "var": "matching", "line": 2 },
-              "renderTrackerBoard": { "text": "" }
+            "caption": "Filter immutable trackerJobs first to collect only matching records.",
+            "activeNodeId": "n_flt",
+            "activeEdge": [
+              "n_src",
+              "n_flt"
+            ],
+            "visitedNodeIds": [
+              "n_src"
+            ],
+            "branchLabel": {
+              "text": ".filter()"
             },
-            "tones": { "trackerJobs": "data", "matching": "data", "renderTrackerBoard": "idle" },
-            "arrows": [["trackerJobs", "matching"]]
+            "tone": "data",
+            "values": {
+              "n_src": {
+                "var": "trackerJobs",
+                "line": 10
+              },
+              "n_flt": {
+                "text": "interview"
+              },
+              "d_len": {
+                "var": "matching",
+                "line": 2,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "n_src": "data",
+              "n_flt": "data",
+              "d_len": "data",
+              "n_empty": "idle",
+              "n_rows": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Check matching length after filter for helpful empty fallback UI.",
-            "values": {
-              "trackerJobs": { "text": "offer" },
-              "matching": { "text": "empty" },
-              "renderTrackerBoard": { "out": 2 }
+            "caption": "Return a helpful empty fallback paragraph when matching hits zero.",
+            "activeNodeId": "n_empty",
+            "activeEdge": [
+              "d_len",
+              "n_empty"
+            ],
+            "visitedNodeIds": [
+              "n_src",
+              "n_flt",
+              "d_len"
+            ],
+            "branchLabel": {
+              "text": "matching.length === 0"
             },
-            "tones": { "trackerJobs": "data", "matching": "idle", "renderTrackerBoard": "ok" },
-            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
+            "tone": "ok",
+            "values": {
+              "n_src": {
+                "text": "offer"
+              },
+              "d_len": {
+                "var": "matching",
+                "line": 2,
+                "hit": 2
+              },
+              "n_empty": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_src": "ok",
+              "n_flt": "ok",
+              "d_len": "data",
+              "n_empty": "ok",
+              "n_rows": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Keep interview rows cleanly keyed while offer renders empty text.",
-            "values": {
-              "trackerJobs": { "text": "interview" },
-              "matching": { "var": "matching", "line": 2 },
-              "renderTrackerBoard": { "out": 1 }
+            "caption": "Map surviving interview roles into keyed list items inside the board.",
+            "activeNodeId": "n_rows",
+            "activeEdge": [
+              "d_len",
+              "n_rows"
+            ],
+            "visitedNodeIds": [
+              "n_src",
+              "n_flt",
+              "d_len"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "trackerJobs": "data", "matching": "ok", "renderTrackerBoard": "ok" },
-            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
+            "tone": "ok",
+            "values": {
+              "n_flt": {
+                "var": "matching",
+                "line": 2,
+                "hit": 1
+              },
+              "n_rows": {
+                "var": "rows",
+                "line": 6
+              },
+              "n_empty": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_src": "ok",
+              "n_flt": "ok",
+              "d_len": "ok",
+              "n_empty": "idle",
+              "n_rows": "ok"
+            }
           },
           {
             "at": "say8",
-            "caption": "Leave source list length unchanged so sibling tabs keep records.",
-            "values": {
-              "trackerJobs": { "out": 3 },
-              "matching": { "out": 1 },
-              "renderTrackerBoard": { "out": 2 }
+            "caption": "Keep trackerJobs unchanged while rendering empty or keyed board views.",
+            "activeNodeId": "n_empty",
+            "activeEdge": [
+              "d_len",
+              "n_empty"
+            ],
+            "visitedNodeIds": [
+              "n_src",
+              "n_flt",
+              "d_len",
+              "n_empty",
+              "n_rows"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "trackerJobs": "ok", "matching": "ok", "renderTrackerBoard": "ok" },
-            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
+            "tone": "ok",
+            "values": {
+              "n_src": {
+                "out": 3
+              },
+              "d_len": {
+                "var": "matching",
+                "line": 2,
+                "hit": 2
+              },
+              "n_empty": {
+                "out": 2
+              },
+              "n_rows": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_src": "ok",
+              "n_flt": "ok",
+              "d_len": "ok",
+              "n_empty": "ok",
+              "n_rows": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Filter First -> Empty Fallback -> Keyed List Map",
+        "template": "decision-flow",
+        "title": "Filter -> Empty-State Check -> Keyed Job List",
         "nodes": [
-          { "id": "trackerJobs", "label": "trackerJobs", "tappable": true },
-          { "id": "matching", "label": "matching", "tappable": true },
-          { "id": "renderTrackerBoard", "label": "renderTrackerBoard", "tappable": true }
+          {
+            "id": "n_src",
+            "label": "trackerJobs",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "n_flt",
+            "label": "filter",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "d_len",
+            "label": "matching",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_empty",
+            "label": "empty",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_rows",
+            "label": "rows",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_src",
+            "to": "n_flt",
+            "label": "jobs"
+          },
+          {
+            "from": "n_flt",
+            "to": "d_len",
+            "label": "statusFilter"
+          },
+          {
+            "from": "d_len",
+            "to": "n_empty",
+            "label": "Yes empty"
+          },
+          {
+            "from": "d_len",
+            "to": "n_rows",
+            "label": "No map"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Filter immutable job array first then map surviving entries cleanly.",
+            "caption": "Filter immutable trackerJobs first to collect only matching records.",
+            "activeNodeId": "n_flt",
+            "activeEdge": [
+              "n_src",
+              "n_flt"
+            ],
+            "visitedNodeIds": [
+              "n_src"
+            ],
+            "branchLabel": ".filter()",
+            "tone": "data",
             "values": {
-              "trackerJobs": "3 job objects passed via read-only prop",
-              "matching": "jobs.filter(j => j.status === statusFilter)",
-              "renderTrackerBoard": "(waiting for length check)"
+              "n_src": "[3 items]",
+              "n_flt": "interview",
+              "d_len": "[2 items]"
             },
-            "tones": { "trackerJobs": "data", "matching": "data", "renderTrackerBoard": "idle" },
-            "arrows": [["trackerJobs", "matching"]]
+            "tones": {
+              "n_src": "data",
+              "n_flt": "data",
+              "d_len": "data",
+              "n_empty": "idle",
+              "n_rows": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Check matching length after filter for helpful empty fallback UI.",
+            "caption": "Return a helpful empty fallback paragraph when matching hits zero.",
+            "activeNodeId": "n_empty",
+            "activeEdge": [
+              "d_len",
+              "n_empty"
+            ],
+            "visitedNodeIds": [
+              "n_src",
+              "n_flt",
+              "d_len"
+            ],
+            "branchLabel": "matching.length === 0",
+            "tone": "ok",
             "values": {
-              "trackerJobs": "statusFilter = 'offer'",
-              "matching": "[] (0 matches)",
-              "renderTrackerBoard": "<p>No jobs with status: offer</p>"
+              "n_src": "offer",
+              "d_len": "[]",
+              "n_empty": "<p>No jobs with status: offer</p>"
             },
-            "tones": { "trackerJobs": "data", "matching": "idle", "renderTrackerBoard": "ok" },
-            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
+            "tones": {
+              "n_src": "ok",
+              "n_flt": "ok",
+              "d_len": "data",
+              "n_empty": "ok",
+              "n_rows": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Keep interview rows cleanly keyed while offer renders empty text.",
+            "caption": "Map surviving interview roles into keyed list items inside the board.",
+            "activeNodeId": "n_rows",
+            "activeEdge": [
+              "d_len",
+              "n_rows"
+            ],
+            "visitedNodeIds": [
+              "n_src",
+              "n_flt",
+              "d_len"
+            ],
+            "branchLabel": "<ul>[key=1] Frontend - Vercel | [key=2] Backend - Stripe</ul>",
+            "tone": "ok",
             "values": {
-              "trackerJobs": "statusFilter = 'interview'",
-              "matching": "2 matching rows (id='1', id='2')",
-              "renderTrackerBoard": "<ul>[key=1] Frontend - Vercel | [key=2] Backend - Stripe</ul>"
+              "n_flt": "[2 items]",
+              "n_rows": "[2 items]",
+              "n_empty": "<p>No jobs with status: offer</p>"
             },
-            "tones": { "trackerJobs": "data", "matching": "ok", "renderTrackerBoard": "ok" },
-            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
+            "tones": {
+              "n_src": "ok",
+              "n_flt": "ok",
+              "d_len": "ok",
+              "n_empty": "idle",
+              "n_rows": "ok"
+            }
           },
           {
             "at": "say8",
-            "caption": "Leave source list length unchanged so sibling tabs keep records.",
+            "caption": "Keep trackerJobs unchanged while rendering empty or keyed board views.",
+            "activeNodeId": "n_empty",
+            "activeEdge": [
+              "d_len",
+              "n_empty"
+            ],
+            "visitedNodeIds": [
+              "n_src",
+              "n_flt",
+              "d_len",
+              "n_empty",
+              "n_rows"
+            ],
+            "branchLabel": "Source list unchanged length: 3",
+            "tone": "ok",
             "values": {
-              "trackerJobs": "Source list unchanged length: 3",
-              "matching": "Interview tab renders 2 keyed rows",
-              "renderTrackerBoard": "Offer tab shows clean empty fallback"
+              "n_src": "Source list unchanged length: 3",
+              "d_len": "[]",
+              "n_empty": "<p>No jobs with status: offer</p>",
+              "n_rows": "<ul>[key=1] Frontend - Vercel | [key=2] Backend - Stripe</ul>"
             },
-            "tones": { "trackerJobs": "ok", "matching": "ok", "renderTrackerBoard": "ok" },
-            "arrows": [["trackerJobs", "matching"], ["matching", "renderTrackerBoard"]]
+            "tones": {
+              "n_src": "ok",
+              "n_flt": "ok",
+              "d_len": "ok",
+              "n_empty": "ok",
+              "n_rows": "ok"
+            }
           }
         ]
       }

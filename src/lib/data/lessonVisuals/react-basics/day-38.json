@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 38,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T13:10:00.000Z",
   "entries": [
     {
       "partIndex": 0,
@@ -15,27 +19,100 @@
         "steps": [
           {
             "at": "say3",
-            "caption": "Route non-urgent filter state updates into interruptible TransitionLane slices.",
-            "left": { "code": "setFilteredQuery(val)", "result": { "text": "BLOCKING" }, "tone": "error", "checks": ["Locks main thread"] },
-            "right": { "code": "startTransition(() => setFilteredQuery(val))", "result": { "text": "TRANSITION" }, "tone": "ok", "checks": ["Interruptible slices"] }
+            "caption": "Route non-urgent filter state updates into TransitionLane slices.",
+            "left": {
+              "code": "setFilteredQuery(val)",
+              "result": {
+                "text": "BLOCKING"
+              },
+              "tone": "error",
+              "checks": [
+                "Locks main thread"
+              ]
+            },
+            "right": {
+              "code": "startTransition(() => setFilteredQuery(val))",
+              "result": {
+                "var": "droppedFrames",
+                "line": 2
+              },
+              "tone": "ok",
+              "checks": [
+                "Interruptible slices"
+              ]
+            }
           },
           {
             "at": "say6",
             "caption": "Observe how blocking updates drop frames before echoing typed letters.",
-            "left": { "code": "simulateBlockingRender(100)", "result": { "out": 1 }, "tone": "error", "checks": ["Laggy typing"] },
-            "right": { "code": "setInputValue(val)", "result": { "text": "SyncLane" }, "tone": "ok", "checks": ["Instant keystroke"] }
+            "left": {
+              "code": "simulateBlockingRender(100)",
+              "result": {
+                "out": 1
+              },
+              "tone": "error",
+              "checks": [
+                "Laggy typing"
+              ]
+            },
+            "right": {
+              "code": "setInputValue(val)",
+              "result": {
+                "text": "SyncLane"
+              },
+              "tone": "ok",
+              "checks": [
+                "Instant keystroke"
+              ]
+            }
           },
           {
             "at": "say7",
             "caption": "Split urgent input echoes from heavy table renders to eliminate jank.",
-            "left": { "code": "droppedFrames = 6", "result": { "out": 1 }, "tone": "error", "checks": ["Six dropped frames"] },
-            "right": { "code": "simulateTransitionRender(2, 100, 5)", "result": { "out": 2 }, "tone": "ok", "checks": ["Zero dropped frames"] }
+            "left": {
+              "code": "droppedFrames = 6",
+              "result": {
+                "out": 1
+              },
+              "tone": "error",
+              "checks": [
+                "Six dropped frames"
+              ]
+            },
+            "right": {
+              "code": "simulateTransitionRender(2, 100, 5)",
+              "result": {
+                "out": 2
+              },
+              "tone": "ok",
+              "checks": [
+                "Zero dropped frames"
+              ]
+            }
           },
           {
             "at": "say12",
             "caption": "Keep two separate state variables so typing stays responsive always.",
-            "left": { "code": "One shared inputValue", "result": { "out": 1 }, "tone": "error", "checks": ["Coupled states"] },
-            "right": { "code": "inputValue + filteredQuery", "result": { "out": 2 }, "tone": "ok", "checks": ["Independent lanes"] }
+            "left": {
+              "code": "One shared inputValue",
+              "result": {
+                "text": "inputValue"
+              },
+              "tone": "error",
+              "checks": [
+                "Coupled states"
+              ]
+            },
+            "right": {
+              "code": "inputValue + filteredQuery",
+              "result": {
+                "text": "filteredQuery"
+              },
+              "tone": "ok",
+              "checks": [
+                "Independent lanes"
+              ]
+            }
           }
         ]
       },
@@ -47,29 +124,86 @@
         "steps": [
           {
             "at": "say3",
-            "caption": "Route non-urgent filter state updates into interruptible TransitionLane slices.",
-            "left": { "code": "setFilteredQuery(val)", "result": "Synchronous 100ms freeze", "tone": "error", "checks": ["Locks main thread"] },
-            "right": { "code": "startTransition(() => setFilteredQuery(val))", "result": "Scheduled on TransitionLane", "tone": "ok", "checks": ["Interruptible slices"] }
+            "caption": "Route non-urgent filter state updates into TransitionLane slices.",
+            "left": {
+              "code": "setFilteredQuery(val)",
+              "result": "BLOCKING",
+              "tone": "error",
+              "checks": [
+                "Locks main thread"
+              ]
+            },
+            "right": {
+              "code": "startTransition(() => setFilteredQuery(val))",
+              "result": "6",
+              "tone": "ok",
+              "checks": [
+                "Interruptible slices"
+              ]
+            }
           },
           {
             "at": "say6",
             "caption": "Observe how blocking updates drop frames before echoing typed letters.",
-            "left": { "code": "simulateBlockingRender(100)", "result": "BLOCKING -> inputLatency=100ms, droppedFrames=6", "tone": "error", "checks": ["Laggy typing"] },
-            "right": { "code": "setInputValue(val)", "result": "SyncLane (~2ms echo)", "tone": "ok", "checks": ["Instant keystroke"] }
+            "left": {
+              "code": "simulateBlockingRender(100)",
+              "result": "BLOCKING -> inputLatency=100ms, droppedFrames=6",
+              "tone": "error",
+              "checks": [
+                "Laggy typing"
+              ]
+            },
+            "right": {
+              "code": "setInputValue(val)",
+              "result": "SyncLane",
+              "tone": "ok",
+              "checks": [
+                "Instant keystroke"
+              ]
+            }
           },
           {
             "at": "say7",
             "caption": "Split urgent input echoes from heavy table renders to eliminate jank.",
-            "left": { "code": "droppedFrames = 6", "result": "BLOCKING -> inputLatency=100ms, droppedFrames=6", "tone": "error", "checks": ["Six dropped frames"] },
-            "right": { "code": "simulateTransitionRender(2, 100, 5)", "result": "TRANSITION -> inputLatency=2ms, slices=20, droppedFrames=0", "tone": "ok", "checks": ["Zero dropped frames"] }
+            "left": {
+              "code": "droppedFrames = 6",
+              "result": "BLOCKING -> inputLatency=100ms, droppedFrames=6",
+              "tone": "error",
+              "checks": [
+                "Six dropped frames"
+              ]
+            },
+            "right": {
+              "code": "simulateTransitionRender(2, 100, 5)",
+              "result": "TRANSITION -> inputLatency=2ms, slices=20, droppedFrames=0",
+              "tone": "ok",
+              "checks": [
+                "Zero dropped frames"
+              ]
+            }
           },
           {
             "at": "say12",
             "caption": "Keep two separate state variables so typing stays responsive always.",
-            "left": { "code": "One shared inputValue", "result": "BLOCKING -> inputLatency=100ms, droppedFrames=6", "tone": "error", "checks": ["Coupled states"] },
-            "right": { "code": "inputValue + filteredQuery", "result": "TRANSITION -> inputLatency=2ms, slices=20, droppedFrames=0", "tone": "ok", "checks": ["Independent lanes"] }
+            "left": {
+              "code": "One shared inputValue",
+              "result": "inputValue",
+              "tone": "error",
+              "checks": [
+                "Coupled states"
+              ]
+            },
+            "right": {
+              "code": "inputValue + filteredQuery",
+              "result": "filteredQuery",
+              "tone": "ok",
+              "checks": [
+                "Independent lanes"
+              ]
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -80,38 +214,99 @@
         "template": "states",
         "title": "Optimistic Transition Feedback: IDLE -> PENDING -> SYNCED",
         "states": [
-          { "id": "idle", "label": "IDLE" },
-          { "id": "pending", "label": "PENDING" },
-          { "id": "synced", "label": "SYNCED" }
+          {
+            "id": "idle",
+            "label": "IDLE",
+            "summary": "opacity=1, cursor=default, idle"
+          },
+          {
+            "id": "pending",
+            "label": "PENDING",
+            "summary": "opacity=0.6, cursor=progress, busy"
+          },
+          {
+            "id": "synced",
+            "label": "SYNCED",
+            "summary": "opacity=1, cursor=default, committed"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Flip isPending true urgently so users receive calm progress feedback.",
             "currentState": "pending",
-            "transition": { "from": "idle", "to": "pending", "label": { "out": 2 } },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "pending",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "data",
+            "summary": "startTransition flips isPending=true immediately for gentle dimming.",
+            "summaries": {
+              "idle": "Initial baseline opacity=1",
+              "pending": "Active: opacity=0.6, progress cursor",
+              "synced": "Awaits atomic commit"
+            }
           },
           {
             "at": "say5",
             "caption": "Reset isPending back to false atomically once the transition commits.",
             "currentState": "synced",
-            "transition": { "from": "pending", "to": "synced", "label": { "out": 3 } },
-            "tone": "ok"
+            "transition": {
+              "from": "pending",
+              "to": "synced",
+              "label": {
+                "out": 3
+              }
+            },
+            "tone": "ok",
+            "summary": "Commit flips isPending=false and yields a fresh style object.",
+            "summaries": {
+              "idle": "Transition started earlier",
+              "pending": "Exited upon atomic DOM commit",
+              "synced": "Active: opacity=1, freshObj=true"
+            }
           },
           {
             "at": "say9",
             "caption": "Return dimmed opacity and progress cursor whenever isPending is true.",
             "currentState": "pending",
-            "transition": { "from": "idle", "to": "pending", "label": { "out": 2 } },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "pending",
+              "label": {
+                "text": "getOptimisticStyle"
+              }
+            },
+            "tone": "data",
+            "summary": "getOptimisticStyle(true) sets opacity 0.6, progress, isUpdating=true.",
+            "summaries": {
+              "idle": "Previous table stays interactive",
+              "pending": "Active: calm optimistic shimmer",
+              "synced": "Will restore crisp opacity=1"
+            }
           },
           {
             "at": "say10",
             "caption": "Restore full opacity and default cursor cleanly when isPending is false.",
             "currentState": "idle",
-            "transition": { "from": "synced", "to": "idle", "label": { "out": 1 } },
-            "tone": "ok"
+            "transition": {
+              "from": "synced",
+              "to": "idle",
+              "label": {
+                "var": "isPending",
+                "line": 9
+              }
+            },
+            "tone": "ok",
+            "summary": "getOptimisticStyle(false) restores opacity 1.0 and default cursor.",
+            "summaries": {
+              "idle": "Active: opacity=1, isUpdating=false",
+              "pending": "Cleared after transition settles",
+              "synced": "Fresh object avoids shared mutation"
+            }
           }
         ]
       },
@@ -119,40 +314,93 @@
         "template": "states",
         "title": "Optimistic Transition Feedback: IDLE -> PENDING -> SYNCED",
         "states": [
-          { "id": "idle", "label": "IDLE" },
-          { "id": "pending", "label": "PENDING" },
-          { "id": "synced", "label": "SYNCED" }
+          {
+            "id": "idle",
+            "label": "IDLE",
+            "summary": "opacity=1, cursor=default, idle"
+          },
+          {
+            "id": "pending",
+            "label": "PENDING",
+            "summary": "opacity=0.6, cursor=progress, busy"
+          },
+          {
+            "id": "synced",
+            "label": "SYNCED",
+            "summary": "opacity=1, cursor=default, committed"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Flip isPending true urgently so users receive calm progress feedback.",
             "currentState": "pending",
-            "transition": { "from": "idle", "to": "pending", "label": "PENDING -> opacity=0.6, cursor=progress, isUpdating=true" },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "pending",
+              "label": "PENDING -> opacity=0.6, cursor=progress, isUpdating=true"
+            },
+            "tone": "data",
+            "summary": "startTransition flips isPending=true immediately for gentle dimming.",
+            "summaries": {
+              "idle": "Initial baseline opacity=1",
+              "pending": "Active: opacity=0.6, progress cursor",
+              "synced": "Awaits atomic commit"
+            }
           },
           {
             "at": "say5",
             "caption": "Reset isPending back to false atomically once the transition commits.",
             "currentState": "synced",
-            "transition": { "from": "pending", "to": "synced", "label": "SYNCED -> opacity=1, cursor=default, isUpdating=false, freshObj=true" },
-            "tone": "ok"
+            "transition": {
+              "from": "pending",
+              "to": "synced",
+              "label": "SYNCED -> opacity=1, cursor=default, isUpdating=false, freshObj=true"
+            },
+            "tone": "ok",
+            "summary": "Commit flips isPending=false and yields a fresh style object.",
+            "summaries": {
+              "idle": "Transition started earlier",
+              "pending": "Exited upon atomic DOM commit",
+              "synced": "Active: opacity=1, freshObj=true"
+            }
           },
           {
             "at": "say9",
             "caption": "Return dimmed opacity and progress cursor whenever isPending is true.",
             "currentState": "pending",
-            "transition": { "from": "idle", "to": "pending", "label": "PENDING -> opacity=0.6, cursor=progress, isUpdating=true" },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "pending",
+              "label": "getOptimisticStyle"
+            },
+            "tone": "data",
+            "summary": "getOptimisticStyle(true) sets opacity 0.6, progress, isUpdating=true.",
+            "summaries": {
+              "idle": "Previous table stays interactive",
+              "pending": "Active: calm optimistic shimmer",
+              "synced": "Will restore crisp opacity=1"
+            }
           },
           {
             "at": "say10",
             "caption": "Restore full opacity and default cursor cleanly when isPending is false.",
-            "currentState": "idle",
-            "transition": { "from": "synced", "to": "idle", "label": "IDLE -> opacity=1, cursor=default, isUpdating=false" },
-            "tone": "ok"
+            "currentState": "synced",
+            "transition": {
+              "from": "idle",
+              "to": "synced",
+              "label": "false"
+            },
+            "tone": "ok",
+            "summary": "getOptimisticStyle(false) restores opacity 1.0 and default cursor.",
+            "summaries": {
+              "idle": "Active: opacity=1, isUpdating=false",
+              "pending": "Cleared after transition settles",
+              "synced": "Fresh object avoids shared mutation"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -160,114 +408,334 @@
       "partTitle": "Mid-Flight Preemption Under Rapid Typing & Building auditPreemption()",
       "codeHash": "06fc1f0d7724ed06d5b50efd261ce6949f1b7a269a50246995164d365cc7caf6",
       "spec": {
-        "template": "flow",
-        "title": "Preemption Flow: activeTask -> auditPreemption -> savedUnits",
+        "template": "decision-flow",
+        "title": "Mid-Flight Preemption Guard: auditPreemption(activeTask, query)",
         "nodes": [
-          { "id": "activeTask", "label": "activeTask", "tappable": true },
-          { "id": "guard", "label": "auditPreemption", "tappable": true },
-          { "id": "saved", "label": "savedUnits", "tappable": true }
+          {
+            "id": "start",
+            "label": "activeTask",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "decNull",
+            "label": "Non-null?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "decDiff",
+            "label": "Diff query?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "abort",
+            "label": "savedUnits",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "keep",
+            "label": "shouldAbort",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "decNull"
+          },
+          {
+            "from": "decNull",
+            "to": "decDiff",
+            "label": "Yes"
+          },
+          {
+            "from": "decNull",
+            "to": "keep",
+            "label": "No"
+          },
+          {
+            "from": "decDiff",
+            "to": "abort",
+            "label": "Yes"
+          },
+          {
+            "from": "decDiff",
+            "to": "keep",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say10",
-            "caption": "Abort an older query mid-flight whenever a different urgent query arrives.",
-            "values": {
-              "activeTask": { "text": "activeTask" },
-              "guard": { "out": 1 },
-              "saved": { "out": 2 }
+            "caption": "Abort an older query mid-flight when a different urgent query arrives.",
+            "activeNodeId": "abort",
+            "activeEdge": [
+              "decDiff",
+              "abort"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "activeTask": "data", "guard": "ok", "saved": "ok" },
-            "arrows": [["activeTask", "guard"], ["guard", "saved"]]
+            "values": {
+              "start": {
+                "text": "activeTask"
+              },
+              "abort": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "start": "data",
+              "decNull": "ok",
+              "decDiff": "ok",
+              "abort": "ok",
+              "keep": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say12",
             "caption": "Keep running calmly without aborting when the incoming query matches.",
-            "values": {
-              "activeTask": { "text": "incomingUrgentQuery" },
-              "guard": { "out": 3 },
-              "saved": { "text": "shouldAbort" }
+            "activeNodeId": "keep",
+            "activeEdge": [
+              "decDiff",
+              "keep"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "activeTask": "ok", "guard": "ok", "saved": "idle" },
-            "arrows": [["activeTask", "guard"]]
+            "values": {
+              "start": {
+                "text": "AB"
+              },
+              "keep": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "decNull": "ok",
+              "decDiff": "data",
+              "abort": "idle",
+              "keep": "ok"
+            },
+            "tone": "data"
           },
           {
             "at": "say13",
             "caption": "Return false with zero saved units cleanly when activeTask is null.",
-            "values": {
-              "activeTask": { "text": "null" },
-              "guard": { "out": 4 },
-              "saved": { "text": "savedUnits" }
+            "activeNodeId": "keep",
+            "activeEdge": [
+              "decNull",
+              "keep"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "activeTask": "idle", "guard": "ok", "saved": "idle" },
-            "arrows": [["guard", "saved"]]
+            "values": {
+              "start": {
+                "text": "null"
+              },
+              "keep": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "start": "idle",
+              "decNull": "error",
+              "decDiff": "idle",
+              "abort": "idle",
+              "keep": "ok"
+            },
+            "tone": "idle"
           },
           {
             "at": "say14",
             "caption": "Handle already-finished tasks gracefully with zero remaining saved units.",
-            "values": {
-              "activeTask": { "text": "activeTask" },
-              "guard": { "out": 5 },
-              "saved": { "out": 5 }
+            "activeNodeId": "abort",
+            "activeEdge": [
+              "decDiff",
+              "abort"
+            ],
+            "branchLabel": {
+              "var": "shouldAbort",
+              "line": 2
             },
-            "tones": { "activeTask": "data", "guard": "ok", "saved": "ok" },
-            "arrows": [["activeTask", "guard"], ["guard", "saved"]]
+            "values": {
+              "start": {
+                "text": "activeTask"
+              },
+              "abort": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "start": "data",
+              "decNull": "ok",
+              "decDiff": "ok",
+              "abort": "data",
+              "keep": "idle"
+            },
+            "tone": "data"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Preemption Flow: activeTask -> auditPreemption -> savedUnits",
+        "template": "decision-flow",
+        "title": "Mid-Flight Preemption Guard: auditPreemption(activeTask, query)",
         "nodes": [
-          { "id": "activeTask", "label": "activeTask", "tappable": true },
-          { "id": "guard", "label": "auditPreemption", "tappable": true },
-          { "id": "saved", "label": "savedUnits", "tappable": true }
+          {
+            "id": "start",
+            "label": "activeTask",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "decNull",
+            "label": "Non-null?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "decDiff",
+            "label": "Diff query?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "abort",
+            "label": "savedUnits",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "keep",
+            "label": "shouldAbort",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "decNull"
+          },
+          {
+            "from": "decNull",
+            "to": "decDiff",
+            "label": "Yes"
+          },
+          {
+            "from": "decNull",
+            "to": "keep",
+            "label": "No"
+          },
+          {
+            "from": "decDiff",
+            "to": "abort",
+            "label": "Yes"
+          },
+          {
+            "from": "decDiff",
+            "to": "keep",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say10",
-            "caption": "Abort an older query mid-flight whenever a different urgent query arrives.",
+            "caption": "Abort an older query mid-flight when a different urgent query arrives.",
+            "activeNodeId": "abort",
+            "activeEdge": [
+              "decDiff",
+              "abort"
+            ],
+            "branchLabel": "A->AB: abort=true, saved=70",
             "values": {
-              "activeTask": "{ query: 'A', total: 100, done: 30 }",
-              "guard": "A->AB: abort=true, saved=70",
-              "saved": "React->ReactJS: abort=true, saved=200"
+              "start": "activeTask",
+              "abort": "React->ReactJS: abort=true, saved=200"
             },
-            "tones": { "activeTask": "data", "guard": "ok", "saved": "ok" },
-            "arrows": [["activeTask", "guard"], ["guard", "saved"]]
+            "tones": {
+              "start": "data",
+              "decNull": "ok",
+              "decDiff": "ok",
+              "abort": "ok",
+              "keep": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say12",
             "caption": "Keep running calmly without aborting when the incoming query matches.",
+            "activeNodeId": "keep",
+            "activeEdge": [
+              "decDiff",
+              "keep"
+            ],
+            "branchLabel": "same query AB: abort=false, saved=0",
             "values": {
-              "activeTask": "{ query: 'AB', total: 100, done: 40 } vs 'AB'",
-              "guard": "same query AB: abort=false, saved=0",
-              "saved": "shouldAbort=false (keeps progress!)"
+              "start": "AB",
+              "keep": "same query AB: abort=false, saved=0"
             },
-            "tones": { "activeTask": "ok", "guard": "ok", "saved": "idle" },
-            "arrows": [["activeTask", "guard"]]
+            "tones": {
+              "start": "ok",
+              "decNull": "ok",
+              "decDiff": "data",
+              "abort": "idle",
+              "keep": "ok"
+            },
+            "tone": "data"
           },
           {
             "at": "say13",
             "caption": "Return false with zero saved units cleanly when activeTask is null.",
+            "activeNodeId": "keep",
+            "activeEdge": [
+              "decNull",
+              "keep"
+            ],
+            "branchLabel": "null task: abort=false, saved=0",
             "values": {
-              "activeTask": "null (no active task)",
-              "guard": "null task: abort=false, saved=0",
-              "saved": "savedUnits=0"
+              "start": "null",
+              "keep": "null task: abort=false, saved=0"
             },
-            "tones": { "activeTask": "idle", "guard": "ok", "saved": "idle" },
-            "arrows": [["guard", "saved"]]
+            "tones": {
+              "start": "idle",
+              "decNull": "error",
+              "decDiff": "idle",
+              "abort": "idle",
+              "keep": "ok"
+            },
+            "tone": "idle"
           },
           {
             "at": "say14",
             "caption": "Handle already-finished tasks gracefully with zero remaining saved units.",
+            "activeNodeId": "abort",
+            "activeEdge": [
+              "decDiff",
+              "abort"
+            ],
+            "branchLabel": "true",
             "values": {
-              "activeTask": "{ query: 'X', total: 80, done: 80 } vs 'XY'",
-              "guard": "done===total: abort=true, saved=0",
-              "saved": "done===total: abort=true, saved=0"
+              "start": "activeTask",
+              "abort": "done===total: abort=true, saved=0"
             },
-            "tones": { "activeTask": "data", "guard": "ok", "saved": "ok" },
-            "arrows": [["activeTask", "guard"], ["guard", "saved"]]
+            "tones": {
+              "start": "data",
+              "decNull": "ok",
+              "decDiff": "ok",
+              "abort": "data",
+              "keep": "idle"
+            },
+            "tone": "data"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -275,82 +743,198 @@
       "partTitle": "Multi-Tab Switching, Atomic Commits & Preventing Visual Tearing",
       "codeHash": "620f72b2a90e9cf0bb593062602a862757112d9173935d6b6335728522fefb13",
       "spec": {
-        "template": "states",
-        "title": "Backstage Tab Transition: All Jobs -> Preempted Analytics -> Interview Prep",
-        "states": [
-          { "id": "allJobs", "label": "All Jobs" },
-          { "id": "analytics", "label": "Salary Analytics" },
-          { "id": "prep", "label": "Interview Prep" }
+        "template": "sequence",
+        "title": "Backstage Tab Switching: CommittedUI vs BackstageWIP Choreography",
+        "actors": [
+          "User",
+          "CommittedUI",
+          "BackstageWIP",
+          "AtomicCommit"
         ],
         "steps": [
           {
             "at": "say5",
-            "caption": "Keep All Jobs visible while rendering Salary Analytics quietly off-screen.",
-            "currentState": "allJobs",
-            "transition": { "from": "allJobs", "to": "analytics", "label": { "out": 1 } },
-            "tone": "data"
+            "caption": "Keep All Jobs visible while rendering Salary Analytics backstage.",
+            "activeActor": "BackstageWIP",
+            "messages": [
+              {
+                "from": "User",
+                "to": "BackstageWIP",
+                "label": {
+                  "text": "Salary Analytics"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "CommittedUI",
+                "to": "User",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "Discard half-built Salary Analytics backstage when Interview Prep is clicked.",
-            "currentState": "analytics",
-            "transition": { "from": "analytics", "to": "prep", "label": { "out": 2 } },
-            "tone": "error"
+            "caption": "Abort half-built Salary Analytics when Interview Prep is clicked.",
+            "activeActor": "BackstageWIP",
+            "messages": [
+              {
+                "from": "User",
+                "to": "BackstageWIP",
+                "label": {
+                  "text": "Interview Prep"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "BackstageWIP",
+                "to": "CommittedUI",
+                "label": {
+                  "out": 2
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Avoid partial DOM mutations until Interview Prep finishes every slice cleanly.",
-            "currentState": "allJobs",
-            "transition": { "from": "allJobs", "to": "prep", "label": { "out": 3 } },
-            "tone": "data"
+            "caption": "Keep real DOM untouched until Interview Prep completes every slice.",
+            "activeActor": "CommittedUI",
+            "messages": [
+              {
+                "from": "User",
+                "to": "BackstageWIP",
+                "label": {
+                  "out": 3
+                },
+                "tone": "data"
+              },
+              {
+                "from": "CommittedUI",
+                "to": "User",
+                "label": {
+                  "text": "committedTab"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say9",
-            "caption": "Swap committedTab atomically to Interview Prep with zero visual tearing.",
-            "currentState": "prep",
-            "transition": { "from": "allJobs", "to": "prep", "label": { "out": 4 } },
-            "tone": "ok"
+            "caption": "Swap committedTab atomically to Interview Prep with zero tearing.",
+            "activeActor": "AtomicCommit",
+            "messages": [
+              {
+                "from": "BackstageWIP",
+                "to": "AtomicCommit",
+                "label": {
+                  "text": "stepSlice"
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "AtomicCommit",
+                "to": "CommittedUI",
+                "label": {
+                  "var": "committedTab",
+                  "line": 2
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Backstage Tab Transition: All Jobs -> Preempted Analytics -> Interview Prep",
-        "states": [
-          { "id": "allJobs", "label": "All Jobs" },
-          { "id": "analytics", "label": "Salary Analytics" },
-          { "id": "prep", "label": "Interview Prep" }
+        "template": "sequence",
+        "title": "Backstage Tab Switching: CommittedUI vs BackstageWIP Choreography",
+        "actors": [
+          "User",
+          "CommittedUI",
+          "BackstageWIP",
+          "AtomicCommit"
         ],
         "steps": [
           {
             "at": "say5",
-            "caption": "Keep All Jobs visible while rendering Salary Analytics quietly off-screen.",
-            "currentState": "allJobs",
-            "transition": { "from": "allJobs", "to": "analytics", "label": "PENDING -> visible=\"All Jobs\", preparing=\"Salary Analytics\"" },
-            "tone": "data"
+            "caption": "Keep All Jobs visible while rendering Salary Analytics backstage.",
+            "activeActor": "BackstageWIP",
+            "messages": [
+              {
+                "from": "User",
+                "to": "BackstageWIP",
+                "label": "Salary Analytics",
+                "tone": "data"
+              },
+              {
+                "from": "CommittedUI",
+                "to": "User",
+                "label": "PENDING -> visible=\"All Jobs\", preparing=\"Salary Analytics\"",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "Discard half-built Salary Analytics backstage when Interview Prep is clicked.",
-            "currentState": "analytics",
-            "transition": { "from": "analytics", "to": "prep", "label": "ABORT backstage tab \"Salary Analytics\" at step 1/4" },
-            "tone": "error"
+            "caption": "Abort half-built Salary Analytics when Interview Prep is clicked.",
+            "activeActor": "BackstageWIP",
+            "messages": [
+              {
+                "from": "User",
+                "to": "BackstageWIP",
+                "label": "Interview Prep",
+                "tone": "data"
+              },
+              {
+                "from": "BackstageWIP",
+                "to": "CommittedUI",
+                "label": "ABORT backstage tab \"Salary Analytics\" at step 1/4",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Avoid partial DOM mutations until Interview Prep finishes every slice cleanly.",
-            "currentState": "allJobs",
-            "transition": { "from": "allJobs", "to": "prep", "label": "PENDING -> visible=\"All Jobs\", preparing=\"Interview Prep\"" },
-            "tone": "data"
+            "caption": "Keep real DOM untouched until Interview Prep completes every slice.",
+            "activeActor": "CommittedUI",
+            "messages": [
+              {
+                "from": "User",
+                "to": "BackstageWIP",
+                "label": "PENDING -> visible=\"All Jobs\", preparing=\"Interview Prep\"",
+                "tone": "data"
+              },
+              {
+                "from": "CommittedUI",
+                "to": "User",
+                "label": "committedTab",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say9",
-            "caption": "Swap committedTab atomically to Interview Prep with zero visual tearing.",
-            "currentState": "prep",
-            "transition": { "from": "allJobs", "to": "prep", "label": "ATOMIC COMMIT -> visible=\"Interview Prep\", isPending=false" },
-            "tone": "ok"
+            "caption": "Swap committedTab atomically to Interview Prep with zero tearing.",
+            "activeActor": "AtomicCommit",
+            "messages": [
+              {
+                "from": "BackstageWIP",
+                "to": "AtomicCommit",
+                "label": "stepSlice",
+                "tone": "ok"
+              },
+              {
+                "from": "AtomicCommit",
+                "to": "CommittedUI",
+                "label": "All Jobs",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -358,106 +942,150 @@
       "partTitle": "Production useTransition Rules & PinIT's Complete Transition Coordinator",
       "codeHash": "a0d912d7439a6c234e160379fe8fe20338b3b6e9cb4809ec7343293184ef1485",
       "spec": {
-        "template": "boxes",
-        "title": "PinIT Transition Coordinator: Urgent Input, Optimistic Style & Preemption",
-        "boxes": [
-          { "id": "urgentQuery", "label": "urgentQuery", "tappable": true },
-          { "id": "style", "label": "getOptimisticStyle", "tappable": true },
-          { "id": "preempt", "label": "auditPreemption", "tappable": true }
+        "template": "workflow",
+        "title": "PinIT Transition Coordinator: Input -> Preempt -> Style -> Commit",
+        "stages": [
+          {
+            "id": "input",
+            "name": "urgentQuery",
+            "subtext": "SyncLane echo",
+            "tone": "ok"
+          },
+          {
+            "id": "preempt",
+            "name": "auditPreemption",
+            "subtext": "abort stale job",
+            "tone": "data"
+          },
+          {
+            "id": "style",
+            "name": "getOptimisticStyle",
+            "subtext": "opacity & cursor",
+            "tone": "data"
+          },
+          {
+            "id": "commit",
+            "name": "committedQuery",
+            "subtext": "atomic swap",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Keep controlled input typing synchronous so characters never lag or jump.",
-            "values": {
-              "urgentQuery": { "out": 1 },
-              "style": { "text": "getOptimisticStyle" },
-              "preempt": { "text": "auditPreemption" }
+            "caption": "Keep controlled input typing synchronous so characters never lag.",
+            "activeStageId": "input",
+            "statusBadge": {
+              "text": "SyncLane"
             },
-            "tones": { "urgentQuery": "ok", "style": "data", "preempt": "idle" }
+            "throughput": {
+              "out": 1
+            },
+            "tone": "ok"
           },
           {
             "at": "say9",
             "caption": "Run auditPreemption inside PinITTransitionCoordinator on new typing.",
-            "values": {
-              "urgentQuery": { "out": 3 },
-              "style": { "out": 3 },
-              "preempt": { "out": 2 }
+            "activeStageId": "preempt",
+            "statusBadge": {
+              "out": 2
             },
-            "tones": { "urgentQuery": "ok", "style": "data", "preempt": "ok" }
+            "throughput": {
+              "out": 3
+            },
+            "tone": "data"
           },
           {
             "at": "say11",
             "caption": "Restore full opacity and default cursor once the latest query commits.",
-            "values": {
-              "urgentQuery": { "text": "committedQuery" },
-              "style": { "out": 4 },
-              "preempt": { "out": 2 }
+            "activeStageId": "commit",
+            "statusBadge": {
+              "text": "opacity=1"
             },
-            "tones": { "urgentQuery": "ok", "style": "ok", "preempt": "ok" }
+            "throughput": {
+              "out": 4
+            },
+            "tone": "ok"
           },
           {
             "at": "say14",
             "caption": "Unite getOptimisticStyle and auditPreemption cleanly in PinIT.",
-            "values": {
-              "urgentQuery": { "out": 1 },
-              "style": { "out": 4 },
-              "preempt": { "out": 2 }
+            "activeStageId": "style",
+            "statusBadge": {
+              "var": "shouldAbort",
+              "line": 9
             },
-            "tones": { "urgentQuery": "ok", "style": "ok", "preempt": "ok" }
+            "throughput": {
+              "out": 4
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "PinIT Transition Coordinator: Urgent Input, Optimistic Style & Preemption",
-        "boxes": [
-          { "id": "urgentQuery", "label": "urgentQuery", "tappable": true },
-          { "id": "style", "label": "getOptimisticStyle", "tappable": true },
-          { "id": "preempt", "label": "auditPreemption", "tappable": true }
+        "template": "workflow",
+        "title": "PinIT Transition Coordinator: Input -> Preempt -> Style -> Commit",
+        "stages": [
+          {
+            "id": "input",
+            "name": "urgentQuery",
+            "subtext": "SyncLane echo",
+            "tone": "ok"
+          },
+          {
+            "id": "preempt",
+            "name": "auditPreemption",
+            "subtext": "abort stale job",
+            "tone": "data"
+          },
+          {
+            "id": "style",
+            "name": "getOptimisticStyle",
+            "subtext": "opacity & cursor",
+            "tone": "data"
+          },
+          {
+            "id": "commit",
+            "name": "committedQuery",
+            "subtext": "atomic swap",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Keep controlled input typing synchronous so characters never lag or jump.",
-            "values": {
-              "urgentQuery": "TYPED \"R\" | opacity=0.6, cursor=progress",
-              "style": "opacity: 0.6, cursor: 'progress'",
-              "preempt": "first search (no prior task)"
-            },
-            "tones": { "urgentQuery": "ok", "style": "data", "preempt": "idle" }
+            "caption": "Keep controlled input typing synchronous so characters never lag.",
+            "activeStageId": "input",
+            "statusBadge": "SyncLane",
+            "throughput": "TYPED \"R\" | opacity=0.6, cursor=progress",
+            "tone": "ok"
           },
           {
             "at": "say9",
             "caption": "Run auditPreemption inside PinITTransitionCoordinator on new typing.",
-            "values": {
-              "urgentQuery": "TYPED \"Re\" | opacity=0.6, cursor=progress",
-              "style": "opacity: 0.6, cursor: 'progress'",
-              "preempt": "PREEMPT \"R\" -> saved 70 units"
-            },
-            "tones": { "urgentQuery": "ok", "style": "data", "preempt": "ok" }
+            "activeStageId": "preempt",
+            "statusBadge": "PREEMPT \"R\" -> saved 70 units",
+            "throughput": "TYPED \"Re\" | opacity=0.6, cursor=progress",
+            "tone": "data"
           },
           {
             "at": "say11",
             "caption": "Restore full opacity and default cursor once the latest query commits.",
-            "values": {
-              "urgentQuery": "committedQuery=\"Re\"",
-              "style": "COMMIT \"Re\" | opacity=1, cursor=default, isUpdating=false",
-              "preempt": "PREEMPT \"R\" -> saved 70 units"
-            },
-            "tones": { "urgentQuery": "ok", "style": "ok", "preempt": "ok" }
+            "activeStageId": "commit",
+            "statusBadge": "opacity=1",
+            "throughput": "COMMIT \"Re\" | opacity=1, cursor=default, isUpdating=false",
+            "tone": "ok"
           },
           {
             "at": "say14",
             "caption": "Unite getOptimisticStyle and auditPreemption cleanly in PinIT.",
-            "values": {
-              "urgentQuery": "TYPED \"R\" | opacity=0.6, cursor=progress",
-              "style": "COMMIT \"Re\" | opacity=1, cursor=default, isUpdating=false",
-              "preempt": "PREEMPT \"R\" -> saved 70 units"
-            },
-            "tones": { "urgentQuery": "ok", "style": "ok", "preempt": "ok" }
+            "activeStageId": "style",
+            "statusBadge": "false",
+            "throughput": "COMMIT \"Re\" | opacity=1, cursor=default, isUpdating=false",
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

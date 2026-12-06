@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 27,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -11,50 +13,104 @@
         "template": "boxes",
         "title": "JWT Structure & Strict Boundary Check with isTokenExpired()",
         "boxes": [
-          { "id": "mockToken", "label": "mockToken", "tappable": true },
-          { "id": "payload", "label": "payload", "tappable": true },
-          { "id": "isTokenExpired", "label": "isTokenExpired", "tappable": true }
+          {
+            "id": "mockToken",
+            "label": "mockToken",
+            "tappable": true
+          },
+          {
+            "id": "payload",
+            "label": "payload",
+            "tappable": true
+          },
+          {
+            "id": "boundaryCheck",
+            "label": "Boundary Check",
+            "tappable": false
+          }
         ],
         "steps": [
           {
             "at": "say6",
             "caption": "Split header, payload, and signature parts cleanly from the token string.",
             "values": {
-              "mockToken": { "var": "mockToken", "line": 10 },
-              "payload": { "var": "payload", "line": 11 },
-              "isTokenExpired": { "out": 4 }
+              "mockToken": {
+                "var": "mockToken",
+                "line": 10
+              },
+              "payload": {
+                "var": "payload",
+                "line": 11
+              },
+              "boundaryCheck": {
+                "out": 4
+              }
             },
-            "tones": { "mockToken": "data", "payload": "data", "isTokenExpired": "ok" }
+            "tones": {
+              "mockToken": "data",
+              "payload": "data",
+              "boundaryCheck": "ok"
+            }
           },
           {
             "at": "say9",
             "caption": "Compare expEpoch against currentEpoch to test whether a token is active.",
             "values": {
-              "mockToken": { "text": "expEpoch" },
-              "payload": { "text": "200" },
-              "isTokenExpired": { "out": 1 }
+              "mockToken": {
+                "text": "expEpoch"
+              },
+              "payload": {
+                "text": "200"
+              },
+              "boundaryCheck": {
+                "out": 1
+              }
             },
-            "tones": { "mockToken": "data", "payload": "ok", "isTokenExpired": "ok" }
+            "tones": {
+              "mockToken": "data",
+              "payload": "ok",
+              "boundaryCheck": "ok"
+            }
           },
           {
             "at": "say10",
             "caption": "Equal timestamps at the exact boundary immediately mark the token expired.",
             "values": {
-              "mockToken": { "text": "<=" },
-              "payload": { "text": "150" },
-              "isTokenExpired": { "out": 2 }
+              "mockToken": {
+                "text": "<="
+              },
+              "payload": {
+                "text": "150"
+              },
+              "boundaryCheck": {
+                "out": 2
+              }
             },
-            "tones": { "mockToken": "error", "payload": "error", "isTokenExpired": "error" }
+            "tones": {
+              "mockToken": "error",
+              "payload": "error",
+              "boundaryCheck": "error"
+            }
           },
           {
             "at": "say12",
             "caption": "Trace active, exact boundary, and past checks cleanly without Node Buffer.",
             "values": {
-              "mockToken": { "out": 1 },
-              "payload": { "out": 2 },
-              "isTokenExpired": { "out": 3 }
+              "mockToken": {
+                "out": 1
+              },
+              "payload": {
+                "out": 2
+              },
+              "boundaryCheck": {
+                "out": 3
+              }
             },
-            "tones": { "mockToken": "ok", "payload": "error", "isTokenExpired": "error" }
+            "tones": {
+              "mockToken": "ok",
+              "payload": "error",
+              "boundaryCheck": "error"
+            }
           }
         ]
       },
@@ -62,20 +118,36 @@
         "template": "boxes",
         "title": "JWT Structure & Strict Boundary Check with isTokenExpired()",
         "boxes": [
-          { "id": "mockToken", "label": "mockToken", "tappable": true },
-          { "id": "payload", "label": "payload", "tappable": true },
-          { "id": "isTokenExpired", "label": "isTokenExpired", "tappable": true }
+          {
+            "id": "mockToken",
+            "label": "mockToken",
+            "tappable": true
+          },
+          {
+            "id": "payload",
+            "label": "payload",
+            "tappable": true
+          },
+          {
+            "id": "boundaryCheck",
+            "label": "Boundary Check",
+            "tappable": false
+          }
         ],
         "steps": [
           {
             "at": "say6",
             "caption": "Split header, payload, and signature parts cleanly from the token string.",
             "values": {
-              "mockToken": "header.payload.signature (3 dot-separated parts)",
-              "payload": "{ sub: 'maya', role: 'candidate', exp: 200 }",
-              "isTokenExpired": "payload subject: maya | role: candidate"
+              "mockToken": "hdr.{\"sub\":\"maya\",\"role\":\"candidate\",\"exp\":200}.sig",
+              "payload": "{\"sub\":\"maya\",\"role\":\"candidate\",\"exp\":200}",
+              "boundaryCheck": "payload subject: maya | role: candidate"
             },
-            "tones": { "mockToken": "data", "payload": "data", "isTokenExpired": "ok" }
+            "tones": {
+              "mockToken": "data",
+              "payload": "data",
+              "boundaryCheck": "ok"
+            }
           },
           {
             "at": "say9",
@@ -83,9 +155,13 @@
             "values": {
               "mockToken": "expEpoch <= currentEpoch check",
               "payload": "exp = 200 vs now = 150",
-              "isTokenExpired": "active (exp=200, now=150) expired? false"
+              "boundaryCheck": "active (exp=200, now=150) expired? false"
             },
-            "tones": { "mockToken": "data", "payload": "ok", "isTokenExpired": "ok" }
+            "tones": {
+              "mockToken": "data",
+              "payload": "ok",
+              "boundaryCheck": "ok"
+            }
           },
           {
             "at": "say10",
@@ -93,9 +169,13 @@
             "values": {
               "mockToken": "Use <= (not <) at expiration second",
               "payload": "exp = 150 vs now = 150",
-              "isTokenExpired": "exact boundary (exp=150, now=150) expired? true"
+              "boundaryCheck": "exact boundary (exp=150, now=150) expired? true"
             },
-            "tones": { "mockToken": "error", "payload": "error", "isTokenExpired": "error" }
+            "tones": {
+              "mockToken": "error",
+              "payload": "error",
+              "boundaryCheck": "error"
+            }
           },
           {
             "at": "say12",
@@ -103,9 +183,13 @@
             "values": {
               "mockToken": "active (exp=200, now=150) expired? false",
               "payload": "exact boundary (exp=150, now=150) expired? true",
-              "isTokenExpired": "past (exp=100, now=150) expired? true"
+              "boundaryCheck": "past (exp=100, now=150) expired? true"
             },
-            "tones": { "mockToken": "ok", "payload": "error", "isTokenExpired": "error" }
+            "tones": {
+              "mockToken": "ok",
+              "payload": "error",
+              "boundaryCheck": "error"
+            }
           }
         ]
       }
@@ -115,112 +199,193 @@
       "partTitle": "Staying Signed In Smoothly: Short-Lived Access Tokens & Refresh Rotation",
       "codeHash": "a6e83ac3726a309b4202d9334e971bd6917814351e991fa2d0f56a4db362e265",
       "spec": {
-        "template": "flow",
-        "title": "Refresh Token Rotation & Replay Revocation Flow",
-        "nodes": [
-          { "id": "session", "label": "session", "tappable": true },
-          { "id": "activeToken", "label": "activeToken", "tappable": true },
-          { "id": "usedTokens", "label": "usedTokens", "tappable": true }
+        "template": "states",
+        "title": "Refresh Token Rotation & Replay Revocation Lifecycle",
+        "states": [
+          {
+            "id": "active_v1",
+            "label": "active_v1",
+            "summary": "Holds initial rt-v1 (version=1, active=true)"
+          },
+          {
+            "id": "rotated_v2",
+            "label": "rotated_v2",
+            "summary": "Marks rt-v1 spent and issues fresh rt-v2 (version=2)"
+          },
+          {
+            "id": "revoked_replay",
+            "label": "revoked_replay",
+            "summary": "Replayed rt-v1 revokes session (active=false)"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Pair a short-lived Access Token with a longer-lived Refresh Token safely.",
-            "values": {
-              "session": { "var": "session", "line": 22 },
-              "activeToken": { "var": "activeToken", "line": 2 },
-              "usedTokens": { "var": "usedTokens", "line": 3 }
+            "currentState": "active_v1",
+            "transition": {
+              "from": "active_v1",
+              "to": "active_v1",
+              "label": {
+                "var": "activeToken",
+                "line": 2
+              }
             },
-            "tones": { "session": "ok", "activeToken": "data", "usedTokens": "idle" },
-            "arrows": [["session", "activeToken"]]
+            "tone": "data",
+            "summary": "Short-lived Access Token pairs with protected Refresh Token rt-v1.",
+            "summaries": {
+              "active_v1": "activeToken = rt-v1 (active=true)",
+              "rotated_v2": "Awaiting /api/auth/refresh call",
+              "revoked_replay": "Guarding against spent token reuse"
+            }
           },
           {
             "at": "say9",
             "caption": "Mark each rotated refresh token as used before issuing the next version.",
-            "values": {
-              "session": { "out": 1 },
-              "activeToken": { "text": "rt-v2" },
-              "usedTokens": { "text": "rt-v1" }
+            "currentState": "rotated_v2",
+            "transition": {
+              "from": "active_v1",
+              "to": "rotated_v2",
+              "label": {
+                "out": 1
+              }
             },
-            "tones": { "session": "ok", "activeToken": "ok", "usedTokens": "data" },
-            "arrows": [["session", "usedTokens"], ["session", "activeToken"]]
+            "tone": "ok",
+            "summary": "Legitimate rotation spends rt-v1 and issues fresh rt-v2.",
+            "summaries": {
+              "active_v1": "rt-v1 marked spent after rotation",
+              "rotated_v2": "rotate rt-v1 -> ISSUED rt-v2",
+              "revoked_replay": "No replay detected yet"
+            }
           },
           {
             "at": "say11",
             "caption": "Presenting an already-used refresh token revokes the entire user session.",
-            "values": {
-              "session": { "out": 2 },
-              "activeToken": { "text": "REVOKED_REPLAY_DETECTED" },
-              "usedTokens": { "out": 3 }
+            "currentState": "revoked_replay",
+            "transition": {
+              "from": "rotated_v2",
+              "to": "revoked_replay",
+              "label": {
+                "out": 2
+              }
             },
-            "tones": { "session": "error", "activeToken": "error", "usedTokens": "error" },
-            "arrows": [["usedTokens", "session"]]
+            "tone": "error",
+            "summary": "Presenting already-spent rt-v1 triggers immediate session revocation.",
+            "summaries": {
+              "active_v1": "Stolen rt-v1 replayed by attacker",
+              "rotated_v2": "Rotation chain invalidated immediately",
+              "revoked_replay": "replay old rt-v1 -> REVOKED_REPLAY_DETECTED"
+            }
           },
           {
             "at": "say12",
-            "caption": "Trace rotation issuing the next token and replay shutting down the session.",
-            "values": {
-              "session": { "out": 1 },
-              "activeToken": { "out": 2 },
-              "usedTokens": { "out": 3 }
+            "caption": "Trace rotation issuing a fresh token and replay revoking the session.",
+            "currentState": "revoked_replay",
+            "transition": {
+              "from": "active_v1",
+              "to": "revoked_replay",
+              "label": {
+                "out": 3
+              }
             },
-            "tones": { "session": "ok", "activeToken": "error", "usedTokens": "error" },
-            "arrows": [["session", "activeToken"], ["activeToken", "usedTokens"]]
+            "tone": "error",
+            "summary": "First refresh issues rt-v2; replaying old rt-v1 sets active=false.",
+            "summaries": {
+              "active_v1": "rt-v1 valid once only",
+              "rotated_v2": "rotate rt-v1 -> ISSUED rt-v2",
+              "revoked_replay": "session active after replay? false"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Refresh Token Rotation & Replay Revocation Flow",
-        "nodes": [
-          { "id": "session", "label": "session", "tappable": true },
-          { "id": "activeToken", "label": "activeToken", "tappable": true },
-          { "id": "usedTokens", "label": "usedTokens", "tappable": true }
+        "template": "states",
+        "title": "Refresh Token Rotation & Replay Revocation Lifecycle",
+        "states": [
+          {
+            "id": "active_v1",
+            "label": "active_v1",
+            "summary": "Holds initial rt-v1 (version=1, active=true)"
+          },
+          {
+            "id": "rotated_v2",
+            "label": "rotated_v2",
+            "summary": "Marks rt-v1 spent and issues fresh rt-v2 (version=2)"
+          },
+          {
+            "id": "revoked_replay",
+            "label": "revoked_replay",
+            "summary": "Replayed rt-v1 revokes session (active=false)"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Pair a short-lived Access Token with a longer-lived Refresh Token safely.",
-            "values": {
-              "session": "Session active (short access + refresh)",
-              "activeToken": "rt-v1 (current valid refresh token)",
-              "usedTokens": "Set {} (no tokens spent yet)"
+            "currentState": "active_v1",
+            "transition": {
+              "from": "active_v1",
+              "to": "active_v1",
+              "label": "rt-v1"
             },
-            "tones": { "session": "ok", "activeToken": "data", "usedTokens": "idle" },
-            "arrows": [["session", "activeToken"]]
+            "tone": "data",
+            "summary": "Short-lived Access Token pairs with protected Refresh Token rt-v1.",
+            "summaries": {
+              "active_v1": "activeToken = rt-v1 (active=true)",
+              "rotated_v2": "Awaiting /api/auth/refresh call",
+              "revoked_replay": "Guarding against spent token reuse"
+            }
           },
           {
             "at": "say9",
             "caption": "Mark each rotated refresh token as used before issuing the next version.",
-            "values": {
-              "session": "rotate rt-v1 -> ISSUED rt-v2",
-              "activeToken": "rt-v2 (fresh rotated token)",
-              "usedTokens": "Set { 'rt-v1' } (marked spent)"
+            "currentState": "rotated_v2",
+            "transition": {
+              "from": "active_v1",
+              "to": "rotated_v2",
+              "label": "rotate rt-v1 -> ISSUED rt-v2"
             },
-            "tones": { "session": "ok", "activeToken": "ok", "usedTokens": "data" },
-            "arrows": [["session", "usedTokens"], ["session", "activeToken"]]
+            "tone": "ok",
+            "summary": "Legitimate rotation spends rt-v1 and issues fresh rt-v2.",
+            "summaries": {
+              "active_v1": "rt-v1 marked spent after rotation",
+              "rotated_v2": "rotate rt-v1 -> ISSUED rt-v2",
+              "revoked_replay": "No replay detected yet"
+            }
           },
           {
             "at": "say11",
             "caption": "Presenting an already-used refresh token revokes the entire user session.",
-            "values": {
-              "session": "replay old rt-v1 -> REVOKED_REPLAY_DETECTED",
-              "activeToken": "Session killed immediately on reuse!",
-              "usedTokens": "session active after replay? false"
+            "currentState": "revoked_replay",
+            "transition": {
+              "from": "rotated_v2",
+              "to": "revoked_replay",
+              "label": "replay old rt-v1 -> REVOKED_REPLAY_DETECTED"
             },
-            "tones": { "session": "error", "activeToken": "error", "usedTokens": "error" },
-            "arrows": [["usedTokens", "session"]]
+            "tone": "error",
+            "summary": "Presenting already-spent rt-v1 triggers immediate session revocation.",
+            "summaries": {
+              "active_v1": "Stolen rt-v1 replayed by attacker",
+              "rotated_v2": "Rotation chain invalidated immediately",
+              "revoked_replay": "replay old rt-v1 -> REVOKED_REPLAY_DETECTED"
+            }
           },
           {
             "at": "say12",
-            "caption": "Trace rotation issuing the next token and replay shutting down the session.",
-            "values": {
-              "session": "rotate rt-v1 -> ISSUED rt-v2",
-              "activeToken": "replay old rt-v1 -> REVOKED_REPLAY_DETECTED",
-              "usedTokens": "session active after replay? false"
+            "caption": "Trace rotation issuing a fresh token and replay revoking the session.",
+            "currentState": "revoked_replay",
+            "transition": {
+              "from": "active_v1",
+              "to": "revoked_replay",
+              "label": "session active after replay? false"
             },
-            "tones": { "session": "ok", "activeToken": "error", "usedTokens": "error" },
-            "arrows": [["session", "activeToken"], ["activeToken", "usedTokens"]]
+            "tone": "error",
+            "summary": "First refresh issues rt-v2; replaying old rt-v1 sets active=false.",
+            "summaries": {
+              "active_v1": "rt-v1 valid once only",
+              "rotated_v2": "rotate rt-v1 -> ISSUED rt-v2",
+              "revoked_replay": "session active after replay? false"
+            }
           }
         ]
       }
@@ -230,148 +395,379 @@
       "partTitle": "Protecting Tokens & Forms: XSS, HttpOnly Cookies & verifyCsrfToken()",
       "codeHash": "fc80cf0391bd1651488c984e713d19ac1c0b35f22cc18ae7e13763d4dc16896c",
       "spec": {
-        "template": "compare",
-        "title": "Unsafe localStorage Tokens vs HttpOnly Cookies + verifyCsrfToken()",
-        "leftLabel": "Vulnerable Pattern",
-        "rightLabel": "HttpOnly + Double-Submit CSRF",
-        "steps": [
+        "template": "decision-flow",
+        "title": "Double-Submit CSRF Guard: Safe Method vs Cookie === Header Check",
+        "nodes": [
           {
-            "at": "say4",
-            "caption": "HttpOnly hides auth cookies from JavaScript so scripts cannot steal them.",
-            "left": {
-              "code": "localStorage.getItem('token')",
-              "result": { "text": "localStorage" },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "Set-Cookie: HttpOnly; Secure; SameSite=Lax",
-              "result": { "text": "HttpOnly" },
-              "tone": "ok",
-              "checks": []
-            }
+            "id": "d_method",
+            "label": "Safe GET/HEAD?",
+            "shape": "decision",
+            "tappable": false
           },
           {
+            "id": "n_allow_safe",
+            "label": "ALLOW",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "d_match",
+            "label": "Cookie===Header?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_allow_post",
+            "label": "ALLOW (POST)",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_block",
+            "label": "BLOCK (403)",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_method",
+            "to": "n_allow_safe",
+            "label": "Yes"
+          },
+          {
+            "from": "d_method",
+            "to": "d_match",
+            "label": "Unsafe"
+          },
+          {
+            "from": "d_match",
+            "to": "n_allow_post",
+            "label": "Yes"
+          },
+          {
+            "from": "d_match",
+            "to": "n_block",
+            "label": "No"
+          }
+        ],
+        "steps": [
+          {
             "at": "say11",
-            "caption": "Allow safe read-only GET, HEAD, and OPTIONS methods without CSRF tokens.",
-            "left": {
-              "code": "Blocking safe GET requests needlessly",
-              "result": { "text": "GET" },
-              "tone": "idle",
-              "checks": []
+            "caption": "Allow safe GET, HEAD, and OPTIONS methods without requiring CSRF tokens.",
+            "activeNodeId": "n_allow_safe",
+            "activeEdge": [
+              "d_method",
+              "n_allow_safe"
+            ],
+            "visitedNodeIds": [
+              "d_method",
+              "n_allow_safe"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "right": {
-              "code": "verifyCsrfToken(null, null, 'GET')",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
+            "tone": "ok",
+            "values": {
+              "d_method": {
+                "out": 1
+              },
+              "n_allow_safe": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "d_method": "data",
+              "n_allow_safe": "ok",
+              "d_match": "idle",
+              "n_allow_post": "idle",
+              "n_block": "idle"
             }
           },
           {
             "at": "say12",
-            "caption": "Reject missing or empty cookieToken and headerToken values on writes.",
-            "left": {
-              "code": "verifyCsrfToken('', '', 'DELETE')",
-              "result": { "out": 5 },
-              "tone": "error",
-              "checks": []
+            "caption": "Reject missing or empty cookie and header tokens on mutative requests.",
+            "activeNodeId": "n_block",
+            "activeEdge": [
+              "d_match",
+              "n_block"
+            ],
+            "visitedNodeIds": [
+              "d_method",
+              "d_match",
+              "n_block"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "right": {
-              "code": "if (!cookieToken || !headerToken) return false;",
-              "result": { "out": 3 },
-              "tone": "ok",
-              "checks": []
+            "tone": "error",
+            "values": {
+              "d_method": {
+                "text": "DELETE"
+              },
+              "d_match": {
+                "out": 3
+              },
+              "n_block": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "d_method": "data",
+              "n_allow_safe": "idle",
+              "d_match": "error",
+              "n_allow_post": "idle",
+              "n_block": "error"
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Verify that cookieToken and headerToken match identically on writes.",
+            "activeNodeId": "n_allow_post",
+            "activeEdge": [
+              "d_match",
+              "n_allow_post"
+            ],
+            "visitedNodeIds": [
+              "d_method",
+              "d_match",
+              "n_allow_post"
+            ],
+            "branchLabel": {
+              "out": 6
+            },
+            "tone": "ok",
+            "values": {
+              "d_match": {
+                "out": 4
+              },
+              "n_allow_post": {
+                "out": 6
+              }
+            },
+            "tones": {
+              "d_method": "data",
+              "n_allow_safe": "idle",
+              "d_match": "ok",
+              "n_allow_post": "ok",
+              "n_block": "error"
             }
           },
           {
             "at": "say14",
-            "caption": "Trace verifyCsrfToken passing safe calls and matching mutative tokens.",
-            "left": {
-              "code": "verifyCsrfToken('abc', 'xyz', 'POST')",
-              "result": { "out": 4 },
-              "tone": "error",
-              "checks": []
+            "caption": "Trace safe reads passing and mismatched or empty writes returning false.",
+            "activeNodeId": "n_allow_post",
+            "activeEdge": [
+              "d_match",
+              "n_allow_post"
+            ],
+            "visitedNodeIds": [
+              "d_method",
+              "n_allow_safe",
+              "d_match",
+              "n_allow_post",
+              "n_block"
+            ],
+            "branchLabel": {
+              "out": 6
             },
-            "right": {
-              "code": "verifyCsrfToken('tok-99', 'tok-99', 'POST')",
-              "result": { "out": 6 },
-              "tone": "ok",
-              "checks": []
+            "tone": "ok",
+            "values": {
+              "n_allow_safe": {
+                "out": 1
+              },
+              "d_match": {
+                "out": 4
+              },
+              "n_allow_post": {
+                "out": 6
+              },
+              "n_block": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "d_method": "ok",
+              "n_allow_safe": "ok",
+              "d_match": "data",
+              "n_allow_post": "ok",
+              "n_block": "error"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Unsafe localStorage Tokens vs HttpOnly Cookies + verifyCsrfToken()",
-        "leftLabel": "Vulnerable Pattern",
-        "rightLabel": "HttpOnly + Double-Submit CSRF",
-        "steps": [
+        "template": "decision-flow",
+        "title": "Double-Submit CSRF Guard: Safe Method vs Cookie === Header Check",
+        "nodes": [
           {
-            "at": "say4",
-            "caption": "HttpOnly hides auth cookies from JavaScript so scripts cannot steal them.",
-            "left": {
-              "code": "localStorage.getItem('token')",
-              "result": "Any injected XSS script reads and mails token!",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "Set-Cookie: HttpOnly; Secure; SameSite=Lax",
-              "result": "Hidden from document.cookie — safe from XSS theft",
-              "tone": "ok",
-              "checks": []
-            }
+            "id": "d_method",
+            "label": "Safe GET/HEAD?",
+            "shape": "decision",
+            "tappable": false
           },
           {
+            "id": "n_allow_safe",
+            "label": "ALLOW",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "d_match",
+            "label": "Cookie===Header?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_allow_post",
+            "label": "ALLOW (POST)",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_block",
+            "label": "BLOCK (403)",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_method",
+            "to": "n_allow_safe",
+            "label": "Yes"
+          },
+          {
+            "from": "d_method",
+            "to": "d_match",
+            "label": "Unsafe"
+          },
+          {
+            "from": "d_match",
+            "to": "n_allow_post",
+            "label": "Yes"
+          },
+          {
+            "from": "d_match",
+            "to": "n_block",
+            "label": "No"
+          }
+        ],
+        "steps": [
+          {
             "at": "say11",
-            "caption": "Allow safe read-only GET, HEAD, and OPTIONS methods without CSRF tokens.",
-            "left": {
-              "code": "Blocking safe GET requests needlessly",
-              "result": "Read-only GET/HEAD/OPTIONS never mutate server state",
-              "tone": "idle",
-              "checks": []
+            "caption": "Allow safe GET, HEAD, and OPTIONS methods without requiring CSRF tokens.",
+            "activeNodeId": "n_allow_safe",
+            "activeEdge": [
+              "d_method",
+              "n_allow_safe"
+            ],
+            "visitedNodeIds": [
+              "d_method",
+              "n_allow_safe"
+            ],
+            "branchLabel": "GET (null, null) -> true",
+            "tone": "ok",
+            "values": {
+              "d_method": "GET (null, null) -> true",
+              "n_allow_safe": "HEAD (null, null) -> true"
             },
-            "right": {
-              "code": "verifyCsrfToken(null, null, 'GET')",
-              "result": "GET (null, null) -> true",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "d_method": "data",
+              "n_allow_safe": "ok",
+              "d_match": "idle",
+              "n_allow_post": "idle",
+              "n_block": "idle"
             }
           },
           {
             "at": "say12",
-            "caption": "Reject missing or empty cookieToken and headerToken values on writes.",
-            "left": {
-              "code": "verifyCsrfToken('', '', 'DELETE')",
-              "result": "DELETE empty strings -> false (blocks '' === '' bypass)",
-              "tone": "error",
-              "checks": []
+            "caption": "Reject missing or empty cookie and header tokens on mutative requests.",
+            "activeNodeId": "n_block",
+            "activeEdge": [
+              "d_match",
+              "n_block"
+            ],
+            "visitedNodeIds": [
+              "d_method",
+              "d_match",
+              "n_block"
+            ],
+            "branchLabel": "POST missing header -> false",
+            "tone": "error",
+            "values": {
+              "d_method": "DELETE",
+              "d_match": "POST missing header -> false",
+              "n_block": "DELETE empty strings -> false"
             },
-            "right": {
-              "code": "if (!cookieToken || !headerToken) return false;",
-              "result": "POST missing header -> false",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "d_method": "data",
+              "n_allow_safe": "idle",
+              "d_match": "error",
+              "n_allow_post": "idle",
+              "n_block": "error"
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Verify that cookieToken and headerToken match identically on writes.",
+            "activeNodeId": "n_allow_post",
+            "activeEdge": [
+              "d_match",
+              "n_allow_post"
+            ],
+            "visitedNodeIds": [
+              "d_method",
+              "d_match",
+              "n_allow_post"
+            ],
+            "branchLabel": "POST matching tok-99 -> true",
+            "tone": "ok",
+            "values": {
+              "d_match": "POST mismatch -> false",
+              "n_allow_post": "POST matching tok-99 -> true"
+            },
+            "tones": {
+              "d_method": "data",
+              "n_allow_safe": "idle",
+              "d_match": "ok",
+              "n_allow_post": "ok",
+              "n_block": "error"
             }
           },
           {
             "at": "say14",
-            "caption": "Trace verifyCsrfToken passing safe calls and matching mutative tokens.",
-            "left": {
-              "code": "verifyCsrfToken('abc', 'xyz', 'POST')",
-              "result": "POST mismatch -> false (forged request blocked)",
-              "tone": "error",
-              "checks": []
+            "caption": "Trace safe reads passing and mismatched or empty writes returning false.",
+            "activeNodeId": "n_block",
+            "activeEdge": [
+              "d_match",
+              "n_block"
+            ],
+            "visitedNodeIds": [
+              "d_method",
+              "n_allow_safe",
+              "d_match",
+              "n_allow_post",
+              "n_block"
+            ],
+            "branchLabel": "No",
+            "tone": "ok",
+            "values": {
+              "n_allow_safe": "GET (null, null) -> true",
+              "d_match": "POST mismatch -> false",
+              "n_allow_post": "POST matching tok-99 -> true",
+              "n_block": "DELETE empty strings -> false"
             },
-            "right": {
-              "code": "verifyCsrfToken('tok-99', 'tok-99', 'POST')",
-              "result": "POST matching tok-99 -> true (verified write!)",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "d_method": "ok",
+              "n_allow_safe": "ok",
+              "d_match": "data",
+              "n_allow_post": "ok",
+              "n_block": "error"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -379,112 +775,224 @@
       "partTitle": "Sign in with Google: OAuth 2.0 & PKCE Made Simple",
       "codeHash": "5ed64132ee04fcc4fc2da9bbd0a6ada33323a195a0a598f8ffe0953d6603a852",
       "spec": {
-        "template": "flow",
-        "title": "OAuth 2.0 + PKCE Secret-Free Browser Login Flow",
-        "nodes": [
-          { "id": "verifier", "label": "verifier", "tappable": true },
-          { "id": "storedChallenge", "label": "storedChallenge", "tappable": true },
-          { "id": "verifyPkceExchange", "label": "verifyPkceExchange", "tappable": true }
+        "template": "sequence",
+        "title": "OAuth 2.0 + PKCE Exchange: Browser, Google Auth & PinIT API",
+        "actors": [
+          "Browser",
+          "Google Auth",
+          "PinIT API"
         ],
         "steps": [
           {
             "at": "say6",
-            "caption": "Generate a fresh secret code_verifier and derive its one-way challenge.",
-            "values": {
-              "verifier": { "var": "verifier", "line": 9 },
-              "storedChallenge": { "var": "storedChallenge", "line": 10 },
-              "verifyPkceExchange": { "out": 1 }
-            },
-            "tones": { "verifier": "data", "storedChallenge": "ok", "verifyPkceExchange": "data" },
-            "arrows": [["verifier", "storedChallenge"]]
+            "caption": "Generate a secret verifier locally and compute its scrambled challenge.",
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "Browser",
+                "label": {
+                  "var": "verifier",
+                  "line": 9
+                },
+                "tone": "data"
+              },
+              {
+                "from": "Browser",
+                "to": "Browser",
+                "label": {
+                  "var": "storedChallenge",
+                  "line": 10
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Redirect the user to Google sending only the scrambled code_challenge.",
-            "values": {
-              "verifier": { "text": "pinit-42" },
-              "storedChallenge": { "out": 1 },
-              "verifyPkceExchange": { "text": "code_challenge" }
-            },
-            "tones": { "verifier": "idle", "storedChallenge": "ok", "verifyPkceExchange": "data" },
-            "arrows": [["storedChallenge", "verifyPkceExchange"]]
+            "caption": "Redirect to Google sending only the scrambled challenge, never the secret.",
+            "activeActor": "Google Auth",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "Google Auth",
+                "label": {
+                  "out": 1
+                },
+                "tone": "data"
+              },
+              {
+                "from": "Google Auth",
+                "to": "Browser",
+                "label": {
+                  "text": "/auth/callback"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say9",
-            "caption": "Redeem the one-time code together with the original secret code_verifier.",
-            "values": {
-              "verifier": { "var": "verifier", "line": 9 },
-              "storedChallenge": { "var": "storedChallenge", "line": 10 },
-              "verifyPkceExchange": { "out": 2 }
-            },
-            "tones": { "verifier": "ok", "storedChallenge": "ok", "verifyPkceExchange": "ok" },
-            "arrows": [["verifier", "verifyPkceExchange"], ["storedChallenge", "verifyPkceExchange"]]
+            "caption": "Redeem the auth code with the original secret verifier for tokens.",
+            "activeActor": "PinIT API",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "PinIT API",
+                "label": {
+                  "var": "verifier",
+                  "line": 9
+                },
+                "tone": "data"
+              },
+              {
+                "from": "PinIT API",
+                "to": "Google Auth",
+                "label": {
+                  "var": "storedChallenge",
+                  "line": 10
+                },
+                "tone": "data"
+              },
+              {
+                "from": "Google Auth",
+                "to": "PinIT API",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say12",
-            "caption": "Approve a matching verifier and block any attacker with a wrong verifier.",
-            "values": {
-              "verifier": { "out": 2 },
-              "storedChallenge": { "text": "stolen-guess" },
-              "verifyPkceExchange": { "out": 3 }
-            },
-            "tones": { "verifier": "ok", "storedChallenge": "error", "verifyPkceExchange": "error" },
-            "arrows": [["storedChallenge", "verifyPkceExchange"]]
+            "caption": "Approve a matching verifier and block an attacker with a wrong guess.",
+            "activeActor": "PinIT API",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "Google Auth",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "Browser",
+                "to": "PinIT API",
+                "label": {
+                  "text": "stolen-guess"
+                },
+                "tone": "error"
+              },
+              {
+                "from": "Google Auth",
+                "to": "PinIT API",
+                "label": {
+                  "out": 3
+                },
+                "tone": "error"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "OAuth 2.0 + PKCE Secret-Free Browser Login Flow",
-        "nodes": [
-          { "id": "verifier", "label": "verifier", "tappable": true },
-          { "id": "storedChallenge", "label": "storedChallenge", "tappable": true },
-          { "id": "verifyPkceExchange", "label": "verifyPkceExchange", "tappable": true }
+        "template": "sequence",
+        "title": "OAuth 2.0 + PKCE Exchange: Browser, Google Auth & PinIT API",
+        "actors": [
+          "Browser",
+          "Google Auth",
+          "PinIT API"
         ],
         "steps": [
           {
             "at": "say6",
-            "caption": "Generate a fresh secret code_verifier and derive its one-way challenge.",
-            "values": {
-              "verifier": "'pinit-42' (kept secret inside browser memory)",
-              "storedChallenge": "ch_24-tinip (one-way scrambled fingerprint)",
-              "verifyPkceExchange": "challenge created: ch_24-tinip"
-            },
-            "tones": { "verifier": "data", "storedChallenge": "ok", "verifyPkceExchange": "data" },
-            "arrows": [["verifier", "storedChallenge"]]
+            "caption": "Generate a secret verifier locally and compute its scrambled challenge.",
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "Browser",
+                "label": "pinit-42",
+                "tone": "data"
+              },
+              {
+                "from": "Browser",
+                "to": "Browser",
+                "label": "ch_24-tinip",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Redirect the user to Google sending only the scrambled code_challenge.",
-            "values": {
-              "verifier": "Never sent during redirect!",
-              "storedChallenge": "challenge created: ch_24-tinip",
-              "verifyPkceExchange": "Google remembers storedChallenge for callback"
-            },
-            "tones": { "verifier": "idle", "storedChallenge": "ok", "verifyPkceExchange": "data" },
-            "arrows": [["storedChallenge", "verifyPkceExchange"]]
+            "caption": "Redirect to Google sending only the scrambled challenge, never the secret.",
+            "activeActor": "Google Auth",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "Google Auth",
+                "label": "challenge created: ch_24-tinip",
+                "tone": "data"
+              },
+              {
+                "from": "Google Auth",
+                "to": "Browser",
+                "label": "/auth/callback",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say9",
-            "caption": "Redeem the one-time code together with the original secret code_verifier.",
-            "values": {
-              "verifier": "'pinit-42' submitted with one-time ?code=",
-              "storedChallenge": "Re-computed challenge matches ch_24-tinip!",
-              "verifyPkceExchange": "matching verifier -> EXCHANGE_OK"
-            },
-            "tones": { "verifier": "ok", "storedChallenge": "ok", "verifyPkceExchange": "ok" },
-            "arrows": [["verifier", "verifyPkceExchange"], ["storedChallenge", "verifyPkceExchange"]]
+            "caption": "Redeem the auth code with the original secret verifier for tokens.",
+            "activeActor": "PinIT API",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "PinIT API",
+                "label": "pinit-42",
+                "tone": "data"
+              },
+              {
+                "from": "PinIT API",
+                "to": "Google Auth",
+                "label": "ch_24-tinip",
+                "tone": "data"
+              },
+              {
+                "from": "Google Auth",
+                "to": "PinIT API",
+                "label": "matching verifier -> EXCHANGE_OK",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say12",
-            "caption": "Approve a matching verifier and block any attacker with a wrong verifier.",
-            "values": {
-              "verifier": "matching verifier -> EXCHANGE_OK",
-              "storedChallenge": "Attacker guesses 'stolen-guess'",
-              "verifyPkceExchange": "wrong verifier -> EXCHANGE_DENIED"
-            },
-            "tones": { "verifier": "ok", "storedChallenge": "error", "verifyPkceExchange": "error" },
-            "arrows": [["storedChallenge", "verifyPkceExchange"]]
+            "caption": "Approve a matching verifier and block an attacker with a wrong guess.",
+            "activeActor": "PinIT API",
+            "messages": [
+              {
+                "from": "Browser",
+                "to": "Google Auth",
+                "label": "matching verifier -> EXCHANGE_OK",
+                "tone": "ok"
+              },
+              {
+                "from": "Browser",
+                "to": "PinIT API",
+                "label": "stolen-guess",
+                "tone": "error"
+              },
+              {
+                "from": "Google Auth",
+                "to": "PinIT API",
+                "label": "wrong verifier -> EXCHANGE_DENIED",
+                "tone": "error"
+              }
+            ]
           }
         ]
       }
@@ -494,106 +1002,409 @@
       "partTitle": "Locking Private Pages in React: AuthContext & <ProtectedRoute>",
       "codeHash": "42a239e41ac1136baf5d529387c266deb090cce66157015ec58230636442f175",
       "spec": {
-        "template": "boxes",
-        "title": "ProtectedRoute Decision Funnel: Loading, Guest, Role & Allow",
-        "boxes": [
-          { "id": "authStatus", "label": "authStatus", "tappable": true },
-          { "id": "userRole", "label": "userRole", "tappable": true },
-          { "id": "checkRouteAccess", "label": "checkRouteAccess", "tappable": true }
+        "template": "decision-flow",
+        "title": "ProtectedRoute Decision Funnel: Loading, Redirect, Role & Allow",
+        "nodes": [
+          {
+            "id": "d_auth",
+            "label": "authStatus?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_spinner",
+            "label": "SHOW_SPINNER",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_redirect",
+            "label": "REDIRECT",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_role",
+            "label": "role match?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_allow",
+            "label": "ALLOW",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_forbidden",
+            "label": "FORBIDDEN_403",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_auth",
+            "to": "n_spinner",
+            "label": "Loading"
+          },
+          {
+            "from": "d_auth",
+            "to": "n_redirect",
+            "label": "Guest"
+          },
+          {
+            "from": "d_auth",
+            "to": "d_role",
+            "label": "Authed"
+          },
+          {
+            "from": "d_role",
+            "to": "n_allow",
+            "label": "Yes"
+          },
+          {
+            "from": "d_role",
+            "to": "n_forbidden",
+            "label": "Mismatch"
+          }
         ],
         "steps": [
           {
             "at": "say6",
-            "caption": "Wait calmly with a loading skeleton while the session check finishes.",
-            "values": {
-              "authStatus": { "text": "loading" },
-              "userRole": { "text": "null" },
-              "checkRouteAccess": { "out": 1 }
+            "caption": "Wait calmly with a loading skeleton while the session check runs.",
+            "activeNodeId": "n_spinner",
+            "activeEdge": [
+              "d_auth",
+              "n_spinner"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "n_spinner"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "authStatus": "data", "userRole": "idle", "checkRouteAccess": "data" }
+            "tone": "data",
+            "values": {
+              "d_auth": {
+                "text": "loading"
+              },
+              "n_spinner": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "d_auth": "data",
+              "n_spinner": "data",
+              "n_redirect": "idle",
+              "d_role": "idle",
+              "n_allow": "idle",
+              "n_forbidden": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Redirect signed-out guests to login while preserving their returnTo path.",
-            "values": {
-              "authStatus": { "text": "guest" },
-              "userRole": { "text": "/dashboard" },
-              "checkRouteAccess": { "out": 2 }
+            "caption": "Redirect signed-out guests to login while saving their returnTo path.",
+            "activeNodeId": "n_redirect",
+            "activeEdge": [
+              "d_auth",
+              "n_redirect"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "n_redirect"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "authStatus": "error", "userRole": "data", "checkRouteAccess": "error" }
+            "tone": "error",
+            "values": {
+              "d_auth": {
+                "text": "guest"
+              },
+              "n_redirect": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "d_auth": "data",
+              "n_spinner": "idle",
+              "n_redirect": "error",
+              "d_role": "idle",
+              "n_allow": "idle",
+              "n_forbidden": "idle"
+            }
           },
           {
             "at": "say8",
-            "caption": "Show a clean forbidden notice when a signed-in user lacks requiredRole.",
-            "values": {
-              "authStatus": { "text": "authenticated" },
-              "userRole": { "text": "candidate" },
-              "checkRouteAccess": { "out": 3 }
+            "caption": "Show a forbidden notice when a signed-in user lacks requiredRole.",
+            "activeNodeId": "n_forbidden",
+            "activeEdge": [
+              "d_role",
+              "n_forbidden"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "d_role",
+              "n_forbidden"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "authStatus": "ok", "userRole": "error", "checkRouteAccess": "error" }
+            "tone": "error",
+            "values": {
+              "d_auth": {
+                "text": "authenticated"
+              },
+              "d_role": {
+                "text": "candidate"
+              },
+              "n_forbidden": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "d_auth": "ok",
+              "n_spinner": "idle",
+              "n_redirect": "idle",
+              "d_role": "error",
+              "n_allow": "idle",
+              "n_forbidden": "error"
+            }
           },
           {
             "at": "say11",
-            "caption": "Trace loading, guest redirect, forbidden role, and allowed route access.",
-            "values": {
-              "authStatus": { "text": "authenticated" },
-              "userRole": { "text": "candidate" },
-              "checkRouteAccess": { "out": 4 }
+            "caption": "Trace loading, guest redirect, forbidden role, and allowed access.",
+            "activeNodeId": "n_allow",
+            "activeEdge": [
+              "d_role",
+              "n_allow"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "n_spinner",
+              "n_redirect",
+              "d_role",
+              "n_allow",
+              "n_forbidden"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "authStatus": "ok", "userRole": "ok", "checkRouteAccess": "ok" }
+            "tone": "ok",
+            "values": {
+              "n_spinner": {
+                "out": 1
+              },
+              "n_redirect": {
+                "out": 2
+              },
+              "n_forbidden": {
+                "out": 3
+              },
+              "n_allow": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "d_auth": "ok",
+              "n_spinner": "data",
+              "n_redirect": "error",
+              "d_role": "ok",
+              "n_allow": "ok",
+              "n_forbidden": "error"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "ProtectedRoute Decision Funnel: Loading, Guest, Role & Allow",
-        "boxes": [
-          { "id": "authStatus", "label": "authStatus", "tappable": true },
-          { "id": "userRole", "label": "userRole", "tappable": true },
-          { "id": "checkRouteAccess", "label": "checkRouteAccess", "tappable": true }
+        "template": "decision-flow",
+        "title": "ProtectedRoute Decision Funnel: Loading, Redirect, Role & Allow",
+        "nodes": [
+          {
+            "id": "d_auth",
+            "label": "authStatus?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_spinner",
+            "label": "SHOW_SPINNER",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_redirect",
+            "label": "REDIRECT",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "d_role",
+            "label": "role match?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_allow",
+            "label": "ALLOW",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_forbidden",
+            "label": "FORBIDDEN_403",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "d_auth",
+            "to": "n_spinner",
+            "label": "Loading"
+          },
+          {
+            "from": "d_auth",
+            "to": "n_redirect",
+            "label": "Guest"
+          },
+          {
+            "from": "d_auth",
+            "to": "d_role",
+            "label": "Authed"
+          },
+          {
+            "from": "d_role",
+            "to": "n_allow",
+            "label": "Yes"
+          },
+          {
+            "from": "d_role",
+            "to": "n_forbidden",
+            "label": "Mismatch"
+          }
         ],
         "steps": [
           {
             "at": "say6",
-            "caption": "Wait calmly with a loading skeleton while the session check finishes.",
+            "caption": "Wait calmly with a loading skeleton while the session check runs.",
+            "activeNodeId": "n_spinner",
+            "activeEdge": [
+              "d_auth",
+              "n_spinner"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "n_spinner"
+            ],
+            "branchLabel": "loading -> SHOW_SPINNER",
+            "tone": "data",
             "values": {
-              "authStatus": "'loading' (checking /api/auth/me)",
-              "userRole": "null (waiting before redirecting)",
-              "checkRouteAccess": "loading -> SHOW_SPINNER"
+              "d_auth": "loading",
+              "n_spinner": "loading -> SHOW_SPINNER"
             },
-            "tones": { "authStatus": "data", "userRole": "idle", "checkRouteAccess": "data" }
+            "tones": {
+              "d_auth": "data",
+              "n_spinner": "data",
+              "n_redirect": "idle",
+              "d_role": "idle",
+              "n_allow": "idle",
+              "n_forbidden": "idle"
+            }
           },
           {
             "at": "say7",
-            "caption": "Redirect signed-out guests to login while preserving their returnTo path.",
+            "caption": "Redirect signed-out guests to login while saving their returnTo path.",
+            "activeNodeId": "n_redirect",
+            "activeEdge": [
+              "d_auth",
+              "n_redirect"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "n_redirect"
+            ],
+            "branchLabel": "guest on /dashboard -> REDIRECT:/login?returnTo=/dashboard",
+            "tone": "error",
             "values": {
-              "authStatus": "'guest' (not authenticated)",
-              "userRole": "Target path: /dashboard",
-              "checkRouteAccess": "guest on /dashboard -> REDIRECT:/login?returnTo=/dashboard"
+              "d_auth": "guest",
+              "n_redirect": "guest on /dashboard -> REDIRECT:/login?returnTo=/dashboard"
             },
-            "tones": { "authStatus": "error", "userRole": "data", "checkRouteAccess": "error" }
+            "tones": {
+              "d_auth": "data",
+              "n_spinner": "idle",
+              "n_redirect": "error",
+              "d_role": "idle",
+              "n_allow": "idle",
+              "n_forbidden": "idle"
+            }
           },
           {
             "at": "say8",
-            "caption": "Show a clean forbidden notice when a signed-in user lacks requiredRole.",
+            "caption": "Show a forbidden notice when a signed-in user lacks requiredRole.",
+            "activeNodeId": "n_forbidden",
+            "activeEdge": [
+              "d_role",
+              "n_forbidden"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "d_role",
+              "n_forbidden"
+            ],
+            "branchLabel": "candidate on /admin -> FORBIDDEN_403",
+            "tone": "error",
             "values": {
-              "authStatus": "'authenticated' (valid session)",
-              "userRole": "'candidate' !== requiredRole 'admin'",
-              "checkRouteAccess": "candidate on /admin -> FORBIDDEN_403"
+              "d_auth": "authenticated",
+              "d_role": "candidate",
+              "n_forbidden": "candidate on /admin -> FORBIDDEN_403"
             },
-            "tones": { "authStatus": "ok", "userRole": "error", "checkRouteAccess": "error" }
+            "tones": {
+              "d_auth": "ok",
+              "n_spinner": "idle",
+              "n_redirect": "idle",
+              "d_role": "error",
+              "n_allow": "idle",
+              "n_forbidden": "error"
+            }
           },
           {
             "at": "say11",
-            "caption": "Trace loading, guest redirect, forbidden role, and allowed route access.",
+            "caption": "Trace loading, guest redirect, forbidden role, and allowed access.",
+            "activeNodeId": "n_allow",
+            "activeEdge": [
+              "d_role",
+              "n_allow"
+            ],
+            "visitedNodeIds": [
+              "d_auth",
+              "n_spinner",
+              "n_redirect",
+              "d_role",
+              "n_allow",
+              "n_forbidden"
+            ],
+            "branchLabel": "candidate on /dashboard -> ALLOW",
+            "tone": "ok",
             "values": {
-              "authStatus": "'authenticated' (valid session)",
-              "userRole": "'candidate' matches /dashboard",
-              "checkRouteAccess": "candidate on /dashboard -> ALLOW"
+              "n_spinner": "loading -> SHOW_SPINNER",
+              "n_redirect": "guest on /dashboard -> REDIRECT:/login?returnTo=/dashboard",
+              "n_forbidden": "candidate on /admin -> FORBIDDEN_403",
+              "n_allow": "candidate on /dashboard -> ALLOW"
             },
-            "tones": { "authStatus": "ok", "userRole": "ok", "checkRouteAccess": "ok" }
+            "tones": {
+              "d_auth": "ok",
+              "n_spinner": "data",
+              "n_redirect": "error",
+              "d_role": "ok",
+              "n_allow": "ok",
+              "n_forbidden": "error"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

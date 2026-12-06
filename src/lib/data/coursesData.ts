@@ -73,12 +73,52 @@ import { withMonth2Lessons } from './month2Quests';
 
 import type { CodeLanguage } from '../code/types';
 
+export interface NonCodingExamMcq {
+  id?: string;
+  question: string;
+  options: string[];
+  answerIndex: number;
+  why?: string;
+  explanation?: string;
+}
+
+export interface NonCodingExamMatchPair {
+  id: string;
+  left: string;
+  right: string;
+  explanation?: string;
+}
+
+export interface NonCodingExamBlank {
+  id: string;
+  prompt: string;
+  answer: string;
+  acceptedAnswers?: string[];
+  explanation?: string;
+}
+
+export interface NonCodingExamSpec {
+  coversLabel?: string;
+  page1Mcqs: NonCodingExamMcq[];
+  page2Match: {
+    prompt?: string;
+    pairs: NonCodingExamMatchPair[];
+  };
+  page3Blanks: {
+    prompt?: string;
+    wordBank?: string[];
+    blanks: NonCodingExamBlank[];
+  };
+}
+
 export interface CourseQuest {
   id: string;
   title: string;
   desc: string;
   type: 'coding' | 'lecture' | 'interactive';
   category?: 'learning' | 'exam' | 'assignment';
+  examFormat?: 'coding' | 'three-page';
+  nonCodingExam?: NonCodingExamSpec;
   requiresAvatar: boolean;
   starterCode?: string;
   hint?: string;
@@ -117,7 +157,7 @@ const RAW_COURSES: Course[] = [
     title: 'Full-Stack React Web Development',
     desc: 'Deep dive into JSX, functional components, hooks, custom state managers, and Server-Side Rendering.',
     difficulty: 'Intermediate',
-    durationWeeks: 6,
+    durationWeeks: 12,
     icon: '⚛️',
     quests: REACT_30_DAYS_QUESTS as any
   },

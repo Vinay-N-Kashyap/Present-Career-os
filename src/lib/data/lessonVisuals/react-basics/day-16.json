@@ -2,152 +2,217 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 16,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Pure Renders vs Side Effects: Why useEffect Runs After Paint",
       "codeHash": "f9d7915f89e54e20ffca2e63e73257a4b452f441c7f12153728fe6853f31f692",
       "spec": {
-        "template": "compare",
-        "title": "Impure Render Body vs Post-Paint useEffect Synchronization",
-        "leftLabel": "Side Effect Inside Render",
-        "rightLabel": "Quarantined Post-Paint useEffect",
+        "template": "sequence",
+        "title": "Render -> Paint -> Effect Post-Paint document.title Sync",
+        "actors": [
+          "Component",
+          "BrowserPaint",
+          "useEffect"
+        ],
         "steps": [
           {
             "at": "say3",
             "caption": "Keep component render body pure without unexpected external mutations.",
-            "left": {
-              "code": "document.title = ...; // inside render",
-              "result": { "text": "render" },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "return <h1>PinIT ({jobCount})</h1>;",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Avoid spawning overlapping timers on every keystroke during render.",
-            "left": {
-              "code": "setInterval(tick, 1000); // on every render!",
-              "result": { "text": "overlapping" },
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "useEffect(() => { ... }, [jobCount]);",
-              "result": { "out": 2 },
-              "tone": "data",
-              "checks": []
-            }
+            "activeActor": "Component",
+            "messages": [
+              {
+                "from": "Component",
+                "to": "BrowserPaint",
+                "label": {
+                  "var": "steps",
+                  "line": 2
+                },
+                "tone": "data"
+              },
+              {
+                "from": "Component",
+                "to": "BrowserPaint",
+                "label": {
+                  "text": "JSX"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "Run useEffect callback strictly after browser paints updated UI.",
-            "left": {
-              "code": "Blocks JSX calculation directly",
-              "result": { "text": "Side Effects" },
-              "tone": "idle",
-              "checks": []
-            },
-            "right": {
-              "code": "Render JSX -> Paint UI -> Run useEffect",
-              "result": { "var": "docTitle", "line": 5 },
-              "tone": "ok",
-              "checks": []
-            }
+            "caption": "Run useEffect callback strictly after browser paints updated screen.",
+            "activeActor": "BrowserPaint",
+            "messages": [
+              {
+                "from": "Component",
+                "to": "BrowserPaint",
+                "label": {
+                  "out": 1
+                },
+                "tone": "data"
+              },
+              {
+                "from": "BrowserPaint",
+                "to": "useEffect",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
+          },
+          {
+            "at": "say9",
+            "caption": "Follow exact three stage timeline sequence after state changes.",
+            "activeActor": "useEffect",
+            "messages": [
+              {
+                "from": "Component",
+                "to": "BrowserPaint",
+                "label": {
+                  "var": "timeline",
+                  "line": 10
+                },
+                "tone": "data"
+              },
+              {
+                "from": "BrowserPaint",
+                "to": "useEffect",
+                "label": {
+                  "var": "docTitle",
+                  "line": 5
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say10",
             "caption": "Trace render JSX, browser paint, and document title sync sequence.",
-            "left": {
-              "code": "Step 1 & Step 2 complete first",
-              "result": { "out": 2 },
-              "tone": "data",
-              "checks": []
-            },
-            "right": {
-              "code": "Step 3 executes effect safely",
-              "result": { "out": 3 },
-              "tone": "ok",
-              "checks": []
-            }
+            "activeActor": "useEffect",
+            "messages": [
+              {
+                "from": "Component",
+                "to": "BrowserPaint",
+                "label": {
+                  "out": 1
+                },
+                "tone": "data"
+              },
+              {
+                "from": "BrowserPaint",
+                "to": "useEffect",
+                "label": {
+                  "out": 2
+                },
+                "tone": "data"
+              },
+              {
+                "from": "useEffect",
+                "to": "BrowserPaint",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Impure Render Body vs Post-Paint useEffect Synchronization",
-        "leftLabel": "Side Effect Inside Render",
-        "rightLabel": "Quarantined Post-Paint useEffect",
+        "template": "sequence",
+        "title": "Render -> Paint -> Effect Post-Paint document.title Sync",
+        "actors": [
+          "Component",
+          "BrowserPaint",
+          "useEffect"
+        ],
         "steps": [
           {
             "at": "say3",
             "caption": "Keep component render body pure without unexpected external mutations.",
-            "left": {
-              "code": "document.title = ...; // inside render",
-              "result": "Breaks render purity with external mutations",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "return <h1>PinIT ({jobCount})</h1>;",
-              "result": "1. Render JSX: 3 jobs (100% pure)",
-              "tone": "ok",
-              "checks": []
-            }
-          },
-          {
-            "at": "say4",
-            "caption": "Avoid spawning overlapping timers on every keystroke during render.",
-            "left": {
-              "code": "setInterval(tick, 1000); // on every render!",
-              "result": "Spawns 10 racing timers after 10 clicks!",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
-              "code": "useEffect(() => { ... }, [jobCount]);",
-              "result": "2. Browser paints updated UI smoothly first",
-              "tone": "data",
-              "checks": []
-            }
+            "activeActor": "Component",
+            "messages": [
+              {
+                "from": "Component",
+                "to": "BrowserPaint",
+                "label": "[]",
+                "tone": "data"
+              },
+              {
+                "from": "Component",
+                "to": "BrowserPaint",
+                "label": "JSX",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
-            "caption": "Run useEffect callback strictly after browser paints updated UI.",
-            "left": {
-              "code": "Blocks JSX calculation directly",
-              "result": "Delays user seeing updated Job Tracker cards",
-              "tone": "idle",
-              "checks": []
-            },
-            "right": {
-              "code": "Render JSX -> Paint UI -> Run useEffect",
-              "result": "docTitle = 'PinIT (3 jobs)' synced after paint",
-              "tone": "ok",
-              "checks": []
-            }
+            "caption": "Run useEffect callback strictly after browser paints updated screen.",
+            "activeActor": "BrowserPaint",
+            "messages": [
+              {
+                "from": "Component",
+                "to": "BrowserPaint",
+                "label": "1. Render JSX: 3 jobs",
+                "tone": "data"
+              },
+              {
+                "from": "BrowserPaint",
+                "to": "useEffect",
+                "label": "2. Browser paints updated UI",
+                "tone": "ok"
+              }
+            ]
+          },
+          {
+            "at": "say9",
+            "caption": "Follow exact three stage timeline sequence after state changes.",
+            "activeActor": "useEffect",
+            "messages": [
+              {
+                "from": "Component",
+                "to": "BrowserPaint",
+                "label": "[3 items]",
+                "tone": "data"
+              },
+              {
+                "from": "BrowserPaint",
+                "to": "useEffect",
+                "label": "PinIT (3 jobs)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say10",
             "caption": "Trace render JSX, browser paint, and document title sync sequence.",
-            "left": {
-              "code": "Step 1 & Step 2 complete first",
-              "result": "Browser paints pixels before effect runs",
-              "tone": "data",
-              "checks": []
-            },
-            "right": {
-              "code": "Step 3 executes effect safely",
-              "result": "3. useEffect runs: document.title = \"PinIT (3 jobs)\"",
-              "tone": "ok",
-              "checks": []
-            }
+            "activeActor": "useEffect",
+            "messages": [
+              {
+                "from": "Component",
+                "to": "BrowserPaint",
+                "label": "1. Render JSX: 3 jobs",
+                "tone": "data"
+              },
+              {
+                "from": "BrowserPaint",
+                "to": "useEffect",
+                "label": "2. Browser paints updated UI",
+                "tone": "data"
+              },
+              {
+                "from": "useEffect",
+                "to": "BrowserPaint",
+                "label": "3. useEffect runs: document.title = \"PinIT (3 jobs)\"",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -157,106 +222,443 @@
       "partTitle": "The Dependency Array: No Array vs [] vs [search] (shouldReload)",
       "codeHash": "2053076e255b111cb5b8f6e8815fe247fe4c68284df1a16b42960fbfdc937027",
       "spec": {
-        "template": "boxes",
-        "title": "Controlling Effect Timing: Omitted vs [] vs [search]",
-        "boxes": [
-          { "id": "search", "label": "search", "tappable": true },
-          { "id": "shouldReload", "label": "shouldReload", "tappable": true },
-          { "id": "checkEffectRun", "label": "checkEffectRun", "tappable": true }
+        "template": "decision-flow",
+        "title": "Dependency Routing: mode -> none? -> empty? -> shouldReload?",
+        "nodes": [
+          {
+            "id": "n_mode",
+            "label": "mode",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_none",
+            "label": "none?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_empty",
+            "label": "empty?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_reload",
+            "label": "shouldReload(prev, next)?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_run",
+            "label": "Run Effect",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_skip",
+            "label": "Skip Effect",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_mode",
+            "to": "d_none",
+            "label": "check mode"
+          },
+          {
+            "from": "d_none",
+            "to": "n_run",
+            "label": "Yes none"
+          },
+          {
+            "from": "d_none",
+            "to": "d_empty",
+            "label": "No array"
+          },
+          {
+            "from": "d_empty",
+            "to": "n_skip",
+            "label": "Yes []"
+          },
+          {
+            "from": "d_empty",
+            "to": "d_reload",
+            "label": "No [search]"
+          },
+          {
+            "from": "d_reload",
+            "to": "n_run",
+            "label": "Yes changed"
+          },
+          {
+            "from": "d_reload",
+            "to": "n_skip",
+            "label": "No same"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Pass empty dependency brackets to run effect strictly once on mount.",
-            "values": {
-              "search": { "text": "mount" },
-              "shouldReload": { "text": "[]" },
-              "checkEffectRun": { "out": 2 }
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_empty",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "n_mode",
+              "d_none",
+              "d_empty",
+              "n_skip"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "search": "idle", "shouldReload": "data", "checkEffectRun": "ok" }
+            "tone": "ok",
+            "values": {
+              "n_mode": {
+                "text": "empty"
+              },
+              "d_empty": {
+                "text": "[]"
+              },
+              "n_skip": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_mode": "data",
+              "d_none": "data",
+              "d_empty": "ok",
+              "d_reload": "idle",
+              "n_run": "idle",
+              "n_skip": "ok"
+            }
           },
           {
             "at": "say5",
-            "caption": "Compare previous and next search strings using strict inequality check.",
-            "values": {
-              "search": { "text": "devops" },
-              "shouldReload": { "var": "shouldReload", "line": 1 },
-              "checkEffectRun": { "var": "checkEffectRun", "line": 5 }
+            "caption": "Compare previous and next search strings using strict inequality.",
+            "activeNodeId": "d_reload",
+            "activeEdge": [
+              "d_empty",
+              "d_reload"
+            ],
+            "visitedNodeIds": [
+              "n_mode",
+              "d_none",
+              "d_empty",
+              "d_reload"
+            ],
+            "branchLabel": {
+              "text": "prevSearch !== search"
             },
-            "tones": { "search": "data", "shouldReload": "ok", "checkEffectRun": "data" }
+            "tone": "data",
+            "values": {
+              "n_mode": {
+                "text": "search"
+              },
+              "d_reload": {
+                "text": "prevSearch !== search"
+              },
+              "n_run": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_mode": "data",
+              "d_none": "data",
+              "d_empty": "data",
+              "d_reload": "ok",
+              "n_run": "idle",
+              "n_skip": "idle"
+            }
           },
           {
             "at": "say9",
             "caption": "Skip unchanged search renders while omitted arrays re-run every time.",
-            "values": {
-              "search": { "out": 1 },
-              "shouldReload": { "out": 3 },
-              "checkEffectRun": { "out": 2 }
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_reload",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "n_mode",
+              "d_none",
+              "d_empty",
+              "d_reload",
+              "n_skip"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "search": "error", "shouldReload": "ok", "checkEffectRun": "ok" }
+            "tone": "error",
+            "values": {
+              "n_mode": {
+                "text": "none"
+              },
+              "d_none": {
+                "out": 1
+              },
+              "d_reload": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_mode": "data",
+              "d_none": "error",
+              "d_empty": "data",
+              "d_reload": "ok",
+              "n_run": "idle",
+              "n_skip": "ok"
+            }
           },
           {
             "at": "say10",
             "caption": "Reload whenever search changes including equal length word swaps.",
-            "values": {
-              "search": { "text": "vue" },
-              "shouldReload": { "out": 5 },
-              "checkEffectRun": { "out": 4 }
+            "activeNodeId": "n_run",
+            "activeEdge": [
+              "d_reload",
+              "n_run"
+            ],
+            "visitedNodeIds": [
+              "n_mode",
+              "d_none",
+              "d_empty",
+              "d_reload",
+              "n_run"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "search": "data", "shouldReload": "ok", "checkEffectRun": "ok" }
+            "tone": "ok",
+            "values": {
+              "n_mode": {
+                "text": "dep"
+              },
+              "d_reload": {
+                "out": 5
+              },
+              "n_run": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_mode": "ok",
+              "d_none": "data",
+              "d_empty": "data",
+              "d_reload": "ok",
+              "n_run": "ok",
+              "n_skip": "idle"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Controlling Effect Timing: Omitted vs [] vs [search]",
-        "boxes": [
-          { "id": "search", "label": "search", "tappable": true },
-          { "id": "shouldReload", "label": "shouldReload", "tappable": true },
-          { "id": "checkEffectRun", "label": "checkEffectRun", "tappable": true }
+        "template": "decision-flow",
+        "title": "Dependency Routing: mode -> none? -> empty? -> shouldReload?",
+        "nodes": [
+          {
+            "id": "n_mode",
+            "label": "mode",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_none",
+            "label": "none?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_empty",
+            "label": "empty?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_reload",
+            "label": "shouldReload(prev, next)?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_run",
+            "label": "Run Effect",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_skip",
+            "label": "Skip Effect",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_mode",
+            "to": "d_none",
+            "label": "check mode"
+          },
+          {
+            "from": "d_none",
+            "to": "n_run",
+            "label": "Yes none"
+          },
+          {
+            "from": "d_none",
+            "to": "d_empty",
+            "label": "No array"
+          },
+          {
+            "from": "d_empty",
+            "to": "n_skip",
+            "label": "Yes []"
+          },
+          {
+            "from": "d_empty",
+            "to": "d_reload",
+            "label": "No [search]"
+          },
+          {
+            "from": "d_reload",
+            "to": "n_run",
+            "label": "Yes changed"
+          },
+          {
+            "from": "d_reload",
+            "to": "n_skip",
+            "label": "No same"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Pass empty dependency brackets to run effect strictly once on mount.",
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_empty",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "n_mode",
+              "d_none",
+              "d_empty",
+              "n_skip"
+            ],
+            "branchLabel": "Empty [] (render 2): false",
+            "tone": "ok",
             "values": {
-              "search": "Render 2 ignores search changes when [] is used",
-              "shouldReload": "[] -> 0 watched dependencies",
-              "checkEffectRun": "Empty [] (render 2): false (ran once on mount)"
+              "n_mode": "empty",
+              "d_empty": "[]",
+              "n_skip": "Empty [] (render 2): false"
             },
-            "tones": { "search": "idle", "shouldReload": "data", "checkEffectRun": "ok" }
+            "tones": {
+              "n_mode": "data",
+              "d_none": "data",
+              "d_empty": "ok",
+              "d_reload": "idle",
+              "n_run": "idle",
+              "n_skip": "ok"
+            }
           },
           {
             "at": "say5",
-            "caption": "Compare previous and next search strings using strict inequality check.",
+            "caption": "Compare previous and next search strings using strict inequality.",
+            "activeNodeId": "d_reload",
+            "activeEdge": [
+              "d_empty",
+              "d_reload"
+            ],
+            "visitedNodeIds": [
+              "n_mode",
+              "d_none",
+              "d_empty",
+              "d_reload"
+            ],
+            "branchLabel": "prevSearch !== search",
+            "tone": "data",
             "values": {
-              "search": "prev='dev' vs next='devops'",
-              "shouldReload": "return prevSearch !== search;",
-              "checkEffectRun": "Re-runs strictly when dependency changed"
+              "n_mode": "search",
+              "d_reload": "prevSearch !== search",
+              "n_run": "[search] changed: true"
             },
-            "tones": { "search": "data", "shouldReload": "ok", "checkEffectRun": "data" }
+            "tones": {
+              "n_mode": "data",
+              "d_none": "data",
+              "d_empty": "data",
+              "d_reload": "ok",
+              "n_run": "idle",
+              "n_skip": "idle"
+            }
           },
           {
             "at": "say9",
             "caption": "Skip unchanged search renders while omitted arrays re-run every time.",
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_reload",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "n_mode",
+              "d_none",
+              "d_empty",
+              "d_reload",
+              "n_skip"
+            ],
+            "branchLabel": "[search] unchanged: false",
+            "tone": "error",
             "values": {
-              "search": "No array (render 2): true (always re-runs)",
-              "shouldReload": "[search] unchanged ('dev'->'dev'): false",
-              "checkEffectRun": "Empty [] (render 2): false"
+              "n_mode": "none",
+              "d_none": "No array (render 2): true",
+              "d_reload": "[search] unchanged: false"
             },
-            "tones": { "search": "error", "shouldReload": "ok", "checkEffectRun": "ok" }
+            "tones": {
+              "n_mode": "data",
+              "d_none": "error",
+              "d_empty": "data",
+              "d_reload": "ok",
+              "n_run": "idle",
+              "n_skip": "ok"
+            }
           },
           {
             "at": "say10",
             "caption": "Reload whenever search changes including equal length word swaps.",
+            "activeNodeId": "n_skip",
+            "activeEdge": [
+              "d_reload",
+              "n_skip"
+            ],
+            "visitedNodeIds": [
+              "n_mode",
+              "d_none",
+              "d_empty",
+              "d_reload",
+              "n_run"
+            ],
+            "branchLabel": "No same",
+            "tone": "ok",
             "values": {
-              "search": "'vue' -> 'dev' (same length 3, different text)",
-              "shouldReload": "shouldReload vue->dev: true",
-              "checkEffectRun": "[search] changed: true"
+              "n_mode": "dep",
+              "d_reload": "shouldReload vue->dev: true",
+              "n_run": "[search] changed: true"
             },
-            "tones": { "search": "data", "shouldReload": "ok", "checkEffectRun": "ok" }
+            "tones": {
+              "n_mode": "ok",
+              "d_none": "data",
+              "d_empty": "data",
+              "d_reload": "data",
+              "n_run": "ok",
+              "n_skip": "error"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -265,12 +667,28 @@
       "codeHash": "fd7afea99e0292e5c7466527f6182e9f5283c81dac50f18005d803580fc98ac8",
       "spec": {
         "template": "states",
-        "title": "Timer Effect Lifecycle: Mount Setup -> MM:SS Tick -> Cleanup Teardown",
+        "title": "Timer Effect Lifecycle: Idle -> Mounted -> Tick -> Cleaned",
         "states": [
-          { "id": "mounted", "label": "Mounted (1 Timer)" },
-          { "id": "ticking", "label": "Formatting MM:SS" },
-          { "id": "cleaning", "label": "clearInterval()" },
-          { "id": "stopped", "label": "0 Active Timers" }
+          {
+            "id": "idle",
+            "label": "Idle (0 Timers)",
+            "summary": "Before component mount"
+          },
+          {
+            "id": "mounted",
+            "label": "Mounted (1 Timer)",
+            "summary": "activeTimers += 1"
+          },
+          {
+            "id": "tick",
+            "label": "Formatting MM:SS",
+            "summary": "String padStart clock"
+          },
+          {
+            "id": "cleaned",
+            "label": "Cleaned (0 Timers)",
+            "summary": "clearInterval teardown"
+          }
         ],
         "steps": [
           {
@@ -278,55 +696,105 @@
             "caption": "Return teardown cleanup closure from useEffect to stop leaks.",
             "currentState": "mounted",
             "transition": {
-              "from": "mounted",
-              "to": "cleaning",
-              "label": { "var": "startTimerEffect", "line": 8 }
+              "from": "idle",
+              "to": "mounted",
+              "label": {
+                "var": "activeTimers",
+                "line": 9
+              }
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "idle": "Initial activeTimers: 0",
+              "mounted": "Setup starts 1 timer",
+              "tick": "Ready for MM:SS clock",
+              "cleaned": "Cleanup closure returned"
+            }
           },
           {
             "at": "say4",
             "caption": "Invoke cleanup before dependency re-runs and upon component unmount.",
-            "currentState": "cleaning",
+            "currentState": "cleaned",
             "transition": {
               "from": "mounted",
-              "to": "cleaning",
-              "label": { "var": "cleanup", "line": 13 }
+              "to": "cleaned",
+              "label": {
+                "var": "activeTimers",
+                "line": 10
+              }
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "idle": "No zombie intervals",
+              "mounted": "Old timer stopped",
+              "tick": "Clock paused cleanly",
+              "cleaned": "Runs before re-sync"
+            }
           },
           {
             "at": "say8",
             "caption": "Convert numbers with String and padStart into two digit clock text.",
-            "currentState": "ticking",
+            "currentState": "tick",
             "transition": {
               "from": "mounted",
-              "to": "ticking",
-              "label": { "out": 1 }
+              "to": "tick",
+              "label": {
+                "out": 1
+              }
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "idle": "Timer started once",
+              "mounted": "1 active timer",
+              "tick": "00:00, 00:05, 01:15, 10:05",
+              "cleaned": "Teardown ready"
+            }
           },
           {
             "at": "say11",
-            "caption": "Confirm formatted clock values and zero leaked active timers after cleanup.",
-            "currentState": "stopped",
+            "caption": "Confirm formatted clock values and zero leaked timers after cleanup.",
+            "currentState": "cleaned",
             "transition": {
-              "from": "cleaning",
-              "to": "stopped",
-              "label": { "out": 3 }
+              "from": "tick",
+              "to": "cleaned",
+              "label": {
+                "out": 3
+              }
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "idle": "0 background leaks",
+              "mounted": "Was 1 while mounted",
+              "tick": "MM:SS verified",
+              "cleaned": "Active timers: 0"
+            }
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Timer Effect Lifecycle: Mount Setup -> MM:SS Tick -> Cleanup Teardown",
+        "title": "Timer Effect Lifecycle: Idle -> Mounted -> Tick -> Cleaned",
         "states": [
-          { "id": "mounted", "label": "Mounted (1 Timer)" },
-          { "id": "ticking", "label": "Formatting MM:SS" },
-          { "id": "cleaning", "label": "clearInterval()" },
-          { "id": "stopped", "label": "0 Active Timers" }
+          {
+            "id": "idle",
+            "label": "Idle (0 Timers)",
+            "summary": "Before component mount"
+          },
+          {
+            "id": "mounted",
+            "label": "Mounted (1 Timer)",
+            "summary": "activeTimers += 1"
+          },
+          {
+            "id": "tick",
+            "label": "Formatting MM:SS",
+            "summary": "String padStart clock"
+          },
+          {
+            "id": "cleaned",
+            "label": "Cleaned (0 Timers)",
+            "summary": "clearInterval teardown"
+          }
         ],
         "steps": [
           {
@@ -334,44 +802,68 @@
             "caption": "Return teardown cleanup closure from useEffect to stop leaks.",
             "currentState": "mounted",
             "transition": {
-              "from": "mounted",
-              "to": "cleaning",
-              "label": "return () => clearInterval(id) pairs setup & teardown"
+              "from": "idle",
+              "to": "mounted",
+              "label": "1"
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "idle": "Initial activeTimers: 0",
+              "mounted": "Setup starts 1 timer",
+              "tick": "Ready for MM:SS clock",
+              "cleaned": "Cleanup closure returned"
+            }
           },
           {
             "at": "say4",
             "caption": "Invoke cleanup before dependency re-runs and upon component unmount.",
-            "currentState": "cleaning",
+            "currentState": "cleaned",
             "transition": {
               "from": "mounted",
-              "to": "cleaning",
-              "label": "Cleanup runs before re-sync & on unmount"
+              "to": "cleaned",
+              "label": "0"
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "idle": "No zombie intervals",
+              "mounted": "Old timer stopped",
+              "tick": "Clock paused cleanly",
+              "cleaned": "Runs before re-sync"
+            }
           },
           {
             "at": "say8",
             "caption": "Convert numbers with String and padStart into two digit clock text.",
-            "currentState": "ticking",
+            "currentState": "tick",
             "transition": {
               "from": "mounted",
-              "to": "ticking",
-              "label": "00:00, 00:05, 01:15, 10:05 via padStart(2, '0')"
+              "to": "tick",
+              "label": "Format 0s / 5s / 75s / 605s: 00:00 00:05 01:15 10:05"
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "idle": "Timer started once",
+              "mounted": "1 active timer",
+              "tick": "00:00, 00:05, 01:15, 10:05",
+              "cleaned": "Teardown ready"
+            }
           },
           {
             "at": "say11",
-            "caption": "Confirm formatted clock values and zero leaked active timers after cleanup.",
-            "currentState": "stopped",
+            "caption": "Confirm formatted clock values and zero leaked timers after cleanup.",
+            "currentState": "cleaned",
             "transition": {
-              "from": "cleaning",
-              "to": "stopped",
-              "label": "Active timers after cleanup: 0 (leak-free!)"
+              "from": "tick",
+              "to": "cleaned",
+              "label": "Active timers after cleanup: 0"
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "idle": "0 background leaks",
+              "mounted": "Was 1 while mounted",
+              "tick": "MM:SS verified",
+              "cleaned": "Active timers: 0"
+            }
           }
         ]
       }
@@ -391,15 +883,23 @@
             "caption": "Avoid runaway render loops when effects update state unconditionally.",
             "left": {
               "code": "useEffect(() => setCount(count + 1));",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Hits safety cap without deps"
+              ]
             },
             "right": {
               "code": "useEffect(() => { ... }, []);",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Completes cleanly in one pass"
+              ]
             }
           },
           {
@@ -407,15 +907,25 @@
             "caption": "Compute derived offer counts directly during render without useEffect.",
             "left": {
               "code": "useEffect(() => setOfferCount(...), [jobs])",
-              "result": { "text": "renders" },
+              "result": {
+                "var": "jobs",
+                "line": 15
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Wastes extra render pass"
+              ]
             },
             "right": {
               "code": "const offerCount = jobs.filter(...).length;",
-              "result": { "var": "offerCount", "line": 16 },
+              "result": {
+                "var": "offerCount",
+                "line": 16
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Derived immediately in render"
+              ]
             }
           },
           {
@@ -423,15 +933,23 @@
             "caption": "Let development StrictMode catch missing interval cleanups early.",
             "left": {
               "code": "Missing cleanup -> 2x timer speed in dev",
-              "result": { "text": "StrictMode" },
+              "result": {
+                "text": "StrictMode"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Exposes missing clearInterval"
+              ]
             },
             "right": {
               "code": "mount -> cleanup -> mount leaves 1 timer",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Double-check passes cleanly"
+              ]
             }
           },
           {
@@ -439,15 +957,23 @@
             "caption": "Verify capped runaway loop against clean mount and derived count.",
             "left": {
               "code": "simulateEffectLoop(false, 5)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Stopped at runaway cap"
+              ]
             },
             "right": {
               "code": "Derived offerCount during render",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Zero effects needed"
+              ]
             }
           }
         ]
@@ -463,15 +989,19 @@
             "caption": "Avoid runaway render loops when effects update state unconditionally.",
             "left": {
               "code": "useEffect(() => setCount(count + 1));",
-              "result": "No deps (hit safety cap): 5 -> infinite loop!",
+              "result": "No deps (hit safety cap): 5",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Hits safety cap without deps"
+              ]
             },
             "right": {
               "code": "useEffect(() => { ... }, []);",
-              "result": "With [] deps (clean): 1 render pass",
+              "result": "With [] deps (clean): 1",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Completes cleanly in one pass"
+              ]
             }
           },
           {
@@ -479,15 +1009,19 @@
             "caption": "Compute derived offer counts directly during render without useEffect.",
             "left": {
               "code": "useEffect(() => setOfferCount(...), [jobs])",
-              "result": "Wastes 2 renders and flashes stale 0 first",
+              "result": "[3 items]",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Wastes extra render pass"
+              ]
             },
             "right": {
               "code": "const offerCount = jobs.filter(...).length;",
-              "result": "offerCount = 2 computed immediately in 1 render",
+              "result": "2",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Derived immediately in render"
+              ]
             }
           },
           {
@@ -495,15 +1029,19 @@
             "caption": "Let development StrictMode catch missing interval cleanups early.",
             "left": {
               "code": "Missing cleanup -> 2x timer speed in dev",
-              "result": "StrictMode exposes missing clearInterval early",
+              "result": "StrictMode",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Exposes missing clearInterval"
+              ]
             },
             "right": {
               "code": "mount -> cleanup -> mount leaves 1 timer",
-              "result": "Proper cleanup passes dev double-check cleanly",
+              "result": "With [] deps (clean): 1",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Double-check passes cleanly"
+              ]
             }
           },
           {
@@ -511,15 +1049,19 @@
             "caption": "Verify capped runaway loop against clean mount and derived count.",
             "left": {
               "code": "simulateEffectLoop(false, 5)",
-              "result": "No deps hit cap at 5 runaway renders",
+              "result": "No deps (hit safety cap): 5",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Stopped at runaway cap"
+              ]
             },
             "right": {
               "code": "Derived offerCount during render",
               "result": "Derived during render (0 effects): 2",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Zero effects needed"
+              ]
             }
           }
         ]
@@ -530,112 +1072,441 @@
       "partTitle": "Putting It Together: PinIT Live Title Sync, Shortcuts & Prep Timer",
       "codeHash": "5f272c1d202c9b79898d731e71da9d37cea9fd40ce5091a2a360a805080eb767",
       "spec": {
-        "template": "flow",
-        "title": "Focused Effects: Separate Timer ([]) & Tab Title Sync ([jobCount, seconds])",
+        "template": "architecture-map",
+        "title": "Focused Effects: TimerEffect [] & TitleSync [jobCount, seconds]",
+        "groups": [
+          {
+            "id": "g_timer",
+            "label": "TimerEffect []",
+            "tone": "data"
+          },
+          {
+            "id": "g_title",
+            "label": "TitleSync [jobCount, seconds]",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "formatTimer", "label": "formatTimer", "tappable": true },
-          { "id": "syncTrackerWindow", "label": "syncTrackerWindow", "tappable": true },
-          { "id": "tickSnap", "label": "tickSnap", "tappable": true }
+          {
+            "id": "n_interval",
+            "label": "setInterval",
+            "groupId": "g_timer",
+            "subtitle": "Mount [] Setup",
+            "tappable": true
+          },
+          {
+            "id": "n_cleanup",
+            "label": "clearInterval",
+            "groupId": "g_timer",
+            "subtitle": "Unmount Cleanup",
+            "tappable": true
+          },
+          {
+            "id": "n_sync",
+            "label": "syncTrackerWindow",
+            "groupId": "g_title",
+            "subtitle": "Title Builder",
+            "tappable": true
+          },
+          {
+            "id": "n_title",
+            "label": "formatTimer",
+            "groupId": "g_title",
+            "subtitle": "MM:SS Clock",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_interval",
+            "to": "n_cleanup",
+            "label": "cleanup()",
+            "dashed": true
+          },
+          {
+            "from": "n_interval",
+            "to": "n_sync",
+            "label": "seconds"
+          },
+          {
+            "from": "n_title",
+            "to": "n_sync",
+            "label": "MM:SS"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Split unrelated side effects into small focused useEffect hooks.",
-            "values": {
-              "formatTimer": { "var": "formatTimer", "line": 1 },
-              "syncTrackerWindow": { "text": "focused" },
-              "tickSnap": { "text": "" }
+            "activeGroupId": "g_timer",
+            "activeNodeId": "n_interval",
+            "activeEdge": [
+              "n_interval",
+              "n_sync"
+            ],
+            "packetLabel": {
+              "text": "useEffect"
             },
-            "tones": { "formatTimer": "data", "syncTrackerWindow": "data", "tickSnap": "idle" },
-            "arrows": [["formatTimer", "syncTrackerWindow"]]
+            "tone": "data",
+            "values": {
+              "n_interval": {
+                "text": "[]"
+              },
+              "n_cleanup": {
+                "text": "clearInterval"
+              },
+              "n_sync": {
+                "text": "[jobCount, seconds]"
+              },
+              "n_title": {
+                "text": "MM:SS"
+              }
+            },
+            "badges": {
+              "n_interval": "focused",
+              "n_sync": "focused"
+            },
+            "tones": {
+              "n_interval": "data",
+              "n_cleanup": "idle",
+              "n_sync": "data",
+              "n_title": "idle"
+            }
           },
           {
             "at": "say4",
             "caption": "Run mount interval once and clean up clearly on unmount.",
-            "values": {
-              "formatTimer": { "text": "setInterval" },
-              "syncTrackerWindow": { "var": "mountSnap", "line": 12 },
-              "tickSnap": { "out": 1 }
+            "activeGroupId": "g_timer",
+            "activeNodeId": "n_cleanup",
+            "activeEdges": [
+              [
+                "n_interval",
+                "n_cleanup"
+              ],
+              [
+                "n_interval",
+                "n_sync"
+              ]
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "formatTimer": "ok", "syncTrackerWindow": "data", "tickSnap": "ok" },
-            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
+            "tone": "ok",
+            "values": {
+              "n_interval": {
+                "text": "setInterval"
+              },
+              "n_cleanup": {
+                "text": "clearInterval"
+              },
+              "n_sync": {
+                "var": "mountSnap",
+                "line": 12
+              },
+              "n_title": {
+                "text": "00:00"
+              }
+            },
+            "badges": {
+              "n_interval": "[] mount",
+              "n_cleanup": "teardown"
+            },
+            "tones": {
+              "n_interval": "ok",
+              "n_cleanup": "ok",
+              "n_sync": "data",
+              "n_title": "data"
+            }
           },
           {
             "at": "say7",
             "caption": "Combine live tracked job count with formatted prep timer string.",
-            "values": {
-              "formatTimer": { "out": 3 },
-              "syncTrackerWindow": { "var": "syncTrackerWindow", "line": 7 },
-              "tickSnap": { "var": "tickSnap", "line": 13 }
+            "activeGroupId": "g_title",
+            "activeNodeId": "n_sync",
+            "activeEdges": [
+              [
+                "n_title",
+                "n_sync"
+              ],
+              [
+                "n_interval",
+                "n_sync"
+              ]
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "formatTimer": "ok", "syncTrackerWindow": "ok", "tickSnap": "ok" },
-            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
+            "tone": "ok",
+            "values": {
+              "n_interval": {
+                "text": "seconds"
+              },
+              "n_cleanup": {
+                "text": "unmount"
+              },
+              "n_sync": {
+                "var": "tickSnap",
+                "line": 13
+              },
+              "n_title": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "n_title": "65s",
+              "n_sync": "synced"
+            },
+            "tones": {
+              "n_interval": "ok",
+              "n_cleanup": "idle",
+              "n_sync": "ok",
+              "n_title": "ok"
+            }
           },
           {
             "at": "say8",
             "caption": "Sync updated browser tab title smoothly after adding roles and ticks.",
-            "values": {
-              "formatTimer": { "out": 3 },
-              "syncTrackerWindow": { "out": 1 },
-              "tickSnap": { "out": 2 }
+            "activeGroupId": "g_title",
+            "activeNodeId": "n_sync",
+            "activeEdges": [
+              [
+                "n_interval",
+                "n_sync"
+              ],
+              [
+                "n_title",
+                "n_sync"
+              ]
+            ],
+            "packetLabel": {
+              "out": 2
             },
-            "tones": { "formatTimer": "ok", "syncTrackerWindow": "ok", "tickSnap": "ok" },
-            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
+            "tone": "ok",
+            "values": {
+              "n_interval": {
+                "var": "mountSnap",
+                "line": 12
+              },
+              "n_cleanup": {
+                "text": "clearInterval"
+              },
+              "n_sync": {
+                "out": 2
+              },
+              "n_title": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "n_sync": {
+                "out": 1
+              },
+              "n_title": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_interval": "ok",
+              "n_cleanup": "ok",
+              "n_sync": "ok",
+              "n_title": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Focused Effects: Separate Timer ([]) & Tab Title Sync ([jobCount, seconds])",
+        "template": "architecture-map",
+        "title": "Focused Effects: TimerEffect [] & TitleSync [jobCount, seconds]",
+        "groups": [
+          {
+            "id": "g_timer",
+            "label": "TimerEffect []",
+            "tone": "data"
+          },
+          {
+            "id": "g_title",
+            "label": "TitleSync [jobCount, seconds]",
+            "tone": "ok"
+          }
+        ],
         "nodes": [
-          { "id": "formatTimer", "label": "formatTimer", "tappable": true },
-          { "id": "syncTrackerWindow", "label": "syncTrackerWindow", "tappable": true },
-          { "id": "tickSnap", "label": "tickSnap", "tappable": true }
+          {
+            "id": "n_interval",
+            "label": "setInterval",
+            "groupId": "g_timer",
+            "subtitle": "Mount [] Setup",
+            "tappable": true
+          },
+          {
+            "id": "n_cleanup",
+            "label": "clearInterval",
+            "groupId": "g_timer",
+            "subtitle": "Unmount Cleanup",
+            "tappable": true
+          },
+          {
+            "id": "n_sync",
+            "label": "syncTrackerWindow",
+            "groupId": "g_title",
+            "subtitle": "Title Builder",
+            "tappable": true
+          },
+          {
+            "id": "n_title",
+            "label": "formatTimer",
+            "groupId": "g_title",
+            "subtitle": "MM:SS Clock",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_interval",
+            "to": "n_cleanup",
+            "label": "cleanup()",
+            "dashed": true
+          },
+          {
+            "from": "n_interval",
+            "to": "n_sync",
+            "label": "seconds"
+          },
+          {
+            "from": "n_title",
+            "to": "n_sync",
+            "label": "MM:SS"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Split unrelated side effects into small focused useEffect hooks.",
+            "activeGroupId": "g_timer",
+            "activeNodeId": "n_interval",
+            "activeEdge": [
+              "n_interval",
+              "n_sync"
+            ],
+            "packetLabel": "useEffect",
+            "tone": "data",
             "values": {
-              "formatTimer": "Pure MM:SS clock formatter",
-              "syncTrackerWindow": "Effect 1: [jobCount, seconds] | Effect 2: []",
-              "tickSnap": "(awaiting ticks)"
+              "n_interval": "[]",
+              "n_cleanup": "clearInterval",
+              "n_sync": "[jobCount, seconds]",
+              "n_title": "MM:SS"
             },
-            "tones": { "formatTimer": "data", "syncTrackerWindow": "data", "tickSnap": "idle" },
-            "arrows": [["formatTimer", "syncTrackerWindow"]]
+            "badges": {
+              "n_interval": "focused",
+              "n_sync": "focused"
+            },
+            "tones": {
+              "n_interval": "data",
+              "n_cleanup": "idle",
+              "n_sync": "data",
+              "n_title": "idle"
+            }
           },
           {
             "at": "say4",
             "caption": "Run mount interval once and clean up clearly on unmount.",
+            "activeGroupId": "g_timer",
+            "activeNodeId": "n_cleanup",
+            "activeEdges": [
+              [
+                "n_interval",
+                "n_cleanup"
+              ],
+              [
+                "n_interval",
+                "n_sync"
+              ]
+            ],
+            "packetLabel": "Mount title: PinIT (2 jobs) — 00:00",
+            "tone": "ok",
             "values": {
-              "formatTimer": "setInterval([]) ticks prev => prev + 1",
-              "syncTrackerWindow": "Starts at 2 jobs, 0 seconds on mount",
-              "tickSnap": "Mount title: PinIT (2 jobs) — 00:00"
+              "n_interval": "setInterval",
+              "n_cleanup": "clearInterval",
+              "n_sync": "{\"title\":\"PinIT (2 jobs) — 00:00\",\"timer\":\"0…",
+              "n_title": "00:00"
             },
-            "tones": { "formatTimer": "ok", "syncTrackerWindow": "data", "tickSnap": "ok" },
-            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
+            "badges": {
+              "n_interval": "[] mount",
+              "n_cleanup": "teardown"
+            },
+            "tones": {
+              "n_interval": "ok",
+              "n_cleanup": "ok",
+              "n_sync": "data",
+              "n_title": "data"
+            }
           },
           {
             "at": "say7",
             "caption": "Combine live tracked job count with formatted prep timer string.",
+            "activeGroupId": "g_title",
+            "activeNodeId": "n_sync",
+            "activeEdges": [
+              [
+                "n_title",
+                "n_sync"
+              ],
+              [
+                "n_interval",
+                "n_sync"
+              ]
+            ],
+            "packetLabel": "Timer display: 01:05",
+            "tone": "ok",
             "values": {
-              "formatTimer": "Timer display: 01:05 (65 seconds)",
-              "syncTrackerWindow": "Combines jobCount + formatTimer(seconds)",
-              "tickSnap": "Updated snapshot ready for document.title"
+              "n_interval": "seconds",
+              "n_cleanup": "unmount",
+              "n_sync": "{\"title\":\"PinIT (3 jobs) — 01:05\",\"timer\":\"0…",
+              "n_title": "Timer display: 01:05"
             },
-            "tones": { "formatTimer": "ok", "syncTrackerWindow": "ok", "tickSnap": "ok" },
-            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
+            "badges": {
+              "n_title": "65s",
+              "n_sync": "synced"
+            },
+            "tones": {
+              "n_interval": "ok",
+              "n_cleanup": "idle",
+              "n_sync": "ok",
+              "n_title": "ok"
+            }
           },
           {
             "at": "say8",
             "caption": "Sync updated browser tab title smoothly after adding roles and ticks.",
+            "activeGroupId": "g_title",
+            "activeNodeId": "n_sync",
+            "activeEdges": [
+              [
+                "n_interval",
+                "n_sync"
+              ],
+              [
+                "n_title",
+                "n_sync"
+              ]
+            ],
+            "packetLabel": "After add + 65s: PinIT (3 jobs) — 01:05",
+            "tone": "ok",
             "values": {
-              "formatTimer": "01:05",
-              "syncTrackerWindow": "Mount: PinIT (2 jobs) — 00:00",
-              "tickSnap": "After add + 65s: PinIT (3 jobs) — 01:05"
+              "n_interval": "{\"title\":\"PinIT (2 jobs) — 00:00\",\"timer\":\"0…",
+              "n_cleanup": "clearInterval",
+              "n_sync": "After add + 65s: PinIT (3 jobs) — 01:05",
+              "n_title": "Timer display: 01:05"
             },
-            "tones": { "formatTimer": "ok", "syncTrackerWindow": "ok", "tickSnap": "ok" },
-            "arrows": [["formatTimer", "syncTrackerWindow"], ["syncTrackerWindow", "tickSnap"]]
+            "badges": {
+              "n_sync": "Mount title: PinIT (2 jobs) — 00:00",
+              "n_title": "Timer display: 01:05"
+            },
+            "tones": {
+              "n_interval": "ok",
+              "n_cleanup": "ok",
+              "n_sync": "ok",
+              "n_title": "ok"
+            }
           }
         ]
       }

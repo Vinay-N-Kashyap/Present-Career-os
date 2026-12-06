@@ -1,131 +1,202 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 58,
+  "generatedAt": "2026-12-06T14:37:27.600Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Normalized RecordMap Block Trees & Building findChildBlocks()",
       "codeHash": "88536ca38aab5f55d633aad77a529797ceca96755487bd16344354ed49aec2d5",
       "spec": {
-        "template": "flow",
-        "title": "Normalized RecordMap Child Resolution",
+        "template": "component-tree",
+        "title": "Normalized RecordMap Tree Lookup & Dangling Ghost Filtering",
         "nodes": [
-          { "id": "map", "label": "recordMap", "tappable": true },
-          { "id": "parent", "label": "parent", "tappable": true },
-          { "id": "content", "label": "content", "tappable": true },
-          { "id": "kids", "label": "kids", "tappable": true }
+          {
+            "id": "p1",
+            "label": "p1",
+            "name": "PageBlock",
+            "props": {
+              "children": "c1, ghost, c2"
+            },
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "c1",
+            "label": "c1",
+            "name": "TextBlock",
+            "props": {
+              "text": "Roadmap"
+            },
+            "tone": "ok",
+            "tappable": false
+          },
+          {
+            "id": "c2",
+            "label": "c2",
+            "name": "ImageBlock",
+            "props": {
+              "alt": "Diagram"
+            },
+            "tone": "ok",
+            "tappable": false
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Normalized dictionaries store flat blocks while parents hold child lists.",
-            "values": {
-              "map": { "text": "docMap" },
-              "parent": { "text": "p1" },
-              "content": { "text": "c1" },
-              "kids": { "text": "findChildBlocks" }
+            "activeId": "p1",
+            "propsPassed": {
+              "from": "p1",
+              "to": "c1",
+              "propName": "parent",
+              "value": {
+                "var": "parent",
+                "line": 2,
+                "hit": 1
+              }
             },
-            "tones": { "map": "data", "parent": "ok", "content": "idle", "kids": "idle" },
-            "arrows": [["map", "parent"]]
+            "tone": "data"
           },
           {
             "at": "say6",
             "caption": "Missing parents and leaf blocks without content return empty lists safely.",
-            "values": {
-              "map": { "text": "docMap" },
-              "parent": { "text": "leaf" },
-              "content": { "text": "Array.isArray(parent.content)" },
-              "kids": { "out": 2 }
+            "activeId": "c1",
+            "propsPassed": {
+              "from": "p1",
+              "to": "c1",
+              "propName": "missingLeaf",
+              "value": {
+                "var": "parent",
+                "line": 2,
+                "hit": 2
+              }
             },
-            "tones": { "map": "ok", "parent": "data", "content": "ok", "kids": "idle" },
-            "arrows": [["parent", "content"]]
+            "tone": "ok"
           },
           {
             "at": "say7",
-            "caption": "Filtering dangling child identifiers prevents crashes during concurrent deletes.",
-            "values": {
-              "map": { "text": "docMap" },
-              "parent": { "text": "p1" },
-              "content": { "text": "ghost" },
-              "kids": { "out": 1 }
+            "caption": "Filtering dangling child IDs prevents crashes during concurrent deletes.",
+            "activeId": "c2",
+            "propsPassed": {
+              "from": "p1",
+              "to": "c2",
+              "propName": "kids",
+              "value": {
+                "var": "kids",
+                "line": 21,
+                "hit": 1
+              }
             },
-            "tones": { "map": "ok", "parent": "ok", "content": "error", "kids": "ok" },
-            "arrows": [["content", "kids"]]
+            "tone": "ok"
           },
           {
             "at": "say10",
             "caption": "The resolver preserves child order across multiple maps without mutation.",
-            "values": {
-              "map": { "text": "ws2" },
-              "parent": { "text": "root" },
-              "content": { "out": 1 },
-              "kids": { "out": 2 }
+            "activeId": "p1",
+            "propsPassed": {
+              "from": "p1",
+              "to": "c2",
+              "propName": "multi",
+              "value": {
+                "var": "multi",
+                "line": 22,
+                "hit": 1
+              }
             },
-            "tones": { "map": "ok", "parent": "ok", "content": "ok", "kids": "ok" },
-            "arrows": [["content", "kids"]]
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Normalized RecordMap Child Resolution",
+        "template": "component-tree",
+        "title": "Normalized RecordMap Tree Lookup & Dangling Ghost Filtering",
         "nodes": [
-          { "id": "map", "label": "recordMap", "tappable": true },
-          { "id": "parent", "label": "parent", "tappable": true },
-          { "id": "content", "label": "content", "tappable": true },
-          { "id": "kids", "label": "kids", "tappable": true }
+          {
+            "id": "p1",
+            "label": "p1",
+            "name": "PageBlock",
+            "props": {
+              "children": "c1, ghost, c2"
+            },
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "c1",
+            "label": "c1",
+            "name": "TextBlock",
+            "props": "Roadmap",
+            "tone": "ok",
+            "tappable": false
+          },
+          {
+            "id": "c2",
+            "label": "c2",
+            "name": "ImageBlock",
+            "props": {
+              "alt": "Diagram"
+            },
+            "tone": "ok",
+            "tappable": false
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Normalized dictionaries store flat blocks while parents hold child lists.",
-            "values": {
-              "map": "docMap",
-              "parent": "p1",
-              "content": "c1",
-              "kids": "findChildBlocks"
+            "activeId": "p1",
+            "propsPassed": {
+              "from": "p1",
+              "to": "c1",
+              "propName": "parent",
+              "value": "{\"id\":\"p1\",\"type\":\"page\",\"content\":[\"c1\",\"gho…"
             },
-            "tones": { "map": "data", "parent": "ok", "content": "idle", "kids": "idle" },
-            "arrows": [["map", "parent"]]
+            "tone": "data"
           },
           {
             "at": "say6",
             "caption": "Missing parents and leaf blocks without content return empty lists safely.",
-            "values": {
-              "map": "docMap",
-              "parent": "leaf",
-              "content": "Array.isArray(parent.content)",
-              "kids": "Edges -> missing=0 | leaf=0 | empty=0 | multi=3"
+            "activeId": "c1",
+            "propsPassed": {
+              "from": "p1",
+              "to": "c1",
+              "propName": "missingLeaf",
+              "value": "{\"id\":\"root\",\"content\":[\"a\",\"b\",\"c\"]}"
             },
-            "tones": { "map": "ok", "parent": "data", "content": "ok", "kids": "idle" },
-            "arrows": [["parent", "content"]]
+            "tone": "ok"
           },
           {
             "at": "say7",
-            "caption": "Filtering dangling child identifiers prevents crashes during concurrent deletes.",
-            "values": {
-              "map": "docMap",
-              "parent": "p1",
-              "content": "ghost",
-              "kids": "Kids -> c1:text, c2:image"
+            "caption": "Filtering dangling child IDs prevents crashes during concurrent deletes.",
+            "activeId": "c2",
+            "propsPassed": {
+              "from": "p1",
+              "to": "c2",
+              "propName": "kids",
+              "value": "[2 items]"
             },
-            "tones": { "map": "ok", "parent": "ok", "content": "error", "kids": "ok" },
-            "arrows": [["content", "kids"]]
+            "tone": "ok"
           },
           {
             "at": "say10",
             "caption": "The resolver preserves child order across multiple maps without mutation.",
-            "values": {
-              "map": "ws2",
-              "parent": "root",
-              "content": "Kids -> c1:text, c2:image",
-              "kids": "Edges -> missing=0 | leaf=0 | empty=0 | multi=3"
+            "activeId": "p1",
+            "propsPassed": {
+              "from": "p1",
+              "to": "c2",
+              "propName": "multi",
+              "value": "[3 items]"
             },
-            "tones": { "map": "ok", "parent": "ok", "content": "ok", "kids": "ok" },
-            "arrows": [["content", "kids"]]
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -133,148 +204,245 @@
       "partTitle": "Safe Polymorphic Block Registry: Zero-XSS Virtual Nodes, Lazy Chunks & Telemetry",
       "codeHash": "50caa1d15cd9e69b7c722fe49b30d742133fddb3b255321f2df6a74e5e9a5f68",
       "spec": {
-        "template": "compare",
-        "title": "Zero-XSS Registry vs Raw HTML Injection",
-        "leftLabel": "Safe Block Registry",
-        "rightLabel": "Unsafe Raw HTML",
+        "template": "analogy-scene",
+        "title": "Zero-XSS Polymorphic Registry & Telemetry Security Checkpoint",
+        "sceneType": "security-gate",
+        "nodes": [
+          {
+            "id": "map",
+            "label": "map",
+            "role": "Untrusted RecordMap input",
+            "value": "Script / constructor",
+            "tone": "error"
+          },
+          {
+            "id": "block",
+            "label": "block",
+            "role": "Clamped h2 & allowlist",
+            "value": "Zero HTML strings",
+            "tone": "data"
+          },
+          {
+            "id": "vdom",
+            "label": "vdom",
+            "role": "Structured virtual output",
+            "value": "Telemetry safe",
+            "tone": "ok"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
             "caption": "Structured virtual descriptors clamp heading tags and prevent script XSS.",
-            "left": {
-              "code": "({ tag: 'h' + lvl, text: String(p.text || '') })",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Allowlisted tags"]
+            "activeIds": [
+              "block"
+            ],
+            "activePath": [
+              "map",
+              "block"
+            ],
+            "callout": {
+              "var": "block",
+              "line": 21,
+              "hit": 1
             },
-            "right": {
-              "code": "`<h${p.level}>${p.text}</h${p.level}>`",
-              "result": { "text": "XSS" },
-              "tone": "error",
-              "checks": ["Tag injection"]
-            }
+            "calloutTargetId": "block",
+            "values": {
+              "block": {
+                "var": "block",
+                "line": 21,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "block": "ok"
+            },
+            "statusBadge": "CLAMP HEADING"
           },
           {
             "at": "say4",
-            "caption": "Prototype-safe registries catch unknown widgets and log diagnostic telemetry.",
-            "left": {
-              "code": "this.blocks.get(block.type)",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": ["Telemetry logged"]
+            "caption": "Map registries catch unknown widgets and record diagnostic telemetry.",
+            "activeIds": [
+              "map",
+              "block"
+            ],
+            "callout": {
+              "out": 1
             },
-            "right": {
-              "code": "type: 'constructor'",
-              "result": { "text": "ExperimentalAiGraphBlock" },
-              "tone": "error",
-              "checks": ["Fallback isolated"]
-            }
+            "calloutTargetId": "map",
+            "values": {
+              "map": {
+                "var": "parent",
+                "line": 2,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "map": "error"
+            },
+            "statusBadge": "LOG UNKNOWN"
           },
           {
             "at": "say9",
             "caption": "Untrusted heading levels clamp cleanly while logging unknown block codes.",
-            "left": {
-              "code": "reg.renderFromMap(map, 'doc1')",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["headingTag=h2"]
+            "activeIds": [
+              "vdom"
+            ],
+            "activePath": [
+              "block",
+              "vdom"
+            ],
+            "callout": {
+              "var": "kids",
+              "line": 27,
+              "hit": 2
             },
-            "right": {
-              "code": "level: '1><img'",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["Injection blocked"]
-            }
+            "calloutTargetId": "vdom",
+            "values": {
+              "vdom": {
+                "var": "kids",
+                "line": 27,
+                "hit": 2
+              }
+            },
+            "tones": {
+              "vdom": "ok"
+            },
+            "statusBadge": "FALLBACK SAFE"
           },
           {
             "at": "say11",
             "caption": "Every block renders cleanly with zero crashes and recorded observability.",
-            "left": {
-              "code": "SafeBlockRegistry",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Zero XSS"]
+            "activeIds": [
+              "block",
+              "vdom"
+            ],
+            "callout": {
+              "var": "vdom",
+              "line": 42,
+              "hit": 1
             },
-            "right": {
-              "code": "reg.telemetryLog",
-              "result": { "out": 2 },
-              "tone": "data",
-              "checks": ["2 logged unknowns"]
-            }
+            "calloutTargetId": "vdom",
+            "values": {
+              "vdom": {
+                "var": "vdom",
+                "line": 42,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "block": "ok",
+              "vdom": "ok"
+            },
+            "statusBadge": "ZERO XSS"
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Zero-XSS Registry vs Raw HTML Injection",
-        "leftLabel": "Safe Block Registry",
-        "rightLabel": "Unsafe Raw HTML",
+        "template": "analogy-scene",
+        "title": "Zero-XSS Polymorphic Registry & Telemetry Security Checkpoint",
+        "sceneType": "security-gate",
+        "nodes": [
+          {
+            "id": "map",
+            "label": "map",
+            "role": "Untrusted RecordMap input",
+            "value": "Script / constructor",
+            "tone": "error"
+          },
+          {
+            "id": "block",
+            "label": "block",
+            "role": "Clamped h2 & allowlist",
+            "value": "Zero HTML strings",
+            "tone": "data"
+          },
+          {
+            "id": "vdom",
+            "label": "vdom",
+            "role": "Structured virtual output",
+            "value": "Telemetry safe",
+            "tone": "ok"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
             "caption": "Structured virtual descriptors clamp heading tags and prevent script XSS.",
-            "left": {
-              "code": "({ tag: 'h' + lvl, text: String(p.text || '') })",
-              "result": "Vdom -> tag=article | kids=4 | headingTag=h2",
-              "tone": "ok",
-              "checks": ["Allowlisted tags"]
+            "activeIds": [
+              "block"
+            ],
+            "activePath": [
+              "map",
+              "block"
+            ],
+            "callout": "{\"id\":\"doc1\",\"type\":\"PageBlock\",\"props\":{\"tit…",
+            "calloutTargetId": "block",
+            "values": {
+              "block": "{\"id\":\"doc1\",\"type\":\"PageBlock\",\"props\":{\"tit…"
             },
-            "right": {
-              "code": "`<h${p.level}>${p.text}</h${p.level}>`",
-              "result": "XSS",
-              "tone": "error",
-              "checks": ["Tag injection"]
-            }
+            "tones": {
+              "block": "ok"
+            },
+            "statusBadge": "CLAMP HEADING"
           },
           {
             "at": "say4",
-            "caption": "Prototype-safe registries catch unknown widgets and log diagnostic telemetry.",
-            "left": {
-              "code": "this.blocks.get(block.type)",
-              "result": "Telemetry -> unknown:ExperimentalAiGraphBlock,unknown:constructor",
-              "tone": "ok",
-              "checks": ["Telemetry logged"]
+            "caption": "Map registries catch unknown widgets and record diagnostic telemetry.",
+            "activeIds": [
+              "map",
+              "block"
+            ],
+            "callout": "Vdom -> tag=article | kids=4 | headingTag=h2",
+            "calloutTargetId": "map",
+            "values": {
+              "map": "{\"id\":\"doc1\",\"type\":\"PageBlock\",\"props\":{\"tit…"
             },
-            "right": {
-              "code": "type: 'constructor'",
-              "result": "ExperimentalAiGraphBlock",
-              "tone": "error",
-              "checks": ["Fallback isolated"]
-            }
+            "tones": {
+              "map": "error"
+            },
+            "statusBadge": "LOG UNKNOWN"
           },
           {
             "at": "say9",
             "caption": "Untrusted heading levels clamp cleanly while logging unknown block codes.",
-            "left": {
-              "code": "reg.renderFromMap(map, 'doc1')",
-              "result": "Vdom -> tag=article | kids=4 | headingTag=h2",
-              "tone": "ok",
-              "checks": ["headingTag=h2"]
+            "activeIds": [
+              "vdom"
+            ],
+            "activePath": [
+              "block",
+              "vdom"
+            ],
+            "callout": "[]",
+            "calloutTargetId": "vdom",
+            "values": {
+              "vdom": "[]"
             },
-            "right": {
-              "code": "level: '1><img'",
-              "result": "Telemetry -> unknown:ExperimentalAiGraphBlock,unknown:constructor",
-              "tone": "error",
-              "checks": ["Injection blocked"]
-            }
+            "tones": {
+              "vdom": "ok"
+            },
+            "statusBadge": "FALLBACK SAFE"
           },
           {
             "at": "say11",
             "caption": "Every block renders cleanly with zero crashes and recorded observability.",
-            "left": {
-              "code": "SafeBlockRegistry",
-              "result": "Vdom -> tag=article | kids=4 | headingTag=h2",
-              "tone": "ok",
-              "checks": ["Zero XSS"]
+            "activeIds": [
+              "block",
+              "vdom"
+            ],
+            "callout": "{\"tag\":\"article\",\"text\":\"RFC <script>x</scrip…",
+            "calloutTargetId": "vdom",
+            "values": {
+              "vdom": "{\"tag\":\"article\",\"text\":\"RFC <script>x</scrip…"
             },
-            "right": {
-              "code": "reg.telemetryLog",
-              "result": "Telemetry -> unknown:ExperimentalAiGraphBlock,unknown:constructor",
-              "tone": "data",
-              "checks": ["2 logged unknowns"]
-            }
+            "tones": {
+              "block": "ok",
+              "vdom": "ok"
+            },
+            "statusBadge": "ZERO XSS"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -285,38 +453,136 @@
         "template": "states",
         "title": "Vector Clock Causality & Merge States",
         "states": [
-          { "id": "synced", "label": "Synced Base" },
-          { "id": "concurrent", "label": "Concurrent Branch" },
-          { "id": "merged", "label": "Merged Causal" }
+          {
+            "id": "synced",
+            "label": "Synced Base",
+            "summary": "Both replica clocks match or dominate cleanly along one causal order."
+          },
+          {
+            "id": "concurrent",
+            "label": "Concurrent Branch",
+            "summary": "Diverged replica ticks signal CONCURRENT offline edits needing merge."
+          },
+          {
+            "id": "merged",
+            "label": "Merged Causal",
+            "summary": "Element-wise Math.max advances merged clock strictly AFTER both edits."
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Each replica increments only its own entry inside the vector clock map.",
             "currentState": "synced",
-            "transition": { "from": "synced", "to": "concurrent", "label": { "text": "tickClock" } },
-            "tone": "data"
+            "transition": {
+              "from": "synced",
+              "to": "concurrent",
+              "label": {
+                "text": "tickClock"
+              }
+            },
+            "tone": "data",
+            "summary": "Both replica clocks match or dominate cleanly along one causal order.",
+            "summaries": {
+              "synced": "Both replica clocks match or dominate cleanly along one causal order.",
+              "concurrent": "Diverged replica ticks signal CONCURRENT offline edits needing merge.",
+              "merged": "Element-wise Math.max advances merged clock strictly AFTER both edits."
+            },
+            "stateValues": {
+              "base": {
+                "var": "base",
+                "line": 28,
+                "hit": 1
+              },
+              "mayaOffline": {
+                "var": "mayaOffline",
+                "line": 29,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say4",
-            "caption": "Comparing branched replica clocks detects concurrent offline edits accurately.",
+            "caption": "Comparing replica clocks detects concurrent offline edits accurately.",
             "currentState": "concurrent",
-            "transition": { "from": "synced", "to": "concurrent", "label": { "out": 1 } },
-            "tone": "error"
+            "transition": {
+              "from": "synced",
+              "to": "concurrent",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "error",
+            "summary": "Diverged replica ticks signal CONCURRENT offline edits needing merge.",
+            "summaries": {
+              "synced": "Both replica clocks match or dominate cleanly along one causal order.",
+              "concurrent": "Diverged replica ticks signal CONCURRENT offline edits needing merge.",
+              "merged": "Element-wise Math.max advances merged clock strictly AFTER both edits."
+            },
+            "stateValues": {
+              "leoOffline": {
+                "var": "leoOffline",
+                "line": 30,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say8",
-            "caption": "Element-wise maximum merging advances the combined clock past both branches.",
+            "caption": "Element-wise max merging advances the combined clock past both branches.",
             "currentState": "merged",
-            "transition": { "from": "concurrent", "to": "merged", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "concurrent",
+              "to": "merged",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Element-wise Math.max advances merged clock strictly AFTER both edits.",
+            "summaries": {
+              "synced": "Both replica clocks match or dominate cleanly along one causal order.",
+              "concurrent": "Diverged replica ticks signal CONCURRENT offline edits needing merge.",
+              "merged": "Element-wise Math.max advances merged clock strictly AFTER both edits."
+            },
+            "stateValues": {
+              "merged": {
+                "var": "merged",
+                "line": 31,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say10",
             "caption": "The merged clock dominates both offline edits cleanly after reconnection.",
             "currentState": "merged",
-            "transition": { "from": "concurrent", "to": "merged", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "concurrent",
+              "to": "merged",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Element-wise Math.max advances merged clock strictly AFTER both edits.",
+            "summaries": {
+              "synced": "Both replica clocks match or dominate cleanly along one causal order.",
+              "concurrent": "Diverged replica ticks signal CONCURRENT offline edits needing merge.",
+              "merged": "Element-wise Math.max advances merged clock strictly AFTER both edits."
+            },
+            "stateValues": {
+              "va": {
+                "var": "va",
+                "line": 17,
+                "hit": 3
+              },
+              "vb": {
+                "var": "vb",
+                "line": 18,
+                "hit": 3
+              }
+            }
           }
         ]
       },
@@ -324,40 +590,131 @@
         "template": "states",
         "title": "Vector Clock Causality & Merge States",
         "states": [
-          { "id": "synced", "label": "Synced Base" },
-          { "id": "concurrent", "label": "Concurrent Branch" },
-          { "id": "merged", "label": "Merged Causal" }
+          {
+            "id": "synced",
+            "label": "Synced Base",
+            "summary": "Both replica clocks match or dominate cleanly along one causal order."
+          },
+          {
+            "id": "concurrent",
+            "label": "Concurrent Branch",
+            "summary": "Diverged replica ticks signal CONCURRENT offline edits needing merge."
+          },
+          {
+            "id": "merged",
+            "label": "Merged Causal",
+            "summary": "Element-wise Math.max advances merged clock strictly AFTER both edits."
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Each replica increments only its own entry inside the vector clock map.",
             "currentState": "synced",
-            "transition": { "from": "synced", "to": "concurrent", "label": "tickClock" },
-            "tone": "data"
+            "transition": {
+              "from": "synced",
+              "to": "concurrent",
+              "label": "tickClock"
+            },
+            "tone": "data",
+            "summary": "Both replica clocks match or dominate cleanly along one causal order.",
+            "summaries": {
+              "synced": "Both replica clocks match or dominate cleanly along one causal order.",
+              "concurrent": "Diverged replica ticks signal CONCURRENT offline edits needing merge.",
+              "merged": "Element-wise Math.max advances merged clock strictly AFTER both edits."
+            },
+            "stateValues": {
+              "base": {
+                "var": "base",
+                "line": 28,
+                "hit": 1
+              },
+              "mayaOffline": {
+                "var": "mayaOffline",
+                "line": 29,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say4",
-            "caption": "Comparing branched replica clocks detects concurrent offline edits accurately.",
+            "caption": "Comparing replica clocks detects concurrent offline edits accurately.",
             "currentState": "concurrent",
-            "transition": { "from": "synced", "to": "concurrent", "label": "BeforeMerge -> relation=CONCURRENT" },
-            "tone": "error"
+            "transition": {
+              "from": "synced",
+              "to": "concurrent",
+              "label": "BeforeMerge -> relation=CONCURRENT"
+            },
+            "tone": "error",
+            "summary": "Diverged replica ticks signal CONCURRENT offline edits needing merge.",
+            "summaries": {
+              "synced": "Both replica clocks match or dominate cleanly along one causal order.",
+              "concurrent": "Diverged replica ticks signal CONCURRENT offline edits needing merge.",
+              "merged": "Element-wise Math.max advances merged clock strictly AFTER both edits."
+            },
+            "stateValues": {
+              "leoOffline": {
+                "var": "leoOffline",
+                "line": 30,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say8",
-            "caption": "Element-wise maximum merging advances the combined clock past both branches.",
+            "caption": "Element-wise max merging advances the combined clock past both branches.",
             "currentState": "merged",
-            "transition": { "from": "concurrent", "to": "merged", "label": "AfterMerge  -> clock={\"maya\":2,\"leo\":2} | vsMaya=AFTER | vsLeo=AFTER" },
-            "tone": "ok"
+            "transition": {
+              "from": "concurrent",
+              "to": "merged",
+              "label": "AfterMerge  -> clock={\"maya\":2,\"leo\":2} | vsMaya=AFTER | vsLeo=AFTER"
+            },
+            "tone": "ok",
+            "summary": "Element-wise Math.max advances merged clock strictly AFTER both edits.",
+            "summaries": {
+              "synced": "Both replica clocks match or dominate cleanly along one causal order.",
+              "concurrent": "Diverged replica ticks signal CONCURRENT offline edits needing merge.",
+              "merged": "Element-wise Math.max advances merged clock strictly AFTER both edits."
+            },
+            "stateValues": {
+              "merged": {
+                "var": "merged",
+                "line": 31,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say10",
             "caption": "The merged clock dominates both offline edits cleanly after reconnection.",
             "currentState": "merged",
-            "transition": { "from": "concurrent", "to": "merged", "label": "AfterMerge  -> clock={\"maya\":2,\"leo\":2} | vsMaya=AFTER | vsLeo=AFTER" },
-            "tone": "ok"
+            "transition": {
+              "from": "concurrent",
+              "to": "merged",
+              "label": "AfterMerge  -> clock={\"maya\":2,\"leo\":2} | vsMaya=AFTER | vsLeo=AFTER"
+            },
+            "tone": "ok",
+            "summary": "Element-wise Math.max advances merged clock strictly AFTER both edits.",
+            "summaries": {
+              "synced": "Both replica clocks match or dominate cleanly along one causal order.",
+              "concurrent": "Diverged replica ticks signal CONCURRENT offline edits needing merge.",
+              "merged": "Element-wise Math.max advances merged clock strictly AFTER both edits."
+            },
+            "stateValues": {
+              "va": {
+                "var": "va",
+                "line": 17,
+                "hit": 3
+              },
+              "vb": {
+                "var": "vb",
+                "line": 18,
+                "hit": 3
+              }
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -365,116 +722,233 @@
       "partTitle": "Cycle-Safe Memoized DAG Formula Engine & Building isAcyclicDependency()",
       "codeHash": "5f2242a324da6cb98183a4dbfb8cf4a8b7edf2130d70de134e115021eba5c238",
       "spec": {
-        "template": "boxes",
-        "title": "DAG Cycle Detector & Memoized AST",
-        "boxes": [
-          { "id": "seen", "label": "seen", "tappable": true },
-          { "id": "acyclic", "label": "isAcyclicDependency", "tappable": true },
-          { "id": "memo", "label": "memo", "tappable": true },
-          { "id": "hits", "label": "cacheHits", "tappable": true }
+        "template": "decision-flow",
+        "title": "Multi-Node DAG Cycle Detection & Memoized AST Formula Evaluation",
+        "nodes": [
+          {
+            "id": "walk",
+            "label": "curr",
+            "shape": "start",
+            "tone": "data"
+          },
+          {
+            "id": "seen",
+            "label": "Cycle Check",
+            "shape": "decision",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "memo",
+            "label": "grand",
+            "shape": "end",
+            "tone": "ok"
+          },
+          {
+            "id": "halt",
+            "label": "Cycle Abort",
+            "shape": "end",
+            "tone": "error",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "walk",
+            "to": "seen",
+            "label": "Track path Set"
+          },
+          {
+            "from": "seen",
+            "to": "memo",
+            "label": "Acyclic DAG"
+          },
+          {
+            "from": "seen",
+            "to": "halt",
+            "label": "Visited hit"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Checking multi-node paths catches loops that simple pairwise checks miss.",
+            "activeNodeId": "walk",
             "values": {
-              "seen": { "text": "seen" },
-              "acyclic": { "text": "isAcyclicDependency" },
-              "memo": { "text": "memo" },
-              "hits": { "text": "cacheHits" }
+              "walk": {
+                "var": "curr",
+                "line": 4,
+                "hit": 1
+              }
             },
-            "tones": { "seen": "data", "acyclic": "ok", "memo": "idle", "hits": "idle" }
+            "tones": {
+              "walk": "data"
+            }
           },
           {
             "at": "say5",
-            "caption": "Walking edges with a visited set detects cycles immediately and returns false.",
+            "caption": "Walking edges with a visited set detects cycles and returns false.",
+            "activeNodeId": "halt",
+            "activeEdge": [
+              "seen",
+              "halt"
+            ],
             "values": {
-              "seen": { "text": "seen.has(curr)" },
-              "acyclic": { "out": 1 },
-              "memo": { "text": "memo" },
-              "hits": { "text": "cacheHits" }
+              "halt": {
+                "var": "curr",
+                "line": 4,
+                "hit": 3
+              }
             },
-            "tones": { "seen": "ok", "acyclic": "ok", "memo": "idle", "hits": "idle" }
+            "tones": {
+              "halt": "error"
+            },
+            "branchLabel": "Cycle False"
           },
           {
             "at": "say7",
             "caption": "Pure AST evaluation avoids eval and caches shared sub-formulas cleanly.",
+            "activeNodeId": "memo",
             "values": {
-              "seen": { "text": "seen.has(curr)" },
-              "acyclic": { "out": 1 },
-              "memo": { "text": "subtotal" },
-              "hits": { "out": 2 }
+              "memo": {
+                "var": "sub",
+                "line": 41,
+                "hit": 1
+              }
             },
-            "tones": { "seen": "ok", "acyclic": "ok", "memo": "ok", "hits": "ok" }
+            "tones": {
+              "memo": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "The formula engine rejects cyclic graphs while serving cached subtotal results.",
+            "caption": "Memoized engine checks reject cyclic formula graphs safely.",
+            "activeNodeId": "memo",
+            "activeEdge": [
+              "seen",
+              "memo"
+            ],
             "values": {
-              "seen": { "text": "seen" },
-              "acyclic": { "out": 1 },
-              "memo": { "text": "grandTotal" },
-              "hits": { "out": 2 }
+              "memo": {
+                "var": "grand",
+                "line": 42,
+                "hit": 1
+              }
             },
-            "tones": { "seen": "ok", "acyclic": "ok", "memo": "ok", "hits": "ok" }
+            "tones": {
+              "memo": "ok",
+              "halt": "error"
+            },
+            "branchLabel": "Memoized AST"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "DAG Cycle Detector & Memoized AST",
-        "boxes": [
-          { "id": "seen", "label": "seen", "tappable": true },
-          { "id": "acyclic", "label": "isAcyclicDependency", "tappable": true },
-          { "id": "memo", "label": "memo", "tappable": true },
-          { "id": "hits", "label": "cacheHits", "tappable": true }
+        "template": "decision-flow",
+        "title": "Multi-Node DAG Cycle Detection & Memoized AST Formula Evaluation",
+        "nodes": [
+          {
+            "id": "walk",
+            "label": "curr",
+            "shape": "start",
+            "tone": "data"
+          },
+          {
+            "id": "seen",
+            "label": "Cycle Check",
+            "shape": "decision",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "memo",
+            "label": "grand",
+            "shape": "end",
+            "tone": "ok"
+          },
+          {
+            "id": "halt",
+            "label": "Cycle Abort",
+            "shape": "end",
+            "tone": "error",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "walk",
+            "to": "seen",
+            "label": "Track path Set"
+          },
+          {
+            "from": "seen",
+            "to": "memo",
+            "label": "Acyclic DAG"
+          },
+          {
+            "from": "seen",
+            "to": "halt",
+            "label": "Visited hit"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Checking multi-node paths catches loops that simple pairwise checks miss.",
+            "activeNodeId": "walk",
             "values": {
-              "seen": "seen",
-              "acyclic": "isAcyclicDependency",
-              "memo": "memo",
-              "hits": "cacheHits"
+              "walk": "A"
             },
-            "tones": { "seen": "data", "acyclic": "ok", "memo": "idle", "hits": "idle" }
+            "tones": {
+              "walk": "data"
+            }
           },
           {
             "at": "say5",
-            "caption": "Walking edges with a visited set detects cycles immediately and returns false.",
+            "caption": "Walking edges with a visited set detects cycles and returns false.",
+            "activeNodeId": "halt",
+            "activeEdge": [
+              "seen",
+              "halt"
+            ],
             "values": {
-              "seen": "seen.has(curr)",
-              "acyclic": "Cycles -> self=false | two=false | three=false | dag=true",
-              "memo": "memo",
-              "hits": "cacheHits"
+              "halt": "B"
             },
-            "tones": { "seen": "ok", "acyclic": "ok", "memo": "idle", "hits": "idle" }
+            "tones": {
+              "halt": "error"
+            },
+            "branchLabel": "Cycle False"
           },
           {
             "at": "say7",
             "caption": "Pure AST evaluation avoids eval and caches shared sub-formulas cleanly.",
+            "activeNodeId": "memo",
             "values": {
-              "seen": "seen.has(curr)",
-              "acyclic": "Cycles -> self=false | two=false | three=false | dag=true",
-              "memo": "subtotal",
-              "hits": "Formula -> subtotal=120 | grandTotal=132 | cacheHits=2"
+              "memo": "120"
             },
-            "tones": { "seen": "ok", "acyclic": "ok", "memo": "ok", "hits": "ok" }
+            "tones": {
+              "memo": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "The formula engine rejects cyclic graphs while serving cached subtotal results.",
+            "caption": "Memoized engine checks reject cyclic formula graphs safely.",
+            "activeNodeId": "memo",
+            "activeEdge": [
+              "seen",
+              "memo"
+            ],
             "values": {
-              "seen": "seen",
-              "acyclic": "Cycles -> self=false | two=false | three=false | dag=true",
-              "memo": "grandTotal",
-              "hits": "Formula -> subtotal=120 | grandTotal=132 | cacheHits=2"
+              "memo": "132"
             },
-            "tones": { "seen": "ok", "acyclic": "ok", "memo": "ok", "hits": "ok" }
+            "tones": {
+              "memo": "ok",
+              "halt": "error"
+            },
+            "branchLabel": "Memoized AST"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -483,123 +957,196 @@
       "codeHash": "a0dede94764ada675cb3cd2da13c3038e61e90fa985eaa970234d5be4cb9dc43",
       "spec": {
         "template": "flow",
-        "title": "Lazy Schema Migration & Release Gate",
+        "title": "Lazy v1->v3 Read-Time Migration & Workspace Release Pipeline",
         "nodes": [
-          { "id": "v1", "label": "v1Doc", "tappable": true },
-          { "id": "mig", "label": "migrated", "tappable": true },
-          { "id": "acyc", "label": "acyclic", "tappable": true },
-          { "id": "gate", "label": "status", "tappable": true }
+          {
+            "id": "v1Doc",
+            "label": "v1Doc"
+          },
+          {
+            "id": "migrated",
+            "label": "migrated"
+          },
+          {
+            "id": "kids",
+            "label": "kids"
+          },
+          {
+            "id": "ok",
+            "label": "ok"
+          },
+          {
+            "id": "bad",
+            "label": "bad"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Lazy read-time migrations upgrade legacy documents in memory without downtime.",
+            "caption": "Lazy read-time upgrades migrate legacy documents in memory safely.",
             "values": {
-              "v1": { "text": "v1Doc" },
-              "mig": { "text": "lazyMigrateRecordMap" },
-              "acyc": { "text": "isAcyclicDependency" },
-              "gate": { "text": "GRADE A+ WORKSPACE" }
+              "v1Doc": {
+                "var": "v1Doc",
+                "line": 45,
+                "hit": 1
+              },
+              "migrated": {
+                "var": "migrated",
+                "line": 38,
+                "hit": 1
+              }
             },
-            "tones": { "v1": "data", "mig": "ok", "acyc": "idle", "gate": "idle" },
-            "arrows": [["v1", "mig"]]
+            "tones": {
+              "v1Doc": "data",
+              "migrated": "ok"
+            }
           },
           {
             "at": "say3",
-            "caption": "Infrastructure signals pair with document invariants inside the release gate.",
+            "caption": "Golden signals pair with document invariants inside the release gate.",
             "values": {
-              "v1": { "text": "v1Doc" },
-              "mig": { "out": 1 },
-              "acyc": { "text": "isAcyclicDependency" },
-              "gate": { "text": "GRADE A+ WORKSPACE" }
+              "kids": {
+                "var": "kids",
+                "line": 39,
+                "hit": 1
+              }
             },
-            "tones": { "v1": "ok", "mig": "ok", "acyc": "data", "gate": "idle" },
-            "arrows": [["mig", "acyc"]]
+            "tones": {
+              "kids": "ok"
+            },
+            "activeArrow": [
+              "migrated",
+              "kids"
+            ]
           },
           {
             "at": "say5",
-            "caption": "The suite migrates blocks immutably and tests both healthy and cyclic builds.",
+            "caption": "The audit migrates blocks immutably and checks healthy vs cyclic builds.",
             "values": {
-              "v1": { "text": "v1Doc" },
-              "mig": { "out": 1 },
-              "acyc": { "text": "acyclic" },
-              "gate": { "out": 2 }
+              "ok": {
+                "var": "ok",
+                "line": 50,
+                "hit": 1
+              },
+              "bad": {
+                "var": "bad",
+                "line": 51,
+                "hit": 1
+              }
             },
-            "tones": { "v1": "ok", "mig": "ok", "acyc": "ok", "gate": "ok" },
-            "arrows": [["acyc", "gate"]]
+            "tones": {
+              "ok": "ok",
+              "bad": "error"
+            },
+            "activeArrow": [
+              "kids",
+              "ok"
+            ]
           },
           {
             "at": "say7",
-            "caption": "Lazy in-memory upgrades preserve the original snapshot while catching cycles.",
+            "caption": "Lazy in-memory upgrades keep the original snapshot while catching cycles.",
             "values": {
-              "v1": { "text": "v1Doc" },
-              "mig": { "out": 1 },
-              "acyc": { "out": 2 },
-              "gate": { "out": 2 }
+              "v1Doc": {
+                "var": "v1Doc",
+                "line": 45,
+                "hit": 1
+              },
+              "bad": {
+                "var": "bad",
+                "line": 51,
+                "hit": 1
+              }
             },
-            "tones": { "v1": "ok", "mig": "ok", "acyc": "error", "gate": "ok" },
-            "arrows": [["acyc", "gate"]]
+            "tones": {
+              "v1Doc": "ok",
+              "bad": "error"
+            }
           }
         ]
       },
       "filled": {
         "template": "flow",
-        "title": "Lazy Schema Migration & Release Gate",
+        "title": "Lazy v1->v3 Read-Time Migration & Workspace Release Pipeline",
         "nodes": [
-          { "id": "v1", "label": "v1Doc", "tappable": true },
-          { "id": "mig", "label": "migrated", "tappable": true },
-          { "id": "acyc", "label": "acyclic", "tappable": true },
-          { "id": "gate", "label": "status", "tappable": true }
+          {
+            "id": "v1Doc",
+            "label": "v1Doc"
+          },
+          {
+            "id": "migrated",
+            "label": "migrated"
+          },
+          {
+            "id": "kids",
+            "label": "kids"
+          },
+          {
+            "id": "ok",
+            "label": "ok"
+          },
+          {
+            "id": "bad",
+            "label": "bad"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Lazy read-time migrations upgrade legacy documents in memory without downtime.",
+            "caption": "Lazy read-time upgrades migrate legacy documents in memory safely.",
             "values": {
-              "v1": "v1Doc",
-              "mig": "lazyMigrateRecordMap",
-              "acyc": "isAcyclicDependency",
-              "gate": "GRADE A+ WORKSPACE"
+              "v1Doc": "{\"p1\":{\"id\":\"p1\",\"schemaVersion\":1,\"type\":\"Pa…",
+              "migrated": "{\"p1\":{\"id\":\"p1\",\"schemaVersion\":3,\"type\":\"Pa…"
             },
-            "tones": { "v1": "data", "mig": "ok", "acyc": "idle", "gate": "idle" },
-            "arrows": [["v1", "mig"]]
+            "tones": {
+              "v1Doc": "data",
+              "migrated": "ok"
+            }
           },
           {
             "at": "say3",
-            "caption": "Infrastructure signals pair with document invariants inside the release gate.",
+            "caption": "Golden signals pair with document invariants inside the release gate.",
             "values": {
-              "v1": "v1Doc",
-              "mig": "Migrated -> ver=3 | childTitle=Q4 Plan | origVer=1",
-              "acyc": "isAcyclicDependency",
-              "gate": "GRADE A+ WORKSPACE"
+              "kids": "[2 items]"
             },
-            "tones": { "v1": "ok", "mig": "ok", "acyc": "data", "gate": "idle" },
-            "arrows": [["mig", "acyc"]]
+            "tones": {
+              "kids": "ok"
+            },
+            "activeArrow": [
+              "migrated",
+              "kids"
+            ]
           },
           {
             "at": "say5",
-            "caption": "The suite migrates blocks immutably and tests both healthy and cyclic builds.",
+            "caption": "The audit migrates blocks immutably and checks healthy vs cyclic builds.",
             "values": {
-              "v1": "v1Doc",
-              "mig": "Migrated -> ver=3 | childTitle=Q4 Plan | origVer=1",
-              "acyc": "acyclic",
-              "gate": "Audits   -> ok=GRADE A+ WORKSPACE(kids=2) | bad=BLOCKED_CYCLE(acyclic=false)"
+              "ok": "{\"status\":\"GRADE A+ WORKSPACE\",\"migrated\":{\"p…",
+              "bad": "{\"status\":\"BLOCKED_CYCLE\",\"migrated\":{\"p1\":{\"…"
             },
-            "tones": { "v1": "ok", "mig": "ok", "acyc": "ok", "gate": "ok" },
-            "arrows": [["acyc", "gate"]]
+            "tones": {
+              "ok": "ok",
+              "bad": "error"
+            },
+            "activeArrow": [
+              "kids",
+              "ok"
+            ]
           },
           {
             "at": "say7",
-            "caption": "Lazy in-memory upgrades preserve the original snapshot while catching cycles.",
+            "caption": "Lazy in-memory upgrades keep the original snapshot while catching cycles.",
             "values": {
-              "v1": "v1Doc",
-              "mig": "Migrated -> ver=3 | childTitle=Q4 Plan | origVer=1",
-              "acyc": "Audits   -> ok=GRADE A+ WORKSPACE(kids=2) | bad=BLOCKED_CYCLE(acyclic=false)",
-              "gate": "Audits   -> ok=GRADE A+ WORKSPACE(kids=2) | bad=BLOCKED_CYCLE(acyclic=false)"
+              "v1Doc": "{\"p1\":{\"id\":\"p1\",\"schemaVersion\":1,\"type\":\"Pa…",
+              "bad": "{\"status\":\"BLOCKED_CYCLE\",\"migrated\":{\"p1\":{\"…"
             },
-            "tones": { "v1": "ok", "mig": "ok", "acyc": "error", "gate": "ok" },
-            "arrows": [["acyc", "gate"]]
+            "tones": {
+              "v1Doc": "ok",
+              "bad": "error"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

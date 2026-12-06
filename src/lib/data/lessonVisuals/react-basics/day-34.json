@@ -1,155 +1,245 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 34,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T12:30:00.000Z",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Boolean Explosion vs Single Explicit status: Killing Impossible States",
       "codeHash": "0a873a26a40ff342da8b01c4dddb1f849e9a323bd9888eb14373a15d1237bba0",
       "spec": {
-        "template": "compare",
+        "template": "architecture-map",
         "title": "Boolean Flag Explosion vs Single Explicit status Union",
-        "leftLabel": "Competing Booleans (Buggy)",
-        "rightLabel": "Single Explicit status",
+        "groups": [
+          {
+            "id": "main",
+            "label": "Stale-While-Revalidate Cache",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "left",
+            "label": "Competing Booleans (Buggy)",
+            "groupId": "main",
+            "subtitle": "Boolean flag drift",
+            "tone": "error",
+            "tappable": false
+          },
+          {
+            "id": "right",
+            "label": "Single Explicit status",
+            "groupId": "main",
+            "subtitle": "Single state machine",
+            "tone": "ok",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "left",
+            "to": "right",
+            "label": "upgrade"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
             "caption": "Forgetting to reset a boolean causes simultaneous loading and error bugs.",
-            "left": {
-              "code": "{ isLoading: true, isError: true }",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "left",
+            "activeGroupId": "main",
+            "values": {
+              "left": {
+                "out": 1
+              },
+              "right": {
+                "out": 2
+              }
             },
-            "right": {
-              "code": "status: 'loading' (replaces error cleanly)",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say4",
             "caption": "Replace competing booleans with one explicit status string in state.",
-            "left": {
-              "code": "Three booleans allow impossible combinations",
-              "result": { "text": "isError" },
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": {
+                "var": "active",
+                "line": 2
+              },
+              "right": {
+                "text": "loading"
+              }
             },
-            "right": {
-              "code": "status: 'idle' | 'loading' | 'success' | 'error'",
-              "result": { "text": "loading" },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say7",
             "caption": "One status variable makes loading and error impossible at the same time.",
-            "left": {
-              "code": "Spinner and red banner render together",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": {
+                "out": 1
+              },
+              "right": {
+                "out": 2
+              }
             },
-            "right": {
-              "code": "setExplicitStatus('loading') -> valid: true",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say10",
             "caption": "Compare impossible boolean flags against clean explicit status output.",
-            "left": {
-              "code": "auditBooleanFlags({ isLoading: true, isError: true })",
-              "result": { "out": 1 },
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": {
+                "out": 1
+              },
+              "right": {
+                "out": 2
+              }
             },
-            "right": {
-              "code": "setExplicitStatus('loading')",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
+        "template": "architecture-map",
         "title": "Boolean Flag Explosion vs Single Explicit status Union",
-        "leftLabel": "Competing Booleans (Buggy)",
-        "rightLabel": "Single Explicit status",
+        "groups": [
+          {
+            "id": "main",
+            "label": "Stale-While-Revalidate Cache",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "left",
+            "label": "Competing Booleans (Buggy)",
+            "groupId": "main",
+            "subtitle": "Boolean flag drift",
+            "tone": "error",
+            "tappable": false
+          },
+          {
+            "id": "right",
+            "label": "Single Explicit status",
+            "groupId": "main",
+            "subtitle": "Single state machine",
+            "tone": "ok",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "left",
+            "to": "right",
+            "label": "upgrade"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
             "caption": "Forgetting to reset a boolean causes simultaneous loading and error bugs.",
-            "left": {
-              "code": "{ isLoading: true, isError: true }",
-              "result": "forgot setIsError(false) -> IMPOSSIBLE_STATE_BUG: isLoading + isError",
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "left",
+            "activeGroupId": "main",
+            "values": {
+              "left": "forgot setIsError(false) -> IMPOSSIBLE_STATE_BUG: isLoading + isError",
+              "right": "clean single status -> {\"status\":\"loading\",\"valid\":true}"
             },
-            "right": {
-              "code": "status: 'loading' (replaces error cleanly)",
-              "result": "clean single status -> {\"status\":\"loading\",\"valid\":true}",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say4",
             "caption": "Replace competing booleans with one explicit status string in state.",
-            "left": {
-              "code": "Three booleans allow impossible combinations",
-              "result": "isLoading + isError collide easily on Retry",
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": "[\"isLoading\",\"isError\"]",
+              "right": "loading"
             },
-            "right": {
-              "code": "status: 'idle' | 'loading' | 'success' | 'error'",
-              "result": "Only one active state can exist at a time!",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say7",
             "caption": "One status variable makes loading and error impossible at the same time.",
-            "left": {
-              "code": "Spinner and red banner render together",
-              "result": "forgot setIsError(false) -> IMPOSSIBLE_STATE_BUG: isLoading + isError",
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": "forgot setIsError(false) -> IMPOSSIBLE_STATE_BUG: isLoading + isError",
+              "right": "clean single status -> {\"status\":\"loading\",\"valid\":true}"
             },
-            "right": {
-              "code": "setExplicitStatus('loading') -> valid: true",
-              "result": "clean single status -> {\"status\":\"loading\",\"valid\":true}",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           },
           {
             "at": "say10",
             "caption": "Compare impossible boolean flags against clean explicit status output.",
-            "left": {
-              "code": "auditBooleanFlags({ isLoading: true, isError: true })",
-              "result": "forgot setIsError(false) -> IMPOSSIBLE_STATE_BUG: isLoading + isError",
-              "tone": "error",
-              "checks": []
+            "activeNodeId": "right",
+            "activeGroupId": "main",
+            "activeEdge": [
+              "left",
+              "right"
+            ],
+            "values": {
+              "left": "forgot setIsError(false) -> IMPOSSIBLE_STATE_BUG: isLoading + isError",
+              "right": "clean single status -> {\"status\":\"loading\",\"valid\":true}"
             },
-            "right": {
-              "code": "setExplicitStatus('loading')",
-              "result": "clean single status -> {\"status\":\"loading\",\"valid\":true}",
-              "tone": "ok",
-              "checks": []
+            "tones": {
+              "left": "error",
+              "right": "ok"
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -160,38 +250,98 @@
         "template": "states",
         "title": "Finite State Machine: IDLE -> LOADING -> SUCCESS",
         "states": [
-          { "id": "IDLE", "label": "IDLE" },
-          { "id": "LOADING", "label": "LOADING" },
-          { "id": "SUCCESS", "label": "SUCCESS" }
+          {
+            "id": "IDLE",
+            "label": "IDLE",
+            "summary": "Resting initial state awaiting FETCH"
+          },
+          {
+            "id": "LOADING",
+            "label": "LOADING",
+            "summary": "In-flight request waiting for RESOLVE"
+          },
+          {
+            "id": "SUCCESS",
+            "label": "SUCCESS",
+            "summary": "Settled state with resolved job data"
+          }
         ],
         "steps": [
           {
             "at": "say9",
             "caption": "Move from IDLE to LOADING exclusively when receiving the FETCH event.",
             "currentState": "LOADING",
-            "transition": { "from": "IDLE", "to": "LOADING", "label": { "out": 1 } },
-            "tone": "data"
+            "transition": {
+              "from": "IDLE",
+              "to": "LOADING",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "data",
+            "summary": "transition('IDLE', 'FETCH') legally enters LOADING.",
+            "summaries": {
+              "IDLE": "Exited cleanly upon FETCH event",
+              "LOADING": "Active: awaiting RESOLVE response",
+              "SUCCESS": "Not reached until RESOLVE fires"
+            }
           },
           {
             "at": "say10",
             "caption": "Move from LOADING to SUCCESS exclusively when receiving RESOLVE.",
             "currentState": "SUCCESS",
-            "transition": { "from": "LOADING", "to": "SUCCESS", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "LOADING",
+              "to": "SUCCESS",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "transition('LOADING', 'RESOLVE') moves cleanly to SUCCESS.",
+            "summaries": {
+              "IDLE": "Initial state already completed",
+              "LOADING": "Completed request and exited",
+              "SUCCESS": "Active: settled with loaded rows"
+            }
           },
           {
             "at": "say12",
             "caption": "Ignore premature RESOLVE in IDLE so state-blind jumps stay blocked.",
             "currentState": "IDLE",
-            "transition": { "from": "IDLE", "to": "IDLE", "label": { "out": 4 } },
-            "tone": "error"
+            "transition": {
+              "from": "IDLE",
+              "to": "IDLE",
+              "label": {
+                "out": 4
+              }
+            },
+            "tone": "error",
+            "summary": "Premature RESOLVE in IDLE is ignored so state stays IDLE.",
+            "summaries": {
+              "IDLE": "Active: stray RESOLVE blocked safely",
+              "LOADING": "Skipped: FETCH never fired first",
+              "SUCCESS": "Blocked: cannot jump from IDLE"
+            }
           },
           {
             "at": "say13",
             "caption": "Return the exact current state unchanged on duplicate or unknown events.",
             "currentState": "LOADING",
-            "transition": { "from": "LOADING", "to": "LOADING", "label": { "out": 3 } },
-            "tone": "idle"
+            "transition": {
+              "from": "LOADING",
+              "to": "LOADING",
+              "label": {
+                "out": 3
+              }
+            },
+            "tone": "idle",
+            "summary": "Duplicate FETCH or unknown events leave LOADING untouched.",
+            "summaries": {
+              "IDLE": "Already transitioned into LOADING",
+              "LOADING": "Active: duplicate FETCH ignored",
+              "SUCCESS": "Waiting for legal RESOLVE event"
+            }
           }
         ]
       },
@@ -199,40 +349,93 @@
         "template": "states",
         "title": "Finite State Machine: IDLE -> LOADING -> SUCCESS",
         "states": [
-          { "id": "IDLE", "label": "IDLE" },
-          { "id": "LOADING", "label": "LOADING" },
-          { "id": "SUCCESS", "label": "SUCCESS" }
+          {
+            "id": "IDLE",
+            "label": "IDLE",
+            "summary": "Resting initial state awaiting FETCH"
+          },
+          {
+            "id": "LOADING",
+            "label": "LOADING",
+            "summary": "In-flight request waiting for RESOLVE"
+          },
+          {
+            "id": "SUCCESS",
+            "label": "SUCCESS",
+            "summary": "Settled state with resolved job data"
+          }
         ],
         "steps": [
           {
             "at": "say9",
             "caption": "Move from IDLE to LOADING exclusively when receiving the FETCH event.",
             "currentState": "LOADING",
-            "transition": { "from": "IDLE", "to": "LOADING", "label": "IDLE + FETCH -> LOADING" },
-            "tone": "data"
+            "transition": {
+              "from": "IDLE",
+              "to": "LOADING",
+              "label": "IDLE + FETCH -> LOADING"
+            },
+            "tone": "data",
+            "summary": "transition('IDLE', 'FETCH') legally enters LOADING.",
+            "summaries": {
+              "IDLE": "Exited cleanly upon FETCH event",
+              "LOADING": "Active: awaiting RESOLVE response",
+              "SUCCESS": "Not reached until RESOLVE fires"
+            }
           },
           {
             "at": "say10",
             "caption": "Move from LOADING to SUCCESS exclusively when receiving RESOLVE.",
             "currentState": "SUCCESS",
-            "transition": { "from": "LOADING", "to": "SUCCESS", "label": "LOADING + RESOLVE -> SUCCESS" },
-            "tone": "ok"
+            "transition": {
+              "from": "LOADING",
+              "to": "SUCCESS",
+              "label": "LOADING + RESOLVE -> SUCCESS"
+            },
+            "tone": "ok",
+            "summary": "transition('LOADING', 'RESOLVE') moves cleanly to SUCCESS.",
+            "summaries": {
+              "IDLE": "Initial state already completed",
+              "LOADING": "Completed request and exited",
+              "SUCCESS": "Active: settled with loaded rows"
+            }
           },
           {
             "at": "say12",
             "caption": "Ignore premature RESOLVE in IDLE so state-blind jumps stay blocked.",
             "currentState": "IDLE",
-            "transition": { "from": "IDLE", "to": "IDLE", "label": "IDLE + RESOLVE (ignored) -> IDLE" },
-            "tone": "error"
+            "transition": {
+              "from": "IDLE",
+              "to": "IDLE",
+              "label": "IDLE + RESOLVE (ignored) -> IDLE"
+            },
+            "tone": "error",
+            "summary": "Premature RESOLVE in IDLE is ignored so state stays IDLE.",
+            "summaries": {
+              "IDLE": "Active: stray RESOLVE blocked safely",
+              "LOADING": "Skipped: FETCH never fired first",
+              "SUCCESS": "Blocked: cannot jump from IDLE"
+            }
           },
           {
             "at": "say13",
             "caption": "Return the exact current state unchanged on duplicate or unknown events.",
             "currentState": "LOADING",
-            "transition": { "from": "LOADING", "to": "LOADING", "label": "LOADING + FETCH (ignored) -> LOADING" },
-            "tone": "idle"
+            "transition": {
+              "from": "LOADING",
+              "to": "LOADING",
+              "label": "LOADING + FETCH (ignored) -> LOADING"
+            },
+            "tone": "idle",
+            "summary": "Duplicate FETCH or unknown events leave LOADING untouched.",
+            "summaries": {
+              "IDLE": "Already transitioned into LOADING",
+              "LOADING": "Active: duplicate FETCH ignored",
+              "SUCCESS": "Waiting for legal RESOLVE event"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -240,112 +443,386 @@
       "partTitle": "Status-First useReducer & Discriminated Union Actions in React",
       "codeHash": "85c4488d3d922b6f762f9b3858406a02112f63d85d2918818b5dc4db16160409",
       "spec": {
-        "template": "flow",
-        "title": "Status-First Reducer Flow: Action -> gridReducer -> Next Discriminated State",
+        "template": "decision-flow",
+        "title": "Status-First Reducer Branch: switch(state.status) -> Legal vs Ignored",
         "nodes": [
-          { "id": "action", "label": "action", "tappable": true },
-          { "id": "gridReducer", "label": "gridReducer", "tappable": true },
-          { "id": "status", "label": "status", "tappable": true }
+          {
+            "id": "start",
+            "label": "gridReducer",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "dec_status",
+            "label": "state.status",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "dec_legal",
+            "label": "Legal action?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "next_state",
+            "label": "Next State",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "same_ref",
+            "label": "Same state",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "dec_status"
+          },
+          {
+            "from": "dec_status",
+            "to": "dec_legal",
+            "label": "Switch"
+          },
+          {
+            "from": "dec_legal",
+            "to": "next_state",
+            "label": "Allow"
+          },
+          {
+            "from": "dec_legal",
+            "to": "same_ref",
+            "label": "Reject"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Switch on state status first before inspecting the incoming action type.",
-            "values": {
-              "action": { "text": "FETCH" },
-              "gridReducer": { "text": "idle" },
-              "status": { "out": 1 }
+            "activeNodeId": "dec_status",
+            "activeEdge": [
+              "start",
+              "dec_status"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_status"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "action": "data", "gridReducer": "ok", "status": "ok" },
-            "arrows": [["action", "gridReducer"], ["gridReducer", "status"]]
+            "tone": "data",
+            "values": {
+              "start": {
+                "var": "s",
+                "line": 19,
+                "hit": 1
+              },
+              "dec_status": {
+                "text": "idle"
+              },
+              "next_state": {
+                "var": "s",
+                "line": 20,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "start": "data",
+              "dec_status": "data",
+              "dec_legal": "ok",
+              "next_state": "ok",
+              "same_ref": "idle"
+            }
           },
           {
             "at": "say5",
             "caption": "Ignore duplicate FETCH clicks while loading so only RESOLVE or FAIL runs.",
-            "values": {
-              "action": { "text": "Duplicate" },
-              "gridReducer": { "text": "loading" },
-              "status": { "out": 2 }
+            "activeNodeId": "same_ref",
+            "activeEdge": [
+              "dec_legal",
+              "same_ref"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_status",
+              "dec_legal",
+              "same_ref"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "action": "error", "gridReducer": "data", "status": "ok" },
-            "arrows": [["action", "gridReducer"]]
+            "tone": "error",
+            "values": {
+              "dec_status": {
+                "text": "loading"
+              },
+              "dec_legal": {
+                "text": "Duplicate"
+              },
+              "same_ref": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "dec_status": "data",
+              "dec_legal": "error",
+              "next_state": "idle",
+              "same_ref": "error"
+            }
           },
           {
             "at": "say9",
             "caption": "Accept RESOLVE inside loading to store fresh rows in the success state.",
-            "values": {
-              "action": { "text": "RESOLVE" },
-              "gridReducer": { "out": 3 },
-              "status": { "out": 4 }
+            "activeNodeId": "next_state",
+            "activeEdge": [
+              "dec_legal",
+              "next_state"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_status",
+              "dec_legal",
+              "next_state"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "action": "ok", "gridReducer": "ok", "status": "ok" },
-            "arrows": [["action", "gridReducer"], ["gridReducer", "status"]]
+            "tone": "ok",
+            "values": {
+              "dec_status": {
+                "text": "loading"
+              },
+              "dec_legal": {
+                "text": "RESOLVE"
+              },
+              "next_state": {
+                "var": "s",
+                "line": 24,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "dec_status": "ok",
+              "dec_legal": "ok",
+              "next_state": "ok",
+              "same_ref": "idle"
+            }
           },
           {
             "at": "say11",
             "caption": "Return the exact unchanged state reference whenever an event is ignored.",
-            "values": {
-              "action": { "text": "FAIL" },
-              "gridReducer": { "out": 2 },
-              "status": { "out": 4 }
+            "activeNodeId": "same_ref",
+            "activeEdge": [
+              "dec_legal",
+              "same_ref"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_status",
+              "dec_legal",
+              "same_ref"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "action": "error", "gridReducer": "ok", "status": "ok" },
-            "arrows": [["action", "gridReducer"], ["gridReducer", "status"]]
+            "tone": "error",
+            "values": {
+              "dec_status": {
+                "text": "success"
+              },
+              "dec_legal": {
+                "text": "FAIL"
+              },
+              "same_ref": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "dec_status": "ok",
+              "dec_legal": "data",
+              "next_state": "idle",
+              "same_ref": "error"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Status-First Reducer Flow: Action -> gridReducer -> Next Discriminated State",
+        "template": "decision-flow",
+        "title": "Status-First Reducer Branch: switch(state.status) -> Legal vs Ignored",
         "nodes": [
-          { "id": "action", "label": "action", "tappable": true },
-          { "id": "gridReducer", "label": "gridReducer", "tappable": true },
-          { "id": "status", "label": "status", "tappable": true }
+          {
+            "id": "start",
+            "label": "gridReducer",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "dec_status",
+            "label": "state.status",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "dec_legal",
+            "label": "Legal action?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "next_state",
+            "label": "Next State",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "same_ref",
+            "label": "Same state",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "dec_status"
+          },
+          {
+            "from": "dec_status",
+            "to": "dec_legal",
+            "label": "Switch"
+          },
+          {
+            "from": "dec_legal",
+            "to": "next_state",
+            "label": "Allow"
+          },
+          {
+            "from": "dec_legal",
+            "to": "same_ref",
+            "label": "Reject"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Switch on state status first before inspecting the incoming action type.",
+            "activeNodeId": "dec_status",
+            "activeEdge": [
+              "start",
+              "dec_status"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_status"
+            ],
+            "branchLabel": "1. after FETCH -> loading (React)",
+            "tone": "data",
             "values": {
-              "action": "{ type: 'FETCH', query: 'React' }",
-              "gridReducer": "case 'idle': accepts FETCH cleanly",
-              "status": "1. after FETCH -> loading (React)"
+              "start": "idle",
+              "dec_status": "case 'idle'",
+              "next_state": "loading"
             },
-            "tones": { "action": "data", "gridReducer": "ok", "status": "ok" },
-            "arrows": [["action", "gridReducer"], ["gridReducer", "status"]]
+            "tones": {
+              "start": "data",
+              "dec_status": "data",
+              "dec_legal": "ok",
+              "next_state": "ok",
+              "same_ref": "idle"
+            }
           },
           {
             "at": "say5",
             "caption": "Ignore duplicate FETCH clicks while loading so only RESOLVE or FAIL runs.",
+            "activeNodeId": "same_ref",
+            "activeEdge": [
+              "dec_legal",
+              "same_ref"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_status",
+              "dec_legal",
+              "same_ref"
+            ],
+            "branchLabel": "2. duplicate FETCH ignored -> loading (React)",
+            "tone": "error",
             "values": {
-              "action": "{ type: 'FETCH', query: 'Duplicate' }",
-              "gridReducer": "case 'loading': ignores duplicate FETCH!",
-              "status": "2. duplicate FETCH ignored -> loading (React)"
+              "dec_status": "loading",
+              "dec_legal": "Duplicate FETCH",
+              "same_ref": "unchanged ref"
             },
-            "tones": { "action": "error", "gridReducer": "data", "status": "ok" },
-            "arrows": [["action", "gridReducer"]]
+            "tones": {
+              "start": "ok",
+              "dec_status": "data",
+              "dec_legal": "error",
+              "next_state": "idle",
+              "same_ref": "error"
+            }
           },
           {
             "at": "say9",
             "caption": "Accept RESOLVE inside loading to store fresh rows in the success state.",
+            "activeNodeId": "next_state",
+            "activeEdge": [
+              "dec_legal",
+              "next_state"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_status",
+              "dec_legal",
+              "next_state"
+            ],
+            "branchLabel": "3. after RESOLVE -> success (rows=2)",
+            "tone": "ok",
             "values": {
-              "action": "{ type: 'RESOLVE', rows: ['React Dev', 'UI Lead'] }",
-              "gridReducer": "3. after RESOLVE -> success (rows=2)",
-              "status": "4. stray FAIL ignored -> success (rows=2)"
+              "dec_status": "loading",
+              "dec_legal": "RESOLVE",
+              "next_state": "success (2)"
             },
-            "tones": { "action": "ok", "gridReducer": "ok", "status": "ok" },
-            "arrows": [["action", "gridReducer"], ["gridReducer", "status"]]
+            "tones": {
+              "start": "ok",
+              "dec_status": "ok",
+              "dec_legal": "ok",
+              "next_state": "ok",
+              "same_ref": "idle"
+            }
           },
           {
             "at": "say11",
             "caption": "Return the exact unchanged state reference whenever an event is ignored.",
+            "activeNodeId": "same_ref",
+            "activeEdge": [
+              "dec_legal",
+              "same_ref"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_status",
+              "dec_legal",
+              "same_ref"
+            ],
+            "branchLabel": "4. stray FAIL ignored -> success (rows=2)",
+            "tone": "error",
             "values": {
-              "action": "{ type: 'FAIL', message: 'Late timeout' }",
-              "gridReducer": "Same state reference lets React skip re-render!",
-              "status": "4. stray FAIL ignored -> success (rows=2)"
+              "dec_status": "success",
+              "dec_legal": "stray FAIL",
+              "same_ref": "same === ref"
             },
-            "tones": { "action": "error", "gridReducer": "ok", "status": "ok" },
-            "arrows": [["action", "gridReducer"], ["gridReducer", "status"]]
+            "tones": {
+              "start": "ok",
+              "dec_status": "ok",
+              "dec_legal": "data",
+              "next_state": "idle",
+              "same_ref": "error"
+            }
           }
         ]
       }
@@ -355,106 +832,197 @@
       "partTitle": "Async Side Effects, AbortController & Monotonic Tokens with shouldCommitResult()",
       "codeHash": "cf0e8dcd043598bdba30eac07a04048072d73f603bf1cf14ce62be620ffb701b",
       "spec": {
-        "template": "boxes",
-        "title": "Monotonic Token Guard: activeToken vs incomingToken in shouldCommitResult()",
-        "boxes": [
-          { "id": "activeToken", "label": "activeToken", "tappable": true },
-          { "id": "incomingToken", "label": "incomingToken", "tappable": true },
-          { "id": "shouldCommitResult", "label": "shouldCommitResult", "tappable": true }
+        "template": "sequence",
+        "title": "Race Guard Sequence: Dispatch -> Fetch #1 vs Fetch #2 -> TokenGuard",
+        "actors": [
+          "Dispatch",
+          "Fetch #1",
+          "Fetch #2",
+          "TokenGuard"
         ],
         "steps": [
           {
+            "at": "say7",
+            "caption": "AbortController cancels the first request when a new search starts.",
+            "activeActor": "Fetch #1",
+            "messages": [
+              {
+                "from": "Dispatch",
+                "to": "Fetch #1",
+                "label": {
+                  "text": "AbortController"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "Dispatch",
+                "to": "Fetch #2",
+                "label": {
+                  "text": "controller.abort()"
+                },
+                "tone": "ok"
+              }
+            ]
+          },
+          {
             "at": "say14",
             "caption": "Commit safely whenever the matching active request token returns true.",
-            "values": {
-              "activeToken": { "text": "5" },
-              "incomingToken": { "text": "5" },
-              "shouldCommitResult": { "out": 1 }
-            },
-            "tones": { "activeToken": "ok", "incomingToken": "ok", "shouldCommitResult": "ok" }
+            "activeActor": "TokenGuard",
+            "messages": [
+              {
+                "from": "Fetch #2",
+                "to": "TokenGuard",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "TokenGuard",
+                "to": "Dispatch",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say15",
-            "caption": "Reject stale late responses carrying an older token cleanly before dispatch.",
-            "values": {
-              "activeToken": { "text": "5" },
-              "incomingToken": { "text": "4" },
-              "shouldCommitResult": { "out": 3 }
-            },
-            "tones": { "activeToken": "ok", "incomingToken": "error", "shouldCommitResult": "error" }
-          },
-          {
-            "at": "say16",
-            "caption": "Block unexpected mismatched higher tokens so loose checks never pass.",
-            "values": {
-              "activeToken": { "text": "5" },
-              "incomingToken": { "text": "6" },
-              "shouldCommitResult": { "out": 4 }
-            },
-            "tones": { "activeToken": "ok", "incomingToken": "error", "shouldCommitResult": "error" }
+            "caption": "Drop stale older responses cleanly when incomingToken trails activeToken.",
+            "activeActor": "TokenGuard",
+            "messages": [
+              {
+                "from": "Fetch #1",
+                "to": "TokenGuard",
+                "label": {
+                  "out": 3
+                },
+                "tone": "error"
+              },
+              {
+                "from": "TokenGuard",
+                "to": "Fetch #1",
+                "label": {
+                  "out": 4
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say17",
-            "caption": "Enforce strict equality so string tokens never match numeric active tokens.",
-            "values": {
-              "activeToken": { "out": 2 },
-              "incomingToken": { "text": "5" },
-              "shouldCommitResult": { "out": 5 }
-            },
-            "tones": { "activeToken": "ok", "incomingToken": "error", "shouldCommitResult": "error" }
+            "caption": "Strict equality rejects string tokens so loose matches never pass.",
+            "activeActor": "TokenGuard",
+            "messages": [
+              {
+                "from": "Fetch #1",
+                "to": "TokenGuard",
+                "label": {
+                  "out": 5
+                },
+                "tone": "error"
+              },
+              {
+                "from": "Fetch #2",
+                "to": "Dispatch",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Monotonic Token Guard: activeToken vs incomingToken in shouldCommitResult()",
-        "boxes": [
-          { "id": "activeToken", "label": "activeToken", "tappable": true },
-          { "id": "incomingToken", "label": "incomingToken", "tappable": true },
-          { "id": "shouldCommitResult", "label": "shouldCommitResult", "tappable": true }
+        "template": "sequence",
+        "title": "Race Guard Sequence: Dispatch -> Fetch #1 vs Fetch #2 -> TokenGuard",
+        "actors": [
+          "Dispatch",
+          "Fetch #1",
+          "Fetch #2",
+          "TokenGuard"
         ],
         "steps": [
           {
+            "at": "say7",
+            "caption": "AbortController cancels the first request when a new search starts.",
+            "activeActor": "Fetch #1",
+            "messages": [
+              {
+                "from": "Dispatch",
+                "to": "Fetch #1",
+                "label": "AbortController",
+                "tone": "data"
+              },
+              {
+                "from": "Dispatch",
+                "to": "Fetch #2",
+                "label": "controller.abort()",
+                "tone": "ok"
+              }
+            ]
+          },
+          {
             "at": "say14",
             "caption": "Commit safely whenever the matching active request token returns true.",
-            "values": {
-              "activeToken": "5 (latest search request)",
-              "incomingToken": "5 (exact match!)",
-              "shouldCommitResult": "active=5, incoming=5 -> true"
-            },
-            "tones": { "activeToken": "ok", "incomingToken": "ok", "shouldCommitResult": "ok" }
+            "activeActor": "TokenGuard",
+            "messages": [
+              {
+                "from": "Fetch #2",
+                "to": "TokenGuard",
+                "label": "active=5, incoming=5 -> true",
+                "tone": "ok"
+              },
+              {
+                "from": "TokenGuard",
+                "to": "Dispatch",
+                "label": "active=12, incoming=12 -> true",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say15",
-            "caption": "Reject stale late responses carrying an older token cleanly before dispatch.",
-            "values": {
-              "activeToken": "5 ('React' search active)",
-              "incomingToken": "4 (late stale 'Java' response)",
-              "shouldCommitResult": "stale active=5, incoming=4 -> false"
-            },
-            "tones": { "activeToken": "ok", "incomingToken": "error", "shouldCommitResult": "error" }
-          },
-          {
-            "at": "say16",
-            "caption": "Block unexpected mismatched higher tokens so loose checks never pass.",
-            "values": {
-              "activeToken": "5",
-              "incomingToken": "6 (mismatched — defeats >= bug!)",
-              "shouldCommitResult": "mismatch active=5, incoming=6 -> false"
-            },
-            "tones": { "activeToken": "ok", "incomingToken": "error", "shouldCommitResult": "error" }
+            "caption": "Drop stale older responses cleanly when incomingToken trails activeToken.",
+            "activeActor": "TokenGuard",
+            "messages": [
+              {
+                "from": "Fetch #1",
+                "to": "TokenGuard",
+                "label": "stale active=5, incoming=4 -> false",
+                "tone": "error"
+              },
+              {
+                "from": "TokenGuard",
+                "to": "Fetch #1",
+                "label": "mismatch active=5, incoming=6 -> false",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say17",
-            "caption": "Enforce strict equality so string tokens never match numeric active tokens.",
-            "values": {
-              "activeToken": "active=12, incoming=12 -> true",
-              "incomingToken": "'5' (string !== number)",
-              "shouldCommitResult": "strict type active=5, incoming=\"5\" -> false"
-            },
-            "tones": { "activeToken": "ok", "incomingToken": "error", "shouldCommitResult": "error" }
+            "caption": "Strict equality rejects string tokens so loose matches never pass.",
+            "activeActor": "TokenGuard",
+            "messages": [
+              {
+                "from": "Fetch #1",
+                "to": "TokenGuard",
+                "label": "strict type active=5, incoming=\"5\" -> false",
+                "tone": "error"
+              },
+              {
+                "from": "Fetch #2",
+                "to": "Dispatch",
+                "label": "active=5, incoming=5 -> true",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -465,40 +1033,117 @@
         "template": "states",
         "title": "Complete 5-State PinIT Grid FSM: idle, loading, empty, success & error",
         "states": [
-          { "id": "idle", "label": "idle" },
-          { "id": "loading", "label": "loading" },
-          { "id": "empty", "label": "empty" },
-          { "id": "success", "label": "success" },
-          { "id": "error", "label": "error" }
+          {
+            "id": "idle",
+            "label": "idle",
+            "summary": "Initial resting state before first search"
+          },
+          {
+            "id": "loading",
+            "label": "loading",
+            "summary": "Fetching jobs with active monotonic token"
+          },
+          {
+            "id": "empty",
+            "label": "empty",
+            "summary": "Resolved cleanly with zero matching rows"
+          },
+          {
+            "id": "success",
+            "label": "success",
+            "summary": "Resolved with populated job cards"
+          },
+          {
+            "id": "error",
+            "label": "error",
+            "summary": "Failure state offering Retry back to loading"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Start in the calm initial idle resting state before the first search runs.",
             "currentState": "idle",
-            "transition": { "from": "idle", "to": "loading", "label": { "text": "FETCH" } },
-            "tone": "idle"
+            "transition": {
+              "from": "idle",
+              "to": "loading",
+              "label": {
+                "text": "FETCH"
+              }
+            },
+            "tone": "idle",
+            "summary": "Grid mounts in idle and awaits the first FETCH event.",
+            "summaries": {
+              "idle": "Active: calm initial search prompt",
+              "loading": "Next destination on FETCH dispatch",
+              "empty": "Shown only when fetch returns zero rows",
+              "success": "Shown only when rows arrive non-empty",
+              "error": "Shown on network failure with Retry"
+            }
           },
           {
             "at": "say5",
             "caption": "Route zero-row responses cleanly into empty instead of a blank screen.",
             "currentState": "empty",
-            "transition": { "from": "loading", "to": "empty", "label": { "out": 1 } },
-            "tone": "data"
+            "transition": {
+              "from": "loading",
+              "to": "empty",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "data",
+            "summary": "Token #1 resolves with [] and routes cleanly to empty.",
+            "summaries": {
+              "idle": "Initial mount already started",
+              "loading": "Finished token #1 with zero rows",
+              "empty": "Active: calm no-matches feedback card",
+              "success": "Skipped because rows.length === 0",
+              "error": "Not triggered on clean empty response"
+            }
           },
           {
             "at": "say8",
-            "caption": "Drop stale late responses carrying an old token while loading stays active.",
+            "caption": "Drop stale late responses with an old token while loading stays active.",
             "currentState": "loading",
-            "transition": { "from": "loading", "to": "loading", "label": { "out": 2 } },
-            "tone": "error"
+            "transition": {
+              "from": "loading",
+              "to": "loading",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "error",
+            "summary": "Stale token #1 is dropped before leaving active loading token #2.",
+            "summaries": {
+              "idle": "Ready state left behind on FETCH",
+              "loading": "Active (token=2): stale #1 ignored",
+              "empty": "Previous empty card cleared by FETCH #2",
+              "success": "Awaiting fresh token #2 response",
+              "error": "Not triggered while token #2 runs"
+            }
           },
           {
             "at": "say10",
             "caption": "Commit the fresh matching token directly into success with populated rows.",
             "currentState": "success",
-            "transition": { "from": "loading", "to": "success", "label": { "out": 3 } },
-            "tone": "ok"
+            "transition": {
+              "from": "loading",
+              "to": "success",
+              "label": {
+                "var": "s",
+                "line": 24
+              }
+            },
+            "tone": "ok",
+            "summary": "Matching token #2 passes guard and commits two rows into success.",
+            "summaries": {
+              "idle": "Initial search flow completed",
+              "loading": "Exited cleanly upon matching token #2",
+              "empty": "Bypassed because two rows arrived",
+              "success": "Active: displays React Dev and UI Lead",
+              "error": "Ready to recover via RETRY if needed"
+            }
           }
         ]
       },
@@ -506,42 +1151,111 @@
         "template": "states",
         "title": "Complete 5-State PinIT Grid FSM: idle, loading, empty, success & error",
         "states": [
-          { "id": "idle", "label": "idle" },
-          { "id": "loading", "label": "loading" },
-          { "id": "empty", "label": "empty" },
-          { "id": "success", "label": "success" },
-          { "id": "error", "label": "error" }
+          {
+            "id": "idle",
+            "label": "idle",
+            "summary": "Initial resting state before first search"
+          },
+          {
+            "id": "loading",
+            "label": "loading",
+            "summary": "Fetching jobs with active monotonic token"
+          },
+          {
+            "id": "empty",
+            "label": "empty",
+            "summary": "Resolved cleanly with zero matching rows"
+          },
+          {
+            "id": "success",
+            "label": "success",
+            "summary": "Resolved with populated job cards"
+          },
+          {
+            "id": "error",
+            "label": "error",
+            "summary": "Failure state offering Retry back to loading"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Start in the calm initial idle resting state before the first search runs.",
             "currentState": "idle",
-            "transition": { "from": "idle", "to": "loading", "label": "FETCH starts token #1 loading" },
-            "tone": "idle"
+            "transition": {
+              "from": "idle",
+              "to": "loading",
+              "label": "FETCH"
+            },
+            "tone": "idle",
+            "summary": "Grid mounts in idle and awaits the first FETCH event.",
+            "summaries": {
+              "idle": "Active: calm initial search prompt",
+              "loading": "Next destination on FETCH dispatch",
+              "empty": "Shown only when fetch returns zero rows",
+              "success": "Shown only when rows arrive non-empty",
+              "error": "Shown on network failure with Retry"
+            }
           },
           {
             "at": "say5",
             "caption": "Route zero-row responses cleanly into empty instead of a blank screen.",
             "currentState": "empty",
-            "transition": { "from": "loading", "to": "empty", "label": "zero rows -> empty" },
-            "tone": "data"
+            "transition": {
+              "from": "loading",
+              "to": "empty",
+              "label": "zero rows -> empty"
+            },
+            "tone": "data",
+            "summary": "Token #1 resolves with [] and routes cleanly to empty.",
+            "summaries": {
+              "idle": "Initial mount already started",
+              "loading": "Finished token #1 with zero rows",
+              "empty": "Active: calm no-matches feedback card",
+              "success": "Skipped because rows.length === 0",
+              "error": "Not triggered on clean empty response"
+            }
           },
           {
             "at": "say8",
-            "caption": "Drop stale late responses carrying an old token while loading stays active.",
+            "caption": "Drop stale late responses with an old token while loading stays active.",
             "currentState": "loading",
-            "transition": { "from": "loading", "to": "loading", "label": "stale token #1 ignored -> loading (active token=2)" },
-            "tone": "error"
+            "transition": {
+              "from": "loading",
+              "to": "loading",
+              "label": "stale token #1 ignored -> loading (active token=2)"
+            },
+            "tone": "error",
+            "summary": "Stale token #1 is dropped before leaving active loading token #2.",
+            "summaries": {
+              "idle": "Ready state left behind on FETCH",
+              "loading": "Active (token=2): stale #1 ignored",
+              "empty": "Previous empty card cleared by FETCH #2",
+              "success": "Awaiting fresh token #2 response",
+              "error": "Not triggered while token #2 runs"
+            }
           },
           {
             "at": "say10",
             "caption": "Commit the fresh matching token directly into success with populated rows.",
             "currentState": "success",
-            "transition": { "from": "loading", "to": "success", "label": "fresh token #2 committed -> success (rows=2)" },
-            "tone": "ok"
+            "transition": {
+              "from": "loading",
+              "to": "success",
+              "label": "{\"status\":\"idle\"}"
+            },
+            "tone": "ok",
+            "summary": "Matching token #2 passes guard and commits two rows into success.",
+            "summaries": {
+              "idle": "Initial search flow completed",
+              "loading": "Exited cleanly upon matching token #2",
+              "empty": "Bypassed because two rows arrived",
+              "success": "Active: displays React Dev and UI Lead",
+              "error": "Ready to recover via RETRY if needed"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

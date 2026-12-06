@@ -2,120 +2,230 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 15,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Why Siblings Need Lifted State & One Single Source of Truth",
       "codeHash": "c6afc901320193cad3389916b9f677d77a78e798d9fad7bf8f678102a44a9c15",
       "spec": {
-        "template": "flow",
-        "title": "Lifted Parent State: Props Flow Down, Callbacks Flow Up",
+        "template": "component-tree",
+        "title": "Lifted Parent State: JobTrackerApp -> AddJobForm & JobList",
         "nodes": [
-          { "id": "tracker", "label": "tracker", "tappable": true },
-          { "id": "addJob", "label": "addJob", "tappable": true },
-          { "id": "jobs", "label": "jobs", "tappable": true }
+          {
+            "id": "JobTrackerApp",
+            "name": "<JobTrackerApp />",
+            "state": {
+              "jobs": "[Frontend]"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "AddJobForm",
+            "name": "<AddJobForm />",
+            "props": {
+              "onAddJob": "handleAddJob"
+            },
+            "tone": "idle"
+          },
+          {
+            "id": "JobList",
+            "name": "<JobList />",
+            "props": {
+              "jobs": "jobs"
+            },
+            "tone": "data"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Lift shared jobs state up to closest common parent component.",
-            "values": {
-              "tracker": { "var": "tracker", "line": 10 },
-              "addJob": { "text": "parent" },
-              "jobs": { "var": "jobs", "line": 2 }
+            "caption": "Lift shared jobs state to closest common parent JobTrackerApp.",
+            "activeId": "JobTrackerApp",
+            "reRenderingIds": [
+              "JobTrackerApp"
+            ],
+            "propsPassed": {
+              "from": "JobTrackerApp",
+              "to": "JobList",
+              "propName": "tracker",
+              "value": {
+                "out": 1
+              }
             },
-            "tones": { "tracker": "data", "addJob": "idle", "jobs": "data" },
-            "arrows": [["tracker", "jobs"]]
+            "tone": "data"
           },
           {
             "at": "say6",
-            "caption": "Send user submit actions upward through parent callback props.",
-            "values": {
-              "tracker": { "text": "onAddJob" },
-              "addJob": { "var": "addJob", "line": 3 },
-              "jobs": { "out": 1 }
+            "caption": "Pass callback prop downward so child sends actions upward.",
+            "activeId": "AddJobForm",
+            "reRenderingIds": [
+              "AddJobForm",
+              "JobTrackerApp"
+            ],
+            "propsPassed": {
+              "from": "JobTrackerApp",
+              "to": "AddJobForm",
+              "propName": "onAddJob",
+              "value": {
+                "out": 1
+              }
             },
-            "tones": { "tracker": "data", "addJob": "ok", "jobs": "data" },
-            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
+            "eventFired": {
+              "from": "AddJobForm",
+              "to": "JobTrackerApp",
+              "eventName": "AddJob"
+            },
+            "tone": "data"
           },
           {
             "at": "say9",
-            "caption": "Expose upward addJob callback and downward jobs prop cleanly.",
-            "values": {
-              "tracker": { "var": "createJobTracker", "line": 1 },
-              "addJob": { "text": "Stripe" },
-              "jobs": { "out": 2 }
+            "caption": "Update lifted jobs array immutably inside parent callback.",
+            "activeId": "JobTrackerApp",
+            "reRenderingIds": [
+              "JobTrackerApp",
+              "JobList"
+            ],
+            "propsPassed": {
+              "from": "JobTrackerApp",
+              "to": "JobList",
+              "propName": "jobs",
+              "value": {
+                "var": "jobs",
+                "line": 4
+              }
             },
-            "tones": { "tracker": "ok", "addJob": "ok", "jobs": "ok" },
-            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
+            "eventFired": {
+              "from": "AddJobForm",
+              "to": "JobTrackerApp",
+              "eventName": "AddJob"
+            },
+            "tone": "ok"
           },
           {
             "at": "say10",
-            "caption": "Verify sibling job list receives newly submitted Backend role.",
-            "values": {
-              "tracker": { "out": 2 },
-              "addJob": { "text": "Backend" },
-              "jobs": { "out": 3 }
+            "caption": "Verify JobList shows newly submitted Backend role after submit.",
+            "activeId": "JobList",
+            "reRenderingIds": [
+              "JobList"
+            ],
+            "propsPassed": {
+              "from": "JobTrackerApp",
+              "to": "JobList",
+              "propName": "latest",
+              "value": {
+                "out": 3
+              }
             },
-            "tones": { "tracker": "ok", "addJob": "ok", "jobs": "ok" },
-            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Lifted Parent State: Props Flow Down, Callbacks Flow Up",
+        "template": "component-tree",
+        "title": "Lifted Parent State: JobTrackerApp -> AddJobForm & JobList",
         "nodes": [
-          { "id": "tracker", "label": "tracker", "tappable": true },
-          { "id": "addJob", "label": "addJob", "tappable": true },
-          { "id": "jobs", "label": "jobs", "tappable": true }
+          {
+            "id": "JobTrackerApp",
+            "name": "<JobTrackerApp />",
+            "state": {
+              "jobs": "[Frontend]"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "AddJobForm",
+            "name": "<AddJobForm />",
+            "props": {
+              "onAddJob": "handleAddJob"
+            },
+            "tone": "idle"
+          },
+          {
+            "id": "JobList",
+            "name": "<JobList />",
+            "props": {
+              "jobs": "jobs"
+            },
+            "tone": "data"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Lift shared jobs state up to closest common parent component.",
-            "values": {
-              "tracker": "JobTrackerApp holds 1 single source of truth",
-              "addJob": "(waiting for AddJobForm submit)",
-              "jobs": "[{ id: 1, title: 'Frontend', company: 'Vercel' }]"
+            "caption": "Lift shared jobs state to closest common parent JobTrackerApp.",
+            "activeId": "JobTrackerApp",
+            "reRenderingIds": [
+              "JobTrackerApp"
+            ],
+            "propsPassed": {
+              "from": "JobTrackerApp",
+              "to": "JobList",
+              "propName": "tracker",
+              "value": "Initial list count: 1"
             },
-            "tones": { "tracker": "data", "addJob": "idle", "jobs": "data" },
-            "arrows": [["tracker", "jobs"]]
+            "tone": "data"
           },
           {
             "at": "say6",
-            "caption": "Send user submit actions upward through parent callback props.",
-            "values": {
-              "tracker": "Passes onAddJob={handleAddJob} down to form",
-              "addJob": "AddJobForm calls onAddJob(newJob) upward",
-              "jobs": "Initial list count: 1"
+            "caption": "Pass callback prop downward so child sends actions upward.",
+            "activeId": "AddJobForm",
+            "reRenderingIds": [
+              "AddJobForm",
+              "JobTrackerApp"
+            ],
+            "propsPassed": {
+              "from": "JobTrackerApp",
+              "to": "AddJobForm",
+              "propName": "onAddJob",
+              "value": "Initial list count: 1"
             },
-            "tones": { "tracker": "data", "addJob": "ok", "jobs": "data" },
-            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
+            "eventFired": {
+              "from": "AddJobForm",
+              "to": "JobTrackerApp",
+              "eventName": "AddJob"
+            },
+            "tone": "data"
           },
           {
             "at": "say9",
-            "caption": "Expose upward addJob callback and downward jobs prop cleanly.",
-            "values": {
-              "tracker": "setJobs((prev) => [...prev, newJob])",
-              "addJob": "{ id: 2, title: 'Backend', company: 'Stripe' }",
-              "jobs": "After AddJobForm submits: 2"
+            "caption": "Update lifted jobs array immutably inside parent callback.",
+            "activeId": "JobTrackerApp",
+            "reRenderingIds": [
+              "JobTrackerApp",
+              "JobList"
+            ],
+            "propsPassed": {
+              "from": "JobTrackerApp",
+              "to": "JobList",
+              "propName": "jobs",
+              "value": "[2 items]"
             },
-            "tones": { "tracker": "ok", "addJob": "ok", "jobs": "ok" },
-            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
+            "eventFired": {
+              "from": "AddJobForm",
+              "to": "JobTrackerApp",
+              "eventName": "AddJob"
+            },
+            "tone": "ok"
           },
           {
             "at": "say10",
-            "caption": "Verify sibling job list receives newly submitted Backend role.",
-            "values": {
-              "tracker": "Re-renders both siblings in lockstep",
-              "addJob": "Backend submitted cleanly",
-              "jobs": "Latest card shown in JobList: Backend"
+            "caption": "Verify JobList shows newly submitted Backend role after submit.",
+            "activeId": "JobList",
+            "reRenderingIds": [
+              "JobList"
+            ],
+            "propsPassed": {
+              "from": "JobTrackerApp",
+              "to": "JobList",
+              "propName": "latest",
+              "value": "Latest card shown in JobList: Backend"
             },
-            "tones": { "tracker": "ok", "addJob": "ok", "jobs": "ok" },
-            "arrows": [["addJob", "tracker"], ["tracker", "jobs"]]
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -123,106 +233,257 @@
       "partTitle": "Deleting Items from Lifted Array State with removeJob(jobs, id)",
       "codeHash": "d663e1c84f402ac41b610a3fbd37574b003cb76697c3c1ebe80399f761f8ba45",
       "spec": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Immutable Deletion via jobs.filter(job => job.id !== id)",
-        "boxes": [
-          { "id": "jobs", "label": "jobs", "tappable": true },
-          { "id": "removeJob", "label": "removeJob", "tappable": true },
-          { "id": "afterDelete", "label": "afterDelete", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Immutable Array Delete",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "jobs",
+            "label": "jobs",
+            "groupId": "main",
+            "subtitle": "Source job list",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "removeJob",
+            "label": "removeJob",
+            "groupId": "main",
+            "subtitle": "Immutable filter()",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "afterDelete",
+            "label": "afterDelete",
+            "groupId": "main",
+            "subtitle": "Fresh filtered array",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "jobs",
+            "to": "removeJob"
+          },
+          {
+            "from": "removeJob",
+            "to": "afterDelete"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Report deleted card identifier upward through onDelete callback.",
+            "caption": "Report delete click action upward through onDelete callback.",
+            "activeNodeId": "jobs",
+            "activeGroupId": "main",
             "values": {
-              "jobs": { "var": "jobs", "line": 5 },
-              "removeJob": { "var": "removeJob", "line": 1 },
-              "afterDelete": { "text": "" }
+              "jobs": {
+                "var": "jobs",
+                "line": 5
+              },
+              "removeJob": {
+                "text": "onDelete(job.id)"
+              },
+              "afterDelete": {
+                "text": "removeJob(prev, id)"
+              }
             },
-            "tones": { "jobs": "data", "removeJob": "data", "afterDelete": "idle" }
+            "tones": {
+              "jobs": "data",
+              "removeJob": "data",
+              "afterDelete": "idle"
+            }
           },
           {
             "at": "say5",
             "caption": "Build brand new filtered array leaving original jobs untouched.",
+            "activeNodeId": "jobs",
+            "activeGroupId": "main",
             "values": {
-              "jobs": { "out": 2 },
-              "removeJob": { "text": "filter" },
-              "afterDelete": { "var": "afterDelete", "line": 10 }
+              "jobs": {
+                "out": 2
+              },
+              "removeJob": {
+                "text": ".filter()"
+              },
+              "afterDelete": {
+                "var": "afterDelete",
+                "line": 10
+              }
             },
-            "tones": { "jobs": "data", "removeJob": "ok", "afterDelete": "ok" }
+            "tones": {
+              "jobs": "data",
+              "removeJob": "ok",
+              "afterDelete": "ok"
+            }
           },
           {
             "at": "say9",
             "caption": "Confirm remaining titles preserve order while original length stays.",
+            "activeNodeId": "jobs",
+            "activeGroupId": "main",
             "values": {
-              "jobs": { "out": 2 },
-              "removeJob": { "text": "Frontend" },
-              "afterDelete": { "out": 1 }
+              "jobs": {
+                "out": 2
+              },
+              "removeJob": {
+                "text": "Frontend"
+              },
+              "afterDelete": {
+                "out": 1
+              }
             },
-            "tones": { "jobs": "ok", "removeJob": "ok", "afterDelete": "ok" }
+            "tones": {
+              "jobs": "ok",
+              "removeJob": "ok",
+              "afterDelete": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Verify fresh array reference and safe non matching identifier handling.",
+            "caption": "Verify fresh array reference and safe non matching handling.",
+            "activeNodeId": "jobs",
+            "activeGroupId": "main",
             "values": {
-              "jobs": { "out": 4 },
-              "removeJob": { "out": 3 },
-              "afterDelete": { "out": 1 }
+              "jobs": {
+                "out": 4
+              },
+              "removeJob": {
+                "out": 3
+              },
+              "afterDelete": {
+                "out": 1
+              }
             },
-            "tones": { "jobs": "ok", "removeJob": "ok", "afterDelete": "ok" }
+            "tones": {
+              "jobs": "ok",
+              "removeJob": "ok",
+              "afterDelete": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Immutable Deletion via jobs.filter(job => job.id !== id)",
-        "boxes": [
-          { "id": "jobs", "label": "jobs", "tappable": true },
-          { "id": "removeJob", "label": "removeJob", "tappable": true },
-          { "id": "afterDelete", "label": "afterDelete", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Immutable Array Delete",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "jobs",
+            "label": "jobs",
+            "groupId": "main",
+            "subtitle": "Source job list",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "removeJob",
+            "label": "removeJob",
+            "groupId": "main",
+            "subtitle": "Immutable filter()",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "afterDelete",
+            "label": "afterDelete",
+            "groupId": "main",
+            "subtitle": "Fresh filtered array",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "jobs",
+            "to": "removeJob"
+          },
+          {
+            "from": "removeJob",
+            "to": "afterDelete"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Report deleted card identifier upward through onDelete callback.",
+            "caption": "Report delete click action upward through onDelete callback.",
+            "activeNodeId": "jobs",
+            "activeGroupId": "main",
             "values": {
-              "jobs": "[#1 Frontend, #2 Backend, #3 QA]",
-              "removeJob": "Child calls onDelete(2) -> removeJob(prev, 2)",
-              "afterDelete": "(awaiting .filter())"
+              "jobs": "[3 items]",
+              "removeJob": "onDelete(job.id)",
+              "afterDelete": "removeJob(prev, id)"
             },
-            "tones": { "jobs": "data", "removeJob": "data", "afterDelete": "idle" }
+            "tones": {
+              "jobs": "data",
+              "removeJob": "data",
+              "afterDelete": "idle"
+            }
           },
           {
             "at": "say5",
             "caption": "Build brand new filtered array leaving original jobs untouched.",
+            "activeNodeId": "jobs",
+            "activeGroupId": "main",
             "values": {
-              "jobs": "Original array length: 3 (zero .splice mutation!)",
-              "removeJob": "jobs.filter((job) => job.id !== 2)",
-              "afterDelete": "New 2-item array copy returned cleanly"
+              "jobs": "Original array length: 3",
+              "removeJob": ".filter()",
+              "afterDelete": "[2 items]"
             },
-            "tones": { "jobs": "data", "removeJob": "ok", "afterDelete": "ok" }
+            "tones": {
+              "jobs": "data",
+              "removeJob": "ok",
+              "afterDelete": "ok"
+            }
           },
           {
             "at": "say9",
             "caption": "Confirm remaining titles preserve order while original length stays.",
+            "activeNodeId": "jobs",
+            "activeGroupId": "main",
             "values": {
-              "jobs": "Input jobs stays length 3 untouched",
-              "removeJob": "Skipped id 2 cleanly",
+              "jobs": "Original array length: 3",
+              "removeJob": "Frontend",
               "afterDelete": "Remaining titles: Frontend, QA"
             },
-            "tones": { "jobs": "ok", "removeJob": "ok", "afterDelete": "ok" }
+            "tones": {
+              "jobs": "ok",
+              "removeJob": "ok",
+              "afterDelete": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Verify fresh array reference and safe non matching identifier handling.",
+            "caption": "Verify fresh array reference and safe non matching handling.",
+            "activeNodeId": "jobs",
+            "activeGroupId": "main",
             "values": {
-              "jobs": "Delete missing id 99 -> length stays 3",
-              "removeJob": "New array ref? true (afterDelete !== jobs)",
+              "jobs": "Delete missing id: 3",
+              "removeJob": "New array ref? true",
               "afterDelete": "Remaining titles: Frontend, QA"
             },
-            "tones": { "jobs": "ok", "removeJob": "ok", "afterDelete": "ok" }
+            "tones": {
+              "jobs": "ok",
+              "removeJob": "ok",
+              "afterDelete": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -240,15 +501,24 @@
             "caption": "Build new outer array while keeping non matching cards untouched.",
             "left": {
               "code": "job.status = status; return job;",
-              "result": { "text": "mutates" },
+              "result": {
+                "var": "board",
+                "line": 5
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Mutates original board reference"
+              ]
             },
             "right": {
               "code": "jobs.map(j => j.id === id ? { ...j, status } : j)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Keeps non-matching cards untouched"
+              ]
             }
           },
           {
@@ -256,15 +526,23 @@
             "caption": "Spread existing properties first before overwriting matching status.",
             "left": {
               "code": "return { status };",
-              "result": { "text": "title" },
+              "result": {
+                "text": "mutates"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Drops existing job fields"
+              ]
             },
             "right": {
               "code": "return { ...job, status };",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Copies id and title cleanly"
+              ]
             }
           },
           {
@@ -272,31 +550,48 @@
             "caption": "Preserve title and company fields instead of wiping card keys.",
             "left": {
               "code": "{ id: job.id, status } // missing ...job",
-              "result": { "text": "wipes" },
+              "result": {
+                "text": "WIPES"
+              },
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Wipes title and company keys"
+              ]
             },
             "right": {
               "code": "{ ...job, status } // keeps title & id",
-              "result": { "var": "updated", "line": 9 },
+              "result": {
+                "var": "updated",
+                "line": 9
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Preserves all existing card keys"
+              ]
             }
           },
           {
             "at": "say11",
             "caption": "Confirm original card stays intact alongside fresh array copy.",
             "left": {
-              "code": "board[1].status overwritten in place",
-              "result": { "out": 3 },
+              "code": "board[1].status check after update",
+              "result": {
+                "out": 3
+              },
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Original board stays applied"
+              ]
             },
             "right": {
               "code": "updated !== board && updated[1] !== board[1]",
-              "result": { "out": 4 },
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh array and object refs"
+              ]
             }
           }
         ]
@@ -312,15 +607,19 @@
             "caption": "Build new outer array while keeping non matching cards untouched.",
             "left": {
               "code": "job.status = status; return job;",
-              "result": "Mutates original board object in place!",
+              "result": "[2 items]",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Mutates original board reference"
+              ]
             },
             "right": {
               "code": "jobs.map(j => j.id === id ? { ...j, status } : j)",
               "result": "Untouched card 1: Frontend -> applied",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Keeps non-matching cards untouched"
+              ]
             }
           },
           {
@@ -328,15 +627,19 @@
             "caption": "Spread existing properties first before overwriting matching status.",
             "left": {
               "code": "return { status };",
-              "result": "Wipes out id and title from the card!",
+              "result": "mutates",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Drops existing job fields"
+              ]
             },
             "right": {
               "code": "return { ...job, status };",
               "result": "Updated card 2: Backend -> interview",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Copies id and title cleanly"
+              ]
             }
           },
           {
@@ -344,31 +647,39 @@
             "caption": "Preserve title and company fields instead of wiping card keys.",
             "left": {
               "code": "{ id: job.id, status } // missing ...job",
-              "result": "Drops title, company, and extra fields!",
+              "result": "WIPES",
               "tone": "error",
-              "checks": []
+              "checks": [
+                "Wipes title and company keys"
+              ]
             },
             "right": {
               "code": "{ ...job, status } // keeps title & id",
-              "result": "Preserves Backend title while setting interview",
+              "result": "[2 items]",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Preserves all existing card keys"
+              ]
             }
           },
           {
             "at": "say11",
             "caption": "Confirm original card stays intact alongside fresh array copy.",
             "left": {
-              "code": "board[1].status overwritten in place",
-              "result": "Original card 2 intact? true (only when copied!)",
+              "code": "board[1].status check after update",
+              "result": "Original card 2 intact? true",
               "tone": "data",
-              "checks": []
+              "checks": [
+                "Original board stays applied"
+              ]
             },
             "right": {
               "code": "updated !== board && updated[1] !== board[1]",
               "result": "New array & card copy? true",
               "tone": "ok",
-              "checks": []
+              "checks": [
+                "Fresh array and object refs"
+              ]
             }
           }
         ]
@@ -379,145 +690,456 @@
       "partTitle": "Keeping Local State Close, Derived Values & children Composition",
       "codeHash": "6374c79d60e287ff2b47c08d5dd27e36114acd2beacc96087448c9f433145f06",
       "spec": {
-        "template": "compare",
-        "title": "Prop Drilling & Duplicate State vs Derived Values & children",
-        "leftLabel": "Prop Drilling & Extra State",
-        "rightLabel": "Derived Counts & children Shell",
+        "template": "architecture-map",
+        "title": "Lifted State, Derived Stats & children Composition Topology",
+        "groups": [
+          {
+            "id": "g_app",
+            "label": "JobTrackerApp (Lifted)",
+            "tone": "data"
+          },
+          {
+            "id": "g_shell",
+            "label": "DashboardShell ({children})",
+            "tone": "ok"
+          },
+          {
+            "id": "g_summary",
+            "label": "JobSummaryBar (Derived stats)",
+            "tone": "ok"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n_jobs",
+            "label": "jobs",
+            "groupId": "g_app",
+            "subtitle": "Lifted Array",
+            "tappable": true
+          },
+          {
+            "id": "n_shell",
+            "label": "children",
+            "groupId": "g_shell",
+            "subtitle": "Layout Slot",
+            "tappable": true
+          },
+          {
+            "id": "n_offers",
+            "label": "offers",
+            "groupId": "g_summary",
+            "subtitle": "Derived Filter",
+            "tappable": true
+          },
+          {
+            "id": "n_stats",
+            "label": "stats",
+            "groupId": "g_summary",
+            "subtitle": "Render Totals",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_jobs",
+            "to": "n_offers",
+            "label": "derive"
+          },
+          {
+            "from": "n_offers",
+            "to": "n_stats",
+            "label": "summarize"
+          },
+          {
+            "from": "n_jobs",
+            "to": "n_shell",
+            "label": "compose"
+          },
+          {
+            "from": "n_shell",
+            "to": "n_stats",
+            "label": "render slot"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
             "caption": "Keep local drawer and form draft state inside owning components.",
-            "left": {
-              "code": "Lift showNotes & draftText into top App",
-              "result": { "text": "local" },
-              "tone": "error",
-              "checks": []
+            "activeGroupId": "g_app",
+            "activeNodeId": "n_jobs",
+            "activeEdge": [
+              "n_jobs",
+              "n_offers"
+            ],
+            "packetLabel": {
+              "text": "jobs"
             },
-            "right": {
-              "code": "Keep showNotes in JobCard, lift only jobs",
-              "result": { "var": "jobs", "line": 11 },
-              "tone": "ok",
-              "checks": []
+            "tone": "data",
+            "values": {
+              "n_jobs": {
+                "var": "jobs",
+                "line": 11
+              },
+              "n_shell": {
+                "text": "DashboardShell"
+              },
+              "n_offers": {
+                "text": "offer"
+              },
+              "n_stats": {
+                "text": "total"
+              }
+            },
+            "badges": {
+              "n_jobs": "lifted",
+              "n_shell": "shell"
+            },
+            "tones": {
+              "n_jobs": "data",
+              "n_shell": "idle",
+              "n_offers": "idle",
+              "n_stats": "idle"
             }
           },
           {
             "at": "say4",
             "caption": "Compute derived offer counts directly during render without extra state.",
-            "left": {
-              "code": "const [offerCount, setOfferCount] = useState(0)",
-              "result": { "text": "duplicate" },
-              "tone": "error",
-              "checks": []
+            "activeGroupId": "g_summary",
+            "activeNodeId": "n_offers",
+            "activeEdge": [
+              "n_jobs",
+              "n_offers"
+            ],
+            "packetLabel": {
+              "var": "offers",
+              "line": 3
             },
-            "right": {
-              "code": "const offers = jobs.filter(j => j.status === 'offer').length",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": []
+            "tone": "ok",
+            "values": {
+              "n_jobs": {
+                "var": "jobs",
+                "line": 11
+              },
+              "n_shell": {
+                "text": "children"
+              },
+              "n_offers": {
+                "var": "offers",
+                "line": 3
+              },
+              "n_stats": {
+                "var": "stats",
+                "line": 16
+              }
+            },
+            "badges": {
+              "n_offers": "derived",
+              "n_stats": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_jobs": "data",
+              "n_shell": "idle",
+              "n_offers": "ok",
+              "n_stats": "ok"
             }
           },
           {
             "at": "say7",
-            "caption": "Accept composed children inside layout shell instead of drilling props.",
-            "left": {
-              "code": "<DashboardShell offers={offers} /> // drills prop",
-              "result": { "text": "Prop Drilling" },
-              "tone": "error",
-              "checks": []
+            "caption": "Accept composed children inside layout shell without prop drilling.",
+            "activeGroupId": "g_shell",
+            "activeNodeId": "n_shell",
+            "activeEdges": [
+              [
+                "n_jobs",
+                "n_shell"
+              ],
+              [
+                "n_shell",
+                "n_stats"
+              ]
+            ],
+            "packetLabel": {
+              "text": "children"
             },
-            "right": {
-              "code": "<DashboardShell><Summary offers={offers} /></DashboardShell>",
-              "result": { "var": "renderShell", "line": 7 },
-              "tone": "ok",
-              "checks": []
+            "tone": "ok",
+            "values": {
+              "n_jobs": {
+                "var": "jobs",
+                "line": 11
+              },
+              "n_shell": {
+                "out": 2
+              },
+              "n_offers": {
+                "var": "offers",
+                "line": 3
+              },
+              "n_stats": {
+                "var": "stats",
+                "line": 16
+              }
+            },
+            "badges": {
+              "n_shell": "composed",
+              "n_stats": "decoupled"
+            },
+            "tones": {
+              "n_jobs": "data",
+              "n_shell": "ok",
+              "n_offers": "ok",
+              "n_stats": "ok"
             }
           },
           {
             "at": "say11",
             "caption": "Verify derived stats and composed shell markup print cleanly.",
-            "left": {
-              "code": "3 middle wrappers forwarding offers",
-              "result": { "out": 1 },
-              "tone": "data",
-              "checks": []
+            "activeGroupId": "g_summary",
+            "activeNodeId": "n_stats",
+            "activeEdges": [
+              [
+                "n_offers",
+                "n_stats"
+              ],
+              [
+                "n_shell",
+                "n_stats"
+              ]
+            ],
+            "packetLabel": {
+              "out": 2
             },
-            "right": {
-              "code": "renderShell('<p>Offers: 2</p>')",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": []
+            "tone": "ok",
+            "values": {
+              "n_jobs": {
+                "var": "jobs",
+                "line": 11
+              },
+              "n_shell": {
+                "out": 2
+              },
+              "n_offers": {
+                "var": "offers",
+                "line": 3
+              },
+              "n_stats": {
+                "out": 1
+              }
+            },
+            "badges": {
+              "n_offers": {
+                "var": "offers",
+                "line": 3
+              },
+              "n_stats": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_jobs": "ok",
+              "n_shell": "ok",
+              "n_offers": "ok",
+              "n_stats": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Prop Drilling & Duplicate State vs Derived Values & children",
-        "leftLabel": "Prop Drilling & Extra State",
-        "rightLabel": "Derived Counts & children Shell",
+        "template": "architecture-map",
+        "title": "Lifted State, Derived Stats & children Composition Topology",
+        "groups": [
+          {
+            "id": "g_app",
+            "label": "JobTrackerApp (Lifted)",
+            "tone": "data"
+          },
+          {
+            "id": "g_shell",
+            "label": "DashboardShell ({children})",
+            "tone": "ok"
+          },
+          {
+            "id": "g_summary",
+            "label": "JobSummaryBar (Derived stats)",
+            "tone": "ok"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n_jobs",
+            "label": "jobs",
+            "groupId": "g_app",
+            "subtitle": "Lifted Array",
+            "tappable": true
+          },
+          {
+            "id": "n_shell",
+            "label": "children",
+            "groupId": "g_shell",
+            "subtitle": "Layout Slot",
+            "tappable": true
+          },
+          {
+            "id": "n_offers",
+            "label": "offers",
+            "groupId": "g_summary",
+            "subtitle": "Derived Filter",
+            "tappable": true
+          },
+          {
+            "id": "n_stats",
+            "label": "stats",
+            "groupId": "g_summary",
+            "subtitle": "Render Totals",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_jobs",
+            "to": "n_offers",
+            "label": "derive"
+          },
+          {
+            "from": "n_offers",
+            "to": "n_stats",
+            "label": "summarize"
+          },
+          {
+            "from": "n_jobs",
+            "to": "n_shell",
+            "label": "compose"
+          },
+          {
+            "from": "n_shell",
+            "to": "n_stats",
+            "label": "render slot"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
             "caption": "Keep local drawer and form draft state inside owning components.",
-            "left": {
-              "code": "Lift showNotes & draftText into top App",
-              "result": "Clutters parent with UI-only toggles",
-              "tone": "error",
-              "checks": []
+            "activeGroupId": "g_app",
+            "activeNodeId": "n_jobs",
+            "activeEdge": [
+              "n_jobs",
+              "n_offers"
+            ],
+            "packetLabel": "jobs",
+            "tone": "data",
+            "values": {
+              "n_jobs": "[3 items]",
+              "n_shell": "DashboardShell",
+              "n_offers": "offer",
+              "n_stats": "total"
             },
-            "right": {
-              "code": "Keep showNotes in JobCard, lift only jobs",
-              "result": "Parent owns shared jobs; cards own local UI",
-              "tone": "ok",
-              "checks": []
+            "badges": {
+              "n_jobs": "lifted",
+              "n_shell": "shell"
+            },
+            "tones": {
+              "n_jobs": "data",
+              "n_shell": "idle",
+              "n_offers": "idle",
+              "n_stats": "idle"
             }
           },
           {
             "at": "say4",
             "caption": "Compute derived offer counts directly during render without extra state.",
-            "left": {
-              "code": "const [offerCount, setOfferCount] = useState(0)",
-              "result": "Easy to drift out of sync with jobs array",
-              "tone": "error",
-              "checks": []
+            "activeGroupId": "g_summary",
+            "activeNodeId": "n_offers",
+            "activeEdge": [
+              "n_jobs",
+              "n_offers"
+            ],
+            "packetLabel": "2",
+            "tone": "ok",
+            "values": {
+              "n_jobs": "[3 items]",
+              "n_shell": "children",
+              "n_offers": "2",
+              "n_stats": "{\"total\":3,\"offers\":2}"
             },
-            "right": {
-              "code": "const offers = jobs.filter(j => j.status === 'offer').length",
-              "result": "Derived stats: 3 total | 2 offers (0 extra state)",
-              "tone": "ok",
-              "checks": []
+            "badges": {
+              "n_offers": "derived",
+              "n_stats": "Derived stats: 3 total | 2 offers"
+            },
+            "tones": {
+              "n_jobs": "data",
+              "n_shell": "idle",
+              "n_offers": "ok",
+              "n_stats": "ok"
             }
           },
           {
             "at": "say7",
-            "caption": "Accept composed children inside layout shell instead of drilling props.",
-            "left": {
-              "code": "<DashboardShell offers={offers} /> // drills prop",
-              "result": "Forces layout wrappers to forward unused props",
-              "tone": "error",
-              "checks": []
+            "caption": "Accept composed children inside layout shell without prop drilling.",
+            "activeGroupId": "g_shell",
+            "activeNodeId": "n_shell",
+            "activeEdges": [
+              [
+                "n_jobs",
+                "n_shell"
+              ],
+              [
+                "n_shell",
+                "n_stats"
+              ]
+            ],
+            "packetLabel": "children",
+            "tone": "ok",
+            "values": {
+              "n_jobs": "[3 items]",
+              "n_shell": "Composed shell: <main class=\"shell\"><p>Offers: 2</p></main>",
+              "n_offers": "2",
+              "n_stats": "{\"total\":3,\"offers\":2}"
             },
-            "right": {
-              "code": "<DashboardShell><Summary offers={offers} /></DashboardShell>",
-              "result": "Shell stays reusable and decoupled via children",
-              "tone": "ok",
-              "checks": []
+            "badges": {
+              "n_shell": "composed",
+              "n_stats": "decoupled"
+            },
+            "tones": {
+              "n_jobs": "data",
+              "n_shell": "ok",
+              "n_offers": "ok",
+              "n_stats": "ok"
             }
           },
           {
             "at": "say11",
             "caption": "Verify derived stats and composed shell markup print cleanly.",
-            "left": {
-              "code": "3 middle wrappers forwarding offers",
-              "result": "Derived stats: 3 total | 2 offers",
-              "tone": "data",
-              "checks": []
+            "activeGroupId": "g_summary",
+            "activeNodeId": "n_stats",
+            "activeEdges": [
+              [
+                "n_offers",
+                "n_stats"
+              ],
+              [
+                "n_shell",
+                "n_stats"
+              ]
+            ],
+            "packetLabel": "Composed shell: <main class=\"shell\"><p>Offers: 2</p></main>",
+            "tone": "ok",
+            "values": {
+              "n_jobs": "[3 items]",
+              "n_shell": "Composed shell: <main class=\"shell\"><p>Offers: 2</p></main>",
+              "n_offers": "2",
+              "n_stats": "Derived stats: 3 total | 2 offers"
             },
-            "right": {
-              "code": "renderShell('<p>Offers: 2</p>')",
-              "result": "<main class=\"shell\"><p>Offers: 2</p></main>",
-              "tone": "ok",
-              "checks": []
+            "badges": {
+              "n_offers": "2",
+              "n_stats": "Derived stats: 3 total | 2 offers"
+            },
+            "tones": {
+              "n_jobs": "ok",
+              "n_shell": "ok",
+              "n_offers": "ok",
+              "n_stats": "ok"
             }
           }
         ]
@@ -531,10 +1153,26 @@
         "template": "states",
         "title": "PinIT Job Tracker Immutable Board Lifecycle (Add -> Promote -> Remove)",
         "states": [
-          { "id": "seed", "label": "Seed (1 Job)" },
-          { "id": "added", "label": "Added Backend" },
-          { "id": "promoted", "label": "Offer Status" },
-          { "id": "cleaned", "label": "Removed #1" }
+          {
+            "id": "seed",
+            "label": "Seed (1 Job)",
+            "summary": "Frontend applied"
+          },
+          {
+            "id": "added",
+            "label": "Added Backend",
+            "summary": "Spread [...jobs, newJob]"
+          },
+          {
+            "id": "promoted",
+            "label": "Offer Status",
+            "summary": "Map { ...j, status }"
+          },
+          {
+            "id": "cleaned",
+            "label": "Removed #1",
+            "summary": "Filter j.id !== 1"
+          }
         ],
         "steps": [
           {
@@ -544,9 +1182,18 @@
             "transition": {
               "from": "seed",
               "to": "added",
-              "label": { "var": "addJob", "line": 1 }
+              "label": {
+                "var": "board",
+                "line": 7
+              }
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "seed": "1 role: Frontend",
+              "added": "Ready for addJob",
+              "promoted": "Awaiting status map",
+              "cleaned": "Awaiting filter"
+            }
           },
           {
             "at": "say8",
@@ -555,9 +1202,18 @@
             "transition": {
               "from": "added",
               "to": "promoted",
-              "label": { "var": "changeJobStatus", "line": 2 }
+              "label": {
+                "var": "board",
+                "line": 8
+              }
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "seed": "Frontend kept",
+              "added": "2 roles on board",
+              "promoted": "Promoting id 2",
+              "cleaned": "Immutable copies"
+            }
           },
           {
             "at": "say9",
@@ -566,9 +1222,18 @@
             "transition": {
               "from": "promoted",
               "to": "cleaned",
-              "label": { "var": "removeJob", "line": 5 }
+              "label": {
+                "var": "board",
+                "line": 9
+              }
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "seed": "Frontend scheduled",
+              "added": "Backend added",
+              "promoted": "Backend -> offer",
+              "cleaned": "Deleting id 1"
+            }
           },
           {
             "at": "say10",
@@ -577,9 +1242,17 @@
             "transition": {
               "from": "promoted",
               "to": "cleaned",
-              "label": { "out": 2 }
+              "label": {
+                "out": 2
+              }
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "seed": "Removed id 1",
+              "added": "Final count: 1",
+              "promoted": "Offer count: 1",
+              "cleaned": "Backend (offer)"
+            }
           }
         ]
       },
@@ -587,10 +1260,26 @@
         "template": "states",
         "title": "PinIT Job Tracker Immutable Board Lifecycle (Add -> Promote -> Remove)",
         "states": [
-          { "id": "seed", "label": "Seed (1 Job)" },
-          { "id": "added", "label": "Added Backend" },
-          { "id": "promoted", "label": "Offer Status" },
-          { "id": "cleaned", "label": "Removed #1" }
+          {
+            "id": "seed",
+            "label": "Seed (1 Job)",
+            "summary": "Frontend applied"
+          },
+          {
+            "id": "added",
+            "label": "Added Backend",
+            "summary": "Spread [...jobs, newJob]"
+          },
+          {
+            "id": "promoted",
+            "label": "Offer Status",
+            "summary": "Map { ...j, status }"
+          },
+          {
+            "id": "cleaned",
+            "label": "Removed #1",
+            "summary": "Filter j.id !== 1"
+          }
         ],
         "steps": [
           {
@@ -600,9 +1289,15 @@
             "transition": {
               "from": "seed",
               "to": "added",
-              "label": "addJob appends Backend via [...jobs, newJob]"
+              "label": "[{\"id\":1,\"title\":\"Frontend\",\"status\":\"applied\"}]"
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "seed": "1 role: Frontend",
+              "added": "Ready for addJob",
+              "promoted": "Awaiting status map",
+              "cleaned": "Awaiting filter"
+            }
           },
           {
             "at": "say8",
@@ -611,9 +1306,15 @@
             "transition": {
               "from": "added",
               "to": "promoted",
-              "label": "changeJobStatus promotes id 2 to 'offer'"
+              "label": "[2 items]"
             },
-            "tone": "data"
+            "tone": "data",
+            "summaries": {
+              "seed": "Frontend kept",
+              "added": "2 roles on board",
+              "promoted": "Promoting id 2",
+              "cleaned": "Immutable copies"
+            }
           },
           {
             "at": "say9",
@@ -622,9 +1323,15 @@
             "transition": {
               "from": "promoted",
               "to": "cleaned",
-              "label": "removeJob filters out id 1 immutably"
+              "label": "[2 items]"
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "seed": "Frontend scheduled",
+              "added": "Backend added",
+              "promoted": "Backend -> offer",
+              "cleaned": "Deleting id 1"
+            }
           },
           {
             "at": "say10",
@@ -633,9 +1340,15 @@
             "transition": {
               "from": "promoted",
               "to": "cleaned",
-              "label": "Remaining job: Backend (offer) | Offer count: 1"
+              "label": "Remaining job: Backend (offer)"
             },
-            "tone": "ok"
+            "tone": "ok",
+            "summaries": {
+              "seed": "Removed id 1",
+              "added": "Final count: 1",
+              "promoted": "Offer count: 1",
+              "cleaned": "Backend (offer)"
+            }
           }
         ]
       }

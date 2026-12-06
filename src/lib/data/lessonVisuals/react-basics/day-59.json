@@ -1,123 +1,270 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 59,
+  "generatedAt": "2026-12-06T14:37:27.600Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "RFC-0104 Blueprint: Executive Summary, Architectural Mandate & Technical Motivation",
       "codeHash": "5ff37d21ad58f9d9d41994bb5f3c8b978ac064a4a1804709ee54fc1e4e5bbfc5",
       "spec": {
-        "template": "boxes",
-        "title": "RFC-0104 Numerical Pillar Gate",
-        "boxes": [
-          { "id": "edge", "label": "edgeRouting", "tappable": true },
-          { "id": "ppr", "label": "hybridStreaming", "tappable": true },
-          { "id": "sdui", "label": "serverDrivenUI", "tappable": true },
-          { "id": "auth", "label": "zeroTrustAndModes", "tappable": true }
+        "template": "decision-flow",
+        "title": "RFC-0104 ARB Governance Threshold Gate vs Shallow Booleans",
+        "nodes": [
+          {
+            "id": "spec",
+            "label": "rfc0104",
+            "shape": "start",
+            "tone": "data"
+          },
+          {
+            "id": "audit",
+            "label": "checks",
+            "shape": "decision",
+            "tone": "data"
+          },
+          {
+            "id": "approve",
+            "label": "a1",
+            "shape": "end",
+            "tone": "ok"
+          },
+          {
+            "id": "revise",
+            "label": "a2",
+            "shape": "end",
+            "tone": "error"
+          }
+        ],
+        "edges": [
+          {
+            "from": "spec",
+            "to": "audit",
+            "label": "Inspect 4 pillars"
+          },
+          {
+            "from": "audit",
+            "to": "approve",
+            "label": "score === 100"
+          },
+          {
+            "from": "audit",
+            "to": "revise",
+            "label": "Threshold breach"
+          }
         ],
         "steps": [
           {
-            "at": "say3",
+            "at": "say5",
             "caption": "Mandates unify routing, streaming, and JWS token verification cleanly.",
+            "activeNodeId": "spec",
             "values": {
-              "edge": { "text": "edgeMaxMs" },
-              "ppr": { "text": "Next-PPR" },
-              "sdui": { "text": "Zod" },
-              "auth": { "text": "JWS_VERIFY" }
+              "spec": {
+                "var": "rfc0104",
+                "line": 13,
+                "hit": 1
+              }
             },
-            "tones": { "edge": "ok", "ppr": "data", "sdui": "idle", "auth": "idle" }
-          },
-          {
-            "at": "say4",
-            "caption": "Numerical limit checks catch regressions unlike weak boolean checks.",
-            "values": {
-              "edge": { "text": "edgeMaxMs" },
-              "ppr": { "text": "shellBudgetMs" },
-              "sdui": { "text": "sduiVersion" },
-              "auth": { "text": "hasRollbackPlan" }
-            },
-            "tones": { "edge": "ok", "ppr": "ok", "sdui": "ok", "auth": "ok" }
+            "tones": {
+              "spec": "data"
+            }
           },
           {
             "at": "say6",
-            "caption": "Passing specifications approve cleanly while excessive shell delays fail review.",
+            "caption": "Numerical limit checks catch regressions unlike weak boolean checks.",
+            "activeNodeId": "audit",
+            "activeEdge": [
+              "spec",
+              "audit"
+            ],
             "values": {
-              "edge": { "out": 1 },
-              "ppr": { "out": 2 },
-              "sdui": { "out": 1 },
-              "auth": { "out": 1 }
+              "audit": {
+                "var": "checks",
+                "line": 2,
+                "hit": 1
+              },
+              "revise": {
+                "var": "badDraft",
+                "line": 20,
+                "hit": 1
+              }
             },
-            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "auth": "ok" }
+            "tones": {
+              "audit": "ok",
+              "revise": "error"
+            }
           },
           {
             "at": "say8",
-            "caption": "Printed results verify every concrete invariant while catching draft delays.",
+            "caption": "Passing specs approve cleanly while excessive shell delays fail review.",
+            "activeNodeId": "approve",
+            "activeEdge": [
+              "audit",
+              "approve"
+            ],
             "values": {
-              "edge": { "out": 1 },
-              "ppr": { "out": 2 },
-              "sdui": { "text": "APPROVED_BY_ARB" },
-              "auth": { "text": "REVISION_REQUIRED" }
+              "approve": {
+                "var": "a1",
+                "line": 22,
+                "hit": 1
+              },
+              "revise": {
+                "var": "a2",
+                "line": 23,
+                "hit": 1
+              }
             },
-            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "auth": "error" }
+            "tones": {
+              "approve": "ok",
+              "revise": "error"
+            },
+            "branchLabel": "APPROVED vs REVISION"
+          },
+          {
+            "at": "say10",
+            "caption": "Printed results verify every invariant while catching draft shell delays.",
+            "activeNodeId": "revise",
+            "activeEdge": [
+              "audit",
+              "revise"
+            ],
+            "values": {
+              "audit": {
+                "var": "score",
+                "line": 9,
+                "hit": 2
+              },
+              "revise": {
+                "var": "failed",
+                "line": 8,
+                "hit": 2
+              }
+            },
+            "tones": {
+              "audit": "ok",
+              "revise": "error"
+            },
+            "branchLabel": "Draft Delayed"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "RFC-0104 Numerical Pillar Gate",
-        "boxes": [
-          { "id": "edge", "label": "edgeRouting", "tappable": true },
-          { "id": "ppr", "label": "hybridStreaming", "tappable": true },
-          { "id": "sdui", "label": "serverDrivenUI", "tappable": true },
-          { "id": "auth", "label": "zeroTrustAndModes", "tappable": true }
+        "template": "decision-flow",
+        "title": "RFC-0104 ARB Governance Threshold Gate vs Shallow Booleans",
+        "nodes": [
+          {
+            "id": "spec",
+            "label": "rfc0104",
+            "shape": "start",
+            "tone": "data"
+          },
+          {
+            "id": "audit",
+            "label": "checks",
+            "shape": "decision",
+            "tone": "data"
+          },
+          {
+            "id": "approve",
+            "label": "a1",
+            "shape": "end",
+            "tone": "ok"
+          },
+          {
+            "id": "revise",
+            "label": "a2",
+            "shape": "end",
+            "tone": "error"
+          }
+        ],
+        "edges": [
+          {
+            "from": "spec",
+            "to": "audit",
+            "label": "Inspect 4 pillars"
+          },
+          {
+            "from": "audit",
+            "to": "approve",
+            "label": "score === 100"
+          },
+          {
+            "from": "audit",
+            "to": "revise",
+            "label": "Threshold breach"
+          }
         ],
         "steps": [
           {
-            "at": "say3",
+            "at": "say5",
             "caption": "Mandates unify routing, streaming, and JWS token verification cleanly.",
+            "activeNodeId": "spec",
             "values": {
-              "edge": "edgeMaxMs",
-              "ppr": "Next-PPR",
-              "sdui": "Zod",
-              "auth": "JWS_VERIFY"
+              "spec": "{\"id\":\"RFC-0104\",\"edgeRouting\":{\"runtime\":\"Ed…"
             },
-            "tones": { "edge": "ok", "ppr": "data", "sdui": "idle", "auth": "idle" }
-          },
-          {
-            "at": "say4",
-            "caption": "Numerical limit checks catch regressions unlike weak boolean checks.",
-            "values": {
-              "edge": "edgeMaxMs",
-              "ppr": "shellBudgetMs",
-              "sdui": "sduiVersion",
-              "auth": "hasRollbackPlan"
-            },
-            "tones": { "edge": "ok", "ppr": "ok", "sdui": "ok", "auth": "ok" }
+            "tones": {
+              "spec": "data"
+            }
           },
           {
             "at": "say6",
-            "caption": "Passing specifications approve cleanly while excessive shell delays fail review.",
+            "caption": "Numerical limit checks catch regressions unlike weak boolean checks.",
+            "activeNodeId": "audit",
+            "activeEdge": [
+              "spec",
+              "audit"
+            ],
             "values": {
-              "edge": "RFC-0104   -> status=APPROVED_BY_ARB | score=100% | failed=0",
-              "ppr": "DraftCheck -> status=REVISION_REQUIRED | score=75% | failed=hybridStreaming",
-              "sdui": "RFC-0104   -> status=APPROVED_BY_ARB | score=100% | failed=0",
-              "auth": "RFC-0104   -> status=APPROVED_BY_ARB | score=100% | failed=0"
+              "audit": "{\"edgeRouting\":true,\"hybridStreaming\":true,\"s…",
+              "revise": "{\"id\":\"RFC-0104\",\"edgeRouting\":{\"runtime\":\"Ed…"
             },
-            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "auth": "ok" }
+            "tones": {
+              "audit": "ok",
+              "revise": "error"
+            }
           },
           {
             "at": "say8",
-            "caption": "Printed results verify every concrete invariant while catching draft delays.",
+            "caption": "Passing specs approve cleanly while excessive shell delays fail review.",
+            "activeNodeId": "approve",
+            "activeEdge": [
+              "audit",
+              "approve"
+            ],
             "values": {
-              "edge": "RFC-0104   -> status=APPROVED_BY_ARB | score=100% | failed=0",
-              "ppr": "DraftCheck -> status=REVISION_REQUIRED | score=75% | failed=hybridStreaming",
-              "sdui": "APPROVED_BY_ARB",
-              "auth": "REVISION_REQUIRED"
+              "approve": "{\"score\":100,\"status\":\"APPROVED_BY_ARB\",\"fail…",
+              "revise": "{\"score\":75,\"status\":\"REVISION_REQUIRED\",\"fai…"
             },
-            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "auth": "error" }
+            "tones": {
+              "approve": "ok",
+              "revise": "error"
+            },
+            "branchLabel": "APPROVED vs REVISION"
+          },
+          {
+            "at": "say10",
+            "caption": "Printed results verify every invariant while catching draft shell delays.",
+            "activeNodeId": "revise",
+            "activeEdge": [
+              "audit",
+              "revise"
+            ],
+            "values": {
+              "audit": "75",
+              "revise": "[\"hybridStreaming\"]"
+            },
+            "tones": {
+              "audit": "ok",
+              "revise": "error"
+            },
+            "branchLabel": "Draft Delayed"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -125,124 +272,279 @@
       "partTitle": "Server-Side Processing Latency Budgets & Building auditLatencyBudget()",
       "codeHash": "f94fdb09e9b5602a0f1c696ef17dd7a91b7239aeda05f701c4554f79adf259bb",
       "spec": {
-        "template": "flow",
-        "title": "Server Processing Latency Stages",
+        "template": "architecture-map",
+        "title": "Server Processing Budget vs Cellular RTT & IEEE-754 Rounding",
+        "groups": [
+          {
+            "id": "main",
+            "label": "RFC Latency Budget Flow",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "stages", "label": "stageDurations", "tappable": true },
-          { "id": "sum", "label": "totalDuration", "tappable": true },
-          { "id": "limit", "label": "maxBudgetMs", "tappable": true },
-          { "id": "audit", "label": "withinBudget", "tappable": true }
+          {
+            "id": "total",
+            "label": "total",
+            "groupId": "main",
+            "subtitle": "Summed stage ms",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "rfcStages",
+            "label": "rfcStages",
+            "groupId": "main",
+            "subtitle": "Nominal RFC stages",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "tightBudget",
+            "label": "tightBudget",
+            "groupId": "main",
+            "subtitle": "Strict budget check",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "ieeeFloat",
+            "label": "ieeeFloat",
+            "groupId": "main",
+            "subtitle": "toFixed(2) rounding",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "total",
+            "to": "rfcStages"
+          },
+          {
+            "from": "rfcStages",
+            "to": "tightBudget"
+          },
+          {
+            "from": "tightBudget",
+            "to": "ieeeFloat"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Processing splits measure server work separately from cellular RTT.",
+            "activeNodeId": "total",
+            "activeGroupId": "main",
             "values": {
-              "stages": { "text": "rfcStages" },
-              "sum": { "text": "40.5ms" },
-              "limit": { "text": "50.0" },
-              "audit": { "text": "auditLatencyBudget" }
+              "total": {
+                "var": "total",
+                "line": 2,
+                "hit": 1
+              },
+              "rfcStages": {
+                "var": "rfcStages",
+                "line": 6,
+                "hit": 1
+              }
             },
-            "tones": { "stages": "data", "sum": "ok", "limit": "idle", "audit": "idle" },
-            "arrows": [["stages", "sum"]]
+            "tones": {
+              "total": "ok",
+              "rfcStages": "ok"
+            }
           },
           {
-            "at": "say5",
+            "at": "say6",
             "caption": "Rounding floating sums to two decimals prevents false threshold failures.",
+            "activeNodeId": "ieeeFloat",
+            "activeGroupId": "main",
             "values": {
-              "stages": { "text": "ieeeFloat" },
-              "sum": { "out": 2 },
-              "limit": { "text": "0.3" },
-              "audit": { "text": "withinBudget" }
+              "ieeeFloat": {
+                "var": "ieeeFloat",
+                "line": 9,
+                "hit": 1
+              }
             },
-            "tones": { "stages": "ok", "sum": "ok", "limit": "ok", "audit": "idle" },
-            "arrows": [["sum", "limit"]]
+            "tones": {
+              "ieeeFloat": "ok"
+            },
+            "activeEdge": [
+              "tightBudget",
+              "ieeeFloat"
+            ]
           },
           {
-            "at": "say8",
-            "caption": "The suite verifies nominal splits, exact edges, tight budgets, and empty arrays.",
+            "at": "say9",
+            "caption": "The audit checks nominal splits, exact edges, tight caps, and empty lists.",
+            "activeNodeId": "rfcStages",
+            "activeGroupId": "main",
             "values": {
-              "stages": { "text": "exactEdge" },
-              "sum": { "out": 1 },
-              "limit": { "text": "tightBudget" },
-              "audit": { "out": 2 }
+              "rfcStages": {
+                "var": "exactEdge",
+                "line": 7,
+                "hit": 1
+              },
+              "tightBudget": {
+                "var": "tightBudget",
+                "line": 8,
+                "hit": 1
+              }
             },
-            "tones": { "stages": "ok", "sum": "ok", "limit": "error", "audit": "ok" },
-            "arrows": [["limit", "audit"]]
+            "tones": {
+              "rfcStages": "ok",
+              "tightBudget": "error"
+            },
+            "activeEdge": [
+              "total",
+              "rfcStages"
+            ]
           },
           {
-            "at": "say10",
-            "caption": "Rounding before comparing ensures total duration matches the boolean outcome.",
+            "at": "say11",
+            "caption": "Rounding before comparing aligns total duration with the boolean outcome.",
+            "activeNodeId": "ieeeFloat",
+            "activeGroupId": "main",
             "values": {
-              "stages": { "text": "rfcStages" },
-              "sum": { "out": 1 },
-              "limit": { "text": "maxBudgetMs" },
-              "audit": { "out": 2 }
+              "ieeeFloat": {
+                "var": "emptyArr",
+                "line": 10,
+                "hit": 1
+              }
             },
-            "tones": { "stages": "ok", "sum": "ok", "limit": "ok", "audit": "ok" },
-            "arrows": [["limit", "audit"]]
+            "tones": {
+              "ieeeFloat": "ok"
+            },
+            "activeEdge": [
+              "tightBudget",
+              "ieeeFloat"
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Server Processing Latency Stages",
+        "template": "architecture-map",
+        "title": "Server Processing Budget vs Cellular RTT & IEEE-754 Rounding",
+        "groups": [
+          {
+            "id": "main",
+            "label": "RFC Latency Budget Flow",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "stages", "label": "stageDurations", "tappable": true },
-          { "id": "sum", "label": "totalDuration", "tappable": true },
-          { "id": "limit", "label": "maxBudgetMs", "tappable": true },
-          { "id": "audit", "label": "withinBudget", "tappable": true }
+          {
+            "id": "total",
+            "label": "total",
+            "groupId": "main",
+            "subtitle": "Summed stage ms",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "rfcStages",
+            "label": "rfcStages",
+            "groupId": "main",
+            "subtitle": "Nominal RFC stages",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "tightBudget",
+            "label": "tightBudget",
+            "groupId": "main",
+            "subtitle": "Strict budget check",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "ieeeFloat",
+            "label": "ieeeFloat",
+            "groupId": "main",
+            "subtitle": "toFixed(2) rounding",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "total",
+            "to": "rfcStages"
+          },
+          {
+            "from": "rfcStages",
+            "to": "tightBudget"
+          },
+          {
+            "from": "tightBudget",
+            "to": "ieeeFloat"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Processing splits measure server work separately from cellular RTT.",
+            "activeNodeId": "total",
+            "activeGroupId": "main",
             "values": {
-              "stages": "rfcStages",
-              "sum": "40.5ms",
-              "limit": "50.0",
-              "audit": "auditLatencyBudget"
+              "total": "40.5",
+              "rfcStages": "{\"totalDuration\":40.5,\"withinBudget\":true}"
             },
-            "tones": { "stages": "data", "sum": "ok", "limit": "idle", "audit": "idle" },
-            "arrows": [["stages", "sum"]]
+            "tones": {
+              "total": "ok",
+              "rfcStages": "ok"
+            }
           },
           {
-            "at": "say5",
+            "at": "say6",
             "caption": "Rounding floating sums to two decimals prevents false threshold failures.",
+            "activeNodeId": "ieeeFloat",
+            "activeGroupId": "main",
             "values": {
-              "stages": "ieeeFloat",
-              "sum": "Checks -> tight=false(15) | float=0.3(true) | empty=true",
-              "limit": "0.3",
-              "audit": "withinBudget"
+              "ieeeFloat": "{\"totalDuration\":0.3,\"withinBudget\":true}"
             },
-            "tones": { "stages": "ok", "sum": "ok", "limit": "ok", "audit": "idle" },
-            "arrows": [["sum", "limit"]]
+            "tones": {
+              "ieeeFloat": "ok"
+            },
+            "activeEdge": [
+              "tightBudget",
+              "ieeeFloat"
+            ]
           },
           {
-            "at": "say8",
-            "caption": "The suite verifies nominal splits, exact edges, tight budgets, and empty arrays.",
+            "at": "say9",
+            "caption": "The audit checks nominal splits, exact edges, tight caps, and empty lists.",
+            "activeNodeId": "rfcStages",
+            "activeGroupId": "main",
             "values": {
-              "stages": "exactEdge",
-              "sum": "RFC -> total=40.5ms | ok=true | exactOk=true",
-              "limit": "tightBudget",
-              "audit": "Checks -> tight=false(15) | float=0.3(true) | empty=true"
+              "rfcStages": "{\"totalDuration\":50,\"withinBudget\":true}",
+              "tightBudget": "{\"totalDuration\":15,\"withinBudget\":false}"
             },
-            "tones": { "stages": "ok", "sum": "ok", "limit": "error", "audit": "ok" },
-            "arrows": [["limit", "audit"]]
+            "tones": {
+              "rfcStages": "ok",
+              "tightBudget": "error"
+            },
+            "activeEdge": [
+              "total",
+              "rfcStages"
+            ]
           },
           {
-            "at": "say10",
-            "caption": "Rounding before comparing ensures total duration matches the boolean outcome.",
+            "at": "say11",
+            "caption": "Rounding before comparing aligns total duration with the boolean outcome.",
+            "activeNodeId": "ieeeFloat",
+            "activeGroupId": "main",
             "values": {
-              "stages": "rfcStages",
-              "sum": "RFC -> total=40.5ms | ok=true | exactOk=true",
-              "limit": "maxBudgetMs",
-              "audit": "Checks -> tight=false(15) | float=0.3(true) | empty=true"
+              "ieeeFloat": "{\"totalDuration\":0,\"withinBudget\":true}"
             },
-            "tones": { "stages": "ok", "sum": "ok", "limit": "ok", "audit": "ok" },
-            "arrows": [["limit", "audit"]]
+            "tones": {
+              "ieeeFloat": "ok"
+            },
+            "activeEdge": [
+              "tightBudget",
+              "ieeeFloat"
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -253,38 +555,131 @@
         "template": "states",
         "title": "Per-Region 3-State Circuit Breaker",
         "states": [
-          { "id": "closed", "label": "CLOSED" },
-          { "id": "open", "label": "OPEN" },
-          { "id": "half", "label": "HALF-OPEN" }
+          {
+            "id": "closed",
+            "label": "CLOSED",
+            "summary": "Failures below threshold route traffic normally to the regional primary origin."
+          },
+          {
+            "id": "open",
+            "label": "OPEN",
+            "summary": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache."
+          },
+          {
+            "id": "half",
+            "label": "HALF-OPEN",
+            "summary": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe."
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Each region owns isolated failure tracking so outages stay contained locally.",
+            "caption": "Each region owns isolated failure state so outages stay contained locally.",
             "currentState": "open",
-            "transition": { "from": "closed", "to": "open", "label": { "out": 2 } },
-            "tone": "error"
+            "transition": {
+              "from": "closed",
+              "to": "open",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "error",
+            "summary": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+            "summaries": {
+              "closed": "Failures below threshold route traffic normally to the regional primary origin.",
+              "open": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+              "half": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe."
+            },
+            "stateValues": {
+              "trippedUs": {
+                "var": "trippedUs",
+                "line": 40,
+                "hit": 1
+              },
+              "isolatedEu": {
+                "var": "isolatedEu",
+                "line": 41,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say4",
-            "caption": "Expiring the cooldown moves open breakers cleanly into half-open test recovery.",
+            "caption": "Expiring the cooldown moves open breakers into half-open test recovery.",
             "currentState": "half",
-            "transition": { "from": "open", "to": "half", "label": { "text": "canProbeOrRoute" } },
-            "tone": "data"
+            "transition": {
+              "from": "open",
+              "to": "half",
+              "label": {
+                "text": "canProbeOrRoute"
+              }
+            },
+            "tone": "data",
+            "summary": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe.",
+            "summaries": {
+              "closed": "Failures below threshold route traffic normally to the regional primary origin.",
+              "open": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+              "half": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe."
+            },
+            "stateValues": {
+              "halfOpenUs": {
+                "var": "halfOpenUs",
+                "line": 42,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say7",
             "caption": "Threshold checks handle dynamic limits with inclusive equality.",
             "currentState": "open",
-            "transition": { "from": "closed", "to": "open", "label": { "out": 1 } },
-            "tone": "error"
+            "transition": {
+              "from": "closed",
+              "to": "open",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "error",
+            "summary": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+            "summaries": {
+              "closed": "Failures below threshold route traffic normally to the regional primary origin.",
+              "open": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+              "half": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe."
+            },
+            "stateValues": {
+              "open": {
+                "var": "open",
+                "line": 2,
+                "hit": 2
+              }
+            }
           },
           {
             "at": "say11",
             "caption": "Typed resilience breakers track isolated states across each region cleanly.",
             "currentState": "closed",
-            "transition": { "from": "half", "to": "closed", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "half",
+              "to": "closed",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Failures below threshold route traffic normally to the regional primary origin.",
+            "summaries": {
+              "closed": "Failures below threshold route traffic normally to the regional primary origin.",
+              "open": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+              "half": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe."
+            },
+            "stateValues": {
+              "recoveredUs": {
+                "var": "recoveredUs",
+                "line": 43,
+                "hit": 1
+              }
+            }
           }
         ]
       },
@@ -292,40 +687,126 @@
         "template": "states",
         "title": "Per-Region 3-State Circuit Breaker",
         "states": [
-          { "id": "closed", "label": "CLOSED" },
-          { "id": "open", "label": "OPEN" },
-          { "id": "half", "label": "HALF-OPEN" }
+          {
+            "id": "closed",
+            "label": "CLOSED",
+            "summary": "Failures below threshold route traffic normally to the regional primary origin."
+          },
+          {
+            "id": "open",
+            "label": "OPEN",
+            "summary": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache."
+          },
+          {
+            "id": "half",
+            "label": "HALF-OPEN",
+            "summary": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe."
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Each region owns isolated failure tracking so outages stay contained locally.",
+            "caption": "Each region owns isolated failure state so outages stay contained locally.",
             "currentState": "open",
-            "transition": { "from": "closed", "to": "open", "label": "RegionFSM  -> us=OPEN | eu=CLOSED | afterCooldown=HALF-OPEN | afterSuccess=CLOSED" },
-            "tone": "error"
+            "transition": {
+              "from": "closed",
+              "to": "open",
+              "label": "RegionFSM  -> us=OPEN | eu=CLOSED | afterCooldown=HALF-OPEN | afterSuccess=CLOSED"
+            },
+            "tone": "error",
+            "summary": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+            "summaries": {
+              "closed": "Failures below threshold route traffic normally to the regional primary origin.",
+              "open": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+              "half": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe."
+            },
+            "stateValues": {
+              "trippedUs": {
+                "var": "trippedUs",
+                "line": 40,
+                "hit": 1
+              },
+              "isolatedEu": {
+                "var": "isolatedEu",
+                "line": 41,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say4",
-            "caption": "Expiring the cooldown moves open breakers cleanly into half-open test recovery.",
+            "caption": "Expiring the cooldown moves open breakers into half-open test recovery.",
             "currentState": "half",
-            "transition": { "from": "open", "to": "half", "label": "canProbeOrRoute" },
-            "tone": "data"
+            "transition": {
+              "from": "open",
+              "to": "half",
+              "label": "canProbeOrRoute"
+            },
+            "tone": "data",
+            "summary": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe.",
+            "summaries": {
+              "closed": "Failures below threshold route traffic normally to the regional primary origin.",
+              "open": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+              "half": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe."
+            },
+            "stateValues": {
+              "halfOpenUs": {
+                "var": "halfOpenUs",
+                "line": 42,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say7",
             "caption": "Threshold checks handle dynamic limits with inclusive equality.",
             "currentState": "open",
-            "transition": { "from": "closed", "to": "open", "label": "Thresholds -> 0=CLOSED | 3=OPEN | over=OPEN | dyn=OPEN" },
-            "tone": "error"
+            "transition": {
+              "from": "closed",
+              "to": "open",
+              "label": "Thresholds -> 0=CLOSED | 3=OPEN | over=OPEN | dyn=OPEN"
+            },
+            "tone": "error",
+            "summary": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+            "summaries": {
+              "closed": "Failures below threshold route traffic normally to the regional primary origin.",
+              "open": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+              "half": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe."
+            },
+            "stateValues": {
+              "open": {
+                "var": "open",
+                "line": 2,
+                "hit": 2
+              }
+            }
           },
           {
             "at": "say11",
             "caption": "Typed resilience breakers track isolated states across each region cleanly.",
             "currentState": "closed",
-            "transition": { "from": "half", "to": "closed", "label": "RegionFSM  -> us=OPEN | eu=CLOSED | afterCooldown=HALF-OPEN | afterSuccess=CLOSED" },
-            "tone": "ok"
+            "transition": {
+              "from": "half",
+              "to": "closed",
+              "label": "RegionFSM  -> us=OPEN | eu=CLOSED | afterCooldown=HALF-OPEN | afterSuccess=CLOSED"
+            },
+            "tone": "ok",
+            "summary": "Failures below threshold route traffic normally to the regional primary origin.",
+            "summaries": {
+              "closed": "Failures below threshold route traffic normally to the regional primary origin.",
+              "open": "Failures meeting threshold trip breaker OPEN and fail fast to fallback cache.",
+              "half": "Cooldown expiry moves OPEN to HALF-OPEN to test recovery with canary probe."
+            },
+            "stateValues": {
+              "recoveredUs": {
+                "var": "recoveredUs",
+                "line": 43,
+                "hit": 1
+              }
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -333,148 +814,267 @@
       "partTitle": "Team Topologies, Inverse Conway Maneuver & Live Runtime Zod Validation",
       "codeHash": "439ed404f1b27fc957eca2b63a06f7e09b6fcca6c164f95250eea565073dd72e",
       "spec": {
-        "template": "compare",
-        "title": "Runtime Zod Validation vs Bad Contracts",
-        "leftLabel": "Valid Contract",
-        "rightLabel": "Rejected Payload",
+        "template": "analogy-scene",
+        "title": "Team Topologies Governance & Live Runtime Zod Contract Gate",
+        "sceneType": "security-gate",
+        "nodes": [
+          {
+            "id": "good",
+            "label": "good",
+            "role": "Valid SDUI payload",
+            "value": "Kind CTA + height",
+            "tone": "ok"
+          },
+          {
+            "id": "bad",
+            "label": "bad",
+            "role": "Corrupted payload rejected",
+            "value": "Fields reported",
+            "tone": "error"
+          },
+          {
+            "id": "g1",
+            "label": "g1",
+            "role": "100% CI + Platform gate",
+            "value": "approved=true",
+            "tone": "ok"
+          },
+          {
+            "id": "g2",
+            "label": "g2",
+            "role": "Blocked BFF contract",
+            "value": "approved=false",
+            "tone": "error"
+          }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Platform and stream teams align cleanly around bounded runtime schema contracts.",
-            "left": {
-              "code": "auditTeamGovernance('Platform', 100, good)",
-              "result": { "text": "Platform" },
-              "tone": "ok",
-              "checks": ["Four team types"]
+            "at": "say3",
+            "caption": "Platform and stream teams align around bounded runtime schema contracts.",
+            "activeIds": [
+              "g1"
+            ],
+            "callout": {
+              "var": "g1",
+              "line": 18,
+              "hit": 1
             },
-            "right": {
-              "code": "auditTeamGovernance('Platform', 99, good)",
-              "result": { "text": "ciPassRatePct" },
-              "tone": "error",
-              "checks": ["Requires 100% gate"]
-            }
+            "calloutTargetId": "g1",
+            "values": {
+              "g1": {
+                "var": "g1",
+                "line": 18,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "g1": "ok"
+            },
+            "statusBadge": "TEAM TOPOLOGIES"
           },
           {
-            "at": "say4",
-            "caption": "Runtime schema checks catch erased TypeScript mismatches and negative heights.",
-            "left": {
-              "code": "parseSduiContract({ id: 'hero-1', kind: 'CTA', heightPx: 120 })",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Schema passed"]
+            "at": "say5",
+            "caption": "Runtime checks catch erased TypeScript mismatches and negative heights.",
+            "activeIds": [
+              "bad"
+            ],
+            "activePath": [
+              "bad",
+              "g2"
+            ],
+            "callout": {
+              "var": "bad",
+              "line": 17,
+              "hit": 1
             },
-            "right": {
-              "code": "parseSduiContract({ id: 99, kind: 'EVAL_JS', heightPx: -10 })",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["Field errors"]
-            }
+            "calloutTargetId": "bad",
+            "values": {
+              "bad": {
+                "var": "bad",
+                "line": 17,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "bad": "error"
+            },
+            "statusBadge": "ZOD REJECTED"
           },
           {
-            "at": "say6",
-            "caption": "The governance gate approves valid contracts while listing every failed field.",
-            "left": {
-              "code": "g1.approved === true",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["kind=CTA, h=120"]
+            "at": "say7",
+            "caption": "The gate approves valid contracts while listing every failed field.",
+            "activeIds": [
+              "good",
+              "bad"
+            ],
+            "callout": {
+              "var": "good",
+              "line": 16,
+              "hit": 1
             },
-            "right": {
-              "code": "g2.errors",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["Three violations"]
-            }
+            "calloutTargetId": "good",
+            "values": {
+              "good": {
+                "var": "good",
+                "line": 16,
+                "hit": 1
+              },
+              "g2": {
+                "var": "g2",
+                "line": 19,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "good": "ok",
+              "g2": "error"
+            },
+            "statusBadge": "PRE-FLIGHT AUDIT"
           },
           {
-            "at": "say8",
-            "caption": "Contract parsing validates real types and enums instead of trivial booleans.",
-            "left": {
-              "code": "SduiWidgetContract.parse(payload)",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Safe contract"]
+            "at": "say9",
+            "caption": "Contract parsing checks real types and enums instead of trivial booleans.",
+            "activeIds": [
+              "good",
+              "g1",
+              "g2"
+            ],
+            "callout": {
+              "out": 1
             },
-            "right": {
-              "code": "errors: id_string,kind_enum,height_positive",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["Blocked release"]
-            }
+            "calloutTargetId": "g1",
+            "values": {
+              "good": {
+                "var": "good",
+                "line": 16,
+                "hit": 1
+              },
+              "bad": {
+                "var": "bad",
+                "line": 17,
+                "hit": 1
+              }
+            },
+            "tones": {
+              "good": "ok",
+              "bad": "error"
+            },
+            "statusBadge": "STRICT SCHEMA"
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Runtime Zod Validation vs Bad Contracts",
-        "leftLabel": "Valid Contract",
-        "rightLabel": "Rejected Payload",
+        "template": "analogy-scene",
+        "title": "Team Topologies Governance & Live Runtime Zod Contract Gate",
+        "sceneType": "security-gate",
+        "nodes": [
+          {
+            "id": "good",
+            "label": "good",
+            "role": "Valid SDUI payload",
+            "value": "Kind CTA + height",
+            "tone": "ok"
+          },
+          {
+            "id": "bad",
+            "label": "bad",
+            "role": "Corrupted payload rejected",
+            "value": "Fields reported",
+            "tone": "error"
+          },
+          {
+            "id": "g1",
+            "label": "g1",
+            "role": "100% CI + Platform gate",
+            "value": "approved=true",
+            "tone": "ok"
+          },
+          {
+            "id": "g2",
+            "label": "g2",
+            "role": "Blocked BFF contract",
+            "value": "approved=false",
+            "tone": "error"
+          }
+        ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Platform and stream teams align cleanly around bounded runtime schema contracts.",
-            "left": {
-              "code": "auditTeamGovernance('Platform', 100, good)",
-              "result": "Platform",
-              "tone": "ok",
-              "checks": ["Four team types"]
+            "at": "say3",
+            "caption": "Platform and stream teams align around bounded runtime schema contracts.",
+            "activeIds": [
+              "g1"
+            ],
+            "callout": "{\"approved\":true,\"teamType\":\"Platform\",\"ciPas…",
+            "calloutTargetId": "g1",
+            "values": {
+              "g1": "{\"approved\":true,\"teamType\":\"Platform\",\"ciPas…"
             },
-            "right": {
-              "code": "auditTeamGovernance('Platform', 99, good)",
-              "result": "ciPassRatePct",
-              "tone": "error",
-              "checks": ["Requires 100% gate"]
-            }
+            "tones": {
+              "g1": "ok"
+            },
+            "statusBadge": "TEAM TOPOLOGIES"
           },
           {
-            "at": "say4",
-            "caption": "Runtime schema checks catch erased TypeScript mismatches and negative heights.",
-            "left": {
-              "code": "parseSduiContract({ id: 'hero-1', kind: 'CTA', heightPx: 120 })",
-              "result": "Valid -> approved=true | kind=CTA | h=120",
-              "tone": "ok",
-              "checks": ["Schema passed"]
+            "at": "say5",
+            "caption": "Runtime checks catch erased TypeScript mismatches and negative heights.",
+            "activeIds": [
+              "bad"
+            ],
+            "activePath": [
+              "bad",
+              "g2"
+            ],
+            "callout": "{\"success\":false,\"data\":null,\"errors\":[\"id_st…",
+            "calloutTargetId": "bad",
+            "values": {
+              "bad": "{\"success\":false,\"data\":null,\"errors\":[\"id_st…"
             },
-            "right": {
-              "code": "parseSduiContract({ id: 99, kind: 'EVAL_JS', heightPx: -10 })",
-              "result": "Bad   -> approved=false | errors=id_string,kind_enum,height_positive",
-              "tone": "error",
-              "checks": ["Field errors"]
-            }
+            "tones": {
+              "bad": "error"
+            },
+            "statusBadge": "ZOD REJECTED"
           },
           {
-            "at": "say6",
-            "caption": "The governance gate approves valid contracts while listing every failed field.",
-            "left": {
-              "code": "g1.approved === true",
-              "result": "Valid -> approved=true | kind=CTA | h=120",
-              "tone": "ok",
-              "checks": ["kind=CTA, h=120"]
+            "at": "say7",
+            "caption": "The gate approves valid contracts while listing every failed field.",
+            "activeIds": [
+              "good",
+              "bad"
+            ],
+            "callout": "{\"success\":true,\"data\":{\"id\":\"hero-1\",\"kind\":…",
+            "calloutTargetId": "good",
+            "values": {
+              "good": "{\"success\":true,\"data\":{\"id\":\"hero-1\",\"kind\":…",
+              "g2": "{\"approved\":false,\"teamType\":\"Platform\",\"ciPa…"
             },
-            "right": {
-              "code": "g2.errors",
-              "result": "Bad   -> approved=false | errors=id_string,kind_enum,height_positive",
-              "tone": "error",
-              "checks": ["Three violations"]
-            }
+            "tones": {
+              "good": "ok",
+              "g2": "error"
+            },
+            "statusBadge": "PRE-FLIGHT AUDIT"
           },
           {
-            "at": "say8",
-            "caption": "Contract parsing validates real types and enums instead of trivial booleans.",
-            "left": {
-              "code": "SduiWidgetContract.parse(payload)",
-              "result": "Valid -> approved=true | kind=CTA | h=120",
-              "tone": "ok",
-              "checks": ["Safe contract"]
+            "at": "say9",
+            "caption": "Contract parsing checks real types and enums instead of trivial booleans.",
+            "activeIds": [
+              "good",
+              "g1",
+              "g2"
+            ],
+            "callout": "Valid -> approved=true | kind=CTA | h=120",
+            "calloutTargetId": "g1",
+            "values": {
+              "good": "{\"success\":true,\"data\":{\"id\":\"hero-1\",\"kind\":…",
+              "bad": "{\"success\":false,\"data\":null,\"errors\":[\"id_st…"
             },
-            "right": {
-              "code": "errors: id_string,kind_enum,height_positive",
-              "result": "Bad   -> approved=false | errors=id_string,kind_enum,height_positive",
-              "tone": "error",
-              "checks": ["Blocked release"]
-            }
+            "tones": {
+              "good": "ok",
+              "bad": "error"
+            },
+            "statusBadge": "STRICT SCHEMA"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -483,115 +1083,236 @@
       "codeHash": "594a39fd89a6fa65700a3f05045de0e136167346eebdb1c86c814381c4bebfa0",
       "spec": {
         "template": "boxes",
-        "title": "Executive Net-Margin FinOps Defense",
+        "title": "Net-Margin FinOps ROI Modeling & Executive Payback Metrics",
         "boxes": [
-          { "id": "infra", "label": "netInfraSavings", "tappable": true },
-          { "id": "profit", "label": "incrementalGrossProfit", "tappable": true },
-          { "id": "roi", "label": "netRoiPct", "tappable": true },
-          { "id": "payback", "label": "paybackMonths", "tappable": true }
+          {
+            "id": "netInfraSavings",
+            "label": "netInfraSavings",
+            "tappable": true
+          },
+          {
+            "id": "incrementalGrossProfit",
+            "label": "incrementalGrossProfit",
+            "tappable": true
+          },
+          {
+            "id": "annualNetBenefit",
+            "label": "annualNetBenefit",
+            "tappable": true
+          },
+          {
+            "id": "netRoiPct",
+            "label": "netRoiPct",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Margin adjustment converts incremental revenue lift into genuine gross profit.",
+            "caption": "Margin adjustment turns incremental revenue lift into genuine gross profit.",
             "values": {
-              "infra": { "text": "legacyOriginUsd" },
-              "profit": { "text": "grossMarginRate" },
-              "roi": { "text": "netRoiPct" },
-              "payback": { "text": "paybackMonths" }
+              "netInfraSavings": {
+                "var": "netInfraSavings",
+                "line": 12,
+                "hit": 1
+              },
+              "incrementalGrossProfit": {
+                "var": "incrementalGrossProfit",
+                "line": 13,
+                "hit": 1
+              },
+              "annualNetBenefit": {
+                "var": "annualNetBenefit",
+                "line": 14,
+                "hit": 1
+              },
+              "netRoiPct": {
+                "var": "netRoiPct",
+                "line": 15,
+                "hit": 1
+              }
             },
-            "tones": { "infra": "idle", "profit": "ok", "roi": "idle", "payback": "idle" }
+            "tones": {
+              "incrementalGrossProfit": "ok"
+            }
           },
           {
             "at": "say3",
             "caption": "Net infrastructure savings subtract new edge operating costs honestly.",
             "values": {
-              "infra": { "text": "newEdgeCostUsd" },
-              "profit": { "text": "incrementalGrossProfit" },
-              "roi": { "text": "netRoiPct" },
-              "payback": { "text": "paybackMonths" }
+              "netInfraSavings": {
+                "var": "netInfraSavings",
+                "line": 12,
+                "hit": 1
+              },
+              "incrementalGrossProfit": {
+                "var": "incrementalGrossProfit",
+                "line": 13,
+                "hit": 1
+              },
+              "annualNetBenefit": {
+                "var": "annualNetBenefit",
+                "line": 14,
+                "hit": 1
+              },
+              "netRoiPct": {
+                "var": "netRoiPct",
+                "line": 15,
+                "hit": 1
+              }
             },
-            "tones": { "infra": "ok", "profit": "ok", "roi": "data", "payback": "idle" }
+            "tones": {
+              "netInfraSavings": "ok",
+              "annualNetBenefit": "ok"
+            }
           },
           {
             "at": "say4",
             "caption": "Subtracting build cost yields accurate net return and fast payback.",
             "values": {
-              "infra": { "out": 2 },
-              "profit": { "out": 2 },
-              "roi": { "out": 2 },
-              "payback": { "out": 2 }
+              "netInfraSavings": {
+                "var": "paybackMonths",
+                "line": 16,
+                "hit": 1
+              },
+              "incrementalGrossProfit": {
+                "var": "incrementalGrossProfit",
+                "line": 13,
+                "hit": 1
+              },
+              "annualNetBenefit": {
+                "var": "annualNetBenefit",
+                "line": 14,
+                "hit": 1
+              },
+              "netRoiPct": {
+                "var": "netRoiPct",
+                "line": 15,
+                "hit": 1
+              }
             },
-            "tones": { "infra": "ok", "profit": "ok", "roi": "ok", "payback": "ok" }
+            "tones": {
+              "netRoiPct": "ok"
+            }
           },
           {
-            "at": "say8",
-            "caption": "Verified technical budgets pair cleanly with conservative executive financials.",
+            "at": "say9",
+            "caption": "Latency and breaker verification pairs cleanly with financial returns.",
             "values": {
-              "infra": { "out": 1 },
-              "profit": { "out": 2 },
-              "roi": { "out": 2 },
-              "payback": { "out": 2 }
+              "netInfraSavings": {
+                "var": "lat",
+                "line": 20,
+                "hit": 1
+              },
+              "incrementalGrossProfit": {
+                "var": "cbClosed",
+                "line": 21,
+                "hit": 1
+              },
+              "annualNetBenefit": {
+                "var": "cbOpen",
+                "line": 22,
+                "hit": 1
+              },
+              "netRoiPct": {
+                "var": "fin",
+                "line": 23,
+                "hit": 1
+              }
             },
-            "tones": { "infra": "ok", "profit": "ok", "roi": "ok", "payback": "ok" }
+            "tones": {
+              "netInfraSavings": "ok",
+              "incrementalGrossProfit": "ok",
+              "annualNetBenefit": "error",
+              "netRoiPct": "ok"
+            }
           }
         ]
       },
       "filled": {
         "template": "boxes",
-        "title": "Executive Net-Margin FinOps Defense",
+        "title": "Net-Margin FinOps ROI Modeling & Executive Payback Metrics",
         "boxes": [
-          { "id": "infra", "label": "netInfraSavings", "tappable": true },
-          { "id": "profit", "label": "incrementalGrossProfit", "tappable": true },
-          { "id": "roi", "label": "netRoiPct", "tappable": true },
-          { "id": "payback", "label": "paybackMonths", "tappable": true }
+          {
+            "id": "netInfraSavings",
+            "label": "netInfraSavings",
+            "tappable": true
+          },
+          {
+            "id": "incrementalGrossProfit",
+            "label": "incrementalGrossProfit",
+            "tappable": true
+          },
+          {
+            "id": "annualNetBenefit",
+            "label": "annualNetBenefit",
+            "tappable": true
+          },
+          {
+            "id": "netRoiPct",
+            "label": "netRoiPct",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Margin adjustment converts incremental revenue lift into genuine gross profit.",
+            "caption": "Margin adjustment turns incremental revenue lift into genuine gross profit.",
             "values": {
-              "infra": "legacyOriginUsd",
-              "profit": "grossMarginRate",
-              "roi": "netRoiPct",
-              "payback": "paybackMonths"
+              "netInfraSavings": "1400000",
+              "incrementalGrossProfit": "900000",
+              "annualNetBenefit": "2300000",
+              "netRoiPct": "283.33"
             },
-            "tones": { "infra": "idle", "profit": "ok", "roi": "idle", "payback": "idle" }
+            "tones": {
+              "incrementalGrossProfit": "ok"
+            }
           },
           {
             "at": "say3",
             "caption": "Net infrastructure savings subtract new edge operating costs honestly.",
             "values": {
-              "infra": "newEdgeCostUsd",
-              "profit": "incrementalGrossProfit",
-              "roi": "netRoiPct",
-              "payback": "paybackMonths"
+              "netInfraSavings": "1400000",
+              "incrementalGrossProfit": "900000",
+              "annualNetBenefit": "2300000",
+              "netRoiPct": "283.33"
             },
-            "tones": { "infra": "ok", "profit": "ok", "roi": "data", "payback": "idle" }
+            "tones": {
+              "netInfraSavings": "ok",
+              "annualNetBenefit": "ok"
+            }
           },
           {
             "at": "say4",
             "caption": "Subtracting build cost yields accurate net return and fast payback.",
             "values": {
-              "infra": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo",
-              "profit": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo",
-              "roi": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo",
-              "payback": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo"
+              "netInfraSavings": "3.1",
+              "incrementalGrossProfit": "900000",
+              "annualNetBenefit": "2300000",
+              "netRoiPct": "283.33"
             },
-            "tones": { "infra": "ok", "profit": "ok", "roi": "ok", "payback": "ok" }
+            "tones": {
+              "netRoiPct": "ok"
+            }
           },
           {
-            "at": "say8",
-            "caption": "Verified technical budgets pair cleanly with conservative executive financials.",
+            "at": "say9",
+            "caption": "Latency and breaker verification pairs cleanly with financial returns.",
             "values": {
-              "infra": "Tech -> lat=40.5ms(true) | cb=CLOSED->OPEN",
-              "profit": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo",
-              "roi": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo",
-              "payback": "FinOps -> netInfra=USD 1400000 | grossProfit=USD 900000 | annualNet=USD 2300000 | netRoi=283.33% | payback=3.1mo"
+              "netInfraSavings": "{\"totalDuration\":40.5,\"withinBudget\":true}",
+              "incrementalGrossProfit": "{\"state\":\"CLOSED\",\"canRoutePrimary\":true}",
+              "annualNetBenefit": "{\"state\":\"OPEN\",\"canRoutePrimary\":false}",
+              "netRoiPct": "{\"netInfraSavings\":1400000,\"incrementalGrossP…"
             },
-            "tones": { "infra": "ok", "profit": "ok", "roi": "ok", "payback": "ok" }
+            "tones": {
+              "netInfraSavings": "ok",
+              "incrementalGrossProfit": "ok",
+              "annualNetBenefit": "error",
+              "netRoiPct": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

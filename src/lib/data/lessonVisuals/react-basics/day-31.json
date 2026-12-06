@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 31,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T12:25:00.000Z",
   "entries": [
     {
       "partIndex": 0,
@@ -18,13 +22,18 @@
             "caption": "Recursive stack rendering locks the main thread until every row finishes.",
             "left": {
               "code": "runSyncStack(12, 2) -> runs all rows nonstop",
-              "result": { "var": "syncRes", "line": 25 },
+              "result": {
+                "var": "syncRes",
+                "line": 25
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Split rendering into small pausable Fiber units",
-              "result": { "text": "Fiber" },
+              "result": {
+                "text": "Fiber"
+              },
               "tone": "ok",
               "checks": []
             }
@@ -34,13 +43,18 @@
             "caption": "Fiber replaces call-stack recursion with pausable unit-by-unit work.",
             "left": {
               "code": "Call stack cannot pause mid-list",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Each component becomes a small Fiber node object",
-              "result": { "var": "fiberRes", "line": 26 },
+              "result": {
+                "var": "fiberRes",
+                "line": 26
+              },
               "tone": "ok",
               "checks": []
             }
@@ -50,13 +64,17 @@
             "caption": "Synchronous rendering blows past the frame budget and stalls keystrokes.",
             "left": {
               "code": "blockedMs = 24ms (> 16.67ms budget)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Yield after every short cooperative slice",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
               "checks": []
             }
@@ -66,13 +84,17 @@
             "caption": "Fiber slices yield rapidly so typing stays inside the frame budget.",
             "left": {
               "code": "runSyncStack(12, 2) -> droppedFrame=true",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "runFiberSlices(12, 2, 4) -> wait=4ms, droppedFrame=false",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
               "checks": []
             }
@@ -90,13 +112,13 @@
             "caption": "Recursive stack rendering locks the main thread until every row finishes.",
             "left": {
               "code": "runSyncStack(12, 2) -> runs all rows nonstop",
-              "result": "Locked for full 24ms with zero pause points",
+              "result": "blockedMs=24, keystrokeWaitMs=24, droppedFrame=true",
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Split rendering into small pausable Fiber units",
-              "result": "Ready to yield between tiny work slices",
+              "result": "Fiber splits work into pausable slices",
               "tone": "ok",
               "checks": []
             }
@@ -112,7 +134,7 @@
             },
             "right": {
               "code": "Each component becomes a small Fiber node object",
-              "result": "6 cooperative slices, 4ms per slice",
+              "result": "slices=6, keystrokeWaitMs=4, droppedFrame=false",
               "tone": "ok",
               "checks": []
             }
@@ -157,114 +179,275 @@
       "partTitle": "Linked Fiber Nodes: child, sibling, return & Building linkFiberNodes()",
       "codeHash": "5d308c79fc827b21c4b009080a3b575110a5a8f9f35c6af785ae761527101bf4",
       "spec": {
-        "template": "flow",
-        "title": "Linked Fiber Tree: hostRoot -> appFiber -> headerFiber",
+        "template": "tree-graph",
+        "title": "Linked Fiber Tree: hostRoot -> appFiber -> headerFiber / sidebar",
         "nodes": [
-          { "id": "hostRoot", "label": "hostRoot", "tappable": true },
-          { "id": "appFiber", "label": "appFiber", "tappable": true },
-          { "id": "headerFiber", "label": "headerFiber", "tappable": true }
+          {
+            "id": "hostRoot",
+            "label": "hostRoot"
+          },
+          {
+            "id": "appFiber",
+            "label": "appFiber"
+          },
+          {
+            "id": "headerFiber",
+            "label": "headerFiber"
+          },
+          {
+            "id": "sidebar",
+            "label": "sidebar"
+          },
+          {
+            "id": "leafFiber",
+            "label": "leafFiber"
+          }
+        ],
+        "edges": [
+          [
+            "hostRoot",
+            "appFiber"
+          ],
+          [
+            "appFiber",
+            "headerFiber"
+          ],
+          [
+            "headerFiber",
+            "sidebar"
+          ],
+          [
+            "headerFiber",
+            "leafFiber"
+          ],
+          [
+            "appFiber",
+            "sidebar"
+          ]
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Connect every Fiber node using child, sibling, and return pointer fields.",
-            "values": {
-              "hostRoot": { "var": "hostRoot", "line": 5 },
-              "appFiber": { "var": "appFiber", "line": 6 },
-              "headerFiber": { "var": "headerFiber", "line": 7 }
-            },
-            "tones": { "hostRoot": "data", "appFiber": "data", "headerFiber": "data" },
-            "arrows": [["hostRoot", "appFiber"], ["appFiber", "headerFiber"]]
+            "activeNodeId": "hostRoot",
+            "visitedNodeIds": [
+              "hostRoot"
+            ],
+            "activeEdge": [
+              "hostRoot",
+              "appFiber"
+            ],
+            "tones": {
+              "hostRoot": "data",
+              "appFiber": "data",
+              "headerFiber": "idle",
+              "sidebar": "idle",
+              "leafFiber": "idle"
+            }
           },
           {
             "at": "say4",
             "caption": "Point child downward to the first child or null on a leaf component.",
-            "values": {
-              "hostRoot": { "out": 1 },
-              "appFiber": { "out": 2 },
-              "headerFiber": { "out": 4 }
-            },
-            "tones": { "hostRoot": "ok", "appFiber": "ok", "headerFiber": "data" },
-            "arrows": [["hostRoot", "appFiber"]]
+            "activeNodeId": "headerFiber",
+            "visitedNodeIds": [
+              "hostRoot",
+              "appFiber",
+              "headerFiber"
+            ],
+            "activeEdge": [
+              "appFiber",
+              "headerFiber"
+            ],
+            "tones": {
+              "hostRoot": "ok",
+              "appFiber": "ok",
+              "headerFiber": "data",
+              "sidebar": "idle",
+              "leafFiber": "idle"
+            }
           },
           {
-            "at": "say6",
-            "caption": "Store the parent link in return so finished children climb back cleanly.",
-            "values": {
-              "hostRoot": { "text": "null" },
-              "appFiber": { "text": "Root" },
-              "headerFiber": { "out": 3 }
-            },
-            "tones": { "hostRoot": "idle", "appFiber": "ok", "headerFiber": "ok" },
-            "arrows": [["appFiber", "headerFiber"]]
+            "at": "say5",
+            "caption": "Slide sideways along sibling pointers to visit neighbor nodes under App.",
+            "activeNodeId": "sidebar",
+            "visitedNodeIds": [
+              "hostRoot",
+              "appFiber",
+              "headerFiber",
+              "sidebar"
+            ],
+            "activeEdge": [
+              "headerFiber",
+              "sidebar"
+            ],
+            "tones": {
+              "hostRoot": "ok",
+              "appFiber": "ok",
+              "headerFiber": "ok",
+              "sidebar": "data",
+              "leafFiber": "idle"
+            }
           },
           {
             "at": "say12",
             "caption": "Map parent to return while returning child and sibling in linkFiberNodes.",
-            "values": {
-              "hostRoot": { "out": 1 },
-              "appFiber": { "out": 2 },
-              "headerFiber": { "out": 3 }
-            },
-            "tones": { "hostRoot": "ok", "appFiber": "ok", "headerFiber": "ok" },
-            "arrows": [["hostRoot", "appFiber"], ["appFiber", "headerFiber"]]
+            "activeNodeId": "appFiber",
+            "visitedNodeIds": [
+              "hostRoot",
+              "appFiber",
+              "headerFiber",
+              "sidebar",
+              "leafFiber"
+            ],
+            "activeEdge": [
+              "appFiber",
+              "sidebar"
+            ],
+            "tones": {
+              "hostRoot": "ok",
+              "appFiber": "ok",
+              "headerFiber": "ok",
+              "sidebar": "ok",
+              "leafFiber": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Linked Fiber Tree: hostRoot -> appFiber -> headerFiber",
+        "template": "tree-graph",
+        "title": "Linked Fiber Tree: hostRoot -> appFiber -> headerFiber / sidebar",
         "nodes": [
-          { "id": "hostRoot", "label": "hostRoot", "tappable": true },
-          { "id": "appFiber", "label": "appFiber", "tappable": true },
-          { "id": "headerFiber", "label": "headerFiber", "tappable": true }
+          {
+            "id": "hostRoot",
+            "label": "hostRoot"
+          },
+          {
+            "id": "appFiber",
+            "label": "appFiber"
+          },
+          {
+            "id": "headerFiber",
+            "label": "headerFiber"
+          },
+          {
+            "id": "sidebar",
+            "label": "sidebar"
+          },
+          {
+            "id": "leafFiber",
+            "label": "leafFiber"
+          }
+        ],
+        "edges": [
+          [
+            "hostRoot",
+            "appFiber"
+          ],
+          [
+            "appFiber",
+            "headerFiber"
+          ],
+          [
+            "headerFiber",
+            "sidebar"
+          ],
+          [
+            "headerFiber",
+            "leafFiber"
+          ],
+          [
+            "appFiber",
+            "sidebar"
+          ]
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Connect every Fiber node using child, sibling, and return pointer fields.",
-            "values": {
-              "hostRoot": "{ child: 'App', sibling: null, return: null }",
-              "appFiber": "{ child: 'App', sibling: null, return: 'Root' }",
-              "headerFiber": "{ child: 'Header', sibling: 'Sidebar', return: 'App' }"
-            },
-            "tones": { "hostRoot": "data", "appFiber": "data", "headerFiber": "data" },
-            "arrows": [["hostRoot", "appFiber"], ["appFiber", "headerFiber"]]
+            "activeNodeId": "hostRoot",
+            "visitedNodeIds": [
+              "hostRoot"
+            ],
+            "activeEdge": [
+              "hostRoot",
+              "appFiber"
+            ],
+            "tones": {
+              "hostRoot": "data",
+              "appFiber": "data",
+              "headerFiber": "idle",
+              "sidebar": "idle",
+              "leafFiber": "idle"
+            }
           },
           {
             "at": "say4",
             "caption": "Point child downward to the first child or null on a leaf component.",
-            "values": {
-              "hostRoot": "hostRoot -> return=null, child=App, sibling=null",
-              "appFiber": "appFiber -> return=Root, child=App, sibling=null",
-              "headerFiber": "leafFiber -> return=Header, child=null, sibling=NavLinks"
-            },
-            "tones": { "hostRoot": "ok", "appFiber": "ok", "headerFiber": "data" },
-            "arrows": [["hostRoot", "appFiber"]]
+            "activeNodeId": "headerFiber",
+            "visitedNodeIds": [
+              "hostRoot",
+              "appFiber",
+              "headerFiber"
+            ],
+            "activeEdge": [
+              "appFiber",
+              "headerFiber"
+            ],
+            "tones": {
+              "hostRoot": "ok",
+              "appFiber": "ok",
+              "headerFiber": "data",
+              "sidebar": "idle",
+              "leafFiber": "idle"
+            }
           },
           {
-            "at": "say6",
-            "caption": "Store the parent link in return so finished children climb back cleanly.",
-            "values": {
-              "hostRoot": "Top HostRoot has return = null",
-              "appFiber": "Points upward via return = 'Root'",
-              "headerFiber": "headerFiber -> return=App, child=Header, sibling=Sidebar"
-            },
-            "tones": { "hostRoot": "idle", "appFiber": "ok", "headerFiber": "ok" },
-            "arrows": [["appFiber", "headerFiber"]]
+            "at": "say5",
+            "caption": "Slide sideways along sibling pointers to visit neighbor nodes under App.",
+            "activeNodeId": "sidebar",
+            "visitedNodeIds": [
+              "hostRoot",
+              "appFiber",
+              "headerFiber",
+              "sidebar"
+            ],
+            "activeEdge": [
+              "headerFiber",
+              "sidebar"
+            ],
+            "tones": {
+              "hostRoot": "ok",
+              "appFiber": "ok",
+              "headerFiber": "ok",
+              "sidebar": "data",
+              "leafFiber": "idle"
+            }
           },
           {
             "at": "say12",
             "caption": "Map parent to return while returning child and sibling in linkFiberNodes.",
-            "values": {
-              "hostRoot": "hostRoot -> return=null, child=App, sibling=null",
-              "appFiber": "appFiber -> return=Root, child=App, sibling=null",
-              "headerFiber": "headerFiber -> return=App, child=Header, sibling=Sidebar"
-            },
-            "tones": { "hostRoot": "ok", "appFiber": "ok", "headerFiber": "ok" },
-            "arrows": [["hostRoot", "appFiber"], ["appFiber", "headerFiber"]]
+            "activeNodeId": "appFiber",
+            "visitedNodeIds": [
+              "hostRoot",
+              "appFiber",
+              "headerFiber",
+              "sidebar",
+              "leafFiber"
+            ],
+            "activeEdge": [
+              "appFiber",
+              "sidebar"
+            ],
+            "tones": {
+              "hostRoot": "ok",
+              "appFiber": "ok",
+              "headerFiber": "ok",
+              "sidebar": "ok",
+              "leafFiber": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -272,106 +455,214 @@
       "partTitle": "Double Buffering: current vs workInProgress & Atomic Commit Swap",
       "codeHash": "191efe6c9a36a290fa97438d8343640770e9dd9e6ab6dbbc1e82221ea6296fdf",
       "spec": {
-        "template": "boxes",
-        "title": "Double Buffering: Live current Tree vs Off-Screen workInProgress Draft",
-        "boxes": [
-          { "id": "root", "label": "root", "tappable": true },
-          { "id": "draft", "label": "draft", "tappable": true },
-          { "id": "commitSwap", "label": "commitSwap", "tappable": true }
+        "template": "states",
+        "title": "Double Buffering: current vs workInProgress & Atomic Commit Swap",
+        "states": [
+          {
+            "id": "live",
+            "label": "current (Live)",
+            "summary": "Visible screen stays untouched at v1: 100 jobs"
+          },
+          {
+            "id": "drafting",
+            "label": "workInProgress",
+            "summary": "Off-screen twin builds v2: 12 React jobs privately"
+          },
+          {
+            "id": "committed",
+            "label": "Commit Swap",
+            "summary": "root.current = finishedDraft promotes v2 atomically"
+          },
+          {
+            "id": "recycled",
+            "label": "alternate Reuse",
+            "summary": "Old v1 tree stays attached as .alternate for reuse"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Keep the live current tree untouched so the screen never tears mid-render.",
-            "values": {
-              "root": { "var": "root", "line": 18 },
-              "draft": { "text": "v1: 100 jobs" },
-              "commitSwap": { "out": 1 }
+            "currentState": "live",
+            "transition": {
+              "from": "live",
+              "to": "live",
+              "label": {
+                "out": 1
+              }
             },
-            "tones": { "root": "ok", "draft": "idle", "commitSwap": "data" }
+            "tone": "ok",
+            "summary": "Live current tree keeps showing v1: 100 jobs without tearing.",
+            "summaries": {
+              "live": "Visible screen holds v1: 100 jobs steadily",
+              "drafting": "Twin alternate waits backstage",
+              "committed": "Waiting for finished draft",
+              "recycled": "Linked via .alternate twin pointer"
+            }
           },
           {
             "at": "say5",
             "caption": "Build new filtered rows privately off-screen inside workInProgress.",
-            "values": {
-              "root": { "out": 1 },
-              "draft": { "var": "draft", "line": 19 },
-              "commitSwap": { "out": 2 }
+            "currentState": "drafting",
+            "transition": {
+              "from": "live",
+              "to": "drafting",
+              "label": {
+                "out": 2
+              }
             },
-            "tones": { "root": "ok", "draft": "data", "commitSwap": "data" }
+            "tone": "data",
+            "summary": "prepareDraft updates workInProgress to v2: 12 React jobs off-screen.",
+            "summaries": {
+              "live": "Screen still renders v1: 100 jobs cleanly",
+              "drafting": "Drafting v2: 12 React jobs off-screen",
+              "committed": "Waits until every Fiber unit completes",
+              "recycled": "Twin stays paired for instant flip"
+            }
           },
           {
             "at": "say7",
             "caption": "Flip the single root pointer atomically at Commit once the draft is ready.",
-            "values": {
-              "root": { "out": 3 },
-              "draft": { "text": "v2: 12 React jobs" },
-              "commitSwap": { "out": 3 }
+            "currentState": "committed",
+            "transition": {
+              "from": "drafting",
+              "to": "committed",
+              "label": {
+                "out": 3
+              }
             },
-            "tones": { "root": "ok", "draft": "ok", "commitSwap": "ok" }
+            "tone": "ok",
+            "summary": "commitSwap flips root.current to v2: 12 React jobs atomically.",
+            "summaries": {
+              "live": "Promoted cleanly via single pointer swap",
+              "drafting": "Draft finished and moved to front stage",
+              "committed": "root.current now points to v2: 12 React jobs",
+              "recycled": "Previous v1 tree becomes .alternate"
+            }
           },
           {
             "at": "say13",
             "caption": "Recycle the old current tree via alternate for the next render draft.",
-            "values": {
-              "root": { "out": 3 },
-              "draft": { "out": 4 },
-              "commitSwap": { "text": "alternate" }
+            "currentState": "recycled",
+            "transition": {
+              "from": "committed",
+              "to": "recycled",
+              "label": {
+                "var": "current",
+                "line": 2
+              }
             },
-            "tones": { "root": "ok", "draft": "data", "commitSwap": "ok" }
+            "tone": "data",
+            "summary": "Old v1 tree stays attached as root.current.alternate for reuse.",
+            "summaries": {
+              "live": "Serving v2: 12 React jobs on screen",
+              "drafting": "Next update will reuse recycled nodes",
+              "committed": "Commit completed with zero torn frames",
+              "recycled": "root.current.alternate holds v1: 100 jobs"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Double Buffering: Live current Tree vs Off-Screen workInProgress Draft",
-        "boxes": [
-          { "id": "root", "label": "root", "tappable": true },
-          { "id": "draft", "label": "draft", "tappable": true },
-          { "id": "commitSwap", "label": "commitSwap", "tappable": true }
+        "template": "states",
+        "title": "Double Buffering: current vs workInProgress & Atomic Commit Swap",
+        "states": [
+          {
+            "id": "live",
+            "label": "current (Live)",
+            "summary": "Visible screen stays untouched at v1: 100 jobs"
+          },
+          {
+            "id": "drafting",
+            "label": "workInProgress",
+            "summary": "Off-screen twin builds v2: 12 React jobs privately"
+          },
+          {
+            "id": "committed",
+            "label": "Commit Swap",
+            "summary": "root.current = finishedDraft promotes v2 atomically"
+          },
+          {
+            "id": "recycled",
+            "label": "alternate Reuse",
+            "summary": "Old v1 tree stays attached as .alternate for reuse"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Keep the live current tree untouched so the screen never tears mid-render.",
-            "values": {
-              "root": "current -> 'v1: 100 jobs' (visible screen)",
-              "draft": "Twin alternate waiting backstage",
-              "commitSwap": "mid-render screen -> v1: 100 jobs"
+            "currentState": "live",
+            "transition": {
+              "from": "live",
+              "to": "live",
+              "label": "mid-render screen -> v1: 100 jobs"
             },
-            "tones": { "root": "ok", "draft": "idle", "commitSwap": "data" }
+            "tone": "ok",
+            "summary": "Live current tree keeps showing v1: 100 jobs without tearing.",
+            "summaries": {
+              "live": "Visible screen holds v1: 100 jobs steadily",
+              "drafting": "Twin alternate waits backstage",
+              "committed": "Waiting for finished draft",
+              "recycled": "Linked via .alternate twin pointer"
+            }
           },
           {
             "at": "say5",
             "caption": "Build new filtered rows privately off-screen inside workInProgress.",
-            "values": {
-              "root": "mid-render screen -> v1: 100 jobs",
-              "draft": "wip draft building 'v2: 12 React jobs'",
-              "commitSwap": "mid-render draft -> v2: 12 React jobs"
+            "currentState": "drafting",
+            "transition": {
+              "from": "live",
+              "to": "drafting",
+              "label": "mid-render draft -> v2: 12 React jobs"
             },
-            "tones": { "root": "ok", "draft": "data", "commitSwap": "data" }
+            "tone": "data",
+            "summary": "prepareDraft updates workInProgress to v2: 12 React jobs off-screen.",
+            "summaries": {
+              "live": "Screen still renders v1: 100 jobs cleanly",
+              "drafting": "Drafting v2: 12 React jobs off-screen",
+              "committed": "Waits until every Fiber unit completes",
+              "recycled": "Twin stays paired for instant flip"
+            }
           },
           {
             "at": "say7",
             "caption": "Flip the single root pointer atomically at Commit once the draft is ready.",
-            "values": {
-              "root": "after atomic commit -> v2: 12 React jobs",
-              "draft": "Finished draft promoted to live current!",
-              "commitSwap": "root.current = finishedDraft (instant flip)"
+            "currentState": "committed",
+            "transition": {
+              "from": "drafting",
+              "to": "committed",
+              "label": "after atomic commit -> v2: 12 React jobs"
             },
-            "tones": { "root": "ok", "draft": "ok", "commitSwap": "ok" }
+            "tone": "ok",
+            "summary": "commitSwap flips root.current to v2: 12 React jobs atomically.",
+            "summaries": {
+              "live": "Promoted cleanly via single pointer swap",
+              "drafting": "Draft finished and moved to front stage",
+              "committed": "root.current now points to v2: 12 React jobs",
+              "recycled": "Previous v1 tree becomes .alternate"
+            }
           },
           {
             "at": "say13",
             "caption": "Recycle the old current tree via alternate for the next render draft.",
-            "values": {
-              "root": "after atomic commit -> v2: 12 React jobs",
-              "draft": "recycled alternate -> v1: 100 jobs",
-              "commitSwap": "Old nodes reused cleanly via .alternate"
+            "currentState": "recycled",
+            "transition": {
+              "from": "committed",
+              "to": "recycled",
+              "label": "{\"label\":\"v1: 100 jobs\",\"alternate\":null}"
             },
-            "tones": { "root": "ok", "draft": "data", "commitSwap": "ok" }
+            "tone": "data",
+            "summary": "Old v1 tree stays attached as root.current.alternate for reuse.",
+            "summaries": {
+              "live": "Serving v2: 12 React jobs on screen",
+              "drafting": "Next update will reuse recycled nodes",
+              "committed": "Commit completed with zero torn frames",
+              "recycled": "root.current.alternate holds v1: 100 jobs"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -379,106 +670,256 @@
       "partTitle": "Cooperative 5ms Slicing & Priority Lanes with classifyLane()",
       "codeHash": "f43cf13f491ecde6dcf46d9308f99a547fb93cbe48c9dd05ff311510f790b1fa",
       "spec": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Priority Lanes Classifier & Cooperative Yield Guard",
-        "boxes": [
-          { "id": "samples", "label": "samples", "tappable": true },
-          { "id": "classifyLane", "label": "classifyLane", "tappable": true },
-          { "id": "shouldYield", "label": "shouldYield", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Frame Timing Budget",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "samples",
+            "label": "samples",
+            "groupId": "main",
+            "subtitle": "Priority lane samples",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "classifyLane",
+            "label": "classifyLane",
+            "groupId": "main",
+            "subtitle": "Assign fiber lane",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "shouldYield",
+            "label": "shouldYield",
+            "groupId": "main",
+            "subtitle": "5ms slice yield check",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "samples",
+            "to": "classifyLane"
+          },
+          {
+            "from": "classifyLane",
+            "to": "shouldYield"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Check shouldYield after each Fiber unit so browser input runs smoothly.",
+            "activeNodeId": "samples",
+            "activeGroupId": "main",
             "values": {
-              "samples": { "text": "3" },
-              "classifyLane": { "text": "urgent" },
-              "shouldYield": { "out": 2 }
+              "samples": {
+                "text": "3"
+              },
+              "classifyLane": {
+                "text": "urgent"
+              },
+              "shouldYield": {
+                "out": 2
+              }
             },
-            "tones": { "samples": "data", "classifyLane": "ok", "shouldYield": "ok" }
+            "tones": {
+              "samples": "data",
+              "classifyLane": "ok",
+              "shouldYield": "ok"
+            }
           },
           {
             "at": "say9",
             "caption": "Sort lane IDs into urgent, transition, or idle using classifyLane.",
+            "activeNodeId": "samples",
+            "activeGroupId": "main",
             "values": {
-              "samples": { "var": "samples", "line": 11 },
-              "classifyLane": { "out": 1 },
-              "shouldYield": { "text": "5" }
+              "samples": {
+                "var": "samples",
+                "line": 11
+              },
+              "classifyLane": {
+                "out": 1
+              },
+              "shouldYield": {
+                "text": "5"
+              }
             },
-            "tones": { "samples": "data", "classifyLane": "ok", "shouldYield": "data" }
+            "tones": {
+              "samples": "data",
+              "classifyLane": "ok",
+              "shouldYield": "data"
+            }
           },
           {
             "at": "say13",
             "caption": "Include exact upper boundaries in urgent and transition without off-by-one.",
+            "activeNodeId": "samples",
+            "activeGroupId": "main",
             "values": {
-              "samples": { "text": "2" },
-              "classifyLane": { "text": "transition" },
-              "shouldYield": { "out": 3 }
+              "samples": {
+                "text": "2"
+              },
+              "classifyLane": {
+                "text": "transition"
+              },
+              "shouldYield": {
+                "out": 3
+              }
             },
-            "tones": { "samples": "ok", "classifyLane": "ok", "shouldYield": "error" }
+            "tones": {
+              "samples": "ok",
+              "classifyLane": "ok",
+              "shouldYield": "data"
+            }
           },
           {
             "at": "say14",
             "caption": "Verify all lane boundaries and cooperative yielding cleanly without timers.",
+            "activeNodeId": "samples",
+            "activeGroupId": "main",
             "values": {
-              "samples": { "out": 1 },
-              "classifyLane": { "out": 2 },
-              "shouldYield": { "out": 3 }
+              "samples": {
+                "out": 1
+              },
+              "classifyLane": {
+                "out": 2
+              },
+              "shouldYield": {
+                "out": 3
+              }
             },
-            "tones": { "samples": "ok", "classifyLane": "ok", "shouldYield": "ok" }
+            "tones": {
+              "samples": "ok",
+              "classifyLane": "ok",
+              "shouldYield": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Priority Lanes Classifier & Cooperative Yield Guard",
-        "boxes": [
-          { "id": "samples", "label": "samples", "tappable": true },
-          { "id": "classifyLane", "label": "classifyLane", "tappable": true },
-          { "id": "shouldYield", "label": "shouldYield", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "Frame Timing Budget",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "samples",
+            "label": "samples",
+            "groupId": "main",
+            "subtitle": "Priority lane samples",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "classifyLane",
+            "label": "classifyLane",
+            "groupId": "main",
+            "subtitle": "Assign fiber lane",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "shouldYield",
+            "label": "shouldYield",
+            "groupId": "main",
+            "subtitle": "5ms slice yield check",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "samples",
+            "to": "classifyLane"
+          },
+          {
+            "from": "classifyLane",
+            "to": "shouldYield"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Check shouldYield after each Fiber unit so browser input runs smoothly.",
+            "activeNodeId": "samples",
+            "activeGroupId": "main",
             "values": {
-              "samples": "Elapsed slice time: 3ms (< 5ms limit)",
-              "classifyLane": "Urgent typing jumps ahead on yield",
-              "shouldYield": "yield at 3ms? false (keep working)"
+              "samples": "3",
+              "classifyLane": "urgent",
+              "shouldYield": "yield at 3ms? false"
             },
-            "tones": { "samples": "data", "classifyLane": "ok", "shouldYield": "ok" }
+            "tones": {
+              "samples": "data",
+              "classifyLane": "ok",
+              "shouldYield": "ok"
+            }
           },
           {
             "at": "say9",
             "caption": "Sort lane IDs into urgent, transition, or idle using classifyLane.",
+            "activeNodeId": "samples",
+            "activeGroupId": "main",
             "values": {
-              "samples": "[1, 2, 3, 5, 6, 8] boundary test set",
+              "samples": "[1,2,3,5,6,8]",
               "classifyLane": "lanes -> 1:urgent, 2:urgent, 3:transition, 5:transition, 6:idle, 8:idle",
-              "shouldYield": "5ms cooperative yield threshold"
+              "shouldYield": "5"
             },
-            "tones": { "samples": "data", "classifyLane": "ok", "shouldYield": "data" }
+            "tones": {
+              "samples": "data",
+              "classifyLane": "ok",
+              "shouldYield": "data"
+            }
           },
           {
             "at": "say13",
             "caption": "Include exact upper boundaries in urgent and transition without off-by-one.",
+            "activeNodeId": "samples",
+            "activeGroupId": "main",
             "values": {
-              "samples": "2 -> urgent (<= 2), 5 -> transition (<= 5)",
-              "classifyLane": "6+ -> idle standby background work",
-              "shouldYield": "yield at 5ms? true (pause for browser!)"
+              "samples": "2",
+              "classifyLane": "transition",
+              "shouldYield": "yield at 5ms? true"
             },
-            "tones": { "samples": "ok", "classifyLane": "ok", "shouldYield": "error" }
+            "tones": {
+              "samples": "ok",
+              "classifyLane": "ok",
+              "shouldYield": "data"
+            }
           },
           {
             "at": "say14",
             "caption": "Verify all lane boundaries and cooperative yielding cleanly without timers.",
+            "activeNodeId": "samples",
+            "activeGroupId": "main",
             "values": {
               "samples": "lanes -> 1:urgent, 2:urgent, 3:transition, 5:transition, 6:idle, 8:idle",
               "classifyLane": "yield at 3ms? false",
               "shouldYield": "yield at 5ms? true"
             },
-            "tones": { "samples": "ok", "classifyLane": "ok", "shouldYield": "ok" }
+            "tones": {
+              "samples": "ok",
+              "classifyLane": "ok",
+              "shouldYield": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -486,112 +927,255 @@
       "partTitle": "Tracing the Interruptible Work Loop: Pause, Yield & Resume Cleanly",
       "codeHash": "f168cabba6e9f104e4b71159e6a74627760106d263006112d250e9eaed23e439",
       "spec": {
-        "template": "flow",
-        "title": "Interruptible Work Loop: Root -> performUnitOfWork -> Slice Commit",
-        "nodes": [
-          { "id": "root", "label": "root", "tappable": true },
-          { "id": "performUnitOfWork", "label": "performUnitOfWork", "tappable": true },
-          { "id": "runSlice", "label": "runSlice", "tappable": true }
+        "template": "workflow",
+        "title": "Interruptible Work Loop: Begin Unit -> Slice Check -> Yield/Resume -> Commit",
+        "stages": [
+          {
+            "id": "begin",
+            "name": "Begin Unit",
+            "subtext": "performUnit",
+            "tone": "data"
+          },
+          {
+            "id": "budget",
+            "name": "Slice Check",
+            "subtext": "count < limit",
+            "tone": "data"
+          },
+          {
+            "id": "yield",
+            "name": "Yield/Resume",
+            "subtext": "nextUnit saved",
+            "tone": "ok"
+          },
+          {
+            "id": "commit",
+            "name": "Atomic Commit",
+            "subtext": "remaining null",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Wire every nested component node with exact child, sibling, and return links.",
-            "values": {
-              "root": { "var": "root", "line": 5 },
-              "performUnitOfWork": { "text": "Logo" },
-              "runSlice": { "text": "JobGrid" }
+            "caption": "Wire each component tree node with child, sibling, and return pointers.",
+            "activeStageId": "begin",
+            "statusBadge": {
+              "text": "Logo"
             },
-            "tones": { "root": "data", "performUnitOfWork": "data", "runSlice": "idle" },
-            "arrows": [["root", "performUnitOfWork"]]
+            "throughput": {
+              "var": "completed",
+              "line": 16
+            },
+            "tone": "data"
           },
           {
             "at": "say7",
             "caption": "Trace performUnitOfWork walking child, sibling, and return step by step.",
-            "values": {
-              "root": { "text": "Header" },
-              "performUnitOfWork": { "text": "return" },
-              "runSlice": { "out": 1 }
+            "activeStageId": "budget",
+            "statusBadge": {
+              "var": "count",
+              "line": 33,
+              "hit": 3
             },
-            "tones": { "root": "ok", "performUnitOfWork": "ok", "runSlice": "data" },
-            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
+            "throughput": {
+              "out": 1
+            },
+            "tone": "data"
           },
           {
             "at": "say12",
             "caption": "Climb from nested Logo back through Header return to reach JobGrid.",
-            "values": {
-              "root": { "text": "Logo" },
-              "performUnitOfWork": { "text": "JobGrid" },
-              "runSlice": { "out": 1 }
+            "activeStageId": "yield",
+            "statusBadge": {
+              "text": "JobGrid"
             },
-            "tones": { "root": "data", "performUnitOfWork": "ok", "runSlice": "ok" },
-            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
+            "throughput": {
+              "out": 1
+            },
+            "tone": "ok"
           },
           {
-            "at": "say14",
-            "caption": "Pause cleanly after the first slice and finish committing in the next slice.",
-            "values": {
-              "root": { "out": 1 },
-              "performUnitOfWork": { "text": "Footer" },
-              "runSlice": { "out": 2 }
+            "at": "say15",
+            "caption": "Resume from the saved unit and commit the finished tree atomically.",
+            "activeStageId": "commit",
+            "statusBadge": {
+              "var": "nextUnit",
+              "line": 32,
+              "hit": 5
             },
-            "tones": { "root": "ok", "performUnitOfWork": "ok", "runSlice": "ok" },
-            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
+            "throughput": {
+              "out": 2
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Interruptible Work Loop: Root -> performUnitOfWork -> Slice Commit",
-        "nodes": [
-          { "id": "root", "label": "root", "tappable": true },
-          { "id": "performUnitOfWork", "label": "performUnitOfWork", "tappable": true },
-          { "id": "runSlice", "label": "runSlice", "tappable": true }
+        "template": "workflow",
+        "title": "Interruptible Work Loop: Begin Unit -> Slice Check -> Yield/Resume -> Commit",
+        "stages": [
+          {
+            "id": "begin",
+            "name": "Begin Unit",
+            "subtext": "performUnit",
+            "tone": "data"
+          },
+          {
+            "id": "budget",
+            "name": "Slice Check",
+            "subtext": "count < limit",
+            "tone": "data"
+          },
+          {
+            "id": "yield",
+            "name": "Yield/Resume",
+            "subtext": "nextUnit saved",
+            "tone": "ok"
+          },
+          {
+            "id": "commit",
+            "name": "Atomic Commit",
+            "subtext": "remaining null",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Wire every nested component node with exact child, sibling, and return links.",
-            "values": {
-              "root": "Root -> Header -> Logo + JobGrid + Footer",
-              "performUnitOfWork": "Logo.return = Header (2-level link wired)",
-              "runSlice": "Waiting to walk tree in 3-node slices"
-            },
-            "tones": { "root": "data", "performUnitOfWork": "data", "runSlice": "idle" },
-            "arrows": [["root", "performUnitOfWork"]]
+            "caption": "Wire each component tree node with child, sibling, and return pointers.",
+            "activeStageId": "begin",
+            "statusBadge": "Logo",
+            "throughput": "[]",
+            "tone": "data",
+            "stages": [
+              {
+                "id": "begin",
+                "name": "Begin Unit",
+                "subtext": "performUnit",
+                "tone": "data"
+              },
+              {
+                "id": "budget",
+                "name": "Slice Check",
+                "subtext": "count < limit",
+                "tone": "data"
+              },
+              {
+                "id": "yield",
+                "name": "Yield/Resume",
+                "subtext": "nextUnit saved",
+                "tone": "ok"
+              },
+              {
+                "id": "commit",
+                "name": "Atomic Commit",
+                "subtext": "remaining null",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
             "caption": "Trace performUnitOfWork walking child, sibling, and return step by step.",
-            "values": {
-              "root": "Visits Root -> Header -> Logo first",
-              "performUnitOfWork": "Follows child, then sibling, then climbs return",
-              "runSlice": "Slice 1 done: Root -> Header -> Logo | paused before: JobGrid"
-            },
-            "tones": { "root": "ok", "performUnitOfWork": "ok", "runSlice": "data" },
-            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
+            "activeStageId": "budget",
+            "statusBadge": "3",
+            "throughput": "Slice 1 done: Root -> Header -> Logo | paused before: JobGrid",
+            "tone": "data",
+            "stages": [
+              {
+                "id": "begin",
+                "name": "Begin Unit",
+                "subtext": "performUnit",
+                "tone": "data"
+              },
+              {
+                "id": "budget",
+                "name": "Slice Check",
+                "subtext": "count < limit",
+                "tone": "data"
+              },
+              {
+                "id": "yield",
+                "name": "Yield/Resume",
+                "subtext": "nextUnit saved",
+                "tone": "ok"
+              },
+              {
+                "id": "commit",
+                "name": "Atomic Commit",
+                "subtext": "remaining null",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say12",
             "caption": "Climb from nested Logo back through Header return to reach JobGrid.",
-            "values": {
-              "root": "Logo has no child or sibling",
-              "performUnitOfWork": "Climbs Logo.return -> Header.sibling (JobGrid)!",
-              "runSlice": "Slice 1 pauses cleanly holding nextUnit = JobGrid"
-            },
-            "tones": { "root": "data", "performUnitOfWork": "ok", "runSlice": "ok" },
-            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
+            "activeStageId": "yield",
+            "statusBadge": "JobGrid",
+            "throughput": "Slice 1 done: Root -> Header -> Logo | paused before: JobGrid",
+            "tone": "ok",
+            "stages": [
+              {
+                "id": "begin",
+                "name": "Begin Unit",
+                "subtext": "performUnit",
+                "tone": "data"
+              },
+              {
+                "id": "budget",
+                "name": "Slice Check",
+                "subtext": "count < limit",
+                "tone": "data"
+              },
+              {
+                "id": "yield",
+                "name": "Yield/Resume",
+                "subtext": "nextUnit saved",
+                "tone": "ok"
+              },
+              {
+                "id": "commit",
+                "name": "Atomic Commit",
+                "subtext": "remaining null",
+                "tone": "ok"
+              }
+            ]
           },
           {
-            "at": "say14",
-            "caption": "Pause cleanly after the first slice and finish committing in the next slice.",
-            "values": {
-              "root": "Slice 1 done: Root -> Header -> Logo | paused before: JobGrid",
-              "performUnitOfWork": "Slice 2 processes JobGrid -> Footer -> null",
-              "runSlice": "Slice 2 commit: Root -> Header -> Logo -> JobGrid -> Footer | remaining: null"
-            },
-            "tones": { "root": "ok", "performUnitOfWork": "ok", "runSlice": "ok" },
-            "arrows": [["root", "performUnitOfWork"], ["performUnitOfWork", "runSlice"]]
+            "at": "say15",
+            "caption": "Resume from the saved unit and commit the finished tree atomically.",
+            "activeStageId": "commit",
+            "statusBadge": "null",
+            "throughput": "Slice 2 commit: Root -> Header -> Logo -> JobGrid -> Footer | remaining: null",
+            "tone": "ok",
+            "stages": [
+              {
+                "id": "begin",
+                "name": "Begin Unit",
+                "subtext": "performUnit",
+                "tone": "data"
+              },
+              {
+                "id": "budget",
+                "name": "Slice Check",
+                "subtext": "count < limit",
+                "tone": "data"
+              },
+              {
+                "id": "yield",
+                "name": "Yield/Resume",
+                "subtext": "nextUnit saved",
+                "tone": "ok"
+              },
+              {
+                "id": "commit",
+                "name": "Atomic Commit",
+                "subtext": "remaining null",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }

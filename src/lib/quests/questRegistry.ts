@@ -1,4 +1,4 @@
-import { COURSES_REGISTRY } from '@/lib/data/coursesData';
+import { COURSES_REGISTRY, type NonCodingExamSpec } from '@/lib/data/coursesData';
 import { QUESTS_REGISTRY } from '@/lib/data/questsData';
 import { REWARD_RULES } from '@/lib/gamification/rewardRules';
 
@@ -8,6 +8,8 @@ export interface AuthoritativeQuest {
   desc?: string;
   type?: string;
   category?: 'learning' | 'exam' | 'assignment' | string;
+  examFormat?: 'coding' | 'three-page';
+  nonCodingExam?: NonCodingExamSpec;
   xp: number;
   pins: number;
   testSuite?: string;
@@ -25,13 +27,15 @@ function buildIndex(): Map<string, AuthoritativeQuest> {
   for (const course of COURSES_REGISTRY) {
     for (const q of course.quests || []) {
       if (!q.id) continue;
-      const category = q.category || (q.id.includes('-exam-') || q.id.includes('exam') ? 'exam' : 'learning');
+      const category = q.category || (q.id.includes('-exam-') || q.id.includes('-test-days-') || q.id.includes('exam') ? 'exam' : 'learning');
       map.set(q.id, {
         id: q.id,
         title: q.title || q.id,
         desc: q.desc,
         type: q.type,
         category,
+        examFormat: q.examFormat,
+        nonCodingExam: q.nonCodingExam,
         xp: typeof q.xp === 'number' && q.xp > 0 ? q.xp : (category === 'exam' ? REWARD_RULES.LESSON_EXAM_MILESTONE.xp : REWARD_RULES.LESSON_STANDARD.xp),
         pins: typeof q.pins === 'number' && q.pins >= 0 ? q.pins : (category === 'exam' ? REWARD_RULES.LESSON_EXAM_MILESTONE.pins : REWARD_RULES.LESSON_STANDARD.pins),
         testSuite: q.testSuite,
@@ -133,7 +137,10 @@ export function getAuthoritativeQuestXp(questId: string): number | null {
 export function isAuthoritativeExam(questId: string): boolean {
   const quest = getAuthoritativeQuest(questId);
   if (!quest) return false;
-  // Course days' "-exam-day-" tasks are practice now (category 'assignment'); trust the category when set.
+  if (/^react-basics-exam-day-\d+$/i.test(quest.id) || /^.+-test-days-\d+-\d+$/i.test(quest.id)) {
+    return true;
+  }
+  // Other courses' "-exam-day-" tasks are practice (category 'assignment'); trust the category when set.
   if (quest.category) return quest.category === 'exam';
   return quest.id.includes('-exam-');
 }

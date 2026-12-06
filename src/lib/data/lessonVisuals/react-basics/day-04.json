@@ -10,112 +10,199 @@
       "partTitle": "Arrays as Ordered Lists: Creating Lists and Zero-Based Indexing",
       "codeHash": "8e65eb284292a4488344fbc0d00d737966e7ed44278d3babd3d97407ce0be76c",
       "spec": {
-        "template": "boxes",
-        "title": "Ordered Array Slots (Zero-Based)",
-        "layout": "row",
-        "boxes": [
-          { "id": "s0", "label": "TCS", "accent": "sky", "tappable": true },
-          { "id": "s1", "label": "Infosys", "accent": "emerald", "tappable": true },
-          { "id": "s2", "label": "Wipro", "accent": "violet", "tappable": true },
-          { "id": "s5", "label": "companies", "accent": "amber", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Lobby Mailboxes: Zero-Based Array Slots",
+        "sceneType": "locker-room",
+        "slots": [
+          { "id": "s0", "label": "TCS", "role": "Box 0", "tappable": true },
+          { "id": "s1", "label": "Infosys", "role": "Box 1", "tappable": true },
+          { "id": "s2", "label": "Wipro", "role": "Box 2", "tappable": true },
+          { "id": "s3", "label": "Box 5", "role": "Empty", "tappable": true }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Array slot numbers start counting at zero instead of one.",
-            "highlights": ["s0", "s1"],
-            "activeBox": "s0",
-            "tones": { "s0": "ok", "s1": "data" },
+            "activeId": "s0",
+            "activeIds": ["s0", "s1"],
+            "callout": { "out": 1 },
+            "calloutTargetId": "s0",
+            "statusBadge": { "var": "companies", "line": 2 },
+            "tone": "ok",
             "values": {
               "s0": { "text": "TCS" },
-              "s1": { "text": "Infosys" }
+              "s1": { "text": "Infosys" },
+              "s2": { "text": "Wipro" },
+              "s3": { "out": 2 }
+            },
+            "tones": {
+              "s0": "ok",
+              "s1": "data",
+              "s2": "idle",
+              "s3": "idle"
             }
           },
           {
             "at": "say4",
             "caption": "Checking a slot beyond the last company returns undefined safely.",
-            "highlights": ["s5"],
-            "activeBox": "s5",
-            "tones": { "s5": "error" },
+            "activeId": "s3",
+            "callout": { "out": 3 },
+            "calloutTargetId": "s3",
+            "statusBadge": { "var": "companies", "line": 2 },
+            "tone": "error",
             "values": {
-              "s5": { "text": "undefined" }
+              "s0": { "text": "TCS" },
+              "s1": { "text": "Infosys" },
+              "s2": { "text": "Wipro" },
+              "s3": { "text": "undefined" }
+            },
+            "tones": {
+              "s0": "ok",
+              "s1": "ok",
+              "s2": "ok",
+              "s3": "error"
             }
           },
           {
             "at": "say5",
             "caption": "Square bracket assignment swaps the middle slot cleanly for Zoho.",
-            "highlights": ["s1"],
-            "activeBox": "s1",
-            "tones": { "s1": "ok" },
+            "activeId": "s1",
+            "callout": { "var": "companies", "line": 7 },
+            "calloutTargetId": "s1",
+            "statusBadge": { "out": 4 },
+            "tone": "ok",
             "values": {
-              "s1": { "text": "Zoho" }
+              "s0": { "text": "TCS" },
+              "s1": { "text": "Zoho" },
+              "s2": { "text": "Wipro" },
+              "s3": { "var": "companies", "line": 7 }
+            },
+            "tones": {
+              "s0": "ok",
+              "s1": "ok",
+              "s2": "ok",
+              "s3": "idle"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Update the final slot cleanly and verify all company names print.",
-            "highlights": ["s2"],
-            "activeBox": "s2",
-            "tones": { "s2": "ok" },
+            "caption": "Update companies final slot and watch the index change cleanly.",
+            "activeId": "s2",
+            "activeIds": ["s0", "s1", "s2"],
+            "callout": { "out": 4 },
+            "calloutTargetId": "s2",
+            "statusBadge": { "var": "companies", "line": 7 },
+            "tone": "ok",
             "values": {
-              "s2": { "text": "HCL" }
+              "s0": { "text": "TCS" },
+              "s1": { "text": "Zoho" },
+              "s2": { "var": "companies", "line": 7 },
+              "s3": { "out": 4 }
+            },
+            "tones": {
+              "s0": "ok",
+              "s1": "ok",
+              "s2": "data",
+              "s3": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Ordered Array Slots (Zero-Based)",
-        "layout": "row",
-        "boxes": [
-          { "id": "s0", "label": "TCS", "accent": "sky", "tappable": true },
-          { "id": "s1", "label": "Infosys", "accent": "emerald", "tappable": true },
-          { "id": "s2", "label": "Wipro", "accent": "violet", "tappable": true },
-          { "id": "s5", "label": "companies", "accent": "amber", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Lobby Mailboxes: Zero-Based Array Slots",
+        "sceneType": "locker-room",
+        "slots": [
+          { "id": "s0", "label": "TCS", "role": "Box 0", "tappable": true },
+          { "id": "s1", "label": "Infosys", "role": "Box 1", "tappable": true },
+          { "id": "s2", "label": "Wipro", "role": "Box 2", "tappable": true },
+          { "id": "s3", "label": "Box 5", "role": "Empty", "tappable": true }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Array slot numbers start counting at zero instead of one.",
-            "highlights": ["s0", "s1"],
-            "activeBox": "s0",
-            "tones": { "s0": "ok", "s1": "data" },
+            "activeId": "s0",
+            "activeIds": ["s0", "s1"],
+            "callout": "Index 0 (first item): TCS",
+            "calloutTargetId": "s0",
+            "statusBadge": "[\"TCS\",\"Infosys\",\"Wipro\"]",
+            "tone": "ok",
             "values": {
-              "s0": "index 0: 'TCS'",
-              "s1": "index 1: 'Infosys'",
-              "s2": "index 2: 'Wipro'"
+              "s0": "TCS",
+              "s1": "Infosys",
+              "s2": "Wipro",
+              "s3": "Index 1 (second item): Infosys"
+            },
+            "tones": {
+              "s0": "ok",
+              "s1": "data",
+              "s2": "idle",
+              "s3": "idle"
             }
           },
           {
             "at": "say4",
             "caption": "Checking a slot beyond the last company returns undefined safely.",
-            "highlights": ["s5"],
-            "activeBox": "s5",
-            "tones": { "s5": "error" },
+            "activeId": "s3",
+            "callout": "Missing index 5: undefined",
+            "calloutTargetId": "s3",
+            "statusBadge": "[\"TCS\",\"Infosys\",\"Wipro\"]",
+            "tone": "error",
             "values": {
-              "s5": "companies[5] -> undefined"
+              "s0": "TCS",
+              "s1": "Infosys",
+              "s2": "Wipro",
+              "s3": "undefined"
+            },
+            "tones": {
+              "s0": "ok",
+              "s1": "ok",
+              "s2": "ok",
+              "s3": "error"
             }
           },
           {
             "at": "say5",
             "caption": "Square bracket assignment swaps the middle slot cleanly for Zoho.",
-            "highlights": ["s1"],
-            "activeBox": "s1",
-            "tones": { "s1": "ok" },
+            "activeId": "s1",
+            "callout": "[\"TCS\",\"Zoho\",\"Wipro\"]",
+            "calloutTargetId": "s1",
+            "statusBadge": "After replacing index 1: TCS | Zoho | Wipro",
+            "tone": "ok",
             "values": {
-              "s1": "index 1: 'Zoho'"
+              "s0": "TCS",
+              "s1": "Zoho",
+              "s2": "Wipro",
+              "s3": "[\"TCS\",\"Zoho\",\"Wipro\"]"
+            },
+            "tones": {
+              "s0": "ok",
+              "s1": "ok",
+              "s2": "ok",
+              "s3": "idle"
             }
           },
           {
             "at": "tryIt",
-            "caption": "Update the final slot cleanly and verify all company names print.",
-            "highlights": ["s2"],
-            "activeBox": "s2",
-            "tones": { "s2": "ok" },
+            "caption": "Update companies final slot and watch the index change cleanly.",
+            "activeId": "s2",
+            "activeIds": ["s0", "s1", "s2"],
+            "callout": "After replacing index 1: TCS | Zoho | Wipro",
+            "calloutTargetId": "s2",
+            "statusBadge": "[\"TCS\",\"Zoho\",\"Wipro\"]",
+            "tone": "ok",
             "values": {
-              "s0": "'TCS'",
-              "s1": "'Zoho'",
-              "s2": "'HCL'"
+              "s0": "TCS",
+              "s1": "Zoho",
+              "s2": "[\"TCS\",\"Zoho\",\"Wipro\"]",
+              "s3": "After replacing index 1: TCS | Zoho | Wipro"
+            },
+            "tones": {
+              "s0": "ok",
+              "s1": "ok",
+              "s2": "data",
+              "s3": "ok"
             }
           }
         ]
@@ -128,52 +215,83 @@
       "spec": {
         "template": "flow",
         "title": "Length Math & First-and-Last Output",
-        "direction": "horizontal",
         "nodes": [
-          { "id": "n1", "label": "stages", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "push", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "length", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "firstAndLast", "kind": "sink", "tappable": true }
-        ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "add item" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "count total" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "index [0] & last" }
+          { "id": "n1", "label": "stages", "tappable": true },
+          { "id": "n2", "label": "push", "tappable": true },
+          { "id": "n3", "label": "length", "tappable": true },
+          { "id": "n4", "label": "firstAndLast", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Every array tracks how many items sit inside via its length.",
             "highlights": ["n1", "n3"],
+            "arrows": [["n1", "n3"]],
+            "activeArrow": ["n1", "n3"],
+            "tones": {
+              "n1": "data",
+              "n2": "idle",
+              "n3": "data",
+              "n4": "idle"
+            },
             "values": {
-              "n1": { "text": "stages" },
-              "n3": { "text": "length" }
+              "n1": { "var": "stages", "line": 6 },
+              "n3": { "text": "stages.length" }
             }
           },
           {
             "at": "say4",
             "caption": "Subtracting one from length always points to the exact last item.",
             "highlights": ["n3", "n4"],
+            "arrows": [["n3", "n4"]],
             "activeArrow": ["n3", "n4"],
+            "tones": {
+              "n1": "ok",
+              "n2": "idle",
+              "n3": "data",
+              "n4": "ok"
+            },
             "values": {
-              "n4": { "text": "firstAndLast" }
+              "n1": { "var": "stages", "line": 6 },
+              "n3": { "out": 1 },
+              "n4": { "out": 2 }
             }
           },
           {
             "at": "say5",
             "caption": "Calling push appends Offer neatly onto the end of your stages list.",
             "highlights": ["n1", "n2"],
+            "arrows": [["n1", "n2"], ["n2", "n3"]],
             "activeArrow": ["n1", "n2"],
+            "tones": {
+              "n1": "ok",
+              "n2": "data",
+              "n3": "ok",
+              "n4": "idle"
+            },
             "values": {
-              "n2": { "text": "Offer" }
+              "n1": { "var": "stages", "line": 6 },
+              "n2": { "out": 3 },
+              "n3": { "out": 1 }
             }
           },
           {
             "at": "say8",
-            "caption": "Building a fresh two-item array leaves your caller list completely safe.",
+            "caption": "Building a fresh two-item array leaves your caller list safe.",
             "highlights": ["n4"],
+            "arrows": [["n2", "n3"], ["n3", "n4"]],
+            "activeArrow": ["n3", "n4"],
+            "tones": {
+              "n1": "ok",
+              "n2": "ok",
+              "n3": "ok",
+              "n4": "ok"
+            },
             "values": {
-              "n4": { "text": "firstAndLast" }
+              "n1": { "var": "stages", "line": 6 },
+              "n2": { "out": 3 },
+              "n3": { "out": 4 },
+              "n4": { "var": "ends", "line": 12 }
             }
           }
         ]
@@ -181,54 +299,83 @@
       "filled": {
         "template": "flow",
         "title": "Length Math & First-and-Last Output",
-        "direction": "horizontal",
         "nodes": [
-          { "id": "n1", "label": "stages", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "push", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "length", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "firstAndLast", "kind": "sink", "tappable": true }
-        ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "add item" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "count total" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "index [0] & last" }
+          { "id": "n1", "label": "stages", "tappable": true },
+          { "id": "n2", "label": "push", "tappable": true },
+          { "id": "n3", "label": "length", "tappable": true },
+          { "id": "n4", "label": "firstAndLast", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Every array tracks how many items sit inside via its length.",
             "highlights": ["n1", "n3"],
+            "arrows": [["n1", "n3"]],
+            "activeArrow": ["n1", "n3"],
+            "tones": {
+              "n1": "data",
+              "n2": "idle",
+              "n3": "data",
+              "n4": "idle"
+            },
             "values": {
-              "n1": "['Saved', 'Applied', 'Interview']",
-              "n3": "length = 3"
+              "n1": "[\"Saved\",\"Applied\",\"Interview\"]",
+              "n3": "length = 3 (4 after push)"
             }
           },
           {
             "at": "say4",
             "caption": "Subtracting one from length always points to the exact last item.",
             "highlights": ["n3", "n4"],
+            "arrows": [["n3", "n4"]],
             "activeArrow": ["n3", "n4"],
+            "tones": {
+              "n1": "ok",
+              "n2": "idle",
+              "n3": "data",
+              "n4": "ok"
+            },
             "values": {
-              "n3": "length - 1 = 2",
-              "n4": "stages[2] = 'Interview'"
+              "n1": "[\"Saved\",\"Applied\",\"Interview\"]",
+              "n3": "Total stages: 4",
+              "n4": "Last stage: Offer"
             }
           },
           {
             "at": "say5",
             "caption": "Calling push appends Offer neatly onto the end of your stages list.",
             "highlights": ["n1", "n2"],
+            "arrows": [["n1", "n2"], ["n2", "n3"]],
             "activeArrow": ["n1", "n2"],
+            "tones": {
+              "n1": "ok",
+              "n2": "data",
+              "n3": "ok",
+              "n4": "idle"
+            },
             "values": {
-              "n2": "stages.push('Offer')",
-              "n3": "length = 4"
+              "n1": "[\"Saved\",\"Applied\",\"Interview\"]",
+              "n2": "Has Offer? true",
+              "n3": "Total stages: 4"
             }
           },
           {
             "at": "say8",
-            "caption": "Building a fresh two-item array leaves your caller list completely safe.",
+            "caption": "Building a fresh two-item array leaves your caller list safe.",
             "highlights": ["n4"],
+            "arrows": [["n2", "n3"], ["n3", "n4"]],
+            "activeArrow": ["n3", "n4"],
+            "tones": {
+              "n1": "ok",
+              "n2": "ok",
+              "n3": "ok",
+              "n4": "ok"
+            },
             "values": {
-              "n4": "['Saved', 'Offer']"
+              "n1": "[\"Saved\",\"Applied\",\"Interview\"]",
+              "n2": "Has Offer? true",
+              "n3": "First and last: Saved -> Offer",
+              "n4": "[\"Saved\",\"Offer\"]"
             }
           }
         ]
@@ -241,55 +388,106 @@
       "spec": {
         "template": "boxes",
         "title": "Job Card Object & Key Lookup",
-        "layout": "grid",
         "boxes": [
-          { "id": "title", "label": "title", "accent": "sky", "tappable": true },
-          { "id": "company", "label": "company", "accent": "emerald", "tappable": true },
-          { "id": "status", "label": "status", "accent": "violet", "tappable": true },
-          { "id": "missing", "label": "notes", "accent": "amber", "tappable": true }
+          { "id": "title", "label": "title", "tappable": true },
+          { "id": "company", "label": "company", "tappable": true },
+          { "id": "fieldToRead", "label": "fieldToRead", "tappable": true },
+          { "id": "jobCard", "label": "jobCard", "tappable": true },
+          { "id": "notes", "label": "notes", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Objects pair clear named keys with each property value inside braces.",
-            "highlights": ["title", "company", "status"],
-            "activeBox": "title",
-            "tones": { "title": "data", "company": "data", "status": "ok" },
+            "tones": {
+              "title": "data",
+              "company": "data",
+              "fieldToRead": "idle",
+              "jobCard": "ok",
+              "notes": "idle"
+            },
+            "types": {
+              "title": "key",
+              "company": "key",
+              "fieldToRead": "key var",
+              "jobCard": { "var": "jobCard", "line": 6, "as": "type" },
+              "notes": "missing"
+            },
             "values": {
-              "title": { "text": "Developer" },
+              "title": { "out": 1 },
               "company": { "text": "TCS" },
-              "status": { "text": "applied" }
+              "jobCard": { "var": "jobCard", "line": 6 }
             }
           },
           {
             "at": "say3",
-            "caption": "Use dot lookup for static keys and brackets when a key sits in code.",
-            "highlights": ["company"],
-            "activeBox": "company",
-            "tones": { "company": "ok" },
+            "caption": "Read keys via dot notation or dynamic brackets using fieldToRead.",
+            "tones": {
+              "title": "ok",
+              "company": "ok",
+              "fieldToRead": "data",
+              "jobCard": "ok",
+              "notes": "idle"
+            },
+            "types": {
+              "title": "dot .",
+              "company": "bracket []",
+              "fieldToRead": "string",
+              "jobCard": "object",
+              "notes": "optional"
+            },
             "values": {
-              "company": { "text": "bracket notation" }
+              "title": { "out": 1 },
+              "company": { "out": 2 },
+              "fieldToRead": { "var": "fieldToRead", "line": 7 },
+              "jobCard": { "out": 3 }
             }
           },
           {
             "at": "say4",
             "caption": "Reading a missing property key evaluates calmly to undefined.",
-            "highlights": ["missing"],
-            "activeBox": "missing",
-            "tones": { "missing": "error" },
+            "tones": {
+              "title": "ok",
+              "company": "ok",
+              "fieldToRead": "ok",
+              "jobCard": "ok",
+              "notes": "error"
+            },
+            "types": {
+              "title": "dot .",
+              "company": "bracket []",
+              "fieldToRead": "key",
+              "jobCard": "object",
+              "notes": "undefined"
+            },
             "values": {
-              "missing": { "text": "undefined" }
+              "jobCard": { "var": "jobCard", "line": 6 },
+              "fieldToRead": { "var": "fieldToRead", "line": 7 },
+              "notes": { "out": 4 }
             }
           },
           {
             "at": "tryIt",
             "caption": "Test Infosys and verify variable bracket reads switch cleanly.",
-            "highlights": ["title", "company"],
-            "activeBox": "company",
-            "tones": { "title": "ok", "company": "ok" },
+            "tones": {
+              "title": "ok",
+              "company": "ok",
+              "fieldToRead": "data",
+              "jobCard": "ok",
+              "notes": "idle"
+            },
+            "types": {
+              "title": "dot .",
+              "company": "bracket []",
+              "fieldToRead": "dynamic",
+              "jobCard": "shorthand",
+              "notes": "optional"
+            },
             "values": {
-              "title": { "text": "Designer" },
-              "company": { "text": "Infosys" }
+              "title": { "out": 1 },
+              "company": { "out": 2 },
+              "fieldToRead": { "var": "fieldToRead", "line": 7 },
+              "jobCard": { "var": "jobCard", "line": 6 }
             }
           }
         ]
@@ -297,57 +495,106 @@
       "filled": {
         "template": "boxes",
         "title": "Job Card Object & Key Lookup",
-        "layout": "grid",
         "boxes": [
-          { "id": "title", "label": "title", "accent": "sky", "tappable": true },
-          { "id": "company", "label": "company", "accent": "emerald", "tappable": true },
-          { "id": "status", "label": "status", "accent": "violet", "tappable": true },
-          { "id": "missing", "label": "notes", "accent": "amber", "tappable": true }
+          { "id": "title", "label": "title", "tappable": true },
+          { "id": "company", "label": "company", "tappable": true },
+          { "id": "fieldToRead", "label": "fieldToRead", "tappable": true },
+          { "id": "jobCard", "label": "jobCard", "tappable": true },
+          { "id": "notes", "label": "notes", "tappable": true }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Objects pair clear named keys with each property value inside braces.",
-            "highlights": ["title", "company", "status"],
-            "activeBox": "title",
-            "tones": { "title": "data", "company": "data", "status": "ok" },
+            "tones": {
+              "title": "data",
+              "company": "data",
+              "fieldToRead": "idle",
+              "jobCard": "ok",
+              "notes": "idle"
+            },
+            "types": {
+              "title": "key",
+              "company": "key",
+              "fieldToRead": "key var",
+              "jobCard": "object",
+              "notes": "missing"
+            },
             "values": {
-              "title": "'Developer'",
-              "company": "'TCS'",
-              "status": "'applied'"
+              "title": "Title via dot: Developer",
+              "company": "TCS",
+              "jobCard": "{\"title\":\"Developer\",\"company\":\"TCS\",\"status\":\"applied\"}"
             }
           },
           {
             "at": "say3",
-            "caption": "Use dot lookup for static keys and brackets when a key sits in code.",
-            "highlights": ["company"],
-            "activeBox": "company",
-            "tones": { "company": "ok" },
+            "caption": "Read keys via dot notation or dynamic brackets using fieldToRead.",
+            "tones": {
+              "title": "ok",
+              "company": "ok",
+              "fieldToRead": "data",
+              "jobCard": "ok",
+              "notes": "idle"
+            },
+            "types": {
+              "title": "dot .",
+              "company": "bracket []",
+              "fieldToRead": "string",
+              "jobCard": "object",
+              "notes": "optional"
+            },
             "values": {
-              "title": "jobCard.title -> 'Developer'",
-              "company": "jobCard[fieldToRead] -> 'TCS'"
+              "title": "Title via dot: Developer",
+              "company": "Company via bracket: TCS",
+              "fieldToRead": "company",
+              "jobCard": "Default status: applied"
             }
           },
           {
             "at": "say4",
             "caption": "Reading a missing property key evaluates calmly to undefined.",
-            "highlights": ["missing"],
-            "activeBox": "missing",
-            "tones": { "missing": "error" },
+            "tones": {
+              "title": "ok",
+              "company": "ok",
+              "fieldToRead": "ok",
+              "jobCard": "ok",
+              "notes": "error"
+            },
+            "types": {
+              "title": "dot .",
+              "company": "bracket []",
+              "fieldToRead": "key",
+              "jobCard": "object",
+              "notes": "undefined"
+            },
             "values": {
-              "missing": "jobCard.notes -> undefined"
+              "jobCard": "{\"title\":\"Developer\",\"company\":\"TCS\",\"status\":\"applied\"}",
+              "fieldToRead": "company",
+              "notes": "Missing field: undefined"
             }
           },
           {
             "at": "tryIt",
             "caption": "Test Infosys and verify variable bracket reads switch cleanly.",
-            "highlights": ["title", "company"],
-            "activeBox": "company",
-            "tones": { "title": "ok", "company": "ok" },
+            "tones": {
+              "title": "ok",
+              "company": "ok",
+              "fieldToRead": "data",
+              "jobCard": "ok",
+              "notes": "idle"
+            },
+            "types": {
+              "title": "dot .",
+              "company": "bracket []",
+              "fieldToRead": "dynamic",
+              "jobCard": "shorthand",
+              "notes": "optional"
+            },
             "values": {
-              "title": "'Designer'",
-              "company": "'Infosys'",
-              "status": "'applied'"
+              "title": "Title via dot: Developer",
+              "company": "Company via bracket: TCS",
+              "fieldToRead": "company",
+              "jobCard": "{\"title\":\"Developer\",\"company\":\"TCS\",\"status\":\"applied\"}"
             }
           }
         ]
@@ -358,112 +605,265 @@
       "partTitle": "Safe Copy Updates and Combining Arrays of Objects",
       "codeHash": "596dd33c1b32664fbbd068efbf90c1b770cf36bcccad14b1a834f3c39e005b89",
       "spec": {
-        "template": "flow",
-        "title": "Array of Job Card Objects",
-        "direction": "horizontal",
-        "nodes": [
-          { "id": "n1", "label": "firstJob", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "updatedFirst", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "jobs", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "Wipro", "kind": "sink", "tappable": true }
+        "template": "architecture-map",
+        "title": "Spread Copy Isolation & Array of Job Cards",
+        "groups": [
+          { "id": "g_orig", "label": "Original Box", "tone": "idle" },
+          { "id": "g_copy", "label": "Spread Copy", "tone": "data" },
+          { "id": "g_list", "label": "Tracker Array", "tone": "ok" }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "spread copy" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "pack array" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "read last" }
+        "nodes": [
+          {
+            "id": "n_first",
+            "label": "firstJob",
+            "groupId": "g_orig",
+            "subtitle": "Original card",
+            "badge": "applied",
+            "tappable": true
+          },
+          {
+            "id": "n_updated",
+            "label": "updatedFirst",
+            "groupId": "g_copy",
+            "subtitle": "{ ...firstJob }",
+            "badge": "interview",
+            "tappable": true
+          },
+          {
+            "id": "n_jobs",
+            "label": "jobs",
+            "groupId": "g_list",
+            "subtitle": "Array of cards",
+            "badge": "Array",
+            "tappable": true
+          },
+          {
+            "id": "n_last",
+            "label": "Wipro",
+            "groupId": "g_list",
+            "subtitle": "jobs[length - 1]",
+            "badge": "Last slot",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          { "from": "n_first", "to": "n_updated", "label": "spread { ... }" },
+          { "from": "n_updated", "to": "n_jobs", "label": "slot [0]" },
+          { "from": "n_jobs", "to": "n_last", "label": "length - 1", "dashed": true }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Each array slot holds one complete job card object cleanly.",
-            "highlights": ["n1", "n3"],
+            "activeGroupId": "g_orig",
+            "activeNodeId": "n_first",
+            "activeEdge": ["n_first", "n_updated"],
+            "packetLabel": { "out": 1 },
+            "tone": "data",
             "values": {
-              "n1": { "text": "firstJob" },
-              "n3": { "text": "jobs" }
+              "n_first": { "var": "firstJob", "line": 6 },
+              "n_jobs": { "var": "jobs", "line": 8 }
+            },
+            "tones": {
+              "n_first": "data",
+              "n_updated": "idle",
+              "n_jobs": "data",
+              "n_last": "idle"
             }
           },
           {
             "at": "say6",
-            "caption": "Spread copies only the updated card while older items keep working.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "caption": "Creating updatedFirst updates one card while leaving objects safe.",
+            "activeGroupId": "g_copy",
+            "activeNodeId": "n_updated",
+            "activeEdges": [["n_first", "n_updated"], ["n_updated", "n_jobs"]],
+            "packetLabel": { "out": 3 },
+            "tone": "ok",
             "values": {
-              "n2": { "text": "updatedFirst" }
+              "n_first": { "out": 1 },
+              "n_updated": { "var": "updatedFirst", "line": 7 }
+            },
+            "badges": {
+              "n_first": { "text": "applied" },
+              "n_updated": { "text": "interview" }
+            },
+            "tones": {
+              "n_first": "ok",
+              "n_updated": "ok",
+              "n_jobs": "data",
+              "n_last": "idle"
             }
           },
           {
             "at": "say8",
             "caption": "Check Array.isArray to distinguish real lists from plain objects.",
-            "highlights": ["n3"],
-            "activeArrow": ["n2", "n3"],
+            "activeGroupId": "g_list",
+            "activeNodeId": "n_jobs",
+            "activeEdge": ["n_updated", "n_jobs"],
+            "packetLabel": { "out": 2 },
+            "tone": "ok",
             "values": {
-              "n3": { "text": "Array.isArray(jobs)" }
+              "n_jobs": { "var": "jobs", "line": 8 },
+              "n_last": { "out": 4 }
+            },
+            "tones": {
+              "n_first": "ok",
+              "n_updated": "ok",
+              "n_jobs": "ok",
+              "n_last": "data"
             }
           },
           {
             "at": "tryIt",
             "caption": "Verify nextJobs grows without changing original jobs length cleanly.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "activeGroupId": "g_list",
+            "activeNodeId": "n_last",
+            "activeEdge": ["n_jobs", "n_last"],
+            "packetLabel": { "out": 4 },
+            "tone": "ok",
             "values": {
-              "n3": { "text": "nextJobs" },
-              "n4": { "text": "Wipro" }
+              "n_first": { "var": "firstJob", "line": 6 },
+              "n_updated": { "var": "updatedFirst", "line": 7 },
+              "n_jobs": { "out": 2 },
+              "n_last": { "out": 4 }
+            },
+            "tones": {
+              "n_first": "ok",
+              "n_updated": "ok",
+              "n_jobs": "ok",
+              "n_last": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Array of Job Card Objects",
-        "direction": "horizontal",
-        "nodes": [
-          { "id": "n1", "label": "firstJob", "kind": "source", "tappable": true },
-          { "id": "n2", "label": "updatedFirst", "kind": "step", "tappable": true },
-          { "id": "n3", "label": "jobs", "kind": "step", "tappable": true },
-          { "id": "n4", "label": "Wipro", "kind": "sink", "tappable": true }
+        "template": "architecture-map",
+        "title": "Spread Copy Isolation & Array of Job Cards",
+        "groups": [
+          { "id": "g_orig", "label": "Original Box", "tone": "idle" },
+          { "id": "g_copy", "label": "Spread Copy", "tone": "data" },
+          { "id": "g_list", "label": "Tracker Array", "tone": "ok" }
         ],
-        "arrows": [
-          { "id": "a1", "from": "n1", "to": "n2", "label": "spread copy" },
-          { "id": "a2", "from": "n2", "to": "n3", "label": "pack array" },
-          { "id": "a3", "from": "n3", "to": "n4", "label": "read last" }
+        "nodes": [
+          {
+            "id": "n_first",
+            "label": "firstJob",
+            "groupId": "g_orig",
+            "subtitle": "Original card",
+            "badge": "applied",
+            "tappable": true
+          },
+          {
+            "id": "n_updated",
+            "label": "updatedFirst",
+            "groupId": "g_copy",
+            "subtitle": "{ ...firstJob }",
+            "badge": "interview",
+            "tappable": true
+          },
+          {
+            "id": "n_jobs",
+            "label": "jobs",
+            "groupId": "g_list",
+            "subtitle": "Array of cards",
+            "badge": "Array",
+            "tappable": true
+          },
+          {
+            "id": "n_last",
+            "label": "Wipro",
+            "groupId": "g_list",
+            "subtitle": "jobs[length - 1]",
+            "badge": "Last slot",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          { "from": "n_first", "to": "n_updated", "label": "spread { ... }" },
+          { "from": "n_updated", "to": "n_jobs", "label": "slot [0]" },
+          { "from": "n_jobs", "to": "n_last", "label": "length - 1", "dashed": true }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Each array slot holds one complete job card object cleanly.",
-            "highlights": ["n1", "n3"],
+            "activeGroupId": "g_orig",
+            "activeNodeId": "n_first",
+            "activeEdge": ["n_first", "n_updated"],
+            "packetLabel": "Original status safe: applied",
+            "tone": "data",
             "values": {
-              "n1": "{ title: 'Developer', status: 'applied' }",
-              "n3": "[card0, card1, card2]"
+              "n_first": "{\"title\":\"Developer\",\"company\":\"TCS\",\"status\":\"applied\"}",
+              "n_jobs": "[3 items]"
+            },
+            "tones": {
+              "n_first": "data",
+              "n_updated": "idle",
+              "n_jobs": "data",
+              "n_last": "idle"
             }
           },
           {
             "at": "say6",
-            "caption": "Spread copies only the updated card while older items keep working.",
-            "highlights": ["n1", "n2"],
-            "activeArrow": ["n1", "n2"],
+            "caption": "Creating updatedFirst updates one card while leaving objects safe.",
+            "activeGroupId": "g_copy",
+            "activeNodeId": "n_updated",
+            "activeEdges": [["n_first", "n_updated"], ["n_updated", "n_jobs"]],
+            "packetLabel": "First card: Developer -> interview",
+            "tone": "ok",
             "values": {
-              "n1": "stays 'applied'",
-              "n2": "fresh copy -> 'interview'"
+              "n_first": "Original status safe: applied",
+              "n_updated": "{\"title\":\"Developer\",\"company\":\"TCS\",\"status\":\"interview\"}"
+            },
+            "badges": {
+              "n_first": "applied",
+              "n_updated": "interview"
+            },
+            "tones": {
+              "n_first": "ok",
+              "n_updated": "ok",
+              "n_jobs": "data",
+              "n_last": "idle"
             }
           },
           {
             "at": "say8",
             "caption": "Check Array.isArray to distinguish real lists from plain objects.",
-            "highlights": ["n3"],
-            "activeArrow": ["n2", "n3"],
+            "activeGroupId": "g_list",
+            "activeNodeId": "n_jobs",
+            "activeEdge": ["n_updated", "n_jobs"],
+            "packetLabel": "Is jobs an array? true | Count: 3",
+            "tone": "ok",
             "values": {
-              "n3": "Array.isArray(jobs): true (3 items)"
+              "n_jobs": "[3 items]",
+              "n_last": "Last company: Wipro"
+            },
+            "tones": {
+              "n_first": "ok",
+              "n_updated": "ok",
+              "n_jobs": "ok",
+              "n_last": "data"
             }
           },
           {
             "at": "tryIt",
             "caption": "Verify nextJobs grows without changing original jobs length cleanly.",
-            "highlights": ["n3", "n4"],
-            "activeArrow": ["n3", "n4"],
+            "activeGroupId": "g_list",
+            "activeNodeId": "n_last",
+            "activeEdge": ["n_jobs", "n_last"],
+            "packetLabel": "Last company: Wipro",
+            "tone": "ok",
             "values": {
-              "n3": "jobs: 3 | nextJobs: 4",
-              "n4": "jobs[2].company -> 'Wipro'"
+              "n_first": "{\"title\":\"Developer\",\"company\":\"TCS\",\"status\":\"applied\"}",
+              "n_updated": "{\"title\":\"Developer\",\"company\":\"TCS\",\"status\":\"interview\"}",
+              "n_jobs": "Is jobs an array? true | Count: 3",
+              "n_last": "Last company: Wipro"
+            },
+            "tones": {
+              "n_first": "ok",
+              "n_updated": "ok",
+              "n_jobs": "ok",
+              "n_last": "ok"
             }
           }
         ]
@@ -474,82 +874,218 @@
       "partTitle": "Putting Arrays and Objects to Work: Clean Job Tracker Helpers",
       "codeHash": "46cc1bd1d7497a4117bc63ab823c418eda7755cd4388faf1178bf5fa7da3c87f",
       "spec": {
-        "template": "states",
-        "title": "Edge Cases & Defensive Helper Checks",
-        "states": [
-          { "id": "empty", "label": "Empty Guard", "summary": "Returns clean empty array", "tone": "error" },
-          { "id": "single", "label": "Single Item", "summary": "Both ends match item zero", "tone": "data" },
-          { "id": "many", "label": "Full List", "summary": "First and length minus one", "tone": "ok" },
-          { "id": "promoted", "label": "Fresh Card", "summary": "Old card keeps applied", "tone": "ok" }
+        "template": "decision-flow",
+        "title": "Edge Guards (safeEnds) & Card Promotion",
+        "nodes": [
+          { "id": "n_list", "label": "safeEnds", "shape": "start", "tappable": true },
+          { "id": "d_empty", "label": "length", "shape": "decision", "tappable": true },
+          { "id": "n_emptyOut", "label": "empty", "shape": "end", "tappable": true },
+          { "id": "n_endsOut", "label": "PinIT", "shape": "end", "tappable": true },
+          { "id": "n_sample", "label": "sampleCard", "shape": "process", "tappable": true },
+          { "id": "n_promoted", "label": "promoted", "shape": "end", "tappable": true }
+        ],
+        "edges": [
+          { "from": "n_list", "to": "d_empty", "label": "check === 0" },
+          { "from": "d_empty", "to": "n_emptyOut", "label": "Yes []" },
+          { "from": "d_empty", "to": "n_endsOut", "label": "No [0, last]" },
+          { "from": "n_sample", "to": "n_promoted", "label": "promoteJob" }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "One solitary item points both first and last slots to itself.",
-            "currentState": "single",
+            "activeNodeId": "n_endsOut",
+            "activeEdge": ["d_empty", "n_endsOut"],
+            "visitedNodeIds": ["n_list", "d_empty"],
+            "branchLabel": { "out": 2 },
             "tone": "data",
-            "transition": { "from": "many", "to": "single", "label": "safeEnds(['PinIT'])" }
+            "values": {
+              "n_list": { "text": "safeEnds" },
+              "d_empty": { "text": "list.length" },
+              "n_endsOut": { "out": 2 }
+            },
+            "tones": {
+              "n_list": "ok",
+              "d_empty": "data",
+              "n_emptyOut": "idle",
+              "n_endsOut": "data",
+              "n_sample": "idle",
+              "n_promoted": "idle"
+            }
           },
           {
             "at": "say3",
             "caption": "An empty list guard exits early so undefined slots stay out.",
-            "currentState": "empty",
+            "activeNodeId": "n_emptyOut",
+            "activeEdge": ["d_empty", "n_emptyOut"],
+            "visitedNodeIds": ["n_list", "d_empty"],
+            "branchLabel": { "out": 1 },
             "tone": "error",
-            "transition": { "from": "single", "to": "empty", "label": "if (list.length === 0)" }
+            "values": {
+              "n_list": { "text": "[]" },
+              "d_empty": { "text": "list.length === 0" },
+              "n_emptyOut": { "out": 1 }
+            },
+            "tones": {
+              "n_list": "ok",
+              "d_empty": "data",
+              "n_emptyOut": "error",
+              "n_endsOut": "idle",
+              "n_sample": "idle",
+              "n_promoted": "idle"
+            }
           },
           {
             "at": "say5",
             "caption": "Returning a fresh list keeps caller data safe from changes.",
-            "currentState": "many",
+            "activeNodeId": "n_endsOut",
+            "activeEdge": ["d_empty", "n_endsOut"],
+            "visitedNodeIds": ["n_list", "d_empty"],
+            "branchLabel": "No [0, last] -> fresh array",
             "tone": "ok",
-            "transition": { "from": "empty", "to": "many", "label": "fresh array copy" }
+            "values": {
+              "n_list": { "text": "safeEnds" },
+              "n_endsOut": { "out": 2 },
+              "n_sample": { "var": "sampleCard", "line": 13 }
+            },
+            "tones": {
+              "n_list": "ok",
+              "d_empty": "ok",
+              "n_emptyOut": "idle",
+              "n_endsOut": "ok",
+              "n_sample": "data",
+              "n_promoted": "idle"
+            }
           },
           {
             "at": "tryIt",
             "caption": "Verify sampleCard status remains applied after promoting a copy.",
-            "currentState": "promoted",
+            "activeNodeId": "n_promoted",
+            "activeEdge": ["n_sample", "n_promoted"],
+            "visitedNodeIds": ["n_sample"],
+            "branchLabel": { "out": 3 },
             "tone": "ok",
-            "transition": { "from": "many", "to": "promoted", "label": "promoteJob(sampleCard, 'rejected')" }
+            "values": {
+              "n_endsOut": { "out": 2 },
+              "n_sample": { "var": "sampleCard", "line": 13 },
+              "n_promoted": { "var": "promoted", "line": 14 }
+            },
+            "tones": {
+              "n_list": "ok",
+              "d_empty": "ok",
+              "n_emptyOut": "idle",
+              "n_endsOut": "ok",
+              "n_sample": "ok",
+              "n_promoted": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Edge Cases & Defensive Helper Checks",
-        "states": [
-          { "id": "empty", "label": "Empty Guard", "summary": "safeEnds([]) -> [] (length 0)", "tone": "error" },
-          { "id": "single", "label": "Single Item", "summary": "safeEnds(['PinIT']) -> ['PinIT', 'PinIT']", "tone": "data" },
-          { "id": "many", "label": "Full List", "summary": "Returns [list[0], list[length - 1]]", "tone": "ok" },
-          { "id": "promoted", "label": "Fresh Card", "summary": "sampleCard.status stays 'applied'", "tone": "ok" }
+        "template": "decision-flow",
+        "title": "Edge Guards (safeEnds) & Card Promotion",
+        "nodes": [
+          { "id": "n_list", "label": "safeEnds", "shape": "start", "tappable": true },
+          { "id": "d_empty", "label": "length", "shape": "decision", "tappable": true },
+          { "id": "n_emptyOut", "label": "empty", "shape": "end", "tappable": true },
+          { "id": "n_endsOut", "label": "PinIT", "shape": "end", "tappable": true },
+          { "id": "n_sample", "label": "sampleCard", "shape": "process", "tappable": true },
+          { "id": "n_promoted", "label": "promoted", "shape": "end", "tappable": true }
+        ],
+        "edges": [
+          { "from": "n_list", "to": "d_empty", "label": "check === 0" },
+          { "from": "d_empty", "to": "n_emptyOut", "label": "Yes []" },
+          { "from": "d_empty", "to": "n_endsOut", "label": "No [0, last]" },
+          { "from": "n_sample", "to": "n_promoted", "label": "promoteJob" }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "One solitary item points both first and last slots to itself.",
-            "currentState": "single",
+            "activeNodeId": "n_endsOut",
+            "activeEdge": ["d_empty", "n_endsOut"],
+            "visitedNodeIds": ["n_list", "d_empty"],
+            "branchLabel": "Single item first & last: PinIT PinIT",
             "tone": "data",
-            "transition": { "from": "many", "to": "single", "label": "slot 0 === slot (1 - 1) -> 'PinIT'" }
+            "values": {
+              "n_list": "['PinIT']",
+              "d_empty": "length === 1",
+              "n_endsOut": "Single item first & last: PinIT PinIT"
+            },
+            "tones": {
+              "n_list": "ok",
+              "d_empty": "data",
+              "n_emptyOut": "idle",
+              "n_endsOut": "data",
+              "n_sample": "idle",
+              "n_promoted": "idle"
+            }
           },
           {
             "at": "say3",
             "caption": "An empty list guard exits early so undefined slots stay out.",
-            "currentState": "empty",
+            "activeNodeId": "n_emptyOut",
+            "activeEdge": ["d_empty", "n_emptyOut"],
+            "visitedNodeIds": ["n_list", "d_empty"],
+            "branchLabel": "Empty list length: 0",
             "tone": "error",
-            "transition": { "from": "single", "to": "empty", "label": "list.length === 0 -> return []" }
+            "values": {
+              "n_list": "[]",
+              "d_empty": "true (length 0)",
+              "n_emptyOut": "Empty list length: 0"
+            },
+            "tones": {
+              "n_list": "ok",
+              "d_empty": "data",
+              "n_emptyOut": "error",
+              "n_endsOut": "idle",
+              "n_sample": "idle",
+              "n_promoted": "idle"
+            }
           },
           {
             "at": "say5",
             "caption": "Returning a fresh list keeps caller data safe from changes.",
-            "currentState": "many",
+            "activeNodeId": "n_endsOut",
+            "activeEdge": ["d_empty", "n_endsOut"],
+            "visitedNodeIds": ["n_list", "d_empty"],
+            "branchLabel": "No [0, last] -> fresh array",
             "tone": "ok",
-            "transition": { "from": "empty", "to": "many", "label": "No .pop() on caller array" }
+            "values": {
+              "n_list": "fresh copy",
+              "n_endsOut": "Single item first & last: PinIT PinIT",
+              "n_sample": "{\"title\":\"Developer\",\"company\":\"TCS\",\"status\":\"applied\"}"
+            },
+            "tones": {
+              "n_list": "ok",
+              "d_empty": "ok",
+              "n_emptyOut": "idle",
+              "n_endsOut": "ok",
+              "n_sample": "data",
+              "n_promoted": "idle"
+            }
           },
           {
             "at": "tryIt",
             "caption": "Verify sampleCard status remains applied after promoting a copy.",
-            "currentState": "promoted",
+            "activeNodeId": "n_promoted",
+            "activeEdge": ["n_sample", "n_promoted"],
+            "visitedNodeIds": ["n_sample"],
+            "branchLabel": "Promoted card: Developer -> offer",
             "tone": "ok",
-            "transition": { "from": "many", "to": "promoted", "label": "promoted: 'rejected' | sampleCard: 'applied'" }
+            "values": {
+              "n_endsOut": "Single item first & last: PinIT PinIT",
+              "n_sample": "{\"title\":\"Developer\",\"company\":\"TCS\",\"status\":\"applied\"}",
+              "n_promoted": "{\"title\":\"Developer\",\"company\":\"TCS\",\"status\":\"offer\"}"
+            },
+            "tones": {
+              "n_list": "ok",
+              "d_empty": "ok",
+              "n_emptyOut": "idle",
+              "n_endsOut": "ok",
+              "n_sample": "ok",
+              "n_promoted": "ok"
+            }
           }
         ]
       }

@@ -8,20 +8,26 @@ import {
 } from './visualTokens';
 
 interface StatesTemplateProps {
-  states: { id: string; label: string }[];
+  states: { id: string; label: string; summary?: string }[];
   step: StatesStep;
+  highlightedLabel?: string | null;
+  onShapeTap?: (label: string) => void;
   showSpaces?: boolean;
 }
 
 export function StatesTemplate({
   states,
   step,
+  highlightedLabel,
+  onShapeTap,
   showSpaces,
 }: StatesTemplateProps): React.ReactElement {
   const stateList = states && states.length > 0 ? states : [];
   const currentStateId = step.currentState;
   const transition = step.transition;
   const currentTone: VisualTone = step.tone || 'data';
+  const stepSummary = (step as any)?.summary;
+  const stepSummaries = (step as any)?.summaries as Record<string, string> | undefined;
 
   return (
     <div
@@ -44,17 +50,27 @@ export function StatesTemplate({
         .visual-states-container * {
           box-sizing: border-box;
         }
+        @keyframes statesDashFlow {
+          from { stroke-dashoffset: 16; }
+          to { stroke-dashoffset: 0; }
+        }
         @media (prefers-reduced-motion: reduce) {
           .visual-state-node,
-          .visual-state-transition {
+          .visual-state-transition,
+          .visual-state-arrow {
             transition: none !important;
+            animation: none !important;
           }
         }
         .visual-state-node {
-          transition: all 0.3s ease;
+          transition: transform 280ms ease, background 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
         }
         .visual-state-transition {
-          transition: all 0.3s ease;
+          transition: all 280ms ease;
+        }
+        .visual-state-arrow {
+          stroke-dasharray: 4 3;
+          animation: statesDashFlow 0.9s linear infinite;
         }
       `}</style>
 
@@ -72,13 +88,33 @@ export function StatesTemplate({
       >
         {stateList.map((st: any, idx: number) => {
           const stId = st?.id || st?.name || st?.label || `state-${idx}`;
+          const stLabel = String(st?.label || st?.name || stId);
+          const isHighlighted =
+            highlightedLabel !== null &&
+            highlightedLabel !== undefined &&
+            highlightedLabel.trim().toLowerCase() === stLabel.trim().toLowerCase();
           const isCurrent = stId === currentStateId || (step as any)?.values?.activeState === stId;
-          const tone = isCurrent ? currentTone : 'idle';
+          const tone: VisualTone = isHighlighted ? 'data' : isCurrent ? currentTone : 'idle';
+          const summaryText =
+            stepSummaries?.[stId] ?? st?.summary ?? (isCurrent ? stepSummary : undefined);
 
           return (
             <div
               key={`${stId}-${idx}`}
               className="visual-state-node"
+              onClick={onShapeTap ? () => onShapeTap(stLabel) : undefined}
+              role={onShapeTap ? 'button' : undefined}
+              tabIndex={onShapeTap ? 0 : undefined}
+              onKeyDown={
+                onShapeTap
+                  ? (e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onShapeTap(stLabel);
+                      }
+                    }
+                  : undefined
+              }
               style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -86,24 +122,46 @@ export function StatesTemplate({
                 gap: '6px',
                 padding: '10px 16px',
                 borderRadius: '12px',
-                border: isCurrent
-                  ? `2px solid ${getToneColor(tone)}`
-                  : '1.5px solid var(--border)',
-                background: isCurrent ? getToneBg(tone) : 'var(--bg2)',
-                color: isCurrent ? getToneTextColor(tone) : 'var(--text-muted)',
+                border:
+                  isCurrent || isHighlighted
+                    ? `2px solid ${getToneColor(tone)}`
+                    : '1.5px solid var(--border)',
+                background: isCurrent || isHighlighted ? getToneBg(tone) : 'var(--bg2)',
+                color: isCurrent || isHighlighted ? getToneTextColor(tone) : 'var(--text-muted)',
                 fontFamily: 'var(--font-mono, monospace)',
                 fontWeight: 700,
                 fontSize: '13px',
-                minWidth: '90px',
+                minWidth: '96px',
+                maxWidth: '175px',
                 textAlign: 'center',
-                boxShadow: isCurrent
-                  ? `0 0 0 3px color-mix(in srgb, ${getToneColor(tone)} 20%, transparent)`
-                  : 'none',
+                cursor: onShapeTap ? 'pointer' : 'default',
+                transform: isCurrent ? 'translateY(-2px)' : 'none',
+                boxShadow:
+                  isCurrent || isHighlighted
+                    ? `0 0 0 3px color-mix(in srgb, ${getToneColor(tone)} 20%, transparent)`
+                    : 'none',
               }}
             >
               <span>
-                <RenderWithFaintSpaces text={st.label} showSpaces={showSpaces} />
+                <RenderWithFaintSpaces text={stLabel} showSpaces={showSpaces} />
               </span>
+              {summaryText && (
+                <span
+                  data-testid={`state-summary-${stId}`}
+                  style={{
+                    fontFamily: 'var(--font-sans, system-ui)',
+                    fontSize: '11px',
+                    fontWeight: isCurrent ? 500 : 400,
+                    lineHeight: 1.35,
+                    color: isCurrent ? 'var(--t1)' : 'var(--text-muted)',
+                    borderTop: '1px solid color-mix(in srgb, var(--border) 70%, transparent)',
+                    paddingTop: '4px',
+                    width: '100%',
+                  }}
+                >
+                  <RenderWithFaintSpaces text={summaryText} showSpaces={showSpaces} />
+                </span>
+              )}
               {isCurrent && (
                 <span
                   style={{
@@ -149,9 +207,17 @@ export function StatesTemplate({
           <span style={{ fontFamily: 'var(--font-mono, monospace)' }}>
             {transition.from}
           </span>
-          <svg width="16" height="12" viewBox="0 0 16 12" aria-label="transition arrow">
+          <svg width="24" height="12" viewBox="0 0 24 12" aria-label="transition arrow">
             <path
-              d="M 1 6 L 15 6 M 10 1 L 15 6 L 10 11"
+              className="visual-state-arrow"
+              d="M 1 6 L 21 6"
+              fill="none"
+              stroke={getToneColor(currentTone)}
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 17 2 L 22 6 L 17 10"
               fill="none"
               stroke={getToneColor(currentTone)}
               strokeWidth="2"

@@ -1,123 +1,276 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 55,
+  "generatedAt": "2026-12-06T14:24:38.020Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Milestone 10 Topology: App Router Layouts & Building auditPortalReadiness()",
       "codeHash": "9d56ee98c0132868bbe9b6b70eaa6971b787cff2b259e3c189f0737c654787e0",
       "spec": {
-        "template": "boxes",
-        "title": "Milestone 10 Four-Pillar Readiness",
-        "boxes": [
-          { "id": "edge", "label": "edgeActive", "tappable": true },
-          { "id": "ppr", "label": "pprActive", "tappable": true },
-          { "id": "sdui", "label": "sduiActive", "tappable": true },
-          { "id": "cache", "label": "cacheActive", "tappable": true }
+        "template": "architecture-map",
+        "title": "Milestone 10 Four-Pillar Portal Topology & Readiness Gate",
+        "groups": [
+          {
+            "id": "portalGrp",
+            "label": "auditPortalReadiness",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "edge",
+            "label": "Edge Middleware",
+            "groupId": "portalGrp",
+            "subtitle": "Auth & rate limit gate",
+            "tone": "ok",
+            "tappable": false
+          },
+          {
+            "id": "app",
+            "label": "App Router",
+            "groupId": "portalGrp",
+            "subtitle": "LCA + @modal slots",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "ppr",
+            "label": "PPR",
+            "groupId": "portalGrp",
+            "subtitle": "Static shell + Suspense",
+            "tone": "ok"
+          },
+          {
+            "id": "sdui",
+            "label": "SDUI",
+            "groupId": "portalGrp",
+            "subtitle": "Map + zero-eval engine",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "edge",
+            "to": "app",
+            "label": "x-edge-verified"
+          },
+          {
+            "from": "app",
+            "to": "ppr",
+            "label": "static + holes"
+          },
+          {
+            "from": "ppr",
+            "to": "sdui",
+            "label": "dynamic payload"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Edge Middleware guards incoming requests with rate limits and verified headers.",
+            "caption": "Edge Middleware guards requests with rate limits and verified headers.",
+            "activeNodeId": "edge",
+            "activeEdge": [
+              "edge",
+              "app"
+            ],
             "values": {
-              "edge": { "text": "x-edge-verified" },
-              "ppr": { "text": "PPR" },
-              "sdui": { "text": "SDUI" },
-              "cache": { "text": "Cache" }
+              "edge": {
+                "text": "x-edge-verified"
+              }
             },
-            "tones": { "edge": "ok", "ppr": "idle", "sdui": "idle", "cache": "idle" }
+            "tones": {
+              "edge": "ok"
+            }
           },
           {
             "at": "say4",
             "caption": "App Router strips route groups while keeping shared layouts mounted.",
+            "activeNodeId": "app",
+            "activeEdge": [
+              "app",
+              "ppr"
+            ],
             "values": {
-              "edge": { "text": "x-edge-verified" },
-              "ppr": { "out": 1 },
-              "sdui": { "text": "SDUI" },
-              "cache": { "text": "Cache" }
+              "app": {
+                "out": 1
+              }
             },
-            "tones": { "edge": "ok", "ppr": "ok", "sdui": "idle", "cache": "idle" }
+            "tones": {
+              "app": "ok",
+              "ppr": "data"
+            }
           },
           {
             "at": "say8",
             "caption": "All four subsystems must report healthy for portal readiness to pass.",
+            "activeNodeId": "sdui",
             "values": {
-              "edge": { "out": 2 },
-              "ppr": { "out": 2 },
-              "sdui": { "out": 2 },
-              "cache": { "out": 2 }
+              "ppr": {
+                "var": "ready",
+                "line": 4,
+                "hit": 1
+              },
+              "sdui": {
+                "out": 2
+              }
             },
-            "tones": { "edge": "ok", "ppr": "ok", "sdui": "ok", "cache": "ok" }
+            "tones": {
+              "edge": "ok",
+              "app": "ok",
+              "ppr": "ok",
+              "sdui": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "Counting active subsystems flags degraded pillars immediately on dashboards.",
+            "caption": "Counting active subsystems flags degraded pillars on status dashboards.",
+            "activeNodeId": "ppr",
             "values": {
-              "edge": { "out": 2 },
-              "ppr": { "out": 3 },
-              "sdui": { "text": "SDUI" },
-              "cache": { "out": 3 }
+              "ppr": {
+                "var": "activeSubsystems",
+                "line": 3,
+                "hit": 2
+              },
+              "sdui": {
+                "out": 3
+              }
             },
-            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "cache": "error" }
+            "tones": {
+              "ppr": "error",
+              "edge": "ok",
+              "sdui": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Milestone 10 Four-Pillar Readiness",
-        "boxes": [
-          { "id": "edge", "label": "edgeActive", "tappable": true },
-          { "id": "ppr", "label": "pprActive", "tappable": true },
-          { "id": "sdui", "label": "sduiActive", "tappable": true },
-          { "id": "cache", "label": "cacheActive", "tappable": true }
+        "template": "architecture-map",
+        "title": "Milestone 10 Four-Pillar Portal Topology & Readiness Gate",
+        "groups": [
+          {
+            "id": "portalGrp",
+            "label": "auditPortalReadiness",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "edge",
+            "label": "Edge Middleware",
+            "groupId": "portalGrp",
+            "subtitle": "Auth & rate limit gate",
+            "tone": "ok",
+            "tappable": false
+          },
+          {
+            "id": "app",
+            "label": "App Router",
+            "groupId": "portalGrp",
+            "subtitle": "LCA + @modal slots",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "ppr",
+            "label": "PPR",
+            "groupId": "portalGrp",
+            "subtitle": "Static shell + Suspense",
+            "tone": "ok"
+          },
+          {
+            "id": "sdui",
+            "label": "SDUI",
+            "groupId": "portalGrp",
+            "subtitle": "Map + zero-eval engine",
+            "tone": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "edge",
+            "to": "app",
+            "label": "x-edge-verified"
+          },
+          {
+            "from": "app",
+            "to": "ppr",
+            "label": "static + holes"
+          },
+          {
+            "from": "ppr",
+            "to": "sdui",
+            "label": "dynamic payload"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Edge Middleware guards incoming requests with rate limits and verified headers.",
+            "caption": "Edge Middleware guards requests with rate limits and verified headers.",
+            "activeNodeId": "edge",
+            "activeEdge": [
+              "edge",
+              "app"
+            ],
             "values": {
-              "edge": "x-edge-verified",
-              "ppr": "PPR",
-              "sdui": "SDUI",
-              "cache": "Cache"
+              "edge": "x-edge-verified"
             },
-            "tones": { "edge": "ok", "ppr": "idle", "sdui": "idle", "cache": "idle" }
+            "tones": {
+              "edge": "ok"
+            }
           },
           {
             "at": "say4",
             "caption": "App Router strips route groups while keeping shared layouts mounted.",
+            "activeNodeId": "app",
+            "activeEdge": [
+              "app",
+              "ppr"
+            ],
             "values": {
-              "edge": "x-edge-verified",
-              "ppr": "Route -> /jobs/staff-react | layouts=RootLayout,PortalLayout | defaultSlot=true",
-              "sdui": "SDUI",
-              "cache": "Cache"
+              "app": "Route -> /jobs/staff-react | layouts=RootLayout,PortalLayout | defaultSlot=true"
             },
-            "tones": { "edge": "ok", "ppr": "ok", "sdui": "idle", "cache": "idle" }
+            "tones": {
+              "app": "ok",
+              "ppr": "data"
+            }
           },
           {
             "at": "say8",
             "caption": "All four subsystems must report healthy for portal readiness to pass.",
+            "activeNodeId": "sdui",
             "values": {
-              "edge": "Healthy -> ready=true | active=4",
-              "ppr": "Healthy -> ready=true | active=4",
-              "sdui": "Healthy -> ready=true | active=4",
-              "cache": "Healthy -> ready=true | active=4"
+              "ppr": "true",
+              "sdui": "Healthy -> ready=true | active=4"
             },
-            "tones": { "edge": "ok", "ppr": "ok", "sdui": "ok", "cache": "ok" }
+            "tones": {
+              "edge": "ok",
+              "app": "ok",
+              "ppr": "ok",
+              "sdui": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "Counting active subsystems flags degraded pillars immediately on dashboards.",
+            "caption": "Counting active subsystems flags degraded pillars on status dashboards.",
+            "activeNodeId": "ppr",
             "values": {
-              "edge": "Healthy -> ready=true | active=4",
-              "ppr": "Degraded -> ppr=false(3) | cache=false(3) | off=0",
-              "sdui": "SDUI",
-              "cache": "Degraded -> ppr=false(3) | cache=false(3) | off=0"
+              "ppr": "3",
+              "sdui": "Degraded -> ppr=false(3) | cache=false(3) | off=0"
             },
-            "tones": { "edge": "ok", "ppr": "error", "sdui": "ok", "cache": "error" }
+            "tones": {
+              "ppr": "error",
+              "edge": "ok",
+              "sdui": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -128,38 +281,129 @@
         "template": "states",
         "title": "Edge Middleware Gate States",
         "states": [
-          { "id": "allow", "label": "200 Allowed" },
-          { "id": "limit", "label": "429 Throttled" },
-          { "id": "unauth", "label": "401 Rejected" }
+          {
+            "id": "allow",
+            "label": "200 Allowed",
+            "summary": "Token valid and window quota available; attaches verified headers."
+          },
+          {
+            "id": "limit",
+            "label": "429 Throttled",
+            "summary": "Sliding window requests reaching limit return rate limited rejection."
+          },
+          {
+            "id": "unauth",
+            "label": "401 Rejected",
+            "summary": "Expired or downgraded tokens fail immediately as unauthorized."
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Sliding windows prune expired timestamps before throttling burst hits.",
             "currentState": "limit",
-            "transition": { "from": "allow", "to": "limit", "label": { "out": 1 } },
-            "tone": "error"
+            "transition": {
+              "from": "allow",
+              "to": "limit",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "error",
+            "summary": "Sliding window requests reaching limit return rate limited rejection.",
+            "summaries": {
+              "allow": "Token valid and window quota available; attaches verified headers.",
+              "limit": "Sliding window requests reaching limit return rate limited rejection.",
+              "unauth": "Expired or downgraded tokens fail immediately as unauthorized."
+            },
+            "stateValues": {
+              "cutoff": {
+                "var": "cutoff",
+                "line": 8,
+                "hit": 1
+              },
+              "auth": {
+                "var": "auth",
+                "line": 28,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say3",
             "caption": "Cryptographic verification rejects expired tokens before route rewrites.",
             "currentState": "unauth",
-            "transition": { "from": "allow", "to": "unauth", "label": { "text": "TOKEN_EXPIRED" } },
-            "tone": "error"
+            "transition": {
+              "from": "allow",
+              "to": "unauth",
+              "label": {
+                "text": "TOKEN_EXPIRED"
+              }
+            },
+            "tone": "error",
+            "summary": "Expired or downgraded tokens fail immediately as unauthorized.",
+            "summaries": {
+              "allow": "Token valid and window quota available; attaches verified headers.",
+              "limit": "Sliding window requests reaching limit return rate limited rejection.",
+              "unauth": "Expired or downgraded tokens fail immediately as unauthorized."
+            },
+            "stateValues": {
+              "auth": {
+                "var": "auth",
+                "line": 28,
+                "hit": 2
+              }
+            }
           },
           {
             "at": "say4",
             "caption": "Middleware overwrites spoofed headers with verified edge identity values.",
             "currentState": "allow",
-            "transition": { "from": "unauth", "to": "allow", "label": { "text": "x-edge-verified" } },
-            "tone": "ok"
+            "transition": {
+              "from": "unauth",
+              "to": "allow",
+              "label": {
+                "text": "x-edge-verified"
+              }
+            },
+            "tone": "ok",
+            "summary": "Token valid and window quota available; attaches verified headers.",
+            "summaries": {
+              "allow": "Token valid and window quota available; attaches verified headers.",
+              "limit": "Sliding window requests reaching limit return rate limited rejection.",
+              "unauth": "Expired or downgraded tokens fail immediately as unauthorized."
+            },
+            "stateValues": {
+              "cutoff": {
+                "var": "cutoff",
+                "line": 8,
+                "hit": 3
+              }
+            }
           },
           {
             "at": "say7",
             "caption": "Requests recover cleanly once the sliding window expires older bursts.",
             "currentState": "allow",
-            "transition": { "from": "limit", "to": "allow", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "limit",
+              "to": "allow",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Token valid and window quota available; attaches verified headers.",
+            "summaries": {
+              "allow": "Token valid and window quota available; attaches verified headers.",
+              "limit": "Sliding window requests reaching limit return rate limited rejection.",
+              "unauth": "Expired or downgraded tokens fail immediately as unauthorized."
+            },
+            "stateValues": {
+              "cutoff": {
+                "out": 2
+              }
+            }
           }
         ]
       },
@@ -167,40 +411,124 @@
         "template": "states",
         "title": "Edge Middleware Gate States",
         "states": [
-          { "id": "allow", "label": "200 Allowed" },
-          { "id": "limit", "label": "429 Throttled" },
-          { "id": "unauth", "label": "401 Rejected" }
+          {
+            "id": "allow",
+            "label": "200 Allowed",
+            "summary": "Token valid and window quota available; attaches verified headers."
+          },
+          {
+            "id": "limit",
+            "label": "429 Throttled",
+            "summary": "Sliding window requests reaching limit return rate limited rejection."
+          },
+          {
+            "id": "unauth",
+            "label": "401 Rejected",
+            "summary": "Expired or downgraded tokens fail immediately as unauthorized."
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Sliding windows prune expired timestamps before throttling burst hits.",
             "currentState": "limit",
-            "transition": { "from": "allow", "to": "limit", "label": "Burst -> r1=200 | r2=200 | r3=429(RATE_LIMITED)" },
-            "tone": "error"
+            "transition": {
+              "from": "allow",
+              "to": "limit",
+              "label": "Burst -> r1=200 | r2=200 | r3=429(RATE_LIMITED)"
+            },
+            "tone": "error",
+            "summary": "Sliding window requests reaching limit return rate limited rejection.",
+            "summaries": {
+              "allow": "Token valid and window quota available; attaches verified headers.",
+              "limit": "Sliding window requests reaching limit return rate limited rejection.",
+              "unauth": "Expired or downgraded tokens fail immediately as unauthorized."
+            },
+            "stateValues": {
+              "cutoff": {
+                "var": "cutoff",
+                "line": 8,
+                "hit": 1
+              },
+              "auth": {
+                "var": "auth",
+                "line": 28,
+                "hit": 1
+              }
+            }
           },
           {
             "at": "say3",
             "caption": "Cryptographic verification rejects expired tokens before route rewrites.",
             "currentState": "unauth",
-            "transition": { "from": "allow", "to": "unauth", "label": "TOKEN_EXPIRED" },
-            "tone": "error"
+            "transition": {
+              "from": "allow",
+              "to": "unauth",
+              "label": "TOKEN_EXPIRED"
+            },
+            "tone": "error",
+            "summary": "Expired or downgraded tokens fail immediately as unauthorized.",
+            "summaries": {
+              "allow": "Token valid and window quota available; attaches verified headers.",
+              "limit": "Sliding window requests reaching limit return rate limited rejection.",
+              "unauth": "Expired or downgraded tokens fail immediately as unauthorized."
+            },
+            "stateValues": {
+              "auth": {
+                "var": "auth",
+                "line": 28,
+                "hit": 2
+              }
+            }
           },
           {
             "at": "say4",
             "caption": "Middleware overwrites spoofed headers with verified edge identity values.",
             "currentState": "allow",
-            "transition": { "from": "unauth", "to": "allow", "label": "x-edge-verified" },
-            "tone": "ok"
+            "transition": {
+              "from": "unauth",
+              "to": "allow",
+              "label": "x-edge-verified"
+            },
+            "tone": "ok",
+            "summary": "Token valid and window quota available; attaches verified headers.",
+            "summaries": {
+              "allow": "Token valid and window quota available; attaches verified headers.",
+              "limit": "Sliding window requests reaching limit return rate limited rejection.",
+              "unauth": "Expired or downgraded tokens fail immediately as unauthorized."
+            },
+            "stateValues": {
+              "cutoff": {
+                "var": "cutoff",
+                "line": 8,
+                "hit": 3
+              }
+            }
           },
           {
             "at": "say7",
             "caption": "Requests recover cleanly once the sliding window expires older bursts.",
             "currentState": "allow",
-            "transition": { "from": "limit", "to": "allow", "label": "Auth & Window -> r4=401(TOKEN_EXPIRED) | r5=200 | hdr=usr_maya@EU-FRA" },
-            "tone": "ok"
+            "transition": {
+              "from": "limit",
+              "to": "allow",
+              "label": "Auth & Window -> r4=401(TOKEN_EXPIRED) | r5=200 | hdr=usr_maya@EU-FRA"
+            },
+            "tone": "ok",
+            "summary": "Token valid and window quota available; attaches verified headers.",
+            "summaries": {
+              "allow": "Token valid and window quota available; attaches verified headers.",
+              "limit": "Sliding window requests reaching limit return rate limited rejection.",
+              "unauth": "Expired or downgraded tokens fail immediately as unauthorized."
+            },
+            "stateValues": {
+              "cutoff": {
+                "out": 2
+              }
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -208,124 +536,144 @@
       "partTitle": "PPR Streaming Coordinator: Sorted Dynamic Holes, React.cache() & Zero CLS",
       "codeHash": "9458a8c3012c9840be328dde39fc22c48bee8498da831073229eb6f0b31167aa",
       "spec": {
-        "template": "flow",
-        "title": "Out-of-Order PPR Streaming Pipeline",
-        "nodes": [
-          { "id": "holes", "label": "holes", "tappable": true },
-          { "id": "sorted", "label": "sorted", "tappable": true },
-          { "id": "memo", "label": "reqMemo", "tappable": true },
-          { "id": "tags", "label": "tagMatches", "tappable": true }
+        "template": "sequence",
+        "title": "Out-of-Order PPR Hole Sorting, Request Cache & Zero-CLS Swap",
+        "actors": [
+          "Edge",
+          "Suspense",
+          "React.cache",
+          "Browser"
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Modern connections stream multiplexed frames over one persistent pipe.",
-            "values": {
-              "holes": { "text": "DATA" },
-              "sorted": { "text": "latencyMs" },
-              "memo": { "text": "reqMemo" },
-              "tags": { "text": "jobs" }
-            },
-            "tones": { "holes": "data", "sorted": "idle", "memo": "idle", "tags": "idle" },
-            "arrows": [["holes", "sorted"]]
+            "activeActor": "Edge",
+            "messages": [
+              {
+                "from": "Edge",
+                "to": "Browser",
+                "label": {
+                  "text": "HTTP/2"
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say3",
             "caption": "Dynamic holes sort by completion latency so fast chunks flush first.",
-            "values": {
-              "holes": { "text": "holes" },
-              "sorted": { "out": 1 },
-              "memo": { "text": "reqMemo" },
-              "tags": { "text": "jobs" }
-            },
-            "tones": { "holes": "ok", "sorted": "ok", "memo": "idle", "tags": "idle" },
-            "arrows": [["holes", "sorted"]]
+            "activeActor": "Suspense",
+            "messages": [
+              {
+                "from": "Suspense",
+                "to": "Browser",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Request memoization deduplicates profile reads inside one render tree.",
-            "values": {
-              "holes": { "text": "holes" },
-              "sorted": { "out": 1 },
-              "memo": { "text": "usr_maya" },
-              "tags": { "text": "jobs" }
-            },
-            "tones": { "holes": "ok", "sorted": "ok", "memo": "ok", "tags": "idle" },
-            "arrows": [["sorted", "memo"]]
+            "activeActor": "React.cache",
+            "messages": [
+              {
+                "from": "Suspense",
+                "to": "React.cache",
+                "label": {
+                  "var": "dbQueries",
+                  "line": 6,
+                  "hit": 2
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "The coordinator sorts holes, filters matching tags, and confirms zero shift.",
-            "values": {
-              "holes": { "text": "holes" },
-              "sorted": { "out": 1 },
-              "memo": { "text": "usr_maya" },
-              "tags": { "out": 2 }
-            },
-            "tones": { "holes": "ok", "sorted": "ok", "memo": "ok", "tags": "ok" },
-            "arrows": [["memo", "tags"]]
+            "caption": "The coordinator sorts holes, filters exact tags, and confirms zero shift.",
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "React.cache",
+                "to": "Browser",
+                "label": {
+                  "var": "maxShiftPx",
+                  "line": 14
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Out-of-Order PPR Streaming Pipeline",
-        "nodes": [
-          { "id": "holes", "label": "holes", "tappable": true },
-          { "id": "sorted", "label": "sorted", "tappable": true },
-          { "id": "memo", "label": "reqMemo", "tappable": true },
-          { "id": "tags", "label": "tagMatches", "tappable": true }
+        "template": "sequence",
+        "title": "Out-of-Order PPR Hole Sorting, Request Cache & Zero-CLS Swap",
+        "actors": [
+          "Edge",
+          "Suspense",
+          "React.cache",
+          "Browser"
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Modern connections stream multiplexed frames over one persistent pipe.",
-            "values": {
-              "holes": "DATA",
-              "sorted": "latencyMs",
-              "memo": "reqMemo",
-              "tags": "jobs"
-            },
-            "tones": { "holes": "data", "sorted": "idle", "memo": "idle", "tags": "idle" },
-            "arrows": [["holes", "sorted"]]
+            "activeActor": "Edge",
+            "messages": [
+              {
+                "from": "Edge",
+                "to": "Browser",
+                "label": "HTTP/2",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say3",
             "caption": "Dynamic holes sort by completion latency so fast chunks flush first.",
-            "values": {
-              "holes": "holes",
-              "sorted": "StreamOrder -> applicants@20ms -> bookmark@35ms -> match@52ms",
-              "memo": "reqMemo",
-              "tags": "jobs"
-            },
-            "tones": { "holes": "ok", "sorted": "ok", "memo": "idle", "tags": "idle" },
-            "arrows": [["holes", "sorted"]]
+            "activeActor": "Suspense",
+            "messages": [
+              {
+                "from": "Suspense",
+                "to": "Browser",
+                "label": "StreamOrder -> applicants@20ms -> bookmark@35ms -> match@52ms",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Request memoization deduplicates profile reads inside one render tree.",
-            "values": {
-              "holes": "holes",
-              "sorted": "StreamOrder -> applicants@20ms -> bookmark@35ms -> match@52ms",
-              "memo": "usr_maya",
-              "tags": "jobs"
-            },
-            "tones": { "holes": "ok", "sorted": "ok", "memo": "ok", "tags": "idle" },
-            "arrows": [["sorted", "memo"]]
+            "activeActor": "React.cache",
+            "messages": [
+              {
+                "from": "Suspense",
+                "to": "React.cache",
+                "label": "1",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "The coordinator sorts holes, filters matching tags, and confirms zero shift.",
-            "values": {
-              "holes": "holes",
-              "sorted": "StreamOrder -> applicants@20ms -> bookmark@35ms -> match@52ms",
-              "memo": "usr_maya",
-              "tags": "Cache & CLS -> dbQueries=1 | maxShiftPx=0 | tagMatches=job-1,job-2"
-            },
-            "tones": { "holes": "ok", "sorted": "ok", "memo": "ok", "tags": "ok" },
-            "arrows": [["memo", "tags"]]
+            "caption": "The coordinator sorts holes, filters exact tags, and confirms zero shift.",
+            "activeActor": "Browser",
+            "messages": [
+              {
+                "from": "React.cache",
+                "to": "Browser",
+                "label": "0",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -333,148 +681,239 @@
       "partTitle": "Secure SDUI Portal Engine: Map Registry, Zero-Eval Visibility & Sanitized Actions",
       "codeHash": "43bca1cd4ea2c7974752f2165a47c0f8a6c2b286ef766c925c04db3950105782",
       "spec": {
-        "template": "compare",
-        "title": "Secure SDUI Rendering vs Blocked Threats",
-        "leftLabel": "Safe Portal Engine",
-        "rightLabel": "Blocked Threats",
+        "template": "analogy-scene",
+        "title": "PortalSduiEngine Analogized as Guarded Exhibition Hall Floorplan",
+        "sceneType": "security-gate",
+        "nodes": [
+          {
+            "id": "reg",
+            "label": "PortalSduiEngine",
+            "role": "Map widget floorplan",
+            "value": "Zero HTML strings",
+            "tone": "data"
+          },
+          {
+            "id": "tel",
+            "label": "telemetryLog",
+            "role": "Operations fallback log",
+            "value": "Unknown caught",
+            "tone": "error"
+          },
+          {
+            "id": "bus",
+            "label": "NAVIGATE",
+            "role": "Guarded exit turnstile",
+            "value": "Allowlist check",
+            "tone": "ok"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Structured virtual descriptors prevent untrusted JSON text from causing XSS.",
-            "left": {
-              "code": "({ tag: 'article', text: String(p.title || '') })",
-              "result": { "text": "JobBanner" },
-              "tone": "ok",
-              "checks": ["No raw HTML"]
+            "caption": "Structured virtual descriptors prevent untrusted JSON from causing XSS.",
+            "activeIds": [
+              "reg"
+            ],
+            "callout": {
+              "text": "PortalGrid"
             },
-            "right": {
-              "code": "'<div>' + props.label + '</div>'",
-              "result": { "text": "XSS" },
-              "tone": "error",
-              "checks": ["HTML injection"]
-            }
+            "calloutTargetId": "reg",
+            "values": {
+              "reg": {
+                "text": "JobBanner"
+              }
+            },
+            "tones": {
+              "reg": "ok"
+            },
+            "statusBadge": "VIRTUAL VDOM"
           },
           {
             "at": "say3",
             "caption": "Map lookups block prototype keys and record fallback telemetry cleanly.",
-            "left": {
-              "code": "this.registry.get(node.type)",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Telemetry logged"]
+            "activeIds": [
+              "reg",
+              "tel"
+            ],
+            "activePath": [
+              "reg",
+              "tel"
+            ],
+            "callout": {
+              "out": 1
             },
-            "right": {
-              "code": "type: 'constructor'",
-              "result": { "text": "ExperimentalAiInsight" },
-              "tone": "error",
-              "checks": ["Fallback safe"]
-            }
+            "calloutTargetId": "tel",
+            "values": {
+              "tel": {
+                "text": "ExperimentalAiInsight"
+              }
+            },
+            "tones": {
+              "tel": "error"
+            },
+            "statusBadge": "TELEMETRY LOGGED"
           },
           {
             "at": "say5",
             "caption": "Zero-eval predicates and URL allowlists guard visibility and navigation.",
-            "left": {
-              "code": "isSafeNavigationUrl('/jobs/staff-react')",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": ["Safe path"]
+            "activeIds": [
+              "bus"
+            ],
+            "callout": {
+              "var": "a2",
+              "line": 52
             },
-            "right": {
-              "code": "isSafeNavigationUrl('javascript:alert(1)')",
-              "result": { "text": "UNSAFE_URL" },
-              "tone": "error",
-              "checks": ["Blocked XSS"]
-            }
+            "calloutTargetId": "bus",
+            "values": {
+              "bus": {
+                "var": "a1",
+                "line": 51
+              }
+            },
+            "tones": {
+              "bus": "ok"
+            },
+            "statusBadge": "URL SANITIZED"
           },
           {
             "at": "say7",
             "caption": "The hardened engine renders safe nodes while pruning hidden VIP banners.",
-            "left": {
-              "code": "engine.render(tree, { tier: 'FREE' })",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["visibleKids=3"]
+            "activeIds": [
+              "reg",
+              "tel",
+              "bus"
+            ],
+            "activePath": [
+              "reg",
+              "bus"
+            ],
+            "callout": {
+              "out": 2
             },
-            "right": {
-              "code": "engine.dispatch({ type: 'NAVIGATE', url: 'javascript:alert(1)' })",
-              "result": { "out": 2 },
-              "tone": "error",
-              "checks": ["Blocked unsafe"]
-            }
+            "calloutTargetId": "bus",
+            "values": {
+              "reg": {
+                "out": 1
+              },
+              "bus": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "reg": "ok",
+              "bus": "ok"
+            },
+            "statusBadge": "PORTAL HARDENED"
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Secure SDUI Rendering vs Blocked Threats",
-        "leftLabel": "Safe Portal Engine",
-        "rightLabel": "Blocked Threats",
+        "template": "analogy-scene",
+        "title": "PortalSduiEngine Analogized as Guarded Exhibition Hall Floorplan",
+        "sceneType": "security-gate",
+        "nodes": [
+          {
+            "id": "reg",
+            "label": "PortalSduiEngine",
+            "role": "Map widget floorplan",
+            "value": "Zero HTML strings",
+            "tone": "data"
+          },
+          {
+            "id": "tel",
+            "label": "telemetryLog",
+            "role": "Operations fallback log",
+            "value": "Unknown caught",
+            "tone": "error"
+          },
+          {
+            "id": "bus",
+            "label": "NAVIGATE",
+            "role": "Guarded exit turnstile",
+            "value": "Allowlist check",
+            "tone": "ok"
+          }
+        ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Structured virtual descriptors prevent untrusted JSON text from causing XSS.",
-            "left": {
-              "code": "({ tag: 'article', text: String(p.title || '') })",
-              "result": "JobBanner",
-              "tone": "ok",
-              "checks": ["No raw HTML"]
+            "caption": "Structured virtual descriptors prevent untrusted JSON from causing XSS.",
+            "activeIds": [
+              "reg"
+            ],
+            "callout": "PortalGrid",
+            "calloutTargetId": "reg",
+            "values": {
+              "reg": "JobBanner"
             },
-            "right": {
-              "code": "'<div>' + props.label + '</div>'",
-              "result": "XSS",
-              "tone": "error",
-              "checks": ["HTML injection"]
-            }
+            "tones": {
+              "reg": "ok"
+            },
+            "statusBadge": "VIRTUAL VDOM"
           },
           {
             "at": "say3",
             "caption": "Map lookups block prototype keys and record fallback telemetry cleanly.",
-            "left": {
-              "code": "this.registry.get(node.type)",
-              "result": "Vdom -> root=section | visibleKids=3 | telemetry=unknown:constructor,unknown:ExperimentalAiInsight",
-              "tone": "ok",
-              "checks": ["Telemetry logged"]
+            "activeIds": [
+              "reg",
+              "tel"
+            ],
+            "activePath": [
+              "reg",
+              "tel"
+            ],
+            "callout": "Vdom -> root=section | visibleKids=3 | telemetry=unknown:constructor,unknown:ExperimentalAiInsight",
+            "calloutTargetId": "tel",
+            "values": {
+              "tel": "ExperimentalAiInsight"
             },
-            "right": {
-              "code": "type: 'constructor'",
-              "result": "ExperimentalAiInsight",
-              "tone": "error",
-              "checks": ["Fallback safe"]
-            }
+            "tones": {
+              "tel": "error"
+            },
+            "statusBadge": "TELEMETRY LOGGED"
           },
           {
             "at": "say5",
             "caption": "Zero-eval predicates and URL allowlists guard visibility and navigation.",
-            "left": {
-              "code": "isSafeNavigationUrl('/jobs/staff-react')",
-              "result": "Actions -> ok:/jobs/staff-react | blocked:UNSAFE_URL",
-              "tone": "ok",
-              "checks": ["Safe path"]
+            "activeIds": [
+              "bus"
+            ],
+            "callout": "blocked:UNSAFE_URL",
+            "calloutTargetId": "bus",
+            "values": {
+              "bus": "ok:/jobs/staff-react"
             },
-            "right": {
-              "code": "isSafeNavigationUrl('javascript:alert(1)')",
-              "result": "UNSAFE_URL",
-              "tone": "error",
-              "checks": ["Blocked XSS"]
-            }
+            "tones": {
+              "bus": "ok"
+            },
+            "statusBadge": "URL SANITIZED"
           },
           {
             "at": "say7",
             "caption": "The hardened engine renders safe nodes while pruning hidden VIP banners.",
-            "left": {
-              "code": "engine.render(tree, { tier: 'FREE' })",
-              "result": "Vdom -> root=section | visibleKids=3 | telemetry=unknown:constructor,unknown:ExperimentalAiInsight",
-              "tone": "ok",
-              "checks": ["visibleKids=3"]
+            "activeIds": [
+              "reg",
+              "tel",
+              "bus"
+            ],
+            "activePath": [
+              "reg",
+              "bus"
+            ],
+            "callout": "Actions -> ok:/jobs/staff-react | blocked:UNSAFE_URL",
+            "calloutTargetId": "bus",
+            "values": {
+              "reg": "Vdom -> root=section | visibleKids=3 | telemetry=unknown:constructor,unknown:ExperimentalAiInsight",
+              "bus": "Actions -> ok:/jobs/staff-react | blocked:UNSAFE_URL"
             },
-            "right": {
-              "code": "engine.dispatch({ type: 'NAVIGATE', url: 'javascript:alert(1)' })",
-              "result": "Actions -> ok:/jobs/staff-react | blocked:UNSAFE_URL",
-              "tone": "error",
-              "checks": ["Blocked unsafe"]
-            }
+            "tones": {
+              "reg": "ok",
+              "bus": "ok"
+            },
+            "statusBadge": "PORTAL HARDENED"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -485,38 +924,123 @@
         "template": "states",
         "title": "Milestone 10 SLA Certification Gate",
         "states": [
-          { "id": "certified", "label": "Grade A+ Ready" },
-          { "id": "edge", "label": "Boundary Pass" },
-          { "id": "failed", "label": "Non-Compliant" }
+          {
+            "id": "certified",
+            "label": "Grade A+ Ready",
+            "summary": "All latency and layout shift budgets certify production ready."
+          },
+          {
+            "id": "edge",
+            "label": "Boundary Pass",
+            "summary": "Exact inclusive threshold boundaries pass production certification."
+          },
+          {
+            "id": "failed",
+            "label": "Non-Compliant",
+            "summary": "Any breached latency or layout shift threshold rejects compliance."
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Fast static shells keep time to first byte within the inclusive target.",
             "currentState": "certified",
-            "transition": { "from": "certified", "to": "certified", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "certified",
+              "to": "certified",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "All latency and layout shift budgets certify production ready.",
+            "summaries": {
+              "certified": "All latency and layout shift budgets certify production ready.",
+              "edge": "Exact inclusive threshold boundaries pass production certification.",
+              "failed": "Any breached latency or layout shift threshold rejects compliance."
+            },
+            "stateValues": {
+              "activeSubsystems": {
+                "var": "activeSubsystems",
+                "line": 2
+              }
+            }
           },
           {
             "at": "say5",
             "caption": "Slow edge auth latency triggers non-compliance even when shells are fast.",
             "currentState": "failed",
-            "transition": { "from": "certified", "to": "failed", "label": { "out": 5 } },
-            "tone": "error"
+            "transition": {
+              "from": "certified",
+              "to": "failed",
+              "label": {
+                "out": 5
+              }
+            },
+            "tone": "error",
+            "summary": "Any breached latency or layout shift threshold rejects compliance.",
+            "summaries": {
+              "certified": "All latency and layout shift budgets certify production ready.",
+              "edge": "Exact inclusive threshold boundaries pass production certification.",
+              "failed": "Any breached latency or layout shift threshold rejects compliance."
+            },
+            "stateValues": {
+              "pass": {
+                "var": "pass",
+                "line": 7,
+                "hit": 4
+              }
+            }
           },
           {
             "at": "say6",
             "caption": "Layout shift breaches reject the build to protect visual stability.",
             "currentState": "failed",
-            "transition": { "from": "certified", "to": "failed", "label": { "out": 6 } },
-            "tone": "error"
+            "transition": {
+              "from": "certified",
+              "to": "failed",
+              "label": {
+                "out": 6
+              }
+            },
+            "tone": "error",
+            "summary": "Any breached latency or layout shift threshold rejects compliance.",
+            "summaries": {
+              "certified": "All latency and layout shift budgets certify production ready.",
+              "edge": "Exact inclusive threshold boundaries pass production certification.",
+              "failed": "Any breached latency or layout shift threshold rejects compliance."
+            },
+            "stateValues": {
+              "pass": {
+                "var": "pass",
+                "line": 7,
+                "hit": 5
+              }
+            }
           },
           {
             "at": "say8",
             "caption": "Exact inclusive boundaries certify cleanly as production ready.",
             "currentState": "edge",
-            "transition": { "from": "failed", "to": "edge", "label": { "out": 3 } },
-            "tone": "ok"
+            "transition": {
+              "from": "failed",
+              "to": "edge",
+              "label": {
+                "out": 3
+              }
+            },
+            "tone": "ok",
+            "summary": "Exact inclusive threshold boundaries pass production certification.",
+            "summaries": {
+              "certified": "All latency and layout shift budgets certify production ready.",
+              "edge": "Exact inclusive threshold boundaries pass production certification.",
+              "failed": "Any breached latency or layout shift threshold rejects compliance."
+            },
+            "stateValues": {
+              "pass": {
+                "out": 3
+              }
+            }
           }
         ]
       },
@@ -524,40 +1048,118 @@
         "template": "states",
         "title": "Milestone 10 SLA Certification Gate",
         "states": [
-          { "id": "certified", "label": "Grade A+ Ready" },
-          { "id": "edge", "label": "Boundary Pass" },
-          { "id": "failed", "label": "Non-Compliant" }
+          {
+            "id": "certified",
+            "label": "Grade A+ Ready",
+            "summary": "All latency and layout shift budgets certify production ready."
+          },
+          {
+            "id": "edge",
+            "label": "Boundary Pass",
+            "summary": "Exact inclusive threshold boundaries pass production certification."
+          },
+          {
+            "id": "failed",
+            "label": "Non-Compliant",
+            "summary": "Any breached latency or layout shift threshold rejects compliance."
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Fast static shells keep time to first byte within the inclusive target.",
             "currentState": "certified",
-            "transition": { "from": "certified", "to": "certified", "label": "Nominal -> certified=true | grade=GRADE A+ PRODUCTION READY" },
-            "tone": "ok"
+            "transition": {
+              "from": "certified",
+              "to": "certified",
+              "label": "Nominal -> certified=true | grade=GRADE A+ PRODUCTION READY"
+            },
+            "tone": "ok",
+            "summary": "All latency and layout shift budgets certify production ready.",
+            "summaries": {
+              "certified": "All latency and layout shift budgets certify production ready.",
+              "edge": "Exact inclusive threshold boundaries pass production certification.",
+              "failed": "Any breached latency or layout shift threshold rejects compliance."
+            },
+            "stateValues": {
+              "activeSubsystems": {
+                "var": "activeSubsystems",
+                "line": 2
+              }
+            }
           },
           {
             "at": "say5",
             "caption": "Slow edge auth latency triggers non-compliance even when shells are fast.",
             "currentState": "failed",
-            "transition": { "from": "certified", "to": "failed", "label": "SlowAuth -> certified=false | grade=NON-COMPLIANT" },
-            "tone": "error"
+            "transition": {
+              "from": "certified",
+              "to": "failed",
+              "label": "SlowAuth -> certified=false | grade=NON-COMPLIANT"
+            },
+            "tone": "error",
+            "summary": "Any breached latency or layout shift threshold rejects compliance.",
+            "summaries": {
+              "certified": "All latency and layout shift budgets certify production ready.",
+              "edge": "Exact inclusive threshold boundaries pass production certification.",
+              "failed": "Any breached latency or layout shift threshold rejects compliance."
+            },
+            "stateValues": {
+              "pass": {
+                "var": "pass",
+                "line": 7,
+                "hit": 4
+              }
+            }
           },
           {
             "at": "say6",
             "caption": "Layout shift breaches reject the build to protect visual stability.",
             "currentState": "failed",
-            "transition": { "from": "certified", "to": "failed", "label": "BadCls -> certified=false | grade=NON-COMPLIANT" },
-            "tone": "error"
+            "transition": {
+              "from": "certified",
+              "to": "failed",
+              "label": "BadCls -> certified=false | grade=NON-COMPLIANT"
+            },
+            "tone": "error",
+            "summary": "Any breached latency or layout shift threshold rejects compliance.",
+            "summaries": {
+              "certified": "All latency and layout shift budgets certify production ready.",
+              "edge": "Exact inclusive threshold boundaries pass production certification.",
+              "failed": "Any breached latency or layout shift threshold rejects compliance."
+            },
+            "stateValues": {
+              "pass": {
+                "var": "pass",
+                "line": 7,
+                "hit": 5
+              }
+            }
           },
           {
             "at": "say8",
             "caption": "Exact inclusive boundaries certify cleanly as production ready.",
             "currentState": "edge",
-            "transition": { "from": "failed", "to": "edge", "label": "ExactEdge -> certified=true | grade=GRADE A+ PRODUCTION READY" },
-            "tone": "ok"
+            "transition": {
+              "from": "failed",
+              "to": "edge",
+              "label": "ExactEdge -> certified=true | grade=GRADE A+ PRODUCTION READY"
+            },
+            "tone": "ok",
+            "summary": "Exact inclusive threshold boundaries pass production certification.",
+            "summaries": {
+              "certified": "All latency and layout shift budgets certify production ready.",
+              "edge": "Exact inclusive threshold boundaries pass production certification.",
+              "failed": "Any breached latency or layout shift threshold rejects compliance."
+            },
+            "stateValues": {
+              "pass": {
+                "out": 3
+              }
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

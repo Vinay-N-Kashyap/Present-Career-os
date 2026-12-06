@@ -12,6 +12,10 @@ import {
   RegisterBitsTemplate,
   LedgerSheetTemplate,
   FunnelTemplate,
+  DecisionFlowTemplate,
+  ArchitectureMapTemplate,
+  AnalogySceneTemplate,
+  StatesTemplate,
 } from '../src/app/quests/lesson/components/visuals';
 import type { LessonVisual } from '../src/lib/types/lessonVisual';
 
@@ -25,6 +29,9 @@ describe('Lesson Visual Stage and Templates SSR Suite (Block 55 / TASK-343)', ()
     assert.equal(isInteractiveTemplate('funnel'), true);
     assert.equal(isInteractiveTemplate('flow'), true);
     assert.equal(isInteractiveTemplate('boxes'), true);
+    assert.equal(isInteractiveTemplate('decision-flow'), true);
+    assert.equal(isInteractiveTemplate('architecture-map'), true);
+    assert.equal(isInteractiveTemplate('analogy-scene'), true);
 
     // Non-interactive or unknown templates
     assert.equal(isInteractiveTemplate('letters'), false);
@@ -237,5 +244,45 @@ describe('Lesson Visual Stage and Templates SSR Suite (Block 55 / TASK-343)', ()
     assert.ok(funnelHtml.includes('data-testid="visual-funnel"'));
     assert.ok(funnelHtml.includes('Impressions'));
     assert.ok(funnelHtml.includes('Subscribers'));
+
+    // 5. DecisionFlowTemplate, ArchitectureMapTemplate, AnalogySceneTemplate & StatesTemplate summary
+    const dfHtml = renderToStaticMarkup(
+      React.createElement(DecisionFlowTemplate, {
+        nodes: [
+          { id: 'd', label: 'Check', shape: 'decision' },
+          { id: 'y', label: 'Allow', shape: 'end' },
+        ],
+        edges: [{ from: 'd', to: 'y', label: 'Yes' }],
+        step: { at: 'say1', caption: 'Decision branch.', activeEdge: ['d', 'y'] },
+      })
+    );
+    assert.ok(dfHtml.includes('data-testid="decision-flow-template-root"'));
+
+    const archHtml = renderToStaticMarkup(
+      React.createElement(ArchitectureMapTemplate, {
+        groups: [{ id: 'g', label: 'Edge' }],
+        nodes: [{ id: 'n', label: 'Worker', groupId: 'g' }],
+        edges: [],
+        step: { at: 'say1', caption: 'Edge worker.', activeNodeId: 'n' },
+      })
+    );
+    assert.ok(archHtml.includes('data-testid="architecture-map-template-root"'));
+
+    const analogyHtml = renderToStaticMarkup(
+      React.createElement(AnalogySceneTemplate, {
+        sceneType: 'security-gate',
+        actors: [{ id: 'u', label: 'Token' }],
+        step: { at: 'say1', caption: 'Gate check.', activeId: 'u', statusBadge: 'ALLOW' },
+      })
+    );
+    assert.ok(analogyHtml.includes('data-testid="analogy-scene-template-root"'));
+
+    const statesHtml = renderToStaticMarkup(
+      React.createElement(StatesTemplate, {
+        states: [{ id: 's1', label: 'Ready', summary: 'Idle state' }],
+        step: { at: 'say1', caption: 'Ready state.', currentState: 's1' },
+      })
+    );
+    assert.ok(statesHtml.includes('Idle state'));
   });
 });

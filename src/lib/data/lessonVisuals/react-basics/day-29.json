@@ -1,113 +1,379 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 29,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T12:05:00.000Z",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Organizing Data in Tables: Primary Keys, Foreign Keys & Indexes",
       "codeHash": "64bb6e45f6d7ea80819b8f5cd0b416144ff111f9f98cb7c5432c8946d3c1fe45",
       "spec": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Relational Tables: Primary Keys, Foreign Key Guards & User Index",
-        "boxes": [
-          { "id": "companies", "label": "companies", "tappable": true },
-          { "id": "db", "label": "db", "tappable": true },
-          { "id": "byUserIndex", "label": "byUserIndex", "tappable": true }
+        "groups": [
+          {
+            "id": "core",
+            "label": "Core Tables",
+            "tone": "ok"
+          },
+          {
+            "id": "relations",
+            "label": "Jobs Table",
+            "tone": "data"
+          },
+          {
+            "id": "lookup",
+            "label": "Index Layer",
+            "tone": "ok"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "users",
+            "label": "users",
+            "groupId": "core",
+            "subtitle": "PK: id ('u1')",
+            "badge": "Maya",
+            "tappable": true
+          },
+          {
+            "id": "companies",
+            "label": "companies",
+            "groupId": "core",
+            "subtitle": "PK: id ('c1')",
+            "badge": "Stripe",
+            "tappable": true
+          },
+          {
+            "id": "jobs",
+            "label": "jobs",
+            "groupId": "relations",
+            "subtitle": "FK: userId, companyId",
+            "badge": "Row Check",
+            "tappable": true
+          },
+          {
+            "id": "byUserIndex",
+            "label": "byUserIndex",
+            "groupId": "lookup",
+            "subtitle": "Keyed by userId",
+            "badge": "Fast Lookup",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "users",
+            "to": "jobs",
+            "label": "FK userId"
+          },
+          {
+            "from": "companies",
+            "to": "jobs",
+            "label": "FK companyId"
+          },
+          {
+            "from": "jobs",
+            "to": "byUserIndex",
+            "label": "Index",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Assign every table row a unique Primary Key badge for reliable lookups.",
-            "values": {
-              "companies": { "var": "companies", "line": 3 },
-              "db": { "var": "db", "line": 23 },
-              "byUserIndex": { "text": "u1" }
+            "caption": "Give every table row one unique Primary Key badge for fast exact lookups.",
+            "activeGroupId": "core",
+            "activeNodeId": "companies",
+            "packetLabel": {
+              "text": "Primary Key"
             },
-            "tones": { "companies": "data", "db": "ok", "byUserIndex": "data" }
+            "values": {
+              "users": {
+                "text": "u1"
+              },
+              "companies": {
+                "text": "c1"
+              }
+            },
+            "tones": {
+              "users": "ok",
+              "companies": "ok",
+              "jobs": "idle",
+              "byUserIndex": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say5",
-            "caption": "Link each job row to one company record using a companyId Foreign Key.",
-            "values": {
-              "companies": { "text": "c1" },
-              "db": { "out": 1 },
-              "byUserIndex": { "text": "j1" }
+            "caption": "Link each job row to a single company record using a Foreign Key column.",
+            "activeGroupId": "relations",
+            "activeNodeId": "jobs",
+            "activeEdges": [
+              [
+                "users",
+                "jobs"
+              ],
+              [
+                "companies",
+                "jobs"
+              ]
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "companies": "ok", "db": "ok", "byUserIndex": "ok" }
+            "values": {
+              "users": {
+                "text": "u1"
+              },
+              "companies": {
+                "text": "c1"
+              },
+              "jobs": {
+                "out": 1
+              },
+              "byUserIndex": {
+                "text": "j1"
+              }
+            },
+            "tones": {
+              "users": "ok",
+              "companies": "ok",
+              "jobs": "ok",
+              "byUserIndex": "data"
+            },
+            "tone": "ok"
           },
           {
             "at": "say6",
-            "caption": "PostgreSQL blocks orphan jobs pointing to a missing companyId record.",
-            "values": {
-              "companies": { "text": "c999" },
-              "db": { "out": 2 },
-              "byUserIndex": { "out": 3 }
+            "caption": "PostgreSQL rejects orphan job writes when the companyId key is missing.",
+            "activeGroupId": "relations",
+            "activeNodeId": "jobs",
+            "activeEdge": [
+              "companies",
+              "jobs"
+            ],
+            "packetLabel": {
+              "out": 2
             },
-            "tones": { "companies": "error", "db": "error", "byUserIndex": "ok" }
+            "values": {
+              "companies": {
+                "text": "c999"
+              },
+              "jobs": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "users": "idle",
+              "companies": "error",
+              "jobs": "error",
+              "byUserIndex": "ok"
+            },
+            "tone": "error"
           },
           {
             "at": "say13",
-            "caption": "Query the byUser index map directly instead of scanning every job row.",
-            "values": {
-              "companies": { "out": 1 },
-              "db": { "out": 2 },
-              "byUserIndex": { "out": 3 }
+            "caption": "Look up Maya jobs directly in the byUserIndex map without scanning rows.",
+            "activeGroupId": "lookup",
+            "activeNodeId": "byUserIndex",
+            "activeEdge": [
+              "jobs",
+              "byUserIndex"
+            ],
+            "packetLabel": {
+              "var": "jobs",
+              "line": 4
             },
-            "tones": { "companies": "ok", "db": "error", "byUserIndex": "ok" }
+            "values": {
+              "jobs": {
+                "out": 1
+              },
+              "byUserIndex": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "users": "ok",
+              "companies": "ok",
+              "jobs": "ok",
+              "byUserIndex": "ok"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "Relational Tables: Primary Keys, Foreign Key Guards & User Index",
-        "boxes": [
-          { "id": "companies", "label": "companies", "tappable": true },
-          { "id": "db", "label": "db", "tappable": true },
-          { "id": "byUserIndex", "label": "byUserIndex", "tappable": true }
+        "groups": [
+          {
+            "id": "core",
+            "label": "Core Tables",
+            "tone": "ok"
+          },
+          {
+            "id": "relations",
+            "label": "Jobs Table",
+            "tone": "data"
+          },
+          {
+            "id": "lookup",
+            "label": "Index Layer",
+            "tone": "ok"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "users",
+            "label": "users",
+            "groupId": "core",
+            "subtitle": "PK: id ('u1')",
+            "badge": "Maya",
+            "tappable": true
+          },
+          {
+            "id": "companies",
+            "label": "companies",
+            "groupId": "core",
+            "subtitle": "PK: id ('c1')",
+            "badge": "Stripe",
+            "tappable": true
+          },
+          {
+            "id": "jobs",
+            "label": "jobs",
+            "groupId": "relations",
+            "subtitle": "FK: userId, companyId",
+            "badge": "Row Check",
+            "tappable": true
+          },
+          {
+            "id": "byUserIndex",
+            "label": "byUserIndex",
+            "groupId": "lookup",
+            "subtitle": "Keyed by userId",
+            "badge": "Fast Lookup",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "users",
+            "to": "jobs",
+            "label": "FK userId"
+          },
+          {
+            "from": "companies",
+            "to": "jobs",
+            "label": "FK companyId"
+          },
+          {
+            "from": "jobs",
+            "to": "byUserIndex",
+            "label": "Index",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Assign every table row a unique Primary Key badge for reliable lookups.",
+            "caption": "Give every table row one unique Primary Key badge for fast exact lookups.",
+            "activeGroupId": "core",
+            "activeNodeId": "companies",
+            "packetLabel": "Primary Key",
             "values": {
-              "companies": "Map { 'c1' => { id: 'c1', name: 'Stripe' } }",
-              "db": "Relational store initialized with users & companies",
-              "byUserIndex": "Keyed by userId 'u1' (Maya)"
+              "users": "u1",
+              "companies": "c1"
             },
-            "tones": { "companies": "data", "db": "ok", "byUserIndex": "data" }
+            "tones": {
+              "users": "ok",
+              "companies": "ok",
+              "jobs": "idle",
+              "byUserIndex": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say5",
-            "caption": "Link each job row to one company record using a companyId Foreign Key.",
+            "caption": "Link each job row to a single company record using a Foreign Key column.",
+            "activeGroupId": "relations",
+            "activeNodeId": "jobs",
+            "activeEdges": [
+              [
+                "users",
+                "jobs"
+              ],
+              [
+                "companies",
+                "jobs"
+              ]
+            ],
+            "packetLabel": "SAVED: React Engineer at Stripe",
             "values": {
-              "companies": "Primary Key 'c1' verified in companies table",
-              "db": "SAVED: React Engineer at Stripe",
-              "byUserIndex": "Indexed job 'j1' under user 'u1'"
+              "users": "u1",
+              "companies": "c1",
+              "jobs": "SAVED: React Engineer at Stripe",
+              "byUserIndex": "j1"
             },
-            "tones": { "companies": "ok", "db": "ok", "byUserIndex": "ok" }
+            "tones": {
+              "users": "ok",
+              "companies": "ok",
+              "jobs": "ok",
+              "byUserIndex": "data"
+            },
+            "tone": "ok"
           },
           {
             "at": "say6",
-            "caption": "PostgreSQL blocks orphan jobs pointing to a missing companyId record.",
+            "caption": "PostgreSQL rejects orphan job writes when the companyId key is missing.",
+            "activeGroupId": "relations",
+            "activeNodeId": "jobs",
+            "activeEdge": [
+              "companies",
+              "jobs"
+            ],
+            "packetLabel": "REJECTED: unknown companyId c999",
             "values": {
-              "companies": "'c999' does not exist in companies!",
-              "db": "REJECTED: unknown companyId c999",
-              "byUserIndex": "Maya indexed jobs -> 1 (clean!)"
+              "companies": "c999",
+              "jobs": "REJECTED: unknown companyId c999"
             },
-            "tones": { "companies": "error", "db": "error", "byUserIndex": "ok" }
+            "tones": {
+              "users": "idle",
+              "companies": "error",
+              "jobs": "error",
+              "byUserIndex": "ok"
+            },
+            "tone": "error"
           },
           {
             "at": "say13",
-            "caption": "Query the byUser index map directly instead of scanning every job row.",
+            "caption": "Look up Maya jobs directly in the byUserIndex map without scanning rows.",
+            "activeGroupId": "lookup",
+            "activeNodeId": "byUserIndex",
+            "activeEdge": [
+              "jobs",
+              "byUserIndex"
+            ],
+            "packetLabel": "[]",
             "values": {
-              "companies": "SAVED: React Engineer at Stripe",
-              "db": "REJECTED: unknown companyId c999",
+              "jobs": "SAVED: React Engineer at Stripe",
               "byUserIndex": "Maya indexed jobs -> 1"
             },
-            "tones": { "companies": "ok", "db": "error", "byUserIndex": "ok" }
+            "tones": {
+              "users": "ok",
+              "companies": "ok",
+              "jobs": "ok",
+              "byUserIndex": "ok"
+            },
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -115,112 +381,252 @@
       "partTitle": "All-or-Nothing Saves: Database Transactions & Clean Rollbacks",
       "codeHash": "6548d849498f6c1ba4efa0149e09358477db7873e787f6208570dfa56ecdf63b",
       "spec": {
-        "template": "flow",
-        "title": "Atomic Job Offer Transaction: COMMIT vs Automatic ROLLBACK",
-        "nodes": [
-          { "id": "state", "label": "state", "tappable": true },
-          { "id": "acceptJobOffer", "label": "acceptJobOffer", "tappable": true },
-          { "id": "openSeats", "label": "openSeats", "tappable": true }
+        "template": "states",
+        "title": "Atomic Job Offer Transaction: BEGIN -> COMMIT vs ROLLBACK",
+        "states": [
+          {
+            "id": "begin",
+            "label": "begin",
+            "summary": "Snapshot prevStage and prevSeats before starting writes"
+          },
+          {
+            "id": "tentative",
+            "label": "tentative",
+            "summary": "Set stage to OFFER while verifying openSeats count"
+          },
+          {
+            "id": "committed",
+            "label": "committed",
+            "summary": "Decrement openSeats and COMMIT all updates permanently"
+          },
+          {
+            "id": "rolled_back",
+            "label": "rolled_back",
+            "summary": "Restore prevStage and prevSeats cleanly on ROLLBACK"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Wrap related database writes inside one all-or-nothing transaction bundle.",
-            "values": {
-              "state": { "var": "state", "line": 20 },
-              "acceptJobOffer": { "text": "OFFER" },
-              "openSeats": { "text": "1" }
+            "caption": "Wrap related database writes inside one atomic transaction bundle first.",
+            "currentState": "begin",
+            "transition": {
+              "from": "begin",
+              "to": "begin",
+              "label": {
+                "var": "prevStage",
+                "line": 4,
+                "hit": 1
+              }
             },
-            "tones": { "state": "data", "acceptJobOffer": "data", "openSeats": "data" },
-            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
+            "tone": "data",
+            "summary": "Begin an all-or-nothing transaction bundle before updating rows.",
+            "summaries": {
+              "begin": "Transaction opened; prevStage snapshotted",
+              "tentative": "Awaiting tentative stage update",
+              "committed": "Waits for all checks to pass",
+              "rolled_back": "Standby safety path if any step fails"
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Snapshot prevStage and prevSeats before modifying any job or company row.",
+            "currentState": "tentative",
+            "transition": {
+              "from": "begin",
+              "to": "tentative",
+              "label": {
+                "var": "prevSeats",
+                "line": 5,
+                "hit": 1
+              }
+            },
+            "tone": "data",
+            "summary": "Save prevStage and prevSeats before setting OFFER tentatively.",
+            "summaries": {
+              "begin": "Snapshot saved: prevStage=INTERVIEWING, prevSeats=1",
+              "tentative": "Checking openSeats >= 1 for j1",
+              "committed": "Ready if seats >= 1 passes",
+              "rolled_back": "Ready to rewind if seats < 1"
+            }
           },
           {
             "at": "say12",
-            "caption": "Commit both the job offer stage and decremented openSeats together cleanly.",
-            "values": {
-              "state": { "text": "j1" },
-              "acceptJobOffer": { "out": 1 },
-              "openSeats": { "text": "0" }
+            "caption": "Commit the offer stage and decremented openSeats together when available.",
+            "currentState": "committed",
+            "transition": {
+              "from": "tentative",
+              "to": "committed",
+              "label": {
+                "out": 1
+              }
             },
-            "tones": { "state": "ok", "acceptJobOffer": "ok", "openSeats": "ok" },
-            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
+            "tone": "ok",
+            "summary": "j1 flips to OFFER and Stripe openSeats decrements to 0 together.",
+            "summaries": {
+              "begin": "Scenario 1 snapshot consumed cleanly",
+              "tentative": "j1 stage -> OFFER and openSeats -> 0",
+              "committed": "COMMIT: j1 -> OFFER (seats left: 0)",
+              "rolled_back": "No rollback needed for j1"
+            }
           },
           {
             "at": "say13",
-            "caption": "Roll back the job stage cleanly when no openSeats remain mid-transaction.",
-            "values": {
-              "state": { "text": "j2" },
-              "acceptJobOffer": { "out": 2 },
-              "openSeats": { "text": "0" }
+            "caption": "Roll back tentative stage edits cleanly when openSeats is already empty.",
+            "currentState": "rolled_back",
+            "transition": {
+              "from": "tentative",
+              "to": "rolled_back",
+              "label": {
+                "out": 2
+              }
             },
-            "tones": { "state": "error", "acceptJobOffer": "error", "openSeats": "error" },
-            "arrows": [["openSeats", "acceptJobOffer"], ["acceptJobOffer", "state"]]
+            "tone": "error",
+            "summary": "Scenario 2 hits 0 seats and rewinds j2 back to INTERVIEWING.",
+            "summaries": {
+              "begin": "j2 snapshot: prevStage=INTERVIEWING, prevSeats=0",
+              "tentative": "openSeats < 1 throws 'No open seats left'",
+              "committed": "Blocked — cannot commit with 0 seats",
+              "rolled_back": "ROLLBACK: j2 stayed INTERVIEWING"
+            }
           },
           {
             "at": "say14",
-            "caption": "Confirm the failed transaction rolls back cleanly leaving INTERVIEWING.",
-            "values": {
-              "state": { "out": 1 },
-              "acceptJobOffer": { "out": 2 },
-              "openSeats": { "out": 3 }
+            "caption": "Confirm failed transactions leave the final stage safely at INTERVIEWING.",
+            "currentState": "rolled_back",
+            "transition": {
+              "from": "rolled_back",
+              "to": "rolled_back",
+              "label": {
+                "out": 3
+              }
             },
-            "tones": { "state": "ok", "acceptJobOffer": "error", "openSeats": "ok" },
-            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
+            "tone": "ok",
+            "summary": "Failed transaction leaves j2 at INTERVIEWING with 0 corrupted saves.",
+            "summaries": {
+              "begin": "Snapshots kept j2 consistent",
+              "tentative": "Tentative OFFER edit fully undone",
+              "committed": "j1 remains committed at OFFER",
+              "rolled_back": "final j2 stage -> INTERVIEWING | seats -> 0"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Atomic Job Offer Transaction: COMMIT vs Automatic ROLLBACK",
-        "nodes": [
-          { "id": "state", "label": "state", "tappable": true },
-          { "id": "acceptJobOffer", "label": "acceptJobOffer", "tappable": true },
-          { "id": "openSeats", "label": "openSeats", "tappable": true }
+        "template": "states",
+        "title": "Atomic Job Offer Transaction: BEGIN -> COMMIT vs ROLLBACK",
+        "states": [
+          {
+            "id": "begin",
+            "label": "begin",
+            "summary": "Snapshot prevStage and prevSeats before starting writes"
+          },
+          {
+            "id": "tentative",
+            "label": "tentative",
+            "summary": "Set stage to OFFER while verifying openSeats count"
+          },
+          {
+            "id": "committed",
+            "label": "committed",
+            "summary": "Decrement openSeats and COMMIT all updates permanently"
+          },
+          {
+            "id": "rolled_back",
+            "label": "rolled_back",
+            "summary": "Restore prevStage and prevSeats cleanly on ROLLBACK"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Wrap related database writes inside one all-or-nothing transaction bundle.",
-            "values": {
-              "state": "j1 & j2 in INTERVIEWING; Stripe seats = 1",
-              "acceptJobOffer": "Snapshot before updating stage -> OFFER",
-              "openSeats": "1 seat available before first commit"
+            "caption": "Wrap related database writes inside one atomic transaction bundle first.",
+            "currentState": "begin",
+            "transition": {
+              "from": "begin",
+              "to": "begin",
+              "label": "INTERVIEWING"
             },
-            "tones": { "state": "data", "acceptJobOffer": "data", "openSeats": "data" },
-            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
+            "tone": "data",
+            "summary": "Begin an all-or-nothing transaction bundle before updating rows.",
+            "summaries": {
+              "begin": "Transaction opened; prevStage snapshotted",
+              "tentative": "Awaiting tentative stage update",
+              "committed": "Waits for all checks to pass",
+              "rolled_back": "Standby safety path if any step fails"
+            }
+          },
+          {
+            "at": "say11",
+            "caption": "Snapshot prevStage and prevSeats before modifying any job or company row.",
+            "currentState": "tentative",
+            "transition": {
+              "from": "begin",
+              "to": "tentative",
+              "label": "1"
+            },
+            "tone": "data",
+            "summary": "Save prevStage and prevSeats before setting OFFER tentatively.",
+            "summaries": {
+              "begin": "Snapshot saved: prevStage=INTERVIEWING, prevSeats=1",
+              "tentative": "Checking openSeats >= 1 for j1",
+              "committed": "Ready if seats >= 1 passes",
+              "rolled_back": "Ready to rewind if seats < 1"
+            }
           },
           {
             "at": "say12",
-            "caption": "Commit both the job offer stage and decremented openSeats together cleanly.",
-            "values": {
-              "state": "j1 updated -> OFFER cleanly",
-              "acceptJobOffer": "COMMIT: j1 -> OFFER (seats left: 0)",
-              "openSeats": "Decremented atomically from 1 -> 0"
+            "caption": "Commit the offer stage and decremented openSeats together when available.",
+            "currentState": "committed",
+            "transition": {
+              "from": "tentative",
+              "to": "committed",
+              "label": "COMMIT: j1 -> OFFER (seats left: 0)"
             },
-            "tones": { "state": "ok", "acceptJobOffer": "ok", "openSeats": "ok" },
-            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
+            "tone": "ok",
+            "summary": "j1 flips to OFFER and Stripe openSeats decrements to 0 together.",
+            "summaries": {
+              "begin": "Scenario 1 snapshot consumed cleanly",
+              "tentative": "j1 stage -> OFFER and openSeats -> 0",
+              "committed": "COMMIT: j1 -> OFFER (seats left: 0)",
+              "rolled_back": "No rollback needed for j1"
+            }
           },
           {
             "at": "say13",
-            "caption": "Roll back the job stage cleanly when no openSeats remain mid-transaction.",
-            "values": {
-              "state": "j2 stage rewound back to INTERVIEWING",
-              "acceptJobOffer": "ROLLBACK: j2 stayed INTERVIEWING (No open seats left)",
-              "openSeats": "0 seats left — threw error before commit!"
+            "caption": "Roll back tentative stage edits cleanly when openSeats is already empty.",
+            "currentState": "rolled_back",
+            "transition": {
+              "from": "tentative",
+              "to": "rolled_back",
+              "label": "ROLLBACK: j2 stayed INTERVIEWING (No open seats left)"
             },
-            "tones": { "state": "error", "acceptJobOffer": "error", "openSeats": "error" },
-            "arrows": [["openSeats", "acceptJobOffer"], ["acceptJobOffer", "state"]]
+            "tone": "error",
+            "summary": "Scenario 2 hits 0 seats and rewinds j2 back to INTERVIEWING.",
+            "summaries": {
+              "begin": "j2 snapshot: prevStage=INTERVIEWING, prevSeats=0",
+              "tentative": "openSeats < 1 throws 'No open seats left'",
+              "committed": "Blocked — cannot commit with 0 seats",
+              "rolled_back": "ROLLBACK: j2 stayed INTERVIEWING"
+            }
           },
           {
             "at": "say14",
-            "caption": "Confirm the failed transaction rolls back cleanly leaving INTERVIEWING.",
-            "values": {
-              "state": "COMMIT: j1 -> OFFER (seats left: 0)",
-              "acceptJobOffer": "ROLLBACK: j2 stayed INTERVIEWING (No open seats left)",
-              "openSeats": "final j2 stage -> INTERVIEWING | seats -> 0"
+            "caption": "Confirm failed transactions leave the final stage safely at INTERVIEWING.",
+            "currentState": "rolled_back",
+            "transition": {
+              "from": "rolled_back",
+              "to": "rolled_back",
+              "label": "final j2 stage -> INTERVIEWING | seats -> 0"
             },
-            "tones": { "state": "ok", "acceptJobOffer": "error", "openSeats": "ok" },
-            "arrows": [["state", "acceptJobOffer"], ["acceptJobOffer", "openSeats"]]
+            "tone": "ok",
+            "summary": "Failed transaction leaves j2 at INTERVIEWING with 0 corrupted saves.",
+            "summaries": {
+              "begin": "Snapshots kept j2 consistent",
+              "tentative": "Tentative OFFER edit fully undone",
+              "committed": "j1 remains committed at OFFER",
+              "rolled_back": "final j2 stage -> INTERVIEWING | seats -> 0"
+            }
           }
         ]
       }
@@ -237,64 +643,103 @@
         "steps": [
           {
             "at": "say4",
-            "caption": "Firing one extra query inside a loop creates slow duplicate lookups.",
+            "caption": "Running extra loop queries per saved job creates redundant round-trips.",
             "left": {
               "code": "for (const j of jobs) await findCompany(j.companyId);",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
-              "code": "Collect companyIds first before querying DB",
-              "result": { "var": "rawCompanyIds", "line": 5 },
+              "code": "const rawCompanyIds = ['c2', 'c1', 'c2', 'c3', 'c1'];",
+              "result": {
+                "var": "rawCompanyIds",
+                "line": 5
+              },
               "tone": "data",
               "checks": []
             }
           },
           {
             "at": "say7",
-            "caption": "Collect unique sorted IDs with deduplicateBatchIds for one batched query.",
+            "caption": "Collect unique sorted company IDs into one clean batched database query.",
             "left": {
               "code": "Queries c1 and c2 twice separately",
-              "result": { "text": "c2" },
+              "result": {
+                "text": "c2"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
-              "code": "deduplicateBatchIds(['c2', 'c1', 'c2', 'c3', 'c1'])",
-              "result": { "out": 1 },
+              "code": "const uniqueIds = deduplicateBatchIds(rawCompanyIds);",
+              "result": {
+                "var": "uniqueIds",
+                "line": 6
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say11",
-            "caption": "Return a brand-new alphabetically sorted array without mutating inputs.",
+            "caption": "Convert the Set into a brand-new alphabetically sorted array cleanly.",
             "left": {
               "code": "Unsorted Set misses deterministic query cache",
-              "result": { "text": "Set" },
+              "result": {
+                "text": "Set"
+              },
               "tone": "idle",
               "checks": []
             },
             "right": {
               "code": "Array.from(new Set(ids)).sort()",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Return an empty array cleanly when deduplicateBatchIds receives no items.",
+            "left": {
+              "code": "Mutating caller array causes subtle bugs",
+              "result": {
+                "text": "[]"
+              },
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "deduplicateBatchIds([]).length",
+              "result": {
+                "out": 4
+              },
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say14",
-            "caption": "Trace deduplicateBatchIds collapsing repeated IDs into one clean batch.",
+            "caption": "Load all batched companies once instead of repeating queries in a loop.",
             "left": {
-              "code": "6 total round-trips for 5 jobs",
-              "result": { "out": 2 },
-              "tone": "error",
+              "code": "const loaded = uniqueIds.map((id) => companyTable[id]);",
+              "result": {
+                "var": "loaded",
+                "line": 9
+              },
+              "tone": "data",
               "checks": []
             },
             "right": {
               "code": "1 jobs query + 1 WHERE id IN (...) batch",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "ok",
               "checks": []
             }
@@ -309,7 +754,7 @@
         "steps": [
           {
             "at": "say4",
-            "caption": "Firing one extra query inside a loop creates slow duplicate lookups.",
+            "caption": "Running extra loop queries per saved job creates redundant round-trips.",
             "left": {
               "code": "for (const j of jobs) await findCompany(j.companyId);",
               "result": "N+1 queries avoided -> 6 reduced to 2",
@@ -317,31 +762,31 @@
               "checks": []
             },
             "right": {
-              "code": "Collect companyIds first before querying DB",
-              "result": "['c2', 'c1', 'c2', 'c3', 'c1'] ready to batch",
+              "code": "const rawCompanyIds = ['c2', 'c1', 'c2', 'c3', 'c1'];",
+              "result": "[\"c2\",\"c1\",\"c2\",\"c3\",\"c1\"]",
               "tone": "data",
               "checks": []
             }
           },
           {
             "at": "say7",
-            "caption": "Collect unique sorted IDs with deduplicateBatchIds for one batched query.",
+            "caption": "Collect unique sorted company IDs into one clean batched database query.",
             "left": {
               "code": "Queries c1 and c2 twice separately",
-              "result": "Wastes round-trips asking for repeated IDs",
+              "result": "Repeats round-trips for c1 and c2",
               "tone": "error",
               "checks": []
             },
             "right": {
-              "code": "deduplicateBatchIds(['c2', 'c1', 'c2', 'c3', 'c1'])",
-              "result": "unique sorted batch -> c1, c2, c3",
+              "code": "const uniqueIds = deduplicateBatchIds(rawCompanyIds);",
+              "result": "[\"c1\",\"c2\",\"c3\"]",
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say11",
-            "caption": "Return a brand-new alphabetically sorted array without mutating inputs.",
+            "caption": "Convert the Set into a brand-new alphabetically sorted array cleanly.",
             "left": {
               "code": "Unsorted Set misses deterministic query cache",
               "result": "Order varies per request without .sort()",
@@ -350,18 +795,34 @@
             },
             "right": {
               "code": "Array.from(new Set(ids)).sort()",
-              "result": "unique sorted batch -> c1, c2, c3 (immutable!)",
+              "result": "unique sorted batch -> c1, c2, c3",
+              "tone": "ok",
+              "checks": []
+            }
+          },
+          {
+            "at": "say13",
+            "caption": "Return an empty array cleanly when deduplicateBatchIds receives no items.",
+            "left": {
+              "code": "Mutating caller array causes subtle bugs",
+              "result": "[] handled safely without mutating caller",
+              "tone": "idle",
+              "checks": []
+            },
+            "right": {
+              "code": "deduplicateBatchIds([]).length",
+              "result": "empty batch -> 0",
               "tone": "ok",
               "checks": []
             }
           },
           {
             "at": "say14",
-            "caption": "Trace deduplicateBatchIds collapsing repeated IDs into one clean batch.",
+            "caption": "Load all batched companies once instead of repeating queries in a loop.",
             "left": {
-              "code": "6 total round-trips for 5 jobs",
-              "result": "N+1 queries avoided -> 6 reduced to 2",
-              "tone": "error",
+              "code": "const loaded = uniqueIds.map((id) => companyTable[id]);",
+              "result": "[\"Stripe\",\"Figma\",\"Vercel\"]",
+              "tone": "data",
               "checks": []
             },
             "right": {
@@ -379,112 +840,274 @@
       "partTitle": "Sharing Database Connections Safely: Why Apps Use Connection Pools",
       "codeHash": "ad62b70d0587b5fd3af2ecdf0ab35b8d8864d6d428bdbf380f17414caf9a8a1b",
       "spec": {
-        "template": "flow",
-        "title": "Bounded Connection Pool: Acquire -> Query -> Release & Reuse",
-        "nodes": [
-          { "id": "pool", "label": "pool", "tappable": true },
-          { "id": "available", "label": "available", "tappable": true },
-          { "id": "inUse", "label": "inUse", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Bounded Connection Pool: Acquire Warm Slot -> Release -> Reuse",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "pool",
+            "label": "pool",
+            "role": "Manager",
+            "tappable": true
+          },
+          {
+            "id": "slot1",
+            "label": "conn-1",
+            "role": "Warm Slot",
+            "tappable": true
+          },
+          {
+            "id": "slot2",
+            "label": "conn-2",
+            "role": "Warm Slot",
+            "tappable": true
+          }
         ],
         "steps": [
           {
-            "at": "say3",
-            "caption": "Opening fresh connections per click quickly hits PostgreSQL client limits.",
-            "values": {
-              "pool": { "var": "pool", "line": 22 },
-              "available": { "text": "conn-1" },
-              "inUse": { "text": "0" }
+            "at": "say6",
+            "caption": "Keep a small fixed set of warm database connections ready inside the pool.",
+            "activeId": "pool",
+            "calloutTargetId": "pool",
+            "callout": {
+              "text": "maxSize"
             },
-            "tones": { "pool": "data", "available": "ok", "inUse": "idle" },
-            "arrows": [["pool", "available"]]
+            "statusBadge": {
+              "text": "Connection Pool"
+            },
+            "values": {
+              "pool": {
+                "text": "available"
+              },
+              "slot1": {
+                "text": "conn-1"
+              },
+              "slot2": {
+                "text": "conn-2"
+              }
+            },
+            "tones": {
+              "pool": "data",
+              "slot1": "ok",
+              "slot2": "ok"
+            },
+            "tone": "data"
           },
           {
             "at": "say7",
-            "caption": "Acquire an already-open warm connection from the pool without delay.",
-            "values": {
-              "pool": { "out": 1 },
-              "available": { "text": "0" },
-              "inUse": { "text": "conn-1" }
+            "caption": "Borrow an already-open connection immediately instead of logging in again.",
+            "activeId": "slot1",
+            "activeIds": [
+              "slot1",
+              "slot2"
+            ],
+            "calloutTargetId": "slot1",
+            "callout": {
+              "var": "c1",
+              "line": 23
             },
-            "tones": { "pool": "ok", "available": "data", "inUse": "ok" },
-            "arrows": [["available", "inUse"]]
-          },
-          {
-            "at": "say9",
-            "caption": "Release every borrowed connection back to the pool so others reuse it.",
-            "values": {
-              "pool": { "out": 3 },
-              "available": { "text": "conn-1" },
-              "inUse": { "out": 1 }
+            "statusBadge": {
+              "out": 1
             },
-            "tones": { "pool": "ok", "available": "ok", "inUse": "ok" },
-            "arrows": [["inUse", "available"], ["available", "pool"]]
+            "values": {
+              "pool": {
+                "text": "acquire"
+              },
+              "slot1": {
+                "var": "c1",
+                "line": 23
+              },
+              "slot2": {
+                "var": "c2",
+                "line": 24
+              }
+            },
+            "tones": {
+              "pool": "data",
+              "slot1": "ok",
+              "slot2": "ok"
+            },
+            "tone": "ok"
           },
           {
             "at": "say12",
-            "caption": "Report pool busy safely when full instead of crashing PostgreSQL.",
-            "values": {
-              "pool": { "out": 2 },
-              "available": { "text": "0" },
-              "inUse": { "text": "2" }
+            "caption": "Report busy safely when all pool slots are occupied without crashing.",
+            "activeId": "pool",
+            "activeIds": [
+              "pool",
+              "slot1",
+              "slot2"
+            ],
+            "calloutTargetId": "pool",
+            "callout": {
+              "text": "POOL_BUSY"
             },
-            "tones": { "pool": "error", "available": "idle", "inUse": "data" },
-            "arrows": [["pool", "inUse"]]
+            "statusBadge": {
+              "out": 2
+            },
+            "values": {
+              "pool": {
+                "text": "POOL_BUSY"
+              },
+              "slot1": {
+                "var": "c1",
+                "line": 23
+              },
+              "slot2": {
+                "var": "c2",
+                "line": 24
+              }
+            },
+            "tones": {
+              "pool": "error",
+              "slot1": "data",
+              "slot2": "data"
+            },
+            "tone": "error"
+          },
+          {
+            "at": "say13",
+            "caption": "Release finished slots so waiting requests immediately reuse connections.",
+            "activeId": "slot1",
+            "calloutTargetId": "slot1",
+            "callout": {
+              "var": "c1",
+              "line": 23
+            },
+            "statusBadge": {
+              "out": 3
+            },
+            "values": {
+              "pool": {
+                "text": "release"
+              },
+              "slot1": {
+                "var": "c1",
+                "line": 23
+              },
+              "slot2": {
+                "var": "c2",
+                "line": 24
+              }
+            },
+            "tones": {
+              "pool": "ok",
+              "slot1": "ok",
+              "slot2": "data"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Bounded Connection Pool: Acquire -> Query -> Release & Reuse",
-        "nodes": [
-          { "id": "pool", "label": "pool", "tappable": true },
-          { "id": "available", "label": "available", "tappable": true },
-          { "id": "inUse", "label": "inUse", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Bounded Connection Pool: Acquire Warm Slot -> Release -> Reuse",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "pool",
+            "label": "pool",
+            "role": "Manager",
+            "tappable": true
+          },
+          {
+            "id": "slot1",
+            "label": "conn-1",
+            "role": "Warm Slot",
+            "tappable": true
+          },
+          {
+            "id": "slot2",
+            "label": "conn-2",
+            "role": "Warm Slot",
+            "tappable": true
+          }
         ],
         "steps": [
           {
-            "at": "say3",
-            "caption": "Opening fresh connections per click quickly hits PostgreSQL client limits.",
+            "at": "say6",
+            "caption": "Keep a small fixed set of warm database connections ready inside the pool.",
+            "activeId": "pool",
+            "calloutTargetId": "pool",
+            "callout": "maxSize = 2 warm slots",
+            "statusBadge": "Connection Pool ready (2 warm slots)",
             "values": {
-              "pool": "Bounded pool created with maxSize = 2",
-              "available": "['conn-1', 'conn-2'] warm and ready",
-              "inUse": "Set {} (0 checked out)"
+              "pool": "2 ready",
+              "slot1": "conn-1",
+              "slot2": "conn-2"
             },
-            "tones": { "pool": "data", "available": "ok", "inUse": "idle" },
-            "arrows": [["pool", "available"]]
+            "tones": {
+              "pool": "data",
+              "slot1": "ok",
+              "slot2": "ok"
+            },
+            "tone": "data"
           },
           {
             "at": "say7",
-            "caption": "Acquire an already-open warm connection from the pool without delay.",
+            "caption": "Borrow an already-open connection immediately instead of logging in again.",
+            "activeId": "slot1",
+            "activeIds": [
+              "slot1",
+              "slot2"
+            ],
+            "calloutTargetId": "slot1",
+            "callout": "Borrowed conn-1",
+            "statusBadge": "req1 & req2 -> conn-1, conn-2 (inUse=2, available=0)",
             "values": {
-              "pool": "req1 & req2 -> conn-1, conn-2 (inUse=2, available=0)",
-              "available": "0 idle left in queue",
-              "inUse": "Both warm connections serving fast queries"
+              "pool": "0 idle",
+              "slot1": "conn-1",
+              "slot2": "conn-2"
             },
-            "tones": { "pool": "ok", "available": "data", "inUse": "ok" },
-            "arrows": [["available", "inUse"]]
-          },
-          {
-            "at": "say9",
-            "caption": "Release every borrowed connection back to the pool so others reuse it.",
-            "values": {
-              "pool": "req3 after release -> conn-1 (inUse=2, available=0)",
-              "available": "conn-1 returned in finally and reused!",
-              "inUse": "3 requests served using only 2 connections"
+            "tones": {
+              "pool": "data",
+              "slot1": "ok",
+              "slot2": "ok"
             },
-            "tones": { "pool": "ok", "available": "ok", "inUse": "ok" },
-            "arrows": [["inUse", "available"], ["available", "pool"]]
+            "tone": "ok"
           },
           {
             "at": "say12",
-            "caption": "Report pool busy safely when full instead of crashing PostgreSQL.",
+            "caption": "Report busy safely when all pool slots are occupied without crashing.",
+            "activeId": "pool",
+            "activeIds": [
+              "pool",
+              "slot1",
+              "slot2"
+            ],
+            "calloutTargetId": "pool",
+            "callout": "POOL_BUSY (max reached)",
+            "statusBadge": "req3 while full -> POOL_BUSY",
             "values": {
-              "pool": "req3 while full -> POOL_BUSY",
-              "available": "0 free slots — polite wait instead of DB crash!",
-              "inUse": "2/2 max connections protected"
+              "pool": "POOL_BUSY",
+              "slot1": "conn-1",
+              "slot2": "conn-2"
             },
-            "tones": { "pool": "error", "available": "idle", "inUse": "data" },
-            "arrows": [["pool", "inUse"]]
+            "tones": {
+              "pool": "error",
+              "slot1": "data",
+              "slot2": "data"
+            },
+            "tone": "error"
+          },
+          {
+            "at": "say13",
+            "caption": "Release finished slots so waiting requests immediately reuse connections.",
+            "activeId": "slot1",
+            "calloutTargetId": "slot1",
+            "callout": "Reused conn-1!",
+            "statusBadge": "req3 after release -> conn-1 (inUse=2, available=0)",
+            "values": {
+              "pool": "Reused",
+              "slot1": "conn-1",
+              "slot2": "conn-2"
+            },
+            "tones": {
+              "pool": "ok",
+              "slot1": "ok",
+              "slot2": "data"
+            },
+            "tone": "ok"
           }
         ]
       }
@@ -494,104 +1117,463 @@
       "partTitle": "Safe API Route Handlers & Building validateJobPayload()",
       "codeHash": "70312911bc775715c4843f6c296d399d45441f39e5ebac3071e3819ed45efeb0",
       "spec": {
-        "template": "boxes",
+        "template": "decision-flow",
         "title": "API Route Front-Door Validator: validateJobPayload(payload)",
-        "boxes": [
-          { "id": "payload", "label": "payload", "tappable": true },
-          { "id": "errors", "label": "errors", "tappable": true },
-          { "id": "validateJobPayload", "label": "validateJobPayload", "tappable": true }
+        "nodes": [
+          {
+            "id": "n_input",
+            "label": "payload",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_title",
+            "label": "title & company?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_stage",
+            "label": "stages",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_201",
+            "label": "201 Created",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_422",
+            "label": "422",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_input",
+            "to": "d_title"
+          },
+          {
+            "from": "d_title",
+            "to": "d_stage",
+            "label": "Trimmed"
+          },
+          {
+            "from": "d_title",
+            "to": "n_422",
+            "label": "Short"
+          },
+          {
+            "from": "d_stage",
+            "to": "n_201",
+            "label": "Listed"
+          },
+          {
+            "from": "d_stage",
+            "to": "n_422",
+            "label": "Unknown"
+          }
         ],
         "steps": [
           {
             "at": "say6",
-            "caption": "Guard missing or null payloads safely so validation never throws errors.",
-            "values": {
-              "payload": { "text": "null" },
-              "errors": { "text": "3" },
-              "validateJobPayload": { "out": 4 }
+            "caption": "Guard missing or null payloads safely before reading any input fields.",
+            "activeNodeId": "n_422",
+            "activeEdge": [
+              "d_title",
+              "n_422"
+            ],
+            "visitedNodeIds": [
+              "n_input",
+              "d_title",
+              "n_422"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "payload": "error", "errors": "error", "validateJobPayload": "error" }
+            "tone": "error",
+            "values": {
+              "n_input": {
+                "text": "null"
+              },
+              "d_title": {
+                "var": "bad",
+                "line": 19
+              },
+              "n_422": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_input": "error",
+              "d_title": "error",
+              "d_stage": "idle",
+              "n_201": "idle",
+              "n_422": "error"
+            }
           },
           {
             "at": "say7",
-            "caption": "Trim whitespace from title so blank spaces cannot pass the length check.",
-            "values": {
-              "payload": { "var": "ws", "line": 18 },
-              "errors": { "text": "1" },
-              "validateJobPayload": { "out": 3 }
+            "caption": "Trim whitespace from title so blank spaces fail the minimum length rule.",
+            "activeNodeId": "n_422",
+            "activeEdge": [
+              "d_title",
+              "n_422"
+            ],
+            "visitedNodeIds": [
+              "n_input",
+              "d_title",
+              "n_422"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "payload": "error", "errors": "error", "validateJobPayload": "error" }
+            "tone": "error",
+            "values": {
+              "n_input": {
+                "var": "ws",
+                "line": 18
+              },
+              "n_422": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_input": "data",
+              "d_title": "error",
+              "d_stage": "idle",
+              "n_201": "idle",
+              "n_422": "error"
+            }
           },
           {
             "at": "say9",
-            "caption": "Accept only the four uppercase stages and reject lowercase or unknown ones.",
-            "values": {
-              "payload": { "var": "edge", "line": 17 },
-              "errors": { "text": "0" },
-              "validateJobPayload": { "out": 2 }
+            "caption": "Allow only uppercase stage strings and push an error on unknown values.",
+            "activeNodeId": "d_stage",
+            "activeEdge": [
+              "d_title",
+              "d_stage"
+            ],
+            "visitedNodeIds": [
+              "n_input",
+              "d_title",
+              "d_stage"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "payload": "ok", "errors": "ok", "validateJobPayload": "ok" }
+            "tone": "ok",
+            "values": {
+              "n_input": {
+                "var": "edge",
+                "line": 17
+              },
+              "d_stage": {
+                "text": "APPLIED"
+              },
+              "n_201": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_input": "ok",
+              "d_title": "ok",
+              "d_stage": "ok",
+              "n_201": "ok",
+              "n_422": "idle"
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Return valid as true with an empty errors array when all checks pass.",
+            "activeNodeId": "n_201",
+            "activeEdge": [
+              "d_stage",
+              "n_201"
+            ],
+            "visitedNodeIds": [
+              "n_input",
+              "d_title",
+              "d_stage",
+              "n_201"
+            ],
+            "branchLabel": {
+              "out": 1
+            },
+            "tone": "ok",
+            "values": {
+              "n_input": {
+                "var": "ok",
+                "line": 16
+              },
+              "n_201": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_input": "ok",
+              "d_title": "ok",
+              "d_stage": "ok",
+              "n_201": "ok",
+              "n_422": "idle"
+            }
           },
           {
             "at": "say11",
-            "caption": "Trace valid offers, boundary lengths, blank titles, and invalid payloads.",
-            "values": {
-              "payload": { "out": 1 },
-              "errors": { "out": 3 },
-              "validateJobPayload": { "out": 4 }
+            "caption": "Trace valid offers, boundary lengths, blank titles, and failed payloads.",
+            "activeNodeId": "n_201",
+            "activeEdge": [
+              "d_stage",
+              "n_201"
+            ],
+            "visitedNodeIds": [
+              "n_input",
+              "d_title",
+              "d_stage",
+              "n_201",
+              "n_422"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "payload": "ok", "errors": "error", "validateJobPayload": "error" }
+            "tone": "ok",
+            "values": {
+              "n_input": {
+                "var": "ok",
+                "line": 16
+              },
+              "d_title": {
+                "var": "ws",
+                "line": 18
+              },
+              "d_stage": {
+                "var": "edge",
+                "line": 17
+              },
+              "n_201": {
+                "out": 2
+              },
+              "n_422": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_input": "ok",
+              "d_title": "data",
+              "d_stage": "ok",
+              "n_201": "ok",
+              "n_422": "error"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "decision-flow",
         "title": "API Route Front-Door Validator: validateJobPayload(payload)",
-        "boxes": [
-          { "id": "payload", "label": "payload", "tappable": true },
-          { "id": "errors", "label": "errors", "tappable": true },
-          { "id": "validateJobPayload", "label": "validateJobPayload", "tappable": true }
+        "nodes": [
+          {
+            "id": "n_input",
+            "label": "payload",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_title",
+            "label": "title & company?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "d_stage",
+            "label": "stages",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_201",
+            "label": "201 Created",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_422",
+            "label": "422",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_input",
+            "to": "d_title"
+          },
+          {
+            "from": "d_title",
+            "to": "d_stage",
+            "label": "Trimmed"
+          },
+          {
+            "from": "d_title",
+            "to": "n_422",
+            "label": "Short"
+          },
+          {
+            "from": "d_stage",
+            "to": "n_201",
+            "label": "Listed"
+          },
+          {
+            "from": "d_stage",
+            "to": "n_422",
+            "label": "Unknown"
+          }
         ],
         "steps": [
           {
             "at": "say6",
-            "caption": "Guard missing or null payloads safely so validation never throws errors.",
+            "caption": "Guard missing or null payloads safely before reading any input fields.",
+            "activeNodeId": "n_422",
+            "activeEdge": [
+              "d_title",
+              "n_422"
+            ],
+            "visitedNodeIds": [
+              "n_input",
+              "d_title",
+              "n_422"
+            ],
+            "branchLabel": "all invalid -> valid=false, errors=3",
+            "tone": "error",
             "values": {
-              "payload": "null / missing fields guarded with !payload",
-              "errors": "Collects all 3 field errors without crashing",
-              "validateJobPayload": "all invalid -> valid=false, errors=3"
+              "n_input": "null / bad",
+              "d_title": "3 field errors",
+              "n_422": "valid=false (3)"
             },
-            "tones": { "payload": "error", "errors": "error", "validateJobPayload": "error" }
+            "tones": {
+              "n_input": "error",
+              "d_title": "error",
+              "d_stage": "idle",
+              "n_201": "idle",
+              "n_422": "error"
+            }
           },
           {
             "at": "say7",
-            "caption": "Trim whitespace from title so blank spaces cannot pass the length check.",
+            "caption": "Trim whitespace from title so blank spaces fail the minimum length rule.",
+            "activeNodeId": "n_422",
+            "activeEdge": [
+              "d_title",
+              "n_422"
+            ],
+            "visitedNodeIds": [
+              "n_input",
+              "d_title",
+              "n_422"
+            ],
+            "branchLabel": "blank title -> valid=false, errors=1",
+            "tone": "error",
             "values": {
-              "payload": "{ title: '   ', company: 'Stripe', stage: 'INTERVIEWING' }",
-              "errors": "1 error: trimmed title length is 0 (< 3)",
-              "validateJobPayload": "blank title -> valid=false, errors=1"
+              "n_input": "title: '   '",
+              "n_422": "errors=1"
             },
-            "tones": { "payload": "error", "errors": "error", "validateJobPayload": "error" }
+            "tones": {
+              "n_input": "data",
+              "d_title": "error",
+              "d_stage": "idle",
+              "n_201": "idle",
+              "n_422": "error"
+            }
           },
           {
             "at": "say9",
-            "caption": "Accept only the four uppercase stages and reject lowercase or unknown ones.",
+            "caption": "Allow only uppercase stage strings and push an error on unknown values.",
+            "activeNodeId": "d_stage",
+            "activeEdge": [
+              "d_title",
+              "d_stage"
+            ],
+            "visitedNodeIds": [
+              "n_input",
+              "d_title",
+              "d_stage"
+            ],
+            "branchLabel": "boundary ok -> valid=true, errors=0",
+            "tone": "ok",
             "values": {
-              "payload": "{ title: 'SRE', company: 'AI', stage: 'APPLIED' }",
-              "errors": "0 errors — exact boundary lengths & stage pass!",
-              "validateJobPayload": "boundary ok -> valid=true, errors=0"
+              "n_input": "SRE / AI",
+              "d_stage": "APPLIED",
+              "n_201": "valid=true (0)"
             },
-            "tones": { "payload": "ok", "errors": "ok", "validateJobPayload": "ok" }
+            "tones": {
+              "n_input": "ok",
+              "d_title": "ok",
+              "d_stage": "ok",
+              "n_201": "ok",
+              "n_422": "idle"
+            }
+          },
+          {
+            "at": "say10",
+            "caption": "Return valid as true with an empty errors array when all checks pass.",
+            "activeNodeId": "n_201",
+            "activeEdge": [
+              "d_stage",
+              "n_201"
+            ],
+            "visitedNodeIds": [
+              "n_input",
+              "d_title",
+              "d_stage",
+              "n_201"
+            ],
+            "branchLabel": "valid offer -> valid=true, errors=0",
+            "tone": "ok",
+            "values": {
+              "n_input": "Architect",
+              "n_201": "valid=true (0)"
+            },
+            "tones": {
+              "n_input": "ok",
+              "d_title": "ok",
+              "d_stage": "ok",
+              "n_201": "ok",
+              "n_422": "idle"
+            }
           },
           {
             "at": "say11",
-            "caption": "Trace valid offers, boundary lengths, blank titles, and invalid payloads.",
+            "caption": "Trace valid offers, boundary lengths, blank titles, and failed payloads.",
+            "activeNodeId": "n_201",
+            "activeEdge": [
+              "d_stage",
+              "n_201"
+            ],
+            "visitedNodeIds": [
+              "n_input",
+              "d_title",
+              "d_stage",
+              "n_201",
+              "n_422"
+            ],
+            "branchLabel": "valid offer -> valid=true, errors=0",
+            "tone": "ok",
             "values": {
-              "payload": "valid offer -> valid=true, errors=0",
-              "errors": "blank title -> valid=false, errors=1",
-              "validateJobPayload": "all invalid -> valid=false, errors=3"
+              "n_input": "valid=true",
+              "d_title": "ws -> 1 err",
+              "d_stage": "edge -> ok",
+              "n_201": "boundary ok",
+              "n_422": "all invalid"
             },
-            "tones": { "payload": "ok", "errors": "error", "validateJobPayload": "error" }
+            "tones": {
+              "n_input": "ok",
+              "d_title": "data",
+              "d_stage": "ok",
+              "n_201": "ok",
+              "n_422": "error"
+            }
           }
         ]
       }

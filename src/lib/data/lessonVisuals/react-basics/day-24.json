@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 24,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -18,13 +20,17 @@
             "caption": "Separate panel spinners create popcorn loading that shifts buttons.",
             "left": {
               "code": "5 panels toggle isLoading randomly",
-              "result": { "text": "popcorn" },
+              "result": {
+                "text": "popcorn"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Coordinate sibling panels under one wrapper",
-              "result": { "text": "Suspense" },
+              "result": {
+                "text": "Suspense"
+              },
               "tone": "ok",
               "checks": []
             }
@@ -34,13 +40,17 @@
             "caption": "Wrap sibling panels in one Suspense boundary for coordinated loading.",
             "left": {
               "code": "if (loading) return <Spinner /> x5",
-              "result": { "text": "loading" },
+              "result": {
+                "text": "loading"
+              },
               "tone": "idle",
               "checks": []
             },
             "right": {
               "code": "<Suspense fallback={<ProfileSkeleton />}>",
-              "result": { "var": "renderWithSuspense", "line": 1 },
+              "result": {
+                "text": "<ProfileSkeleton />"
+              },
               "tone": "ok",
               "checks": []
             }
@@ -50,13 +60,17 @@
             "caption": "Suspense displays a calm skeleton fallback until the Promise resolves.",
             "left": {
               "code": "Layout jumps as each piece arrives",
-              "result": { "text": "skeleton" },
+              "result": {
+                "text": "skeleton"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "renderWithSuspense('pending', ...)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "data",
               "checks": []
             }
@@ -66,13 +80,17 @@
             "caption": "Pending state renders ProfileSkeleton while ready state shows JobProfile.",
             "left": {
               "code": "status === 'pending'",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "data",
               "checks": []
             },
             "right": {
               "code": "status === 'ready'",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
               "checks": []
             }
@@ -90,13 +108,13 @@
             "caption": "Separate panel spinners create popcorn loading that shifts buttons.",
             "left": {
               "code": "5 panels toggle isLoading randomly",
-              "result": "Buttons jump around under the user's thumb",
+              "result": "popcorn",
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Coordinate sibling panels under one wrapper",
-              "result": "One steady skeleton prevents layout jumping",
+              "result": "Suspense",
               "tone": "ok",
               "checks": []
             }
@@ -106,13 +124,13 @@
             "caption": "Wrap sibling panels in one Suspense boundary for coordinated loading.",
             "left": {
               "code": "if (loading) return <Spinner /> x5",
-              "result": "Repetitive loading branches in every child",
+              "result": "loading",
               "tone": "idle",
               "checks": []
             },
             "right": {
               "code": "<Suspense fallback={<ProfileSkeleton />}>",
-              "result": "Parent controls loading declaratively",
+              "result": "<ProfileSkeleton />",
               "tone": "ok",
               "checks": []
             }
@@ -122,7 +140,7 @@
             "caption": "Suspense displays a calm skeleton fallback until the Promise resolves.",
             "left": {
               "code": "Layout jumps as each piece arrives",
-              "result": "Jarring staggered arrival",
+              "result": "skeleton",
               "tone": "error",
               "checks": []
             },
@@ -149,7 +167,8 @@
               "checks": []
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -157,112 +176,236 @@
       "partTitle": "Avoiding Slow Waterfalls: Parallel Loading & calculateParallelLatency()",
       "codeHash": "72e16b601b19125a242182bf5248910d0a9803ad7f2dd965dd4675230da791eb",
       "spec": {
-        "template": "flow",
-        "title": "Waterfall Sum (450ms) vs Parallel Max (250ms) with calculateParallelLatency",
-        "nodes": [
-          { "id": "reqs", "label": "reqs", "tappable": true },
-          { "id": "calculateWaterfallLatency", "label": "calculateWaterfallLatency", "tappable": true },
-          { "id": "calculateParallelLatency", "label": "calculateParallelLatency", "tappable": true }
+        "template": "sequence",
+        "title": "Sequential Waterfall (450ms) vs Parallel Loading (250ms)",
+        "actors": [
+          "Dashboard",
+          "ProfileAPI",
+          "JobsAndAlertsAPI"
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Sequential request waterfalls add every fetch duration end to end.",
-            "values": {
-              "reqs": { "var": "reqs", "line": 9 },
-              "calculateWaterfallLatency": { "out": 1 },
-              "calculateParallelLatency": { "text": "" }
-            },
-            "tones": { "reqs": "data", "calculateWaterfallLatency": "error", "calculateParallelLatency": "idle" },
-            "arrows": [["reqs", "calculateWaterfallLatency"]]
+            "activeActor": "ProfileAPI",
+            "messages": [
+              {
+                "from": "Dashboard",
+                "to": "ProfileAPI",
+                "label": {
+                  "text": "request waterfall"
+                },
+                "tone": "error"
+              },
+              {
+                "from": "ProfileAPI",
+                "to": "JobsAndAlertsAPI",
+                "label": {
+                  "var": "waterfall",
+                  "line": 15
+                },
+                "tone": "error"
+              },
+              {
+                "from": "JobsAndAlertsAPI",
+                "to": "Dashboard",
+                "label": {
+                  "out": 1
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Parallel loading waits only for the slowest single request to finish.",
-            "values": {
-              "reqs": { "text": "250" },
-              "calculateWaterfallLatency": { "out": 1 },
-              "calculateParallelLatency": { "out": 2 }
-            },
-            "tones": { "reqs": "data", "calculateWaterfallLatency": "error", "calculateParallelLatency": "ok" },
-            "arrows": [["reqs", "calculateParallelLatency"]]
+            "activeActor": "JobsAndAlertsAPI",
+            "messages": [
+              {
+                "from": "Dashboard",
+                "to": "ProfileAPI",
+                "label": {
+                  "text": "parallel loading"
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "Dashboard",
+                "to": "JobsAndAlertsAPI",
+                "label": {
+                  "var": "parallel",
+                  "line": 16
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "JobsAndAlertsAPI",
+                "to": "Dashboard",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say9",
             "caption": "Guard empty request arrays so Math.max never returns negative infinity.",
-            "values": {
-              "reqs": { "text": "[]" },
-              "calculateWaterfallLatency": { "text": "Math.max" },
-              "calculateParallelLatency": { "out": 4 }
-            },
-            "tones": { "reqs": "data", "calculateWaterfallLatency": "idle", "calculateParallelLatency": "ok" },
-            "arrows": [["reqs", "calculateParallelLatency"]]
+            "activeActor": "Dashboard",
+            "messages": [
+              {
+                "from": "Dashboard",
+                "to": "JobsAndAlertsAPI",
+                "label": {
+                  "text": "Math.max(...[])"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "JobsAndAlertsAPI",
+                "to": "Dashboard",
+                "label": {
+                  "out": 4
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say13",
             "caption": "Parallel fetching cuts wait time while empty arrays safely return zero.",
-            "values": {
-              "reqs": { "out": 3 },
-              "calculateWaterfallLatency": { "out": 1 },
-              "calculateParallelLatency": { "out": 2 }
-            },
-            "tones": { "reqs": "ok", "calculateWaterfallLatency": "error", "calculateParallelLatency": "ok" },
-            "arrows": [["reqs", "calculateWaterfallLatency"], ["reqs", "calculateParallelLatency"]]
+            "activeActor": "Dashboard",
+            "messages": [
+              {
+                "from": "ProfileAPI",
+                "to": "Dashboard",
+                "label": {
+                  "out": 1
+                },
+                "tone": "error"
+              },
+              {
+                "from": "JobsAndAlertsAPI",
+                "to": "Dashboard",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "Dashboard",
+                "to": "Dashboard",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Waterfall Sum (450ms) vs Parallel Max (250ms) with calculateParallelLatency",
-        "nodes": [
-          { "id": "reqs", "label": "reqs", "tappable": true },
-          { "id": "calculateWaterfallLatency", "label": "calculateWaterfallLatency", "tappable": true },
-          { "id": "calculateParallelLatency", "label": "calculateParallelLatency", "tappable": true }
+        "template": "sequence",
+        "title": "Sequential Waterfall (450ms) vs Parallel Loading (250ms)",
+        "actors": [
+          "Dashboard",
+          "ProfileAPI",
+          "JobsAndAlertsAPI"
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Sequential request waterfalls add every fetch duration end to end.",
-            "values": {
-              "reqs": "profile(120ms), jobs(250ms), alerts(80ms)",
-              "calculateWaterfallLatency": "waterfall total: 450ms (120+250+80)",
-              "calculateParallelLatency": "(comparing against parallel next)"
-            },
-            "tones": { "reqs": "data", "calculateWaterfallLatency": "error", "calculateParallelLatency": "idle" },
-            "arrows": [["reqs", "calculateWaterfallLatency"]]
+            "activeActor": "ProfileAPI",
+            "messages": [
+              {
+                "from": "Dashboard",
+                "to": "ProfileAPI",
+                "label": "request waterfall",
+                "tone": "error"
+              },
+              {
+                "from": "ProfileAPI",
+                "to": "JobsAndAlertsAPI",
+                "label": "450",
+                "tone": "error"
+              },
+              {
+                "from": "JobsAndAlertsAPI",
+                "to": "Dashboard",
+                "label": "waterfall total: 450ms",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Parallel loading waits only for the slowest single request to finish.",
-            "values": {
-              "reqs": "All 3 requests run simultaneously",
-              "calculateWaterfallLatency": "waterfall total: 450ms",
-              "calculateParallelLatency": "parallel total: 250ms (slowest request)"
-            },
-            "tones": { "reqs": "data", "calculateWaterfallLatency": "error", "calculateParallelLatency": "ok" },
-            "arrows": [["reqs", "calculateParallelLatency"]]
+            "activeActor": "JobsAndAlertsAPI",
+            "messages": [
+              {
+                "from": "Dashboard",
+                "to": "ProfileAPI",
+                "label": "parallel loading",
+                "tone": "ok"
+              },
+              {
+                "from": "Dashboard",
+                "to": "JobsAndAlertsAPI",
+                "label": "250",
+                "tone": "ok"
+              },
+              {
+                "from": "JobsAndAlertsAPI",
+                "to": "Dashboard",
+                "label": "parallel total: 250ms",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say9",
             "caption": "Guard empty request arrays so Math.max never returns negative infinity.",
-            "values": {
-              "reqs": "requests = [] (empty array)",
-              "calculateWaterfallLatency": "Unguarded Math.max(...[]) -> -Infinity!",
-              "calculateParallelLatency": "empty requests: 0ms (safe guard)"
-            },
-            "tones": { "reqs": "data", "calculateWaterfallLatency": "idle", "calculateParallelLatency": "ok" },
-            "arrows": [["reqs", "calculateParallelLatency"]]
+            "activeActor": "Dashboard",
+            "messages": [
+              {
+                "from": "Dashboard",
+                "to": "JobsAndAlertsAPI",
+                "label": "Math.max(...[])",
+                "tone": "data"
+              },
+              {
+                "from": "JobsAndAlertsAPI",
+                "to": "Dashboard",
+                "label": "empty requests: 0ms",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say13",
             "caption": "Parallel fetching cuts wait time while empty arrays safely return zero.",
-            "values": {
-              "reqs": "time saved: 200ms",
-              "calculateWaterfallLatency": "waterfall total: 450ms",
-              "calculateParallelLatency": "parallel total: 250ms"
-            },
-            "tones": { "reqs": "ok", "calculateWaterfallLatency": "error", "calculateParallelLatency": "ok" },
-            "arrows": [["reqs", "calculateWaterfallLatency"], ["reqs", "calculateParallelLatency"]]
+            "activeActor": "Dashboard",
+            "messages": [
+              {
+                "from": "ProfileAPI",
+                "to": "Dashboard",
+                "label": "waterfall total: 450ms",
+                "tone": "error"
+              },
+              {
+                "from": "JobsAndAlertsAPI",
+                "to": "Dashboard",
+                "label": "parallel total: 250ms",
+                "tone": "ok"
+              },
+              {
+                "from": "Dashboard",
+                "to": "Dashboard",
+                "label": "time saved: 200ms",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -272,106 +415,195 @@
       "partTitle": "Keeping Typing Smooth with useTransition & isPending",
       "codeHash": "31538de6be38a5af3869e9988752d2412ac4deebafa38326c1467a92ea45b055",
       "spec": {
-        "template": "boxes",
-        "title": "useTransition Flow: Urgent Input + Non-Urgent Filter + isPending Dim",
-        "boxes": [
-          { "id": "inputText", "label": "inputText", "tappable": true },
-          { "id": "startTransition", "label": "startTransition", "tappable": true },
-          { "id": "isPending", "label": "isPending", "tappable": true }
+        "template": "states",
+        "title": "useTransition Lifecycle: idle -> typing (isPending) -> settled",
+        "states": [
+          {
+            "id": "idle",
+            "label": "idle",
+            "summary": "Input and listQuery stay synced"
+          },
+          {
+            "id": "typing",
+            "label": "typing (isPending)",
+            "summary": "Urgent input updates, list dims"
+          },
+          {
+            "id": "settled",
+            "label": "settled",
+            "summary": "Background filter finishes cleanly"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Keep text input updates urgent so keystrokes never feel sticky.",
-            "values": {
-              "inputText": { "text": "rea" },
-              "startTransition": { "text": "" },
-              "isPending": { "text": "" }
+            "currentState": "idle",
+            "tone": "ok",
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": {
+                "text": "setInputText"
+              }
             },
-            "tones": { "inputText": "ok", "startTransition": "idle", "isPending": "idle" }
+            "summary": "Before transition starts, input sits ready at full opacity.",
+            "summaries": {
+              "idle": "Typing stays urgent & responsive",
+              "typing": "Awaiting startTransition",
+              "settled": "Filter up to date"
+            }
           },
           {
             "at": "say7",
             "caption": "Wrap heavy filtering inside startTransition so typing stays responsive.",
-            "values": {
-              "inputText": { "text": "urgent" },
-              "startTransition": { "text": "startTransition" },
-              "isPending": { "text": "true" }
+            "currentState": "typing",
+            "tone": "data",
+            "transition": {
+              "from": "idle",
+              "to": "typing",
+              "label": {
+                "out": 1
+              }
             },
-            "tones": { "inputText": "ok", "startTransition": "data", "isPending": "data" }
+            "summary": "Input reads 'rea' immediately while filter runs in background.",
+            "summaries": {
+              "idle": "Keystroke 'rea' captured",
+              "typing": "isPending=true, listQuery='r'",
+              "settled": "Filtering 2,000 jobs"
+            }
           },
           {
             "at": "say9",
             "caption": "Use isPending to dim the previous list calmly instead of hiding it.",
-            "values": {
-              "inputText": { "text": "rea" },
-              "startTransition": { "out": 1 },
-              "isPending": { "text": "dimmed" }
+            "currentState": "typing",
+            "tone": "data",
+            "transition": {
+              "from": "idle",
+              "to": "typing",
+              "label": {
+                "out": 1
+              }
             },
-            "tones": { "inputText": "ok", "startTransition": "data", "isPending": "data" }
+            "summary": "Dimmed previous list avoids jarring spinner flashes.",
+            "summaries": {
+              "idle": "Input stays unobstructed",
+              "typing": "opacity: 0.6 while isPending",
+              "settled": "Awaiting completion"
+            }
           },
           {
             "at": "say12",
             "caption": "Trace urgent input updating immediately while list dims until settled.",
-            "values": {
-              "inputText": { "out": 1 },
-              "startTransition": { "out": 2 },
-              "isPending": { "text": "false" }
+            "currentState": "settled",
+            "tone": "ok",
+            "transition": {
+              "from": "typing",
+              "to": "settled",
+              "label": {
+                "out": 2
+              }
             },
-            "tones": { "inputText": "ok", "startTransition": "ok", "isPending": "ok" }
+            "summary": "listQuery catches up to 'rea' and dimming clears.",
+            "summaries": {
+              "idle": "Input='rea' confirmed",
+              "typing": "dimmed flips true -> false",
+              "settled": "listQuery='rea', dimmed=false"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "useTransition Flow: Urgent Input + Non-Urgent Filter + isPending Dim",
-        "boxes": [
-          { "id": "inputText", "label": "inputText", "tappable": true },
-          { "id": "startTransition", "label": "startTransition", "tappable": true },
-          { "id": "isPending", "label": "isPending", "tappable": true }
+        "template": "states",
+        "title": "useTransition Lifecycle: idle -> typing (isPending) -> settled",
+        "states": [
+          {
+            "id": "idle",
+            "label": "idle",
+            "summary": "Input and listQuery stay synced"
+          },
+          {
+            "id": "typing",
+            "label": "typing (isPending)",
+            "summary": "Urgent input updates, list dims"
+          },
+          {
+            "id": "settled",
+            "label": "settled",
+            "summary": "Background filter finishes cleanly"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Keep text input updates urgent so keystrokes never feel sticky.",
-            "values": {
-              "inputText": "setInput('rea') runs immediately",
-              "startTransition": "(heavy filter queued separately)",
-              "isPending": "(waiting)"
+            "currentState": "idle",
+            "tone": "ok",
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": "setInputText"
             },
-            "tones": { "inputText": "ok", "startTransition": "idle", "isPending": "idle" }
+            "summary": "Before transition starts, input sits ready at full opacity.",
+            "summaries": {
+              "idle": "Typing stays urgent & responsive",
+              "typing": "Awaiting startTransition",
+              "settled": "Filter up to date"
+            }
           },
           {
             "at": "say7",
             "caption": "Wrap heavy filtering inside startTransition so typing stays responsive.",
-            "values": {
-              "inputText": "Typing stays silky smooth",
-              "startTransition": "startTransition(() => onFilter(nextText))",
-              "isPending": "isPending = true while filtering 2,000 jobs"
+            "currentState": "typing",
+            "tone": "data",
+            "transition": {
+              "from": "idle",
+              "to": "typing",
+              "label": "step 1 (typing): input=\"rea\" listQuery=\"r\" dimmed=true"
             },
-            "tones": { "inputText": "ok", "startTransition": "data", "isPending": "data" }
+            "summary": "Input reads 'rea' immediately while filter runs in background.",
+            "summaries": {
+              "idle": "Keystroke 'rea' captured",
+              "typing": "isPending=true, listQuery='r'",
+              "settled": "Filtering 2,000 jobs"
+            }
           },
           {
             "at": "say9",
             "caption": "Use isPending to dim the previous list calmly instead of hiding it.",
-            "values": {
-              "inputText": "Input box already shows 'rea'",
-              "startTransition": "step 1 (typing): input=\"rea\" listQuery=\"r\" dimmed=true",
-              "isPending": "opacity: 0.6 gives calm feedback"
+            "currentState": "typing",
+            "tone": "data",
+            "transition": {
+              "from": "idle",
+              "to": "typing",
+              "label": "step 1 (typing): input=\"rea\" listQuery=\"r\" dimmed=true"
             },
-            "tones": { "inputText": "ok", "startTransition": "data", "isPending": "data" }
+            "summary": "Dimmed previous list avoids jarring spinner flashes.",
+            "summaries": {
+              "idle": "Input stays unobstructed",
+              "typing": "opacity: 0.6 while isPending",
+              "settled": "Awaiting completion"
+            }
           },
           {
             "at": "say12",
             "caption": "Trace urgent input updating immediately while list dims until settled.",
-            "values": {
-              "inputText": "step 1 (typing): input=\"rea\" listQuery=\"r\" dimmed=true",
-              "startTransition": "step 2 (settled): input=\"rea\" listQuery=\"rea\" dimmed=false",
-              "isPending": "isPending flips back to false (full opacity)"
+            "currentState": "settled",
+            "tone": "ok",
+            "transition": {
+              "from": "typing",
+              "to": "settled",
+              "label": "step 2 (settled): input=\"rea\" listQuery=\"rea\" dimmed=false"
             },
-            "tones": { "inputText": "ok", "startTransition": "ok", "isPending": "ok" }
+            "summary": "listQuery catches up to 'rea' and dimming clears.",
+            "summaries": {
+              "idle": "Input='rea' confirmed",
+              "typing": "dimmed flips true -> false",
+              "settled": "listQuery='rea', dimmed=false"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -379,112 +611,430 @@
       "partTitle": "Catching Render Crashes with Error Boundaries & getDerivedStateFromError()",
       "codeHash": "1e1afc6138da2c2fd39fa39b418f68cc0346ef1dce45e2fcadd3d858f946b4f1",
       "spec": {
-        "template": "flow",
-        "title": "Error Boundary Rescue: Child Throws -> getDerivedStateFromError -> Fallback",
+        "template": "decision-flow",
+        "title": "Error Boundary Branching: Child Throws? -> Has error.message? -> Fallback",
         "nodes": [
-          { "id": "error", "label": "error", "tappable": true },
-          { "id": "getDerivedStateFromError", "label": "getDerivedStateFromError", "tappable": true },
-          { "id": "ErrorBoundary", "label": "ErrorBoundary", "tappable": true }
+          {
+            "id": "n_throw",
+            "label": "Child Throws?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_ok",
+            "label": "Normal Render",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_msg_check",
+            "label": "Has error.message?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_extract",
+            "label": "Yes: extract message",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "n_stringify",
+            "label": "No: String fallback",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "n_fallback",
+            "label": "Error Fallback State",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_throw",
+            "to": "n_ok",
+            "label": "No"
+          },
+          {
+            "from": "n_throw",
+            "to": "n_msg_check",
+            "label": "Yes"
+          },
+          {
+            "from": "n_msg_check",
+            "to": "n_extract",
+            "label": "Yes"
+          },
+          {
+            "from": "n_msg_check",
+            "to": "n_stringify",
+            "label": "No"
+          },
+          {
+            "from": "n_extract",
+            "to": "n_fallback",
+            "label": "return"
+          },
+          {
+            "from": "n_stringify",
+            "to": "n_fallback",
+            "label": "return"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Uncaught render crashes unmount the entire React tree to a blank screen.",
-            "values": {
-              "error": { "text": "render" },
-              "getDerivedStateFromError": { "text": "" },
-              "ErrorBoundary": { "text": "blank" }
+            "activeNodeId": "n_throw",
+            "activeEdge": [
+              "n_throw",
+              "n_msg_check"
+            ],
+            "visitedNodeIds": [
+              "n_throw"
+            ],
+            "branchLabel": {
+              "text": "render"
             },
-            "tones": { "error": "error", "getDerivedStateFromError": "idle", "ErrorBoundary": "error" },
-            "arrows": [["error", "ErrorBoundary"]]
+            "tone": "error",
+            "values": {
+              "n_throw": {
+                "text": "throw"
+              },
+              "n_fallback": {
+                "text": "Error"
+              }
+            },
+            "tones": {
+              "n_throw": "error",
+              "n_ok": "idle",
+              "n_msg_check": "data",
+              "n_extract": "idle",
+              "n_stringify": "idle",
+              "n_fallback": "error"
+            }
           },
           {
             "at": "say6",
-            "caption": "Static getDerivedStateFromError returns fallback state when children throw.",
-            "values": {
-              "error": { "text": "NETWORK_TIMEOUT" },
-              "getDerivedStateFromError": { "var": "getDerivedStateFromError", "line": 1 },
-              "ErrorBoundary": { "out": 1 }
+            "caption": "Method getDerivedStateFromError returns fallback state when child throws.",
+            "activeNodeId": "n_extract",
+            "activeEdge": [
+              "n_msg_check",
+              "n_extract"
+            ],
+            "visitedNodeIds": [
+              "n_throw",
+              "n_msg_check",
+              "n_extract",
+              "n_fallback"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "error": "error", "getDerivedStateFromError": "data", "ErrorBoundary": "ok" },
-            "arrows": [["error", "getDerivedStateFromError"], ["getDerivedStateFromError", "ErrorBoundary"]]
+            "tone": "ok",
+            "values": {
+              "n_throw": {
+                "text": "NETWORK_TIMEOUT"
+              },
+              "n_msg_check": {
+                "text": "error.message"
+              },
+              "n_extract": {
+                "var": "s1",
+                "line": 8
+              },
+              "n_fallback": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "n_throw": "data",
+              "n_ok": "idle",
+              "n_msg_check": "ok",
+              "n_extract": "ok",
+              "n_stringify": "idle",
+              "n_fallback": "ok"
+            }
           },
           {
             "at": "say11",
-            "caption": "Extract error.message when present and stringify raw thrown values safely.",
-            "values": {
-              "error": { "text": "STRING_EXCEPTION" },
-              "getDerivedStateFromError": { "out": 2 },
-              "ErrorBoundary": { "out": 3 }
+            "caption": "Extract error.message when present and stringify raw thrown values.",
+            "activeNodeId": "n_stringify",
+            "activeEdge": [
+              "n_msg_check",
+              "n_stringify"
+            ],
+            "visitedNodeIds": [
+              "n_throw",
+              "n_msg_check",
+              "n_stringify",
+              "n_fallback"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "error": "data", "getDerivedStateFromError": "ok", "ErrorBoundary": "ok" },
-            "arrows": [["error", "getDerivedStateFromError"], ["getDerivedStateFromError", "ErrorBoundary"]]
+            "tone": "data",
+            "values": {
+              "n_throw": {
+                "text": "STRING_EXCEPTION"
+              },
+              "n_msg_check": {
+                "text": "String(error)"
+              },
+              "n_stringify": {
+                "var": "s2",
+                "line": 9
+              },
+              "n_fallback": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "n_throw": "data",
+              "n_ok": "idle",
+              "n_msg_check": "data",
+              "n_extract": "idle",
+              "n_stringify": "ok",
+              "n_fallback": "ok"
+            }
           },
           {
             "at": "say14",
-            "caption": "Verify Error objects, thrown strings, and status codes produce clean state.",
-            "values": {
-              "error": { "out": 1 },
-              "getDerivedStateFromError": { "out": 2 },
-              "ErrorBoundary": { "out": 3 }
+            "caption": "Verify Error objects, thrown strings, and status codes build state.",
+            "activeNodeId": "n_fallback",
+            "activeEdge": [
+              "n_stringify",
+              "n_fallback"
+            ],
+            "visitedNodeIds": [
+              "n_throw",
+              "n_msg_check",
+              "n_extract",
+              "n_stringify",
+              "n_fallback"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "error": "ok", "getDerivedStateFromError": "ok", "ErrorBoundary": "ok" },
-            "arrows": [["error", "getDerivedStateFromError"], ["getDerivedStateFromError", "ErrorBoundary"]]
+            "tone": "ok",
+            "values": {
+              "n_extract": {
+                "var": "s1",
+                "line": 8
+              },
+              "n_stringify": {
+                "var": "s3",
+                "line": 10
+              },
+              "n_fallback": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_throw": "ok",
+              "n_ok": "idle",
+              "n_msg_check": "ok",
+              "n_extract": "ok",
+              "n_stringify": "ok",
+              "n_fallback": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Error Boundary Rescue: Child Throws -> getDerivedStateFromError -> Fallback",
+        "template": "decision-flow",
+        "title": "Error Boundary Branching: Child Throws? -> Has error.message? -> Fallback",
         "nodes": [
-          { "id": "error", "label": "error", "tappable": true },
-          { "id": "getDerivedStateFromError", "label": "getDerivedStateFromError", "tappable": true },
-          { "id": "ErrorBoundary", "label": "ErrorBoundary", "tappable": true }
+          {
+            "id": "n_throw",
+            "label": "Child Throws?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_ok",
+            "label": "Normal Render",
+            "shape": "end",
+            "tappable": false
+          },
+          {
+            "id": "n_msg_check",
+            "label": "Has error.message?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "n_extract",
+            "label": "Yes: extract message",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "n_stringify",
+            "label": "No: String fallback",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "n_fallback",
+            "label": "Error Fallback State",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_throw",
+            "to": "n_ok",
+            "label": "No"
+          },
+          {
+            "from": "n_throw",
+            "to": "n_msg_check",
+            "label": "Yes"
+          },
+          {
+            "from": "n_msg_check",
+            "to": "n_extract",
+            "label": "Yes"
+          },
+          {
+            "from": "n_msg_check",
+            "to": "n_stringify",
+            "label": "No"
+          },
+          {
+            "from": "n_extract",
+            "to": "n_fallback",
+            "label": "return"
+          },
+          {
+            "from": "n_stringify",
+            "to": "n_fallback",
+            "label": "return"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Uncaught render crashes unmount the entire React tree to a blank screen.",
+            "activeNodeId": "n_throw",
+            "activeEdge": [
+              "n_throw",
+              "n_msg_check"
+            ],
+            "visitedNodeIds": [
+              "n_throw"
+            ],
+            "branchLabel": "render",
+            "tone": "error",
             "values": {
-              "error": "job.salary.toFixed() throws TypeError during render",
-              "getDerivedStateFromError": "(missing Error Boundary!)",
-              "ErrorBoundary": "Whole app unmounts to blank white screen"
+              "n_throw": "throw",
+              "n_fallback": "Error"
             },
-            "tones": { "error": "error", "getDerivedStateFromError": "idle", "ErrorBoundary": "error" },
-            "arrows": [["error", "ErrorBoundary"]]
+            "tones": {
+              "n_throw": "error",
+              "n_ok": "idle",
+              "n_msg_check": "data",
+              "n_extract": "idle",
+              "n_stringify": "idle",
+              "n_fallback": "error"
+            }
           },
           {
             "at": "say6",
-            "caption": "Static getDerivedStateFromError returns fallback state when children throw.",
+            "caption": "Method getDerivedStateFromError returns fallback state when child throws.",
+            "activeNodeId": "n_extract",
+            "activeEdge": [
+              "n_msg_check",
+              "n_extract"
+            ],
+            "visitedNodeIds": [
+              "n_throw",
+              "n_msg_check",
+              "n_extract",
+              "n_fallback"
+            ],
+            "branchLabel": "Error obj -> hasError=true msg=NETWORK_TIMEOUT",
+            "tone": "ok",
             "values": {
-              "error": "new Error('NETWORK_TIMEOUT')",
-              "getDerivedStateFromError": "Pure static class method returns { hasError: true, errorMessage }",
-              "ErrorBoundary": "Error obj -> hasError=true msg=NETWORK_TIMEOUT"
+              "n_throw": "NETWORK_TIMEOUT",
+              "n_msg_check": "error.message",
+              "n_extract": "{\"hasError\":true,\"errorMessage\":\"NETWORK_TIME…",
+              "n_fallback": "Error obj -> hasError=true msg=NETWORK_TIMEOUT"
             },
-            "tones": { "error": "error", "getDerivedStateFromError": "data", "ErrorBoundary": "ok" },
-            "arrows": [["error", "getDerivedStateFromError"], ["getDerivedStateFromError", "ErrorBoundary"]]
+            "tones": {
+              "n_throw": "data",
+              "n_ok": "idle",
+              "n_msg_check": "ok",
+              "n_extract": "ok",
+              "n_stringify": "idle",
+              "n_fallback": "ok"
+            }
           },
           {
             "at": "say11",
-            "caption": "Extract error.message when present and stringify raw thrown values safely.",
+            "caption": "Extract error.message when present and stringify raw thrown values.",
+            "activeNodeId": "n_stringify",
+            "activeEdge": [
+              "n_msg_check",
+              "n_stringify"
+            ],
+            "visitedNodeIds": [
+              "n_throw",
+              "n_msg_check",
+              "n_stringify",
+              "n_fallback"
+            ],
+            "branchLabel": "String err -> hasError=true msg=STRING_EXCEPTION",
+            "tone": "data",
             "values": {
-              "error": "Raw string 'STRING_EXCEPTION' or number 503",
-              "getDerivedStateFromError": "String err -> hasError=true msg=STRING_EXCEPTION",
-              "ErrorBoundary": "Number err -> hasError=true msg=503"
+              "n_throw": "STRING_EXCEPTION",
+              "n_msg_check": "String(error)",
+              "n_stringify": "{\"hasError\":true,\"errorMessage\":\"STRING_EXCEP…",
+              "n_fallback": "String err -> hasError=true msg=STRING_EXCEPTION"
             },
-            "tones": { "error": "data", "getDerivedStateFromError": "ok", "ErrorBoundary": "ok" },
-            "arrows": [["error", "getDerivedStateFromError"], ["getDerivedStateFromError", "ErrorBoundary"]]
+            "tones": {
+              "n_throw": "data",
+              "n_ok": "idle",
+              "n_msg_check": "data",
+              "n_extract": "idle",
+              "n_stringify": "ok",
+              "n_fallback": "ok"
+            }
           },
           {
             "at": "say14",
-            "caption": "Verify Error objects, thrown strings, and status codes produce clean state.",
+            "caption": "Verify Error objects, thrown strings, and status codes build state.",
+            "activeNodeId": "n_fallback",
+            "activeEdge": [
+              "n_stringify",
+              "n_fallback"
+            ],
+            "visitedNodeIds": [
+              "n_throw",
+              "n_msg_check",
+              "n_extract",
+              "n_stringify",
+              "n_fallback"
+            ],
+            "branchLabel": "Number err -> hasError=true msg=503",
+            "tone": "ok",
             "values": {
-              "error": "Error obj -> hasError=true msg=NETWORK_TIMEOUT",
-              "getDerivedStateFromError": "String err -> hasError=true msg=STRING_EXCEPTION",
-              "ErrorBoundary": "Number err -> hasError=true msg=503 (+ Try Again button)"
+              "n_extract": "{\"hasError\":true,\"errorMessage\":\"NETWORK_TIME…",
+              "n_stringify": "{\"hasError\":true,\"errorMessage\":\"503\"}",
+              "n_fallback": "Number err -> hasError=true msg=503"
             },
-            "tones": { "error": "ok", "getDerivedStateFromError": "ok", "ErrorBoundary": "ok" },
-            "arrows": [["error", "getDerivedStateFromError"], ["getDerivedStateFromError", "ErrorBoundary"]]
+            "tones": {
+              "n_throw": "ok",
+              "n_ok": "idle",
+              "n_msg_check": "ok",
+              "n_extract": "ok",
+              "n_stringify": "ok",
+              "n_fallback": "ok"
+            }
           }
         ]
       }
@@ -494,104 +1044,441 @@
       "partTitle": "Putting Boundaries Together in PinIT: Isolating Widgets with <ErrorBoundary> + <Suspense>",
       "codeHash": "d6327d3f77e01300aa7928db57e4a2a47cb619f94097b2628b594623352293dc",
       "spec": {
-        "template": "boxes",
-        "title": "PinIT Widget Isolation: HeaderNav & JobList Survive a SalaryChart Crash",
-        "boxes": [
-          { "id": "HeaderNav", "label": "HeaderNav", "tappable": true },
-          { "id": "JobList", "label": "JobList", "tappable": true },
-          { "id": "SalaryChart", "label": "SalaryChart", "tappable": true }
+        "template": "architecture-map",
+        "title": "PinIT Boundary Isolation: App Root | Healthy Widgets | Isolated Boundary",
+        "groups": [
+          {
+            "id": "g_root",
+            "label": "App Root",
+            "tone": "data"
+          },
+          {
+            "id": "g_healthy",
+            "label": "Healthy Widgets",
+            "tone": "ok"
+          },
+          {
+            "id": "g_isolated",
+            "label": "Isolated Boundary",
+            "tone": "error"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n_app",
+            "label": "ErrorBoundary",
+            "groupId": "g_root",
+            "subtitle": "App Safety Net",
+            "tappable": true
+          },
+          {
+            "id": "n_header",
+            "label": "HeaderNav",
+            "groupId": "g_healthy",
+            "subtitle": "Navigation Bar",
+            "tappable": true
+          },
+          {
+            "id": "n_jobs",
+            "label": "JobList",
+            "groupId": "g_healthy",
+            "subtitle": "Inner Suspense",
+            "tappable": true
+          },
+          {
+            "id": "n_chart",
+            "label": "SalaryChart",
+            "groupId": "g_isolated",
+            "subtitle": "Widget Fallback",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_app",
+            "to": "n_header",
+            "label": "protects"
+          },
+          {
+            "from": "n_app",
+            "to": "n_jobs",
+            "label": "Suspense"
+          },
+          {
+            "from": "n_app",
+            "to": "n_chart",
+            "label": "isolates",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Pair outer ErrorBoundary with inner Suspense around lazy dashboard panels.",
-            "values": {
-              "HeaderNav": { "text": "HEALTHY" },
-              "JobList": { "text": "Suspense" },
-              "SalaryChart": { "text": "ErrorBoundary" }
+            "caption": "Pair outer ErrorBoundary with inner Suspense around lazy panels.",
+            "activeGroupId": "g_root",
+            "activeNodeId": "n_app",
+            "activeEdge": [
+              "n_app",
+              "n_jobs"
+            ],
+            "packetLabel": {
+              "text": "ErrorBoundary"
             },
-            "tones": { "HeaderNav": "ok", "JobList": "data", "SalaryChart": "data" }
+            "tone": "data",
+            "values": {
+              "n_app": {
+                "var": "healthyCount",
+                "line": 6
+              },
+              "n_header": {
+                "text": "HEALTHY"
+              },
+              "n_jobs": {
+                "text": "Suspense"
+              },
+              "n_chart": {
+                "text": "SalaryChart"
+              }
+            },
+            "badges": {
+              "n_app": {
+                "text": "ErrorBoundary"
+              },
+              "n_jobs": {
+                "text": "Suspense"
+              }
+            },
+            "tones": {
+              "n_app": "data",
+              "n_header": "ok",
+              "n_jobs": "data",
+              "n_chart": "data"
+            }
           },
           {
             "at": "say7",
-            "caption": "Widget ErrorBoundaries isolate broken cards so HeaderNav and JobList work.",
-            "values": {
-              "HeaderNav": { "out": 1 },
-              "JobList": { "out": 2 },
-              "SalaryChart": { "text": "Bad salary data" }
+            "caption": "Widget ErrorBoundaries isolate broken cards so HeaderNav works.",
+            "activeGroupId": "g_isolated",
+            "activeNodeId": "n_chart",
+            "activeEdge": [
+              "n_app",
+              "n_chart"
+            ],
+            "packetLabel": {
+              "text": "Bad salary data"
             },
-            "tones": { "HeaderNav": "ok", "JobList": "ok", "SalaryChart": "error" }
+            "tone": "error",
+            "values": {
+              "n_header": {
+                "out": 1
+              },
+              "n_jobs": {
+                "out": 2
+              },
+              "n_chart": {
+                "text": "Bad salary data"
+              }
+            },
+            "badges": {
+              "n_chart": {
+                "text": "ISOLATED_FALLBACK"
+              }
+            },
+            "tones": {
+              "n_app": "ok",
+              "n_header": "ok",
+              "n_jobs": "ok",
+              "n_chart": "error"
+            }
           },
           {
             "at": "say8",
-            "caption": "Run three dashboard widgets where only SalaryChart throws an error.",
-            "values": {
-              "HeaderNav": { "out": 1 },
-              "JobList": { "out": 2 },
-              "SalaryChart": { "out": 3 }
+            "caption": "Only SalaryChart switches to isolated fallback while neighbors stay ok.",
+            "activeGroupId": "g_healthy",
+            "activeNodeId": "n_jobs",
+            "activeEdges": [
+              [
+                "n_app",
+                "n_header"
+              ],
+              [
+                "n_app",
+                "n_jobs"
+              ]
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "HeaderNav": "ok", "JobList": "ok", "SalaryChart": "error" }
+            "tone": "ok",
+            "values": {
+              "n_app": {
+                "out": 4
+              },
+              "n_header": {
+                "out": 1
+              },
+              "n_jobs": {
+                "out": 2
+              },
+              "n_chart": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "n_header": {
+                "text": "HEALTHY"
+              },
+              "n_jobs": {
+                "text": "HEALTHY"
+              },
+              "n_chart": {
+                "text": "ISOLATED_FALLBACK"
+              }
+            },
+            "tones": {
+              "n_app": "ok",
+              "n_header": "ok",
+              "n_jobs": "ok",
+              "n_chart": "error"
+            }
           },
           {
-            "at": "say9",
-            "caption": "HeaderNav and JobList stay healthy while SalaryChart renders a fallback.",
-            "values": {
-              "HeaderNav": { "out": 1 },
-              "JobList": { "out": 2 },
-              "SalaryChart": { "out": 4 }
+            "at": "say18",
+            "caption": "Test happy loading states and crash fallback cards across PinIT.",
+            "activeGroupId": "g_healthy",
+            "activeNodeId": "n_header",
+            "activeEdges": [
+              [
+                "n_app",
+                "n_header"
+              ],
+              [
+                "n_app",
+                "n_jobs"
+              ]
+            ],
+            "packetLabel": {
+              "out": 4
             },
-            "tones": { "HeaderNav": "ok", "JobList": "ok", "SalaryChart": "ok" }
+            "tone": "ok",
+            "values": {
+              "n_app": {
+                "out": 4
+              },
+              "n_header": {
+                "out": 1
+              },
+              "n_jobs": {
+                "out": 2
+              },
+              "n_chart": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "n_app": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_app": "ok",
+              "n_header": "ok",
+              "n_jobs": "ok",
+              "n_chart": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "PinIT Widget Isolation: HeaderNav & JobList Survive a SalaryChart Crash",
-        "boxes": [
-          { "id": "HeaderNav", "label": "HeaderNav", "tappable": true },
-          { "id": "JobList", "label": "JobList", "tappable": true },
-          { "id": "SalaryChart", "label": "SalaryChart", "tappable": true }
+        "template": "architecture-map",
+        "title": "PinIT Boundary Isolation: App Root | Healthy Widgets | Isolated Boundary",
+        "groups": [
+          {
+            "id": "g_root",
+            "label": "App Root",
+            "tone": "data"
+          },
+          {
+            "id": "g_healthy",
+            "label": "Healthy Widgets",
+            "tone": "ok"
+          },
+          {
+            "id": "g_isolated",
+            "label": "Isolated Boundary",
+            "tone": "error"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n_app",
+            "label": "ErrorBoundary",
+            "groupId": "g_root",
+            "subtitle": "App Safety Net",
+            "tappable": true
+          },
+          {
+            "id": "n_header",
+            "label": "HeaderNav",
+            "groupId": "g_healthy",
+            "subtitle": "Navigation Bar",
+            "tappable": true
+          },
+          {
+            "id": "n_jobs",
+            "label": "JobList",
+            "groupId": "g_healthy",
+            "subtitle": "Inner Suspense",
+            "tappable": true
+          },
+          {
+            "id": "n_chart",
+            "label": "SalaryChart",
+            "groupId": "g_isolated",
+            "subtitle": "Widget Fallback",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_app",
+            "to": "n_header",
+            "label": "protects"
+          },
+          {
+            "from": "n_app",
+            "to": "n_jobs",
+            "label": "Suspense"
+          },
+          {
+            "from": "n_app",
+            "to": "n_chart",
+            "label": "isolates",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Pair outer ErrorBoundary with inner Suspense around lazy dashboard panels.",
+            "caption": "Pair outer ErrorBoundary with inner Suspense around lazy panels.",
+            "activeGroupId": "g_root",
+            "activeNodeId": "n_app",
+            "activeEdge": [
+              "n_app",
+              "n_jobs"
+            ],
+            "packetLabel": "ErrorBoundary",
+            "tone": "data",
             "values": {
-              "HeaderNav": "Top bar stays mounted under App ErrorBoundary",
-              "JobList": "Inner <Suspense> handles chunk loading",
-              "SalaryChart": "Outer <ErrorBoundary> catches crash or offline chunk"
+              "n_app": "0",
+              "n_header": "HEALTHY",
+              "n_jobs": "Suspense",
+              "n_chart": "SalaryChart"
             },
-            "tones": { "HeaderNav": "ok", "JobList": "data", "SalaryChart": "data" }
+            "badges": {
+              "n_app": "ErrorBoundary",
+              "n_jobs": "Suspense"
+            },
+            "tones": {
+              "n_app": "data",
+              "n_header": "ok",
+              "n_jobs": "data",
+              "n_chart": "data"
+            }
           },
           {
             "at": "say7",
-            "caption": "Widget ErrorBoundaries isolate broken cards so HeaderNav and JobList work.",
+            "caption": "Widget ErrorBoundaries isolate broken cards so HeaderNav works.",
+            "activeGroupId": "g_isolated",
+            "activeNodeId": "n_chart",
+            "activeEdge": [
+              "n_app",
+              "n_chart"
+            ],
+            "packetLabel": "Bad salary data",
+            "tone": "error",
             "values": {
-              "HeaderNav": "HeaderNav: HEALTHY",
-              "JobList": "JobList: HEALTHY",
-              "SalaryChart": "Throws new Error('Bad salary data')"
+              "n_header": "HeaderNav: HEALTHY",
+              "n_jobs": "JobList: HEALTHY",
+              "n_chart": "Bad salary data"
             },
-            "tones": { "HeaderNav": "ok", "JobList": "ok", "SalaryChart": "error" }
+            "badges": {
+              "n_chart": "ISOLATED_FALLBACK"
+            },
+            "tones": {
+              "n_app": "ok",
+              "n_header": "ok",
+              "n_jobs": "ok",
+              "n_chart": "error"
+            }
           },
           {
             "at": "say8",
-            "caption": "Run three dashboard widgets where only SalaryChart throws an error.",
+            "caption": "Only SalaryChart switches to isolated fallback while neighbors stay ok.",
+            "activeGroupId": "g_healthy",
+            "activeNodeId": "n_jobs",
+            "activeEdges": [
+              [
+                "n_app",
+                "n_header"
+              ],
+              [
+                "n_app",
+                "n_jobs"
+              ]
+            ],
+            "packetLabel": "SalaryChart: ISOLATED_FALLBACK (Bad salary data)",
+            "tone": "ok",
             "values": {
-              "HeaderNav": "HeaderNav: HEALTHY",
-              "JobList": "JobList: HEALTHY",
-              "SalaryChart": "SalaryChart: ISOLATED_FALLBACK (Bad salary data)"
+              "n_app": "healthy widgets remaining: 2",
+              "n_header": "HeaderNav: HEALTHY",
+              "n_jobs": "JobList: HEALTHY",
+              "n_chart": "SalaryChart: ISOLATED_FALLBACK (Bad salary data)"
             },
-            "tones": { "HeaderNav": "ok", "JobList": "ok", "SalaryChart": "error" }
+            "badges": {
+              "n_header": "HEALTHY",
+              "n_jobs": "HEALTHY",
+              "n_chart": "ISOLATED_FALLBACK"
+            },
+            "tones": {
+              "n_app": "ok",
+              "n_header": "ok",
+              "n_jobs": "ok",
+              "n_chart": "error"
+            }
           },
           {
-            "at": "say9",
-            "caption": "HeaderNav and JobList stay healthy while SalaryChart renders a fallback.",
+            "at": "say18",
+            "caption": "Test happy loading states and crash fallback cards across PinIT.",
+            "activeGroupId": "g_healthy",
+            "activeNodeId": "n_header",
+            "activeEdges": [
+              [
+                "n_app",
+                "n_header"
+              ],
+              [
+                "n_app",
+                "n_jobs"
+              ]
+            ],
+            "packetLabel": "healthy widgets remaining: 2",
+            "tone": "ok",
             "values": {
-              "HeaderNav": "HeaderNav: HEALTHY",
-              "JobList": "JobList: HEALTHY",
-              "SalaryChart": "healthy widgets remaining: 2 (+ Try Again on chart)"
+              "n_app": "healthy widgets remaining: 2",
+              "n_header": "HeaderNav: HEALTHY",
+              "n_jobs": "JobList: HEALTHY",
+              "n_chart": "SalaryChart: ISOLATED_FALLBACK (Bad salary data)"
             },
-            "tones": { "HeaderNav": "ok", "JobList": "ok", "SalaryChart": "ok" }
+            "badges": {
+              "n_app": "healthy widgets remaining: 2"
+            },
+            "tones": {
+              "n_app": "ok",
+              "n_header": "ok",
+              "n_jobs": "ok",
+              "n_chart": "ok"
+            }
           }
         ]
       }

@@ -1,123 +1,375 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 45,
+  "generatedAt": "2026-12-06T13:53:53.930Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Hybrid Catalog Topology & Building isHybridTopologyValid()",
       "codeHash": "87977543a928858d054ab02114b22e505ea2d581b7d093eb267e4ad5ee33380e",
       "spec": {
-        "template": "boxes",
-        "title": "Hybrid Catalog Topology Validator",
-        "boxes": [
-          { "id": "roots", "label": "Server Roots", "tappable": true },
-          { "id": "islands", "label": "Client Islands", "tappable": true },
-          { "id": "streams", "label": "Suspense", "tappable": true },
-          { "id": "verdict", "label": "isHybridTopologyValid", "tappable": true }
+        "template": "architecture-map",
+        "title": "Milestone 8 Hybrid Catalog Topology: Server + Client + Suspense",
+        "groups": [
+          {
+            "id": "srv",
+            "label": "Server Roots",
+            "tone": "ok"
+          },
+          {
+            "id": "cli",
+            "label": "Client Islands",
+            "tone": "data"
+          },
+          {
+            "id": "str",
+            "label": "Suspense Gate",
+            "tone": "idle"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "roots",
+            "label": "serverRootsCount",
+            "groupId": "srv",
+            "subtitle": ">= 2 roots",
+            "tappable": true
+          },
+          {
+            "id": "islands",
+            "label": "clientIslandsCount",
+            "groupId": "cli",
+            "subtitle": ">= 2 leaves",
+            "tappable": true
+          },
+          {
+            "id": "streams",
+            "label": "streamingBoundariesCount",
+            "groupId": "str",
+            "subtitle": ">= 1 boundary",
+            "tappable": true
+          },
+          {
+            "id": "valid",
+            "label": "isHybridTopologyValid",
+            "groupId": "str",
+            "subtitle": "All 3 via &&",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "roots",
+            "to": "islands",
+            "label": "RSC Props"
+          },
+          {
+            "from": "islands",
+            "to": "streams",
+            "label": "Wrap"
+          },
+          {
+            "from": "streams",
+            "to": "valid",
+            "label": "Audit",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say1",
             "caption": "Milestone hybrid catalog balances server, client, and streaming pillars.",
-            "values": {
-              "roots": { "text": "serverRootsCount >= 2" },
-              "islands": { "text": "clientIslandsCount >= 2" },
-              "streams": { "text": "streamingBoundariesCount >= 1" },
-              "verdict": { "out": 1 }
+            "activeGroupId": "str",
+            "activeNodeId": "valid",
+            "activeEdges": [
+              [
+                "roots",
+                "islands"
+              ],
+              [
+                "islands",
+                "streams"
+              ],
+              [
+                "streams",
+                "valid"
+              ]
+            ],
+            "packetLabel": {
+              "out": 1
             },
-            "tones": { "roots": "data", "islands": "data", "streams": "data", "verdict": "ok" }
+            "values": {
+              "roots": {
+                "text": "serverRootsCount >= 2"
+              },
+              "islands": {
+                "text": "clientIslandsCount >= 2"
+              },
+              "valid": {
+                "out": 1
+              }
+            },
+            "badges": {
+              "valid": {
+                "text": "isHybridTopologyValid"
+              }
+            },
+            "tone": "ok"
           },
           {
             "at": "say3",
             "caption": "Server roots keep heavy parsers completely outside browser bundles.",
-            "values": {
-              "roots": { "text": "PinIT Scaled Catalog" },
-              "islands": { "text": "clientIslandsCount" },
-              "streams": { "text": "streamingBoundariesCount" },
-              "verdict": { "out": 2 }
+            "activeGroupId": "srv",
+            "activeNodeId": "roots",
+            "activeEdge": [
+              "roots",
+              "islands"
+            ],
+            "packetLabel": {
+              "out": 2
             },
-            "tones": { "roots": "ok", "islands": "ok", "streams": "ok", "verdict": "ok" }
+            "values": {
+              "roots": {
+                "text": "PinIT Scaled Catalog"
+              },
+              "valid": {
+                "out": 2
+              }
+            },
+            "badges": {
+              "roots": {
+                "text": "0 KB"
+              },
+              "valid": {
+                "text": "PinIT Scaled Catalog"
+              }
+            },
+            "tone": "ok"
           },
           {
             "at": "say5",
-            "caption": "Dropping streaming suspense boundaries immediately breaks hybrid validation.",
-            "values": {
-              "roots": { "text": "Server Roots" },
-              "islands": { "text": "Client Islands" },
-              "streams": { "text": "Missing Suspense Stream" },
-              "verdict": { "out": 5 }
+            "caption": "Dropping streaming Suspense boundaries breaks hybrid validation cleanly.",
+            "activeGroupId": "str",
+            "activeNodeId": "streams",
+            "activeEdge": [
+              "streams",
+              "valid"
+            ],
+            "packetLabel": {
+              "out": 5
             },
-            "tones": { "roots": "idle", "islands": "idle", "streams": "error", "verdict": "error" }
+            "values": {
+              "streams": {
+                "text": "Missing Suspense Stream"
+              },
+              "valid": {
+                "out": 5
+              }
+            },
+            "badges": {
+              "streams": {
+                "text": "0"
+              },
+              "valid": {
+                "text": "valid=false"
+              }
+            },
+            "tone": "error"
           },
           {
             "at": "say17",
             "caption": "Topology audits reject any architecture missing required hybrid counts.",
-            "values": {
-              "roots": { "text": "Too Few Server Roots" },
-              "islands": { "text": "Client Islands" },
-              "streams": { "text": "Suspense" },
-              "verdict": { "out": 3 }
+            "activeGroupId": "srv",
+            "activeNodeId": "roots",
+            "activeEdge": [
+              "roots",
+              "islands"
+            ],
+            "packetLabel": {
+              "var": "topologies",
+              "line": 5
             },
-            "tones": { "roots": "error", "islands": "idle", "streams": "idle", "verdict": "error" }
+            "values": {
+              "roots": {
+                "text": "Too Few Server Roots"
+              },
+              "valid": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "valid": {
+                "text": "valid=false"
+              }
+            },
+            "tone": "error"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Hybrid Catalog Topology Validator",
-        "boxes": [
-          { "id": "roots", "label": "Server Roots", "tappable": true },
-          { "id": "islands", "label": "Client Islands", "tappable": true },
-          { "id": "streams", "label": "Suspense", "tappable": true },
-          { "id": "verdict", "label": "isHybridTopologyValid", "tappable": true }
+        "template": "architecture-map",
+        "title": "Milestone 8 Hybrid Catalog Topology: Server + Client + Suspense",
+        "groups": [
+          {
+            "id": "srv",
+            "label": "Server Roots",
+            "tone": "ok"
+          },
+          {
+            "id": "cli",
+            "label": "Client Islands",
+            "tone": "data"
+          },
+          {
+            "id": "str",
+            "label": "Suspense Gate",
+            "tone": "idle"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "roots",
+            "label": "serverRootsCount",
+            "groupId": "srv",
+            "subtitle": ">= 2 roots",
+            "tappable": true
+          },
+          {
+            "id": "islands",
+            "label": "clientIslandsCount",
+            "groupId": "cli",
+            "subtitle": ">= 2 leaves",
+            "tappable": true
+          },
+          {
+            "id": "streams",
+            "label": "streamingBoundariesCount",
+            "groupId": "str",
+            "subtitle": ">= 1 boundary",
+            "tappable": true
+          },
+          {
+            "id": "valid",
+            "label": "isHybridTopologyValid",
+            "groupId": "str",
+            "subtitle": "All 3 via &&",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "roots",
+            "to": "islands",
+            "label": "RSC Props"
+          },
+          {
+            "from": "islands",
+            "to": "streams",
+            "label": "Wrap"
+          },
+          {
+            "from": "streams",
+            "to": "valid",
+            "label": "Audit",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say1",
             "caption": "Milestone hybrid catalog balances server, client, and streaming pillars.",
+            "activeGroupId": "str",
+            "activeNodeId": "valid",
+            "activeEdges": [
+              [
+                "roots",
+                "islands"
+              ],
+              [
+                "islands",
+                "streams"
+              ],
+              [
+                "streams",
+                "valid"
+              ]
+            ],
+            "packetLabel": "PinIT Minimum Hybrid (2,2,1) -> valid=true",
             "values": {
-              "roots": "2 Server Roots (>= 2)",
-              "islands": "2 Client Islands (>= 2)",
-              "streams": "1 Suspense Stream (>= 1)",
-              "verdict": "PinIT Minimum Hybrid (2,2,1) -> valid=true"
+              "roots": "serverRootsCount >= 2",
+              "islands": "clientIslandsCount >= 2",
+              "valid": "PinIT Minimum Hybrid (2,2,1) -> valid=true"
             },
-            "tones": { "roots": "data", "islands": "data", "streams": "data", "verdict": "ok" }
+            "badges": {
+              "valid": "isHybridTopologyValid"
+            },
+            "tone": "ok"
           },
           {
             "at": "say3",
             "caption": "Server roots keep heavy parsers completely outside browser bundles.",
+            "activeGroupId": "srv",
+            "activeNodeId": "roots",
+            "activeEdge": [
+              "roots",
+              "islands"
+            ],
+            "packetLabel": "PinIT Scaled Catalog (3,4,2) -> valid=true",
             "values": {
-              "roots": "3 Server Roots",
-              "islands": "4 Client Islands",
-              "streams": "2 Suspense Streams",
-              "verdict": "PinIT Scaled Catalog (3,4,2) -> valid=true"
+              "roots": "PinIT Scaled Catalog",
+              "valid": "PinIT Scaled Catalog (3,4,2) -> valid=true"
             },
-            "tones": { "roots": "ok", "islands": "ok", "streams": "ok", "verdict": "ok" }
+            "badges": {
+              "roots": "0 KB",
+              "valid": "PinIT Scaled Catalog"
+            },
+            "tone": "ok"
           },
           {
             "at": "say5",
-            "caption": "Dropping streaming suspense boundaries immediately breaks hybrid validation.",
+            "caption": "Dropping streaming Suspense boundaries breaks hybrid validation cleanly.",
+            "activeGroupId": "str",
+            "activeNodeId": "streams",
+            "activeEdge": [
+              "streams",
+              "valid"
+            ],
+            "packetLabel": "Missing Suspense Stream (2,2,0) -> valid=false",
             "values": {
-              "roots": "2 Server Roots",
-              "islands": "2 Client Islands",
-              "streams": "0 Suspense Streams (FAIL)",
-              "verdict": "Missing Suspense Stream (2,2,0) -> valid=false"
+              "streams": "Missing Suspense Stream",
+              "valid": "Missing Suspense Stream (2,2,0) -> valid=false"
             },
-            "tones": { "roots": "idle", "islands": "idle", "streams": "error", "verdict": "error" }
+            "badges": {
+              "streams": "0",
+              "valid": "valid=false"
+            },
+            "tone": "error"
           },
           {
             "at": "say17",
             "caption": "Topology audits reject any architecture missing required hybrid counts.",
+            "activeGroupId": "srv",
+            "activeNodeId": "roots",
+            "activeEdge": [
+              "roots",
+              "islands"
+            ],
+            "packetLabel": "[6 items]",
             "values": {
-              "roots": "1 Server Root (FAIL)",
-              "islands": "2 Client Islands",
-              "streams": "1 Suspense Stream",
-              "verdict": "Too Few Server Roots (1,2,1) -> valid=false"
+              "roots": "Too Few Server Roots",
+              "valid": "Too Few Server Roots (1,2,1) -> valid=false"
             },
-            "tones": { "roots": "error", "islands": "idle", "streams": "idle", "verdict": "error" }
+            "badges": {
+              "valid": "valid=false"
+            },
+            "tone": "error"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -135,15 +387,24 @@
             "caption": "Server root renders hardware markdown specs without shipping parsers.",
             "left": {
               "code": "Traditional SPA Markdown parse",
-              "result": { "text": "350 KB" },
+              "result": {
+                "var": "serverParserKb",
+                "line": 7
+              },
               "tone": "error",
-              "checks": ["Bundles markdown parser"]
+              "checks": [
+                "Bundles markdown parser"
+              ]
             },
             "right": {
               "code": "renderCatalogSpecsOnServer(list)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "ok",
-              "checks": ["0KB leaked to browser"]
+              "checks": [
+                "0KB leaked to browser"
+              ]
             }
           },
           {
@@ -151,15 +412,24 @@
             "caption": "Traditional mobile downloads burn browser CPU parsing raw markdown.",
             "left": {
               "code": "'use client' on CatalogSpecs",
-              "result": { "text": "350 KB" },
+              "result": {
+                "text": "350 KB"
+              },
               "tone": "error",
-              "checks": ["Slows mobile hydration"]
+              "checks": [
+                "Slows mobile hydration"
+              ]
             },
             "right": {
               "code": "CatalogSpecsServer on Node",
-              "result": { "text": "0 KB" },
+              "result": {
+                "var": "clientBundleLeakedKb",
+                "line": 8
+              },
               "tone": "ok",
-              "checks": ["Pre-rendered on server"]
+              "checks": [
+                "Pre-rendered on server"
+              ]
             }
           },
           {
@@ -167,15 +437,23 @@
             "caption": "Server fetches hardware records and validates clean primitive props.",
             "left": {
               "code": "Unchecked boundary props",
-              "result": { "text": "Traditional SPA" },
+              "result": {
+                "text": "Traditional SPA"
+              },
               "tone": "error",
-              "checks": ["Fails RSC serialization"]
+              "checks": [
+                "Fails RSC serialization"
+              ]
             },
             "right": {
               "code": "isSerializableRSCProp(v)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": ["Validated primitives only"]
+              "checks": [
+                "Validated primitives only"
+              ]
             }
           },
           {
@@ -183,15 +461,25 @@
             "caption": "Hardware cards cross into client cart islands with zero bundle leak.",
             "left": {
               "code": "Client-side 350 KB parser",
-              "result": { "text": "350 KB" },
+              "result": {
+                "var": "serverParserKb",
+                "line": 7
+              },
               "tone": "error",
-              "checks": ["350KB parser overhead"]
+              "checks": [
+                "350KB parser overhead"
+              ]
             },
             "right": {
               "code": "AddToCartIsland primitive leaf",
-              "result": { "out": 1 },
+              "result": {
+                "var": "clientBundleLeakedKb",
+                "line": 8
+              },
               "tone": "ok",
-              "checks": ["Razor-thin client leaf"]
+              "checks": [
+                "Razor-thin client leaf"
+              ]
             }
           }
         ]
@@ -209,13 +497,17 @@
               "code": "Traditional SPA Markdown parse",
               "result": "350 KB parser shipped to browser",
               "tone": "error",
-              "checks": ["Bundles markdown parser"]
+              "checks": [
+                "Bundles markdown parser"
+              ]
             },
             "right": {
               "code": "renderCatalogSpecsOnServer(list)",
               "result": "Processed=3 items | serverParser=350KB | clientBundleLeaked=0KB",
               "tone": "ok",
-              "checks": ["0KB leaked to browser"]
+              "checks": [
+                "0KB leaked to browser"
+              ]
             }
           },
           {
@@ -225,13 +517,17 @@
               "code": "'use client' on CatalogSpecs",
               "result": "clientBundleLeaked = 350 KB",
               "tone": "error",
-              "checks": ["Slows mobile hydration"]
+              "checks": [
+                "Slows mobile hydration"
+              ]
             },
             "right": {
               "code": "CatalogSpecsServer on Node",
-              "result": "clientBundleLeaked = 0 KB",
+              "result": "0 KB client leak",
               "tone": "ok",
-              "checks": ["Pre-rendered on server"]
+              "checks": [
+                "Pre-rendered on server"
+              ]
             }
           },
           {
@@ -241,13 +537,17 @@
               "code": "Unchecked boundary props",
               "result": "Risk of non-serializable leaks",
               "tone": "error",
-              "checks": ["Fails RSC serialization"]
+              "checks": [
+                "Fails RSC serialization"
+              ]
             },
             "right": {
               "code": "isSerializableRSCProp(v)",
               "result": "First card -> <h3>PinIT AI Workstation</h3><p>VRAM Capacity: 48GB</p> | propsSafe=true",
               "tone": "ok",
-              "checks": ["Validated primitives only"]
+              "checks": [
+                "Validated primitives only"
+              ]
             }
           },
           {
@@ -255,15 +555,19 @@
             "caption": "Hardware cards cross into client cart islands with zero bundle leak.",
             "left": {
               "code": "Client-side 350 KB parser",
-              "result": "Fails 0KB leak gate (350 KB)",
+              "result": "350 KB overhead",
               "tone": "error",
-              "checks": ["350KB parser overhead"]
+              "checks": [
+                "350KB parser overhead"
+              ]
             },
             "right": {
               "code": "AddToCartIsland primitive leaf",
-              "result": "Processed=3 items | serverParser=350KB | clientBundleLeaked=0KB",
+              "result": "0 KB leaked",
               "tone": "ok",
-              "checks": ["Razor-thin client leaf"]
+              "checks": [
+                "Razor-thin client leaf"
+              ]
             }
           }
         ]
@@ -274,122 +578,197 @@
       "partTitle": "Streaming Shell (<= 50ms TTFB), Out-of-Order $RC Swaps & Selective Hydration",
       "codeHash": "48b9e730561a6f8f2c9e372bf4e82f48fa1412e1ddc5a6eea9c3a4aad03ccb87",
       "spec": {
-        "template": "flow",
-        "title": "Streaming Shell to Selective Hydration",
-        "nodes": [
-          { "id": "shell", "label": "shellTtfbMs", "tappable": true },
-          { "id": "swap", "label": "rcTag", "tappable": true },
-          { "id": "island", "label": "AddToCartIsland", "tappable": true },
-          { "id": "ready", "label": "totalTbt", "tappable": true }
+        "template": "sequence",
+        "title": "Catalog Stream & Click Promotion: Server -> Shell -> Reviews -> Cart",
+        "actors": [
+          "Server",
+          "BrowserShell",
+          "ReviewsStream",
+          "AddToCartIsland"
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Server streams early catalog shell with a suspense reviews slot.",
-            "values": {
-              "shell": { "out": 1 },
-              "swap": { "text": "Loading reviews..." },
-              "island": { "text": "DEFAULT" },
-              "ready": { "text": "38ms" }
-            },
-            "tones": { "shell": "data", "swap": "idle", "island": "idle", "ready": "idle" },
-            "arrows": [["shell", "swap"]]
+            "activeActor": "BrowserShell",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "BrowserShell",
+                "label": {
+                  "out": 1
+                },
+                "tone": "data"
+              },
+              {
+                "from": "BrowserShell",
+                "to": "ReviewsStream",
+                "label": {
+                  "var": "shellTtfbMs",
+                  "line": 9
+                },
+                "tone": "idle"
+              }
+            ]
           },
           {
             "at": "say3",
             "caption": "Slow reviews database finishes and unwraps content visibly into slot.",
-            "values": {
-              "shell": { "text": "38ms" },
-              "swap": { "out": 2 },
-              "island": { "text": "DEFAULT" },
-              "ready": { "text": "4.9/5 Verified Devs" }
-            },
-            "tones": { "shell": "ok", "swap": "data", "island": "idle", "ready": "idle" },
-            "arrows": [["swap", "island"]]
+            "activeActor": "ReviewsStream",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "ReviewsStream",
+                "label": {
+                  "var": "rcTag",
+                  "line": 11
+                },
+                "tone": "data"
+              },
+              {
+                "from": "ReviewsStream",
+                "to": "BrowserShell",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say4",
             "caption": "Early click promotes cart island urgently and replays interaction.",
-            "values": {
-              "shell": { "text": "38ms" },
-              "swap": { "text": "S:rev" },
-              "island": { "text": "URGENT_SYNC_LANE" },
-              "ready": { "out": 3 }
-            },
-            "tones": { "shell": "ok", "swap": "ok", "island": "data", "ready": "ok" },
-            "arrows": [["island", "ready"]]
+            "activeActor": "AddToCartIsland",
+            "messages": [
+              {
+                "from": "BrowserShell",
+                "to": "AddToCartIsland",
+                "label": {
+                  "text": "URGENT_SYNC_LANE"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "AddToCartIsland",
+                "to": "BrowserShell",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "Early shell delivery and urgent promotion keep total blocking zero.",
-            "values": {
-              "shell": { "out": 1 },
-              "swap": { "out": 2 },
-              "island": { "text": "AddToCartIsland" },
-              "ready": { "out": 3 }
-            },
-            "tones": { "shell": "ok", "swap": "ok", "island": "ok", "ready": "ok" },
-            "arrows": [["shell", "swap"], ["swap", "island"], ["island", "ready"]]
+            "activeActor": "BrowserShell",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "BrowserShell",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "AddToCartIsland",
+                "to": "BrowserShell",
+                "label": {
+                  "var": "totalTbt",
+                  "line": 17
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Streaming Shell to Selective Hydration",
-        "nodes": [
-          { "id": "shell", "label": "shellTtfbMs", "tappable": true },
-          { "id": "swap", "label": "rcTag", "tappable": true },
-          { "id": "island", "label": "AddToCartIsland", "tappable": true },
-          { "id": "ready", "label": "totalTbt", "tappable": true }
+        "template": "sequence",
+        "title": "Catalog Stream & Click Promotion: Server -> Shell -> Reviews -> Cart",
+        "actors": [
+          "Server",
+          "BrowserShell",
+          "ReviewsStream",
+          "AddToCartIsland"
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Server streams early catalog shell with a suspense reviews slot.",
-            "values": {
-              "shell": "Shell TTFB=38ms | hasSlot=true",
-              "swap": "Loading reviews...",
-              "island": "DEFAULT lane",
-              "ready": "38ms shell ready"
-            },
-            "tones": { "shell": "data", "swap": "idle", "island": "idle", "ready": "idle" },
-            "arrows": [["shell", "swap"]]
+            "activeActor": "BrowserShell",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "BrowserShell",
+                "label": "Shell TTFB=38ms | hasSlot=true",
+                "tone": "data"
+              },
+              {
+                "from": "BrowserShell",
+                "to": "ReviewsStream",
+                "label": "B:rev slot open (38ms)",
+                "tone": "idle"
+              }
+            ]
           },
           {
             "at": "say3",
             "caption": "Slow reviews database finishes and unwraps content visibly into slot.",
-            "values": {
-              "shell": "38ms shell painted",
-              "swap": "Out-of-order swap -> <script>$RC(\"B:rev\",\"S:rev\")</script> | visible=<p>4.9/5 Verified Devs</p>",
-              "island": "DEFAULT lane",
-              "ready": "4.9/5 Verified Devs"
-            },
-            "tones": { "shell": "ok", "swap": "data", "island": "idle", "ready": "idle" },
-            "arrows": [["swap", "island"]]
+            "activeActor": "ReviewsStream",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "ReviewsStream",
+                "label": "<script>$RC(\"B:rev\",\"S:rev\")</script>",
+                "tone": "data"
+              },
+              {
+                "from": "ReviewsStream",
+                "to": "BrowserShell",
+                "label": "visible=<p>4.9/5 Verified Devs</p>",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say4",
             "caption": "Early click promotes cart island urgently and replays interaction.",
-            "values": {
-              "shell": "38ms shell painted",
-              "swap": "S:rev unwrapped visibly",
-              "island": "URGENT_SYNC_LANE",
-              "ready": "Urgent hydrate -> AddToCartIsland (URGENT_SYNC_LANE) | totalTbt=0ms"
-            },
-            "tones": { "shell": "ok", "swap": "ok", "island": "data", "ready": "ok" },
-            "arrows": [["island", "ready"]]
+            "activeActor": "AddToCartIsland",
+            "messages": [
+              {
+                "from": "BrowserShell",
+                "to": "AddToCartIsland",
+                "label": "promote URGENT_SYNC_LANE",
+                "tone": "data"
+              },
+              {
+                "from": "AddToCartIsland",
+                "to": "BrowserShell",
+                "label": "AddToCartIsland hydrated | totalTbt=0ms",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say6",
             "caption": "Early shell delivery and urgent promotion keep total blocking zero.",
-            "values": {
-              "shell": "Shell TTFB=38ms | hasSlot=true",
-              "swap": "Out-of-order swap -> <script>$RC(\"B:rev\",\"S:rev\")</script> | visible=<p>4.9/5 Verified Devs</p>",
-              "island": "AddToCartIsland promoted",
-              "ready": "Urgent hydrate -> AddToCartIsland (URGENT_SYNC_LANE) | totalTbt=0ms"
-            },
-            "tones": { "shell": "ok", "swap": "ok", "island": "ok", "ready": "ok" },
-            "arrows": [["shell", "swap"], ["swap", "island"], ["island", "ready"]]
+            "activeActor": "BrowserShell",
+            "messages": [
+              {
+                "from": "Server",
+                "to": "BrowserShell",
+                "label": "38ms TTFB <= 50ms",
+                "tone": "ok"
+              },
+              {
+                "from": "AddToCartIsland",
+                "to": "BrowserShell",
+                "label": "totalTbt = 0ms",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -402,39 +781,109 @@
         "template": "states",
         "title": "Checkout Server Action Lifecycle",
         "states": [
-          { "id": "idle", "label": "Authoritative Idle" },
-          { "id": "optimistic", "label": "Optimistic Pending" },
-          { "id": "confirmed", "label": "Server Confirmed" },
-          { "id": "reverted", "label": "Authoritative Rollback" }
+          {
+            "id": "idle",
+            "label": "Authoritative Idle",
+            "summary": "Matches Postgres baseline (cart=1, stock=1)"
+          },
+          {
+            "id": "optimistic",
+            "label": "Optimistic Pending",
+            "summary": "Instant 0ms UI (optCart=2, optStock=0)"
+          },
+          {
+            "id": "confirmed",
+            "label": "Server Confirmed",
+            "summary": "Commits cart=2 and falsy zero stock=0"
+          },
+          {
+            "id": "reverted",
+            "label": "Authoritative Rollback",
+            "summary": "Sold out reverts cleanly to cart=1, stock=1"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Initial authoritative state holds matching cart and stock baselines.",
             "currentState": "idle",
-            "transition": { "from": "idle", "to": "idle", "label": { "text": "serverCartCount = 1" } },
-            "tone": "idle"
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": {
+                "text": "serverCartCount = 1"
+              }
+            },
+            "tone": "idle",
+            "summary": "Server baseline starts synced at 1 workstation in cart and 1 in stock.",
+            "summaries": {
+              "idle": "Active: serverCart=1, serverStock=1",
+              "optimistic": "Awaiting Add to Cart tap",
+              "confirmed": "No pending reservation",
+              "reverted": "No stock conflict"
+            }
           },
           {
             "at": "say4",
-            "caption": "Optimistic feedback immediately projects incremented cart and floored stock.",
+            "caption": "Optimistic feedback projects incremented cart and floored stock fast.",
             "currentState": "optimistic",
-            "transition": { "from": "idle", "to": "optimistic", "label": { "text": "optCart" } },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "optimistic",
+              "label": {
+                "var": "optStock",
+                "line": 11,
+                "hit": 1
+              }
+            },
+            "tone": "data",
+            "summary": "applyOptimisticDelta projects cart=2 and clamped stock=0 in 0ms.",
+            "summaries": {
+              "idle": "Baseline (1, 1) held for rollback",
+              "optimistic": "Active: optCart=2, optStock=0",
+              "confirmed": "Awaiting server confirmation",
+              "reverted": "Will revert if sold out"
+            }
           },
           {
             "at": "say5",
             "caption": "Server confirmation commits optimistic cart and valid zero stock cleanly.",
             "currentState": "confirmed",
-            "transition": { "from": "optimistic", "to": "confirmed", "label": { "out": 1 } },
-            "tone": "ok"
+            "transition": {
+              "from": "optimistic",
+              "to": "confirmed",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "ok",
+            "summary": "auditActionRollback(true, 0, 1) keeps falsy zero stock without || bug.",
+            "summaries": {
+              "idle": "New authoritative baseline committed",
+              "optimistic": "Optimistic projection confirmed",
+              "confirmed": "Active: finalCart=2, finalStock=0",
+              "reverted": "Not triggered on success"
+            }
           },
           {
             "at": "say6",
             "caption": "Stock race rejection cleanly reverts cart back to authoritative baseline.",
             "currentState": "reverted",
-            "transition": { "from": "optimistic", "to": "reverted", "label": { "out": 2 } },
-            "tone": "error"
+            "transition": {
+              "from": "optimistic",
+              "to": "reverted",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "error",
+            "summary": "When another buyer wins stock, auditActionRollback reverts cleanly to (1, 1).",
+            "summaries": {
+              "idle": "Authoritative (1, 1) restored cleanly",
+              "optimistic": "Temporary optCart=2 discarded",
+              "confirmed": "Server declined reservation",
+              "reverted": "Active: finalCart=1, finalStock=1"
+            }
           }
         ]
       },
@@ -442,39 +891,99 @@
         "template": "states",
         "title": "Checkout Server Action Lifecycle",
         "states": [
-          { "id": "idle", "label": "Authoritative Idle" },
-          { "id": "optimistic", "label": "Optimistic Pending" },
-          { "id": "confirmed", "label": "Server Confirmed" },
-          { "id": "reverted", "label": "Authoritative Rollback" }
+          {
+            "id": "idle",
+            "label": "Authoritative Idle",
+            "summary": "Matches Postgres baseline (cart=1, stock=1)"
+          },
+          {
+            "id": "optimistic",
+            "label": "Optimistic Pending",
+            "summary": "Instant 0ms UI (optCart=2, optStock=0)"
+          },
+          {
+            "id": "confirmed",
+            "label": "Server Confirmed",
+            "summary": "Commits cart=2 and falsy zero stock=0"
+          },
+          {
+            "id": "reverted",
+            "label": "Authoritative Rollback",
+            "summary": "Sold out reverts cleanly to cart=1, stock=1"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Initial authoritative state holds matching cart and stock baselines.",
             "currentState": "idle",
-            "transition": { "from": "idle", "to": "idle", "label": "serverCart=1, serverStock=1" },
-            "tone": "idle"
+            "transition": {
+              "from": "idle",
+              "to": "idle",
+              "label": "serverCart=1, serverStock=1"
+            },
+            "tone": "idle",
+            "summary": "Server baseline starts synced at 1 workstation in cart and 1 in stock.",
+            "summaries": {
+              "idle": "Active: serverCart=1, serverStock=1",
+              "optimistic": "Awaiting Add to Cart tap",
+              "confirmed": "No pending reservation",
+              "reverted": "No stock conflict"
+            }
           },
           {
             "at": "say4",
-            "caption": "Optimistic feedback immediately projects incremented cart and floored stock.",
+            "caption": "Optimistic feedback projects incremented cart and floored stock fast.",
             "currentState": "optimistic",
-            "transition": { "from": "idle", "to": "optimistic", "label": "optCart=2, optStock=0 (0ms UI)" },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "optimistic",
+              "label": "optCart=2, optStock=0 (0ms UI)"
+            },
+            "tone": "data",
+            "summary": "applyOptimisticDelta projects cart=2 and clamped stock=0 in 0ms.",
+            "summaries": {
+              "idle": "Baseline (1, 1) held for rollback",
+              "optimistic": "Active: optCart=2, optStock=0",
+              "confirmed": "Awaiting server confirmation",
+              "reverted": "Will revert if sold out"
+            }
           },
           {
             "at": "say5",
             "caption": "Server confirmation commits optimistic cart and valid zero stock cleanly.",
             "currentState": "confirmed",
-            "transition": { "from": "optimistic", "to": "confirmed", "label": "Success -> optCart=2, finalCart=2, finalStock=0" },
-            "tone": "ok"
+            "transition": {
+              "from": "optimistic",
+              "to": "confirmed",
+              "label": "Success -> optCart=2, finalCart=2, finalStock=0"
+            },
+            "tone": "ok",
+            "summary": "auditActionRollback(true, 0, 1) keeps falsy zero stock without || bug.",
+            "summaries": {
+              "idle": "New authoritative baseline committed",
+              "optimistic": "Optimistic projection confirmed",
+              "confirmed": "Active: finalCart=2, finalStock=0",
+              "reverted": "Not triggered on success"
+            }
           },
           {
             "at": "say6",
             "caption": "Stock race rejection cleanly reverts cart back to authoritative baseline.",
             "currentState": "reverted",
-            "transition": { "from": "optimistic", "to": "reverted", "label": "SoldOut -> optCart=2, finalCart=1, finalStock=1" },
-            "tone": "error"
+            "transition": {
+              "from": "optimistic",
+              "to": "reverted",
+              "label": "SoldOut -> optCart=2, finalCart=1, finalStock=1"
+            },
+            "tone": "error",
+            "summary": "When another buyer wins stock, auditActionRollback reverts cleanly to (1, 1).",
+            "summaries": {
+              "idle": "Authoritative (1, 1) restored cleanly",
+              "optimistic": "Temporary optCart=2 discarded",
+              "confirmed": "Server declined reservation",
+              "reverted": "Active: finalCart=1, finalStock=1"
+            }
           }
         ]
       }
@@ -484,114 +993,342 @@
       "partTitle": "Milestone 8 Production Certification & Building auditMilestone8Compliance()",
       "codeHash": "48b171a75ec63932cbd772cbe1c99f46192e5e25bf18f2aed9a2cdd33bdc2b32",
       "spec": {
-        "template": "boxes",
-        "title": "Three-Lock Production Compliance Gate",
-        "boxes": [
-          { "id": "tbt", "label": "tbtMs", "tappable": true },
-          { "id": "ttfb", "label": "ttfbMs", "tappable": true },
-          { "id": "leak", "label": "clientBundleLeakedKb", "tappable": true },
-          { "id": "grade", "label": "grade", "tappable": true }
+        "template": "decision-flow",
+        "title": "Milestone 8 Three-Lock Compliance Gate: tbtMs, ttfbMs & leak",
+        "nodes": [
+          {
+            "id": "tbt",
+            "label": "tbtMs",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "ttfb",
+            "label": "ttfbMs",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "gate",
+            "label": "grade",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "pass",
+            "label": "isCompliant",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "fail",
+            "label": "leak",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "tbt",
+            "to": "ttfb",
+            "label": "0ms"
+          },
+          {
+            "from": "ttfb",
+            "to": "gate",
+            "label": "<=50ms"
+          },
+          {
+            "from": "gate",
+            "to": "pass",
+            "label": "Yes"
+          },
+          {
+            "from": "gate",
+            "to": "fail",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Selective hydration keeps blocking time zero for compliance certification.",
-            "values": {
-              "tbt": { "text": "tbtMs === 0" },
-              "ttfb": { "text": "ttfbMs <= 50" },
-              "leak": { "text": "clientBundleLeakedKb === 0" },
-              "grade": { "out": 2 }
+            "activeNodeId": "pass",
+            "activeEdge": [
+              "gate",
+              "pass"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "tbt": "ok", "ttfb": "ok", "leak": "ok", "grade": "ok" }
+            "values": {
+              "tbt": {
+                "text": "tbtMs === 0"
+              },
+              "gate": {
+                "var": "ok",
+                "line": 6,
+                "hit": 1
+              },
+              "pass": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "tbt": "ok",
+              "ttfb": "ok",
+              "gate": "ok",
+              "pass": "ok",
+              "fail": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say3",
             "caption": "Inclusive streaming shell boundary passes while exceeding budget fails.",
-            "values": {
-              "tbt": { "text": "tbtMs === 0" },
-              "ttfb": { "text": "Exact 50ms TTFB" },
-              "leak": { "text": "clientBundleLeakedKb === 0" },
-              "grade": { "out": 3 }
+            "activeNodeId": "pass",
+            "activeEdge": [
+              "gate",
+              "pass"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "tbt": "ok", "ttfb": "data", "leak": "ok", "grade": "ok" }
+            "values": {
+              "ttfb": {
+                "text": "ttfbMs <= 50"
+              },
+              "gate": {
+                "var": "ok",
+                "line": 6,
+                "hit": 2
+              },
+              "pass": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "tbt": "ok",
+              "ttfb": "data",
+              "gate": "ok",
+              "pass": "ok",
+              "fail": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say4",
             "caption": "Any leaked server bundle weight fails production compliance immediately.",
-            "values": {
-              "tbt": { "text": "tbtMs === 0" },
-              "ttfb": { "text": "ttfbMs <= 50" },
-              "leak": { "text": "Leaked 12KB" },
-              "grade": { "out": 6 }
+            "activeNodeId": "fail",
+            "activeEdge": [
+              "gate",
+              "fail"
+            ],
+            "branchLabel": {
+              "out": 6
             },
-            "tones": { "tbt": "ok", "ttfb": "ok", "leak": "error", "grade": "error" }
+            "values": {
+              "gate": {
+                "var": "ok",
+                "line": 6,
+                "hit": 5
+              },
+              "fail": {
+                "out": 6
+              }
+            },
+            "tones": {
+              "tbt": "ok",
+              "ttfb": "ok",
+              "gate": "error",
+              "pass": "idle",
+              "fail": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say16",
             "caption": "Vault door unlocks production certification only when every lock passes.",
-            "values": {
-              "tbt": { "text": "Blocking TBT" },
-              "ttfb": { "text": "ttfbMs <= 50" },
-              "leak": { "text": "clientBundleLeakedKb === 0" },
-              "grade": { "out": 5 }
+            "activeNodeId": "fail",
+            "activeEdge": [
+              "gate",
+              "fail"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "tbt": "error", "ttfb": "ok", "leak": "ok", "grade": "error" }
+            "values": {
+              "tbt": {
+                "text": "Blocking TBT"
+              },
+              "gate": {
+                "var": "ok",
+                "line": 6,
+                "hit": 4
+              },
+              "fail": {
+                "out": 5
+              }
+            },
+            "tones": {
+              "tbt": "error",
+              "ttfb": "ok",
+              "gate": "error",
+              "pass": "idle",
+              "fail": "error"
+            },
+            "tone": "error"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Three-Lock Production Compliance Gate",
-        "boxes": [
-          { "id": "tbt", "label": "tbtMs", "tappable": true },
-          { "id": "ttfb", "label": "ttfbMs", "tappable": true },
-          { "id": "leak", "label": "clientBundleLeakedKb", "tappable": true },
-          { "id": "grade", "label": "grade", "tappable": true }
+        "template": "decision-flow",
+        "title": "Milestone 8 Three-Lock Compliance Gate: tbtMs, ttfbMs & leak",
+        "nodes": [
+          {
+            "id": "tbt",
+            "label": "tbtMs",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "ttfb",
+            "label": "ttfbMs",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "gate",
+            "label": "grade",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "pass",
+            "label": "isCompliant",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "fail",
+            "label": "leak",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "tbt",
+            "to": "ttfb",
+            "label": "0ms"
+          },
+          {
+            "from": "ttfb",
+            "to": "gate",
+            "label": "<=50ms"
+          },
+          {
+            "from": "gate",
+            "to": "pass",
+            "label": "Yes"
+          },
+          {
+            "from": "gate",
+            "to": "fail",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say2",
             "caption": "Selective hydration keeps blocking time zero for compliance certification.",
+            "activeNodeId": "pass",
+            "activeEdge": [
+              "gate",
+              "pass"
+            ],
+            "branchLabel": "PinIT Catalog (0,38,0) -> GRADE A+ PRODUCTION READY",
             "values": {
-              "tbt": "tbtMs = 0 (PASS)",
-              "ttfb": "ttfbMs = 38 (PASS)",
-              "leak": "leak = 0KB (PASS)",
-              "grade": "PinIT Catalog (0,38,0) -> GRADE A+ PRODUCTION READY (compliant=true)"
+              "tbt": "0ms (PASS)",
+              "gate": "true",
+              "pass": "GRADE A+"
             },
-            "tones": { "tbt": "ok", "ttfb": "ok", "leak": "ok", "grade": "ok" }
+            "tones": {
+              "tbt": "ok",
+              "ttfb": "ok",
+              "gate": "ok",
+              "pass": "ok",
+              "fail": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say3",
             "caption": "Inclusive streaming shell boundary passes while exceeding budget fails.",
+            "activeNodeId": "pass",
+            "activeEdge": [
+              "gate",
+              "pass"
+            ],
+            "branchLabel": "Exact 50ms TTFB (0,50,0) -> GRADE A+ PRODUCTION READY",
             "values": {
-              "tbt": "tbtMs = 0 (PASS)",
-              "ttfb": "ttfbMs = 50 (PASS)",
-              "leak": "leak = 0KB (PASS)",
-              "grade": "Exact 50ms TTFB (0,50,0) -> GRADE A+ PRODUCTION READY (compliant=true)"
+              "ttfb": "50ms <= 50ms",
+              "gate": "true",
+              "pass": "GRADE A+"
             },
-            "tones": { "tbt": "ok", "ttfb": "data", "leak": "ok", "grade": "ok" }
+            "tones": {
+              "tbt": "ok",
+              "ttfb": "data",
+              "gate": "ok",
+              "pass": "ok",
+              "fail": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say4",
             "caption": "Any leaked server bundle weight fails production compliance immediately.",
+            "activeNodeId": "fail",
+            "activeEdge": [
+              "gate",
+              "fail"
+            ],
+            "branchLabel": "Leaked 12KB (0,38,12) -> NON-COMPLIANT",
             "values": {
-              "tbt": "tbtMs = 0 (PASS)",
-              "ttfb": "ttfbMs = 38 (PASS)",
-              "leak": "leak = 12KB (FAIL)",
-              "grade": "Leaked 12KB (0,38,12) -> NON-COMPLIANT (compliant=false)"
+              "gate": "false",
+              "fail": "12KB leak -> FAIL"
             },
-            "tones": { "tbt": "ok", "ttfb": "ok", "leak": "error", "grade": "error" }
+            "tones": {
+              "tbt": "ok",
+              "ttfb": "ok",
+              "gate": "error",
+              "pass": "idle",
+              "fail": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say16",
             "caption": "Vault door unlocks production certification only when every lock passes.",
+            "activeNodeId": "fail",
+            "activeEdge": [
+              "gate",
+              "fail"
+            ],
+            "branchLabel": "Blocking TBT (50,38,0) -> NON-COMPLIANT",
             "values": {
-              "tbt": "tbtMs = 50 (FAIL)",
-              "ttfb": "ttfbMs = 38 (PASS)",
-              "leak": "leak = 0KB (PASS)",
-              "grade": "Blocking TBT (50,38,0) -> NON-COMPLIANT (compliant=false)"
+              "tbt": "50ms (FAIL)",
+              "gate": "false",
+              "fail": "NON-COMPLIANT"
             },
-            "tones": { "tbt": "error", "ttfb": "ok", "leak": "ok", "grade": "error" }
+            "tones": {
+              "tbt": "error",
+              "ttfb": "ok",
+              "gate": "error",
+              "pass": "idle",
+              "fail": "error"
+            },
+            "tone": "error"
           }
         ]
       }

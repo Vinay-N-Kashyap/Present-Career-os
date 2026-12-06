@@ -1,119 +1,277 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 36,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T12:55:00.000Z",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Anatomy of a 16.66ms Frame & Building auditFrameBudget(durationMs)",
       "codeHash": "5f7236cd895119d3011758015734f2f562358359e12654249528b2eb1415b87b",
       "spec": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "60 FPS Frame Budget & Headroom Calculation with auditFrameBudget()",
-        "boxes": [
-          { "id": "durationMs", "label": "durationMs", "tappable": true },
-          { "id": "isJank", "label": "isJank", "tappable": true },
-          { "id": "headroom", "label": "headroom", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "16.66ms Frame Budget",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "durationMs",
+            "label": "durationMs",
+            "groupId": "main",
+            "subtitle": "Work slice duration",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "isJank",
+            "label": "isJank",
+            "groupId": "main",
+            "subtitle": "Over 16.66ms check",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "headroom",
+            "label": "headroom",
+            "groupId": "main",
+            "subtitle": "Remaining frame budget",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "durationMs",
+            "to": "isJank"
+          },
+          {
+            "from": "isJank",
+            "to": "headroom"
+          }
         ],
         "steps": [
           {
             "at": "say8",
             "caption": "Short slices leave generous headroom for layout, painting, and clicks.",
+            "activeNodeId": "durationMs",
+            "activeGroupId": "main",
             "values": {
-              "durationMs": { "text": "5" },
-              "isJank": { "text": "false" },
-              "headroom": { "out": 2 }
+              "durationMs": {
+                "text": "5"
+              },
+              "isJank": {
+                "text": "false"
+              },
+              "headroom": {
+                "out": 2
+              }
             },
-            "tones": { "durationMs": "ok", "isJank": "ok", "headroom": "ok" }
+            "tones": {
+              "durationMs": "ok",
+              "isJank": "ok",
+              "headroom": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Flag jank strictly above the deadline while keeping exact budget safe.",
+            "activeNodeId": "durationMs",
+            "activeGroupId": "main",
             "values": {
-              "durationMs": { "text": "16.66" },
-              "isJank": { "out": 4 },
-              "headroom": { "out": 5 }
+              "durationMs": {
+                "text": "16.66"
+              },
+              "isJank": {
+                "out": 4
+              },
+              "headroom": {
+                "out": 5
+              }
             },
-            "tones": { "durationMs": "data", "isJank": "ok", "headroom": "error" }
+            "tones": {
+              "durationMs": "data",
+              "isJank": "ok",
+              "headroom": "error"
+            }
           },
           {
             "at": "say13",
             "caption": "Round floating-point subtraction cleanly to a number and clamp at zero.",
+            "activeNodeId": "durationMs",
+            "activeGroupId": "main",
             "values": {
-              "durationMs": { "text": "10.1" },
-              "isJank": { "out": 3 },
-              "headroom": { "out": 6 }
+              "durationMs": {
+                "text": "10.1"
+              },
+              "isJank": {
+                "out": 3
+              },
+              "headroom": {
+                "out": 6
+              }
             },
-            "tones": { "durationMs": "data", "isJank": "ok", "headroom": "error" }
+            "tones": {
+              "durationMs": "data",
+              "isJank": "ok",
+              "headroom": "error"
+            }
           },
           {
             "at": "say14",
             "caption": "Verify zero, short, float, boundary, and over-budget frame audits.",
+            "activeNodeId": "durationMs",
+            "activeGroupId": "main",
             "values": {
-              "durationMs": { "out": 1 },
-              "isJank": { "out": 3 },
-              "headroom": { "out": 6 }
+              "durationMs": {
+                "out": 1
+              },
+              "isJank": {
+                "out": 3
+              },
+              "headroom": {
+                "out": 6
+              }
             },
-            "tones": { "durationMs": "ok", "isJank": "ok", "headroom": "error" }
+            "tones": {
+              "durationMs": "ok",
+              "isJank": "ok",
+              "headroom": "error"
+            },
+            "packetLabel": {
+              "var": "isJank",
+              "line": 2
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
+        "template": "architecture-map",
         "title": "60 FPS Frame Budget & Headroom Calculation with auditFrameBudget()",
-        "boxes": [
-          { "id": "durationMs", "label": "durationMs", "tappable": true },
-          { "id": "isJank", "label": "isJank", "tappable": true },
-          { "id": "headroom", "label": "headroom", "tappable": true }
+        "groups": [
+          {
+            "id": "main",
+            "label": "16.66ms Frame Budget",
+            "tone": "data"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "durationMs",
+            "label": "durationMs",
+            "groupId": "main",
+            "subtitle": "Work slice duration",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "isJank",
+            "label": "isJank",
+            "groupId": "main",
+            "subtitle": "Over 16.66ms check",
+            "tone": "data",
+            "tappable": true
+          },
+          {
+            "id": "headroom",
+            "label": "headroom",
+            "groupId": "main",
+            "subtitle": "Remaining frame budget",
+            "tone": "data",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "durationMs",
+            "to": "isJank"
+          },
+          {
+            "from": "isJank",
+            "to": "headroom"
+          }
         ],
         "steps": [
           {
             "at": "say8",
             "caption": "Short slices leave generous headroom for layout, painting, and clicks.",
+            "activeNodeId": "durationMs",
+            "activeGroupId": "main",
             "values": {
-              "durationMs": "5.0ms cooperative React slice",
-              "isJank": "false (comfortably inside 16.66ms!)",
+              "durationMs": "5",
+              "isJank": "false",
               "headroom": "5ms -> isJank=false, headroom=11.66ms"
             },
-            "tones": { "durationMs": "ok", "isJank": "ok", "headroom": "ok" }
+            "tones": {
+              "durationMs": "ok",
+              "isJank": "ok",
+              "headroom": "ok"
+            }
           },
           {
             "at": "say12",
             "caption": "Flag jank strictly above the deadline while keeping exact budget safe.",
+            "activeNodeId": "durationMs",
+            "activeGroupId": "main",
             "values": {
-              "durationMs": "16.66ms (exact line) vs 16.67ms (over)",
+              "durationMs": "16.66",
               "isJank": "16.66ms -> isJank=false, headroom=0ms",
               "headroom": "16.67ms -> isJank=true, headroom=0ms"
             },
-            "tones": { "durationMs": "data", "isJank": "ok", "headroom": "error" }
+            "tones": {
+              "durationMs": "data",
+              "isJank": "ok",
+              "headroom": "error"
+            }
           },
           {
             "at": "say13",
             "caption": "Round floating-point subtraction cleanly to a number and clamp at zero.",
+            "activeNodeId": "durationMs",
+            "activeGroupId": "main",
             "values": {
-              "durationMs": "10.1ms (tricky IEEE 754 float)",
+              "durationMs": "10.1",
               "isJank": "10.1ms -> isJank=false, headroom=6.56ms",
               "headroom": "20ms -> isJank=true, headroom=0ms"
             },
-            "tones": { "durationMs": "data", "isJank": "ok", "headroom": "error" }
+            "tones": {
+              "durationMs": "data",
+              "isJank": "ok",
+              "headroom": "error"
+            }
           },
           {
             "at": "say14",
             "caption": "Verify zero, short, float, boundary, and over-budget frame audits.",
+            "activeNodeId": "durationMs",
+            "activeGroupId": "main",
             "values": {
               "durationMs": "0ms -> isJank=false, headroom=16.66ms",
               "isJank": "10.1ms -> isJank=false, headroom=6.56ms",
               "headroom": "20ms -> isJank=true, headroom=0ms"
             },
-            "tones": { "durationMs": "ok", "isJank": "ok", "headroom": "error" }
+            "tones": {
+              "durationMs": "ok",
+              "isJank": "ok",
+              "headroom": "error"
+            },
+            "packetLabel": "false"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
       "partIndex": 1,
       "partTitle": "Why Nested setTimeout 4ms Clamping & Microtasks Break Smooth Slicing",
-      "codeHash": "a35e25f67ce2b1505a8b9a1aa5e2af4b029f300b07eddd32a9d311a6f59bab8b",
+      "codeHash": "68438e7a7de8e381c64541e3a371fdad483a8877f47cfed0e680e5c7694b553d",
       "spec": {
         "template": "compare",
         "title": "Nested setTimeout 4ms Clamping vs Unclamped Real Work Time",
@@ -125,13 +283,17 @@
             "caption": "Draining the entire microtask queue before painting starves visual frames.",
             "left": {
               "code": "Promise.resolve().then(nextSlice) loops",
-              "result": { "text": "microtask" },
+              "result": {
+                "text": "microtask"
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Macro-tasks allow browser paint between slices",
-              "result": { "text": "macro" },
+              "result": {
+                "text": "macro"
+              },
               "tone": "ok",
               "checks": []
             }
@@ -141,13 +303,18 @@
             "caption": "First five slices incur zero clamp overhead before throttling starts.",
             "left": {
               "code": "nestingLevel <= 5 -> 0ms forced delay",
-              "result": { "text": "0ms" },
+              "result": {
+                "text": "0ms"
+              },
               "tone": "data",
               "checks": []
             },
             "right": {
               "code": "5 slices x 2ms = 10ms pure work",
-              "result": { "var": "r20", "line": 17 },
+              "result": {
+                "var": "r20",
+                "line": 13
+              },
               "tone": "ok",
               "checks": []
             }
@@ -157,13 +324,17 @@
             "caption": "Remaining nested slices suffer mandatory clamping waste on every step.",
             "left": {
               "code": "Slices 6..20 (15 slices x 4ms = 60ms waste!)",
-              "result": { "out": 1 },
+              "result": {
+                "out": 1
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Zero-clamp macro-task keeps pure 40ms runtime",
-              "result": { "text": "40ms" },
+              "result": {
+                "text": "40ms"
+              },
               "tone": "ok",
               "checks": []
             }
@@ -173,13 +344,18 @@
             "caption": "Compare wasted clamp overhead across twenty and fifty nested slices.",
             "left": {
               "code": "50 slices -> 45 clamped x 4ms = 180ms waste",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "error",
               "checks": []
             },
             "right": {
               "code": "Unclamped macro-tasks finish 50 slices in 100ms",
-              "result": { "var": "r50", "line": 18 },
+              "result": {
+                "var": "r50",
+                "line": 14
+              },
               "tone": "ok",
               "checks": []
             }
@@ -219,7 +395,7 @@
             },
             "right": {
               "code": "5 slices x 2ms = 10ms pure work",
-              "result": "Real work stays compact and predictable",
+              "result": "{\"workMs\":40,\"clampMs\":60,\"clampedSlices\":15}",
               "tone": "ok",
               "checks": []
             }
@@ -251,7 +427,7 @@
             },
             "right": {
               "code": "Unclamped macro-tasks finish 50 slices in 100ms",
-              "result": "Saves 180ms of dead wait across 50 slices!",
+              "result": "{\"workMs\":100,\"clampMs\":180,\"clampedSlices\":45}",
               "tone": "ok",
               "checks": []
             }
@@ -264,112 +440,209 @@
       "partTitle": "Zero-Delay Macro-Tasks with MessageChannel (port1 & port2)",
       "codeHash": "bfdef7fa5f00b693b68f9f41e3d9ff40ec6348afb8a89abe9a9480af86db8735",
       "spec": {
-        "template": "flow",
-        "title": "MessageChannel Macro-Task Flow: port2 -> macroQueue -> port1",
-        "nodes": [
-          { "id": "port2", "label": "port2", "tappable": true },
-          { "id": "macroQueue", "label": "macroQueue", "tappable": true },
-          { "id": "port1", "label": "port1", "tappable": true }
+        "template": "sequence",
+        "title": "MessageChannel Sequence: JS Slice -> port2 -> Browser Paint -> port1",
+        "actors": [
+          "JS Slice",
+          "port2",
+          "Browser Paint",
+          "port1"
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Attach the slice runner callback directly onto port one onmessage.",
-            "values": {
-              "port2": { "text": "postMessage" },
-              "macroQueue": { "out": 1 },
-              "port1": { "out": 2 }
-            },
-            "tones": { "port2": "data", "macroQueue": "data", "port1": "ok" },
-            "arrows": [["port2", "macroQueue"], ["macroQueue", "port1"]]
+            "caption": "Attach the resuming slice callback directly onto port one onmessage.",
+            "activeActor": "port1",
+            "messages": [
+              {
+                "from": "JS Slice",
+                "to": "port1",
+                "label": {
+                  "text": "port1.onmessage"
+                },
+                "tone": "data"
+              },
+              {
+                "from": "JS Slice",
+                "to": "JS Slice",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Post a message on port two and yield control once the slice fills.",
-            "values": {
-              "port2": { "out": 2 },
-              "macroQueue": { "out": 3 },
-              "port1": { "text": "onmessage" }
-            },
-            "tones": { "port2": "ok", "macroQueue": "ok", "port1": "data" },
-            "arrows": [["port2", "macroQueue"]]
+            "caption": "Post a message on port two to yield control once the slice fills.",
+            "activeActor": "port2",
+            "messages": [
+              {
+                "from": "JS Slice",
+                "to": "port2",
+                "label": {
+                  "out": 2
+                },
+                "tone": "data"
+              },
+              {
+                "from": "port2",
+                "to": "Browser Paint",
+                "label": {
+                  "text": "port2.postMessage(null)"
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Browser paint and urgent user input run cleanly between macro-tasks.",
-            "values": {
-              "port2": { "text": "yield" },
-              "macroQueue": { "out": 3 },
-              "port1": { "out": 4 }
-            },
-            "tones": { "port2": "idle", "macroQueue": "ok", "port1": "ok" },
-            "arrows": [["macroQueue", "port1"]]
+            "caption": "Browser paint and urgent keystrokes run cleanly between macro-tasks.",
+            "activeActor": "Browser Paint",
+            "messages": [
+              {
+                "from": "Browser Paint",
+                "to": "port1",
+                "label": {
+                  "out": 3
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "port1",
+                "to": "JS Slice",
+                "label": {
+                  "out": 4
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say11",
-            "caption": "Resume queued work deterministically with zero timer clamping waste.",
-            "values": {
-              "port2": { "out": 3 },
-              "macroQueue": { "out": 5 },
-              "port1": { "out": 6 }
-            },
-            "tones": { "port2": "ok", "macroQueue": "ok", "port1": "ok" },
-            "arrows": [["port2", "macroQueue"], ["macroQueue", "port1"]]
+            "caption": "Resume queued macro-tasks deterministically once the slice budget fills.",
+            "activeActor": "JS Slice",
+            "messages": [
+              {
+                "from": "JS Slice",
+                "to": "port1",
+                "label": {
+                  "out": 5
+                },
+                "tone": "data"
+              },
+              {
+                "from": "port1",
+                "to": "Browser Paint",
+                "label": {
+                  "var": "stats",
+                  "line": 45
+                },
+                "tone": "ok"
+              },
+              {
+                "from": "JS Slice",
+                "to": "Browser Paint",
+                "label": {
+                  "out": 6
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "MessageChannel Macro-Task Flow: port2 -> macroQueue -> port1",
-        "nodes": [
-          { "id": "port2", "label": "port2", "tappable": true },
-          { "id": "macroQueue", "label": "macroQueue", "tappable": true },
-          { "id": "port1", "label": "port1", "tappable": true }
+        "template": "sequence",
+        "title": "MessageChannel Sequence: JS Slice -> port2 -> Browser Paint -> port1",
+        "actors": [
+          "JS Slice",
+          "port2",
+          "Browser Paint",
+          "port1"
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Attach the slice runner callback directly onto port one onmessage.",
-            "values": {
-              "port2": "port2.postMessage(null) kicks off Slice #1",
-              "macroQueue": "ran FilterRowsA (3ms, sliceSpent=3ms)",
-              "port1": "ran FilterRowsB (3ms, sliceSpent=6ms)"
-            },
-            "tones": { "port2": "data", "macroQueue": "data", "port1": "ok" },
-            "arrows": [["port2", "macroQueue"], ["macroQueue", "port1"]]
+            "caption": "Attach the resuming slice callback directly onto port one onmessage.",
+            "activeActor": "port1",
+            "messages": [
+              {
+                "from": "JS Slice",
+                "to": "port1",
+                "label": "port1.onmessage = performWorkUntilDeadline",
+                "tone": "data"
+              },
+              {
+                "from": "JS Slice",
+                "to": "JS Slice",
+                "label": "ran FilterRowsA (3ms, sliceSpent=3ms)",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
-            "caption": "Post a message on port two and yield control once the slice fills.",
-            "values": {
-              "port2": "Slice reached 6ms (>= 5ms) -> postMessage!",
-              "macroQueue": "[Browser Paint #1] input & V-Sync served between macro-tasks",
-              "port1": "Waiting for next macro-task turn"
-            },
-            "tones": { "port2": "ok", "macroQueue": "ok", "port1": "data" },
-            "arrows": [["port2", "macroQueue"]]
+            "caption": "Post a message on port two to yield control once the slice fills.",
+            "activeActor": "port2",
+            "messages": [
+              {
+                "from": "JS Slice",
+                "to": "port2",
+                "label": "ran FilterRowsB (3ms, sliceSpent=6ms)",
+                "tone": "data"
+              },
+              {
+                "from": "port2",
+                "to": "Browser Paint",
+                "label": "port2.postMessage(null) -> yield",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Browser paint and urgent user input run cleanly between macro-tasks.",
-            "values": {
-              "port2": "0ms timer clamp overhead!",
-              "macroQueue": "[Browser Paint #1] input & V-Sync served between macro-tasks",
-              "port1": "ran UpdateStats (2ms, sliceSpent=2ms)"
-            },
-            "tones": { "port2": "idle", "macroQueue": "ok", "port1": "ok" },
-            "arrows": [["macroQueue", "port1"]]
+            "caption": "Browser paint and urgent keystrokes run cleanly between macro-tasks.",
+            "activeActor": "Browser Paint",
+            "messages": [
+              {
+                "from": "Browser Paint",
+                "to": "port1",
+                "label": "[Browser Paint #1] input & V-Sync served between macro-tasks",
+                "tone": "ok"
+              },
+              {
+                "from": "port1",
+                "to": "JS Slice",
+                "label": "ran UpdateStats (2ms, sliceSpent=2ms)",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say11",
-            "caption": "Resume queued work deterministically with zero timer clamping waste.",
-            "values": {
-              "port2": "[Browser Paint #1] input & V-Sync served between macro-tasks",
-              "macroQueue": "ran HighlightMatches (4ms, sliceSpent=6ms)",
-              "port1": "summary -> yields=1, paints=1"
-            },
-            "tones": { "port2": "ok", "macroQueue": "ok", "port1": "ok" },
-            "arrows": [["port2", "macroQueue"], ["macroQueue", "port1"]]
+            "caption": "Resume queued macro-tasks deterministically once the slice budget fills.",
+            "activeActor": "JS Slice",
+            "messages": [
+              {
+                "from": "JS Slice",
+                "to": "port1",
+                "label": "ran HighlightMatches (4ms, sliceSpent=6ms)",
+                "tone": "data"
+              },
+              {
+                "from": "port1",
+                "to": "Browser Paint",
+                "label": "yields=1, paints=1 (0ms timer clamp)",
+                "tone": "ok"
+              },
+              {
+                "from": "JS Slice",
+                "to": "Browser Paint",
+                "label": "summary -> yields=1, paints=1",
+                "tone": "ok"
+              }
+            ]
           }
         ]
       }
@@ -379,104 +652,370 @@
       "partTitle": "Cooperative 5ms Slices & Building shouldYieldSlice()",
       "codeHash": "6d08b64df21a706a78cb57a95ed0450ab6a51d7992b25ec84001a2ec8f2b72bd",
       "spec": {
-        "template": "boxes",
-        "title": "Cooperative Slice Yield Guard with shouldYieldSlice()",
-        "boxes": [
-          { "id": "startTimeMs", "label": "startTimeMs", "tappable": true },
-          { "id": "sliceLimitMs", "label": "sliceLimitMs", "tappable": true },
-          { "id": "shouldYieldSlice", "label": "shouldYieldSlice", "tappable": true }
+        "template": "decision-flow",
+        "title": "Cooperative Slice Guard: shouldYieldSlice >= Budget Threshold",
+        "nodes": [
+          {
+            "id": "start",
+            "label": "sliceStart",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "dec_yield",
+            "label": "shouldYieldSlice",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "continue",
+            "label": "Run Fiber",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "yield",
+            "label": "Yield Slice",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "dec_yield"
+          },
+          {
+            "from": "dec_yield",
+            "to": "continue",
+            "label": "Continue (<)"
+          },
+          {
+            "from": "dec_yield",
+            "to": "yield",
+            "label": "Yield (>=)"
+          },
+          {
+            "from": "continue",
+            "to": "dec_yield",
+            "label": "Next unit",
+            "isLoop": true
+          }
         ],
         "steps": [
           {
             "at": "say9",
-            "caption": "Keep running Fiber units whenever elapsed time remains below the limit.",
-            "values": {
-              "startTimeMs": { "text": "100" },
-              "sliceLimitMs": { "text": "5" },
-              "shouldYieldSlice": { "out": 1 }
+            "caption": "Keep working inside the slice while time remains under budget.",
+            "activeNodeId": "continue",
+            "activeEdge": [
+              "dec_yield",
+              "continue"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_yield",
+              "continue"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "startTimeMs": "data", "sliceLimitMs": "data", "shouldYieldSlice": "ok" }
+            "tone": "ok",
+            "values": {
+              "start": {
+                "text": "100"
+              },
+              "dec_yield": {
+                "text": "sliceLimitMs"
+              },
+              "continue": {
+                "text": "false"
+              }
+            },
+            "tones": {
+              "start": "data",
+              "dec_yield": "ok",
+              "continue": "ok",
+              "yield": "idle"
+            }
           },
           {
             "at": "say10",
-            "caption": "Yield immediately the exact millisecond elapsed time reaches the limit.",
-            "values": {
-              "startTimeMs": { "text": "100" },
-              "sliceLimitMs": { "text": "5" },
-              "shouldYieldSlice": { "out": 2 }
+            "caption": "Yield right away on the exact boundary when elapsed meets limit.",
+            "activeNodeId": "yield",
+            "activeEdge": [
+              "dec_yield",
+              "yield"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_yield",
+              "yield"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "startTimeMs": "data", "sliceLimitMs": "error", "shouldYieldSlice": "error" }
+            "tone": "error",
+            "values": {
+              "start": {
+                "text": "100"
+              },
+              "dec_yield": {
+                "text": "5 >= 5"
+              },
+              "yield": {
+                "text": "true"
+              }
+            },
+            "tones": {
+              "start": "data",
+              "dec_yield": "error",
+              "continue": "idle",
+              "yield": "error"
+            }
           },
           {
             "at": "say12",
-            "caption": "Subtract startTimeMs dynamically so any start and custom limit work.",
-            "values": {
-              "startTimeMs": { "out": 3 },
-              "sliceLimitMs": { "text": "8" },
-              "shouldYieldSlice": { "out": 4 }
+            "caption": "Evaluate both under and boundary limits for any start timestamp.",
+            "activeNodeId": "dec_yield",
+            "activeEdge": [
+              "start",
+              "dec_yield"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_yield",
+              "continue",
+              "yield"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "startTimeMs": "ok", "sliceLimitMs": "data", "shouldYieldSlice": "error" }
+            "tone": "data",
+            "values": {
+              "start": {
+                "text": "500"
+              },
+              "continue": {
+                "out": 3
+              },
+              "yield": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "dec_yield": "data",
+              "continue": "ok",
+              "yield": "error"
+            }
           },
           {
             "at": "say15",
-            "caption": "Split six deterministic fibers cleanly across two cooperative slices.",
-            "values": {
-              "startTimeMs": { "out": 5 },
-              "sliceLimitMs": { "text": "5" },
-              "shouldYieldSlice": { "out": 6 }
+            "caption": "Loop deterministic fibers until elapsed clock triggers a slice yield.",
+            "activeNodeId": "yield",
+            "activeEdge": [
+              "continue",
+              "dec_yield"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_yield",
+              "continue",
+              "yield"
+            ],
+            "branchLabel": {
+              "out": 5
             },
-            "tones": { "startTimeMs": "ok", "sliceLimitMs": "ok", "shouldYieldSlice": "ok" }
+            "tone": "ok",
+            "values": {
+              "start": {
+                "var": "sliceStart",
+                "line": 16,
+                "hit": 2
+              },
+              "dec_yield": {
+                "var": "clock",
+                "line": 21,
+                "hit": 3
+              },
+              "continue": {
+                "out": 5
+              },
+              "yield": {
+                "out": 6
+              }
+            },
+            "tones": {
+              "start": "ok",
+              "dec_yield": "ok",
+              "continue": "ok",
+              "yield": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Cooperative Slice Yield Guard with shouldYieldSlice()",
-        "boxes": [
-          { "id": "startTimeMs", "label": "startTimeMs", "tappable": true },
-          { "id": "sliceLimitMs", "label": "sliceLimitMs", "tappable": true },
-          { "id": "shouldYieldSlice", "label": "shouldYieldSlice", "tappable": true }
+        "template": "decision-flow",
+        "title": "Cooperative Slice Guard: shouldYieldSlice >= Budget Threshold",
+        "nodes": [
+          {
+            "id": "start",
+            "label": "sliceStart",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "dec_yield",
+            "label": "shouldYieldSlice",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "continue",
+            "label": "Run Fiber",
+            "shape": "process",
+            "tappable": false
+          },
+          {
+            "id": "yield",
+            "label": "Yield Slice",
+            "shape": "end",
+            "tappable": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "dec_yield"
+          },
+          {
+            "from": "dec_yield",
+            "to": "continue",
+            "label": "Continue (<)"
+          },
+          {
+            "from": "dec_yield",
+            "to": "yield",
+            "label": "Yield (>=)"
+          },
+          {
+            "from": "continue",
+            "to": "dec_yield",
+            "label": "Next unit",
+            "isLoop": true
+          }
         ],
         "steps": [
           {
             "at": "say9",
-            "caption": "Keep running Fiber units whenever elapsed time remains below the limit.",
+            "caption": "Keep working inside the slice while time remains under budget.",
+            "activeNodeId": "continue",
+            "activeEdge": [
+              "dec_yield",
+              "continue"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_yield",
+              "continue"
+            ],
+            "branchLabel": "100..104 limit 5 -> false (elapsed 4ms < 5ms)",
+            "tone": "ok",
             "values": {
-              "startTimeMs": "start=100, current=104 (elapsed=4ms)",
-              "sliceLimitMs": "5ms cooperative budget",
-              "shouldYieldSlice": "100..104 limit 5 -> false"
+              "start": "100ms",
+              "dec_yield": "4 < 5",
+              "continue": "false"
             },
-            "tones": { "startTimeMs": "data", "sliceLimitMs": "data", "shouldYieldSlice": "ok" }
+            "tones": {
+              "start": "data",
+              "dec_yield": "ok",
+              "continue": "ok",
+              "yield": "idle"
+            }
           },
           {
             "at": "say10",
-            "caption": "Yield immediately the exact millisecond elapsed time reaches the limit.",
+            "caption": "Yield right away on the exact boundary when elapsed meets limit.",
+            "activeNodeId": "yield",
+            "activeEdge": [
+              "dec_yield",
+              "yield"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_yield",
+              "yield"
+            ],
+            "branchLabel": "100..105 limit 5 -> true (hits >= boundary)",
+            "tone": "error",
             "values": {
-              "startTimeMs": "start=100, current=105 (elapsed=5ms)",
-              "sliceLimitMs": "5 >= 5 hits inclusive boundary!",
-              "shouldYieldSlice": "100..105 limit 5 -> true"
+              "start": "100ms",
+              "dec_yield": "5 >= 5",
+              "yield": "true"
             },
-            "tones": { "startTimeMs": "data", "sliceLimitMs": "error", "shouldYieldSlice": "error" }
+            "tones": {
+              "start": "data",
+              "dec_yield": "error",
+              "continue": "idle",
+              "yield": "error"
+            }
           },
           {
             "at": "say12",
-            "caption": "Subtract startTimeMs dynamically so any start and custom limit work.",
+            "caption": "Evaluate both under and boundary limits for any start timestamp.",
+            "activeNodeId": "dec_yield",
+            "activeEdge": [
+              "start",
+              "dec_yield"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_yield",
+              "continue",
+              "yield"
+            ],
+            "branchLabel": "500..507 false | 500..508 true (limit 8ms)",
+            "tone": "data",
             "values": {
-              "startTimeMs": "500..507 limit 8 -> false",
-              "sliceLimitMs": "Custom limit=8 works cleanly",
-              "shouldYieldSlice": "500..508 limit 8 -> true"
+              "start": "500ms",
+              "continue": "7 < 8 -> false",
+              "yield": "8 >= 8 -> true"
             },
-            "tones": { "startTimeMs": "ok", "sliceLimitMs": "data", "shouldYieldSlice": "error" }
+            "tones": {
+              "start": "ok",
+              "dec_yield": "data",
+              "continue": "ok",
+              "yield": "error"
+            }
           },
           {
             "at": "say15",
-            "caption": "Split six deterministic fibers cleanly across two cooperative slices.",
+            "caption": "Loop deterministic fibers until elapsed clock triggers a slice yield.",
+            "activeNodeId": "yield",
+            "activeEdge": [
+              "continue",
+              "dec_yield"
+            ],
+            "visitedNodeIds": [
+              "start",
+              "dec_yield",
+              "continue",
+              "yield"
+            ],
+            "branchLabel": "Slice #1 -> Header, Search, Row1 (elapsed=6ms)",
+            "tone": "ok",
             "values": {
-              "startTimeMs": "Slice #1 -> Header, Search, Row1 (elapsed=6ms)",
-              "sliceLimitMs": "Yields deterministically without Date.now()",
-              "shouldYieldSlice": "Slice #2 -> Row2, Row3, Footer (elapsed=6ms)"
+              "start": "6ms",
+              "dec_yield": "clock=6ms",
+              "continue": "Header..Row1",
+              "yield": "Row2..Footer"
             },
-            "tones": { "startTimeMs": "ok", "sliceLimitMs": "ok", "shouldYieldSlice": "ok" }
+            "tones": {
+              "start": "ok",
+              "dec_yield": "ok",
+              "continue": "ok",
+              "yield": "ok"
+            }
           }
         ]
       }
@@ -489,39 +1028,108 @@
         "template": "states",
         "title": "PinIT Cooperative Scheduler Lifecycle: IDLE -> RUNNING -> YIELDED -> COMPLETED",
         "states": [
-          { "id": "IDLE", "label": "IDLE" },
-          { "id": "RUNNING_SLICE", "label": "RUNNING_SLICE" },
-          { "id": "YIELDED_PAINT", "label": "YIELDED_PAINT" },
-          { "id": "COMPLETED", "label": "COMPLETED" }
+          {
+            "id": "IDLE",
+            "label": "IDLE",
+            "summary": "Waiting with queued FIFO tasks before Slice #1 begins"
+          },
+          {
+            "id": "RUNNING_SLICE",
+            "label": "RUNNING_SLICE",
+            "summary": "Pulling tasks while !shouldYieldSlice(sliceStart, clock, 5)"
+          },
+          {
+            "id": "YIELDED_PAINT",
+            "label": "YIELDED_PAINT",
+            "summary": "Audited slice finished; browser paints before next macro-task"
+          },
+          {
+            "id": "COMPLETED",
+            "label": "COMPLETED",
+            "summary": "All queued tasks drained cleanly with jankFrames=0"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Start the first cooperative slice from IDLE and pull queued tasks.",
             "currentState": "RUNNING_SLICE",
-            "transition": { "from": "IDLE", "to": "RUNNING_SLICE", "label": { "text": "ParseSearchIndex" } },
-            "tone": "data"
+            "transition": {
+              "from": "IDLE",
+              "to": "RUNNING_SLICE",
+              "label": {
+                "text": "ParseSearchIndex"
+              }
+            },
+            "tone": "data",
+            "summary": "Slice #1 starts from IDLE and pulls ParseSearchIndex from FIFO queue.",
+            "summaries": {
+              "IDLE": "Exited cleanly when macroChannel invoked runNextSlice",
+              "RUNNING_SLICE": "Active: running ParseSearchIndex (2ms < 5ms limit)",
+              "YIELDED_PAINT": "Not reached until elapsed >= 5ms",
+              "COMPLETED": "Pending remaining tasks in queue"
+            }
           },
           {
             "at": "say4",
             "caption": "Stop pulling tasks as soon as shouldYieldSlice flips true for the slice.",
             "currentState": "RUNNING_SLICE",
-            "transition": { "from": "RUNNING_SLICE", "to": "YIELDED_PAINT", "label": { "out": 1 } },
-            "tone": "data"
+            "transition": {
+              "from": "RUNNING_SLICE",
+              "to": "YIELDED_PAINT",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "data",
+            "summary": "Filter10kJobs pushes elapsed to 6ms (>= 5ms), triggering yield.",
+            "summaries": {
+              "IDLE": "Already started Slice #1",
+              "RUNNING_SLICE": "Active: Slice #1 finished at 6ms (headroom=10.66ms)",
+              "YIELDED_PAINT": "Next: macroChannel schedules continuation",
+              "COMPLETED": "Two tasks remain in queue for Slice #2"
+            }
           },
           {
             "at": "say5",
             "caption": "Yield to browser paint and post a macro-task continuation cleanly.",
             "currentState": "YIELDED_PAINT",
-            "transition": { "from": "YIELDED_PAINT", "to": "RUNNING_SLICE", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "YIELDED_PAINT",
+              "to": "RUNNING_SLICE",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Browser paints cleanly before macroChannel wakes up for Slice #2.",
+            "summaries": {
+              "IDLE": "Initial dispatch already processed",
+              "RUNNING_SLICE": "Resumes Slice #2: ComputeSalaryFacets + PaintGridViewport",
+              "YIELDED_PAINT": "Active: input & V-Sync served with 10.66ms headroom",
+              "COMPLETED": "Ready once Slice #2 drains final tasks"
+            }
           },
           {
             "at": "say6",
             "caption": "Enter COMPLETED with zero janky frames once every queued task drains.",
             "currentState": "COMPLETED",
-            "transition": { "from": "RUNNING_SLICE", "to": "COMPLETED", "label": { "out": 3 } },
-            "tone": "ok"
+            "transition": {
+              "from": "RUNNING_SLICE",
+              "to": "COMPLETED",
+              "label": {
+                "var": "clock",
+                "line": 10
+              }
+            },
+            "tone": "ok",
+            "summary": "Queue empties after Slice #2 and scheduler enters COMPLETED (jankFrames=0).",
+            "summaries": {
+              "IDLE": "All 4 tasks started and finished cleanly",
+              "RUNNING_SLICE": "Exited cleanly after Slice #2 (6ms, isJank=false)",
+              "YIELDED_PAINT": "Served paint cleanly between Slice #1 and #2",
+              "COMPLETED": "Active: 2 slices completed, jankFrames=0"
+            }
           }
         ]
       },
@@ -529,41 +1137,102 @@
         "template": "states",
         "title": "PinIT Cooperative Scheduler Lifecycle: IDLE -> RUNNING -> YIELDED -> COMPLETED",
         "states": [
-          { "id": "IDLE", "label": "IDLE" },
-          { "id": "RUNNING_SLICE", "label": "RUNNING_SLICE" },
-          { "id": "YIELDED_PAINT", "label": "YIELDED_PAINT" },
-          { "id": "COMPLETED", "label": "COMPLETED" }
+          {
+            "id": "IDLE",
+            "label": "IDLE",
+            "summary": "Waiting with queued FIFO tasks before Slice #1 begins"
+          },
+          {
+            "id": "RUNNING_SLICE",
+            "label": "RUNNING_SLICE",
+            "summary": "Pulling tasks while !shouldYieldSlice(sliceStart, clock, 5)"
+          },
+          {
+            "id": "YIELDED_PAINT",
+            "label": "YIELDED_PAINT",
+            "summary": "Audited slice finished; browser paints before next macro-task"
+          },
+          {
+            "id": "COMPLETED",
+            "label": "COMPLETED",
+            "summary": "All queued tasks drained cleanly with jankFrames=0"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Start the first cooperative slice from IDLE and pull queued tasks.",
             "currentState": "RUNNING_SLICE",
-            "transition": { "from": "IDLE", "to": "RUNNING_SLICE", "label": "Starts Slice #1 with ParseSearchIndex (2ms)" },
-            "tone": "data"
+            "transition": {
+              "from": "IDLE",
+              "to": "RUNNING_SLICE",
+              "label": "ParseSearchIndex"
+            },
+            "tone": "data",
+            "summary": "Slice #1 starts from IDLE and pulls ParseSearchIndex from FIFO queue.",
+            "summaries": {
+              "IDLE": "Exited cleanly when macroChannel invoked runNextSlice",
+              "RUNNING_SLICE": "Active: running ParseSearchIndex (2ms < 5ms limit)",
+              "YIELDED_PAINT": "Not reached until elapsed >= 5ms",
+              "COMPLETED": "Pending remaining tasks in queue"
+            }
           },
           {
             "at": "say4",
             "caption": "Stop pulling tasks as soon as shouldYieldSlice flips true for the slice.",
             "currentState": "RUNNING_SLICE",
-            "transition": { "from": "RUNNING_SLICE", "to": "YIELDED_PAINT", "label": "Slice #1: [ParseSearchIndex, Filter10kJobs] elapsed=6ms | isJank=false, headroom=10.66ms" },
-            "tone": "data"
+            "transition": {
+              "from": "RUNNING_SLICE",
+              "to": "YIELDED_PAINT",
+              "label": "Slice #1: [ParseSearchIndex, Filter10kJobs] elapsed=6ms | isJank=false, headroom=10.66ms"
+            },
+            "tone": "data",
+            "summary": "Filter10kJobs pushes elapsed to 6ms (>= 5ms), triggering yield.",
+            "summaries": {
+              "IDLE": "Already started Slice #1",
+              "RUNNING_SLICE": "Active: Slice #1 finished at 6ms (headroom=10.66ms)",
+              "YIELDED_PAINT": "Next: macroChannel schedules continuation",
+              "COMPLETED": "Two tasks remain in queue for Slice #2"
+            }
           },
           {
             "at": "say5",
             "caption": "Yield to browser paint and post a macro-task continuation cleanly.",
             "currentState": "YIELDED_PAINT",
-            "transition": { "from": "YIELDED_PAINT", "to": "RUNNING_SLICE", "label": "Slice #2: [ComputeSalaryFacets, PaintGridViewport] elapsed=6ms | isJank=false, headroom=10.66ms" },
-            "tone": "ok"
+            "transition": {
+              "from": "YIELDED_PAINT",
+              "to": "RUNNING_SLICE",
+              "label": "Slice #2: [ComputeSalaryFacets, PaintGridViewport] elapsed=6ms | isJank=false, headroom=10.66ms"
+            },
+            "tone": "ok",
+            "summary": "Browser paints cleanly before macroChannel wakes up for Slice #2.",
+            "summaries": {
+              "IDLE": "Initial dispatch already processed",
+              "RUNNING_SLICE": "Resumes Slice #2: ComputeSalaryFacets + PaintGridViewport",
+              "YIELDED_PAINT": "Active: input & V-Sync served with 10.66ms headroom",
+              "COMPLETED": "Ready once Slice #2 drains final tasks"
+            }
           },
           {
             "at": "say6",
             "caption": "Enter COMPLETED with zero janky frames once every queued task drains.",
             "currentState": "COMPLETED",
-            "transition": { "from": "RUNNING_SLICE", "to": "COMPLETED", "label": "COMPLETED in 2 slices | jankFrames=0" },
-            "tone": "ok"
+            "transition": {
+              "from": "RUNNING_SLICE",
+              "to": "COMPLETED",
+              "label": "0"
+            },
+            "tone": "ok",
+            "summary": "Queue empties after Slice #2 and scheduler enters COMPLETED (jankFrames=0).",
+            "summaries": {
+              "IDLE": "All 4 tasks started and finished cleanly",
+              "RUNNING_SLICE": "Exited cleanly after Slice #2 (6ms, isJank=false)",
+              "YIELDED_PAINT": "Served paint cleanly between Slice #1 and #2",
+              "COMPLETED": "Active: 2 slices completed, jankFrames=0"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

@@ -113,11 +113,13 @@ test('tasks written in JavaScript go to the JavaScript checker, other languages 
   for (const q of tasks('course-java-logic')) assert.equal(resolveQuestLanguage(q, q.id), 'java', q.id);
 });
 
-test('every React practice task fails when the student has not written the answer yet', async () => {
+test('every React coding exam task fails when the student has not written the answer yet', async () => {
+  const reactCourse = (COURSES_REGISTRY as any[]).find((c) => c.id === 'course-react-web')!;
+  const threePageCount = reactCourse.quests.filter((q: any) => q.examFormat === 'three-page').length;
   const react = tasks('course-react-web');
-  assert.equal(react.length, 120);
+  assert.equal(react.length, 60 - threePageCount);
   const tsxTasks = react.filter((q) => (q as any).language === 'tsx');
-  assert.ok(tsxTasks.length >= 8, 'Expected at least 8 TSX tasks');
+  assert.ok(tsxTasks.length >= 4, 'Expected at least 4 TSX exam tasks');
   for (const q of react) {
     const result = await gradeJs(String(q.starterCode || ''), String(q.testSuite), (q as any).language);
     assert.equal(result.passed, false, `${q.id}: the starter code already passes`);
@@ -393,8 +395,19 @@ test('every practice task in the checked courses: the reference answer passes, t
   try {
     for (const courseId of CHECKED_COURSES) {
       const fullList = tasks(courseId);
-      const list = courseId === 'course-react-web' ? fullList.slice(0, 60) : fullList;
-      assert.equal(fullList.length, courseId === 'course-fullstack-js' ? 240 : courseId === 'course-react-web' ? 120 : 60, courseId);
+      let list = fullList;
+      if (courseId === 'course-react-web') {
+        const courseObj = (COURSES_REGISTRY as any[]).find((c) => c.id === courseId);
+        const exams = courseObj.quests.filter((q: any) => /-exam-day-\d+$/.test(q.id));
+        const assigns = courseObj.quests.filter((q: any) => /-assign-day-\d+$/.test(q.id));
+        assert.equal(exams.length, 60, 'course-react-web must have 60 exams');
+        assert.equal(assigns.length, 0, 'course-react-web must have 0 assignments');
+        const threePageCount = exams.filter((q: any) => q.examFormat === 'three-page').length;
+        assert.equal(fullList.length, 60 - threePageCount, courseId);
+        list = fullList;
+      } else {
+        assert.equal(fullList.length, courseId === 'course-fullstack-js' ? 240 : 60, courseId);
+      }
       for (const q of list) {
         const lang = (q as any).language;
         const solution = SOLUTIONS[q.id];

@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 6,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -10,20 +12,20 @@
       "spec": {
         "template": "compare",
         "title": "Backtick Templates vs Plain Single Quotes",
-        "leftLabel": "Plain Quotes (Literal Text)",
-        "rightLabel": "Backticks (Live Interpolation)",
+        "leftLabel": "Inputs & Plain Quotes",
+        "rightLabel": "Backtick Interpolation",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Compare manual plus gluing against readable template placeholders.",
+            "at": "say4",
+            "caption": "Build a clean template headline keeping every literal space visible.",
             "left": {
-              "code": "title + ' at ' + company",
-              "result": { "text": "+ ' at ' +" },
-              "tone": "idle",
+              "code": "const title = 'Developer';\nconst company = 'Infosys';",
+              "result": { "var": "title", "line": 2 },
+              "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "`${title} at ${company}`",
+              "code": "const headline = `${title} at ${company}`;",
               "result": { "var": "headline", "line": 6 },
               "tone": "ok",
               "checks": []
@@ -31,15 +33,15 @@
           },
           {
             "at": "say5",
-            "caption": "Evaluate ternary conditions directly inside template holes.",
+            "caption": "Evaluate ternary salary checks right inside backtick template holes.",
             "left": {
-              "code": "'Jobs left: ' + saved + active",
-              "result": { "text": "" },
-              "tone": "error",
+              "code": "const salary = 600000;",
+              "result": { "var": "salary", "line": 4 },
+              "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "`${title} (${salary >= 500000 ? 'Target' : 'Standard'})`",
+              "code": "const salaryTag = `${title} (${salary >= 500000 ? 'Target' : 'Standard'})`;",
               "result": { "var": "salaryTag", "line": 7 },
               "tone": "ok",
               "checks": []
@@ -47,7 +49,7 @@
           },
           {
             "at": "say8",
-            "caption": "Spot why single quotes keep dollar braces as raw text.",
+            "caption": "Single quotes keep placeholders literal while backticks run them live.",
             "left": {
               "code": "'${title} at ${company}'",
               "result": { "out": 3 },
@@ -62,18 +64,18 @@
             }
           },
           {
-            "at": "say9",
-            "caption": "Keep apostrophes unescaped inside readable query templates.",
+            "at": "tryIt",
+            "caption": "Change title and company to confirm the live headline updates cleanly.",
             "left": {
-              "code": "don't",
-              "result": { "text": "" },
-              "tone": "idle",
+              "code": "const company = 'Infosys';",
+              "result": { "var": "company", "line": 3 },
+              "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "`https://pinit.in/?role=${title}`",
-              "result": { "text": "URLSearchParams" },
-              "tone": "data",
+              "code": "console.log('Salary Tag:', salaryTag);",
+              "result": { "out": 2 },
+              "tone": "ok",
               "checks": []
             }
           }
@@ -82,20 +84,20 @@
       "filled": {
         "template": "compare",
         "title": "Backtick Templates vs Plain Single Quotes",
-        "leftLabel": "Plain Quotes (Literal Text)",
-        "rightLabel": "Backticks (Live Interpolation)",
+        "leftLabel": "Inputs & Plain Quotes",
+        "rightLabel": "Backtick Interpolation",
         "steps": [
           {
-            "at": "say1",
-            "caption": "Compare manual plus gluing against readable template placeholders.",
+            "at": "say4",
+            "caption": "Build a clean template headline keeping every literal space visible.",
             "left": {
-              "code": "title + ' at ' + company",
-              "result": "Easy to forget space around 'at'",
-              "tone": "idle",
+              "code": "const title = 'Developer';\nconst company = 'Infosys';",
+              "result": "Developer",
+              "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "`${title} at ${company}`",
+              "code": "const headline = `${title} at ${company}`;",
               "result": "Developer at Infosys",
               "tone": "ok",
               "checks": []
@@ -103,15 +105,15 @@
           },
           {
             "at": "say5",
-            "caption": "Evaluate ternary conditions directly inside template holes.",
+            "caption": "Evaluate ternary salary checks right inside backtick template holes.",
             "left": {
-              "code": "'Jobs left: ' + saved + active",
-              "result": "Accidental string gluing without parens!",
-              "tone": "error",
+              "code": "const salary = 600000;",
+              "result": "600000",
+              "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "`${title} (${salary >= 500000 ? 'Target' : 'Standard'})`",
+              "code": "const salaryTag = `${title} (${salary >= 500000 ? 'Target' : 'Standard'})`;",
               "result": "Developer (Target)",
               "tone": "ok",
               "checks": []
@@ -119,7 +121,7 @@
           },
           {
             "at": "say8",
-            "caption": "Spot why single quotes keep dollar braces as raw text.",
+            "caption": "Single quotes keep placeholders literal while backticks run them live.",
             "left": {
               "code": "'${title} at ${company}'",
               "result": "Plain quotes trap: ${title} at ${company}",
@@ -134,18 +136,18 @@
             }
           },
           {
-            "at": "say9",
-            "caption": "Keep apostrophes unescaped inside readable query templates.",
+            "at": "tryIt",
+            "caption": "Change title and company to confirm the live headline updates cleanly.",
             "left": {
-              "code": "'It\\'s ' + title",
-              "result": "Requires backslash before apostrophe",
-              "tone": "idle",
+              "code": "const company = 'Infosys';",
+              "result": "Infosys",
+              "tone": "data",
               "checks": []
             },
             "right": {
-              "code": "`https://pinit.in/?role=${title}`",
-              "result": "https://pinit.in/?role=Developer",
-              "tone": "data",
+              "code": "console.log('Salary Tag:', salaryTag);",
+              "result": "Salary Tag: Developer (Target)",
+              "tone": "ok",
               "checks": []
             }
           }
@@ -157,114 +159,204 @@
       "partTitle": "Object Destructuring, Renaming, and Safe Default Values",
       "codeHash": "59858496030e1888994bbeb4bbc28e0984319987793ef1cdfbd8e805ff10aa0a",
       "spec": {
-        "template": "boxes",
-        "title": "Trace Object Destructuring & Default Rules",
-        "boxes": [
-          { "id": "job", "label": "job", "tappable": true },
-          { "id": "title", "label": "title", "tappable": true },
-          { "id": "status", "label": "status", "tappable": true },
-          { "id": "roleName", "label": "roleName", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Labeled Cubbies: Unpacking Object Keys & Defaults",
+        "sceneType": "locker-room",
+        "slots": [
+          { "id": "s_title", "label": "title", "role": "Key 1", "tappable": true },
+          { "id": "s_company", "label": "company", "role": "Key 2", "tappable": true },
+          { "id": "s_status", "label": "status", "role": "Default", "tappable": true },
+          { "id": "s_alias", "label": "roleName", "role": "Alias", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Unpack keys directly by name into crisp local variables.",
+            "at": "say3",
+            "caption": "Unpack title and company while missing status defaults to applied.",
+            "activeId": "s_status",
+            "activeIds": ["s_title", "s_company", "s_status"],
+            "callout": { "out": 1 },
+            "calloutTargetId": "s_status",
+            "statusBadge": { "var": "cardWithDefault", "line": 7 },
+            "tone": "ok",
             "values": {
-              "job": { "var": "cardWithDefault", "line": 7 },
-              "title": { "text": "'Developer'" },
-              "status": { "text": "'applied'" },
-              "roleName": { "text": "" }
+              "s_title": { "var": "title", "line": 3, "hit": 1 },
+              "s_company": { "var": "company", "line": 3, "hit": 1 },
+              "s_status": { "var": "status", "line": 3, "hit": 1 },
+              "s_alias": { "text": "roleName" }
             },
-            "tones": { "job": "data", "title": "ok", "status": "ok", "roleName": "idle" }
+            "tones": {
+              "s_title": "ok",
+              "s_company": "ok",
+              "s_status": "ok",
+              "s_alias": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Rename extracted title locally while source key stays intact.",
+            "caption": "Rename extracted title into local roleName leaving source untouched.",
+            "activeId": "s_alias",
+            "activeIds": ["s_title", "s_alias"],
+            "callout": { "out": 3 },
+            "calloutTargetId": "s_alias",
+            "statusBadge": { "var": "roleName", "line": 9 },
+            "tone": "data",
             "values": {
-              "job": { "var": "cardWithDefault", "line": 7 },
-              "title": { "text": "job.title" },
-              "status": { "out": 1 },
-              "roleName": { "var": "roleName", "line": 9 }
+              "s_title": { "var": "title", "line": 3, "hit": 1 },
+              "s_company": { "var": "company", "line": 3, "hit": 1 },
+              "s_status": { "var": "status", "line": 3, "hit": 1 },
+              "s_alias": { "var": "roleName", "line": 9 }
             },
-            "tones": { "job": "data", "title": "data", "status": "ok", "roleName": "ok" }
+            "tones": {
+              "s_title": "data",
+              "s_company": "ok",
+              "s_status": "ok",
+              "s_alias": "ok"
+            }
           },
           {
             "at": "say7",
-            "caption": "Keep explicit null untouched because defaults check undefined.",
+            "caption": "Keep explicit null in cardWithNull because defaults only catch undefined.",
+            "activeId": "s_status",
+            "activeIds": ["s_title", "s_company", "s_status"],
+            "callout": { "out": 2 },
+            "calloutTargetId": "s_status",
+            "statusBadge": { "var": "cardWithNull", "line": 8 },
+            "tone": "error",
             "values": {
-              "job": { "var": "cardWithNull", "line": 8 },
-              "title": { "text": "'Designer'" },
-              "status": { "out": 2 },
-              "roleName": { "out": 3 }
+              "s_title": { "var": "title", "line": 3, "hit": 2 },
+              "s_company": { "var": "company", "line": 3, "hit": 2 },
+              "s_status": { "var": "status", "line": 3, "hit": 2 },
+              "s_alias": { "var": "roleName", "line": 9 }
             },
-            "tones": { "job": "data", "title": "data", "status": "error", "roleName": "idle" }
+            "tones": {
+              "s_title": "data",
+              "s_company": "data",
+              "s_status": "error",
+              "s_alias": "idle"
+            }
           },
           {
-            "at": "say9",
-            "caption": "Guard missing function arguments using an empty object default.",
+            "at": "tryIt",
+            "caption": "Pass a custom offer card into jobCard and check every unpacked cubby.",
+            "activeId": "s_status",
+            "activeIds": ["s_title", "s_company", "s_status", "s_alias"],
+            "callout": { "out": 1 },
+            "calloutTargetId": "s_status",
+            "statusBadge": { "out": 3 },
+            "tone": "ok",
             "values": {
-              "job": { "text": "function jobCard({ title, company } = {})" },
-              "title": { "text": "undefined" },
-              "status": { "text": "'applied'" },
-              "roleName": { "text": "TypeError" }
+              "s_title": { "var": "title", "line": 3, "hit": 1 },
+              "s_company": { "var": "company", "line": 3, "hit": 1 },
+              "s_status": { "var": "status", "line": 3, "hit": 1 },
+              "s_alias": { "var": "roleName", "line": 9 }
             },
-            "tones": { "job": "ok", "title": "ok", "status": "ok", "roleName": "ok" }
+            "tones": {
+              "s_title": "ok",
+              "s_company": "ok",
+              "s_status": "ok",
+              "s_alias": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Trace Object Destructuring & Default Rules",
-        "boxes": [
-          { "id": "job", "label": "job", "tappable": true },
-          { "id": "title", "label": "title", "tappable": true },
-          { "id": "status", "label": "status", "tappable": true },
-          { "id": "roleName", "label": "roleName", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Labeled Cubbies: Unpacking Object Keys & Defaults",
+        "sceneType": "locker-room",
+        "slots": [
+          { "id": "s_title", "label": "title", "role": "Key 1", "tappable": true },
+          { "id": "s_company", "label": "company", "role": "Key 2", "tappable": true },
+          { "id": "s_status", "label": "status", "role": "Default", "tappable": true },
+          { "id": "s_alias", "label": "roleName", "role": "Alias", "tappable": true }
         ],
         "steps": [
           {
-            "at": "say2",
-            "caption": "Unpack keys directly by name into crisp local variables.",
+            "at": "say3",
+            "caption": "Unpack title and company while missing status defaults to applied.",
+            "activeId": "s_status",
+            "activeIds": ["s_title", "s_company", "s_status"],
+            "callout": "Default applied: Developer at Infosys [applied]",
+            "calloutTargetId": "s_status",
+            "statusBadge": "{\"title\":\"Developer\",\"company\":\"Infosys\"}",
+            "tone": "ok",
             "values": {
-              "job": "{ title: 'Developer', company: 'Infosys' }",
-              "title": "'Developer'",
-              "status": "missing -> falls back to 'applied'",
-              "roleName": "(idle)"
+              "s_title": "Developer",
+              "s_company": "Infosys",
+              "s_status": "applied",
+              "s_alias": "roleName"
             },
-            "tones": { "job": "data", "title": "ok", "status": "ok", "roleName": "idle" }
+            "tones": {
+              "s_title": "ok",
+              "s_company": "ok",
+              "s_status": "ok",
+              "s_alias": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Rename extracted title locally while source key stays intact.",
+            "caption": "Rename extracted title into local roleName leaving source untouched.",
+            "activeId": "s_alias",
+            "activeIds": ["s_title", "s_alias"],
+            "callout": "Renamed local variable: Developer",
+            "calloutTargetId": "s_alias",
+            "statusBadge": "Developer",
+            "tone": "data",
             "values": {
-              "job": "Still owns job.title",
-              "title": "Read from right-hand object",
-              "status": "Default applied: Developer at Infosys [applied]",
-              "roleName": "'Developer' (local alias)"
+              "s_title": "Developer",
+              "s_company": "Infosys",
+              "s_status": "applied",
+              "s_alias": "Developer"
             },
-            "tones": { "job": "data", "title": "data", "status": "ok", "roleName": "ok" }
+            "tones": {
+              "s_title": "data",
+              "s_company": "ok",
+              "s_status": "ok",
+              "s_alias": "ok"
+            }
           },
           {
             "at": "say7",
-            "caption": "Keep explicit null untouched because defaults check undefined.",
+            "caption": "Keep explicit null in cardWithNull because defaults only catch undefined.",
+            "activeId": "s_status",
+            "activeIds": ["s_title", "s_company", "s_status"],
+            "callout": "Null keeps null: Designer at Figma [null]",
+            "calloutTargetId": "s_status",
+            "statusBadge": "{\"title\":\"Designer\",\"company\":\"Figma\",\"status…",
+            "tone": "error",
             "values": {
-              "job": "{ title: 'Designer', company: 'Figma', status: null }",
-              "title": "'Designer'",
-              "status": "Null keeps null: Designer at Figma [null]",
-              "roleName": "Renamed local variable: Developer"
+              "s_title": "Designer",
+              "s_company": "Figma",
+              "s_status": "null",
+              "s_alias": "Developer"
             },
-            "tones": { "job": "data", "title": "data", "status": "error", "roleName": "idle" }
+            "tones": {
+              "s_title": "data",
+              "s_company": "data",
+              "s_status": "error",
+              "s_alias": "idle"
+            }
           },
           {
-            "at": "say9",
-            "caption": "Guard missing function arguments using an empty object default.",
+            "at": "tryIt",
+            "caption": "Pass a custom offer card into jobCard and check every unpacked cubby.",
+            "activeId": "s_status",
+            "activeIds": ["s_title", "s_company", "s_status", "s_alias"],
+            "callout": "Default applied: Developer at Infosys [applied]",
+            "calloutTargetId": "s_status",
+            "statusBadge": "Renamed local variable: Developer",
+            "tone": "ok",
             "values": {
-              "job": "function jobCard({ title, company } = {})",
-              "title": "undefined (no TypeError thrown)",
-              "status": "'applied'",
-              "roleName": "Crash-safe destructuring pattern"
+              "s_title": "Developer",
+              "s_company": "Infosys",
+              "s_status": "applied",
+              "s_alias": "Developer"
             },
-            "tones": { "job": "ok", "title": "ok", "status": "ok", "roleName": "ok" }
+            "tones": {
+              "s_title": "ok",
+              "s_company": "ok",
+              "s_status": "ok",
+              "s_alias": "ok"
+            }
           }
         ]
       }
@@ -286,51 +378,103 @@
         "steps": [
           {
             "at": "say2",
-            "caption": "Bind array entries strictly by position from left to right.",
-            "values": {
-              "pipeline": { "var": "pipeline", "line": 2 },
-              "topPick": { "out": 1 },
-              "secondPick": { "out": 2 },
-              "remainingPicks": { "text": "" },
-              "skills": { "text": "" }
+            "caption": "Unpack array entries strictly by position from left to right.",
+            "tones": {
+              "pipeline": "data",
+              "topPick": "ok",
+              "secondPick": "ok",
+              "remainingPicks": "idle",
+              "skills": "idle"
             },
-            "tones": { "pipeline": "data", "topPick": "ok", "secondPick": "ok", "remainingPicks": "idle", "skills": "idle" }
-          },
-          {
-            "at": "say5",
-            "caption": "Pack remaining array items cleanly while pipeline stays intact.",
+            "types": {
+              "pipeline": { "var": "pipeline", "line": 2, "as": "type" },
+              "topPick": "index 0",
+              "secondPick": "index 1",
+              "remainingPicks": "...rest",
+              "skills": "idle"
+            },
             "values": {
               "pipeline": { "var": "pipeline", "line": 2 },
               "topPick": { "var": "topPick", "line": 4 },
               "secondPick": { "var": "secondPick", "line": 4 },
-              "remainingPicks": { "out": 3 },
-              "skills": { "text": "" }
+              "remainingPicks": { "text": "...remainingPicks" },
+              "skills": { "text": "...skills" }
+            }
+          },
+          {
+            "at": "say5",
+            "caption": "Pack leftover items into remainingPicks while pipeline stays intact.",
+            "tones": {
+              "pipeline": "ok",
+              "topPick": "data",
+              "secondPick": "data",
+              "remainingPicks": "ok",
+              "skills": "idle"
             },
-            "tones": { "pipeline": "ok", "topPick": "data", "secondPick": "data", "remainingPicks": "ok", "skills": "idle" }
+            "types": {
+              "pipeline": "array",
+              "topPick": "string",
+              "secondPick": "string",
+              "remainingPicks": "array",
+              "skills": "idle"
+            },
+            "values": {
+              "pipeline": { "var": "pipeline", "line": 2 },
+              "topPick": { "out": 1 },
+              "secondPick": { "out": 2 },
+              "remainingPicks": { "var": "remainingPicks", "line": 4 },
+              "skills": { "out": 3 }
+            }
           },
           {
             "at": "say6",
-            "caption": "Collect trailing function arguments into genuine array skills.",
-            "values": {
-              "pipeline": { "text": "tagRole('Frontend Dev', 'HTML', 'CSS', 'JavaScript')" },
-              "topPick": { "text": "'Frontend Dev'" },
-              "secondPick": { "text": ".join(', ')" },
-              "remainingPicks": { "text": "['HTML', 'CSS', 'JavaScript']" },
-              "skills": { "out": 4 }
+            "caption": "Collect trailing function arguments inside genuine array skills.",
+            "tones": {
+              "pipeline": "ok",
+              "topPick": "ok",
+              "secondPick": "ok",
+              "remainingPicks": "ok",
+              "skills": "ok"
             },
-            "tones": { "pipeline": "data", "topPick": "data", "secondPick": "ok", "remainingPicks": "data", "skills": "ok" }
+            "types": {
+              "pipeline": "array",
+              "topPick": "string",
+              "secondPick": "string",
+              "remainingPicks": "array",
+              "skills": "Array"
+            },
+            "values": {
+              "pipeline": { "var": "pipeline", "line": 2 },
+              "topPick": { "var": "topPick", "line": 4 },
+              "secondPick": { "var": "secondPick", "line": 4 },
+              "remainingPicks": { "var": "remainingPicks", "line": 4 },
+              "skills": { "out": 4 }
+            }
           },
           {
             "at": "say8",
-            "caption": "Place rest last always; zero extras gives empty array.",
+            "caption": "Always place rest last in parameters to avoid a syntax error.",
+            "tones": {
+              "pipeline": "ok",
+              "topPick": "ok",
+              "secondPick": "error",
+              "remainingPicks": "error",
+              "skills": "ok"
+            },
+            "types": {
+              "pipeline": "intact",
+              "topPick": "slot 0",
+              "secondPick": "rule",
+              "remainingPicks": "rest last",
+              "skills": "Array"
+            },
             "values": {
-              "pipeline": { "text": "tagRole('Intern')" },
-              "topPick": { "text": "'Intern'" },
+              "pipeline": { "var": "pipeline", "line": 2 },
+              "topPick": { "out": 1 },
               "secondPick": { "text": "(first, ...middle, last)" },
               "remainingPicks": { "text": "SyntaxError" },
-              "skills": { "text": "[]" }
-            },
-            "tones": { "pipeline": "ok", "topPick": "data", "secondPick": "error", "remainingPicks": "error", "skills": "ok" }
+              "skills": { "out": 4 }
+            }
           }
         ]
       },
@@ -347,51 +491,103 @@
         "steps": [
           {
             "at": "say2",
-            "caption": "Bind array entries strictly by position from left to right.",
-            "values": {
-              "pipeline": "['Dev at TCS', 'QA at Infosys', 'Lead at Wipro', 'PM at Google']",
-              "topPick": "Top pick: Dev at TCS",
-              "secondPick": "Second pick: QA at Infosys",
-              "remainingPicks": "(collecting tail...)",
-              "skills": "(idle)"
+            "caption": "Unpack array entries strictly by position from left to right.",
+            "tones": {
+              "pipeline": "data",
+              "topPick": "ok",
+              "secondPick": "ok",
+              "remainingPicks": "idle",
+              "skills": "idle"
             },
-            "tones": { "pipeline": "data", "topPick": "ok", "secondPick": "ok", "remainingPicks": "idle", "skills": "idle" }
+            "types": {
+              "pipeline": "array",
+              "topPick": "index 0",
+              "secondPick": "index 1",
+              "remainingPicks": "...rest",
+              "skills": "idle"
+            },
+            "values": {
+              "pipeline": "[4 items]",
+              "topPick": "Dev at TCS",
+              "secondPick": "QA at Infosys",
+              "remainingPicks": "...remainingPicks",
+              "skills": "...skills"
+            }
           },
           {
             "at": "say5",
-            "caption": "Pack remaining array items cleanly while pipeline stays intact.",
-            "values": {
-              "pipeline": "Length 4 preserved (no mutation)",
-              "topPick": "'Dev at TCS'",
-              "secondPick": "'QA at Infosys'",
-              "remainingPicks": "['Lead at Wipro', 'PM at Google'] (count: 2)",
-              "skills": "(function rest next)"
+            "caption": "Pack leftover items into remainingPicks while pipeline stays intact.",
+            "tones": {
+              "pipeline": "ok",
+              "topPick": "data",
+              "secondPick": "data",
+              "remainingPicks": "ok",
+              "skills": "idle"
             },
-            "tones": { "pipeline": "ok", "topPick": "data", "secondPick": "data", "remainingPicks": "ok", "skills": "idle" }
+            "types": {
+              "pipeline": "array",
+              "topPick": "string",
+              "secondPick": "string",
+              "remainingPicks": "array",
+              "skills": "idle"
+            },
+            "values": {
+              "pipeline": "[4 items]",
+              "topPick": "Top pick: Dev at TCS",
+              "secondPick": "Second pick: QA at Infosys",
+              "remainingPicks": "[\"Lead at Wipro\",\"PM at Google\"]",
+              "skills": "Remaining count: 2"
+            }
           },
           {
             "at": "say6",
-            "caption": "Collect trailing function arguments into genuine array skills.",
-            "values": {
-              "pipeline": "tagRole('Frontend Dev', 'HTML', 'CSS', 'JavaScript')",
-              "topPick": "role = 'Frontend Dev'",
-              "secondPick": "Array.isArray(skills) === true",
-              "remainingPicks": "['HTML', 'CSS', 'JavaScript']",
-              "skills": "Frontend Dev -> HTML, CSS, JavaScript"
+            "caption": "Collect trailing function arguments inside genuine array skills.",
+            "tones": {
+              "pipeline": "ok",
+              "topPick": "ok",
+              "secondPick": "ok",
+              "remainingPicks": "ok",
+              "skills": "ok"
             },
-            "tones": { "pipeline": "data", "topPick": "data", "secondPick": "ok", "remainingPicks": "data", "skills": "ok" }
+            "types": {
+              "pipeline": "array",
+              "topPick": "string",
+              "secondPick": "string",
+              "remainingPicks": "array",
+              "skills": "Array"
+            },
+            "values": {
+              "pipeline": "[4 items]",
+              "topPick": "Dev at TCS",
+              "secondPick": "QA at Infosys",
+              "remainingPicks": "[\"Lead at Wipro\",\"PM at Google\"]",
+              "skills": "Frontend Dev -> HTML, CSS, JavaScript"
+            }
           },
           {
             "at": "say8",
-            "caption": "Place rest last always; zero extras gives empty array.",
-            "values": {
-              "pipeline": "tagRole('Intern') with zero extra args",
-              "topPick": "role = 'Intern'",
-              "secondPick": "(first, ...middle, last) -> SyntaxError!",
-              "remainingPicks": "Rest always last in list",
-              "skills": "[] (safe empty Array)"
+            "caption": "Always place rest last in parameters to avoid a syntax error.",
+            "tones": {
+              "pipeline": "ok",
+              "topPick": "ok",
+              "secondPick": "error",
+              "remainingPicks": "error",
+              "skills": "ok"
             },
-            "tones": { "pipeline": "ok", "topPick": "data", "secondPick": "error", "remainingPicks": "error", "skills": "ok" }
+            "types": {
+              "pipeline": "intact",
+              "topPick": "slot 0",
+              "secondPick": "rule",
+              "remainingPicks": "rest last",
+              "skills": "Array"
+            },
+            "values": {
+              "pipeline": "[4 items]",
+              "topPick": "Top pick: Dev at TCS",
+              "secondPick": "(first, ...middle, last)",
+              "remainingPicks": "SyntaxError (must be last)",
+              "skills": "Frontend Dev -> HTML, CSS, JavaScript"
+            }
           }
         ]
       }
@@ -401,122 +597,320 @@
       "partTitle": "Copying and Merging Safely with Spread ({ ...job, status })",
       "codeHash": "a36d3d543d76e0f009244784c028312cdb3f7ecbda587589ca69c4054a016066",
       "spec": {
-        "template": "flow",
-        "title": "Non-Mutating Spread Copy & Override Flow",
+        "template": "architecture-map",
+        "title": "Spread Copy Isolation & Non-Mutating Array Merge",
+        "groups": [
+          { "id": "g_orig", "label": "Original Box", "tone": "idle" },
+          { "id": "g_copy", "label": "Spread Copy", "tone": "data" },
+          { "id": "g_merge", "label": "Merged List", "tone": "ok" }
+        ],
         "nodes": [
-          { "id": "job1", "label": "job1", "tappable": true },
-          { "id": "updateStatus", "label": "updateStatus", "tappable": true },
-          { "id": "updatedJob1", "label": "updatedJob1", "tappable": true },
-          { "id": "merged", "label": "merged", "tappable": true }
+          {
+            "id": "n_job1",
+            "label": "job1",
+            "groupId": "g_orig",
+            "subtitle": "Original card",
+            "badge": "applied",
+            "tappable": true
+          },
+          {
+            "id": "n_updated",
+            "label": "updatedJob1",
+            "groupId": "g_copy",
+            "subtitle": "{ ...job, status }",
+            "badge": "offer",
+            "tappable": true
+          },
+          {
+            "id": "n_urgent",
+            "label": "urgent",
+            "groupId": "g_merge",
+            "subtitle": "...urgent",
+            "tappable": true
+          },
+          {
+            "id": "n_saved",
+            "label": "saved",
+            "groupId": "g_merge",
+            "subtitle": "...saved",
+            "tappable": true
+          },
+          {
+            "id": "n_merged",
+            "label": "merged",
+            "groupId": "g_merge",
+            "subtitle": "[...urgent, ...saved]",
+            "badge": "length 3",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          { "from": "n_job1", "to": "n_updated", "label": "{ ...job, status }" },
+          { "from": "n_urgent", "to": "n_merged", "label": "...urgent" },
+          { "from": "n_saved", "to": "n_merged", "label": "...saved", "dashed": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Pour existing items into a brand-new container with spread.",
+            "at": "say2",
+            "caption": "Merge urgent and saved arrays into a brand-new list without mutation.",
+            "activeGroupId": "g_merge",
+            "activeNodeId": "n_merged",
+            "activeEdges": [["n_urgent", "n_merged"], ["n_saved", "n_merged"]],
+            "packetLabel": { "out": 4 },
+            "tone": "data",
             "values": {
-              "job1": { "var": "job1", "line": 6 },
-              "updateStatus": { "text": "" },
-              "updatedJob1": { "text": "" },
-              "merged": { "var": "merged", "line": 11 }
+              "n_job1": { "var": "job1", "line": 6 },
+              "n_urgent": { "var": "urgent", "line": 9 },
+              "n_saved": { "var": "saved", "line": 10 },
+              "n_merged": { "var": "merged", "line": 11 }
             },
-            "tones": { "job1": "data", "updateStatus": "idle", "updatedJob1": "idle", "merged": "idle" },
-            "arrows": [["job1", "updateStatus"]]
+            "tones": {
+              "n_job1": "idle",
+              "n_updated": "idle",
+              "n_urgent": "data",
+              "n_saved": "data",
+              "n_merged": "ok"
+            }
           },
           {
             "at": "say3",
-            "caption": "Copy fields via spread first, then apply updated status last.",
+            "caption": "Spread job keys into a fresh folder then override status cleanly.",
+            "activeGroupId": "g_copy",
+            "activeNodeId": "n_updated",
+            "activeEdge": ["n_job1", "n_updated"],
+            "packetLabel": { "out": 1 },
+            "tone": "ok",
             "values": {
-              "job1": { "out": 2 },
-              "updateStatus": { "text": "{ ...job, status: status }" },
-              "updatedJob1": { "out": 1 },
-              "merged": { "text": "[...urgent, ...saved]" }
+              "n_job1": { "var": "job1", "line": 6 },
+              "n_updated": { "var": "updatedJob1", "line": 7 },
+              "n_merged": { "var": "merged", "line": 11 }
             },
-            "tones": { "job1": "data", "updateStatus": "data", "updatedJob1": "ok", "merged": "data" },
-            "arrows": [["job1", "updateStatus"], ["updateStatus", "updatedJob1"]]
+            "badges": {
+              "n_job1": { "text": "applied" },
+              "n_updated": { "text": "offer" }
+            },
+            "tones": {
+              "n_job1": "ok",
+              "n_updated": "ok",
+              "n_urgent": "idle",
+              "n_saved": "idle",
+              "n_merged": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Avoid placing spread after status where stale data wins.",
+            "caption": "Place updated status after spread so stale keys cannot overwrite it.",
+            "activeGroupId": "g_copy",
+            "activeNodeId": "n_updated",
+            "activeEdge": ["n_job1", "n_updated"],
+            "packetLabel": "Trap: { status, ...job }",
+            "tone": "error",
             "values": {
-              "job1": { "text": "{ status, ...job }" },
-              "updateStatus": { "text": "status: status" },
-              "updatedJob1": { "text": "'applied'" },
-              "merged": { "text": "" }
+              "n_job1": { "text": "{ status, ...job }" },
+              "n_updated": { "text": "applied" }
             },
-            "tones": { "job1": "error", "updateStatus": "error", "updatedJob1": "error", "merged": "idle" },
-            "arrows": [["updateStatus", "updatedJob1"]]
+            "badges": {
+              "n_job1": "stale wins",
+              "n_updated": "order bug"
+            },
+            "tones": {
+              "n_job1": "error",
+              "n_updated": "error",
+              "n_urgent": "idle",
+              "n_saved": "idle",
+              "n_merged": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Confirm fresh object reference and intact original status.",
+            "caption": "Confirm spread builds a distinct memory box while status stays applied.",
+            "activeGroupId": "g_orig",
+            "activeNodeId": "n_updated",
+            "activeEdges": [
+              ["n_job1", "n_updated"],
+              ["n_urgent", "n_merged"],
+              ["n_saved", "n_merged"]
+            ],
+            "packetLabel": { "out": 3 },
+            "tone": "ok",
             "values": {
-              "job1": { "out": 2 },
-              "updateStatus": { "out": 3 },
-              "updatedJob1": { "var": "updatedJob1", "line": 7 },
-              "merged": { "out": 4 }
+              "n_job1": { "out": 2 },
+              "n_updated": { "var": "updatedJob1", "line": 7 },
+              "n_urgent": { "var": "urgent", "line": 9 },
+              "n_saved": { "var": "saved", "line": 10 },
+              "n_merged": { "out": 4 }
             },
-            "tones": { "job1": "ok", "updateStatus": "ok", "updatedJob1": "ok", "merged": "ok" },
-            "arrows": [["job1", "updateStatus"], ["updateStatus", "updatedJob1"], ["updatedJob1", "merged"]]
+            "badges": {
+              "n_job1": "applied",
+              "n_updated": "offer",
+              "n_merged": "3 items"
+            },
+            "tones": {
+              "n_job1": "ok",
+              "n_updated": "ok",
+              "n_urgent": "ok",
+              "n_saved": "ok",
+              "n_merged": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Non-Mutating Spread Copy & Override Flow",
+        "template": "architecture-map",
+        "title": "Spread Copy Isolation & Non-Mutating Array Merge",
+        "groups": [
+          { "id": "g_orig", "label": "Original Box", "tone": "idle" },
+          { "id": "g_copy", "label": "Spread Copy", "tone": "data" },
+          { "id": "g_merge", "label": "Merged List", "tone": "ok" }
+        ],
         "nodes": [
-          { "id": "job1", "label": "job1", "tappable": true },
-          { "id": "updateStatus", "label": "updateStatus", "tappable": true },
-          { "id": "updatedJob1", "label": "updatedJob1", "tappable": true },
-          { "id": "merged", "label": "merged", "tappable": true }
+          {
+            "id": "n_job1",
+            "label": "job1",
+            "groupId": "g_orig",
+            "subtitle": "Original card",
+            "badge": "applied",
+            "tappable": true
+          },
+          {
+            "id": "n_updated",
+            "label": "updatedJob1",
+            "groupId": "g_copy",
+            "subtitle": "{ ...job, status }",
+            "badge": "offer",
+            "tappable": true
+          },
+          {
+            "id": "n_urgent",
+            "label": "urgent",
+            "groupId": "g_merge",
+            "subtitle": "...urgent",
+            "tappable": true
+          },
+          {
+            "id": "n_saved",
+            "label": "saved",
+            "groupId": "g_merge",
+            "subtitle": "...saved",
+            "tappable": true
+          },
+          {
+            "id": "n_merged",
+            "label": "merged",
+            "groupId": "g_merge",
+            "subtitle": "[...urgent, ...saved]",
+            "badge": "length 3",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          { "from": "n_job1", "to": "n_updated", "label": "{ ...job, status }" },
+          { "from": "n_urgent", "to": "n_merged", "label": "...urgent" },
+          { "from": "n_saved", "to": "n_merged", "label": "...saved", "dashed": true }
         ],
         "steps": [
           {
-            "at": "say1",
-            "caption": "Pour existing items into a brand-new container with spread.",
+            "at": "say2",
+            "caption": "Merge urgent and saved arrays into a brand-new list without mutation.",
+            "activeGroupId": "g_merge",
+            "activeNodeId": "n_merged",
+            "activeEdges": [["n_urgent", "n_merged"], ["n_saved", "n_merged"]],
+            "packetLabel": "Merged list length: 3",
+            "tone": "data",
             "values": {
-              "job1": "{ title: 'Dev', status: 'applied' }",
-              "updateStatus": "Ready to spread",
-              "updatedJob1": "(not allocated yet)",
-              "merged": "['Backend Eng', 'Frontend Dev', 'QA Analyst']"
+              "n_job1": "{\"title\":\"Dev\",\"status\":\"applied\"}",
+              "n_urgent": "[\"Backend Eng\"]",
+              "n_saved": "[\"Frontend Dev\",\"QA Analyst\"]",
+              "n_merged": "[\"Backend Eng\",\"Frontend Dev\",\"QA Analyst\"]"
             },
-            "tones": { "job1": "data", "updateStatus": "idle", "updatedJob1": "idle", "merged": "idle" },
-            "arrows": [["job1", "updateStatus"]]
+            "tones": {
+              "n_job1": "idle",
+              "n_updated": "idle",
+              "n_urgent": "data",
+              "n_saved": "data",
+              "n_merged": "ok"
+            }
           },
           {
             "at": "say3",
-            "caption": "Copy fields via spread first, then apply updated status last.",
+            "caption": "Spread job keys into a fresh folder then override status cleanly.",
+            "activeGroupId": "g_copy",
+            "activeNodeId": "n_updated",
+            "activeEdge": ["n_job1", "n_updated"],
+            "packetLabel": "Updated status: offer",
+            "tone": "ok",
             "values": {
-              "job1": "Original job1 intact: applied",
-              "updateStatus": "{ ...job, status: 'offer' }",
-              "updatedJob1": "Updated status: offer (keeps all keys)",
-              "merged": "[...urgent, ...saved] (non-mutating)"
+              "n_job1": "{\"title\":\"Dev\",\"status\":\"applied\"}",
+              "n_updated": "{\"title\":\"Dev\",\"status\":\"offer\"}",
+              "n_merged": "[\"Backend Eng\",\"Frontend Dev\",\"QA Analyst\"]"
             },
-            "tones": { "job1": "data", "updateStatus": "data", "updatedJob1": "ok", "merged": "data" },
-            "arrows": [["job1", "updateStatus"], ["updateStatus", "updatedJob1"]]
+            "badges": {
+              "n_job1": "applied",
+              "n_updated": "offer"
+            },
+            "tones": {
+              "n_job1": "ok",
+              "n_updated": "ok",
+              "n_urgent": "idle",
+              "n_saved": "idle",
+              "n_merged": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Avoid placing spread after status where stale data wins.",
+            "caption": "Place updated status after spread so stale keys cannot overwrite it.",
+            "activeGroupId": "g_copy",
+            "activeNodeId": "n_updated",
+            "activeEdge": ["n_job1", "n_updated"],
+            "packetLabel": "Trap: { status, ...job }",
+            "tone": "error",
             "values": {
-              "job1": "Trap: { status: 'offer', ...job }",
-              "updateStatus": "Overwritten right-ward by ...job",
-              "updatedJob1": "Stale status 'applied' wins!",
-              "merged": "Put updated keys LAST"
+              "n_job1": "{ status, ...job }",
+              "n_updated": "applied (stale wins!)"
             },
-            "tones": { "job1": "error", "updateStatus": "error", "updatedJob1": "error", "merged": "idle" },
-            "arrows": [["updateStatus", "updatedJob1"]]
+            "badges": {
+              "n_job1": "stale wins",
+              "n_updated": "order bug"
+            },
+            "tones": {
+              "n_job1": "error",
+              "n_updated": "error",
+              "n_urgent": "idle",
+              "n_saved": "idle",
+              "n_merged": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Confirm fresh object reference and intact original status.",
+            "caption": "Confirm spread builds a distinct memory box while status stays applied.",
+            "activeGroupId": "g_orig",
+            "activeNodeId": "n_updated",
+            "activeEdges": [
+              ["n_job1", "n_updated"],
+              ["n_urgent", "n_merged"],
+              ["n_saved", "n_merged"]
+            ],
+            "packetLabel": "Distinct boxes? true",
+            "tone": "ok",
             "values": {
-              "job1": "Original job1.status === 'applied'",
-              "updateStatus": "Distinct boxes? true",
-              "updatedJob1": "{ title: 'Dev', status: 'offer' }",
-              "merged": "Merged list length: 3"
+              "n_job1": "Original job1 intact: applied",
+              "n_updated": "{\"title\":\"Dev\",\"status\":\"offer\"}",
+              "n_urgent": "[\"Backend Eng\"]",
+              "n_saved": "[\"Frontend Dev\",\"QA Analyst\"]",
+              "n_merged": "Merged list length: 3"
             },
-            "tones": { "job1": "ok", "updateStatus": "ok", "updatedJob1": "ok", "merged": "ok" },
-            "arrows": [["job1", "updateStatus"], ["updateStatus", "updatedJob1"], ["updatedJob1", "merged"]]
+            "badges": {
+              "n_job1": "applied",
+              "n_updated": "offer",
+              "n_merged": "3 items"
+            },
+            "tones": {
+              "n_job1": "ok",
+              "n_updated": "ok",
+              "n_urgent": "ok",
+              "n_saved": "ok",
+              "n_merged": "ok"
+            }
           }
         ]
       }
@@ -526,113 +920,217 @@
       "partTitle": "Safe Optional Chaining (?.), Nullish Fallback (??), Dynamic Keys, and Object.hasOwn",
       "codeHash": "0f3b6a38c68be9ede74e8ac04555c647c646851c5bb497d8a4d719cd5e15f799",
       "spec": {
-        "template": "states",
-        "title": "Optional Chaining (?.) vs Nullish Fallback (??) & Dynamic Keys",
-        "states": [
-          { "id": "onsiteJob", "label": "onsiteJob" },
-          { "id": "remoteJob", "label": "remoteJob" },
-          { "id": "stipend", "label": "stipend" },
-          { "id": "patched", "label": "patched" }
+        "template": "decision-flow",
+        "title": "Optional Chaining (?.), Nullish (??) & Dynamic Keys",
+        "nodes": [
+          { "id": "n_onsite", "label": "onsiteJob", "shape": "start", "tappable": true },
+          { "id": "d_loc", "label": "location", "shape": "decision", "tappable": true },
+          { "id": "n_city", "label": "Bengaluru", "shape": "end", "tappable": true },
+          { "id": "n_remote", "label": "Remote", "shape": "end", "tappable": true },
+          { "id": "d_stipend", "label": "stipend", "shape": "decision", "tappable": true },
+          { "id": "n_patched", "label": "patched", "shape": "end", "tappable": true }
+        ],
+        "edges": [
+          { "from": "n_onsite", "to": "d_loc", "label": "readCity" },
+          { "from": "d_loc", "to": "n_city", "label": "Yes present" },
+          { "from": "d_loc", "to": "n_remote", "label": "No ?? Remote" },
+          { "from": "n_onsite", "to": "d_stipend", "label": "stipend ??" },
+          { "from": "d_stipend", "to": "n_patched", "label": "Yes keep 0" }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Read present nested city directly past optional chaining check.",
-            "currentState": "onsiteJob",
+            "caption": "Read present nested city safely past optional chaining without crashes.",
+            "activeNodeId": "n_city",
+            "activeEdge": ["d_loc", "n_city"],
+            "visitedNodeIds": ["n_onsite", "d_loc"],
+            "branchLabel": { "out": 1 },
             "tone": "ok",
-            "transition": {
-              "from": "onsiteJob",
-              "to": "onsiteJob",
-              "label": { "out": 1 }
+            "values": {
+              "n_onsite": { "var": "onsiteJob", "line": 10 },
+              "d_loc": { "text": "job.location?.city" },
+              "n_city": { "out": 1 }
+            },
+            "tones": {
+              "n_onsite": "data",
+              "d_loc": "data",
+              "n_city": "ok",
+              "n_remote": "idle",
+              "d_stipend": "idle",
+              "n_patched": "idle"
             }
           },
           {
             "at": "say3",
-            "caption": "Stop calmly on missing location and return nullish fallback text.",
-            "currentState": "remoteJob",
+            "caption": "Stop calmly on missing location and return the Remote fallback.",
+            "activeNodeId": "n_remote",
+            "activeEdge": ["d_loc", "n_remote"],
+            "visitedNodeIds": ["n_onsite", "d_loc"],
+            "branchLabel": { "out": 2 },
             "tone": "data",
-            "transition": {
-              "from": "onsiteJob",
-              "to": "remoteJob",
-              "label": { "out": 2 }
+            "values": {
+              "n_onsite": { "var": "remoteJob", "line": 11 },
+              "d_loc": { "text": "undefined" },
+              "n_remote": { "out": 2 }
+            },
+            "tones": {
+              "n_onsite": "data",
+              "d_loc": "data",
+              "n_city": "ok",
+              "n_remote": "ok",
+              "d_stipend": "idle",
+              "n_patched": "idle"
             }
           },
           {
             "at": "say4",
-            "caption": "Check strictly for null or undefined while preserving stipend.",
-            "currentState": "stipend",
+            "caption": "Preserve valid zero stipend with nullish coalescing instead of OR.",
+            "activeNodeId": "d_stipend",
+            "activeEdge": ["n_onsite", "d_stipend"],
+            "visitedNodeIds": ["n_onsite", "d_loc", "n_city", "n_remote"],
+            "branchLabel": { "out": 3 },
             "tone": "ok",
-            "transition": {
-              "from": "remoteJob",
-              "to": "stipend",
-              "label": { "out": 3 }
+            "values": {
+              "n_onsite": { "var": "onsiteJob", "line": 10 },
+              "d_stipend": { "out": 3 }
+            },
+            "tones": {
+              "n_onsite": "ok",
+              "d_loc": "ok",
+              "n_city": "ok",
+              "n_remote": "ok",
+              "d_stipend": "ok",
+              "n_patched": "idle"
             }
           },
           {
-            "at": "say7",
-            "caption": "Set dynamic bracket key safely and check own property.",
-            "currentState": "patched",
+            "at": "say9",
+            "caption": "Add status dynamically on patched and verify it with Object.hasOwn.",
+            "activeNodeId": "n_patched",
+            "activeEdge": ["d_stipend", "n_patched"],
+            "visitedNodeIds": ["n_onsite", "d_loc", "n_city", "n_remote", "d_stipend"],
+            "branchLabel": { "out": 4 },
             "tone": "ok",
-            "transition": {
-              "from": "stipend",
-              "to": "patched",
-              "label": { "out": 4 }
+            "values": {
+              "n_onsite": { "var": "remoteJob", "line": 11 },
+              "d_stipend": { "out": 3 },
+              "n_patched": { "var": "patched", "line": 12 }
+            },
+            "tones": {
+              "n_onsite": "ok",
+              "d_loc": "ok",
+              "n_city": "ok",
+              "n_remote": "ok",
+              "d_stipend": "ok",
+              "n_patched": "ok"
             }
           }
         ]
       },
       "filled": {
-        "template": "states",
-        "title": "Optional Chaining (?.) vs Nullish Fallback (??) & Dynamic Keys",
-        "states": [
-          { "id": "onsiteJob", "label": "onsiteJob" },
-          { "id": "remoteJob", "label": "remoteJob" },
-          { "id": "stipend", "label": "stipend" },
-          { "id": "patched", "label": "patched" }
+        "template": "decision-flow",
+        "title": "Optional Chaining (?.), Nullish (??) & Dynamic Keys",
+        "nodes": [
+          { "id": "n_onsite", "label": "onsiteJob", "shape": "start", "tappable": true },
+          { "id": "d_loc", "label": "location", "shape": "decision", "tappable": true },
+          { "id": "n_city", "label": "Bengaluru", "shape": "end", "tappable": true },
+          { "id": "n_remote", "label": "Remote", "shape": "end", "tappable": true },
+          { "id": "d_stipend", "label": "stipend", "shape": "decision", "tappable": true },
+          { "id": "n_patched", "label": "patched", "shape": "end", "tappable": true }
+        ],
+        "edges": [
+          { "from": "n_onsite", "to": "d_loc", "label": "readCity" },
+          { "from": "d_loc", "to": "n_city", "label": "Yes present" },
+          { "from": "d_loc", "to": "n_remote", "label": "No ?? Remote" },
+          { "from": "n_onsite", "to": "d_stipend", "label": "stipend ??" },
+          { "from": "d_stipend", "to": "n_patched", "label": "Yes keep 0" }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Read present nested city directly past optional chaining check.",
-            "currentState": "onsiteJob",
+            "caption": "Read present nested city safely past optional chaining without crashes.",
+            "activeNodeId": "n_city",
+            "activeEdge": ["d_loc", "n_city"],
+            "visitedNodeIds": ["n_onsite", "d_loc"],
+            "branchLabel": "Onsite city: Bengaluru",
             "tone": "ok",
-            "transition": {
-              "from": "onsiteJob",
-              "to": "onsiteJob",
-              "label": "Onsite city: Bengaluru"
+            "values": {
+              "n_onsite": "{\"title\":\"Dev\",\"stipend\":0,\"location\":{\"city\"…",
+              "d_loc": "job.location?.city",
+              "n_city": "Onsite city: Bengaluru"
+            },
+            "tones": {
+              "n_onsite": "data",
+              "d_loc": "data",
+              "n_city": "ok",
+              "n_remote": "idle",
+              "d_stipend": "idle",
+              "n_patched": "idle"
             }
           },
           {
             "at": "say3",
-            "caption": "Stop calmly on missing location and return nullish fallback text.",
-            "currentState": "remoteJob",
+            "caption": "Stop calmly on missing location and return the Remote fallback.",
+            "activeNodeId": "n_remote",
+            "activeEdge": ["d_loc", "n_remote"],
+            "visitedNodeIds": ["n_onsite", "d_loc"],
+            "branchLabel": "Remote fallback: Remote",
             "tone": "data",
-            "transition": {
-              "from": "onsiteJob",
-              "to": "remoteJob",
-              "label": "Remote fallback: Remote"
+            "values": {
+              "n_onsite": "{\"title\":\"QA\",\"stipend\":0}",
+              "d_loc": "undefined",
+              "n_remote": "Remote fallback: Remote"
+            },
+            "tones": {
+              "n_onsite": "data",
+              "d_loc": "data",
+              "n_city": "ok",
+              "n_remote": "ok",
+              "d_stipend": "idle",
+              "n_patched": "idle"
             }
           },
           {
             "at": "say4",
-            "caption": "Check strictly for null or undefined while preserving stipend.",
-            "currentState": "stipend",
+            "caption": "Preserve valid zero stipend with nullish coalescing instead of OR.",
+            "activeNodeId": "d_stipend",
+            "activeEdge": ["n_onsite", "d_stipend"],
+            "visitedNodeIds": ["n_onsite", "d_loc", "n_city", "n_remote"],
+            "branchLabel": "Zero stipend kept by ??: 0",
             "tone": "ok",
-            "transition": {
-              "from": "remoteJob",
-              "to": "stipend",
-              "label": "Zero stipend kept by ??: 0"
+            "values": {
+              "n_onsite": "{\"title\":\"Dev\",\"stipend\":0,\"location\":{\"city\"…",
+              "d_stipend": "Zero stipend kept by ??: 0"
+            },
+            "tones": {
+              "n_onsite": "ok",
+              "d_loc": "ok",
+              "n_city": "ok",
+              "n_remote": "ok",
+              "d_stipend": "ok",
+              "n_patched": "idle"
             }
           },
           {
-            "at": "say7",
-            "caption": "Set dynamic bracket key safely and check own property.",
-            "currentState": "patched",
+            "at": "say9",
+            "caption": "Add status dynamically on patched and verify it with Object.hasOwn.",
+            "activeNodeId": "n_patched",
+            "activeEdge": ["d_stipend", "n_patched"],
+            "visitedNodeIds": ["n_onsite", "d_loc", "n_city", "n_remote", "d_stipend"],
+            "branchLabel": "Dynamic key & hasOwn: interview | true",
             "tone": "ok",
-            "transition": {
-              "from": "stipend",
-              "to": "patched",
-              "label": "Dynamic key & hasOwn: interview | true"
+            "values": {
+              "n_onsite": "{\"title\":\"QA\",\"stipend\":0}",
+              "d_stipend": "Zero stipend kept by ??: 0",
+              "n_patched": "{\"title\":\"QA\",\"stipend\":0,\"status\":\"interview…"
+            },
+            "tones": {
+              "n_onsite": "ok",
+              "d_loc": "ok",
+              "n_city": "ok",
+              "n_remote": "ok",
+              "d_stipend": "ok",
+              "n_patched": "ok"
             }
           }
         ]

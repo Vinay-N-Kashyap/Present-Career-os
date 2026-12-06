@@ -13,6 +13,9 @@ import {
   ComponentTreeTemplate,
   WorkflowTemplate,
   WireframeTemplate,
+  DecisionFlowTemplate,
+  ArchitectureMapTemplate,
+  AnalogySceneTemplate,
 } from '../src/app/quests/lesson/components/visuals';
 
 describe('V-05: Visual Templates & VisualStage Rendering', () => {
@@ -183,5 +186,67 @@ describe('V-05: Visual Templates & VisualStage Rendering', () => {
     );
     assert.ok(flexHtml.includes('&lt;header&gt;') || flexHtml.includes('<header>'));
     assert.ok(flexHtml.includes('&lt;main&gt;') || flexHtml.includes('<main>'));
+  });
+
+  it('renders DecisionFlowTemplate, ArchitectureMapTemplate, and AnalogySceneTemplate without error', () => {
+    const dfHtml = renderToStaticMarkup(
+      React.createElement(DecisionFlowTemplate, {
+        nodes: [
+          { id: 'start', label: 'Input', shape: 'start' },
+          { id: 'cond', label: 'valid', shape: 'decision' },
+          { id: 'end', label: 'Done', shape: 'end' },
+        ],
+        edges: [
+          { from: 'start', to: 'cond' },
+          { from: 'cond', to: 'end', label: 'Yes' },
+        ],
+        step: {
+          at: 'say1',
+          caption: 'Route valid payload.',
+          activeNodeId: 'cond',
+          activeEdge: ['cond', 'end'],
+          values: { cond: 'true' },
+        },
+      })
+    );
+    assert.ok(dfHtml.includes('data-testid="decision-flow-template-root"'));
+    assert.ok(dfHtml.includes('Yes'));
+
+    const archHtml = renderToStaticMarkup(
+      React.createElement(ArchitectureMapTemplate, {
+        groups: [{ id: 'g1', label: 'Client' }, { id: 'g2', label: 'Server' }],
+        nodes: [
+          { id: 'n1', label: 'Browser', groupId: 'g1' },
+          { id: 'n2', label: 'API', groupId: 'g2' },
+        ],
+        edges: [{ from: 'n1', to: 'n2', label: 'HTTP' }],
+        step: {
+          at: 'say1',
+          caption: 'Client calls API.',
+          activeEdge: ['n1', 'n2'],
+          packetLabel: 'GET /jobs',
+        },
+      })
+    );
+    assert.ok(archHtml.includes('data-testid="architecture-map-template-root"'));
+    assert.ok(archHtml.includes('GET /jobs'));
+
+    const sceneHtml = renderToStaticMarkup(
+      React.createElement(AnalogySceneTemplate, {
+        sceneType: 'family-tree',
+        nodes: [
+          { id: 'p', label: 'App' },
+          { id: 'c', label: 'Card', parentId: 'p' },
+        ],
+        step: {
+          at: 'say1',
+          caption: 'Parent passes props down.',
+          activeId: 'c',
+          callout: 'title="Engineer"',
+        },
+      })
+    );
+    assert.ok(sceneHtml.includes('data-testid="analogy-scene-template-root"'));
+    assert.ok(sceneHtml.includes('data-scene-type="family-tree"'));
   });
 });

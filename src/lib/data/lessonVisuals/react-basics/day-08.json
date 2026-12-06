@@ -2,120 +2,199 @@
   "schemaVersion": 1,
   "prefix": "react-basics",
   "day": 8,
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "What Is a React Component? PascalCase Functions That Return UI",
       "codeHash": "c85bcd499184aed788621934751df96df14f8a6a60a2a4bfcf6342b58c7d46d5",
       "spec": {
-        "template": "flow",
-        "title": "PascalCase React Component Input to UI Flow",
+        "template": "component-tree",
+        "title": "PascalCase Component Tree: App Passing Props to Greeting",
         "nodes": [
-          { "id": "props", "label": "props", "tappable": true },
-          { "id": "Greeting", "label": "Greeting", "tappable": true },
-          { "id": "renderGreeting", "label": "renderGreeting", "tappable": true }
+          {
+            "id": "App",
+            "name": "<App />",
+            "tone": "idle"
+          },
+          {
+            "id": "HtmlTag",
+            "name": "<h1>",
+            "tone": "idle"
+          },
+          {
+            "id": "Greeting",
+            "name": "<Greeting />",
+            "props": {
+              "name": "Asha"
+            },
+            "tone": "data"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Pass input props cleanly into a JavaScript UI component.",
-            "values": {
-              "props": { "text": "props" },
-              "Greeting": { "var": "Greeting", "line": 2 },
-              "renderGreeting": { "text": "" }
+            "caption": "Pass input props from App into Greeting to return screen UI.",
+            "activeId": "Greeting",
+            "reRenderingIds": [
+              "Greeting"
+            ],
+            "propsPassed": {
+              "from": "App",
+              "to": "Greeting",
+              "propName": "name",
+              "value": {
+                "out": 1
+              }
             },
-            "tones": { "props": "data", "Greeting": "data", "renderGreeting": "idle" },
-            "arrows": [["props", "Greeting"]]
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Capitalize custom component names while HTML tags stay lowercase.",
-            "values": {
-              "props": { "text": "Greeting" },
-              "Greeting": { "out": 4 },
-              "renderGreeting": { "text": "" }
+            "caption": "Start custom Greeting in PascalCase while built-in HTML stays lowercase.",
+            "activeId": "Greeting",
+            "reRenderingIds": [
+              "Greeting",
+              "HtmlTag"
+            ],
+            "propsPassed": {
+              "from": "App",
+              "to": "Greeting",
+              "propName": "pascalCase",
+              "value": {
+                "out": 4
+              }
             },
-            "tones": { "props": "ok", "Greeting": "ok", "renderGreeting": "idle" },
-            "arrows": [["props", "Greeting"]]
+            "tone": "ok"
           },
           {
             "at": "say6",
-            "caption": "Trace Greeting producing clean headings for Asha and Ravi.",
-            "values": {
-              "props": { "text": "Asha" },
-              "Greeting": { "out": 1 },
-              "renderGreeting": { "out": 2 }
+            "caption": "Reuse Greeting cleanly with Ravi props to stamp a fresh heading.",
+            "activeId": "Greeting",
+            "reRenderingIds": [
+              "Greeting"
+            ],
+            "propsPassed": {
+              "from": "App",
+              "to": "Greeting",
+              "propName": "name",
+              "value": {
+                "out": 2
+              }
             },
-            "tones": { "props": "data", "Greeting": "ok", "renderGreeting": "ok" },
-            "arrows": [["props", "Greeting"], ["Greeting", "renderGreeting"]]
+            "tone": "data"
           },
           {
             "at": "say12",
-            "caption": "Confirm Greeting output matches Priya heading with capital start.",
-            "values": {
-              "props": { "text": "Priya" },
-              "Greeting": { "out": 4 },
-              "renderGreeting": { "out": 3 }
+            "caption": "Verify Greeting produces the exact Priya heading with a capital start.",
+            "activeId": "Greeting",
+            "reRenderingIds": [
+              "App",
+              "Greeting",
+              "HtmlTag"
+            ],
+            "propsPassed": {
+              "from": "App",
+              "to": "Greeting",
+              "propName": "name",
+              "value": {
+                "out": 1
+              }
             },
-            "tones": { "props": "ok", "Greeting": "ok", "renderGreeting": "ok" },
-            "arrows": [["props", "Greeting"], ["Greeting", "renderGreeting"]]
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "PascalCase React Component Input to UI Flow",
+        "template": "component-tree",
+        "title": "PascalCase Component Tree: App Passing Props to Greeting",
         "nodes": [
-          { "id": "props", "label": "props", "tappable": true },
-          { "id": "Greeting", "label": "Greeting", "tappable": true },
-          { "id": "renderGreeting", "label": "renderGreeting", "tappable": true }
+          {
+            "id": "App",
+            "name": "<App />",
+            "tone": "idle"
+          },
+          {
+            "id": "HtmlTag",
+            "name": "<h1>",
+            "tone": "idle"
+          },
+          {
+            "id": "Greeting",
+            "name": "<Greeting />",
+            "props": {
+              "name": "Asha"
+            },
+            "tone": "data"
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Pass input props cleanly into a JavaScript UI component.",
-            "values": {
-              "props": "{ name: 'Asha' }",
-              "Greeting": "function Greeting({ name })",
-              "renderGreeting": "(waiting)"
+            "caption": "Pass input props from App into Greeting to return screen UI.",
+            "activeId": "Greeting",
+            "reRenderingIds": [
+              "Greeting"
+            ],
+            "propsPassed": {
+              "from": "App",
+              "to": "Greeting",
+              "propName": "name",
+              "value": "First render: <h1>Hello, Asha</h1>"
             },
-            "tones": { "props": "data", "Greeting": "data", "renderGreeting": "idle" },
-            "arrows": [["props", "Greeting"]]
+            "tone": "data"
           },
           {
             "at": "say4",
-            "caption": "Capitalize custom component names while HTML tags stay lowercase.",
-            "values": {
-              "props": "<Greeting /> = component | <h1> = HTML",
-              "Greeting": "Is PascalCase valid? true",
-              "renderGreeting": "(returns JSX tag)"
+            "caption": "Start custom Greeting in PascalCase while built-in HTML stays lowercase.",
+            "activeId": "Greeting",
+            "reRenderingIds": [
+              "Greeting",
+              "HtmlTag"
+            ],
+            "propsPassed": {
+              "from": "App",
+              "to": "Greeting",
+              "propName": "pascalCase",
+              "value": "Is PascalCase valid? true"
             },
-            "tones": { "props": "ok", "Greeting": "ok", "renderGreeting": "idle" },
-            "arrows": [["props", "Greeting"]]
+            "tone": "ok"
           },
           {
             "at": "say6",
-            "caption": "Trace Greeting producing clean headings for Asha and Ravi.",
-            "values": {
-              "props": "'Asha' / 'Ravi'",
-              "Greeting": "First render: <h1>Hello, Asha</h1>",
-              "renderGreeting": "Second render: <h1>Hello, Ravi</h1>"
+            "caption": "Reuse Greeting cleanly with Ravi props to stamp a fresh heading.",
+            "activeId": "Greeting",
+            "reRenderingIds": [
+              "Greeting"
+            ],
+            "propsPassed": {
+              "from": "App",
+              "to": "Greeting",
+              "propName": "name",
+              "value": "Second render: <h1>Hello, Ravi</h1>"
             },
-            "tones": { "props": "data", "Greeting": "ok", "renderGreeting": "ok" },
-            "arrows": [["props", "Greeting"], ["Greeting", "renderGreeting"]]
+            "tone": "data"
           },
           {
             "at": "say12",
-            "caption": "Confirm Greeting output matches Priya heading with capital start.",
-            "values": {
-              "props": "{ name: 'Priya' }",
-              "Greeting": "Is PascalCase valid? true",
-              "renderGreeting": "Third render: <h1>Hello, Priya</h1>"
+            "caption": "Verify Greeting produces the exact Priya heading with a capital start.",
+            "activeId": "Greeting",
+            "reRenderingIds": [
+              "App",
+              "Greeting",
+              "HtmlTag"
+            ],
+            "propsPassed": {
+              "from": "App",
+              "to": "Greeting",
+              "propName": "name",
+              "value": "First render: <h1>Hello, Asha</h1>"
             },
-            "tones": { "props": "ok", "Greeting": "ok", "renderGreeting": "ok" },
-            "arrows": [["props", "Greeting"], ["Greeting", "renderGreeting"]]
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -124,71 +203,87 @@
       "codeHash": "bbb2a2d4d0655e3c7c14a8cef4e522fd2f892dcfa7367706dbba317f0b4f091c",
       "spec": {
         "template": "compare",
-        "title": "Valid JSX Expressions vs Escaped Quoted Strings",
-        "leftLabel": "Broken Quoted String or $",
-        "rightLabel": "Valid JSX {expression}",
+        "title": "Real JSX Tag Expressions vs Quoted String Trap",
+        "leftLabel": "Real JSX Tag",
+        "rightLabel": "Quoted String Trap",
         "steps": [
           {
-            "at": "say3",
-            "caption": "Open curly braces inside JSX to evaluate live JavaScript.",
+            "at": "say4",
+            "caption": "Use bare curly braces in JSX without typing a template dollar sign.",
             "left": {
-              "code": "<li>${title}</li>",
-              "result": { "text": "JSX" },
-              "tone": "error",
+              "code": "<li>{title} - {company}</li>",
+              "result": {
+                "out": 1
+              },
+              "tone": "ok",
               "checks": []
             },
             "right": {
-              "code": "<li>{title} - {company}</li>",
-              "result": { "out": 1 },
-              "tone": "ok",
+              "code": "<li>${title}</li>",
+              "result": {
+                "text": "$Dev"
+              },
+              "tone": "error",
               "checks": []
             }
           },
           {
             "at": "say5",
-            "caption": "Verify spacing around dash stays accurate between title and company.",
+            "caption": "Preserve exact single spaces around the dash inside JobItem markup.",
             "left": {
-              "code": "<li>{title}-{company}</li>",
-              "result": { "text": "Dev" },
-              "tone": "idle",
+              "code": "simulateJobItemJsx({ title: 'Designer', company: 'Wipro' })",
+              "result": {
+                "out": 2
+              },
+              "tone": "ok",
               "checks": []
             },
             "right": {
-              "code": "<li>{title} - {company}</li>",
-              "result": { "out": 2 },
-              "tone": "ok",
+              "code": "<li>{title}-{company}</li>",
+              "result": {
+                "text": "Dev-TCS"
+              },
+              "tone": "idle",
               "checks": []
             }
           },
           {
             "at": "say6",
-            "caption": "Avoid returning quoted markup strings that React must escape.",
+            "caption": "Return unquoted JSX tags so React never escapes them as raw strings.",
             "left": {
-              "code": "return `<li>${title} - ${company}</li>`;",
-              "result": { "out": 3 },
-              "tone": "error",
+              "code": "return <li>{title} - {company}</li>;",
+              "result": {
+                "out": 1
+              },
+              "tone": "ok",
               "checks": []
             },
             "right": {
-              "code": "return <li>{title} - {company}</li>;",
-              "result": { "out": 1 },
-              "tone": "ok",
+              "code": "return `<li>${title} - ${company}</li>`;",
+              "result": {
+                "out": 3
+              },
+              "tone": "error",
               "checks": []
             }
           },
           {
             "at": "say10",
-            "caption": "Trace escapeTextLikeReact escaping string tags safely on screen.",
+            "caption": "Compare simulateJobItemJsx live tags against brokenQuotedReturn output.",
             "left": {
-              "code": "brokenQuotedReturn({ title: 'Dev', company: 'TCS' })",
-              "result": { "out": 3 },
-              "tone": "error",
+              "code": "simulateJobItemJsx({ title: 'Dev', company: 'TCS' })",
+              "result": {
+                "out": 1
+              },
+              "tone": "ok",
               "checks": []
             },
             "right": {
-              "code": "simulateJobItemJsx({ title: 'Dev', company: 'TCS' })",
-              "result": { "out": 1 },
-              "tone": "ok",
+              "code": "brokenQuotedReturn({ title: 'Dev', company: 'TCS' })",
+              "result": {
+                "out": 3
+              },
+              "tone": "error",
               "checks": []
             }
           }
@@ -196,75 +291,76 @@
       },
       "filled": {
         "template": "compare",
-        "title": "Valid JSX Expressions vs Escaped Quoted Strings",
-        "leftLabel": "Broken Quoted String or $",
-        "rightLabel": "Valid JSX {expression}",
+        "title": "Real JSX Tag Expressions vs Quoted String Trap",
+        "leftLabel": "Real JSX Tag",
+        "rightLabel": "Quoted String Trap",
         "steps": [
           {
-            "at": "say3",
-            "caption": "Open curly braces inside JSX to evaluate live JavaScript.",
+            "at": "say4",
+            "caption": "Use bare curly braces in JSX without typing a template dollar sign.",
             "left": {
-              "code": "<li>${title}</li>",
-              "result": "Prints literal '$' before name in JSX!",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
               "code": "<li>{title} - {company}</li>",
               "result": "JSX list item 1: <li>Dev - TCS</li>",
               "tone": "ok",
+              "checks": []
+            },
+            "right": {
+              "code": "<li>${title}</li>",
+              "result": "$Dev",
+              "tone": "error",
               "checks": []
             }
           },
           {
             "at": "say5",
-            "caption": "Verify spacing around dash stays accurate between title and company.",
+            "caption": "Preserve exact single spaces around the dash inside JobItem markup.",
             "left": {
-              "code": "<li>{title}-{company}</li>",
-              "result": "Missing spaces ('Dev-TCS') fails test",
-              "tone": "idle",
+              "code": "simulateJobItemJsx({ title: 'Designer', company: 'Wipro' })",
+              "result": "JSX list item 2: <li>Designer - Wipro</li>",
+              "tone": "ok",
               "checks": []
             },
             "right": {
-              "code": "<li>{title} - {company}</li>",
-              "result": "JSX list item 2: <li>Designer - Wipro</li>",
-              "tone": "ok",
+              "code": "<li>{title}-{company}</li>",
+              "result": "Dev-TCS",
+              "tone": "idle",
               "checks": []
             }
           },
           {
             "at": "say6",
-            "caption": "Avoid returning quoted markup strings that React must escape.",
+            "caption": "Return unquoted JSX tags so React never escapes them as raw strings.",
             "left": {
-              "code": "return `<li>${title} - ${company}</li>`;",
-              "result": "Quoted string trap: &lt;li&gt;Dev - TCS&lt;/li&gt;",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
               "code": "return <li>{title} - {company}</li>;",
               "result": "JSX list item 1: <li>Dev - TCS</li>",
               "tone": "ok",
+              "checks": []
+            },
+            "right": {
+              "code": "return `<li>${title} - ${company}</li>`;",
+              "result": "Quoted string trap: &lt;li&gt;Dev - TCS&lt;/li&gt;",
+              "tone": "error",
               "checks": []
             }
           },
           {
             "at": "say10",
-            "caption": "Trace escapeTextLikeReact escaping string tags safely on screen.",
+            "caption": "Compare simulateJobItemJsx live tags against brokenQuotedReturn output.",
             "left": {
-              "code": "brokenQuotedReturn({ title: 'Dev', company: 'TCS' })",
-              "result": "Quoted string trap: &lt;li&gt;Dev - TCS&lt;/li&gt;",
-              "tone": "error",
-              "checks": []
-            },
-            "right": {
               "code": "simulateJobItemJsx({ title: 'Dev', company: 'TCS' })",
               "result": "JSX list item 1: <li>Dev - TCS</li>",
               "tone": "ok",
               "checks": []
+            },
+            "right": {
+              "code": "brokenQuotedReturn({ title: 'Dev', company: 'TCS' })",
+              "result": "Quoted string trap: &lt;li&gt;Dev - TCS&lt;/li&gt;",
+              "tone": "error",
+              "checks": []
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -272,104 +368,415 @@
       "partTitle": "Three Golden JSX Rules: One Root Tag, Closed Tags, and className",
       "codeHash": "53210dab500906d1ee60d27c72ca6538867554920da0c3d6facf596d3e6f4aed",
       "spec": {
-        "template": "boxes",
-        "title": "JSX className Mapping and Zero Render Guard",
-        "boxes": [
-          { "id": "formatAttrName", "label": "formatAttrName", "tappable": true },
-          { "id": "renderSlot", "label": "renderSlot", "tappable": true },
-          { "id": "jobCount", "label": "jobCount", "tappable": true }
+        "template": "decision-flow",
+        "title": "JSX Attribute Mapping & Zero Short-Circuit Guard",
+        "nodes": [
+          {
+            "id": "n_attr",
+            "label": "formatAttrName",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_attr",
+            "label": "className",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_for",
+            "label": "htmlFor",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "d_guard",
+            "label": "jobCount",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_zero",
+            "label": "Zero",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_clean",
+            "label": "renderSlot",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_attr",
+            "to": "d_attr",
+            "label": "htmlAttr"
+          },
+          {
+            "from": "d_attr",
+            "to": "n_for",
+            "label": "for -> htmlFor"
+          },
+          {
+            "from": "n_for",
+            "to": "d_guard",
+            "label": "renderSlot"
+          },
+          {
+            "from": "d_guard",
+            "to": "n_zero",
+            "label": "No raw 0"
+          },
+          {
+            "from": "d_guard",
+            "to": "n_clean",
+            "label": "Yes hide 0"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Convert reserved class attribute cleanly into JSX className.",
-            "values": {
-              "formatAttrName": { "out": 1 },
-              "renderSlot": { "text": "" },
-              "jobCount": { "var": "jobCount", "line": 15 }
+            "caption": "Map reserved HTML class and for attributes into className and htmlFor.",
+            "activeNodeId": "d_attr",
+            "activeEdge": [
+              "n_attr",
+              "d_attr"
+            ],
+            "visitedNodeIds": [
+              "n_attr"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "formatAttrName": "ok", "renderSlot": "idle", "jobCount": "data" }
+            "tone": "ok",
+            "values": {
+              "n_attr": {
+                "text": "htmlAttr === 'class'"
+              },
+              "d_attr": {
+                "out": 1
+              },
+              "n_for": {
+                "out": 2
+              },
+              "d_guard": {
+                "var": "jobCount",
+                "line": 15
+              }
+            },
+            "tones": {
+              "n_attr": "data",
+              "d_attr": "ok",
+              "n_for": "ok",
+              "d_guard": "idle",
+              "n_zero": "idle",
+              "n_clean": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Notice booleans and null cleanly render nothing inside braces.",
-            "values": {
-              "formatAttrName": { "out": 2 },
-              "renderSlot": { "out": 3 },
-              "jobCount": { "text": "false" }
+            "caption": "Render booleans and null as empty slots inside curly brace expressions.",
+            "activeNodeId": "n_clean",
+            "activeEdge": [
+              "d_guard",
+              "n_clean"
+            ],
+            "visitedNodeIds": [
+              "n_attr",
+              "d_attr",
+              "n_for",
+              "d_guard"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "formatAttrName": "data", "renderSlot": "ok", "jobCount": "idle" }
+            "tone": "ok",
+            "values": {
+              "n_for": {
+                "out": 2
+              },
+              "d_guard": {
+                "text": "false"
+              },
+              "n_clean": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "n_attr": "ok",
+              "d_attr": "ok",
+              "n_for": "ok",
+              "d_guard": "data",
+              "n_zero": "idle",
+              "n_clean": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Prevent visible stray number when empty list triggers short-circuit.",
-            "values": {
-              "formatAttrName": { "text": "className" },
-              "renderSlot": { "out": 4 },
-              "jobCount": { "text": "0" }
+            "caption": "Catch raw numeric short-circuits that print a stray visible zero text.",
+            "activeNodeId": "n_zero",
+            "activeEdge": [
+              "d_guard",
+              "n_zero"
+            ],
+            "visitedNodeIds": [
+              "n_attr",
+              "d_attr",
+              "n_for",
+              "d_guard"
+            ],
+            "branchLabel": {
+              "out": 4
             },
-            "tones": { "formatAttrName": "data", "renderSlot": "error", "jobCount": "error" }
+            "tone": "error",
+            "values": {
+              "d_guard": {
+                "var": "jobCount",
+                "line": 15
+              },
+              "n_zero": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "n_attr": "ok",
+              "d_attr": "ok",
+              "n_for": "ok",
+              "d_guard": "error",
+              "n_zero": "error",
+              "n_clean": "idle"
+            }
           },
           {
             "at": "say9",
-            "caption": "Trace mapped htmlFor and jobCount boolean hiding visible string.",
+            "caption": "Guard empty counts with a boolean check so renderSlot hides zero cleanly.",
+            "activeNodeId": "n_clean",
+            "activeEdge": [
+              "d_guard",
+              "n_clean"
+            ],
+            "visitedNodeIds": [
+              "n_attr",
+              "d_attr",
+              "n_for",
+              "d_guard"
+            ],
+            "branchLabel": "Yes hide 0",
+            "tone": "ok",
             "values": {
-              "formatAttrName": { "out": 1 },
-              "renderSlot": { "out": 5 },
-              "jobCount": { "var": "jobCount", "line": 15 }
+              "n_attr": {
+                "out": 1
+              },
+              "n_for": {
+                "out": 2
+              },
+              "d_guard": {
+                "var": "jobCount",
+                "line": 15
+              },
+              "n_clean": {
+                "out": 5
+              }
             },
-            "tones": { "formatAttrName": "ok", "renderSlot": "ok", "jobCount": "ok" }
+            "tones": {
+              "n_attr": "ok",
+              "d_attr": "ok",
+              "n_for": "ok",
+              "d_guard": "data",
+              "n_zero": "idle",
+              "n_clean": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "JSX className Mapping and Zero Render Guard",
-        "boxes": [
-          { "id": "formatAttrName", "label": "formatAttrName", "tappable": true },
-          { "id": "renderSlot", "label": "renderSlot", "tappable": true },
-          { "id": "jobCount", "label": "jobCount", "tappable": true }
+        "template": "decision-flow",
+        "title": "JSX Attribute Mapping & Zero Short-Circuit Guard",
+        "nodes": [
+          {
+            "id": "n_attr",
+            "label": "formatAttrName",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "d_attr",
+            "label": "className",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_for",
+            "label": "htmlFor",
+            "shape": "process",
+            "tappable": true
+          },
+          {
+            "id": "d_guard",
+            "label": "jobCount",
+            "shape": "decision",
+            "tappable": true
+          },
+          {
+            "id": "n_zero",
+            "label": "Zero",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "n_clean",
+            "label": "renderSlot",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n_attr",
+            "to": "d_attr",
+            "label": "htmlAttr"
+          },
+          {
+            "from": "d_attr",
+            "to": "n_for",
+            "label": "for -> htmlFor"
+          },
+          {
+            "from": "n_for",
+            "to": "d_guard",
+            "label": "renderSlot"
+          },
+          {
+            "from": "d_guard",
+            "to": "n_zero",
+            "label": "No raw 0"
+          },
+          {
+            "from": "d_guard",
+            "to": "n_clean",
+            "label": "Yes hide 0"
+          }
         ],
         "steps": [
           {
             "at": "say4",
-            "caption": "Convert reserved class attribute cleanly into JSX className.",
+            "caption": "Map reserved HTML class and for attributes into className and htmlFor.",
+            "activeNodeId": "d_attr",
+            "activeEdge": [
+              "n_attr",
+              "d_attr"
+            ],
+            "visitedNodeIds": [
+              "n_attr"
+            ],
+            "branchLabel": "JSX CSS attribute: className",
+            "tone": "ok",
             "values": {
-              "formatAttrName": "JSX CSS attribute: className",
-              "renderSlot": "(waiting)",
-              "jobCount": "0"
+              "n_attr": "htmlAttr === 'class'",
+              "d_attr": "JSX CSS attribute: className",
+              "n_for": "JSX label attribute: htmlFor",
+              "d_guard": "0"
             },
-            "tones": { "formatAttrName": "ok", "renderSlot": "idle", "jobCount": "data" }
+            "tones": {
+              "n_attr": "data",
+              "d_attr": "ok",
+              "n_for": "ok",
+              "d_guard": "idle",
+              "n_zero": "idle",
+              "n_clean": "idle"
+            }
           },
           {
             "at": "say5",
-            "caption": "Notice booleans and null cleanly render nothing inside braces.",
+            "caption": "Render booleans and null as empty slots inside curly brace expressions.",
+            "activeNodeId": "n_clean",
+            "activeEdge": [
+              "d_guard",
+              "n_clean"
+            ],
+            "visitedNodeIds": [
+              "n_attr",
+              "d_attr",
+              "n_for",
+              "d_guard"
+            ],
+            "branchLabel": "False renders: \"\"",
+            "tone": "ok",
             "values": {
-              "formatAttrName": "JSX label attribute: htmlFor",
-              "renderSlot": "False renders: \"\" (renders nothing!)",
-              "jobCount": "false / null / undefined -> invisible"
+              "n_for": "JSX label attribute: htmlFor",
+              "d_guard": "false",
+              "n_clean": "False renders: \"\""
             },
-            "tones": { "formatAttrName": "data", "renderSlot": "ok", "jobCount": "idle" }
+            "tones": {
+              "n_attr": "ok",
+              "d_attr": "ok",
+              "n_for": "ok",
+              "d_guard": "data",
+              "n_zero": "idle",
+              "n_clean": "ok"
+            }
           },
           {
             "at": "say6",
-            "caption": "Prevent visible stray number when empty list triggers short-circuit.",
+            "caption": "Catch raw numeric short-circuits that print a stray visible zero text.",
+            "activeNodeId": "n_zero",
+            "activeEdge": [
+              "d_guard",
+              "n_zero"
+            ],
+            "visitedNodeIds": [
+              "n_attr",
+              "d_attr",
+              "n_for",
+              "d_guard"
+            ],
+            "branchLabel": "Zero renders visibly: \"0\"",
+            "tone": "error",
             "values": {
-              "formatAttrName": "Write jobs.length > 0 && ...",
-              "renderSlot": "Zero renders visibly: \"0\"",
-              "jobCount": "0 is visible text in JSX!"
+              "d_guard": "0",
+              "n_zero": "Zero renders visibly: \"0\""
             },
-            "tones": { "formatAttrName": "data", "renderSlot": "error", "jobCount": "error" }
+            "tones": {
+              "n_attr": "ok",
+              "d_attr": "ok",
+              "n_for": "ok",
+              "d_guard": "error",
+              "n_zero": "error",
+              "n_clean": "idle"
+            }
           },
           {
             "at": "say9",
-            "caption": "Trace mapped htmlFor and jobCount boolean hiding visible string.",
+            "caption": "Guard empty counts with a boolean check so renderSlot hides zero cleanly.",
+            "activeNodeId": "n_clean",
+            "activeEdge": [
+              "d_guard",
+              "n_clean"
+            ],
+            "visitedNodeIds": [
+              "n_attr",
+              "d_attr",
+              "n_for",
+              "d_guard"
+            ],
+            "branchLabel": "Yes hide 0",
+            "tone": "ok",
             "values": {
-              "formatAttrName": "className & htmlFor active",
-              "renderSlot": "Boolean check hides zero: \"\"",
-              "jobCount": "Safe boolean guard passes cleanly"
+              "n_attr": "JSX CSS attribute: className",
+              "n_for": "JSX label attribute: htmlFor",
+              "d_guard": "0",
+              "n_clean": "Boolean check hides zero: \"\""
             },
-            "tones": { "formatAttrName": "ok", "renderSlot": "ok", "jobCount": "ok" }
+            "tones": {
+              "n_attr": "ok",
+              "d_attr": "ok",
+              "n_for": "ok",
+              "d_guard": "data",
+              "n_zero": "idle",
+              "n_clean": "ok"
+            }
           }
         ]
       }
@@ -379,114 +786,314 @@
       "partTitle": "Destructuring Props Cleanly & Reading TypeScript Parameter Hints (: { ... })",
       "codeHash": "971ca5af45184dbdcddec78b0e1808ff3bbd4c195c7ccf12ea19131093ea2769",
       "spec": {
-        "template": "boxes",
-        "title": "Read-Only Props Destructuring & Pure Component Check",
-        "boxes": [
-          { "id": "props", "label": "props", "tappable": true },
-          { "id": "JobItem", "label": "JobItem", "tappable": true },
-          { "id": "sampleProps", "label": "sampleProps", "tappable": true },
-          { "id": "firstPass", "label": "firstPass", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Read-Only Props Gate: Frozen Inputs & Pure Renders",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "a_props",
+            "label": "sampleProps",
+            "role": "Frozen Box",
+            "tappable": true
+          },
+          {
+            "id": "a_item",
+            "label": "JobItem",
+            "role": "Pure Fn",
+            "tappable": true
+          },
+          {
+            "id": "a_first",
+            "label": "firstPass",
+            "role": "Render A",
+            "tappable": true
+          },
+          {
+            "id": "a_second",
+            "label": "secondPass",
+            "role": "Render B",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Destructure keys cleanly at function header without repeating props.",
-            "values": {
-              "props": { "var": "sampleProps", "line": 8 },
-              "JobItem": { "var": "JobItem", "line": 2 },
-              "sampleProps": { "text": "" },
-              "firstPass": { "out": 1 }
+            "caption": "Unpack title and company from sampleProps right in the header.",
+            "activeId": "a_item",
+            "activeIds": [
+              "a_props",
+              "a_item"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "props": "data", "JobItem": "ok", "sampleProps": "idle", "firstPass": "ok" }
+            "statusBadge": {
+              "var": "sampleProps",
+              "line": 8
+            },
+            "tone": "data",
+            "values": {
+              "a_props": {
+                "var": "sampleProps",
+                "line": 8
+              },
+              "a_item": {
+                "text": "{ title, company }"
+              },
+              "a_first": {
+                "var": "firstPass",
+                "line": 11
+              },
+              "a_second": {
+                "text": "JobItem"
+              }
+            },
+            "tones": {
+              "a_props": "data",
+              "a_item": "ok",
+              "a_first": "ok",
+              "a_second": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Separate JavaScript destructuring cleanly from editor string type hint.",
+            "caption": "Read left destructuring separately from right TypeScript string labels.",
+            "activeId": "a_item",
+            "activeIds": [
+              "a_props",
+              "a_item"
+            ],
+            "callout": "{ title, company }: { title: string }",
+            "statusBadge": "PASS: TypeScript label valid",
+            "tone": "ok",
             "values": {
-              "props": { "text": "props" },
-              "JobItem": { "text": "JobItem" },
-              "sampleProps": { "text": "string" },
-              "firstPass": { "out": 1 }
+              "a_props": {
+                "var": "sampleProps",
+                "line": 8
+              },
+              "a_item": {
+                "text": "string"
+              },
+              "a_first": {
+                "var": "firstPass",
+                "line": 11
+              },
+              "a_second": {
+                "var": "secondPass",
+                "line": 12
+              }
             },
-            "tones": { "props": "data", "JobItem": "data", "sampleProps": "ok", "firstPass": "data" }
+            "tones": {
+              "a_props": "ok",
+              "a_item": "ok",
+              "a_first": "data",
+              "a_second": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Keep incoming props untouched so repeated renders stay pure.",
-            "values": {
-              "props": { "var": "sampleProps", "line": 8 },
-              "JobItem": { "text": "JobItem" },
-              "sampleProps": { "out": 3 },
-              "firstPass": { "text": "" }
+            "caption": "Block mutations at the read-only gate so incoming props stay untouched.",
+            "activeId": "a_props",
+            "activeIds": [
+              "a_props",
+              "a_item"
+            ],
+            "callout": {
+              "out": 3
             },
-            "tones": { "props": "data", "JobItem": "data", "sampleProps": "ok", "firstPass": "idle" }
+            "statusBadge": "BLOCK: props.title = 'New'",
+            "tone": "error",
+            "values": {
+              "a_props": {
+                "text": "Object.freeze"
+              },
+              "a_item": {
+                "text": "props.title = 'New'"
+              },
+              "a_first": {
+                "var": "firstPass",
+                "line": 11
+              },
+              "a_second": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "a_props": "ok",
+              "a_item": "error",
+              "a_first": "idle",
+              "a_second": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Confirm frozen props produce identical deterministic output strings.",
-            "values": {
-              "props": { "var": "sampleProps", "line": 8 },
-              "JobItem": { "var": "secondPass", "line": 12 },
-              "sampleProps": { "out": 3 },
-              "firstPass": { "out": 2 }
+            "caption": "Confirm frozen sampleProps yields identical deterministic render passes.",
+            "activeId": "a_second",
+            "activeIds": [
+              "a_props",
+              "a_item",
+              "a_first",
+              "a_second"
+            ],
+            "callout": {
+              "out": 2
             },
-            "tones": { "props": "ok", "JobItem": "ok", "sampleProps": "ok", "firstPass": "ok" }
+            "statusBadge": "ALLOW: Pure & deterministic",
+            "tone": "ok",
+            "values": {
+              "a_props": {
+                "var": "sampleProps",
+                "line": 8
+              },
+              "a_item": {
+                "out": 3
+              },
+              "a_first": {
+                "var": "firstPass",
+                "line": 11
+              },
+              "a_second": {
+                "var": "secondPass",
+                "line": 12
+              }
+            },
+            "tones": {
+              "a_props": "ok",
+              "a_item": "ok",
+              "a_first": "ok",
+              "a_second": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Read-Only Props Destructuring & Pure Component Check",
-        "boxes": [
-          { "id": "props", "label": "props", "tappable": true },
-          { "id": "JobItem", "label": "JobItem", "tappable": true },
-          { "id": "sampleProps", "label": "sampleProps", "tappable": true },
-          { "id": "firstPass", "label": "firstPass", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Read-Only Props Gate: Frozen Inputs & Pure Renders",
+        "sceneType": "security-gate",
+        "actors": [
+          {
+            "id": "a_props",
+            "label": "sampleProps",
+            "role": "Frozen Box",
+            "tappable": true
+          },
+          {
+            "id": "a_item",
+            "label": "JobItem",
+            "role": "Pure Fn",
+            "tappable": true
+          },
+          {
+            "id": "a_first",
+            "label": "firstPass",
+            "role": "Render A",
+            "tappable": true
+          },
+          {
+            "id": "a_second",
+            "label": "secondPass",
+            "role": "Render B",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Destructure keys cleanly at function header without repeating props.",
+            "caption": "Unpack title and company from sampleProps right in the header.",
+            "activeId": "a_item",
+            "activeIds": [
+              "a_props",
+              "a_item"
+            ],
+            "callout": "First output: <li>Dev - TCS</li>",
+            "statusBadge": "{\"title\":\"Dev\",\"company\":\"TCS\"}",
+            "tone": "data",
             "values": {
-              "props": "{ title: 'Dev', company: 'TCS' }",
-              "JobItem": "Unpacks { title, company }",
-              "sampleProps": "(idle)",
-              "firstPass": "First output: <li>Dev - TCS</li>"
+              "a_props": "{\"title\":\"Dev\",\"company\":\"TCS\"}",
+              "a_item": "{ title, company }",
+              "a_first": "<li>Dev - TCS</li>",
+              "a_second": "JobItem"
             },
-            "tones": { "props": "data", "JobItem": "ok", "sampleProps": "idle", "firstPass": "ok" }
+            "tones": {
+              "a_props": "data",
+              "a_item": "ok",
+              "a_first": "ok",
+              "a_second": "idle"
+            }
           },
           {
             "at": "say4",
-            "caption": "Separate JavaScript destructuring cleanly from editor string type hint.",
+            "caption": "Read left destructuring separately from right TypeScript string labels.",
+            "activeId": "a_item",
+            "activeIds": [
+              "a_props",
+              "a_item"
+            ],
+            "callout": "{ title, company }: { title: string }",
+            "statusBadge": "PASS: TypeScript label valid",
+            "tone": "ok",
             "values": {
-              "props": "Left of ':' unpacks keys",
-              "JobItem": "({ title, company }: { title: string; company: string })",
-              "sampleProps": "Right of ':' expects string types",
-              "firstPass": "<li>Dev - TCS</li>"
+              "a_props": "{\"title\":\"Dev\",\"company\":\"TCS\"}",
+              "a_item": "string",
+              "a_first": "<li>Dev - TCS</li>",
+              "a_second": "<li>Dev - TCS</li>"
             },
-            "tones": { "props": "data", "JobItem": "data", "sampleProps": "ok", "firstPass": "data" }
+            "tones": {
+              "a_props": "ok",
+              "a_item": "ok",
+              "a_first": "data",
+              "a_second": "idle"
+            }
           },
           {
             "at": "say6",
-            "caption": "Keep incoming props untouched so repeated renders stay pure.",
+            "caption": "Block mutations at the read-only gate so incoming props stay untouched.",
+            "activeId": "a_props",
+            "activeIds": [
+              "a_props",
+              "a_item"
+            ],
+            "callout": "Props object untouched? true",
+            "statusBadge": "BLOCK: props.title = 'New'",
+            "tone": "error",
             "values": {
-              "props": "Read-only input snapshot",
-              "JobItem": "Never sets props.title = ...",
-              "sampleProps": "Props object untouched? true",
-              "firstPass": "(deterministic)"
+              "a_props": "Object.freeze",
+              "a_item": "props.title = 'New'",
+              "a_first": "<li>Dev - TCS</li>",
+              "a_second": "Props object untouched? true"
             },
-            "tones": { "props": "data", "JobItem": "data", "sampleProps": "ok", "firstPass": "idle" }
+            "tones": {
+              "a_props": "ok",
+              "a_item": "error",
+              "a_first": "idle",
+              "a_second": "ok"
+            }
           },
           {
             "at": "say10",
-            "caption": "Confirm frozen props produce identical deterministic output strings.",
+            "caption": "Confirm frozen sampleProps yields identical deterministic render passes.",
+            "activeId": "a_second",
+            "activeIds": [
+              "a_props",
+              "a_item",
+              "a_first",
+              "a_second"
+            ],
+            "callout": "Pure & deterministic? true",
+            "statusBadge": "ALLOW: Pure & deterministic",
+            "tone": "ok",
             "values": {
-              "props": "Object.freeze({ title: 'Dev', company: 'TCS' })",
-              "JobItem": "<li>Dev - TCS</li> (pass 2)",
-              "sampleProps": "Props object untouched? true",
-              "firstPass": "Pure & deterministic? true"
+              "a_props": "{\"title\":\"Dev\",\"company\":\"TCS\"}",
+              "a_item": "Props object untouched? true",
+              "a_first": "<li>Dev - TCS</li>",
+              "a_second": "<li>Dev - TCS</li>"
             },
-            "tones": { "props": "ok", "JobItem": "ok", "sampleProps": "ok", "firstPass": "ok" }
+            "tones": {
+              "a_props": "ok",
+              "a_item": "ok",
+              "a_first": "ok",
+              "a_second": "ok"
+            }
           }
         ]
       }
@@ -496,122 +1103,375 @@
       "partTitle": "Grouping Siblings with Fragments <>...</> & Rendering Job Tracker Cards",
       "codeHash": "afe565547593976db84fd32cae1928cdfc7db7af1336a1f55eb398bdeb39229b",
       "spec": {
-        "template": "flow",
-        "title": "Zero-Wrapper Fragment Sibling Assembly",
+        "template": "analogy-scene",
+        "title": "Zero-Wrapper Fragment Family Tree: Greeting & JobItem",
+        "sceneType": "family-tree",
         "nodes": [
-          { "id": "renderFragment", "label": "renderFragment", "tappable": true },
-          { "id": "Greeting", "label": "Greeting", "tappable": true },
-          { "id": "JobItem", "label": "JobItem", "tappable": true },
-          { "id": "dashboardMarkup", "label": "dashboardMarkup", "tappable": true }
+          {
+            "id": "n_tracker",
+            "label": "Tracker",
+            "role": "Parent",
+            "tappable": true
+          },
+          {
+            "id": "n_frag",
+            "label": "Fragment",
+            "role": "<> ... </>",
+            "tappable": true
+          },
+          {
+            "id": "n_greet",
+            "label": "Greeting",
+            "parentId": "n_frag",
+            "role": "Sibling <h1>",
+            "tappable": true
+          },
+          {
+            "id": "n_job",
+            "label": "JobItem",
+            "parentId": "n_frag",
+            "role": "Sibling <li>",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          [
+            "n_tracker",
+            "n_greet"
+          ],
+          [
+            "n_tracker",
+            "n_job"
+          ]
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Group sibling tags cleanly inside empty angle bracket Fragment.",
-            "values": {
-              "renderFragment": { "var": "renderFragment", "line": 2 },
-              "Greeting": { "text": "" },
-              "JobItem": { "text": "" },
-              "dashboardMarkup": { "text": "" }
+            "caption": "Group sibling tags inside a Fragment with zero extra wrapper tags.",
+            "activeId": "n_frag",
+            "activeIds": [
+              "n_frag",
+              "n_greet",
+              "n_job"
+            ],
+            "activePath": [
+              "n_frag",
+              "n_greet"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "renderFragment": "data", "Greeting": "idle", "JobItem": "idle", "dashboardMarkup": "idle" },
-            "arrows": [["renderFragment", "Greeting"]]
+            "calloutTargetId": "n_frag",
+            "statusBadge": {
+              "text": "<> ... </>"
+            },
+            "tone": "data",
+            "values": {
+              "n_tracker": {
+                "text": "Tracker"
+              },
+              "n_frag": {
+                "text": "<> ... </>"
+              },
+              "n_greet": {
+                "text": "Greeting"
+              },
+              "n_job": {
+                "text": "JobItem"
+              }
+            },
+            "tones": {
+              "n_tracker": "idle",
+              "n_frag": "data",
+              "n_greet": "data",
+              "n_job": "data"
+            }
           },
           {
-            "at": "say3",
-            "caption": "Keep table layouts clean dropping children without wrapper containers.",
-            "values": {
-              "renderFragment": { "out": 1 },
-              "Greeting": { "out": 1 },
-              "JobItem": { "text": "" },
-              "dashboardMarkup": { "text": "" }
+            "at": "say6",
+            "caption": "Render the top welcome banner from Greeting inside the Fragment.",
+            "activeId": "n_greet",
+            "activeIds": [
+              "n_frag",
+              "n_greet"
+            ],
+            "activePath": [
+              "n_frag",
+              "n_greet"
+            ],
+            "callout": {
+              "text": "<h1>Hello, {name}</h1>"
             },
-            "tones": { "renderFragment": "ok", "Greeting": "data", "JobItem": "idle", "dashboardMarkup": "idle" },
-            "arrows": [["renderFragment", "Greeting"], ["Greeting", "JobItem"]]
+            "calloutTargetId": "n_greet",
+            "statusBadge": "Sibling: <h1>Hello, Asha</h1>",
+            "tone": "ok",
+            "values": {
+              "n_tracker": {
+                "text": "Tracker"
+              },
+              "n_frag": {
+                "out": 1
+              },
+              "n_greet": {
+                "text": "<h1>Hello, {name}</h1>"
+              },
+              "n_job": {
+                "text": "JobItem"
+              }
+            },
+            "tones": {
+              "n_tracker": "idle",
+              "n_frag": "ok",
+              "n_greet": "ok",
+              "n_job": "idle"
+            }
           },
           {
-            "at": "say8",
-            "caption": "Avoid broken outer tags so screen readers parse semantic lists.",
-            "values": {
-              "renderFragment": { "out": 1 },
-              "Greeting": { "var": "Greeting", "line": 7 },
-              "JobItem": { "var": "JobItem", "line": 11 },
-              "dashboardMarkup": { "out": 2 }
+            "at": "say7",
+            "caption": "Render semantic JobItem role tags beside Greeting inside the Fragment.",
+            "activeId": "n_job",
+            "activeIds": [
+              "n_frag",
+              "n_job"
+            ],
+            "activePath": [
+              "n_frag",
+              "n_job"
+            ],
+            "callout": {
+              "text": "<li>{title} - {company}</li>"
             },
-            "tones": { "renderFragment": "ok", "Greeting": "ok", "JobItem": "ok", "dashboardMarkup": "data" },
-            "arrows": [["Greeting", "JobItem"], ["JobItem", "dashboardMarkup"]]
+            "calloutTargetId": "n_job",
+            "statusBadge": "Sibling: <li>Dev - TCS</li>",
+            "tone": "ok",
+            "values": {
+              "n_tracker": {
+                "text": "Tracker"
+              },
+              "n_frag": {
+                "out": 1
+              },
+              "n_greet": {
+                "text": "Greeting"
+              },
+              "n_job": {
+                "text": "<li>{title} - {company}</li>"
+              }
+            },
+            "tones": {
+              "n_tracker": "idle",
+              "n_frag": "ok",
+              "n_greet": "ok",
+              "n_job": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "Verify zero wrapper tags appear inside joined markup output.",
-            "values": {
-              "renderFragment": { "out": 1 },
-              "Greeting": { "var": "Greeting", "line": 7 },
-              "JobItem": { "var": "JobItem", "line": 11 },
-              "dashboardMarkup": { "var": "dashboardMarkup", "line": 15 }
+            "caption": "Join Greeting and JobItem into dashboardMarkup with zero div wrappers.",
+            "activeId": "n_tracker",
+            "activeIds": [
+              "n_tracker",
+              "n_frag",
+              "n_greet",
+              "n_job"
+            ],
+            "activePath": [
+              "n_tracker",
+              "n_job"
+            ],
+            "callout": {
+              "out": 2
             },
-            "tones": { "renderFragment": "ok", "Greeting": "ok", "JobItem": "ok", "dashboardMarkup": "ok" },
-            "arrows": [["renderFragment", "Greeting"], ["Greeting", "JobItem"], ["JobItem", "dashboardMarkup"]]
+            "calloutTargetId": "n_tracker",
+            "statusBadge": {
+              "out": 1
+            },
+            "tone": "ok",
+            "values": {
+              "n_tracker": {
+                "var": "dashboardMarkup",
+                "line": 15
+              },
+              "n_frag": {
+                "out": 1
+              },
+              "n_greet": {
+                "text": "Asha"
+              },
+              "n_job": {
+                "text": "Google"
+              }
+            },
+            "tones": {
+              "n_tracker": "ok",
+              "n_frag": "ok",
+              "n_greet": "ok",
+              "n_job": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Zero-Wrapper Fragment Sibling Assembly",
+        "template": "analogy-scene",
+        "title": "Zero-Wrapper Fragment Family Tree: Greeting & JobItem",
+        "sceneType": "family-tree",
         "nodes": [
-          { "id": "renderFragment", "label": "renderFragment", "tappable": true },
-          { "id": "Greeting", "label": "Greeting", "tappable": true },
-          { "id": "JobItem", "label": "JobItem", "tappable": true },
-          { "id": "dashboardMarkup", "label": "dashboardMarkup", "tappable": true }
+          {
+            "id": "n_tracker",
+            "label": "Tracker",
+            "role": "Parent",
+            "tappable": true
+          },
+          {
+            "id": "n_frag",
+            "label": "Fragment",
+            "role": "<> ... </>",
+            "tappable": true
+          },
+          {
+            "id": "n_greet",
+            "label": "Greeting",
+            "parentId": "n_frag",
+            "role": "Sibling <h1>",
+            "tappable": true
+          },
+          {
+            "id": "n_job",
+            "label": "JobItem",
+            "parentId": "n_frag",
+            "role": "Sibling <li>",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          [
+            "n_tracker",
+            "n_greet"
+          ],
+          [
+            "n_tracker",
+            "n_job"
+          ]
         ],
         "steps": [
           {
             "at": "say2",
-            "caption": "Group sibling tags cleanly inside empty angle bracket Fragment.",
+            "caption": "Group sibling tags inside a Fragment with zero extra wrapper tags.",
+            "activeId": "n_frag",
+            "activeIds": [
+              "n_frag",
+              "n_greet",
+              "n_job"
+            ],
+            "activePath": [
+              "n_frag",
+              "n_greet"
+            ],
+            "callout": "Wrapper div added? false",
+            "calloutTargetId": "n_frag",
+            "statusBadge": "<> ... </>",
+            "tone": "data",
             "values": {
-              "renderFragment": "<> ... </> groups siblings smoothly",
-              "Greeting": "Waiting",
-              "JobItem": "Waiting",
-              "dashboardMarkup": "[]"
+              "n_tracker": "Tracker",
+              "n_frag": "<> ... </>",
+              "n_greet": "Greeting",
+              "n_job": "JobItem"
             },
-            "tones": { "renderFragment": "data", "Greeting": "idle", "JobItem": "idle", "dashboardMarkup": "idle" },
-            "arrows": [["renderFragment", "Greeting"]]
+            "tones": {
+              "n_tracker": "idle",
+              "n_frag": "data",
+              "n_greet": "data",
+              "n_job": "data"
+            }
           },
           {
-            "at": "say3",
-            "caption": "Keep table layouts clean dropping children without wrapper containers.",
+            "at": "say6",
+            "caption": "Render the top welcome banner from Greeting inside the Fragment.",
+            "activeId": "n_greet",
+            "activeIds": [
+              "n_frag",
+              "n_greet"
+            ],
+            "activePath": [
+              "n_frag",
+              "n_greet"
+            ],
+            "callout": "<h1>Hello, {name}</h1>",
+            "calloutTargetId": "n_greet",
+            "statusBadge": "Sibling: <h1>Hello, Asha</h1>",
+            "tone": "ok",
             "values": {
-              "renderFragment": "Wrapper div added? false",
-              "Greeting": "Valid semantic placement inside <ul>",
-              "JobItem": "Sibling <li> items",
-              "dashboardMarkup": "(assembling)"
+              "n_tracker": "Tracker",
+              "n_frag": "Wrapper div added? false",
+              "n_greet": "<h1>Hello, {name}</h1>",
+              "n_job": "JobItem"
             },
-            "tones": { "renderFragment": "ok", "Greeting": "data", "JobItem": "idle", "dashboardMarkup": "idle" },
-            "arrows": [["renderFragment", "Greeting"], ["Greeting", "JobItem"]]
+            "tones": {
+              "n_tracker": "idle",
+              "n_frag": "ok",
+              "n_greet": "ok",
+              "n_job": "idle"
+            }
           },
           {
-            "at": "say8",
-            "caption": "Avoid broken outer tags so screen readers parse semantic lists.",
+            "at": "say7",
+            "caption": "Render semantic JobItem role tags beside Greeting inside the Fragment.",
+            "activeId": "n_job",
+            "activeIds": [
+              "n_frag",
+              "n_job"
+            ],
+            "activePath": [
+              "n_frag",
+              "n_job"
+            ],
+            "callout": "<li>{title} - {company}</li>",
+            "calloutTargetId": "n_job",
+            "statusBadge": "Sibling: <li>Dev - TCS</li>",
+            "tone": "ok",
             "values": {
-              "renderFragment": "Wrapper div added? false",
-              "Greeting": "<h1>Hello, Asha</h1>",
-              "JobItem": "<li>Dev - TCS</li> + <li>PM - Google</li>",
-              "dashboardMarkup": "Full clean output: <h1>Hello, Asha</h1>..."
+              "n_tracker": "Tracker",
+              "n_frag": "Wrapper div added? false",
+              "n_greet": "Greeting",
+              "n_job": "<li>{title} - {company}</li>"
             },
-            "tones": { "renderFragment": "ok", "Greeting": "ok", "JobItem": "ok", "dashboardMarkup": "data" },
-            "arrows": [["Greeting", "JobItem"], ["JobItem", "dashboardMarkup"]]
+            "tones": {
+              "n_tracker": "idle",
+              "n_frag": "ok",
+              "n_greet": "ok",
+              "n_job": "ok"
+            }
           },
           {
             "at": "say9",
-            "caption": "Verify zero wrapper tags appear inside joined markup output.",
+            "caption": "Join Greeting and JobItem into dashboardMarkup with zero div wrappers.",
+            "activeId": "n_tracker",
+            "activeIds": [
+              "n_tracker",
+              "n_frag",
+              "n_greet",
+              "n_job"
+            ],
+            "activePath": [
+              "n_tracker",
+              "n_job"
+            ],
+            "callout": "Full clean output: <h1>Hello, Asha</h1><li>Dev - TCS</li><li>PM - Google</li>",
+            "calloutTargetId": "n_tracker",
+            "statusBadge": "Wrapper div added? false",
+            "tone": "ok",
             "values": {
-              "renderFragment": "Wrapper div added? false",
-              "Greeting": "<h1>Hello, Asha</h1>",
-              "JobItem": "<li>Dev - TCS</li><li>PM - Google</li>",
-              "dashboardMarkup": "<h1>Hello, Asha</h1><li>Dev - TCS</li><li>PM - Google</li>"
+              "n_tracker": "<h1>Hello, Asha</h1><li>Dev - TCS</li><li>PM - G…",
+              "n_frag": "Wrapper div added? false",
+              "n_greet": "Asha",
+              "n_job": "Google"
             },
-            "tones": { "renderFragment": "ok", "Greeting": "ok", "JobItem": "ok", "dashboardMarkup": "ok" },
-            "arrows": [["renderFragment", "Greeting"], ["Greeting", "JobItem"], ["JobItem", "dashboardMarkup"]]
+            "tones": {
+              "n_tracker": "ok",
+              "n_frag": "ok",
+              "n_greet": "ok",
+              "n_job": "ok"
+            }
           }
         ]
       }

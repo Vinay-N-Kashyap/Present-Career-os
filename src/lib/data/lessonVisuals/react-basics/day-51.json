@@ -1,123 +1,193 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 51,
+  "generatedAt": "2026-12-06T14:24:38.020Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
       "partTitle": "Nested Layout Trees, Lowest Common Ancestor (LCA) & State Preservation",
       "codeHash": "6506873bb7d806b376bb88431892432ab9e66f3ef76e4e5c0c3449aae88a1b0b",
       "spec": {
-        "template": "boxes",
-        "title": "Lowest Common Ancestor Layout Tree",
-        "boxes": [
-          { "id": "lca", "label": "lcaDepth", "tappable": true },
-          { "id": "preserved", "label": "preserved", "tappable": true },
-          { "id": "unmounted", "label": "unmounted", "tappable": true },
-          { "id": "mounted", "label": "mounted", "tappable": true }
+        "template": "component-tree",
+        "title": "Nested Layout Tree & Lowest Common Ancestor (LCA) Preservation",
+        "nodes": [
+          {
+            "id": "root",
+            "label": "RootLayout",
+            "name": "RootLayout",
+            "props": {
+              "depth": "0"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "dash",
+            "label": "DashboardLayout",
+            "name": "DashboardLayout",
+            "props": {
+              "lcaDepth": "1"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "leaf",
+            "label": "JobsPage",
+            "name": "InterviewsPage",
+            "props": {
+              "swap": "below LCA"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "App Router compares old and new route segments to find shared ancestor.",
-            "values": {
-              "lca": { "text": "lcaDepth" },
-              "preserved": { "text": "RootLayout" },
-              "unmounted": { "text": "jobs" },
-              "mounted": { "text": "interviews" }
+            "activeId": "root",
+            "propsPassed": {
+              "from": "root",
+              "to": "dash",
+              "propName": "lcaDepth",
+              "value": {
+                "var": "lcaDepth",
+                "line": 6
+              }
             },
-            "tones": { "lca": "data", "preserved": "ok", "unmounted": "idle", "mounted": "idle" }
+            "tone": "data"
           },
           {
             "at": "say4",
             "caption": "Shared ancestor layouts stay mounted preserving client state and scroll.",
-            "values": {
-              "lca": { "text": "DashboardLayout" },
-              "preserved": { "out": 1 },
-              "unmounted": { "text": "jobs" },
-              "mounted": { "text": "interviews" }
+            "activeId": "dash",
+            "propsPassed": {
+              "from": "root",
+              "to": "dash",
+              "propName": "preserved",
+              "value": {
+                "var": "preserved",
+                "line": 10
+              }
             },
-            "tones": { "lca": "ok", "preserved": "ok", "unmounted": "data", "mounted": "data" }
+            "tone": "ok"
           },
           {
             "at": "say5",
             "caption": "Only leaf segments strictly below the shared ancestor swap cleanly.",
-            "values": {
-              "lca": { "text": "DashboardLayout" },
-              "preserved": { "text": "RootLayout" },
-              "unmounted": { "text": "jobs" },
-              "mounted": { "out": 2 }
+            "activeId": "leaf",
+            "propsPassed": {
+              "from": "dash",
+              "to": "leaf",
+              "propName": "mounted",
+              "value": {
+                "var": "mounted",
+                "line": 12
+              }
             },
-            "tones": { "lca": "ok", "preserved": "ok", "unmounted": "error", "mounted": "ok" }
+            "tone": "data"
           },
           {
             "at": "say9",
             "caption": "Top-level sibling navigations still keep the shared root layout preserved.",
-            "values": {
-              "lca": { "text": "RootLayout" },
-              "preserved": { "out": 2 },
-              "unmounted": { "text": "about" },
-              "mounted": { "text": "pricing" }
+            "activeId": "root",
+            "propsPassed": {
+              "from": "root",
+              "to": "leaf",
+              "propName": "siblingPreserved",
+              "value": {
+                "out": 2
+              }
             },
-            "tones": { "lca": "ok", "preserved": "ok", "unmounted": "data", "mounted": "ok" }
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Lowest Common Ancestor Layout Tree",
-        "boxes": [
-          { "id": "lca", "label": "lcaDepth", "tappable": true },
-          { "id": "preserved", "label": "preserved", "tappable": true },
-          { "id": "unmounted", "label": "unmounted", "tappable": true },
-          { "id": "mounted", "label": "mounted", "tappable": true }
+        "template": "component-tree",
+        "title": "Nested Layout Tree & Lowest Common Ancestor (LCA) Preservation",
+        "nodes": [
+          {
+            "id": "root",
+            "label": "RootLayout",
+            "name": "RootLayout",
+            "props": {
+              "depth": "0"
+            },
+            "tone": "ok"
+          },
+          {
+            "id": "dash",
+            "label": "DashboardLayout",
+            "name": "DashboardLayout",
+            "props": {
+              "lcaDepth": "1"
+            },
+            "tone": "data"
+          },
+          {
+            "id": "leaf",
+            "label": "JobsPage",
+            "name": "InterviewsPage",
+            "props": {
+              "swap": "below LCA"
+            },
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "App Router compares old and new route segments to find shared ancestor.",
-            "values": {
-              "lca": "lcaDepth = 1 ('dashboard')",
-              "preserved": "root, dashboard",
-              "unmounted": "jobs",
-              "mounted": "interviews"
+            "activeId": "root",
+            "propsPassed": {
+              "from": "root",
+              "to": "dash",
+              "propName": "lcaDepth",
+              "value": "0"
             },
-            "tones": { "lca": "data", "preserved": "ok", "unmounted": "idle", "mounted": "idle" }
+            "tone": "data"
           },
           {
             "at": "say4",
             "caption": "Shared ancestor layouts stay mounted preserving client state and scroll.",
-            "values": {
-              "lca": "DashboardLayout mountCount=1",
-              "preserved": "Nav1 -> preserved=root,dashboard | unmounted=jobs | mounted=interviews",
-              "unmounted": "jobs unmounted",
-              "mounted": "interviews mounted"
+            "activeId": "dash",
+            "propsPassed": {
+              "from": "root",
+              "to": "dash",
+              "propName": "preserved",
+              "value": "[\"root\",\"dashboard\"]"
             },
-            "tones": { "lca": "ok", "preserved": "ok", "unmounted": "data", "mounted": "data" }
+            "tone": "ok"
           },
           {
             "at": "say5",
             "caption": "Only leaf segments strictly below the shared ancestor swap cleanly.",
-            "values": {
-              "lca": "DashboardLayout intact",
-              "preserved": "RootLayout + DashboardLayout",
-              "unmounted": "jobs leaf swapped out",
-              "mounted": "Counts -> dashboardMounts=1, interviewsMounts=1 | siblingPreserved=root"
+            "activeId": "leaf",
+            "propsPassed": {
+              "from": "dash",
+              "to": "leaf",
+              "propName": "mounted",
+              "value": "[\"interviews\"]"
             },
-            "tones": { "lca": "ok", "preserved": "ok", "unmounted": "error", "mounted": "ok" }
+            "tone": "data"
           },
           {
             "at": "say9",
             "caption": "Top-level sibling navigations still keep the shared root layout preserved.",
-            "values": {
-              "lca": "lcaDepth = 0 (root preserved)",
-              "preserved": "Counts -> dashboardMounts=1, interviewsMounts=1 | siblingPreserved=root",
-              "unmounted": "about",
-              "mounted": "pricing"
+            "activeId": "root",
+            "propsPassed": {
+              "from": "root",
+              "to": "leaf",
+              "propName": "siblingPreserved",
+              "value": "Counts -> dashboardMounts=1, interviewsMounts=1 | siblingPreserved=root"
             },
-            "tones": { "lca": "ok", "preserved": "ok", "unmounted": "data", "mounted": "ok" }
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -125,148 +195,245 @@
       "partTitle": "Route Groups, Multi-Root Layouts & Building resolveAppRouterPath() + classifyRouteSegments()",
       "codeHash": "34d5785f02eb0b2342b3fef63bd215f5483a2ba918498852b1a328c638f050fc",
       "spec": {
-        "template": "compare",
-        "title": "Sloppy includes('(') vs Strict Route Group Filter",
-        "leftLabel": "Buggy includes('(')",
-        "rightLabel": "Strict Group Filter",
+        "template": "decision-flow",
+        "title": "Strict Parenthesized Route Group Stripping vs Interceptor Segments",
+        "nodes": [
+          {
+            "id": "seg",
+            "label": "segments",
+            "shape": "start",
+            "tone": "data"
+          },
+          {
+            "id": "chk",
+            "label": "isGroupSegment",
+            "shape": "decision",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "strip",
+            "label": "Route Groups",
+            "shape": "end",
+            "tone": "ok",
+            "tappable": false
+          },
+          {
+            "id": "keep",
+            "label": "publicSegments",
+            "shape": "end",
+            "tone": "data"
+          }
+        ],
+        "edges": [
+          {
+            "from": "seg",
+            "to": "chk",
+            "label": "Inspect"
+          },
+          {
+            "from": "chk",
+            "to": "strip",
+            "label": "Wrapped (...)"
+          },
+          {
+            "from": "chk",
+            "to": "keep",
+            "label": "Keep URL Part"
+          }
+        ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Strict rule strips fully parenthesized folders without harming interceptors.",
-            "left": {
-              "code": "s.includes('(') on (.)photo",
-              "result": { "text": "(.)photo" },
-              "tone": "error",
-              "checks": ["Corrupts intercepting path"]
+            "caption": "Strict rule strips parenthesized folders without harming interceptors.",
+            "activeNodeId": "chk",
+            "activeEdge": [
+              "seg",
+              "chk"
+            ],
+            "values": {
+              "chk": {
+                "var": "hasGroup",
+                "line": 11
+              }
             },
-            "right": {
-              "code": "startsWith('(') && endsWith(')')",
-              "result": { "out": 5 },
-              "tone": "ok",
-              "checks": ["Preserves (.)photo cleanly"]
+            "tones": {
+              "chk": "data"
             }
           },
           {
             "at": "say10",
             "caption": "Marketing route group organizes layouts while leaving public URL clean.",
-            "left": {
-              "code": "exposes /marketing/about",
-              "result": { "text": "(marketing)" },
-              "tone": "error",
-              "checks": ["Pollutes public URL"]
+            "activeNodeId": "strip",
+            "activeEdge": [
+              "chk",
+              "strip"
+            ],
+            "values": {
+              "strip": {
+                "var": "p",
+                "line": 26,
+                "hit": 1
+              }
             },
-            "right": {
-              "code": "resolveAppRouterPath(segs)",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Resolves to /about"]
-            }
+            "tones": {
+              "strip": "ok"
+            },
+            "branchLabel": "Strip (marketing)"
           },
           {
             "at": "say11",
             "caption": "Empty arrays and all-group paths both normalize cleanly to root slash.",
-            "left": {
-              "code": "returns '' instead of '/'",
-              "result": { "text": "(promo)" },
-              "tone": "error",
-              "checks": ["Missing leading slash"]
+            "activeNodeId": "keep",
+            "activeEdge": [
+              "chk",
+              "keep"
+            ],
+            "values": {
+              "keep": {
+                "var": "pub",
+                "line": 12
+              }
             },
-            "right": {
-              "code": "'/' + clean.join('/')",
-              "result": { "out": 4 },
-              "tone": "ok",
-              "checks": ["Normalizes to '/'"]
-            }
+            "tones": {
+              "keep": "ok"
+            },
+            "branchLabel": "Root Normalized /"
           },
           {
             "at": "say12",
             "caption": "Mid-path and multiple groups strip cleanly across any nested depth.",
-            "left": {
-              "code": "checks segments[0] only",
-              "result": { "text": "(seasonal)" },
-              "tone": "error",
-              "checks": ["Misses mid-path group"]
+            "activeNodeId": "keep",
+            "activeEdge": [
+              "chk",
+              "keep"
+            ],
+            "values": {
+              "keep": {
+                "out": 3
+              }
             },
-            "right": {
-              "code": "classifyRouteSegments(segs)",
-              "result": { "out": 3 },
-              "tone": "ok",
-              "checks": ["Strips mid-path groups"]
-            }
+            "tones": {
+              "keep": "ok"
+            },
+            "branchLabel": "All Depths Stripped"
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Sloppy includes('(') vs Strict Route Group Filter",
-        "leftLabel": "Buggy includes('(')",
-        "rightLabel": "Strict Group Filter",
+        "template": "decision-flow",
+        "title": "Strict Parenthesized Route Group Stripping vs Interceptor Segments",
+        "nodes": [
+          {
+            "id": "seg",
+            "label": "segments",
+            "shape": "start",
+            "tone": "data"
+          },
+          {
+            "id": "chk",
+            "label": "isGroupSegment",
+            "shape": "decision",
+            "tone": "data",
+            "tappable": false
+          },
+          {
+            "id": "strip",
+            "label": "Route Groups",
+            "shape": "end",
+            "tone": "ok",
+            "tappable": false
+          },
+          {
+            "id": "keep",
+            "label": "publicSegments",
+            "shape": "end",
+            "tone": "data"
+          }
+        ],
+        "edges": [
+          {
+            "from": "seg",
+            "to": "chk",
+            "label": "Inspect"
+          },
+          {
+            "from": "chk",
+            "to": "strip",
+            "label": "Wrapped (...)"
+          },
+          {
+            "from": "chk",
+            "to": "keep",
+            "label": "Keep URL Part"
+          }
+        ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Strict rule strips fully parenthesized folders without harming interceptors.",
-            "left": {
-              "code": "s.includes('(') on (.)photo",
-              "result": "Wrongly strips '(.)photo'!",
-              "tone": "error",
-              "checks": ["Corrupts intercepting path"]
+            "caption": "Strict rule strips parenthesized folders without harming interceptors.",
+            "activeNodeId": "chk",
+            "activeEdge": [
+              "seg",
+              "chk"
+            ],
+            "values": {
+              "chk": "true"
             },
-            "right": {
-              "code": "startsWith('(') && endsWith(')')",
-              "result": "[\"feed\",\"(.)photo\",\"12\"] -> /feed/(.)photo/12 | group=false | pub=[\"feed\",\"(.)photo\",\"12\"]",
-              "tone": "ok",
-              "checks": ["Preserves (.)photo cleanly"]
+            "tones": {
+              "chk": "data"
             }
           },
           {
             "at": "say10",
             "caption": "Marketing route group organizes layouts while leaving public URL clean.",
-            "left": {
-              "code": "exposes /marketing/about",
-              "result": "Leaks internal folder name",
-              "tone": "error",
-              "checks": ["Pollutes public URL"]
+            "activeNodeId": "strip",
+            "activeEdge": [
+              "chk",
+              "strip"
+            ],
+            "values": {
+              "strip": "/about"
             },
-            "right": {
-              "code": "resolveAppRouterPath(segs)",
-              "result": "[\"(marketing)\",\"about\"] -> /about | group=true | pub=[\"about\"]",
-              "tone": "ok",
-              "checks": ["Resolves to /about"]
-            }
+            "tones": {
+              "strip": "ok"
+            },
+            "branchLabel": "Strip (marketing)"
           },
           {
             "at": "say11",
             "caption": "Empty arrays and all-group paths both normalize cleanly to root slash.",
-            "left": {
-              "code": "returns '' instead of '/'",
-              "result": "Broken empty URL string",
-              "tone": "error",
-              "checks": ["Missing leading slash"]
+            "activeNodeId": "keep",
+            "activeEdge": [
+              "chk",
+              "keep"
+            ],
+            "values": {
+              "keep": "[\"about\"]"
             },
-            "right": {
-              "code": "'/' + clean.join('/')",
-              "result": "[\"(marketing)\",\"(promo)\"] -> / | group=true | pub=[]",
-              "tone": "ok",
-              "checks": ["Normalizes to '/'"]
-            }
+            "tones": {
+              "keep": "ok"
+            },
+            "branchLabel": "Root Normalized /"
           },
           {
             "at": "say12",
             "caption": "Mid-path and multiple groups strip cleanly across any nested depth.",
-            "left": {
-              "code": "checks segments[0] only",
-              "result": "Leaves (seasonal) in URL",
-              "tone": "error",
-              "checks": ["Misses mid-path group"]
+            "activeNodeId": "keep",
+            "activeEdge": [
+              "chk",
+              "keep"
+            ],
+            "values": {
+              "keep": "[\"shop\",\"(seasonal)\",\"deals\"] -> /shop/deals | group=true | pub=[\"shop\",\"deals\"]"
             },
-            "right": {
-              "code": "classifyRouteSegments(segs)",
-              "result": "[\"shop\",\"(seasonal)\",\"deals\"] -> /shop/deals | group=true | pub=[\"shop\",\"deals\"]",
-              "tone": "ok",
-              "checks": ["Strips mid-path groups"]
-            }
+            "tones": {
+              "keep": "ok"
+            },
+            "branchLabel": "All Depths Stripped"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -274,124 +441,256 @@
       "partTitle": "Parallel Routes (@slot), Independent Streaming & Mandatory default.tsx",
       "codeHash": "7c71e01cfc22a6499f6f7e32fed033f13f3b45cd171a620142726b7f43ca1083",
       "spec": {
-        "template": "flow",
-        "title": "Parallel Route Slot Isolation",
+        "template": "architecture-map",
+        "title": "Parallel Route Slots (@team, @analytics) & Mandatory default.tsx",
+        "groups": [
+          {
+            "id": "dashGrp",
+            "label": "DashboardLayout",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "layout", "label": "DashboardLayout", "tappable": true },
-          { "id": "team", "label": "team", "tappable": true },
-          { "id": "analytics", "label": "analytics", "tappable": true },
-          { "id": "fallback", "label": "default.tsx", "tappable": true }
+          {
+            "id": "layout",
+            "label": "children",
+            "groupId": "dashGrp",
+            "subtitle": "Implicit primary slot",
+            "tone": "data"
+          },
+          {
+            "id": "team",
+            "label": "team",
+            "groupId": "dashGrp",
+            "subtitle": "@team fast roster",
+            "tone": "ok"
+          },
+          {
+            "id": "analytics",
+            "label": "analytics",
+            "groupId": "dashGrp",
+            "subtitle": "@analytics streaming pane",
+            "tone": "data"
+          },
+          {
+            "id": "def",
+            "label": "default.tsx",
+            "groupId": "dashGrp",
+            "subtitle": "Hard reload safety",
+            "tone": "idle"
+          }
+        ],
+        "edges": [
+          {
+            "from": "layout",
+            "to": "team",
+            "label": "ready"
+          },
+          {
+            "from": "layout",
+            "to": "analytics",
+            "label": "loading.tsx"
+          },
+          {
+            "from": "team",
+            "to": "def",
+            "label": "hard F5 fallback"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Pending analytics slot streams its skeleton while sibling team stays live.",
+            "activeNodeId": "analytics",
+            "activeEdge": [
+              "layout",
+              "analytics"
+            ],
             "values": {
-              "layout": { "text": "200_OK" },
-              "team": { "text": "12 Active Devs" },
-              "analytics": { "text": "AnalyticsSkeleton" },
-              "fallback": { "out": 1 }
+              "analytics": {
+                "out": 1
+              }
             },
-            "tones": { "layout": "ok", "team": "ok", "analytics": "data", "fallback": "ok" },
-            "arrows": [["layout", "team"], ["team", "analytics"]]
+            "tones": {
+              "team": "ok",
+              "analytics": "data"
+            }
           },
           {
             "at": "say4",
             "caption": "Missing default file on hard reload triggers a full route error.",
+            "activeNodeId": "def",
+            "activeEdge": [
+              "team",
+              "def"
+            ],
             "values": {
-              "layout": { "text": "ROUTE_404" },
-              "team": { "text": "hasDefault" },
-              "analytics": { "text": "analytics" },
-              "fallback": { "out": 3 }
+              "def": {
+                "var": "hard404",
+                "line": 23
+              }
             },
-            "tones": { "layout": "error", "team": "error", "analytics": "idle", "fallback": "error" },
-            "arrows": [["analytics", "fallback"]]
+            "tones": {
+              "def": "error"
+            }
           },
           {
             "at": "say5",
             "caption": "Localized error boundary catches analytics timeout without crashing team.",
+            "activeNodeId": "analytics",
+            "activeEdge": [
+              "layout",
+              "analytics"
+            ],
             "values": {
-              "layout": { "text": "200_OK" },
-              "team": { "text": "12 Active Devs" },
-              "analytics": { "text": "Warehouse timeout" },
-              "fallback": { "out": 2 }
+              "analytics": {
+                "var": "errored",
+                "line": 19
+              }
             },
-            "tones": { "layout": "ok", "team": "ok", "analytics": "error", "fallback": "ok" },
-            "arrows": [["layout", "team"], ["team", "analytics"]]
+            "tones": {
+              "analytics": "error",
+              "team": "ok"
+            }
           },
           {
             "at": "say8",
-            "caption": "Parallel simulation verifies skeletons, error isolation, and reload fallbacks.",
+            "caption": "Parallel slots verify skeletons, error isolation, and reload fallbacks.",
+            "activeNodeId": "layout",
             "values": {
-              "layout": { "out": 1 },
-              "team": { "text": "12 Active Devs" },
-              "analytics": { "out": 2 },
-              "fallback": { "out": 3 }
+              "layout": {
+                "var": "normal",
+                "line": 15
+              }
             },
-            "tones": { "layout": "ok", "team": "ok", "analytics": "data", "fallback": "error" },
-            "arrows": [["layout", "team"], ["team", "analytics"], ["analytics", "fallback"]]
+            "tones": {
+              "layout": "ok",
+              "team": "ok",
+              "def": "ok"
+            }
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Parallel Route Slot Isolation",
+        "template": "architecture-map",
+        "title": "Parallel Route Slots (@team, @analytics) & Mandatory default.tsx",
+        "groups": [
+          {
+            "id": "dashGrp",
+            "label": "DashboardLayout",
+            "tone": "data"
+          }
+        ],
         "nodes": [
-          { "id": "layout", "label": "DashboardLayout", "tappable": true },
-          { "id": "team", "label": "team", "tappable": true },
-          { "id": "analytics", "label": "analytics", "tappable": true },
-          { "id": "fallback", "label": "default.tsx", "tappable": true }
+          {
+            "id": "layout",
+            "label": "children",
+            "groupId": "dashGrp",
+            "subtitle": "Implicit primary slot",
+            "tone": "data"
+          },
+          {
+            "id": "team",
+            "label": "team",
+            "groupId": "dashGrp",
+            "subtitle": "@team fast roster",
+            "tone": "ok"
+          },
+          {
+            "id": "analytics",
+            "label": "analytics",
+            "groupId": "dashGrp",
+            "subtitle": "@analytics streaming pane",
+            "tone": "data"
+          },
+          {
+            "id": "def",
+            "label": "default.tsx",
+            "groupId": "dashGrp",
+            "subtitle": "Hard reload safety",
+            "tone": "idle"
+          }
+        ],
+        "edges": [
+          {
+            "from": "layout",
+            "to": "team",
+            "label": "ready"
+          },
+          {
+            "from": "layout",
+            "to": "analytics",
+            "label": "loading.tsx"
+          },
+          {
+            "from": "team",
+            "to": "def",
+            "label": "hard F5 fallback"
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Pending analytics slot streams its skeleton while sibling team stays live.",
+            "activeNodeId": "analytics",
+            "activeEdge": [
+              "layout",
+              "analytics"
+            ],
             "values": {
-              "layout": "200_OK",
-              "team": "12 Active Devs (live)",
-              "analytics": "[SKELETON:AnalyticsSkeleton]",
-              "fallback": "Streaming -> 200_OK | {\"@team\":\"12 Active Devs\",\"@analytics\":\"[SKELETON:AnalyticsSkeleton]\"}"
+              "analytics": "Streaming -> 200_OK | {\"@team\":\"12 Active Devs\",\"@analytics\":\"[SKELETON:AnalyticsSkeleton]\"}"
             },
-            "tones": { "layout": "ok", "team": "ok", "analytics": "data", "fallback": "ok" },
-            "arrows": [["layout", "team"], ["team", "analytics"]]
+            "tones": {
+              "team": "ok",
+              "analytics": "data"
+            }
           },
           {
             "at": "say4",
             "caption": "Missing default file on hard reload triggers a full route error.",
+            "activeNodeId": "def",
+            "activeEdge": [
+              "team",
+              "def"
+            ],
             "values": {
-              "layout": "ROUTE_404",
-              "team": "unmatched + no default.tsx",
-              "analytics": "Blocked by full-route 404",
-              "fallback": "HardReloadNoDefault -> ROUTE_404 (Missing default.tsx in @team)"
+              "def": "{\"status\":\"ROUTE_404\",\"reason\":\"Missing defau…"
             },
-            "tones": { "layout": "error", "team": "error", "analytics": "idle", "fallback": "error" },
-            "arrows": [["analytics", "fallback"]]
+            "tones": {
+              "def": "error"
+            }
           },
           {
             "at": "say5",
             "caption": "Localized error boundary catches analytics timeout without crashing team.",
+            "activeNodeId": "analytics",
+            "activeEdge": [
+              "layout",
+              "analytics"
+            ],
             "values": {
-              "layout": "200_OK",
-              "team": "12 Active Devs (unharmed)",
-              "analytics": "[ERROR_BOUNDARY:Warehouse timeout]",
-              "fallback": "ErrorIso -> 200_OK | {\"@team\":\"12 Active Devs\",\"@analytics\":\"[ERROR_BOUNDARY:Warehouse timeout]\"}"
+              "analytics": "{\"status\":\"200_OK\",\"slots\":{\"@team\":\"12 Activ…"
             },
-            "tones": { "layout": "ok", "team": "ok", "analytics": "error", "fallback": "ok" },
-            "arrows": [["layout", "team"], ["team", "analytics"]]
+            "tones": {
+              "analytics": "error",
+              "team": "ok"
+            }
           },
           {
             "at": "say8",
-            "caption": "Parallel simulation verifies skeletons, error isolation, and reload fallbacks.",
+            "caption": "Parallel slots verify skeletons, error isolation, and reload fallbacks.",
+            "activeNodeId": "layout",
             "values": {
-              "layout": "Streaming -> 200_OK",
-              "team": "12 Active Devs",
-              "analytics": "Isolated error boundary",
-              "fallback": "HardReloadNoDefault -> ROUTE_404 (Missing default.tsx in @team)"
+              "layout": "{\"status\":\"200_OK\",\"slots\":{\"@team\":\"12 Activ…"
             },
-            "tones": { "layout": "ok", "team": "ok", "analytics": "data", "fallback": "error" },
-            "arrows": [["layout", "team"], ["team", "analytics"], ["analytics", "fallback"]]
+            "tones": {
+              "layout": "ok",
+              "team": "ok",
+              "def": "ok"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -399,148 +698,285 @@
       "partTitle": "Intercepting Routes ((.), (..), (...)) & Dual-Mode @modal Overlays",
       "codeHash": "78ab0ef39640b3b39458fb2268fb6b9933d1ac56ee560ba77e76ab261fd03406",
       "spec": {
-        "template": "compare",
-        "title": "Soft Link Modal vs Hard Reload Full Page",
-        "leftLabel": "Soft Link Modal",
-        "rightLabel": "Hard Reload Page",
+        "template": "analogy-scene",
+        "title": "Dual-Mode @modal Interception Analogized as Museum Magnifying Drawer",
+        "sceneType": "traffic-router",
+        "nodes": [
+          {
+            "id": "gallery",
+            "label": "feedMounted",
+            "role": "Background route wall",
+            "value": "Soft nav alive",
+            "tone": "ok"
+          },
+          {
+            "id": "drawer",
+            "label": "modal",
+            "role": "@modal interceptor slot",
+            "value": "(.)photo/[id]",
+            "tone": "data"
+          },
+          {
+            "id": "idTag",
+            "label": "photoId",
+            "role": "Dynamic route segment",
+            "value": "URL param",
+            "tone": "data"
+          },
+          {
+            "id": "study",
+            "label": "app/photo/[id]",
+            "role": "Direct standalone room",
+            "value": "Full page",
+            "tone": "idle",
+            "tappable": false
+          }
+        ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Placing interceptor inside modal slot overlays photo while keeping feed alive.",
-            "left": {
-              "code": "app/@modal/(.)photo/[id]",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Feed stays mounted underneath"]
+            "caption": "Interceptor inside modal slot overlays photo while keeping feed alive.",
+            "activeIds": [
+              "gallery",
+              "drawer"
+            ],
+            "activePath": [
+              "gallery",
+              "drawer"
+            ],
+            "callout": {
+              "var": "photoId",
+              "line": 4,
+              "hit": 1
             },
-            "right": {
-              "code": "app/photo/[id]/page.tsx",
-              "result": { "out": 3 },
-              "tone": "data",
-              "checks": ["Standalone full page"]
-            }
+            "calloutTargetId": "drawer",
+            "values": {
+              "gallery": {
+                "text": "MODAL_OVERLAY"
+              },
+              "drawer": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "gallery": "ok",
+              "drawer": "data"
+            },
+            "statusBadge": "SOFT NAV"
           },
           {
             "at": "say4",
             "caption": "Segment markers ignore parallel slots and groups when matching URL levels.",
-            "left": {
-              "code": "(.) matches same URL level",
-              "result": { "text": "@modal/(.)photo/[id]" },
-              "tone": "ok",
-              "checks": ["Ignores @modal folder"]
+            "activeIds": [
+              "drawer",
+              "idTag"
+            ],
+            "activePath": [
+              "drawer",
+              "idTag"
+            ],
+            "callout": {
+              "var": "photoId",
+              "line": 4,
+              "hit": 2
             },
-            "right": {
-              "code": "Direct URL skips interceptor",
-              "result": { "text": "app/photo/[id]" },
-              "tone": "data",
-              "checks": ["Loads canonical page"]
-            }
+            "calloutTargetId": "idTag",
+            "values": {
+              "idTag": {
+                "var": "photoId",
+                "line": 4,
+                "hit": 2
+              }
+            },
+            "tones": {
+              "idTag": "data"
+            },
+            "statusBadge": "SEGMENT COUNT"
           },
           {
             "at": "say5",
-            "caption": "Soft navigation opens dynamic modal overlay while hard load opens full page.",
-            "left": {
-              "code": "SOFT_LINK -> /photo/987",
-              "result": { "out": 2 },
-              "tone": "ok",
-              "checks": ["Dynamic [id] matched"]
+            "caption": "Soft clicks open a modal overlay while hard loads open full pages.",
+            "activeIds": [
+              "drawer",
+              "study"
+            ],
+            "activePath": [
+              "drawer",
+              "study"
+            ],
+            "callout": {
+              "out": 3
             },
-            "right": {
-              "code": "HARD_RELOAD -> /photo/124",
-              "result": { "out": 3 },
-              "tone": "data",
-              "checks": ["feedMounted = false"]
-            }
+            "calloutTargetId": "study",
+            "values": {
+              "drawer": {
+                "text": "SOFT_LINK"
+              },
+              "study": {
+                "text": "FULL_PAGE"
+              }
+            },
+            "tones": {
+              "drawer": "ok",
+              "study": "ok"
+            },
+            "statusBadge": "DUAL MODE"
           },
           {
             "at": "say8",
             "caption": "Dynamic interceptor handles any photo identifier cleanly across both modes.",
-            "left": {
-              "code": "router.back() closes modal",
-              "result": { "out": 1 },
-              "tone": "ok",
-              "checks": ["Restores feed smoothly"]
+            "activeIds": [
+              "gallery",
+              "idTag",
+              "study"
+            ],
+            "callout": {
+              "out": 2
             },
-            "right": {
-              "code": "Shared link renders full page",
-              "result": { "out": 3 },
-              "tone": "ok",
-              "checks": ["Bookmarkable canonical URL"]
-            }
+            "calloutTargetId": "idTag",
+            "values": {
+              "idTag": {
+                "out": 2
+              },
+              "study": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "gallery": "ok",
+              "idTag": "ok",
+              "study": "ok"
+            },
+            "statusBadge": "VERIFIED IDS"
           }
         ]
       },
       "filled": {
-        "template": "compare",
-        "title": "Soft Link Modal vs Hard Reload Full Page",
-        "leftLabel": "Soft Link Modal",
-        "rightLabel": "Hard Reload Page",
+        "template": "analogy-scene",
+        "title": "Dual-Mode @modal Interception Analogized as Museum Magnifying Drawer",
+        "sceneType": "traffic-router",
+        "nodes": [
+          {
+            "id": "gallery",
+            "label": "feedMounted",
+            "role": "Background route wall",
+            "value": "Soft nav alive",
+            "tone": "ok"
+          },
+          {
+            "id": "drawer",
+            "label": "modal",
+            "role": "@modal interceptor slot",
+            "value": "(.)photo/[id]",
+            "tone": "data"
+          },
+          {
+            "id": "idTag",
+            "label": "photoId",
+            "role": "Dynamic route segment",
+            "value": "URL param",
+            "tone": "data"
+          },
+          {
+            "id": "study",
+            "label": "app/photo/[id]",
+            "role": "Direct standalone room",
+            "value": "Full page",
+            "tone": "idle",
+            "tappable": false
+          }
+        ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Placing interceptor inside modal slot overlays photo while keeping feed alive.",
-            "left": {
-              "code": "app/@modal/(.)photo/[id]",
-              "result": "Soft #1 -> MODAL_OVERLAY id=124 slot=@modal/(.)photo/[id] feedMounted=true",
-              "tone": "ok",
-              "checks": ["Feed stays mounted underneath"]
+            "caption": "Interceptor inside modal slot overlays photo while keeping feed alive.",
+            "activeIds": [
+              "gallery",
+              "drawer"
+            ],
+            "activePath": [
+              "gallery",
+              "drawer"
+            ],
+            "callout": "124",
+            "calloutTargetId": "drawer",
+            "values": {
+              "gallery": "MODAL_OVERLAY",
+              "drawer": "Soft #1 -> MODAL_OVERLAY id=124 slot=@modal/(.)photo/[id] feedMounted=true"
             },
-            "right": {
-              "code": "app/photo/[id]/page.tsx",
-              "result": "Hard #1 -> FULL_PAGE id=124 slot=app/photo/[id] feedMounted=false",
-              "tone": "data",
-              "checks": ["Standalone full page"]
-            }
+            "tones": {
+              "gallery": "ok",
+              "drawer": "data"
+            },
+            "statusBadge": "SOFT NAV"
           },
           {
             "at": "say4",
             "caption": "Segment markers ignore parallel slots and groups when matching URL levels.",
-            "left": {
-              "code": "(.) matches same URL level",
-              "result": "Routes to @modal/(.)photo/[id]",
-              "tone": "ok",
-              "checks": ["Ignores @modal folder"]
+            "activeIds": [
+              "drawer",
+              "idTag"
+            ],
+            "activePath": [
+              "drawer",
+              "idTag"
+            ],
+            "callout": "987",
+            "calloutTargetId": "idTag",
+            "values": {
+              "idTag": "987"
             },
-            "right": {
-              "code": "Direct URL skips interceptor",
-              "result": "Routes to app/photo/[id]",
-              "tone": "data",
-              "checks": ["Loads canonical page"]
-            }
+            "tones": {
+              "idTag": "data"
+            },
+            "statusBadge": "SEGMENT COUNT"
           },
           {
             "at": "say5",
-            "caption": "Soft navigation opens dynamic modal overlay while hard load opens full page.",
-            "left": {
-              "code": "SOFT_LINK -> /photo/987",
-              "result": "Soft #2 -> MODAL_OVERLAY id=987 feedMounted=true",
-              "tone": "ok",
-              "checks": ["Dynamic [id] matched"]
+            "caption": "Soft clicks open a modal overlay while hard loads open full pages.",
+            "activeIds": [
+              "drawer",
+              "study"
+            ],
+            "activePath": [
+              "drawer",
+              "study"
+            ],
+            "callout": "Hard #1 -> FULL_PAGE id=124 slot=app/photo/[id] feedMounted=false",
+            "calloutTargetId": "study",
+            "values": {
+              "drawer": "SOFT_LINK",
+              "study": "FULL_PAGE"
             },
-            "right": {
-              "code": "HARD_RELOAD -> /photo/124",
-              "result": "Hard #1 -> FULL_PAGE id=124 slot=app/photo/[id] feedMounted=false",
-              "tone": "data",
-              "checks": ["feedMounted = false"]
-            }
+            "tones": {
+              "drawer": "ok",
+              "study": "ok"
+            },
+            "statusBadge": "DUAL MODE"
           },
           {
             "at": "say8",
             "caption": "Dynamic interceptor handles any photo identifier cleanly across both modes.",
-            "left": {
-              "code": "router.back() closes modal",
-              "result": "Soft #1 -> MODAL_OVERLAY id=124 slot=@modal/(.)photo/[id] feedMounted=true",
-              "tone": "ok",
-              "checks": ["Restores feed smoothly"]
+            "activeIds": [
+              "gallery",
+              "idTag",
+              "study"
+            ],
+            "callout": "Soft #2 -> MODAL_OVERLAY id=987 feedMounted=true",
+            "calloutTargetId": "idTag",
+            "values": {
+              "idTag": "Soft #2 -> MODAL_OVERLAY id=987 feedMounted=true",
+              "study": "Hard #1 -> FULL_PAGE id=124 slot=app/photo/[id] feedMounted=false"
             },
-            "right": {
-              "code": "Shared link renders full page",
-              "result": "Hard #1 -> FULL_PAGE id=124 slot=app/photo/[id] feedMounted=false",
-              "tone": "ok",
-              "checks": ["Bookmarkable canonical URL"]
-            }
+            "tones": {
+              "gallery": "ok",
+              "idTag": "ok",
+              "study": "ok"
+            },
+            "statusBadge": "VERIFIED IDS"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -548,124 +984,145 @@
       "partTitle": "PinIT's End-to-End App Router Diagnostics & Structural Diff Suite",
       "codeHash": "6ee850c208c6d3cfbfde6ad21c6a3e12fe68f38a7e12f118b89404418ed652ff",
       "spec": {
-        "template": "flow",
-        "title": "App Router Structural Diff Pipeline",
-        "nodes": [
-          { "id": "raw", "label": "classifyRouteSegments", "tappable": true },
-          { "id": "url", "label": "resolveAppRouterPath", "tappable": true },
-          { "id": "lca", "label": "lca", "tappable": true },
-          { "id": "diff", "label": "preservedCount", "tappable": true }
+        "template": "sequence",
+        "title": "App Router Route-Group Normalization & Structural LCA Diff Pipeline",
+        "actors": [
+          "Router",
+          "classifyRouteSegments",
+          "LCA"
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Route group stripping normalizes dashboard filesystem segments into clean URLs.",
-            "values": {
-              "raw": { "text": "(dashboard)" },
-              "url": { "text": "/analytics/realtime" },
-              "lca": { "text": "analytics" },
-              "diff": { "out": 1 }
-            },
-            "tones": { "raw": "data", "url": "ok", "lca": "idle", "diff": "idle" },
-            "arrows": [["raw", "url"]]
+            "caption": "Group stripping normalizes dashboard segments into clean public paths.",
+            "activeActor": "classifyRouteSegments",
+            "messages": [
+              {
+                "from": "Router",
+                "to": "classifyRouteSegments",
+                "label": {
+                  "var": "fromClass",
+                  "line": 14,
+                  "hit": 1
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say4",
             "caption": "Exact ancestor diff counts shared root and nested layouts accurately.",
-            "values": {
-              "raw": { "text": "publicSegments" },
-              "url": { "text": "/analytics/realtime" },
-              "lca": { "text": "preservedCount" },
-              "diff": { "out": 1 }
-            },
-            "tones": { "raw": "ok", "url": "ok", "lca": "data", "diff": "ok" },
-            "arrows": [["url", "lca"], ["lca", "diff"]]
+            "activeActor": "LCA",
+            "messages": [
+              {
+                "from": "classifyRouteSegments",
+                "to": "LCA",
+                "label": {
+                  "var": "lca",
+                  "line": 16,
+                  "hit": 2
+                },
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Production link prefetching pairs smoothly with preserved root layouts.",
-            "values": {
-              "raw": { "text": "(marketing)" },
-              "url": { "text": "/pricing" },
-              "lca": { "text": "root" },
-              "diff": { "out": 2 }
-            },
-            "tones": { "raw": "ok", "url": "ok", "lca": "ok", "diff": "ok" },
-            "arrows": [["lca", "diff"]]
+            "activeActor": "LCA",
+            "messages": [
+              {
+                "from": "LCA",
+                "to": "Router",
+                "label": {
+                  "var": "toClass",
+                  "line": 15,
+                  "hit": 2
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Structural diagnostics suite verifies both nested and sibling route transitions.",
-            "values": {
-              "raw": { "text": "isRouteGroup" },
-              "url": { "out": 1 },
-              "lca": { "text": "RootLayout" },
-              "diff": { "out": 2 }
-            },
-            "tones": { "raw": "ok", "url": "ok", "lca": "ok", "diff": "ok" },
-            "arrows": [["raw", "url"], ["url", "lca"], ["lca", "diff"]]
+            "caption": "Structural diagnostics verify both nested and sibling route transitions.",
+            "activeActor": "Router",
+            "messages": [
+              {
+                "from": "LCA",
+                "to": "Router",
+                "label": {
+                  "out": 2
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "App Router Structural Diff Pipeline",
-        "nodes": [
-          { "id": "raw", "label": "classifyRouteSegments", "tappable": true },
-          { "id": "url", "label": "resolveAppRouterPath", "tappable": true },
-          { "id": "lca", "label": "lca", "tappable": true },
-          { "id": "diff", "label": "preservedCount", "tappable": true }
+        "template": "sequence",
+        "title": "App Router Route-Group Normalization & Structural LCA Diff Pipeline",
+        "actors": [
+          "Router",
+          "classifyRouteSegments",
+          "LCA"
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Route group stripping normalizes dashboard filesystem segments into clean URLs.",
-            "values": {
-              "raw": "Stripped '(dashboard)'",
-              "url": "/analytics/realtime",
-              "lca": "Shared 'analytics'",
-              "diff": "Nested -> /analytics/overview => /analytics/realtime | preserved=2, unmounted=1, mounted=1"
-            },
-            "tones": { "raw": "data", "url": "ok", "lca": "idle", "diff": "idle" },
-            "arrows": [["raw", "url"]]
+            "caption": "Group stripping normalizes dashboard segments into clean public paths.",
+            "activeActor": "classifyRouteSegments",
+            "messages": [
+              {
+                "from": "Router",
+                "to": "classifyRouteSegments",
+                "label": "{\"isRouteGroup\":true,\"publicSegments\":[\"analy…",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say4",
             "caption": "Exact ancestor diff counts shared root and nested layouts accurately.",
-            "values": {
-              "raw": "publicSegments extracted",
-              "url": "/analytics/overview => /analytics/realtime",
-              "lca": "lca = 1 (+1 root = 2)",
-              "diff": "Nested -> /analytics/overview => /analytics/realtime | preserved=2, unmounted=1, mounted=1"
-            },
-            "tones": { "raw": "ok", "url": "ok", "lca": "data", "diff": "ok" },
-            "arrows": [["url", "lca"], ["lca", "diff"]]
+            "activeActor": "LCA",
+            "messages": [
+              {
+                "from": "classifyRouteSegments",
+                "to": "LCA",
+                "label": "0",
+                "tone": "ok"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Production link prefetching pairs smoothly with preserved root layouts.",
-            "values": {
-              "raw": "Stripped '(marketing)'",
-              "url": "/about => /pricing",
-              "lca": "lca = 0 (+1 root = 1)",
-              "diff": "Sibling -> /about => /pricing | preserved=1, usedGroups=true"
-            },
-            "tones": { "raw": "ok", "url": "ok", "lca": "ok", "diff": "ok" },
-            "arrows": [["lca", "diff"]]
+            "activeActor": "LCA",
+            "messages": [
+              {
+                "from": "LCA",
+                "to": "Router",
+                "label": "{\"isRouteGroup\":true,\"publicSegments\":[\"prici…",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say7",
-            "caption": "Structural diagnostics suite verifies both nested and sibling route transitions.",
-            "values": {
-              "raw": "isRouteGroup = true",
-              "url": "Nested -> /analytics/overview => /analytics/realtime | preserved=2, unmounted=1, mounted=1",
-              "lca": "RootLayout always preserved",
-              "diff": "Sibling -> /about => /pricing | preserved=1, usedGroups=true"
-            },
-            "tones": { "raw": "ok", "url": "ok", "lca": "ok", "diff": "ok" },
-            "arrows": [["raw", "url"], ["url", "lca"], ["lca", "diff"]]
+            "caption": "Structural diagnostics verify both nested and sibling route transitions.",
+            "activeActor": "Router",
+            "messages": [
+              {
+                "from": "LCA",
+                "to": "Router",
+                "label": "Sibling -> /about => /pricing | preserved=1, usedGroups=true",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

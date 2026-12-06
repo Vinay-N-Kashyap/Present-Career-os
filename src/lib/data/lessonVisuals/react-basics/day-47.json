@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
   "day": 47,
+  "generatedAt": "2026-12-06T14:11:24.338Z",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
   "entries": [
     {
       "partIndex": 0,
@@ -15,18 +19,27 @@
         "steps": [
           {
             "at": "say2",
-            "caption": "Independent boolean flags allow impossible submitting and error states together.",
+            "caption": "Independent booleans allow impossible submitting and error states together.",
             "left": {
               "code": "isSubmitting=true && isError=true",
-              "result": { "out": 1 },
+              "result": {
+                "var": "impossible",
+                "line": 6
+              },
               "tone": "error",
-              "checks": ["Impossible UI state"]
+              "checks": [
+                "Impossible UI state"
+              ]
             },
             "right": {
               "code": "state = 'IDLE' | 'SUBMITTING'",
-              "result": { "text": "canTransition" },
+              "result": {
+                "text": "canTransition"
+              },
               "tone": "ok",
-              "checks": ["One discrete state"]
+              "checks": [
+                "One discrete state"
+              ]
             }
           },
           {
@@ -34,15 +47,23 @@
             "caption": "Guarded transition allows submit only when validation passes cleanly.",
             "left": {
               "code": "setIsSubmitting(true) unguarded",
-              "result": { "text": "isSubmitting" },
+              "result": {
+                "text": "isSubmitting"
+              },
               "tone": "error",
-              "checks": ["Skips validation guard"]
+              "checks": [
+                "Skips validation guard"
+              ]
             },
             "right": {
               "code": "canTransition('IDLE','SUBMIT',true)",
-              "result": { "out": 2 },
+              "result": {
+                "out": 2
+              },
               "tone": "ok",
-              "checks": ["All preconditions pass"]
+              "checks": [
+                "All preconditions pass"
+              ]
             }
           },
           {
@@ -50,15 +71,23 @@
             "caption": "Failed guard blocks submission immediately while keeping state idle.",
             "left": {
               "code": "fires request despite invalid form",
-              "result": { "text": "isError" },
+              "result": {
+                "text": "isError"
+              },
               "tone": "error",
-              "checks": ["Corrupts form status"]
+              "checks": [
+                "Corrupts form status"
+              ]
             },
             "right": {
               "code": "canTransition('IDLE','SUBMIT',false)",
-              "result": { "out": 3 },
+              "result": {
+                "out": 3
+              },
               "tone": "data",
-              "checks": ["Blocked before submit"]
+              "checks": [
+                "Blocked before submit"
+              ]
             }
           },
           {
@@ -66,15 +95,23 @@
             "caption": "Strict boolean equality rejects numeric or string truthy guard traps.",
             "left": {
               "code": "&& guardPassed (returns 1!)",
-              "result": { "text": "guardPassed" },
+              "result": {
+                "text": "guardPassed"
+              },
               "tone": "error",
-              "checks": ["Accepts truthy 1 or 'true'"]
+              "checks": [
+                "Accepts truthy 1 or 'true'"
+              ]
             },
             "right": {
               "code": "guardPassed === true",
-              "result": { "out": 6 },
+              "result": {
+                "out": 6
+              },
               "tone": "ok",
-              "checks": ["Strict boolean false"]
+              "checks": [
+                "Strict boolean false"
+              ]
             }
           }
         ]
@@ -87,18 +124,22 @@
         "steps": [
           {
             "at": "say2",
-            "caption": "Independent boolean flags allow impossible submitting and error states together.",
+            "caption": "Independent booleans allow impossible submitting and error states together.",
             "left": {
               "code": "isSubmitting=true && isError=true",
-              "result": "Boolean flags (submitting+error) -> impossible=true",
+              "result": "true",
               "tone": "error",
-              "checks": ["Impossible UI state"]
+              "checks": [
+                "Impossible UI state"
+              ]
             },
             "right": {
               "code": "state = 'IDLE' | 'SUBMITTING'",
-              "result": "Single discrete state enforced",
+              "result": "canTransition",
               "tone": "ok",
-              "checks": ["One discrete state"]
+              "checks": [
+                "One discrete state"
+              ]
             }
           },
           {
@@ -106,15 +147,19 @@
             "caption": "Guarded transition allows submit only when validation passes cleanly.",
             "left": {
               "code": "setIsSubmitting(true) unguarded",
-              "result": "Allows duplicate submits",
+              "result": "isSubmitting",
               "tone": "error",
-              "checks": ["Skips validation guard"]
+              "checks": [
+                "Skips validation guard"
+              ]
             },
             "right": {
               "code": "canTransition('IDLE','SUBMIT',true)",
               "result": "canTransition(IDLE,SUBMIT,true) -> true",
               "tone": "ok",
-              "checks": ["All preconditions pass"]
+              "checks": [
+                "All preconditions pass"
+              ]
             }
           },
           {
@@ -122,15 +167,19 @@
             "caption": "Failed guard blocks submission immediately while keeping state idle.",
             "left": {
               "code": "fires request despite invalid form",
-              "result": "Spinner + error collide",
+              "result": "isError",
               "tone": "error",
-              "checks": ["Corrupts form status"]
+              "checks": [
+                "Corrupts form status"
+              ]
             },
             "right": {
               "code": "canTransition('IDLE','SUBMIT',false)",
               "result": "canTransition(IDLE,SUBMIT,false) -> false",
               "tone": "data",
-              "checks": ["Blocked before submit"]
+              "checks": [
+                "Blocked before submit"
+              ]
             }
           },
           {
@@ -138,18 +187,23 @@
             "caption": "Strict boolean equality rejects numeric or string truthy guard traps.",
             "left": {
               "code": "&& guardPassed (returns 1!)",
-              "result": "Non-boolean truthy leak",
+              "result": "guardPassed",
               "tone": "error",
-              "checks": ["Accepts truthy 1 or 'true'"]
+              "checks": [
+                "Accepts truthy 1 or 'true'"
+              ]
             },
             "right": {
               "code": "guardPassed === true",
               "result": "canTransition(IDLE,SUBMIT,1) -> false",
               "tone": "ok",
-              "checks": ["Strict boolean false"]
+              "checks": [
+                "Strict boolean false"
+              ]
             }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -157,124 +211,163 @@
       "partTitle": "Immutable Extended Context & Pure Entry/Exit Actions in UI Statecharts",
       "codeHash": "67958eb282405066aded9b4f025c507fc060d358d198ff4a2d482b4fc2d0895b",
       "spec": {
-        "template": "flow",
-        "title": "Pure Immutable Statechart Transition",
-        "nodes": [
-          { "id": "snap", "label": "snap", "tappable": true },
-          { "id": "guard", "label": "cleanUser", "tappable": true },
-          { "id": "actions", "label": "actions", "tappable": true },
-          { "id": "next", "label": "AUTHENTICATED", "tappable": true }
+        "template": "workflow",
+        "title": "Pure Statechart Extended Context & Ordered Entry/Exit Actions",
+        "stages": [
+          {
+            "id": "idle",
+            "name": "IDLE",
+            "subtext": "Awaiting valid LOGIN",
+            "tone": "idle",
+            "badge": "READY"
+          },
+          {
+            "id": "guard",
+            "name": "Login Guard",
+            "subtext": "Length check >= three",
+            "tone": "data",
+            "badge": "GUARD"
+          },
+          {
+            "id": "auth",
+            "name": "AUTHENTICATING",
+            "subtext": "Ordered exit + entry actions",
+            "tone": "data",
+            "badge": "EXIT/ENTRY"
+          },
+          {
+            "id": "done",
+            "name": "AUTHENTICATED",
+            "subtext": "Immutable snapshot committed",
+            "tone": "ok",
+            "badge": "PURE"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Previous snapshot enters pure transition without mutating context in place.",
-            "values": {
-              "snap": { "text": "IDLE" },
-              "guard": { "text": "LOGIN" },
-              "actions": { "text": "actions" },
-              "next": { "text": "AUTHENTICATING" }
+            "activeStageId": "idle",
+            "statusBadge": {
+              "text": "IDLE"
             },
-            "tones": { "snap": "data", "guard": "idle", "actions": "idle", "next": "idle" },
-            "arrows": [["snap", "guard"]]
+            "throughput": {
+              "var": "cleanUser",
+              "line": 6,
+              "hit": 1
+            },
+            "tone": "data"
           },
           {
             "at": "say5",
-            "caption": "Pure guard rejects short username while preserving idle snapshot untouched.",
-            "values": {
-              "snap": { "text": "IDLE" },
-              "guard": { "out": 1 },
-              "actions": { "text": "rejectShortUsername" },
-              "next": { "text": "IDLE" }
+            "caption": "Pure guard rejects short username while keeping idle snapshot untouched.",
+            "activeStageId": "guard",
+            "statusBadge": {
+              "out": 1
             },
-            "tones": { "snap": "ok", "guard": "error", "actions": "error", "next": "idle" },
-            "arrows": [["guard", "actions"]]
+            "throughput": {
+              "var": "cleanUser",
+              "line": 6,
+              "hit": 1
+            },
+            "tone": "error"
           },
           {
             "at": "say6",
-            "caption": "Ordered lifecycle actions return exit, transition, and entry descriptors purely.",
-            "values": {
-              "snap": { "text": "IDLE" },
-              "guard": { "text": "maya" },
-              "actions": { "out": 2 },
-              "next": { "text": "AUTHENTICATING" }
+            "caption": "Ordered lifecycle actions emit exit, transition, and entry descriptors.",
+            "activeStageId": "auth",
+            "statusBadge": {
+              "out": 2
             },
-            "tones": { "snap": "ok", "guard": "ok", "actions": "data", "next": "data" },
-            "arrows": [["snap", "guard"], ["guard", "actions"]]
+            "throughput": {
+              "var": "cleanUser",
+              "line": 6,
+              "hit": 2
+            },
+            "tone": "data"
           },
           {
             "at": "say9",
             "caption": "Valid login reaches authenticated while initial snapshot stays intact.",
-            "values": {
-              "snap": { "text": "s0" },
-              "guard": { "text": "maya" },
-              "actions": { "text": "loadWorkspace" },
-              "next": { "out": 3 }
+            "activeStageId": "done",
+            "statusBadge": {
+              "out": 3
             },
-            "tones": { "snap": "ok", "guard": "ok", "actions": "ok", "next": "ok" },
-            "arrows": [["snap", "guard"], ["guard", "actions"], ["actions", "next"]]
+            "throughput": {
+              "text": "AUTHENTICATED"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Pure Immutable Statechart Transition",
-        "nodes": [
-          { "id": "snap", "label": "snap", "tappable": true },
-          { "id": "guard", "label": "cleanUser", "tappable": true },
-          { "id": "actions", "label": "actions", "tappable": true },
-          { "id": "next", "label": "AUTHENTICATED", "tappable": true }
+        "template": "workflow",
+        "title": "Pure Statechart Extended Context & Ordered Entry/Exit Actions",
+        "stages": [
+          {
+            "id": "idle",
+            "name": "IDLE",
+            "subtext": "Awaiting valid LOGIN",
+            "tone": "idle",
+            "badge": "READY"
+          },
+          {
+            "id": "guard",
+            "name": "Login Guard",
+            "subtext": "Length check >= three",
+            "tone": "data",
+            "badge": "GUARD"
+          },
+          {
+            "id": "auth",
+            "name": "AUTHENTICATING",
+            "subtext": "Ordered exit + entry actions",
+            "tone": "data",
+            "badge": "EXIT/ENTRY"
+          },
+          {
+            "id": "done",
+            "name": "AUTHENTICATED",
+            "subtext": "Immutable snapshot committed",
+            "tone": "ok",
+            "badge": "PURE"
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Previous snapshot enters pure transition without mutating context in place.",
-            "values": {
-              "snap": "s0: IDLE (attempts=0)",
-              "guard": "Incoming LOGIN event",
-              "actions": "Pending evaluation",
-              "next": "Awaiting guard"
-            },
-            "tones": { "snap": "data", "guard": "idle", "actions": "idle", "next": "idle" },
-            "arrows": [["snap", "guard"]]
+            "activeStageId": "idle",
+            "statusBadge": "IDLE",
+            "throughput": "al",
+            "tone": "data"
           },
           {
             "at": "say5",
-            "caption": "Pure guard rejects short username while preserving idle snapshot untouched.",
-            "values": {
-              "snap": "s0 remains IDLE",
-              "guard": "Short user -> state=IDLE, actions=rejectShortUsername",
-              "actions": "['rejectShortUsername']",
-              "next": "Stays IDLE"
-            },
-            "tones": { "snap": "ok", "guard": "error", "actions": "error", "next": "idle" },
-            "arrows": [["guard", "actions"]]
+            "caption": "Pure guard rejects short username while keeping idle snapshot untouched.",
+            "activeStageId": "guard",
+            "statusBadge": "Short user -> state=IDLE, actions=rejectShortUsername",
+            "throughput": "al",
+            "tone": "error"
           },
           {
             "at": "say6",
-            "caption": "Ordered lifecycle actions return exit, transition, and entry descriptors purely.",
-            "values": {
-              "snap": "s0 untouched",
-              "guard": "'maya' (>= 3 chars)",
-              "actions": "Valid login -> state=AUTHENTICATING, attempts=1, actions=clearDraftWarning->dispatchAuthApi->showSpinner",
-              "next": "AUTHENTICATING"
-            },
-            "tones": { "snap": "ok", "guard": "ok", "actions": "data", "next": "data" },
-            "arrows": [["snap", "guard"], ["guard", "actions"]]
+            "caption": "Ordered lifecycle actions emit exit, transition, and entry descriptors.",
+            "activeStageId": "auth",
+            "statusBadge": "Valid login -> state=AUTHENTICATING, attempts=1, actions=clearDraftWarning->dispatchAuthApi->showSpinner",
+            "throughput": "maya",
+            "tone": "data"
           },
           {
             "at": "say9",
             "caption": "Valid login reaches authenticated while initial snapshot stays intact.",
-            "values": {
-              "snap": "s0 untouched (IDLE, 0)",
-              "guard": "username='maya'",
-              "actions": "hideSpinner -> loadWorkspace",
-              "next": "Auth ok -> state=AUTHENTICATED, user=maya, s0Untouched=true"
-            },
-            "tones": { "snap": "ok", "guard": "ok", "actions": "ok", "next": "ok" },
-            "arrows": [["snap", "guard"], ["guard", "actions"], ["actions", "next"]]
+            "activeStageId": "done",
+            "statusBadge": "Auth ok -> state=AUTHENTICATED, user=maya, s0Untouched=true",
+            "throughput": "AUTHENTICATED",
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -285,39 +378,108 @@
         "template": "states",
         "title": "Hierarchical Studio Statechart",
         "states": [
-          { "id": "recording", "label": "session.recording" },
-          { "id": "paused", "label": "session.paused" },
-          { "id": "reconnecting", "label": "reconnecting (H)" },
-          { "id": "ended", "label": "ended" }
+          {
+            "id": "recording",
+            "label": "session.recording",
+            "summary": "Child active recording state processes direct pause events cleanly."
+          },
+          {
+            "id": "paused",
+            "label": "session.paused",
+            "summary": "Paused child substate captures shallow history before disconnects."
+          },
+          {
+            "id": "reconnecting",
+            "label": "reconnecting (H)",
+            "summary": "Network drop moves parent temporarily while parallel audio stays independent."
+          },
+          {
+            "id": "ended",
+            "label": "ended",
+            "summary": "Unhandled terminate events bubble up directly to close the parent session."
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Child state handles pause directly while parent session owns shared events.",
             "currentState": "paused",
-            "transition": { "from": "recording", "to": "paused", "label": { "text": "PAUSE" } },
-            "tone": "data"
+            "transition": {
+              "from": "recording",
+              "to": "paused",
+              "label": {
+                "text": "PAUSE"
+              }
+            },
+            "tone": "data",
+            "summary": "Paused child substate captures shallow history before disconnects.",
+            "summaries": {
+              "recording": "Child active recording state processes direct pause events cleanly.",
+              "paused": "Paused child substate captures shallow history before disconnects.",
+              "reconnecting": "Network drop moves parent temporarily while parallel audio stays independent.",
+              "ended": "Unhandled terminate events bubble up directly to close the parent session."
+            }
           },
           {
             "at": "say4",
             "caption": "Network drop stores active paused child state inside shallow history.",
             "currentState": "reconnecting",
-            "transition": { "from": "paused", "to": "reconnecting", "label": { "out": 1 } },
-            "tone": "error"
+            "transition": {
+              "from": "paused",
+              "to": "reconnecting",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "error",
+            "summary": "Network drop moves parent temporarily while parallel audio stays independent.",
+            "summaries": {
+              "recording": "Child active recording state processes direct pause events cleanly.",
+              "paused": "Paused child substate captures shallow history before disconnects.",
+              "reconnecting": "Network drop moves parent temporarily while parallel audio stays independent.",
+              "ended": "Unhandled terminate events bubble up directly to close the parent session."
+            }
           },
           {
             "at": "say5",
-            "caption": "Parallel audio track stays muted while network restoration recovers history.",
+            "caption": "Parallel audio stays muted while network restoration recovers history.",
             "currentState": "paused",
-            "transition": { "from": "reconnecting", "to": "paused", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "reconnecting",
+              "to": "paused",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Paused child substate captures shallow history before disconnects.",
+            "summaries": {
+              "recording": "Child active recording state processes direct pause events cleanly.",
+              "paused": "Paused child substate captures shallow history before disconnects.",
+              "reconnecting": "Network drop moves parent temporarily while parallel audio stays independent.",
+              "ended": "Unhandled terminate events bubble up directly to close the parent session."
+            }
           },
           {
             "at": "say7",
             "caption": "Unhandled end call bubbles cleanly upward to parent session state.",
             "currentState": "ended",
-            "transition": { "from": "paused", "to": "ended", "label": { "out": 3 } },
-            "tone": "ok"
+            "transition": {
+              "from": "paused",
+              "to": "ended",
+              "label": {
+                "var": "st",
+                "line": 24
+              }
+            },
+            "tone": "ok",
+            "summary": "Unhandled terminate events bubble up directly to close the parent session.",
+            "summaries": {
+              "recording": "Child active recording state processes direct pause events cleanly.",
+              "paused": "Paused child substate captures shallow history before disconnects.",
+              "reconnecting": "Network drop moves parent temporarily while parallel audio stays independent.",
+              "ended": "Unhandled terminate events bubble up directly to close the parent session."
+            }
           }
         ]
       },
@@ -325,41 +487,102 @@
         "template": "states",
         "title": "Hierarchical Studio Statechart",
         "states": [
-          { "id": "recording", "label": "session.recording" },
-          { "id": "paused", "label": "session.paused" },
-          { "id": "reconnecting", "label": "reconnecting (H)" },
-          { "id": "ended", "label": "ended" }
+          {
+            "id": "recording",
+            "label": "session.recording",
+            "summary": "Child active recording state processes direct pause events cleanly."
+          },
+          {
+            "id": "paused",
+            "label": "session.paused",
+            "summary": "Paused child substate captures shallow history before disconnects."
+          },
+          {
+            "id": "reconnecting",
+            "label": "reconnecting (H)",
+            "summary": "Network drop moves parent temporarily while parallel audio stays independent."
+          },
+          {
+            "id": "ended",
+            "label": "ended",
+            "summary": "Unhandled terminate events bubble up directly to close the parent session."
+          }
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Child state handles pause directly while parent session owns shared events.",
             "currentState": "paused",
-            "transition": { "from": "recording", "to": "paused", "label": "PAUSE -> session.paused (audio=muted)" },
-            "tone": "data"
+            "transition": {
+              "from": "recording",
+              "to": "paused",
+              "label": "PAUSE"
+            },
+            "tone": "data",
+            "summary": "Paused child substate captures shallow history before disconnects.",
+            "summaries": {
+              "recording": "Child active recording state processes direct pause events cleanly.",
+              "paused": "Paused child substate captures shallow history before disconnects.",
+              "reconnecting": "Network drop moves parent temporarily while parallel audio stays independent.",
+              "ended": "Unhandled terminate events bubble up directly to close the parent session."
+            }
           },
           {
             "at": "say4",
             "caption": "Network drop stores active paused child state inside shallow history.",
             "currentState": "reconnecting",
-            "transition": { "from": "paused", "to": "reconnecting", "label": "During drop -> parent=reconnecting, savedHistory=paused, audio=muted" },
-            "tone": "error"
+            "transition": {
+              "from": "paused",
+              "to": "reconnecting",
+              "label": "During drop -> parent=reconnecting, savedHistory=paused, audio=muted"
+            },
+            "tone": "error",
+            "summary": "Network drop moves parent temporarily while parallel audio stays independent.",
+            "summaries": {
+              "recording": "Child active recording state processes direct pause events cleanly.",
+              "paused": "Paused child substate captures shallow history before disconnects.",
+              "reconnecting": "Network drop moves parent temporarily while parallel audio stays independent.",
+              "ended": "Unhandled terminate events bubble up directly to close the parent session."
+            }
           },
           {
             "at": "say5",
-            "caption": "Parallel audio track stays muted while network restoration recovers history.",
+            "caption": "Parallel audio stays muted while network restoration recovers history.",
             "currentState": "paused",
-            "transition": { "from": "reconnecting", "to": "paused", "label": "After History H -> state=session.paused, audio=muted" },
-            "tone": "ok"
+            "transition": {
+              "from": "reconnecting",
+              "to": "paused",
+              "label": "After History H -> state=session.paused, audio=muted"
+            },
+            "tone": "ok",
+            "summary": "Paused child substate captures shallow history before disconnects.",
+            "summaries": {
+              "recording": "Child active recording state processes direct pause events cleanly.",
+              "paused": "Paused child substate captures shallow history before disconnects.",
+              "reconnecting": "Network drop moves parent temporarily while parallel audio stays independent.",
+              "ended": "Unhandled terminate events bubble up directly to close the parent session."
+            }
           },
           {
             "at": "say7",
             "caption": "Unhandled end call bubbles cleanly upward to parent session state.",
             "currentState": "ended",
-            "transition": { "from": "paused", "to": "ended", "label": "Bubbled END_CALL -> parent=ended, bubbledFrom=session.paused" },
-            "tone": "ok"
+            "transition": {
+              "from": "paused",
+              "to": "ended",
+              "label": "{\"parent\":\"session\",\"child\":\"recording\",\"audi…"
+            },
+            "tone": "ok",
+            "summary": "Unhandled terminate events bubble up directly to close the parent session.",
+            "summaries": {
+              "recording": "Child active recording state processes direct pause events cleanly.",
+              "paused": "Paused child substate captures shallow history before disconnects.",
+              "reconnecting": "Network drop moves parent temporarily while parallel audio stays independent.",
+              "ended": "Unhandled terminate events bubble up directly to close the parent session."
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -367,116 +590,268 @@
       "partTitle": "Actor Model Mailboxes, useSyncExternalStore & Building enqueueActorMessage()",
       "codeHash": "906ae31e3d03818f68ce35fc71e8b5d9b434e8258442974d77aa817bec0f6bf8",
       "spec": {
-        "template": "boxes",
-        "title": "Immutable Actor FIFO Mailbox",
-        "boxes": [
-          { "id": "box", "label": "mailbox", "tappable": true },
-          { "id": "msg", "label": "msg", "tappable": true },
-          { "id": "ts", "label": "timestamp", "tappable": true },
-          { "id": "res", "label": "enqueueActorMessage", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Immutable FIFO Actor Mailbox Analogized as Stamped Mail Conveyor",
+        "sceneType": "conveyor-belt",
+        "nodes": [
+          {
+            "id": "inbox",
+            "label": "origBox",
+            "role": "Untouched caller array",
+            "value": "length=1",
+            "tone": "idle"
+          },
+          {
+            "id": "msg",
+            "label": "origMsg",
+            "role": "Falsy fields intact",
+            "value": "retries=0",
+            "tone": "data"
+          },
+          {
+            "id": "stamper",
+            "label": "enqueueActorMessage",
+            "role": "Spread copy + timestamp",
+            "value": "canonical",
+            "tone": "data"
+          },
+          {
+            "id": "tray",
+            "label": "q1",
+            "role": "New immutable array",
+            "value": "append tail",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say6",
             "caption": "Spreading mailbox returns a brand-new array leaving caller array untouched.",
-            "values": {
-              "box": { "text": "origBox" },
-              "msg": { "text": "origMsg" },
-              "ts": { "text": "1700000000000" },
-              "res": { "out": 2 }
+            "activeIds": [
+              "inbox",
+              "tray"
+            ],
+            "activePath": [
+              "inbox",
+              "tray"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "box": "ok", "msg": "data", "ts": "data", "res": "ok" }
+            "calloutTargetId": "tray",
+            "values": {
+              "inbox": {
+                "var": "origBox",
+                "line": 5
+              },
+              "tray": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "inbox": "idle",
+              "tray": "ok"
+            },
+            "statusBadge": "IMMUTABLE ARRAY"
           },
           {
             "at": "say7",
             "caption": "Copying incoming message keeps original caller object completely unmutated.",
-            "values": {
-              "box": { "text": "origBox" },
-              "msg": { "text": "origMsg" },
-              "ts": { "text": "1700000000000" },
-              "res": { "out": 2 }
+            "activeIds": [
+              "msg",
+              "stamper"
+            ],
+            "activePath": [
+              "msg",
+              "stamper"
+            ],
+            "callout": {
+              "out": 2
             },
-            "tones": { "box": "ok", "msg": "ok", "ts": "data", "res": "ok" }
+            "calloutTargetId": "msg",
+            "values": {
+              "msg": {
+                "text": "TICK"
+              },
+              "stamper": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "msg": "data",
+              "stamper": "ok"
+            },
+            "statusBadge": "MSG ISOLATED"
           },
           {
             "at": "say8",
             "caption": "Canonical timestamp after spread cleanly overrides stale message stamps.",
-            "values": {
-              "box": { "text": "q1" },
-              "msg": { "text": "RETRY" },
-              "ts": { "text": "1700000000000" },
-              "res": { "out": 3 }
+            "activeId": "stamper",
+            "activePath": [
+              "stamper",
+              "tray"
+            ],
+            "callout": {
+              "out": 3
             },
-            "tones": { "box": "data", "msg": "data", "ts": "ok", "res": "ok" }
+            "calloutTargetId": "stamper",
+            "values": {
+              "stamper": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "stamper": "ok"
+            },
+            "statusBadge": "CANONICAL STAMP"
           },
           {
             "at": "say9",
             "caption": "Object spread preserves falsy payload fields without dropping zero values.",
-            "values": {
-              "box": { "text": "q1" },
-              "msg": { "text": "origMsg" },
-              "ts": { "text": "1700000000000" },
-              "res": { "out": 1 }
+            "activeIds": [
+              "msg",
+              "tray"
+            ],
+            "callout": {
+              "out": 1
             },
-            "tones": { "box": "ok", "msg": "ok", "ts": "ok", "res": "ok" }
+            "calloutTargetId": "msg",
+            "values": {
+              "msg": {
+                "text": "TICK"
+              },
+              "tray": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "msg": "ok",
+              "tray": "ok"
+            },
+            "statusBadge": "FALSY SAFE"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Immutable Actor FIFO Mailbox",
-        "boxes": [
-          { "id": "box", "label": "mailbox", "tappable": true },
-          { "id": "msg", "label": "msg", "tappable": true },
-          { "id": "ts", "label": "timestamp", "tappable": true },
-          { "id": "res", "label": "enqueueActorMessage", "tappable": true }
+        "template": "analogy-scene",
+        "title": "Immutable FIFO Actor Mailbox Analogized as Stamped Mail Conveyor",
+        "sceneType": "conveyor-belt",
+        "nodes": [
+          {
+            "id": "inbox",
+            "label": "origBox",
+            "role": "Untouched caller array",
+            "value": "length=1",
+            "tone": "idle"
+          },
+          {
+            "id": "msg",
+            "label": "origMsg",
+            "role": "Falsy fields intact",
+            "value": "retries=0",
+            "tone": "data"
+          },
+          {
+            "id": "stamper",
+            "label": "enqueueActorMessage",
+            "role": "Spread copy + timestamp",
+            "value": "canonical",
+            "tone": "data"
+          },
+          {
+            "id": "tray",
+            "label": "q1",
+            "role": "New immutable array",
+            "value": "append tail",
+            "tone": "ok"
+          }
         ],
         "steps": [
           {
             "at": "say6",
             "caption": "Spreading mailbox returns a brand-new array leaving caller array untouched.",
+            "activeIds": [
+              "inbox",
+              "tray"
+            ],
+            "activePath": [
+              "inbox",
+              "tray"
+            ],
+            "callout": "q1 len=2, ts=1700000000000, falsyOk=true",
+            "calloutTargetId": "tray",
             "values": {
-              "box": "origBox stays length 1",
-              "msg": "{ type: 'TICK', retries: 0, ok: false, tag: '' }",
-              "ts": "1700000000000",
-              "res": "immutable -> boxUntouched=true, msgUntouched=true"
+              "inbox": "[{\"type\":\"PING\"}]",
+              "tray": "q1 len=2, ts=1700000000000, falsyOk=true"
             },
-            "tones": { "box": "ok", "msg": "data", "ts": "data", "res": "ok" }
+            "tones": {
+              "inbox": "idle",
+              "tray": "ok"
+            },
+            "statusBadge": "IMMUTABLE ARRAY"
           },
           {
             "at": "say7",
             "caption": "Copying incoming message keeps original caller object completely unmutated.",
+            "activeIds": [
+              "msg",
+              "stamper"
+            ],
+            "activePath": [
+              "msg",
+              "stamper"
+            ],
+            "callout": "immutable -> boxUntouched=true, msgUntouched=true",
+            "calloutTargetId": "msg",
             "values": {
-              "box": "q1 !== origBox",
-              "msg": "!('timestamp' in origMsg)",
-              "ts": "1700000000000",
-              "res": "immutable -> boxUntouched=true, msgUntouched=true"
+              "msg": "TICK",
+              "stamper": "immutable -> boxUntouched=true, msgUntouched=true"
             },
-            "tones": { "box": "ok", "msg": "ok", "ts": "data", "res": "ok" }
+            "tones": {
+              "msg": "data",
+              "stamper": "ok"
+            },
+            "statusBadge": "MSG ISOLATED"
           },
           {
             "at": "say8",
             "caption": "Canonical timestamp after spread cleanly overrides stale message stamps.",
+            "activeId": "stamper",
+            "activePath": [
+              "stamper",
+              "tray"
+            ],
+            "callout": "override stale ts -> 1700000000000 | emptyBootLen=1",
+            "calloutTargetId": "stamper",
             "values": {
-              "box": "q2 length 3",
-              "msg": "{ type: 'RETRY', timestamp: 999 }",
-              "ts": "Overridden to 1700000000000",
-              "res": "override stale ts -> 1700000000000 | emptyBootLen=1"
+              "stamper": "override stale ts -> 1700000000000 | emptyBootLen=1"
             },
-            "tones": { "box": "data", "msg": "data", "ts": "ok", "res": "ok" }
+            "tones": {
+              "stamper": "ok"
+            },
+            "statusBadge": "CANONICAL STAMP"
           },
           {
             "at": "say9",
             "caption": "Object spread preserves falsy payload fields without dropping zero values.",
+            "activeIds": [
+              "msg",
+              "tray"
+            ],
+            "callout": "q1 len=2, ts=1700000000000, falsyOk=true",
+            "calloutTargetId": "msg",
             "values": {
-              "box": "q1 length 2",
-              "msg": "retries=0, ok=false, tag=''",
-              "ts": "1700000000000",
-              "res": "q1 len=2, ts=1700000000000, falsyOk=true"
+              "msg": "TICK",
+              "tray": "q1 len=2, ts=1700000000000, falsyOk=true"
             },
-            "tones": { "box": "ok", "msg": "ok", "ts": "ok", "res": "ok" }
+            "tones": {
+              "msg": "ok",
+              "tray": "ok"
+            },
+            "statusBadge": "FALSY SAFE"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -484,124 +859,147 @@
       "partTitle": "PinIT's End-to-End Guarded Checkout Statechart & Actor Supervision",
       "codeHash": "b9fcc5ec4f38f2c1d6e510ad5c388c90e1f836ac661daed1b103c5b7b0ed4e4c",
       "spec": {
-        "template": "flow",
-        "title": "Supervised Checkout Actor Pipeline",
-        "nodes": [
-          { "id": "inbox", "label": "mailbox", "tappable": true },
-          { "id": "gate", "label": "canTransition", "tappable": true },
-          { "id": "charge", "label": "CHARGING", "tappable": true },
-          { "id": "done", "label": "CONFIRMED", "tappable": true }
+        "template": "sequence",
+        "title": "Checkout Actor FIFO Mailbox Guard & Retry Supervision",
+        "actors": [
+          "CheckoutUI",
+          "MailboxQueue",
+          "GuardEngine",
+          "Supervisor"
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Guard blocks invalid short card submissions before any charge begins.",
-            "values": {
-              "inbox": { "out": 2 },
-              "gate": { "text": "IDLE" },
-              "charge": { "text": "blocked" },
-              "done": { "text": "IDLE" }
-            },
-            "tones": { "inbox": "data", "gate": "error", "charge": "idle", "done": "idle" },
-            "arrows": [["inbox", "gate"]]
+            "activeActor": "GuardEngine",
+            "messages": [
+              {
+                "from": "MailboxQueue",
+                "to": "GuardEngine",
+                "label": {
+                  "var": "guardOk",
+                  "line": 20,
+                  "hit": 1
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say4",
-            "caption": "Duplicate clicks during charging are rejected immediately by transition guard.",
-            "values": {
-              "inbox": { "text": "SUBMIT" },
-              "gate": { "text": "CHARGING" },
-              "charge": { "text": "CHARGING" },
-              "done": { "text": "blocked" }
-            },
-            "tones": { "inbox": "data", "gate": "error", "charge": "data", "done": "idle" },
-            "arrows": [["gate", "charge"]]
+            "caption": "Duplicate clicks during charging are blocked immediately by guard checks.",
+            "activeActor": "GuardEngine",
+            "messages": [
+              {
+                "from": "CheckoutUI",
+                "to": "GuardEngine",
+                "label": {
+                  "var": "state",
+                  "line": 26,
+                  "hit": 2
+                },
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Actor supervisor retries transient timeouts safely within its retry limit.",
-            "values": {
-              "inbox": { "text": "RETRY" },
-              "gate": { "text": "RETRYABLE_ERROR" },
-              "charge": { "text": "retries" },
-              "done": { "text": "ESCALATED" }
-            },
-            "tones": { "inbox": "data", "gate": "data", "charge": "ok", "done": "idle" },
-            "arrows": [["inbox", "gate"], ["gate", "charge"]]
+            "activeActor": "Supervisor",
+            "messages": [
+              {
+                "from": "MailboxQueue",
+                "to": "Supervisor",
+                "label": {
+                  "var": "retries",
+                  "line": 26,
+                  "hit": 2
+                },
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say9",
-            "caption": "Checkout actor settles cleanly into confirmed after blocking invalid submits.",
-            "values": {
-              "inbox": { "out": 2 },
-              "gate": { "text": "blocked" },
-              "charge": { "text": "GATEWAY_OK" },
-              "done": { "out": 1 }
-            },
-            "tones": { "inbox": "ok", "gate": "ok", "charge": "ok", "done": "ok" },
-            "arrows": [["inbox", "gate"], ["gate", "charge"], ["charge", "done"]]
+            "caption": "Checkout actor confirms payment cleanly after blocking invalid submits.",
+            "activeActor": "CheckoutUI",
+            "messages": [
+              {
+                "from": "Supervisor",
+                "to": "CheckoutUI",
+                "label": {
+                  "out": 1
+                },
+                "tone": "ok"
+              }
+            ]
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Supervised Checkout Actor Pipeline",
-        "nodes": [
-          { "id": "inbox", "label": "mailbox", "tappable": true },
-          { "id": "gate", "label": "canTransition", "tappable": true },
-          { "id": "charge", "label": "CHARGING", "tappable": true },
-          { "id": "done", "label": "CONFIRMED", "tappable": true }
+        "template": "sequence",
+        "title": "Checkout Actor FIFO Mailbox Guard & Retry Supervision",
+        "actors": [
+          "CheckoutUI",
+          "MailboxQueue",
+          "GuardEngine",
+          "Supervisor"
         ],
         "steps": [
           {
             "at": "say3",
             "caption": "Guard blocks invalid short card submissions before any charge begins.",
-            "values": {
-              "inbox": "Mailbox -> processed=6, firstTs=1700000000000",
-              "gate": "12-digit card -> blocked (guard=false)",
-              "charge": "Not entered",
-              "done": "Waiting in IDLE"
-            },
-            "tones": { "inbox": "data", "gate": "error", "charge": "idle", "done": "idle" },
-            "arrows": [["inbox", "gate"]]
+            "activeActor": "GuardEngine",
+            "messages": [
+              {
+                "from": "MailboxQueue",
+                "to": "GuardEngine",
+                "label": "false",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say4",
-            "caption": "Duplicate clicks during charging are rejected immediately by transition guard.",
-            "values": {
-              "inbox": "Duplicate SUBMIT queued",
-              "gate": "CHARGING !== IDLE -> blocked",
-              "charge": "Payment in flight",
-              "done": "Zero double charge"
-            },
-            "tones": { "inbox": "data", "gate": "error", "charge": "data", "done": "idle" },
-            "arrows": [["gate", "charge"]]
+            "caption": "Duplicate clicks during charging are blocked immediately by guard checks.",
+            "activeActor": "GuardEngine",
+            "messages": [
+              {
+                "from": "CheckoutUI",
+                "to": "GuardEngine",
+                "label": "RETRYABLE_ERROR",
+                "tone": "error"
+              }
+            ]
           },
           {
             "at": "say5",
             "caption": "Actor supervisor retries transient timeouts safely within its retry limit.",
-            "values": {
-              "inbox": "TIMEOUT -> RETRY",
-              "gate": "retries=1 (< 2 cap)",
-              "charge": "Re-entered CHARGING",
-              "done": "Escalates only at cap"
-            },
-            "tones": { "inbox": "data", "gate": "data", "charge": "ok", "done": "idle" },
-            "arrows": [["inbox", "gate"], ["gate", "charge"]]
+            "activeActor": "Supervisor",
+            "messages": [
+              {
+                "from": "MailboxQueue",
+                "to": "Supervisor",
+                "label": "1",
+                "tone": "data"
+              }
+            ]
           },
           {
             "at": "say9",
-            "caption": "Checkout actor settles cleanly into confirmed after blocking invalid submits.",
-            "values": {
-              "inbox": "Mailbox -> processed=6, firstTs=1700000000000",
-              "gate": "2 invalid/dup submits blocked",
-              "charge": "GATEWAY_OK received",
-              "done": "Final -> state=CONFIRMED, retries=1, blocked=2"
-            },
-            "tones": { "inbox": "ok", "gate": "ok", "charge": "ok", "done": "ok" },
-            "arrows": [["inbox", "gate"], ["gate", "charge"], ["charge", "done"]]
+            "caption": "Checkout actor confirms payment cleanly after blocking invalid submits.",
+            "activeActor": "CheckoutUI",
+            "messages": [
+              {
+                "from": "Supervisor",
+                "to": "CheckoutUI",
+                "label": "Final -> state=CONFIRMED, retries=1, blocked=2",
+                "tone": "ok"
+              }
+            ]
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]

@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
   "prefix": "react-basics",
+  "courseId": "react-basics",
+  "promptSha": "40f8f16b2525e42c7f0b483d22d713d09de2863485546f1f4616ab814dbe7a68",
+  "model": "anthropic/claude-3.5-sonnet",
+  "generatedAt": "2026-12-06T13:35:00.000Z",
   "day": 40,
   "entries": [
     {
@@ -8,106 +12,290 @@
       "partTitle": "Architecting PinIT's 10,000-Node Career Graph Dataset (Flat Deterministic Records)",
       "codeHash": "7b7edcfbfbb11f1e7845d1abcdf8c1e13b0528e50a6f856718adefd80b4e0a83",
       "spec": {
-        "template": "boxes",
-        "title": "PinIT Flat Career Graph Dataset: Uniform Deterministic Nodes",
-        "boxes": [
-          { "id": "graph", "label": "graph", "tappable": true },
-          { "id": "aiCount", "label": "aiCount", "tappable": true },
-          { "id": "bounds", "label": "maxX", "tappable": true }
+        "template": "analogy-scene",
+        "title": "10,000-Card Drawer: Flat Deterministic Career Graph Nodes",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "fe",
+            "label": "Frontend",
+            "role": "slot 0",
+            "tappable": true
+          },
+          {
+            "id": "be",
+            "label": "Backend",
+            "role": "slot 1",
+            "tappable": true
+          },
+          {
+            "id": "sys",
+            "label": "Systems",
+            "role": "slot 2",
+            "tappable": true
+          },
+          {
+            "id": "data",
+            "label": "Data",
+            "role": "slot 3",
+            "tappable": true
+          },
+          {
+            "id": "ai",
+            "label": "AI",
+            "role": "slot 4",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Store nodes in a flat indexed array for constant-time cursor slicing.",
-            "values": {
-              "graph": { "out": 1 },
-              "aiCount": { "text": "aiCount" },
-              "bounds": { "text": "maxX" }
+            "activeIds": [
+              "fe",
+              "ai"
+            ],
+            "calloutTargetId": "fe",
+            "callout": {
+              "out": 1
             },
-            "tones": { "graph": "ok", "aiCount": "idle", "bounds": "idle" }
+            "statusBadge": {
+              "text": "10000"
+            },
+            "values": {
+              "fe": {
+                "text": "Frontend"
+              },
+              "ai": {
+                "text": "AI"
+              }
+            },
+            "tones": {
+              "fe": "ok",
+              "be": "data",
+              "sys": "data",
+              "data": "data",
+              "ai": "ok"
+            },
+            "tone": "ok"
           },
           {
             "at": "say5",
-            "caption": "Keep identical keys across every node object for fast property lookups.",
-            "values": {
-              "graph": { "out": 2 },
-              "aiCount": { "out": 1 },
-              "bounds": { "text": "maxY" }
+            "caption": "Keep identical keys across every node object for fast lookups.",
+            "activeId": "fe",
+            "calloutTargetId": "fe",
+            "callout": {
+              "out": 2
             },
-            "tones": { "graph": "ok", "aiCount": "data", "bounds": "idle" }
+            "statusBadge": {
+              "out": 2
+            },
+            "values": {
+              "fe": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "fe": "data",
+              "be": "idle",
+              "sys": "idle",
+              "data": "idle",
+              "ai": "idle"
+            },
+            "tone": "data"
           },
           {
             "at": "say6",
             "caption": "Spread node coordinates deterministically across the virtual canvas.",
-            "values": {
-              "graph": { "out": 2 },
-              "aiCount": { "out": 1 },
-              "bounds": { "out": 3 }
+            "activeId": "ai",
+            "calloutTargetId": "ai",
+            "callout": {
+              "out": 3
             },
-            "tones": { "graph": "ok", "aiCount": "ok", "bounds": "ok" }
+            "statusBadge": {
+              "text": "1999"
+            },
+            "values": {
+              "fe": {
+                "text": "0"
+              },
+              "ai": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "fe": "ok",
+              "be": "ok",
+              "sys": "ok",
+              "data": "ok",
+              "ai": "ok"
+            },
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Verify exact deterministic totals across all five career categories cleanly.",
-            "values": {
-              "graph": { "out": 1 },
-              "aiCount": { "out": 2 },
-              "bounds": { "out": 3 }
+            "caption": "Verify exact deterministic totals across all five career categories.",
+            "activeIds": [
+              "fe",
+              "be",
+              "sys",
+              "data",
+              "ai"
+            ],
+            "calloutTargetId": "ai",
+            "callout": {
+              "out": 1
             },
-            "tones": { "graph": "ok", "aiCount": "ok", "bounds": "ok" }
+            "statusBadge": {
+              "var": "CATEGORIES",
+              "line": 1
+            },
+            "values": {
+              "fe": {
+                "out": 2
+              },
+              "ai": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "fe": "ok",
+              "be": "ok",
+              "sys": "ok",
+              "data": "ok",
+              "ai": "ok"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "PinIT Flat Career Graph Dataset: Uniform Deterministic Nodes",
-        "boxes": [
-          { "id": "graph", "label": "graph", "tappable": true },
-          { "id": "aiCount", "label": "aiCount", "tappable": true },
-          { "id": "bounds", "label": "maxX", "tappable": true }
+        "template": "analogy-scene",
+        "title": "10,000-Card Drawer: Flat Deterministic Career Graph Nodes",
+        "sceneType": "locker-room",
+        "slots": [
+          {
+            "id": "fe",
+            "label": "Frontend",
+            "role": "slot 0",
+            "tappable": true
+          },
+          {
+            "id": "be",
+            "label": "Backend",
+            "role": "slot 1",
+            "tappable": true
+          },
+          {
+            "id": "sys",
+            "label": "Systems",
+            "role": "slot 2",
+            "tappable": true
+          },
+          {
+            "id": "data",
+            "label": "Data",
+            "role": "slot 3",
+            "tappable": true
+          },
+          {
+            "id": "ai",
+            "label": "AI",
+            "role": "slot 4",
+            "tappable": true
+          }
         ],
         "steps": [
           {
             "at": "say4",
             "caption": "Store nodes in a flat indexed array for constant-time cursor slicing.",
+            "activeIds": [
+              "fe",
+              "ai"
+            ],
+            "calloutTargetId": "fe",
+            "callout": "totalNodes=10000, aiNodes=2000",
+            "statusBadge": "10000",
             "values": {
-              "graph": "totalNodes=10000, aiNodes=2000",
-              "aiCount": "indexed O(1) cursor slicing",
-              "bounds": "flat GraphNode[] array"
+              "fe": "Frontend",
+              "ai": "AI"
             },
-            "tones": { "graph": "ok", "aiCount": "idle", "bounds": "idle" }
+            "tones": {
+              "fe": "ok",
+              "be": "data",
+              "sys": "data",
+              "data": "data",
+              "ai": "ok"
+            },
+            "tone": "ok"
           },
           {
             "at": "say5",
-            "caption": "Keep identical keys across every node object for fast property lookups.",
+            "caption": "Keep identical keys across every node object for fast lookups.",
+            "activeId": "fe",
+            "calloutTargetId": "fe",
+            "callout": "sample[0]=Frontend-Node-0 @ (0,0)",
+            "statusBadge": "sample[0]=Frontend-Node-0 @ (0,0)",
             "values": {
-              "graph": "sample[0]=Frontend-Node-0 @ (0,0)",
-              "aiCount": "uniform keys: id, label, category, x, y",
-              "bounds": "consistent V8 hidden class"
+              "fe": "sample[0]=Frontend-Node-0 @ (0,0)"
             },
-            "tones": { "graph": "ok", "aiCount": "data", "bounds": "idle" }
+            "tones": {
+              "fe": "data",
+              "be": "idle",
+              "sys": "idle",
+              "data": "idle",
+              "ai": "idle"
+            },
+            "tone": "data"
           },
           {
             "at": "say6",
             "caption": "Spread node coordinates deterministically across the virtual canvas.",
+            "activeId": "ai",
+            "calloutTargetId": "ai",
+            "callout": "bounds -> maxX=1999, maxY=1999",
+            "statusBadge": "1999",
             "values": {
-              "graph": "sample[0]=Frontend-Node-0 @ (0,0)",
-              "aiCount": "5 categories x 2000 nodes",
-              "bounds": "bounds -> maxX=1999, maxY=1999"
+              "fe": "0",
+              "ai": "bounds -> maxX=1999, maxY=1999"
             },
-            "tones": { "graph": "ok", "aiCount": "ok", "bounds": "ok" }
+            "tones": {
+              "fe": "ok",
+              "be": "ok",
+              "sys": "ok",
+              "data": "ok",
+              "ai": "ok"
+            },
+            "tone": "ok"
           },
           {
             "at": "say8",
-            "caption": "Verify exact deterministic totals across all five career categories cleanly.",
+            "caption": "Verify exact deterministic totals across all five career categories.",
+            "activeIds": [
+              "fe",
+              "be",
+              "sys",
+              "data",
+              "ai"
+            ],
+            "calloutTargetId": "ai",
+            "callout": "totalNodes=10000, aiNodes=2000",
+            "statusBadge": "[\"Frontend\",\"Backend\",\"Systems\",\"Data\",\"AI\"]",
             "values": {
-              "graph": "totalNodes=10000, aiNodes=2000",
-              "aiCount": "sample[0]=Frontend-Node-0 @ (0,0)",
-              "bounds": "bounds -> maxX=1999, maxY=1999"
+              "fe": "sample[0]=Frontend-Node-0 @ (0,0)",
+              "ai": "totalNodes=10000, aiNodes=2000"
             },
-            "tones": { "graph": "ok", "aiCount": "ok", "bounds": "ok" }
+            "tones": {
+              "fe": "ok",
+              "be": "ok",
+              "sys": "ok",
+              "data": "ok",
+              "ai": "ok"
+            },
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -123,26 +311,99 @@
           {
             "at": "say4",
             "caption": "Echo typed search input urgently on SyncLane with zero typing delay.",
-            "left": { "code": "nodes.filter(...) on SyncLane", "result": { "text": "inputQuery" }, "tone": "error", "checks": ["Stalls search box"] },
-            "right": { "code": "setInput(val) on SyncLane", "result": { "out": 1 }, "tone": "ok", "checks": ["Instant keystroke echo"] }
+            "left": {
+              "code": "nodes.filter(...) on SyncLane",
+              "result": {
+                "text": "inputQuery"
+              },
+              "tone": "error",
+              "checks": [
+                "Stalls search box"
+              ]
+            },
+            "right": {
+              "code": "setInput(val) on SyncLane",
+              "result": {
+                "out": 1
+              },
+              "tone": "ok",
+              "checks": [
+                "Instant keystroke echo"
+              ]
+            }
           },
           {
             "at": "say5",
-            "caption": "Keep existing nodes readable with gentle dimming while isPending stays true.",
-            "left": { "code": "Blank screen spinner", "result": { "text": "visibleNodes" }, "tone": "error", "checks": ["Jarring flash"] },
-            "right": { "code": "isPending=true, opacity=0.6", "result": { "out": 1 }, "tone": "data", "checks": ["Preserves live graph"] }
+            "caption": "Keep existing nodes readable smoothly while isPending remains true.",
+            "left": {
+              "code": "Blank screen spinner",
+              "result": {
+                "text": "visibleNodes"
+              },
+              "tone": "error",
+              "checks": [
+                "Jarring flash"
+              ]
+            },
+            "right": {
+              "code": "isPending=true, opacity=0.6",
+              "result": {
+                "out": 1
+              },
+              "tone": "data",
+              "checks": [
+                "Preserves live graph"
+              ]
+            }
           },
           {
             "at": "say6",
             "caption": "Commit filtered category matches atomically once TransitionLane completes.",
-            "left": { "code": "40ms sync frame drop", "result": { "text": "committedQuery" }, "tone": "error", "checks": ["Dropped frames"] },
-            "right": { "code": "commitTransition() atomic swap", "result": { "out": 2 }, "tone": "ok", "checks": ["Clean atomic commit"] }
+            "left": {
+              "code": "40ms sync frame drop",
+              "result": {
+                "text": "committedQuery"
+              },
+              "tone": "error",
+              "checks": [
+                "Dropped frames"
+              ]
+            },
+            "right": {
+              "code": "commitTransition() atomic swap",
+              "result": {
+                "out": 2
+              },
+              "tone": "ok",
+              "checks": [
+                "Clean atomic commit"
+              ]
+            }
           },
           {
             "at": "say10",
             "caption": "Compare blocking latency against smooth transition keystroke echo.",
-            "left": { "code": "Coupled sync state", "result": { "out": 1 }, "tone": "error", "checks": ["Frozen cursor"] },
-            "right": { "code": "inputQuery + committedQuery", "result": { "out": 2 }, "tone": "ok", "checks": ["Smooth 60 FPS UX"] }
+            "left": {
+              "code": "Coupled sync state",
+              "result": {
+                "text": "inputQuery"
+              },
+              "tone": "error",
+              "checks": [
+                "Frozen cursor"
+              ]
+            },
+            "right": {
+              "code": "inputQuery + committedQuery",
+              "result": {
+                "var": "CATEGORIES",
+                "line": 1
+              },
+              "tone": "ok",
+              "checks": [
+                "Smooth 60 FPS UX"
+              ]
+            }
           }
         ]
       },
@@ -155,28 +416,85 @@
           {
             "at": "say4",
             "caption": "Echo typed search input urgently on SyncLane with zero typing delay.",
-            "left": { "code": "nodes.filter(...) on SyncLane", "result": "40ms main-thread block", "tone": "error", "checks": ["Stalls search box"] },
-            "right": { "code": "setInput(val) on SyncLane", "result": "SYNC input=\"AI\" | isPending=true, opacity=0.6, committedCount=10000", "tone": "ok", "checks": ["Instant keystroke echo"] }
+            "left": {
+              "code": "nodes.filter(...) on SyncLane",
+              "result": "inputQuery",
+              "tone": "error",
+              "checks": [
+                "Stalls search box"
+              ]
+            },
+            "right": {
+              "code": "setInput(val) on SyncLane",
+              "result": "SYNC input=\"AI\" | isPending=true, opacity=0.6, committedCount=10000",
+              "tone": "ok",
+              "checks": [
+                "Instant keystroke echo"
+              ]
+            }
           },
           {
             "at": "say5",
-            "caption": "Keep existing nodes readable with gentle dimming while isPending stays true.",
-            "left": { "code": "Blank screen spinner", "result": "Unmounts live graph", "tone": "error", "checks": ["Jarring flash"] },
-            "right": { "code": "isPending=true, opacity=0.6", "result": "committedCount=10000 stays visible while filtering", "tone": "data", "checks": ["Preserves live graph"] }
+            "caption": "Keep existing nodes readable smoothly while isPending remains true.",
+            "left": {
+              "code": "Blank screen spinner",
+              "result": "visibleNodes",
+              "tone": "error",
+              "checks": [
+                "Jarring flash"
+              ]
+            },
+            "right": {
+              "code": "isPending=true, opacity=0.6",
+              "result": "SYNC input=\"AI\" | isPending=true, opacity=0.6, committedCount=10000",
+              "tone": "data",
+              "checks": [
+                "Preserves live graph"
+              ]
+            }
           },
           {
             "at": "say6",
             "caption": "Commit filtered category matches atomically once TransitionLane completes.",
-            "left": { "code": "40ms sync frame drop", "result": "2+ dropped frames per keystroke", "tone": "error", "checks": ["Dropped frames"] },
-            "right": { "code": "commitTransition() atomic swap", "result": "TRANSITION commit=\"AI\" | isPending=false, opacity=1, matched=2000", "tone": "ok", "checks": ["Clean atomic commit"] }
+            "left": {
+              "code": "40ms sync frame drop",
+              "result": "committedQuery",
+              "tone": "error",
+              "checks": [
+                "Dropped frames"
+              ]
+            },
+            "right": {
+              "code": "commitTransition() atomic swap",
+              "result": "TRANSITION commit=\"AI\" | isPending=false, opacity=1, matched=2000",
+              "tone": "ok",
+              "checks": [
+                "Clean atomic commit"
+              ]
+            }
           },
           {
             "at": "say10",
             "caption": "Compare blocking latency against smooth transition keystroke echo.",
-            "left": { "code": "Coupled sync state", "result": "Typing waits behind 10,000 nodes", "tone": "error", "checks": ["Frozen cursor"] },
-            "right": { "code": "inputQuery + committedQuery", "result": "Instant echo + 2,000 atomic matches", "tone": "ok", "checks": ["Smooth 60 FPS UX"] }
+            "left": {
+              "code": "Coupled sync state",
+              "result": "inputQuery",
+              "tone": "error",
+              "checks": [
+                "Frozen cursor"
+              ]
+            },
+            "right": {
+              "code": "inputQuery + committedQuery",
+              "result": "[\"Frontend\",\"Backend\",\"Systems\",\"Data\",\"AI\"]",
+              "tone": "ok",
+              "checks": [
+                "Smooth 60 FPS UX"
+              ]
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -185,83 +503,213 @@
       "codeHash": "33f2392a01adf193ebde305f611b5b24a18bd6b9ac2dddd3da35acf1e407fde2",
       "spec": {
         "template": "states",
-        "title": "Cooperative Graph Slicer Lifecycle: IDLE -> SLICING -> PREEMPTED -> COMMITTED",
+        "title": "Cooperative Graph Slicer: IDLE -> SLICING -> PREEMPTED -> COMMITTED",
         "states": [
-          { "id": "idle", "label": "IDLE" },
-          { "id": "slicing", "label": "SLICING" },
-          { "id": "preempted", "label": "PREEMPTED" },
-          { "id": "committed", "label": "COMMITTED" }
+          {
+            "id": "idle",
+            "label": "IDLE",
+            "summary": "No active slice job running"
+          },
+          {
+            "id": "slicing",
+            "label": "SLICING",
+            "summary": "Scanning chunkSize nodes per macro-task"
+          },
+          {
+            "id": "preempted",
+            "label": "PREEMPTED",
+            "summary": "Obsolete job aborted mid-flight"
+          },
+          {
+            "id": "committed",
+            "label": "COMMITTED",
+            "summary": "All nodes scanned and swapped atomically"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Start slicing the first chunk and yield back to the browser macro-task queue.",
+            "caption": "Start slicing the first chunk and yield to the macro-task queue.",
             "currentState": "slicing",
-            "transition": { "from": "idle", "to": "slicing", "label": { "out": 1 } },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "slicing",
+              "label": {
+                "text": "stepSlice"
+              }
+            },
+            "tone": "data",
+            "summary": "First chunk processes 2,000 nodes in ~4ms and yields control.",
+            "summaries": {
+              "idle": "Exited upon startQuery(\"Front\")",
+              "slicing": "Active: cursor=2000 after Slice #1",
+              "preempted": "Ready if query changes",
+              "committed": "Awaits cursor >= 10000"
+            }
           },
           {
             "at": "say4",
-            "caption": "Preempt the outdated Front job mid-flight to skip thousands of wasted checks.",
+            "caption": "Preempt the outdated Front job mid-flight to skip wasted checks.",
             "currentState": "preempted",
-            "transition": { "from": "slicing", "to": "preempted", "label": { "out": 1 } },
-            "tone": "error"
+            "transition": {
+              "from": "slicing",
+              "to": "preempted",
+              "label": {
+                "out": 1
+              }
+            },
+            "tone": "error",
+            "summary": "Typing \"AI\" aborts \"Front\" at cursor 2000, saving 8,000 checks.",
+            "summaries": {
+              "idle": "Job #1 replaced cleanly",
+              "slicing": "Paused at cursor=2000 before yield",
+              "preempted": "Active: skipped 8,000 Front checks",
+              "committed": "Launches fresh Job #2 for \"AI\""
+            }
           },
           {
             "at": "say5",
-            "caption": "Run clean cooperative slices for the latest query until every node completes.",
+            "caption": "Run clean cooperative slices for the latest query until done.",
             "currentState": "committed",
-            "transition": { "from": "slicing", "to": "committed", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "slicing",
+              "to": "committed",
+              "label": {
+                "out": 2
+              }
+            },
+            "tone": "ok",
+            "summary": "Five calm 4ms slices match all 2,000 AI nodes with zero jank.",
+            "summaries": {
+              "idle": "Cleared after Job #2 completes",
+              "slicing": "Completed 5 chunks of 2,000 nodes",
+              "preempted": "8,000 checks saved earlier",
+              "committed": "Active: 2,000 AI matches committed"
+            }
           },
           {
             "at": "say9",
-            "caption": "Yield between macro-task slices so browser paint and preemption stay responsive.",
+            "caption": "Yield between macro-task slices so browser paint stays responsive.",
             "currentState": "committed",
-            "transition": { "from": "preempted", "to": "committed", "label": { "out": 2 } },
-            "tone": "ok"
+            "transition": {
+              "from": "preempted",
+              "to": "committed",
+              "label": {
+                "var": "savedNodes",
+                "line": 10
+              }
+            },
+            "tone": "ok",
+            "summary": "Macro-task yields allow paint and preemption between every slice.",
+            "summaries": {
+              "idle": "Ready for next query",
+              "slicing": "4ms slices keep TBT at 0ms",
+              "preempted": "Four live exit doors during scan",
+              "committed": "Active: 60 FPS frame budget preserved"
+            }
           }
         ]
       },
       "filled": {
         "template": "states",
-        "title": "Cooperative Graph Slicer Lifecycle: IDLE -> SLICING -> PREEMPTED -> COMMITTED",
+        "title": "Cooperative Graph Slicer: IDLE -> SLICING -> PREEMPTED -> COMMITTED",
         "states": [
-          { "id": "idle", "label": "IDLE" },
-          { "id": "slicing", "label": "SLICING" },
-          { "id": "preempted", "label": "PREEMPTED" },
-          { "id": "committed", "label": "COMMITTED" }
+          {
+            "id": "idle",
+            "label": "IDLE",
+            "summary": "No active slice job running"
+          },
+          {
+            "id": "slicing",
+            "label": "SLICING",
+            "summary": "Scanning chunkSize nodes per macro-task"
+          },
+          {
+            "id": "preempted",
+            "label": "PREEMPTED",
+            "summary": "Obsolete job aborted mid-flight"
+          },
+          {
+            "id": "committed",
+            "label": "COMMITTED",
+            "summary": "All nodes scanned and swapped atomically"
+          }
         ],
         "steps": [
           {
             "at": "say3",
-            "caption": "Start slicing the first chunk and yield back to the browser macro-task queue.",
+            "caption": "Start slicing the first chunk and yield to the macro-task queue.",
             "currentState": "slicing",
-            "transition": { "from": "idle", "to": "slicing", "label": "Slice #1: cursor=2000 -> yield macro-task" },
-            "tone": "data"
+            "transition": {
+              "from": "idle",
+              "to": "slicing",
+              "label": "stepSlice"
+            },
+            "tone": "data",
+            "summary": "First chunk processes 2,000 nodes in ~4ms and yields control.",
+            "summaries": {
+              "idle": "Exited upon startQuery(\"Front\")",
+              "slicing": "Active: cursor=2000 after Slice #1",
+              "preempted": "Ready if query changes",
+              "committed": "Awaits cursor >= 10000"
+            }
           },
           {
             "at": "say4",
-            "caption": "Preempt the outdated Front job mid-flight to skip thousands of wasted checks.",
+            "caption": "Preempt the outdated Front job mid-flight to skip wasted checks.",
             "currentState": "preempted",
-            "transition": { "from": "slicing", "to": "preempted", "label": "PREEMPT \"Front\" at cursor=2000 (saved 8000 checks)" },
-            "tone": "error"
+            "transition": {
+              "from": "slicing",
+              "to": "preempted",
+              "label": "PREEMPT \"Front\" at cursor=2000 (saved 8000 checks)"
+            },
+            "tone": "error",
+            "summary": "Typing \"AI\" aborts \"Front\" at cursor 2000, saving 8,000 checks.",
+            "summaries": {
+              "idle": "Job #1 replaced cleanly",
+              "slicing": "Paused at cursor=2000 before yield",
+              "preempted": "Active: skipped 8,000 Front checks",
+              "committed": "Launches fresh Job #2 for \"AI\""
+            }
           },
           {
             "at": "say5",
-            "caption": "Run clean cooperative slices for the latest query until every node completes.",
+            "caption": "Run clean cooperative slices for the latest query until done.",
             "currentState": "committed",
-            "transition": { "from": "slicing", "to": "committed", "label": "COMMIT \"AI\" -> matches=2000, slices=5, totalSaved=8000" },
-            "tone": "ok"
+            "transition": {
+              "from": "slicing",
+              "to": "committed",
+              "label": "COMMIT \"AI\" -> matches=2000, slices=5, totalSaved=8000"
+            },
+            "tone": "ok",
+            "summary": "Five calm 4ms slices match all 2,000 AI nodes with zero jank.",
+            "summaries": {
+              "idle": "Cleared after Job #2 completes",
+              "slicing": "Completed 5 chunks of 2,000 nodes",
+              "preempted": "8,000 checks saved earlier",
+              "committed": "Active: 2,000 AI matches committed"
+            }
           },
           {
             "at": "say9",
-            "caption": "Yield between macro-task slices so browser paint and preemption stay responsive.",
+            "caption": "Yield between macro-task slices so browser paint stays responsive.",
             "currentState": "committed",
-            "transition": { "from": "preempted", "to": "committed", "label": "5 calm 4ms macro-task slices -> 0 dropped frames" },
-            "tone": "ok"
+            "transition": {
+              "from": "preempted",
+              "to": "committed",
+              "label": "0"
+            },
+            "tone": "ok",
+            "summary": "Macro-task yields allow paint and preemption between every slice.",
+            "summaries": {
+              "idle": "Ready for next query",
+              "slicing": "4ms slices keep TBT at 0ms",
+              "preempted": "Four live exit doors during scan",
+              "committed": "Active: 60 FPS frame budget preserved"
+            }
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -269,114 +717,334 @@
       "partTitle": "Spatial Viewport Culling & Building isNodeInViewport(node, minX, minY, maxX, maxY)",
       "codeHash": "5e405903bc392479763d09fa25709c3a3f83b61f42ba046b8581ecee2cc5df6a",
       "spec": {
-        "template": "flow",
-        "title": "Spatial Viewport Culling: aiNodes -> isNodeInViewport -> visible",
+        "template": "decision-flow",
+        "title": "Spatial Bounding-Box Culling: isNodeInViewport(node, bounds)",
         "nodes": [
-          { "id": "aiNodes", "label": "aiNodes", "tappable": true },
-          { "id": "cull", "label": "isNodeInViewport", "tappable": true },
-          { "id": "visible", "label": "visible", "tappable": true }
+          {
+            "id": "ai",
+            "label": "aiNodes",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "xb",
+            "label": "X in bounds?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "yb",
+            "label": "Y in bounds?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "vis",
+            "label": "visible",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "cul",
+            "label": "culled",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "ai",
+            "to": "xb"
+          },
+          {
+            "from": "xb",
+            "to": "yb",
+            "label": "Yes"
+          },
+          {
+            "from": "xb",
+            "to": "cul",
+            "label": "No"
+          },
+          {
+            "from": "yb",
+            "to": "vis",
+            "label": "Yes"
+          },
+          {
+            "from": "yb",
+            "to": "cul",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say8",
-            "caption": "Include exact border and corner coordinates using inclusive range checks.",
-            "values": {
-              "aiNodes": { "text": "aiNodes" },
-              "cull": { "out": 1 },
-              "visible": { "text": "visible" }
+            "caption": "Include exact border and corner coordinates using inclusive checks.",
+            "activeNodeId": "vis",
+            "activeEdge": [
+              "yb",
+              "vis"
+            ],
+            "branchLabel": {
+              "out": 1
             },
-            "tones": { "aiNodes": "data", "cull": "ok", "visible": "ok" },
-            "arrows": [["aiNodes", "cull"]]
+            "values": {
+              "ai": {
+                "text": "aiNodes"
+              },
+              "vis": {
+                "out": 1
+              }
+            },
+            "tones": {
+              "ai": "data",
+              "xb": "ok",
+              "yb": "ok",
+              "vis": "ok",
+              "cul": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say10",
             "caption": "Reject nodes outside left or top bounds on panned non-zero cameras.",
-            "values": {
-              "aiNodes": { "text": "minX" },
-              "cull": { "out": 2 },
-              "visible": { "text": "culled" }
+            "activeNodeId": "cul",
+            "activeEdge": [
+              "xb",
+              "cul"
+            ],
+            "branchLabel": {
+              "out": 2
             },
-            "tones": { "aiNodes": "data", "cull": "error", "visible": "idle" },
-            "arrows": [["aiNodes", "cull"]]
+            "values": {
+              "ai": {
+                "text": "minX"
+              },
+              "cul": {
+                "out": 2
+              }
+            },
+            "tones": {
+              "ai": "data",
+              "xb": "error",
+              "yb": "idle",
+              "vis": "idle",
+              "cul": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say12",
-            "caption": "Cull off-screen matches cleanly to mount only visible nodes in the camera.",
-            "values": {
-              "aiNodes": { "text": "aiNodes" },
-              "cull": { "out": 3 },
-              "visible": { "out": 3 }
+            "caption": "Cull off-screen matches cleanly to mount only visible nodes.",
+            "activeNodeId": "vis",
+            "activeEdge": [
+              "yb",
+              "vis"
+            ],
+            "branchLabel": {
+              "out": 3
             },
-            "tones": { "aiNodes": "data", "cull": "ok", "visible": "ok" },
-            "arrows": [["aiNodes", "cull"], ["cull", "visible"]]
+            "values": {
+              "ai": {
+                "text": "aiNodes"
+              },
+              "vis": {
+                "out": 3
+              }
+            },
+            "tones": {
+              "ai": "data",
+              "xb": "ok",
+              "yb": "ok",
+              "vis": "ok",
+              "cul": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say16",
-            "caption": "Recalculate visible nodes swiftly whenever the user pans the camera window.",
-            "values": {
-              "aiNodes": { "text": "cullForCamera" },
-              "cull": { "out": 4 },
-              "visible": { "out": 4 }
+            "caption": "Recalculate visible nodes swiftly whenever the user pans the camera.",
+            "activeNodeId": "vis",
+            "activeEdge": [
+              "yb",
+              "vis"
+            ],
+            "branchLabel": {
+              "var": "aiNodes",
+              "line": 4
             },
-            "tones": { "aiNodes": "ok", "cull": "ok", "visible": "ok" },
-            "arrows": [["aiNodes", "cull"], ["cull", "visible"]]
+            "values": {
+              "ai": {
+                "text": "cullForCamera"
+              },
+              "vis": {
+                "out": 4
+              }
+            },
+            "tones": {
+              "ai": "ok",
+              "xb": "ok",
+              "yb": "ok",
+              "vis": "ok",
+              "cul": "idle"
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "flow",
-        "title": "Spatial Viewport Culling: aiNodes -> isNodeInViewport -> visible",
+        "template": "decision-flow",
+        "title": "Spatial Bounding-Box Culling: isNodeInViewport(node, bounds)",
         "nodes": [
-          { "id": "aiNodes", "label": "aiNodes", "tappable": true },
-          { "id": "cull", "label": "isNodeInViewport", "tappable": true },
-          { "id": "visible", "label": "visible", "tappable": true }
+          {
+            "id": "ai",
+            "label": "aiNodes",
+            "shape": "start",
+            "tappable": true
+          },
+          {
+            "id": "xb",
+            "label": "X in bounds?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "yb",
+            "label": "Y in bounds?",
+            "shape": "decision",
+            "tappable": false
+          },
+          {
+            "id": "vis",
+            "label": "visible",
+            "shape": "end",
+            "tappable": true
+          },
+          {
+            "id": "cul",
+            "label": "culled",
+            "shape": "end",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "ai",
+            "to": "xb"
+          },
+          {
+            "from": "xb",
+            "to": "yb",
+            "label": "Yes"
+          },
+          {
+            "from": "xb",
+            "to": "cul",
+            "label": "No"
+          },
+          {
+            "from": "yb",
+            "to": "vis",
+            "label": "Yes"
+          },
+          {
+            "from": "yb",
+            "to": "cul",
+            "label": "No"
+          }
         ],
         "steps": [
           {
             "at": "say8",
-            "caption": "Include exact border and corner coordinates using inclusive range checks.",
+            "caption": "Include exact border and corner coordinates using inclusive checks.",
+            "activeNodeId": "vis",
+            "activeEdge": [
+              "yb",
+              "vis"
+            ],
+            "branchLabel": "Edge (0,0) in (0,0,800,600) -> true",
             "values": {
-              "aiNodes": "2,000 matched AI nodes",
-              "cull": "Edge (0,0) in (0,0,800,600) -> true",
-              "visible": "inclusive >= and <= bounds"
+              "ai": "aiNodes",
+              "vis": "Edge (0,0) in (0,0,800,600) -> true"
             },
-            "tones": { "aiNodes": "data", "cull": "ok", "visible": "ok" },
-            "arrows": [["aiNodes", "cull"]]
+            "tones": {
+              "ai": "data",
+              "xb": "ok",
+              "yb": "ok",
+              "vis": "ok",
+              "cul": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say10",
             "caption": "Reject nodes outside left or top bounds on panned non-zero cameras.",
+            "activeNodeId": "cul",
+            "activeEdge": [
+              "xb",
+              "cul"
+            ],
+            "branchLabel": "Left-out (550,700) in (600,600,1400,1200) -> false",
             "values": {
-              "aiNodes": "panned minX=600, minY=600",
-              "cull": "Left-out (550,700) in (600,600,1400,1200) -> false",
-              "visible": "culled cleanly before DOM mount"
+              "ai": "minX",
+              "cul": "Left-out (550,700) in (600,600,1400,1200) -> false"
             },
-            "tones": { "aiNodes": "data", "cull": "error", "visible": "idle" },
-            "arrows": [["aiNodes", "cull"]]
+            "tones": {
+              "ai": "data",
+              "xb": "error",
+              "yb": "idle",
+              "vis": "idle",
+              "cul": "error"
+            },
+            "tone": "error"
           },
           {
             "at": "say12",
-            "caption": "Cull off-screen matches cleanly to mount only visible nodes in the camera.",
+            "caption": "Cull off-screen matches cleanly to mount only visible nodes.",
+            "activeNodeId": "vis",
+            "activeEdge": [
+              "yb",
+              "vis"
+            ],
+            "branchLabel": "Cam1 (0..800, 0..600) -> visible=235, culled=1765 (88.3% saved)",
             "values": {
-              "aiNodes": "2,000 matched AI nodes",
-              "cull": "Cam1 (0..800, 0..600) -> 88.3% saved",
-              "visible": "Cam1 (0..800, 0..600) -> visible=235, culled=1765 (88.3% saved)"
+              "ai": "aiNodes",
+              "vis": "Cam1 (0..800, 0..600) -> visible=235, culled=1765 (88.3% saved)"
             },
-            "tones": { "aiNodes": "data", "cull": "ok", "visible": "ok" },
-            "arrows": [["aiNodes", "cull"], ["cull", "visible"]]
+            "tones": {
+              "ai": "data",
+              "xb": "ok",
+              "yb": "ok",
+              "vis": "ok",
+              "cul": "idle"
+            },
+            "tone": "ok"
           },
           {
             "at": "say16",
-            "caption": "Recalculate visible nodes swiftly whenever the user pans the camera window.",
+            "caption": "Recalculate visible nodes swiftly whenever the user pans the camera.",
+            "activeNodeId": "cul",
+            "activeEdge": [
+              "yb",
+              "cul"
+            ],
+            "branchLabel": "No",
             "values": {
-              "aiNodes": "panned camera (600..1400, 600..1200)",
-              "cull": "Cam2 -> 88.0% culled",
-              "visible": "Cam2 (600..1400, 600..1200) -> visible=240, culled=1760 (88.0% saved)"
+              "ai": "cullForCamera",
+              "vis": "Cam2 (600..1400, 600..1200) -> visible=240, culled=1760 (88.0% saved)"
             },
-            "tones": { "aiNodes": "ok", "cull": "ok", "visible": "ok" },
-            "arrows": [["aiNodes", "cull"], ["cull", "visible"]]
+            "tones": {
+              "ai": "ok",
+              "xb": "data",
+              "yb": "data",
+              "vis": "ok",
+              "cul": "error"
+            },
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     },
     {
@@ -384,106 +1052,360 @@
       "partTitle": "Milestone 7 Capstone Verification & Building verifyFrameCompliance(maxSliceMs, tbtMs)",
       "codeHash": "00e19a7f82671d93f03ea5cf3c3447be1e29993389183f66b715ee4715344266",
       "spec": {
-        "template": "boxes",
-        "title": "Milestone 7 Compliance Gate: verifyFrameCompliance(maxSliceMs, tbtMs)",
-        "boxes": [
-          { "id": "slice", "label": "maxSliceMs", "tappable": true },
-          { "id": "tbt", "label": "tbtMs", "tappable": true },
-          { "id": "verdict", "label": "verifyFrameCompliance", "tappable": true }
+        "template": "architecture-map",
+        "title": "Milestone 7 60 FPS Pipeline: Nodes -> Culler -> Compliance Gate",
+        "groups": [
+          {
+            "id": "data",
+            "label": "Graph Data",
+            "tone": "data"
+          },
+          {
+            "id": "cull",
+            "label": "Spatial Culler",
+            "tone": "ok"
+          },
+          {
+            "id": "gate",
+            "label": "60 FPS Gate",
+            "tone": "idle"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ai",
+            "label": "aiNodes",
+            "groupId": "data",
+            "subtitle": "2000 matches",
+            "tappable": true
+          },
+          {
+            "id": "vp",
+            "label": "isNodeInViewport",
+            "groupId": "cull",
+            "subtitle": "235 visible",
+            "tappable": true
+          },
+          {
+            "id": "sl",
+            "label": "maxSliceMs",
+            "groupId": "gate",
+            "subtitle": "4ms slice",
+            "tappable": true
+          },
+          {
+            "id": "ver",
+            "label": "verifyFrameCompliance",
+            "groupId": "gate",
+            "subtitle": "tbtMs === 0",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "ai",
+            "to": "vp",
+            "label": "Bounds"
+          },
+          {
+            "from": "vp",
+            "to": "sl",
+            "label": "Render"
+          },
+          {
+            "from": "sl",
+            "to": "ver",
+            "label": "Audit",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say10",
             "caption": "Certify cooperative slices with zero blocking time as compliant pass.",
-            "values": {
-              "slice": { "out": 2 },
-              "tbt": { "text": "tbtMs" },
-              "verdict": { "out": 2 }
+            "activeGroupId": "gate",
+            "activeNodeId": "ver",
+            "activeEdge": [
+              "sl",
+              "ver"
+            ],
+            "packetLabel": {
+              "out": 2
             },
-            "tones": { "slice": "ok", "tbt": "ok", "verdict": "ok" }
+            "values": {
+              "sl": {
+                "text": "4.0"
+              },
+              "ver": {
+                "out": 2
+              }
+            },
+            "badges": {
+              "ver": {
+                "text": "60 FPS PASS"
+              }
+            },
+            "tone": "ok"
           },
           {
             "at": "say11",
-            "caption": "Accept the exact inclusive frame deadline when blocking time stays zero.",
-            "values": {
-              "slice": { "out": 3 },
-              "tbt": { "text": "tbtMs" },
-              "verdict": { "out": 3 }
+            "caption": "Accept the exact inclusive frame deadline when blocking time is zero.",
+            "activeGroupId": "gate",
+            "activeNodeId": "sl",
+            "activeEdge": [
+              "sl",
+              "ver"
+            ],
+            "packetLabel": {
+              "out": 3
             },
-            "tones": { "slice": "ok", "tbt": "ok", "verdict": "ok" }
+            "values": {
+              "sl": {
+                "text": "16.66"
+              },
+              "ver": {
+                "out": 3
+              }
+            },
+            "badges": {
+              "sl": {
+                "text": "16.66"
+              },
+              "ver": {
+                "text": "60 FPS PASS"
+              }
+            },
+            "tone": "ok"
           },
           {
             "at": "say13",
             "caption": "Reject short slices immediately whenever non-zero blocking time occurs.",
-            "values": {
-              "slice": { "out": 4 },
-              "tbt": { "out": 5 },
-              "verdict": { "out": 5 }
+            "activeGroupId": "gate",
+            "activeNodeId": "ver",
+            "activeEdge": [
+              "sl",
+              "ver"
+            ],
+            "packetLabel": {
+              "out": 5
             },
-            "tones": { "slice": "error", "tbt": "error", "verdict": "error" }
+            "values": {
+              "sl": {
+                "text": "10.0"
+              },
+              "ver": {
+                "out": 5
+              }
+            },
+            "badges": {
+              "ver": {
+                "text": "JANK FAIL"
+              }
+            },
+            "tone": "error"
           },
           {
             "at": "say17",
-            "caption": "Unite spatial culling and compliance verification across every scenario.",
-            "values": {
-              "slice": { "out": 1 },
-              "tbt": { "out": 6 },
-              "verdict": { "out": 2 }
+            "caption": "Unite spatial culling and compliance verification across scenarios.",
+            "activeGroupId": "cull",
+            "activeNodeId": "vp",
+            "activeEdges": [
+              [
+                "ai",
+                "vp"
+              ],
+              [
+                "vp",
+                "sl"
+              ]
+            ],
+            "packetLabel": {
+              "var": "aiNodes",
+              "line": 8
             },
-            "tones": { "slice": "ok", "tbt": "error", "verdict": "ok" }
+            "values": {
+              "ai": {
+                "out": 1
+              },
+              "vp": {
+                "out": 1
+              },
+              "ver": {
+                "out": 2
+              }
+            },
+            "badges": {
+              "ai": {
+                "text": "10000"
+              },
+              "vp": {
+                "text": "235"
+              },
+              "ver": {
+                "text": "60 FPS PASS"
+              }
+            },
+            "tone": "ok"
           }
         ]
       },
       "filled": {
-        "template": "boxes",
-        "title": "Milestone 7 Compliance Gate: verifyFrameCompliance(maxSliceMs, tbtMs)",
-        "boxes": [
-          { "id": "slice", "label": "maxSliceMs", "tappable": true },
-          { "id": "tbt", "label": "tbtMs", "tappable": true },
-          { "id": "verdict", "label": "verifyFrameCompliance", "tappable": true }
+        "template": "architecture-map",
+        "title": "Milestone 7 60 FPS Pipeline: Nodes -> Culler -> Compliance Gate",
+        "groups": [
+          {
+            "id": "data",
+            "label": "Graph Data",
+            "tone": "data"
+          },
+          {
+            "id": "cull",
+            "label": "Spatial Culler",
+            "tone": "ok"
+          },
+          {
+            "id": "gate",
+            "label": "60 FPS Gate",
+            "tone": "idle"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ai",
+            "label": "aiNodes",
+            "groupId": "data",
+            "subtitle": "2000 matches",
+            "tappable": true
+          },
+          {
+            "id": "vp",
+            "label": "isNodeInViewport",
+            "groupId": "cull",
+            "subtitle": "235 visible",
+            "tappable": true
+          },
+          {
+            "id": "sl",
+            "label": "maxSliceMs",
+            "groupId": "gate",
+            "subtitle": "4ms slice",
+            "tappable": true
+          },
+          {
+            "id": "ver",
+            "label": "verifyFrameCompliance",
+            "groupId": "gate",
+            "subtitle": "tbtMs === 0",
+            "tappable": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "ai",
+            "to": "vp",
+            "label": "Bounds"
+          },
+          {
+            "from": "vp",
+            "to": "sl",
+            "label": "Render"
+          },
+          {
+            "from": "sl",
+            "to": "ver",
+            "label": "Audit",
+            "dashed": true
+          }
         ],
         "steps": [
           {
             "at": "say10",
             "caption": "Certify cooperative slices with zero blocking time as compliant pass.",
+            "activeGroupId": "gate",
+            "activeNodeId": "ver",
+            "activeEdge": [
+              "sl",
+              "ver"
+            ],
+            "packetLabel": "PinIT 4ms slices (4ms, tbt=0) -> 60 FPS PASS (compliant=true)",
             "values": {
-              "slice": "4.0ms <= 16.66ms",
-              "tbt": "0ms === 0",
-              "verdict": "PinIT 4ms slices (4ms, tbt=0) -> 60 FPS PASS (compliant=true)"
+              "sl": "4.0",
+              "ver": "PinIT 4ms slices (4ms, tbt=0) -> 60 FPS PASS (compliant=true)"
             },
-            "tones": { "slice": "ok", "tbt": "ok", "verdict": "ok" }
+            "badges": {
+              "ver": "60 FPS PASS"
+            },
+            "tone": "ok"
           },
           {
             "at": "say11",
-            "caption": "Accept the exact inclusive frame deadline when blocking time stays zero.",
+            "caption": "Accept the exact inclusive frame deadline when blocking time is zero.",
+            "activeGroupId": "gate",
+            "activeNodeId": "sl",
+            "activeEdge": [
+              "sl",
+              "ver"
+            ],
+            "packetLabel": "Exact 16.66ms edge (16.66ms, tbt=0) -> 60 FPS PASS (compliant=true)",
             "values": {
-              "slice": "16.66ms <= 16.66ms (inclusive edge)",
-              "tbt": "0ms === 0",
-              "verdict": "Exact 16.66ms edge (16.66ms, tbt=0) -> 60 FPS PASS (compliant=true)"
+              "sl": "16.66",
+              "ver": "Exact 16.66ms edge (16.66ms, tbt=0) -> 60 FPS PASS (compliant=true)"
             },
-            "tones": { "slice": "ok", "tbt": "ok", "verdict": "ok" }
+            "badges": {
+              "sl": "16.66",
+              "ver": "60 FPS PASS"
+            },
+            "tone": "ok"
           },
           {
             "at": "say13",
             "caption": "Reject short slices immediately whenever non-zero blocking time occurs.",
+            "activeGroupId": "gate",
+            "activeNodeId": "ver",
+            "activeEdge": [
+              "sl",
+              "ver"
+            ],
+            "packetLabel": "Short slice + TBT (10ms, tbt=2.5) -> JANK FAIL (compliant=false)",
             "values": {
-              "slice": "Over 16.67ms edge -> JANK FAIL",
-              "tbt": "Short slice + TBT (10ms, tbt=2.5) -> JANK FAIL",
-              "verdict": "isCompliant=false, status='JANK FAIL'"
+              "sl": "10.0",
+              "ver": "Short slice + TBT (10ms, tbt=2.5) -> JANK FAIL (compliant=false)"
             },
-            "tones": { "slice": "error", "tbt": "error", "verdict": "error" }
+            "badges": {
+              "ver": "JANK FAIL"
+            },
+            "tone": "error"
           },
           {
             "at": "say17",
-            "caption": "Unite spatial culling and compliance verification across every scenario.",
+            "caption": "Unite spatial culling and compliance verification across scenarios.",
+            "activeGroupId": "cull",
+            "activeNodeId": "vp",
+            "activeEdges": [
+              [
+                "ai",
+                "vp"
+              ],
+              [
+                "vp",
+                "sl"
+              ]
+            ],
+            "packetLabel": "[]",
             "values": {
-              "slice": "Milestone 7 Graph -> matched=2000, visible=235, culled=1765",
-              "tbt": "Blocking 20ms run (20ms, tbt=3.34) -> JANK FAIL",
-              "verdict": "PinIT 4ms slices -> 60 FPS PASS (compliant=true)"
+              "ai": "Milestone 7 Graph -> matched=2000, visible=235, culled=1765",
+              "vp": "Milestone 7 Graph -> matched=2000, visible=235, culled=1765",
+              "ver": "PinIT 4ms slices (4ms, tbt=0) -> 60 FPS PASS (compliant=true)"
             },
-            "tones": { "slice": "ok", "tbt": "error", "verdict": "ok" }
+            "badges": {
+              "ai": "10000",
+              "vp": "235",
+              "ver": "60 FPS PASS"
+            },
+            "tone": "ok"
           }
-        ]
+        ],
+        "fallbackNote": null
       }
     }
   ]
